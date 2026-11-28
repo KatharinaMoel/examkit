@@ -650,7 +650,9 @@ function stuecke(text){
 // iOS ships compact voices by default; "Enhanced" and "Premium" voices are free downloads in the iOS settings.
 const LSV = LS + '-stimme';
 let voicePick = {}; try{ voicePick = JSON.parse(localStorage.getItem(LSV) || '{}') || {}; }catch(e){ voicePick = {}; }
-const NOVELTY = /\b(albert|bad news|bahh|bells|boing|bubbles|cellos|good news|jester|organ|superstar|trinoids|whisper|wobble|zarvox|eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley)\b/i;
+// Effect voices (Bad News, Zarvox ...), the old robotic ones (Fred, Ralph ...) and the Eloquence voices iOS ships for
+// every language (Eddy, Flo, Grandma ...) are hidden; they only show when a language has nothing else.
+const NOVELTY = /\b(albert|bad news|bahh|bells|boing|bubbles|cellos|good news|jester|organ|superstar|trinoids|whisper|wobble|zarvox|fred|junior|kathy|ralph|eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley)\b/i;
 function voiceRank(v, lang){
   const id = (v.voiceURI || '') + ' ' + (v.name || '');
   let r = 0;
@@ -664,7 +666,9 @@ function voiceRank(v, lang){
 function voicesFor(lang){
   const l2 = lang.slice(0,2).toLowerCase();
   let vs = []; try{ vs = speechSynthesis.getVoices() || []; }catch(e){}
-  return vs.filter(v=>(v.lang || '').replace('_','-').toLowerCase().slice(0,2) === l2)
+  const mine = vs.filter(v=>(v.lang || '').replace('_','-').toLowerCase().slice(0,2) === l2);
+  const plain = mine.filter(v=>!NOVELTY.test(v.name || ''));
+  return (plain.length ? plain : mine)
            .map((v,i)=>[v,i]).sort((a,b)=>voiceRank(b[0],lang)-voiceRank(a[0],lang) || a[1]-b[1]).map(x=>x[0]);
 }
 function voiceFor(lang, auto){

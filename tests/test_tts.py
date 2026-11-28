@@ -18,6 +18,7 @@ if(window.speechSynthesis){
   const list = [
     mk('Bad News', 'en-US', 'com.apple.speech.synthesis.voice.BadNews'),
     mk('Samantha', 'en-US', 'com.apple.voice.compact.en-US.Samantha'),
+    mk('Eddy (English (US))', 'en-US', 'com.apple.eloquence.en-US.Eddy'),
     mk('Zoe (Enhanced)', 'en-US', 'com.apple.voice.enhanced.en-US.Zoe'),
     mk('Ava (Premium)', 'en-US', 'com.apple.voice.premium.en-US.Ava'),
     mk('Anna', 'de-DE', 'com.apple.voice.compact.de-DE.Anna'),
@@ -52,7 +53,7 @@ def needs_speech(got):
 GUARD = "if(!window.speechSynthesis){ d.dataset.nospeech = 'yes'; }\n"
 
 
-def test_chooser_ranks_premium_first_and_novelty_last(tmp_path, built):
+def test_chooser_ranks_premium_first_and_hides_novelty_voices(tmp_path, built):
     html, _ = built
     probe = GUARD + UI + """
   // example/exam.json has only "en": one row
@@ -66,7 +67,7 @@ def test_chooser_ranks_premium_first_and_novelty_last(tmp_path, built):
     opts = json.loads(got["opts"])
     assert got["rows"] == "1" and got["hidden"] == "false", got
     assert "Ava (Premium)" in opts[0], opts   # "Automatic (Ava (Premium))"
-    assert [o.split(" (en-US)")[0] for o in opts[1:]] == ["Ava (Premium)", "Zoe (Enhanced)", "Samantha", "Bad News"], opts
+    assert [o.split(" (en-US)")[0] for o in opts[1:]] == ["Ava (Premium)", "Zoe (Enhanced)", "Samantha"], opts   # novelty voices hidden
     assert json.loads(got["errors"]) == []
 
 
