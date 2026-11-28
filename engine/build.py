@@ -97,6 +97,9 @@ def check_exam(exam):
             isinstance(k, str) and isinstance(m, dict) and all(isinstance(w, str) and w and isinstance(s, str) for w, s in m.items())
             for k, m in say_as.items())):
         errors.append('exam.say_as: must map a language code to {written: spoken}, e.g. {"de": {"IAM": "I A M"}}')
+    native = exam.get("say_native")   # acronyms that keep the German voice instead of the English one
+    if native is not None and (not isinstance(native, list) or not all(isinstance(w, str) and w for w in native)):
+        errors.append('exam.say_native: must be a list of acronyms, e.g. ["VPN", "KI"]')
     if "math" in exam and exam["math"] not in notes_mod.MATH_MODES:
         errors.append(f'exam.math: must be one of {", ".join(map(repr, notes_mod.MATH_MODES))} or absent (got {exam["math"]!r})')
     return errors

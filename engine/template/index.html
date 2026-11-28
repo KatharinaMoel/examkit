@@ -625,9 +625,10 @@ function speakBtn(key, text, lang){ if(reading===key) stopReading(); else speak(
 // Paragraphs for the Claude voice: the sentence pieces of stuecke() joined again into lines of at most ~1800 characters
 function ttsLines(text, lang){
   const out = [];
-  for(const s of stuecke(text, lang)){
-    const i = out.length - 1;
-    if(i >= 0 && (out[i] + ' ' + s).length <= 1800) out[i] += ' ' + s; else out.push(s.slice(0, 2000));
+  for(const [s, tag] of pieces(text, lang)){
+    const l2 = String(tag).slice(0,2), prev = out[out.length - 1];
+    if(prev && prev.language === l2 && (prev.text + ' ' + s).length <= 1800) prev.text += ' ' + s;
+    else out.push({text: s.slice(0, 2000), language: l2});
   }
   return out.slice(0, 100);
 }
@@ -639,7 +640,7 @@ async function speak(text, lang, key){
   if(ttsC){
     // one language per line as well as per call: the platform guesses a line's language from its first words otherwise
     const l2 = lang.slice(0,2);
-    try{ await ttsC.speak(ttsLines(text, lang).map(t=>({text: t, language: l2})), {language: l2}); return done(); }
+    try{ await ttsC.speak(ttsLines(text, lang), {language: l2}); return done(); }
     catch(e){
       const code = e && e.code;
       // The viewer switched the Claude voice off: respect that, never read the text in another voice.
@@ -668,7 +669,8 @@ const cardLang = c => c.lang ? tagOf(c.lang) : guessLang(c.q + '\n' + c.a);
 const ansLang = c => c.a_lang ? tagOf(c.a_lang) : cardLang(c);
 // Rewrites for the voice only (the screen keeps the text): the exam's own table exam.say_as {lang: {written: spoken}},
 // whole words (a hyphen counts as a word end, so IAM-Rolle matches IAM), then German abbreviations and symbols
-const SAY_AS = (CONFIG.say_as && typeof CONFIG.say_as === 'object') ? CONFIG.say_as : {};
+// Default: SQL is spoken "sequel" by the English voice; an exam's own table for a language replaces the default one.
+const SAY_AS = Object.assign({en: {SQL: 'sequel'}}, (CONFIG.say_as && typeof CONFIG.say_as === 'object') ? CONFIG.say_as : {});
 const SAY_RE = {};
 const reEsc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 function sayAs(t, l2){
@@ -710,6 +712,42 @@ function stuecke(text, lang){
     }
   return out;
 }
+// Acronyms inside German text (AWS, S3, EC2, APIs, FSx) are read by the English voice: each acronym becomes its own
+// English piece, and acronyms joined only by spaces or hyphens ("AWS KMS") form one piece. exam.say_native lists the
+// ones that keep the German voice. English text is never split. Pure function: text and language tag in, pieces out.
+const SAY_NATIVE = new Set(Array.isArray(CONFIG.say_native) ? CONFIG.say_native.map(String)
+  : ['VPN', 'VPNs', 'KI', 'IT', 'EU', 'USA', 'DSGVO', 'ID', 'IDs', 'CLF', 'C02']);
+const isAcr = w => /^[A-Z0-9]{2,}[sx]?$/.test(w) && /[A-Z]/.test(w) && !SAY_NATIVE.has(w);
+const WORDCH = /[A-Za-z0-9\u00c0-\u024f]/;
+function segmente(text, tag){
+  if(String(tag).slice(0,2).toLowerCase() !== 'de' || !TTS.en) return [[text, tag]];
+  const raw = [];   // [piece, 'de' | 'en']
+  const parts = String(text).split(/([A-Za-z0-9\u00c0-\u024f]+)/);   // odd indices are words
+  for(let i = 0; i < parts.length; i++){
+    const w = parts[i], word = i % 2 === 1, last = raw[raw.length - 1];
+    if(word && isAcr(w)){
+      // joined to the acronym before it when only spaces or hyphens lie between
+      const between = raw.length >= 2 && raw[raw.length - 2][1] === 'en' && last[1] === 'de' && /^[ -]+$/.test(last[0]);
+      if(between){ raw.pop(); raw[raw.length - 1][0] += parts[i - 1] + w; }
+      else if(last && last[1] === 'en' && parts[i - 1] === '') last[0] += w;
+      else raw.push([w, 'en']);
+    } else if(w){
+      if(last && last[1] === 'de') last[0] += w; else raw.push([w, 'de']);
+    }
+  }
+  // punctuation-only pieces stick to the piece before; hyphens at a switch are dropped (IAM-Rolle: "IAM", "Rolle")
+  const out = [];
+  for(let [s, l] of raw){
+    if(l === 'de') s = s.replace(/^[\s-]+|[\s-]+$/g, ' ');
+    const prev = out[out.length - 1];
+    if(!WORDCH.test(s)){ if(prev) prev[0] += s.replace(/[\s-]+/g, ' '); continue; }
+    if(prev && prev[1] === l) prev[0] += ' ' + s; else out.push([s, l]);
+  }
+  return out.map(([s, l]) => { s = s.replace(/\s+/g, ' ').trim(); return l === 'en' ? [sayAs(s, 'en'), TTS.en] : [s, tag]; })
+            .filter(([s]) => s);
+}
+// Everything the voices read: sentences, each cut into language pieces. [[text, language tag], ...]
+const pieces = (text, lang) => stuecke(text, lang).flatMap(s => segmente(s, lang));
 // Browser voices: the viewer's pick per language (localStorage, this device only), else the best by rank.
 // iOS ships compact voices by default; "Enhanced" and "Premium" voices are free downloads in the iOS settings.
 const LSV = LS + '-stimme';
@@ -726,6 +764,7 @@ function voiceRank(v, lang){
   if(/premium/i.test(id)) r += 4;
   else if(/enhanced|erweitert|verbessert|natural|neural/i.test(id)) r += 3;
   if(/compact/i.test(id)) r -= 1;
+  if(/super-?compact/i.test(id)) r -= 1;   // below the plain compact voice
   if(isNovelty(v)) r -= 10;
   if((v.lang || '').replace('_','-').toLowerCase() === lang.toLowerCase()) r += 1;
   return r;
@@ -782,7 +821,7 @@ function say(parts){
   return new Promise(res=>{
     try{
       const segs = [];
-      for(const [text, lang] of parts) for(const s of stuecke(text, lang)) segs.push([s, lang]);
+      for(const [text, lang] of parts) segs.push(...pieces(text, lang));
       if(!segs.length) return res();
       let left = segs.length, done = false;
       const tm = setTimeout(()=>fin(), 4000 + segs.reduce((n,[s])=>n+s.length, 0)*110);

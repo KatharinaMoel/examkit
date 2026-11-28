@@ -24,6 +24,8 @@ if(window.speechSynthesis){
     mk('Zoe (Enhanced)', 'en-US', 'com.apple.voice.enhanced.en-US.Zoe'),
     mk('Ava (Premium)', 'en-US', 'com.apple.voice.premium.en-US.Ava'),
     mk('Wobbly', 'en-US', 'com.apple.speech.synthesis.voice.Wobbly'),
+    mk('Glocken', 'en-US', 'com.apple.speech.synthesis.voice.Bells'),   // localised effect voice (iOS German UI)
+    mk('Nicky', 'en-US', 'com.apple.voice.super-compact.en-US.Nicky'),
     mk('Anna', 'de-DE', 'com.apple.voice.compact.de-DE.Anna'),
   ];
   speechSynthesis.getVoices = () => list;
@@ -70,7 +72,7 @@ def test_chooser_ranks_premium_first_and_hides_novelty_voices(tmp_path, built):
     opts = json.loads(got["opts"])
     assert got["rows"] == "1" and got["hidden"] == "false", got
     assert "Ava (Premium)" in opts[0], opts   # "Automatic (Ava (Premium))"
-    assert [o.split(" (en-US)")[0] for o in opts[1:]] == ["Ava (Premium)", "Zoe (Enhanced)", "Samantha"], opts   # novelty voices hidden
+    assert [o.split(" (en-US)")[0] for o in opts[1:]] == ["Ava (Premium)", "Zoe (Enhanced)", "Samantha", "Nicky"], opts   # effect voices hidden, also by voiceURI; super-compact last
     assert json.loads(got["errors"]) == []
 
 
@@ -327,3 +329,48 @@ def test_hint_to_download_a_better_voice_only_when_the_best_is_basic(tmp_path, b
     got = smoke(tmp_path, page(html, voices), extra_js=probe)
     needs_speech(got)
     assert got["hint"] == str(hint).lower(), got
+
+
+PIECES = GUARD + """
+  document.getElementById('speak').click();
+  d.dataset.q = JSON.stringify(__browserSaid.map(x => [x[0], x[2]]));
+  __browserSaid.length = 0;
+  document.getElementById('flip').click();
+  document.querySelector('#stage [data-speak^="a:"]').click();
+  d.dataset.a = JSON.stringify(__browserSaid.map(x => [x[0], x[2]]));
+"""
+MIXED = "Mit AWS KMS und der IAM-Rolle, VPN, KI und S3 Glacier: Ab jetzt APIs in FSx, SQL."
+
+
+def test_acronyms_in_german_text_are_read_by_the_english_voice(tmp_path, built):
+    """Each acronym run becomes an English piece ("AWS KMS" is one), the hyphen of IAM-Rolle is dropped, the
+    exceptions (VPN, KI) and short words (Ab) stay German, SQL is spoken "sequel"; English text is not split."""
+    html, cards = built
+    card = {"q": MIXED, "a": "Use AWS KMS and IAM roles.", "a_lang": "en"}
+    got = smoke(tmp_path, page(bilingual(html, cards, card), VOICES), extra_js=PIECES)
+    needs_speech(got)
+    assert json.loads(got["q"]) == [
+        ["Mit", "de-DE"], ["AWS KMS", "en-US"], ["und der", "de-DE"], ["IAM", "en-US"], ["Rolle, VPN, KI und", "de-DE"],
+        ["S3", "en-US"], ["Glacier: Ab jetzt", "de-DE"], ["APIs", "en-US"], ["in", "de-DE"], ["FSx, sequel.", "en-US"]], got
+    assert json.loads(got["a"]) == [["Use AWS KMS and IAM roles.", "en-US"]], got
+    assert json.loads(got["errors"]) == []
+
+
+def test_exam_can_keep_acronyms_in_the_german_voice(tmp_path, built):
+    html, cards = built
+    card = {"q": "Mit AWS und IAM.", "a": "Ja, das geht."}
+    html = patch_json(bilingual(html, cards, card), "config", lambda c: dict(c, say_native=["AWS"]))
+    got = smoke(tmp_path, page(html, VOICES), extra_js=PIECES)
+    needs_speech(got)
+    assert json.loads(got["q"]) == [["Mit AWS und", "de-DE"], ["IAM.", "en-US"]], got
+
+
+def test_claude_voice_gets_one_line_per_language_piece(tmp_path, built):
+    html, cards = built
+    planted = "<script>setTimeout(() => document.getElementById('speak').click(), 150);</script>"
+    probe = "d.dataset.said = JSON.stringify(__said);"
+    got = smoke(tmp_path, page(bilingual(html, cards, {"q": "Wozu dient AWS KMS hier?", "a": "Zum Verschlüsseln."}),
+                               VOICES, fake_tts("return Promise.resolve();")), extra_js=probe, planted=planted)
+    said = json.loads(got["said"])
+    assert said and said[0][0] == [{"text": "Wozu dient", "language": "de"}, {"text": "AWS KMS", "language": "en"},
+                                   {"text": "hier?", "language": "de"}], got
