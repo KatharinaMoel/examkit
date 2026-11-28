@@ -334,3 +334,10 @@ def test_note_src_directory_is_an_error_not_a_crash(tmp_path):
     (notes / "dir.md").mkdir(parents=True)
     msg = v.resolve_src("note:dir#H", set(), notes, tmp_path / "sources")
     assert msg is not None and "does not exist" in msg, msg
+
+def test_solution_language_must_be_allowed():
+    _, _, cards = load()
+    ok = copy.deepcopy(cards); ok[0]["a_lang"] = "en"
+    assert run(ok) == []
+    bad = copy.deepcopy(cards); bad[0]["a_lang"] = "de"   # the example allows only "en"
+    assert any("a_lang" in m and "'de'" in m for m in run(bad))

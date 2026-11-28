@@ -58,9 +58,22 @@ details.voices summary{cursor:pointer;font-size:14px;color:var(--muted)}
 .vrow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px}
 .vrow label{flex:none;font-size:14px}
 .vrow select{flex:1 1 12em;min-width:0;max-width:100%;font:inherit;font-size:16px;min-height:36px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+.vhint{font-size:13px;color:var(--muted);margin:6px 0 0}
+/* Speaker button top right in the card head and the solution box: 44px hit area, negative margins keep the rows slim */
+.spk{flex:none;position:relative;width:44px;height:44px;margin:-12px -12px -12px 0;padding:0;display:grid;place-items:center;border:none;border-radius:8px;background:none;color:var(--ink);cursor:pointer}
+.spk svg{width:22px;height:22px}
+.spk .i-stop{display:none}
+.spk[aria-pressed="true"]{color:var(--accent)}
+.spk[aria-pressed="true"] .i-spk{display:none}
+.spk[aria-pressed="true"] .i-stop{display:block}
+.spk:disabled{opacity:.35;cursor:default}
+.spk .lng{position:absolute;right:3px;bottom:5px;font-family:var(--mono);font-size:9.5px;font-weight:700;line-height:1;letter-spacing:0}
+@media (prefers-reduced-motion: no-preference){.spk[aria-pressed="true"] .i-stop{animation:spkpulse 1.2s ease-in-out infinite}}
+@keyframes spkpulse{50%{opacity:.45}}
+.sol-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
 /* The card: ruled like an index card */
 .card{background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:0 1px 0 var(--line);overflow:hidden}
-.card-head{display:flex;justify-content:space-between;gap:8px;padding:10px 14px;border-bottom:2px solid var(--bad-soft);font-family:var(--mono);font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.card-head{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 14px;border-bottom:2px solid var(--bad-soft);font-family:var(--mono);font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
 .q,.solution .ctx{white-space:pre-line}
 .q{padding:14px 14px 18px;font-size:20px;line-height:1.4;font-weight:700;text-wrap:pretty;
    background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 27px,var(--rule) 27px,var(--rule) 28px);background-position:0 12px}
@@ -218,7 +231,6 @@ details.cov .covnotes button{font:inherit;font-size:13px;border:1px solid var(--
       <button class="chip" id="hoervoice" type="button" aria-pressed="false" data-ui="listen_voice"></button>
       <button class="chip" id="hoerpause" type="button" data-ui="think_pause"></button>
     </div>
-    <details class="voices" id="voices" hidden><summary data-ui="voice"></summary><div id="voicelist"></div></details>
     <div class="hoerstate" id="hoerstate" aria-live="polite"></div>
   </header>
 
@@ -238,6 +250,7 @@ details.cov .covnotes button{font:inherit;font-size:13px;border:1px solid var(--
     <button id="import" type="button" data-ui="import_btn"></button>
     <input id="importfile" type="file" accept="application/json,.json" hidden>
     <span id="importstate" aria-live="polite"></span>
+    <details class="voices" id="voices" hidden><summary data-ui="voice"></summary><div id="voicelist"></div></details>
   </div>
   </div>
   </section>
@@ -506,14 +519,14 @@ function render(){
   }
   const S = st(c.id);
   const fach = S.b===0 ? T('box_0') : S.b>=3 ? T('box_3') : T('box_n', {n: S.b});
-  let html = `<article class="card" tabindex="-1"><div class="card-head"><span>${esc(DECKS[c.deck]||c.deck)}${prio(c)===1 ? T('prio1') : prio(c)===3 ? T('prio3') : ''}${S.u ? T('own_choice') : ''}</span><span>${fach}${S.w ? T('wrong_times', {n: S.w}) : ''}</span></div>/*ORIGIN_BADGE*/
+  let html = `<article class="card" tabindex="-1"><div class="card-head"><span>${esc(DECKS[c.deck]||c.deck)}${prio(c)===1 ? T('prio1') : prio(c)===3 ? T('prio3') : ''}${S.u ? T('own_choice') : ''}</span><span>${fach}${S.w ? T('wrong_times', {n: S.w}) : ''}</span>${speakIcon('q:'+c.id, cardLang(c), 'speak')}</div>/*ORIGIN_BADGE*/
     <div class="q">${esc(c.q)}</div></article>`;
   if(!ui.revealed){
     html += `<div class="answer-in"><label class="hint" for="ans">${T('answer_label')}</label>
       <textarea id="ans" data-cid="${esc(c.id)}" placeholder="${esc(T('answer_placeholder'))}"></textarea>
       <div class="row"><button class="btn" id="flip">${T('flip')}</button>
       ${sample && !aiOff ? `<button class="btn primary" id="check">${T('check')}</button>`:''}</div>
-      <div class="row"><button class="btn" id="speak" type="button" data-speak="q:${esc(c.id)}">${T('speak')}</button><button class="btn" id="skip" type="button">${T('later')}</button></div></div>
+      <div class="row"><button class="btn" id="skip" type="button">${T('later')}</button></div></div>
       ${prevBlock(c)}${reportBlock(c)}`;
   } else {
     const v = ui.verdict;
@@ -523,8 +536,7 @@ function render(){
       else if(v.err) html += `<div class="verdict teilweise">${esc(v.err)}</div>`;
       else html += `<div class="verdict ${v.urteil}"><b>${esc(T(`verdict_${v.urteil}`))}</b>${v.fehlt? ' · '+esc(v.fehlt):''}</div>`;
     }
-    html += `<div class="solution">${solutionHTML(c)}</div>
-      <div class="row"><button class="btn" type="button" data-speak="a:${esc(c.id)}">${T('speak_answer')}</button></div>
+    html += `<div class="solution">${solutionHTML(c, speakIcon('a:'+c.id, ansLang(c)))}</div>
       <div class="grade">
         <button class="btn g-bad ${v&&v.urteil==='falsch'?'sug':''}" data-g="0">${T('grade_0')}</button>
         <button class="btn g-mid ${v&&v.urteil==='teilweise'?'sug':''}" data-g="1">${T('grade_1')}</button>
@@ -541,19 +553,18 @@ function render(){
   if(!ui.revealed){
     $('flip').onclick = ()=>{ ui.revealed=true; render(); };
     $('skip').onclick = ()=>later(c);
-    $('speak').onclick = ()=>speakBtn('q:'+c.id, c.q, cardLang(c, c.q));
     const ch=$('check'); if(ch) ch.onclick = ()=>check(c, $('ans').value.trim());
   } else {
     s.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>grade(c, +b.dataset.g));
     s.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>tag(c, b.dataset.u));
-    s.querySelector('[data-speak]').onclick = ()=>speakBtn('a:'+c.id, c.a, cardLang(c, c.a));
   }
+  s.querySelectorAll('[data-speak]').forEach(b=>{ b.onclick = ()=>speakBtn(b.dataset.speak, b.dataset.speak[0]==='q' ? c.q : c.a, b.dataset.lang); });
   paintSpeak();
 }
 
 // The inside of a solution box: answer, notes, context, memo, source. Shared by the card back, the history and "last graded".
-function solutionHTML(c){
-  return `<span class="lbl">${T('solution')}</span><div class="a">${esc(c.a)}</div>${c.unsure?`<div class="unsure">${T('unsure_prefix')}${esc(c.unsure)}</div>`:''}${c.conflict?`<div class="unsure">${T('conflict_prefix')}${esc(c.conflict)}</div>`:''}${c.ctx?`<div class="ctx"><span class="lbl">${T('context')}${c.ctx_src === 'model' ? T('model_marker') : ''}</span><div>${esc(c.ctx)}</div></div>`:''}${c.memo?`<div class="memo"><span class="lbl">${T('memo')}</span><div>${esc(c.memo)}</div></div>`:''}
+function solutionHTML(c, spk){
+  return `${spk ? `<div class="sol-head"><span class="lbl">${T('solution')}</span>${spk}</div>` : `<span class="lbl">${T('solution')}</span>`}<div class="a">${esc(c.a)}</div>${c.unsure?`<div class="unsure">${T('unsure_prefix')}${esc(c.unsure)}</div>`:''}${c.conflict?`<div class="unsure">${T('conflict_prefix')}${esc(c.conflict)}</div>`:''}${c.ctx?`<div class="ctx"><span class="lbl">${T('context')}${c.ctx_src === 'model' ? T('model_marker') : ''}</span><div>${esc(c.ctx)}</div></div>`:''}${c.memo?`<div class="memo"><span class="lbl">${T('memo')}</span><div>${esc(c.memo)}</div></div>`:''}
       <span class="src">${T('source_prefix')}${esc(c.src)}</span>${noteRef(c.src)?`<button type="button" class="more" data-readnote="${esc(c.id)}">${T('read_note')}</button>`:''}`;
 }
 // Collapsed answer of the card graded last in this session, on the front of the next card (memory only, never stored)
@@ -582,11 +593,25 @@ function remember(id){ ui.last.push(id); if(ui.last.length>3) ui.last.shift(); }
 // Chrome; null in Safari and the mobile apps), else the browser's voice. A second press on the same button stops.
 // `reading` is the key of the button currently reading ('q:<id>' or 'a:<id>'), or null.
 let ttsC = null, ttsOff = false, reading = null, readTok = 0;
+const SPK_SVG = '<svg class="i-spk" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9h4l5-4v14l-5-4H4z"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M16 9.5a3.5 3.5 0 0 1 0 5M18.5 7a7 7 0 0 1 0 10"/></svg>'
+  + '<svg class="i-stop" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></svg>';
+const uiLang = () => String(T('tts_lang')).slice(0,2).toLowerCase();
+const langName = l2 => { try{ return new Intl.DisplayNames([uiLang()], {type: 'language'}).of(l2) || l2.toUpperCase(); }catch(e){ return l2.toUpperCase(); } };
+// Speaker button; a small language code shows only when the text is read in another language than the page's
+function speakIcon(key, lang, id){
+  const l2 = String(lang).slice(0,2).toLowerCase(), other = l2 !== uiLang() ? l2 : '';
+  return `<button type="button" class="spk"${id ? ` id="${id}"` : ''} data-speak="${esc(key)}" data-lang="${esc(lang)}" data-other="${esc(other)}" aria-pressed="false">${SPK_SVG}${other ? `<span class="lng" aria-hidden="true">${esc(other.toUpperCase())}</span>` : ''}</button>`;
+}
+// Nothing to read with: no Claude voice and no browser voice, or the viewer switched the Claude voice off
+const canSpeak = () => !ttsOff && !!(ttsC || window.speechSynthesis);
 function paintSpeak(){
+  const can = canSpeak();
   document.querySelectorAll('[data-speak]').forEach(b=>{
-    const k = b.dataset.speak, on = reading===k;
-    b.textContent = on ? T('speak_stop') : k[0]==='q' ? T('speak') : T('speak_answer');
+    const k = b.dataset.speak, on = reading===k, o = b.dataset.other;
+    const label = on ? T('speak_stop') : (k[0]==='q' ? T('speak') : T('speak_answer')) + (o ? T('speak_in', {lang: langName(o)}) : '');
     b.setAttribute('aria-pressed', String(on));
+    b.setAttribute('aria-label', label); b.title = label;
+    b.disabled = !can && !on;
   });
 }
 function setReading(k){ reading = k; paintSpeak(); }
@@ -598,9 +623,9 @@ function stopReading(keepClaude){
 }
 function speakBtn(key, text, lang){ if(reading===key) stopReading(); else speak(text, lang, key); }
 // Paragraphs for the Claude voice: the sentence pieces of stuecke() joined again into lines of at most ~1800 characters
-function ttsLines(text){
+function ttsLines(text, lang){
   const out = [];
-  for(const s of stuecke(text)){
+  for(const s of stuecke(text, lang)){
     const i = out.length - 1;
     if(i >= 0 && (out[i] + ' ' + s).length <= 1800) out[i] += ' ' + s; else out.push(s.slice(0, 2000));
   }
@@ -612,7 +637,9 @@ async function speak(text, lang, key){
   const done = ()=>{ if(readTok===my) setReading(null); };
   if(ttsOff){ $('aistate').textContent = T('tts_off'); return done(); }
   if(ttsC){
-    try{ await ttsC.speak(ttsLines(text).map(t=>({text: t})), {language: lang.slice(0,2)}); return done(); }
+    // one language per line as well as per call: the platform guesses a line's language from its first words otherwise
+    const l2 = lang.slice(0,2);
+    try{ await ttsC.speak(ttsLines(text, lang).map(t=>({text: t, language: l2})), {language: l2}); return done(); }
     catch(e){
       const code = e && e.code;
       // The viewer switched the Claude voice off: respect that, never read the text in another voice.
@@ -632,18 +659,55 @@ async function speak(text, lang, key){
 // Language for reading a card aloud: the card's `lang` via CONFIG.tts (BCP-47), else a word heuristic (German or English)
 const DEWORT = /[äöüß]|\b(der|die|das|und|ist|nicht|mit|ein|eine|wird|oder|bei|im|zu|kein|nur|statt)\b/i;
 const TTS = Object.assign({de:'de-DE', en:'en-US'}, CONFIG.tts||{});
-const cardLang = (c, text) => c.lang ? (TTS[c.lang] || c.lang) : (DEWORT.test(String(text)) ? TTS.de : TTS.en);
-const sprech = t => String(t).replace(/\s*[→–]\s*/g,', ').replace(/\s*[·•]\s*/g,'. ').replace(/⊃/g, T('speech_superset')).replace(/\s+/g,' ').trim();
-// Lines one by one, long lines split at sentence ends, short sentences (e.g. "A.") joined back into pieces of up to ~220 characters
-function stuecke(text){
-  const out = [];
-  for(const line of String(text).split(/\n+/)){
-    let cur = '';
-    for(const s of sprech(line).replace(/([.!?]) +(?=[A-Z\u00c4\u00d6\u00dc])/g, '$1\u0001').split('\u0001')){
-      if(cur && (cur + ' ' + s).length > 220){ out.push(cur); cur = s; } else cur = cur ? cur + ' ' + s : s;
-    }
-    if(cur.trim()) out.push(cur.trim());
+// One language for the whole card (question and solution together), so the voice does not switch between them;
+// a solution in another language carries `a_lang`. An exam with a single language never guesses.
+const ONE_LANG = (CONFIG.languages || []).length === 1 ? String(CONFIG.languages[0]) : null;
+const tagOf = l => TTS[l] || l;
+const guessLang = text => ONE_LANG ? tagOf(ONE_LANG) : (DEWORT.test(String(text)) ? TTS.de : TTS.en);
+const cardLang = c => c.lang ? tagOf(c.lang) : guessLang(c.q + '\n' + c.a);
+const ansLang = c => c.a_lang ? tagOf(c.a_lang) : cardLang(c);
+// Rewrites for the voice only (the screen keeps the text): the exam's own table exam.say_as {lang: {written: spoken}},
+// whole words (a hyphen counts as a word end, so IAM-Rolle matches IAM), then German abbreviations and symbols
+const SAY_AS = (CONFIG.say_as && typeof CONFIG.say_as === 'object') ? CONFIG.say_as : {};
+const SAY_RE = {};
+const reEsc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+function sayAs(t, l2){
+  const m = SAY_AS[l2]; if(!m || typeof m !== 'object') return t;
+  if(!(l2 in SAY_RE)){
+    const keys = Object.keys(m).filter(k=>k && typeof m[k] === 'string').sort((a,b)=>b.length-a.length);
+    SAY_RE[l2] = keys.length ? new RegExp('(^|[^\\w])(' + keys.map(reEsc).join('|') + ')(?!\\w)', 'g') : null;
   }
+  return SAY_RE[l2] ? t.replace(SAY_RE[l2], (all, pre, k)=>pre + m[k]) : t;
+}
+const DE_ABBR = [[/\bz\.\s?B\./gi, 'zum Beispiel'], [/\bbzw\./gi, 'beziehungsweise'], [/\bd\.\s?h\./gi, 'das hei\u00dft'],
+                 [/\bu\.\s?a\./gi, 'unter anderem'], [/\bca\./gi, 'circa'], [/\busw\./gi, 'und so weiter']];
+// A slash between two words is read as the word for "or"; links, file paths, domains and numbers (24/7, 1/2) keep it
+const slashWord = (t, word) => t.split(/(\s+)/).map(w => w === '/' ? word
+  : /:\/\/|\w\.\w|^\/|\d\s*\/\s*\d/.test(w) ? w : w.replace(/([A-Za-z\u00c0-\u024f)])\/(?=[A-Za-z\u00c0-\u024f(])/g, '$1 ' + word + ' ')).join('');
+const sprech = (t, lang) => {
+  const l2 = String(lang || '').slice(0,2).toLowerCase();
+  let s = sayAs(String(t), l2);
+  if(l2 === 'de'){
+    for(const [re, w] of DE_ABBR) s = s.replace(re, w);
+    s = slashWord(s, 'oder').replace(/\s*&\s*/g, ' und ').replace(/(\d)\s*%/g, '$1 Prozent');
+  }
+  return s.replace(/\s*[→–]\s*/g,', ').replace(/\s*[·•]\s*/g,'. ').replace(/⊃/g, T('speech_superset')).replace(/\s+/g,' ').trim();
+};
+// Lines one by one, split at sentence ends: one whole sentence per utterance keeps the voice's melody.
+// Only a sentence longer than ~280 characters is cut, at a comma or semicolon if possible.
+function stuecke(text, lang){
+  const out = [];
+  for(const line of String(text).split(/\n+/))
+    for(let s of sprech(line, lang).replace(/([.!?]) +(?=[A-Z\u00c4\u00d6\u00dc])/g, '$1\u0001').split('\u0001')){
+      s = s.trim();
+      while(s.length > 280){
+        let i = Math.max(s.lastIndexOf(', ', 280), s.lastIndexOf('; ', 280));
+        if(i < 80) i = s.lastIndexOf(' ', 280);
+        if(i < 1) i = 280;
+        out.push(s.slice(0, i + 1).trim()); s = s.slice(i + 1).trim();
+      }
+      if(s) out.push(s);
+    }
   return out;
 }
 // Browser voices: the viewer's pick per language (localStorage, this device only), else the best by rank.
@@ -652,6 +716,9 @@ const LSV = LS + '-stimme';
 let voicePick = {}; try{ voicePick = JSON.parse(localStorage.getItem(LSV) || '{}') || {}; }catch(e){ voicePick = {}; }
 // Effect voices (Bad News, Zarvox ...), the old robotic ones (Fred, Ralph ...) and the Eloquence voices iOS ships for
 // every language (Eddy, Flo, Grandma ...) are hidden; they only show when a language has nothing else.
+const NOVURI = /com\.apple\.(eloquence|speech\.synthesis\.voice)\./i;
+const isNovelty = v => NOVELTY.test(v.name || '') || (NOVURI.test(v.voiceURI || '') && !/premium|enhanced/i.test(v.voiceURI || ''));
+const goodVoice = v => /premium|enhanced|erweitert|verbessert|natural|neural/i.test((v.voiceURI || '') + ' ' + (v.name || ''));
 const NOVELTY = /\b(albert|bad news|bahh|bells|boing|bubbles|cellos|good news|jester|organ|superstar|trinoids|whisper|wobble|zarvox|fred|junior|kathy|ralph|eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley)\b/i;
 function voiceRank(v, lang){
   const id = (v.voiceURI || '') + ' ' + (v.name || '');
@@ -659,7 +726,7 @@ function voiceRank(v, lang){
   if(/premium/i.test(id)) r += 4;
   else if(/enhanced|erweitert|verbessert|natural|neural/i.test(id)) r += 3;
   if(/compact/i.test(id)) r -= 1;
-  if(NOVELTY.test(v.name || '')) r -= 10;
+  if(isNovelty(v)) r -= 10;
   if((v.lang || '').replace('_','-').toLowerCase() === lang.toLowerCase()) r += 1;
   return r;
 }
@@ -667,7 +734,7 @@ function voicesFor(lang){
   const l2 = lang.slice(0,2).toLowerCase();
   let vs = []; try{ vs = speechSynthesis.getVoices() || []; }catch(e){}
   const mine = vs.filter(v=>(v.lang || '').replace('_','-').toLowerCase().slice(0,2) === l2);
-  const plain = mine.filter(v=>!NOVELTY.test(v.name || ''));
+  const plain = mine.filter(v=>!isNovelty(v));
   return (plain.length ? plain : mine)
            .map((v,i)=>[v,i]).sort((a,b)=>voiceRank(b[0],lang)-voiceRank(a[0],lang) || a[1]-b[1]).map(x=>x[0]);
 }
@@ -687,7 +754,10 @@ function renderVoices(){
     const opts = vs.map(v=>`<option value="${esc(v.voiceURI)}"${voicePick[l]===v.voiceURI ? ' selected' : ''}>${esc(v.name)} (${esc(v.lang)})</option>`).join('');
     return `<div class="vrow"><label for="voice-${esc(l)}">${T('voice_for', {lang: esc(l.toUpperCase())})}</label><select id="voice-${esc(l)}" data-vlang="${esc(l)}"><option value="">${T('voice_auto', {name: esc(auto ? auto.name : '')})}</option>${opts}</select><button type="button" class="chip" data-vtry="${esc(l)}">${T('voice_try')}</button></div>`;
   }).join('');
-  if($('voicelist').innerHTML !== rows) $('voicelist').innerHTML = rows;
+  // a hint when the voice chosen automatically is a basic one: better voices are a free download in the iOS settings
+  const basic = rows && langs.some(l=>{ const v = voiceFor(TTS[l] || l, true); return v && !goodVoice(v); });
+  const html = rows + (basic ? `<p class="vhint">${T('voice_hint')}</p>` : '');
+  if($('voicelist').innerHTML !== html) $('voicelist').innerHTML = html;
   box.hidden = !rows;
 }
 $('voicelist').addEventListener('change', e=>{
@@ -698,6 +768,8 @@ $('voicelist').addEventListener('change', e=>{
 $('voicelist').addEventListener('click', e=>{
   const b = e.target.closest('[data-vtry]'); if(!b) return;
   const l = b.dataset.vtry; stopReading();
+  // the viewer switched speech off for this artifact: no browser voice either
+  if(ttsOff){ $('aistate').textContent = T('tts_off'); return; }
   say([[VSAMPLE[l] || VSAMPLE.en, TTS[l] || l]]);
 });
 if(window.speechSynthesis){
@@ -710,7 +782,7 @@ function say(parts){
   return new Promise(res=>{
     try{
       const segs = [];
-      for(const [text, lang] of parts) for(const s of stuecke(text)) segs.push([s, lang]);
+      for(const [text, lang] of parts) for(const s of stuecke(text, lang)) segs.push([s, lang]);
       if(!segs.length) return res();
       let left = segs.length, done = false;
       const tm = setTimeout(()=>fin(), 4000 + segs.reduce((n,[s])=>n+s.length, 0)*110);
@@ -742,7 +814,7 @@ function hoerUI(msg){
   $('hoerhalt').setAttribute('aria-pressed', String(hoer.paused));
   if(msg!=null) $('hoerstate').textContent = msg;
 }
-const antwortTeile = c => [[c.a, cardLang(c, c.a)]];
+const antwortTeile = c => [[c.a, ansLang(c)]];
 function beep(freqs){
   try{
     const ac = hoer.ac; if(!ac) return Promise.resolve();
@@ -795,7 +867,7 @@ async function hoerCard(){
   // After "Weiter" (continue) with the card already revealed: start with the answer right away
   if(!ui.revealed){
     hoerUI(T('hoer_q'));
-    await say([[c.q, cardLang(c, c.q)]]); if(!alive()) return;
+    await say([[c.q, cardLang(c)]]); if(!alive()) return;
     const sek = hoer.pause;
     hoerUI(T('hoer_think', {n: sek}));
     await wait(sek*1000); if(!alive()) return;
@@ -826,6 +898,8 @@ async function hoerCard(){
 }
 function hoerStart(){
   stopReading();
+  // the viewer switched speech off for this artifact: listening mode stays off too
+  if(ttsOff){ hoerUI(T('tts_off')); return; }
   hoer.on = true; hoer.paused = false; hoer.micOff = false;
   // Sound and speech must be unlocked inside the tap event (iOS)
   try{ hoer.ac = hoer.ac || new (window.AudioContext||window.webkitAudioContext)(); hoer.ac.resume(); }catch(e){}
@@ -1140,7 +1214,7 @@ renderChips(); next();
   const cl = window.claude;
   if(!cl || !cl.use){ $('sync').textContent = T('sync_local'); return; }
   cl.use('sample').then(s=>{ sample = s; if(s && !ui.revealed) addCheck(); }).catch(()=>{});
-  cl.use('tts').then(t=>{ ttsC = t; }).catch(()=>{});
+  cl.use('tts').then(t=>{ ttsC = t; paintSpeak(); }).catch(()=>{});
   try{
     db = await cl.use('db');
     if(!db){ $('sync').textContent = T('sync_local'); return; }
