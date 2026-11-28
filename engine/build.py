@@ -19,6 +19,7 @@ sys.path.insert(0, str(HERE.parent))
 from engine import validate as v  # noqa: E402
 from engine import coverage as cov_mod  # noqa: E402
 from engine import notes as notes_mod  # noqa: E402
+from engine import suggest_lang  # noqa: E402
 
 TEMPLATE = HERE / "template" / "index.html"
 MATH_SNIPPET = HERE / "template" / "math.html"
@@ -91,6 +92,14 @@ def check_exam(exam):
     if tts is not None and (not isinstance(tts, dict)
                             or not all(isinstance(k, str) and isinstance(val, str) for k, val in tts.items())):
         errors.append('exam.tts: must be an object mapping language code to BCP-47 tag, e.g. {"de": "de-DE"}')
+    say_as = exam.get("say_as")   # read-aloud rewrites per language, e.g. {"de": {"IAM": "I A M"}}; the screen keeps the text
+    if say_as is not None and (not isinstance(say_as, dict) or not all(
+            isinstance(k, str) and isinstance(m, dict) and all(isinstance(w, str) and w and isinstance(s, str) for w, s in m.items())
+            for k, m in say_as.items())):
+        errors.append('exam.say_as: must map a language code to {written: spoken}, e.g. {"de": {"IAM": "I A M"}}')
+    native = exam.get("say_native")   # acronyms that keep the German voice instead of the English one
+    if native is not None and (not isinstance(native, list) or not all(isinstance(w, str) and w for w in native)):
+        errors.append('exam.say_native: must be a list of acronyms, e.g. ["VPN", "KI"]')
     if "math" in exam and exam["math"] not in notes_mod.MATH_MODES:
         errors.append(f'exam.math: must be one of {", ".join(map(repr, notes_mod.MATH_MODES))} or absent (got {exam["math"]!r})')
     return errors
@@ -271,6 +280,10 @@ def main():
                                        + [f"without origin {no_origin}"]))
     for line in cov_mod.summary_lines(report):
         say(line)
+    speech = suggest_lang.hints(cards, exam.get("languages"))
+    if speech:
+        say(f"   note: {len(speech)} card(s) may be read in the wrong language (question and solution disagree);"
+            f" list: python3 engine/suggest_lang.py {ex}")
     if a.check:
         say("4. --check: done, nothing written")
         return

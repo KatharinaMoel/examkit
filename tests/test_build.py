@@ -490,3 +490,39 @@ def test_hypothesis_card_fails_build(tmp_path):
     assert r.returncode == 1
     assert "is hypothesis-tier (podcasts) and cannot back a card" in r.stderr
     assert outputs(ex) == []
+
+
+def _bilingual(ex, **card0):
+    edit_exam(ex, lambda e: e.update(languages=["de", "en"]))
+    edit_cards(ex, lambda cs: cs[0].update(q="Welche Strategie ist gemeint, wenn nichts umgebaut wird?",
+                                           a="Rehost, lift and shift.", **card0))
+
+
+def test_build_notes_cards_read_in_the_wrong_language(tmp_path):
+    """A German question over an English-only solution: a note (not an error) pointing to suggest_lang.py."""
+    ex = copy_example(tmp_path)
+    _bilingual(ex)
+    r = build(ex, "--check")
+    assert r.returncode == 0, r.stderr
+    assert "1 card(s) may be read in the wrong language" in r.stderr and "suggest_lang.py" in r.stderr, r.stderr
+    sug = subprocess.run([sys.executable, str(BUILD_PY.parent / "suggest_lang.py"), str(ex)], capture_output=True, text=True)
+    assert sug.returncode == 0 and sug.stdout.startswith(json.loads((ex / "cards" / "basics.json").read_text())[0]["id"] + "\ta_lang: en"), sug
+    assert "nothing is written" in sug.stderr
+
+
+def test_build_is_quiet_once_a_lang_is_set_or_the_exam_has_one_language(tmp_path):
+    ex = copy_example(tmp_path)
+    _bilingual(ex, a_lang="en")
+    assert "wrong language" not in build(ex, "--check").stderr
+    ex2 = copy_example(tmp_path / "two")
+    edit_cards(ex2, lambda cs: cs[0].update(q="Welche Strategie?", a="Rehost."))   # exam allows only "en"
+    assert "wrong language" not in build(ex2, "--check").stderr
+
+
+def test_say_as_must_map_language_to_words(tmp_path):
+    ex = copy_example(tmp_path)
+    edit_exam(ex, lambda e: e.update(say_as={"en": ["IAM"]}))
+    r = build(ex, "--check")
+    assert r.returncode == 1 and "exam.say_as" in r.stderr, r.stderr
+    edit_exam(ex, lambda e: e.update(say_as={"en": {"IAM": "I A M"}}))
+    assert build(ex, "--check").returncode == 0

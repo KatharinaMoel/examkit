@@ -254,8 +254,9 @@ def validate(cards, exam, coverage, notes_dir, sources_dir) -> list[str]:
         ctx_src = c.get("ctx_src")
         if not isinstance(ctx_src, str) or ctx_src not in CTX_SRC:
             errors.append(f"{label}: ctx_src '{ctx_src}' not in {sorted(CTX_SRC)}")
-        if "lang" in c and (not isinstance(c["lang"], str) or c["lang"] not in langs):
-            errors.append(f"{label}: lang '{c['lang']}' not in exam.languages {sorted(langs)}")
+        for f in ("lang", "a_lang"):   # a_lang: language of the solution when it differs from the card's
+            if f in c and (not isinstance(c[f], str) or c[f] not in langs):
+                errors.append(f"{label}: {f} '{c[f]}' not in exam.languages {sorted(langs)}")
         if "key" in c and c["key"] not in ("", None, []) and not _is_str_list(c["key"]):
             errors.append(f"{label}: key must be a list of strings")
         for f in ("unsure", "conflict", "memo"):
