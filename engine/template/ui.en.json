@@ -161,5 +161,15 @@
   "origin_aria": "Origin",
   "origin_all": "Any origin",
   "origin_none": "no origin",
-  "origin_reset": ", origin \"{name}\""
+  "origin_reset": ", origin \"{name}\"",
+  "speak_answer": "Read solution aloud",
+  "speak_stop": "Stop reading",
+  "tts_off": "The Claude voice is switched off for this artifact (artifact permissions).",
+  "tts_fallback": "Claude voice not available right now – reading with the device voice.",
+  "voice": "Reading voice",
+  "voice_for": "{lang}",
+  "voice_auto": "Automatic ({name})",
+  "voice_try": "Try",
+  "voice_sample_de": "Hallo, so klinge ich beim Vorlesen deiner Karten.",
+  "voice_sample_en": "Hello, this is how I sound when reading your cards."
 }

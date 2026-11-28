@@ -54,6 +54,10 @@ h1{font-size:19px;margin:0;letter-spacing:.01em;text-wrap:balance}
 .hoerstate{font-family:var(--mono);font-size:12.5px;color:var(--accent)}
 .hoerstate:empty{display:none}
 .chip small{font-family:var(--mono);font-size:11px;opacity:.75;margin-left:4px}
+details.voices summary{cursor:pointer;font-size:14px;color:var(--muted)}
+.vrow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px}
+.vrow label{flex:none;font-size:14px}
+.vrow select{flex:1 1 12em;min-width:0;max-width:100%;font:inherit;font-size:16px;min-height:36px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
 /* The card: ruled like an index card */
 .card{background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:0 1px 0 var(--line);overflow:hidden}
 .card-head{display:flex;justify-content:space-between;gap:8px;padding:10px 14px;border-bottom:2px solid var(--bad-soft);font-family:var(--mono);font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
@@ -214,6 +218,7 @@ details.cov .covnotes button{font:inherit;font-size:13px;border:1px solid var(--
       <button class="chip" id="hoervoice" type="button" aria-pressed="false" data-ui="listen_voice"></button>
       <button class="chip" id="hoerpause" type="button" data-ui="think_pause"></button>
     </div>
+    <details class="voices" id="voices" hidden><summary data-ui="voice"></summary><div id="voicelist"></div></details>
     <div class="hoerstate" id="hoerstate" aria-live="polite"></div>
   </header>
 
@@ -508,7 +513,7 @@ function render(){
       <textarea id="ans" data-cid="${esc(c.id)}" placeholder="${esc(T('answer_placeholder'))}"></textarea>
       <div class="row"><button class="btn" id="flip">${T('flip')}</button>
       ${sample && !aiOff ? `<button class="btn primary" id="check">${T('check')}</button>`:''}</div>
-      <div class="row"><button class="btn" id="speak" type="button">${T('speak')}</button><button class="btn" id="skip" type="button">${T('later')}</button></div></div>
+      <div class="row"><button class="btn" id="speak" type="button" data-speak="q:${esc(c.id)}">${T('speak')}</button><button class="btn" id="skip" type="button">${T('later')}</button></div></div>
       ${prevBlock(c)}${reportBlock(c)}`;
   } else {
     const v = ui.verdict;
@@ -519,6 +524,7 @@ function render(){
       else html += `<div class="verdict ${v.urteil}"><b>${esc(T(`verdict_${v.urteil}`))}</b>${v.fehlt? ' · '+esc(v.fehlt):''}</div>`;
     }
     html += `<div class="solution">${solutionHTML(c)}</div>
+      <div class="row"><button class="btn" type="button" data-speak="a:${esc(c.id)}">${T('speak_answer')}</button></div>
       <div class="grade">
         <button class="btn g-bad ${v&&v.urteil==='falsch'?'sug':''}" data-g="0">${T('grade_0')}</button>
         <button class="btn g-mid ${v&&v.urteil==='teilweise'?'sug':''}" data-g="1">${T('grade_1')}</button>
@@ -535,12 +541,14 @@ function render(){
   if(!ui.revealed){
     $('flip').onclick = ()=>{ ui.revealed=true; render(); };
     $('skip').onclick = ()=>later(c);
-    $('speak').onclick = ()=>speak(c.q, cardLang(c, c.q));
+    $('speak').onclick = ()=>speakBtn('q:'+c.id, c.q, cardLang(c, c.q));
     const ch=$('check'); if(ch) ch.onclick = ()=>check(c, $('ans').value.trim());
   } else {
     s.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>grade(c, +b.dataset.g));
     s.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>tag(c, b.dataset.u));
+    s.querySelector('[data-speak]').onclick = ()=>speakBtn('a:'+c.id, c.a, cardLang(c, c.a));
   }
+  paintSpeak();
 }
 
 // The inside of a solution box: answer, notes, context, memo, source. Shared by the card back, the history and "last graded".
@@ -570,9 +578,53 @@ document.addEventListener('click', e=>{
 
 function remember(id){ ui.last.push(id); if(ui.last.length>3) ui.last.shift(); }
 
-function speak(text, lang){
-  if(!window.speechSynthesis){ $('aistate').textContent = T('tts_unsupported'); return; }
-  say([[text, lang || T('tts_lang')]]);
+// Read-aloud buttons (question, solution): the Claude voice where the viewer offers it (tts capability, e.g. desktop
+// Chrome; null in Safari and the mobile apps), else the browser's voice. A second press on the same button stops.
+// `reading` is the key of the button currently reading ('q:<id>' or 'a:<id>'), or null.
+let ttsC = null, ttsOff = false, reading = null, readTok = 0;
+function paintSpeak(){
+  document.querySelectorAll('[data-speak]').forEach(b=>{
+    const k = b.dataset.speak, on = reading===k;
+    b.textContent = on ? T('speak_stop') : k[0]==='q' ? T('speak') : T('speak_answer');
+    b.setAttribute('aria-pressed', String(on));
+  });
+}
+function setReading(k){ reading = k; paintSpeak(); }
+// keepClaude: a new speak() replaces the Claude reading by itself, so only the browser voice needs cancelling
+function stopReading(keepClaude){
+  readTok++; setReading(null);
+  if(ttsC && !keepClaude) ttsC.stop().catch(()=>{});
+  try{ if(window.speechSynthesis) speechSynthesis.cancel(); }catch(e){}
+}
+function speakBtn(key, text, lang){ if(reading===key) stopReading(); else speak(text, lang, key); }
+// Paragraphs for the Claude voice: the sentence pieces of stuecke() joined again into lines of at most ~1800 characters
+function ttsLines(text){
+  const out = [];
+  for(const s of stuecke(text)){
+    const i = out.length - 1;
+    if(i >= 0 && (out[i] + ' ' + s).length <= 1800) out[i] += ' ' + s; else out.push(s.slice(0, 2000));
+  }
+  return out.slice(0, 100);
+}
+async function speak(text, lang, key){
+  lang = lang || T('tts_lang');
+  stopReading(true); const my = readTok; setReading(key || null);
+  const done = ()=>{ if(readTok===my) setReading(null); };
+  if(ttsOff){ $('aistate').textContent = T('tts_off'); return done(); }
+  if(ttsC){
+    try{ await ttsC.speak(ttsLines(text).map(t=>({text: t})), {language: lang.slice(0,2)}); return done(); }
+    catch(e){
+      const code = e && e.code;
+      // The viewer switched the Claude voice off: respect that, never read the text in another voice.
+      if(code==='not_granted'){ ttsOff = true; $('aistate').textContent = T('tts_off'); return done(); }
+      if(code==='stopped' || code==='no_gesture' || code==='busy' || readTok!==my) return done();
+      if(code==='unavailable') ttsC = null;
+      $('aistate').textContent = T('tts_fallback');
+    }
+  }
+  if(!window.speechSynthesis){ $('aistate').textContent = T('tts_unsupported'); return done(); }
+  await say([[text, lang]]);
+  done();
 }
 
 // Read aloud: sentence by sentence (long single utterances break off in some browsers), voice per language.
@@ -594,10 +646,60 @@ function stuecke(text){
   }
   return out;
 }
-function voiceFor(lang){
-  const vs = speechSynthesis.getVoices().map(v=>({v, l:(v.lang||'').replace('_','-')}));
-  const hit = vs.find(o=>o.l===lang) || vs.find(o=>o.l.slice(0,2)===lang.slice(0,2));
-  return hit ? hit.v : null;
+// Browser voices: the viewer's pick per language (localStorage, this device only), else the best by rank.
+// iOS ships compact voices by default; "Enhanced" and "Premium" voices are free downloads in the iOS settings.
+const LSV = LS + '-stimme';
+let voicePick = {}; try{ voicePick = JSON.parse(localStorage.getItem(LSV) || '{}') || {}; }catch(e){ voicePick = {}; }
+const NOVELTY = /\b(albert|bad news|bahh|bells|boing|bubbles|cellos|good news|jester|organ|superstar|trinoids|whisper|wobble|zarvox|eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley)\b/i;
+function voiceRank(v, lang){
+  const id = (v.voiceURI || '') + ' ' + (v.name || '');
+  let r = 0;
+  if(/premium/i.test(id)) r += 4;
+  else if(/enhanced|erweitert|verbessert|natural|neural/i.test(id)) r += 3;
+  if(/compact/i.test(id)) r -= 1;
+  if(NOVELTY.test(v.name || '')) r -= 10;
+  if((v.lang || '').replace('_','-').toLowerCase() === lang.toLowerCase()) r += 1;
+  return r;
+}
+function voicesFor(lang){
+  const l2 = lang.slice(0,2).toLowerCase();
+  let vs = []; try{ vs = speechSynthesis.getVoices() || []; }catch(e){}
+  return vs.filter(v=>(v.lang || '').replace('_','-').toLowerCase().slice(0,2) === l2)
+           .map((v,i)=>[v,i]).sort((a,b)=>voiceRank(b[0],lang)-voiceRank(a[0],lang) || a[1]-b[1]).map(x=>x[0]);
+}
+function voiceFor(lang, auto){
+  const vs = voicesFor(lang), pick = !auto && voicePick[lang.slice(0,2).toLowerCase()];
+  return (pick && vs.find(v=>v.voiceURI===pick)) || vs[0] || null;
+}
+// The chooser under the listening chips: one row per card language that has voices on this device
+const VSAMPLE = {de: T('voice_sample_de'), en: T('voice_sample_en')};
+function renderVoices(){
+  const box = $('voices');
+  if(!window.speechSynthesis){ box.hidden = true; return; }
+  const langs = [...new Set((CONFIG.languages || ['de','en']).map(l=>String(l).slice(0,2).toLowerCase()))];
+  const rows = langs.map(l=>{
+    const tag = TTS[l] || l, vs = voicesFor(tag); if(!vs.length) return '';
+    const auto = voiceFor(tag, true);
+    const opts = vs.map(v=>`<option value="${esc(v.voiceURI)}"${voicePick[l]===v.voiceURI ? ' selected' : ''}>${esc(v.name)} (${esc(v.lang)})</option>`).join('');
+    return `<div class="vrow"><label for="voice-${esc(l)}">${T('voice_for', {lang: esc(l.toUpperCase())})}</label><select id="voice-${esc(l)}" data-vlang="${esc(l)}"><option value="">${T('voice_auto', {name: esc(auto ? auto.name : '')})}</option>${opts}</select><button type="button" class="chip" data-vtry="${esc(l)}">${T('voice_try')}</button></div>`;
+  }).join('');
+  if($('voicelist').innerHTML !== rows) $('voicelist').innerHTML = rows;
+  box.hidden = !rows;
+}
+$('voicelist').addEventListener('change', e=>{
+  const sel = e.target.closest('[data-vlang]'); if(!sel) return;
+  if(sel.value) voicePick[sel.dataset.vlang] = sel.value; else delete voicePick[sel.dataset.vlang];
+  try{ localStorage.setItem(LSV, JSON.stringify(voicePick)); }catch(e){}
+});
+$('voicelist').addEventListener('click', e=>{
+  const b = e.target.closest('[data-vtry]'); if(!b) return;
+  const l = b.dataset.vtry; stopReading();
+  say([[VSAMPLE[l] || VSAMPLE.en, TTS[l] || l]]);
+});
+if(window.speechSynthesis){
+  try{ speechSynthesis.addEventListener('voiceschanged', renderVoices); }catch(e){}
+  $('voices').addEventListener('toggle', renderVoices);
+  setTimeout(renderVoices, 0);
 }
 const wait = ms => new Promise(r=>setTimeout(r, ms));
 function say(parts){
@@ -719,6 +821,7 @@ async function hoerCard(){
   grade(c, g);
 }
 function hoerStart(){
+  stopReading();
   hoer.on = true; hoer.paused = false; hoer.micOff = false;
   // Sound and speech must be unlocked inside the tap event (iOS)
   try{ hoer.ac = hoer.ac || new (window.AudioContext||window.webkitAudioContext)(); hoer.ac.resume(); }catch(e){}
@@ -1033,6 +1136,7 @@ renderChips(); next();
   const cl = window.claude;
   if(!cl || !cl.use){ $('sync').textContent = T('sync_local'); return; }
   cl.use('sample').then(s=>{ sample = s; if(s && !ui.revealed) addCheck(); }).catch(()=>{});
+  cl.use('tts').then(t=>{ ttsC = t; }).catch(()=>{});
   try{
     db = await cl.use('db');
     if(!db){ $('sync').textContent = T('sync_local'); return; }

@@ -161,5 +161,15 @@
   "origin_aria": "Herkunft",
   "origin_all": "Jede Herkunft",
   "origin_none": "ohne Herkunft",
-  "origin_reset": ", Herkunft „{name}“"
+  "origin_reset": ", Herkunft „{name}“",
+  "speak_answer": "Lösung vorlesen",
+  "speak_stop": "Vorlesen stoppen",
+  "tts_off": "Die Claude-Stimme ist für dieses Artefakt ausgeschaltet (Berechtigungen des Artefakts).",
+  "tts_fallback": "Claude-Stimme gerade nicht verfügbar – ich lese mit der Gerätestimme.",
+  "voice": "Vorlesestimme",
+  "voice_for": "{lang}",
+  "voice_auto": "Automatisch ({name})",
+  "voice_try": "Probe",
+  "voice_sample_de": "Hallo, so klinge ich beim Vorlesen deiner Karten.",
+  "voice_sample_en": "Hello, this is how I sound when reading your cards."
 }
