@@ -140,6 +140,7 @@
   "plan_item_done": "done",
   "plan_act_weak": "Cards: mistakes only",
   "plan_act_p1": "Cards: Prio 1 · box \"new\"",
+  "plan_dl_failed": "download failed",
   "cov_title": "Coverage",
   "cov_search": "Search objective, service or concept …",
   "cov_gaps": "Gaps only",

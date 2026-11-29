@@ -452,3 +452,31 @@ def test_next_card_offers_the_last_graded_answer(tmp_path, built):
     assert got["prevq"] == got["firstq"] and got["answer"] in {c["a"] for c in cards}, got
     assert "Partly" in got["summary"] or "Teilweise" in got["summary"], got
     assert got["repcard"] == got["cur"], got
+
+
+def test_plan_download_link_saves_file_through_downloads_capability(tmp_path, built):
+    """A plan link with "dl": true becomes a button; the file is fetched and offered via the downloads capability."""
+    html, _ = built
+    plan = {"stand": "", "links_alle": None, "tage": [{"tag": "Day", "hinweis": "", "items": [
+        {"id": "pdfs", "was": "Print", "links": [{"t": "Open", "u": "https://example.org/x"},
+                                                 {"t": "Notes PDF", "u": "print/07-notes.pdf", "dl": True}]}]}]}
+    empty = '<script id="plan" type="application/json">{"stand": "", "links_alle": null, "tage": []}</script>'
+    assert html.count(empty) == 1
+    html = html.replace(empty, '<script id="plan" type="application/json">' + json.dumps(plan) + '</script>')
+    planted = """<script>
+    window.__saved = []; window.__fetched = [];
+    window.fetch = async u => { __fetched.push(u); return {ok: true, blob: async () => new Blob(['%PDF'])}; };
+    window.claude = {use: async n => n === 'downloads' ? {save: async r => { __saved.push([r.filename, r.data instanceof Blob]); return {status: 'saved'}; }} : null};
+    setTimeout(() => document.querySelector('[data-pdl]').click(), 50);
+    </script>"""
+    js = """
+    d.dataset.buttons = document.querySelectorAll('#plan-out [data-pdl]').length;
+    d.dataset.anchors = document.querySelectorAll('#plan-out .plinks a').length;
+    d.dataset.saved = JSON.stringify(window.__saved);
+    d.dataset.fetched = JSON.stringify(window.__fetched);
+    """
+    got = smoke(tmp_path, html, extra_js=js, planted=planted)
+    assert json.loads(got["errors"]) == []
+    assert got["buttons"] == "1" and got["anchors"] == "1"
+    assert json.loads(got["fetched"]) == ["print/07-notes.pdf"]
+    assert json.loads(got["saved"]) == [["07-notes.pdf", True]]

@@ -1178,9 +1178,22 @@ function renderPlan(){
     PLAN.tage.map(t=>`<section class="pday"><h2>${esc(t.tag)}</h2><span class="ph">${esc(t.hinweis)}</span>${t.items.map(i=>`
       <div class="pitem${planDone[i.id]?' done':''}"><input type="checkbox" data-pid="${i.id}" ${planDone[i.id]?'checked':''} aria-label="${esc(T('plan_item_done'))}">
       <div><div class="pwas">${esc(i.was)}</div><div class="pmeta">${esc([i.wie,i.dauer].filter(Boolean).join(' · '))}</div>
-      <div class="plinks">${(i.links||[]).map(l=>`<a href="${esc(l.u)}" target="_blank" rel="noopener">${esc(l.t)} ↗</a>`).join('')}${i.act?`<button type="button" data-pact="${i.id}">${i.act.weak ? T('plan_act_weak') : T('plan_act_p1')}</button>`:''}</div></div></div>`).join('')}</section>`).join('');
+      <div class="plinks">${(i.links||[]).map((l,k)=>l.dl ? `<button type="button" data-pdl="${i.id}:${k}">⬇ ${esc(l.t)}</button>` : `<a href="${esc(l.u)}" target="_blank" rel="noopener">${esc(l.t)} ↗</a>`).join('')}${i.act?`<button type="button" data-pact="${i.id}">${i.act.weak ? T('plan_act_weak') : T('plan_act_p1')}</button>`:''}</div></div></div>`).join('')}</section>`).join('');
   out.querySelectorAll('[data-pid]').forEach(b=>b.onchange=()=>{ planDone[b.dataset.pid] = b.checked; savePlan(); renderPlan(); });
+  out.querySelectorAll('[data-pdl]').forEach(b=>b.onclick=()=>{ const [pid,k] = b.dataset.pdl.split(':'); planDownload(all.find(i=>i.id===pid).links[+k], b); });
   out.querySelectorAll('[data-pact]').forEach(b=>b.onclick=()=>{ const it = all.find(i=>i.id===b.dataset.pact); planAct(it.act); });
+}
+// A plan link with "dl": true is a file published next to the page (e.g. the print pack); the downloads
+// capability offers it to the viewer (inside claude.ai a page may not download by itself), else a plain link.
+async function planDownload(l, b){
+  const name = l.u.split('/').pop();
+  const cl = window.claude; let downloads = null;
+  if(cl && cl.use){ try{ downloads = await cl.use('downloads'); }catch(e){ downloads = null; } }
+  if(!downloads){ const a = document.createElement('a'); a.href = l.u; a.download = name; document.body.appendChild(a); a.click(); a.remove(); return; }
+  try{
+    const r = await fetch(l.u); if(!r.ok) throw new Error(String(r.status));
+    await downloads.save({filename: name, data: await r.blob()});
+  }catch(e){ if(!(e && e.code==='declined')) b.textContent = '⬇ ' + l.t + ' · ' + T('plan_dl_failed'); }
 }
 function savePlan(){ try{ localStorage.setItem(LSP, JSON.stringify(planDone)); }catch(e){} if(planRef) planRef.set({done: planDone}).catch(()=>{}); }
 function planAct(a){
