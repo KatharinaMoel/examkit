@@ -141,6 +141,7 @@
   "plan_act_weak": "Karten: Nur Fehler",
   "plan_act_p1": "Karten: Prio 1 · Fach „neu“",
   "plan_dl_failed": "Download fehlgeschlagen",
+  "plan_dl_wait": "kurz warten, dann erneut tippen",
   "cov_title": "Abdeckung",
   "cov_search": "Lernziel, Dienst oder Konzept suchen …",
   "cov_gaps": "Nur Lücken",

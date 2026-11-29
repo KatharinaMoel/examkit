@@ -1193,7 +1193,13 @@ async function planDownload(l, b){
   try{
     const r = await fetch(l.u); if(!r.ok) throw new Error(String(r.status));
     await downloads.save({filename: name, data: await r.blob()});
-  }catch(e){ if(!(e && e.code==='declined')) b.textContent = '⬇ ' + l.t + ' · ' + T('plan_dl_failed'); }
+    b.textContent = '⬇ ' + l.t;
+  }catch(e){
+    // rate_limited: a prompt is still open or several saves came quickly; say so, the next tap can work
+    const code = e && e.code ? e.code : (e && e.message) || 'error';
+    if(code==='declined') return;
+    b.textContent = '⬇ ' + l.t + ' · ' + (code==='rate_limited' ? T('plan_dl_wait') : T('plan_dl_failed') + ' (' + code + ')');
+  }
 }
 function savePlan(){ try{ localStorage.setItem(LSP, JSON.stringify(planDone)); }catch(e){} if(planRef) planRef.set({done: planDone}).catch(()=>{}); }
 function planAct(a){
