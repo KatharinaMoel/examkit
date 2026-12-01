@@ -29,7 +29,8 @@
   "pause": "Pause",
   "resume": "Weiter",
   "listen_voice": "Antwort per Sprache",
-  "think_pause": "Denkpause {n} s",
+  "think_pause": "Denkpause",
+  "seconds": "{n} s",
   "foot_repeat": "Wiederholung nach Kartenzahl: „Falsch“ kommt nach etwa 20 Karten wieder, „Teilweise“ nach 50, „fast“ nach 100, „sitzt“ nach 250. Neue Karte gleich gewusst: direkt „fast“. Solange es neue Karten gibt, kommen je zwei neue, dann eine Wiederholung. „Später“ schiebt eine Karte um 30 Karten nach hinten.",
   "foot_box": "Fach antippen (neu, wackelt, fast, sitzt): alle Karten dieses Fachs einmal der Reihe nach durchgehen, wichtigste zuerst. Nochmal antippen beendet.",
   "foot_dictate": "Antwort diktieren: ins Feld tippen, dann das Mikrofon der iPhone-Tastatur. „Prüfen lassen“ bewertet nur gegen die Musterlösung aus deinen Notizen.",
@@ -182,5 +183,9 @@
   "tour_done": "Fertig",
   "tour_close": "Rundgang schließen",
   "tour_step": "{n} / {m}",
-  "tour_claude_only": "Nur in claude.ai"
+  "tour_claude_only": "Nur in claude.ai",
+  "theme_auto": "Auto",
+  "theme_light": "Hell",
+  "theme_dark": "Dunkel",
+  "aria_theme": "Farbschema"
 }

@@ -44,7 +44,7 @@ TOUR_STEP_KEYS = {"selector", "tab", "before", "title", "text", "needs_claude"}
 # Tour hook in the page script (empty without a tour): turns a revealed card back to its question side,
 # so tour steps on the question side still find their targets after a step revealed the answer.
 TOUR_HOOK = "\nwindow.examkitFront = ()=>{ if(ui.cur && ui.revealed){ ui.revealed = false; ui.verdict = null; render(); } };"
-PLACEHOLDERS = ("TITLE", "CONFIG", "CARDS", "PLAN", "BUILD", "COVERAGE", "NOTES", "UI", "MATH", "ORIGIN", "TOUR",
+PLACEHOLDERS = ("TITLE", "CONFIG", "CARDS", "PLAN", "BUILD", "COVERAGE", "NOTES", "UI", "MATH", "ORIGIN", "TOUR", "THEME_KEY",
                 "TOUR_HOOK", *ORIGIN_HOOKS)
 PLACEHOLDER_RE = re.compile(r"/\*(" + "|".join(PLACEHOLDERS) + r")\*/")
 
@@ -349,7 +349,7 @@ def main():
         "CONFIG": jdump(exam), "CARDS": jdump(cards), "PLAN": jdump(plan),
         "BUILD": jdump(manifest),
         "COVERAGE": jdump(report), "NOTES": jdump(notes), "UI": jdump(page_ui(ui, exam)), "MATH": math_block(exam),
-        "TOUR": tour_block(exam), "TOUR_HOOK": TOUR_HOOK if exam.get("tour") else "",
+        "TOUR": tour_block(exam), "THEME_KEY": jdump(exam["storage_key"]), "TOUR_HOOK": TOUR_HOOK if exam.get("tour") else "",
         **origin_values(exam)})
 
     out = ex / "build"

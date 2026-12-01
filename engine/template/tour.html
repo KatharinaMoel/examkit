@@ -1,15 +1,19 @@
 <style>
 /* Guided tour (exam.json "tour"): a ring around the target, a pop-up next to it, a start button in the title row */
 .tour-btn{font:inherit;font-size:13.5px;border:1px solid var(--accent);border-radius:999px;padding:4px 12px;color:var(--accent);background:var(--card);cursor:pointer}
-.tour-ring{position:fixed;z-index:50;pointer-events:none;border-radius:10px;outline:2px solid var(--accent);outline-offset:2px;box-shadow:0 0 0 9999px rgba(8,12,20,.45)}
-.tour-pop{position:fixed;z-index:51;box-sizing:border-box;width:min(340px,calc(100vw - 32px));background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:14px 16px;box-shadow:0 8px 28px rgba(0,0,0,.25)}
+.tour-ring{position:fixed;z-index:50;pointer-events:none;border-radius:10px;outline:2px solid var(--accent);outline-offset:2px;box-shadow:0 0 0 6px var(--accent-soft),0 0 0 9999px var(--shade)}
+.tour-pop{position:fixed;z-index:51;box-sizing:border-box;width:min(340px,calc(100vw - 32px));background:var(--pop);color:var(--ink);border:2px solid var(--accent);border-radius:12px;padding:14px 16px;box-shadow:0 8px 28px rgba(0,0,0,.35)}
+/* arrow towards the target: a rotated square on the edge facing it, at the target's centre (--ax) */
+.tour-pop[data-side]::before{content:"";position:absolute;left:var(--ax,24px);width:12px;height:12px;margin-left:-7px;background:var(--pop);border:2px solid var(--accent);transform:rotate(45deg)}
+.tour-pop[data-side=below]::before{top:-8px;border-right:0;border-bottom:0}
+.tour-pop[data-side=above]::before{bottom:-8px;border-left:0;border-top:0}
 .tour-pop:focus{outline:none}
 .tour-pop h2{font-size:16px;margin:0 0 6px}
 .tour-pop p{margin:0;font-size:15px;line-height:1.45}
 .tour-claude{display:inline-block;margin:0 0 8px;font-size:12px;font-weight:700;color:var(--mid);background:var(--mid-soft);border-radius:999px;padding:2px 9px}
 .tour-nav{display:flex;align-items:center;gap:8px;margin-top:12px}
 .tour-nav .tour-n{font-family:var(--mono);font-size:12px;color:var(--muted);margin-right:auto}
-.tour-nav button{font:inherit;font-size:14px;border:1px solid var(--line);border-radius:8px;padding:6px 12px;background:var(--card);color:var(--ink);cursor:pointer;min-height:36px}
+.tour-nav button{font:inherit;font-size:14px;border:1px solid var(--edge);border-radius:8px;padding:6px 12px;background:var(--pop);color:var(--ink);cursor:pointer;min-height:36px}
 .tour-nav button.tour-go{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
 .tour-x{position:absolute;top:6px;right:8px;border:0;background:none;color:var(--muted);font-size:20px;line-height:1;cursor:pointer;padding:6px;min-width:32px;min-height:32px}
 </style>
@@ -42,12 +46,14 @@ window.examkitTour = (function(){
     const r = el.getBoundingClientRect(), vw = document.documentElement.clientWidth, vh = window.innerHeight, pad = 4;
     Object.assign(ring.style, {top: (r.top - pad) + 'px', left: (r.left - pad) + 'px', width: (r.width + 2*pad) + 'px', height: (r.height + 2*pad) + 'px'});
     const ph = pop.offsetHeight, pw = pop.offsetWidth, gap = 12;
-    let top;
-    if(r.bottom + gap + ph <= vh) top = r.bottom + gap;          // below the target
-    else if(r.top - gap - ph >= 0) top = r.top - gap - ph;       // above it
-    else top = Math.max(8, vh - ph - 8);                         // target taller than the screen: pinned to the bottom
+    let top, side;
+    if(r.bottom + gap + ph <= vh){ top = r.bottom + gap; side = 'below'; }         // below the target
+    else if(r.top - gap - ph >= 0){ top = r.top - gap - ph; side = 'above'; }      // above it
+    else { top = Math.max(8, vh - ph - 8); side = ''; }                            // target taller than the screen: pinned, no arrow
     const left = Math.min(Math.max(16, r.left), Math.max(16, vw - pw - 16));
     pop.style.top = top + 'px'; pop.style.left = left + 'px';
+    if(side){ pop.dataset.side = side; pop.style.setProperty('--ax', Math.min(Math.max(18, r.left + r.width/2 - left), pw - 18) + 'px'); }
+    else delete pop.dataset.side;
   }
   function render(){
     const s = STEPS[at], last = at === STEPS.length - 1;

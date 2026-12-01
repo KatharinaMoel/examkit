@@ -112,6 +112,19 @@ A card may then carry `origin` (one of these keys) and `origin_detail` (short fr
 - Without `tour` the page is built exactly as before: `engine/template/tour.html` and the `tour_*` UI
   strings are left out.
 
+## Colour scheme
+
+The title row has a switch Auto | Light | Dark. Auto follows the device (or the theme the claude.ai
+viewer sets on the page); Light and Dark override it. The choice is kept per page and device under
+`<storage_key>-theme` and applied by a small script in `<head>` before the first paint; Mermaid diagrams
+are drawn again in the new colours. Control borders use their own token `--edge`, so chips, buttons and
+fields keep at least 3:1 against the page in both schemes; `tests/test_theme.py` recomputes the WCAG
+contrast of the tokens.
+
+Filters and modes look different on the Cards tab: filters (decks, priority 1 only, mistakes only) are pills
+grouped in `#filters` and show a tick when on; modes (listen mode, answer by voice, thinking pause) sit in
+their own bar `#listenbar` as a play/stop button, a switch (`role="switch"`) and a select (5/10/20 s).
+
 ## Mnemonics
 
 A card may carry `memo`, a short memory aid (an image or a play on the name) shown on the back of the
@@ -149,3 +162,5 @@ Math (2026-10-23): optional MathJax formulas (`exam.json` `math`), protected in 
 Origins (2026-10-23): optional card origin (`exam.json` `origins`, card `origin`/`origin_detail`): badge, filter, counts.
 Demo tour (2026-12-01): public demo `demo/` ("Cloud Basics (Demo)", 21 cards, 3 notes, plan with print-pack download)
 and an optional guided tour (`exam.json` `tour`).
+Contrast and colour scheme (2026-12-01): `--edge` token for controls (WCAG 3:1), darker dark ground, switch Auto/Light/Dark,
+tour pop-up with accent border and arrow.
