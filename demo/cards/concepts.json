@@ -1,0 +1,142 @@
+[
+ {
+  "id": "demo-pay-as-you-go",
+  "deck": "concepts",
+  "q": "Name two reasons why organisations move to the cloud.",
+  "a": "Any two of: pay only for what you use; scale up and down (elasticity); high availability across data centres; reach users worldwide quickly; no hardware to buy up front.",
+  "key": [
+   "pay for what you use",
+   "elasticity",
+   "global reach"
+  ],
+  "src": "note:cloud-basics#Why organisations move to the cloud",
+  "p": 1,
+  "ctx": "Benefits are asked as scenarios: which benefit solves the company's problem?",
+  "ctx_src": "note",
+  "covers": [
+   "1.1"
+  ]
+ },
+ {
+  "id": "demo-elasticity",
+  "deck": "concepts",
+  "q": "What does elasticity mean?",
+  "a": "Capacity follows demand: it grows when demand rises and shrinks when it falls, often automatically, so you do not pay for idle servers.",
+  "key": [
+   "follows demand",
+   "grows and shrinks"
+  ],
+  "src": "note:cloud-basics#Why organisations move to the cloud",
+  "p": 1,
+  "ctx": "Not the same as high availability, which is about surviving failures.",
+  "ctx_src": "note",
+  "covers": [
+   "1.1",
+   "concept:elasticity"
+  ]
+ },
+ {
+  "id": "demo-ha",
+  "deck": "concepts",
+  "q": "What makes a workload highly available?",
+  "a": "It runs in several separate data centres at once, so the failure of one does not stop it.",
+  "key": [
+   "several data centres",
+   "one failure does not stop it"
+  ],
+  "src": "note:cloud-basics#Why organisations move to the cloud",
+  "p": 2,
+  "ctx": "Contrast with elasticity (load) and backups (data).",
+  "ctx_src": "note",
+  "covers": [
+   "1.1",
+   "concept:ha"
+  ]
+ },
+ {
+  "id": "demo-hybrid",
+  "deck": "concepts",
+  "q": "What is a hybrid cloud?",
+  "a": "A mix of public cloud and own data centre, connected to each other.",
+  "key": [
+   "public and own data centre",
+   "connected"
+  ],
+  "src": "note:cloud-basics#Deployment models",
+  "p": 2,
+  "ctx": "Typical when moving step by step or when some data must stay on site.",
+  "ctx_src": "note",
+  "covers": [
+   "1.2"
+  ]
+ },
+ {
+  "id": "demo-private",
+  "deck": "concepts",
+  "q": "When would a company choose a private cloud?",
+  "a": "When rules or contracts require hardware used by this company alone (in its own data centre or hosted for it), but it still wants cloud-style self-service.",
+  "key": [
+   "own hardware",
+   "rules"
+  ],
+  "src": "note:cloud-basics#Deployment models",
+  "p": 3,
+  "ctx": "Rare in scenario questions; the public cloud is the usual answer.",
+  "ctx_src": "note",
+  "covers": [
+   "1.2"
+  ]
+ },
+ {
+  "id": "demo-iaas",
+  "deck": "concepts",
+  "q": "In IaaS, who patches the operating system?",
+  "a": "The customer. IaaS rents virtual servers; everything from the operating system up is yours.",
+  "key": [
+   "customer"
+  ],
+  "src": "note:cloud-basics#Service models",
+  "p": 1,
+  "ctx": "The line moves up with PaaS and SaaS.",
+  "ctx_src": "note",
+  "covers": [
+   "1.3",
+   "2.1"
+  ],
+  "memo": "Pizza as a service: IaaS = you get the kitchen and cook yourself."
+ },
+ {
+  "id": "demo-paas",
+  "deck": "concepts",
+  "q": "What do you bring to a PaaS offering, and what does the provider run?",
+  "a": "You bring your code (and data). The provider runs servers, operating system and runtime.",
+  "key": [
+   "your code",
+   "provider runs OS and runtime"
+  ],
+  "src": "note:cloud-basics#Service models",
+  "p": 2,
+  "ctx": "PaaS is the middle of the three models.",
+  "ctx_src": "note",
+  "covers": [
+   "1.3"
+  ]
+ },
+ {
+  "id": "demo-saas",
+  "deck": "concepts",
+  "q": "A team uses an online office suite in the browser. Which service model is that?",
+  "a": "SaaS (software as a service): a finished application; the team looks after its data and logins.",
+  "key": [
+   "SaaS"
+  ],
+  "src": "note:cloud-basics#Service models",
+  "p": 2,
+  "ctx": "Webmail, video calls and online office suites are classic SaaS.",
+  "ctx_src": "note",
+  "covers": [
+   "1.3"
+  ],
+  "memo": "Pizza as a service: SaaS = you eat out."
+ }
+]

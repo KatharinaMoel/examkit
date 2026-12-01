@@ -1,0 +1,120 @@
+<style>
+/* Guided tour (exam.json "tour"): a ring around the target, a pop-up next to it, a start button in the title row */
+.tour-btn{font:inherit;font-size:13.5px;border:1px solid var(--accent);border-radius:999px;padding:4px 12px;color:var(--accent);background:var(--card);cursor:pointer}
+.tour-ring{position:fixed;z-index:50;pointer-events:none;border-radius:10px;outline:2px solid var(--accent);outline-offset:2px;box-shadow:0 0 0 9999px rgba(8,12,20,.45)}
+.tour-pop{position:fixed;z-index:51;box-sizing:border-box;width:min(340px,calc(100vw - 32px));background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:14px 16px;box-shadow:0 8px 28px rgba(0,0,0,.25)}
+.tour-pop:focus{outline:none}
+.tour-pop h2{font-size:16px;margin:0 0 6px}
+.tour-pop p{margin:0;font-size:15px;line-height:1.45}
+.tour-claude{display:inline-block;margin:0 0 8px;font-size:12px;font-weight:700;color:var(--mid);background:var(--mid-soft);border-radius:999px;padding:2px 9px}
+.tour-nav{display:flex;align-items:center;gap:8px;margin-top:12px}
+.tour-nav .tour-n{font-family:var(--mono);font-size:12px;color:var(--muted);margin-right:auto}
+.tour-nav button{font:inherit;font-size:14px;border:1px solid var(--line);border-radius:8px;padding:6px 12px;background:var(--card);color:var(--ink);cursor:pointer;min-height:36px}
+.tour-nav button.tour-go{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.tour-x{position:absolute;top:6px;right:8px;border:0;background:none;color:var(--muted);font-size:20px;line-height:1;cursor:pointer;padding:6px;min-width:32px;min-height:32px}
+</style>
+<script>
+// Guided tour (exam.json "tour"): build.py inserts this block only when the exam lists tour steps.
+// Each step names a CSS selector, optionally a tab to open first and a selector to click first ("before"),
+// a title and a text; "needs_claude" marks features that only work when the page runs inside claude.ai.
+// The tour never starts by itself: the button in the title row starts it, and so does the address ending in #tour.
+// A step whose target is missing or hidden is skipped. window.examkitTour is the handle for tests.
+window.examkitTour = (function(){
+  const STEPS = Array.isArray(CONFIG.tour) ? CONFIG.tour : [];
+  let at = -1, ring = null, pop = null, startBtn = null;
+  // late layout changes (a diagram drawn after the step opened) move the ring and the pop-up along
+  const ro = window.ResizeObserver ? new ResizeObserver(() => place()) : null;
+  const visible = el => !!el && el.getClientRects().length > 0;
+  function target(s){ try{ return document.querySelector(s.selector); }catch(e){ return null; } }
+  function prepare(s){
+    if(s.tab && window.examkitShow) window.examkitShow(s.tab);
+    // a step on the question side after an earlier step revealed the answer: turn the card back
+    if(!s.before && !visible(target(s)) && window.examkitFront) window.examkitFront();
+    if(s.before && !visible(target(s))){
+      let b = null; try{ b = document.querySelector(s.before); }catch(e){}
+      if(b) b.click();
+    }
+  }
+  function place(){
+    if(at < 0) return;
+    const el = target(STEPS[at]);
+    if(!visible(el)) return;
+    const r = el.getBoundingClientRect(), vw = document.documentElement.clientWidth, vh = window.innerHeight, pad = 4;
+    Object.assign(ring.style, {top: (r.top - pad) + 'px', left: (r.left - pad) + 'px', width: (r.width + 2*pad) + 'px', height: (r.height + 2*pad) + 'px'});
+    const ph = pop.offsetHeight, pw = pop.offsetWidth, gap = 12;
+    let top;
+    if(r.bottom + gap + ph <= vh) top = r.bottom + gap;          // below the target
+    else if(r.top - gap - ph >= 0) top = r.top - gap - ph;       // above it
+    else top = Math.max(8, vh - ph - 8);                         // target taller than the screen: pinned to the bottom
+    const left = Math.min(Math.max(16, r.left), Math.max(16, vw - pw - 16));
+    pop.style.top = top + 'px'; pop.style.left = left + 'px';
+  }
+  function render(){
+    const s = STEPS[at], last = at === STEPS.length - 1;
+    pop.innerHTML = '';
+    const x = document.createElement('button'); x.type = 'button'; x.className = 'tour-x'; x.textContent = '×';
+    x.setAttribute('aria-label', T('tour_close')); x.onclick = close;
+    pop.appendChild(x);
+    if(s.needs_claude){ const c = document.createElement('span'); c.className = 'tour-claude'; c.textContent = T('tour_claude_only'); pop.appendChild(c); }
+    const h = document.createElement('h2'); h.id = 'tour-title'; h.textContent = s.title; pop.appendChild(h);
+    const p = document.createElement('p'); p.textContent = s.text; pop.appendChild(p);
+    const nav = document.createElement('div'); nav.className = 'tour-nav';
+    const n = document.createElement('span'); n.className = 'tour-n'; n.textContent = T('tour_step', {n: at + 1, m: STEPS.length}); nav.appendChild(n);
+    if(at > 0){ const b = document.createElement('button'); b.type = 'button'; b.textContent = T('tour_back'); b.onclick = back; nav.appendChild(b); }
+    const g = document.createElement('button'); g.type = 'button'; g.className = 'tour-go'; g.textContent = last ? T('tour_done') : T('tour_next');
+    g.onclick = last ? close : next; nav.appendChild(g);
+    pop.appendChild(nav);
+  }
+  // Show step i, moving on in direction dir past steps whose target cannot be found
+  // keep: when no step in that direction can be shown, leave the tour open (Back on the first visible step)
+  function go(i, dir, keep){
+    while(i >= 0 && i < STEPS.length){
+      prepare(STEPS[i]);
+      const el = target(STEPS[i]);
+      if(visible(el)){
+        at = i;
+        if(!ring){
+          ring = document.createElement('div'); ring.className = 'tour-ring';
+          pop = document.createElement('div'); pop.className = 'tour-pop'; pop.tabIndex = -1;
+          pop.setAttribute('role', 'dialog'); pop.setAttribute('aria-labelledby', 'tour-title');
+          document.body.append(ring, pop);
+        }
+        render();
+        el.scrollIntoView({block: 'center', inline: 'nearest'});
+        place();
+        if(ro){ ro.disconnect(); ro.observe(el); ro.observe(document.body); }
+        pop.focus({preventScroll: true});
+        return true;
+      }
+      i += dir;
+    }
+    if(!keep) close();
+    return false;
+  }
+  function start(){ return go(0, 1); }
+  function next(){ return go(at + 1, 1); }
+  function back(){ const was = at; if(was <= 0) return false; if(go(was - 1, -1, true)) return true; go(was, 1); return false; }
+  function close(){
+    if(ro) ro.disconnect();
+    if(ring){ ring.remove(); pop.remove(); ring = pop = null; }
+    const was = at; at = -1;
+    if(was >= 0 && startBtn) startBtn.focus({preventScroll: true});
+  }
+  if(STEPS.length){
+    startBtn = document.createElement('button'); startBtn.type = 'button'; startBtn.id = 'tour-start'; startBtn.className = 'tour-btn';
+    startBtn.textContent = T('tour_start'); startBtn.onclick = start;
+    const sync = document.getElementById('sync');
+    if(sync) sync.before(startBtn);
+    addEventListener('keydown', e => {
+      if(at < 0) return;
+      if(e.key === 'Escape') close();
+      else if(e.key === 'ArrowRight' && !/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) next();
+      else if(e.key === 'ArrowLeft' && !/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) back();
+    });
+    addEventListener('resize', place);
+    addEventListener('scroll', place, {passive: true});
+    if(location.hash === '#tour') addEventListener('load', () => setTimeout(start, 50));
+  }
+  return {start, next, back, close, step: () => at, steps: STEPS.length};
+})();
+</script>

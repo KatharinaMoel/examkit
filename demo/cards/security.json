@@ -1,0 +1,87 @@
+[
+ {
+  "id": "demo-of-in",
+  "deck": "security",
+  "q": "Shared responsibility: what is the provider responsible for, what the customer?",
+  "a": "Provider: security of the cloud (buildings, hardware, network). Customer: security in the cloud (data, accounts, permissions, configuration).",
+  "key": [
+   "of the cloud",
+   "in the cloud"
+  ],
+  "src": "note:cloud-basics#Who secures what",
+  "p": 1,
+  "ctx": "The most asked idea of the domain.",
+  "ctx_src": "note",
+  "covers": [
+   "2.1"
+  ],
+  "memo": "The landlord fixes the roof, you lock your flat."
+ },
+ {
+  "id": "demo-who-data",
+  "deck": "security",
+  "q": "Whose job is it to decide how data stored in the cloud is protected?",
+  "a": "The customer's: data and who may access it stay on the customer side in every service model. The customer decides, for example, to turn on encryption or to manage the keys; the provider supplies the tools and often encrypts by default.",
+  "key": [
+   "customer",
+   "every service model"
+  ],
+  "src": "note:cloud-basics#Who secures what",
+  "p": 1,
+  "ctx": "Who presses the button can differ by service; the responsibility for the data does not.",
+  "ctx_src": "note",
+  "covers": [
+   "2.1"
+  ]
+ },
+ {
+  "id": "demo-who-hardware",
+  "deck": "security",
+  "q": "Who replaces a broken disk in the provider's data centre?",
+  "a": "The provider: physical hardware and buildings are security of the cloud.",
+  "key": [
+   "provider"
+  ],
+  "src": "note:cloud-basics#Who secures what",
+  "p": 2,
+  "ctx": "Customers never get physical access to the data centre.",
+  "ctx_src": "note",
+  "covers": [
+   "2.1"
+  ]
+ },
+ {
+  "id": "demo-least-privilege",
+  "deck": "security",
+  "q": "What does least privilege mean?",
+  "a": "Every person and every program gets only the permissions it needs for its job, nothing more.",
+  "key": [
+   "only the permissions it needs"
+  ],
+  "src": "note:cloud-basics#Least privilege and MFA",
+  "p": 1,
+  "ctx": "Scenario hint: \"a developer has admin rights for everything\" is the wrong answer.",
+  "ctx_src": "note",
+  "covers": [
+   "2.2",
+   "concept:least-privilege"
+  ]
+ },
+ {
+  "id": "demo-mfa",
+  "deck": "security",
+  "q": "What does MFA add to a login, and why?",
+  "a": "A second factor besides the password (e.g. a code from an app), so a stolen password alone is not enough.",
+  "key": [
+   "second factor",
+   "stolen password"
+  ],
+  "src": "note:cloud-basics#Least privilege and MFA",
+  "p": 1,
+  "ctx": "Turn it on first for the most powerful accounts.",
+  "ctx_src": "note",
+  "covers": [
+   "2.2"
+  ]
+ }
+]

@@ -276,7 +276,7 @@ for(const el of document.querySelectorAll('[data-ui]')) el.textContent = T(el.da
 for(const el of document.querySelectorAll('[data-ui-placeholder]')) el.placeholder = T(el.dataset.uiPlaceholder);
 for(const el of document.querySelectorAll('[data-ui-label]')) el.setAttribute('aria-label', T(el.dataset.uiLabel));
 document.getElementById('build-stamp').textContent = T('build_stamp', {t: BUILD.built_at, cards: BUILD.cards, model: BUILD.model_cards});
-</script>/*ORIGIN*/
+</script>/*ORIGIN*//*TOUR*/
 <script>
 (function(){
 // Tabs: Cards, Coverage, Notes, Plan. The tab that was open last is remembered (localStorage).
@@ -422,7 +422,7 @@ const LS = CONFIG.storage_key;
 let state = {cards:{}};          // id -> {b, r, w, t, k, dn}
 let db = null, docRef = null, docExists = false, dirty = false, writeChain = Promise.resolve();
 let sample = null, aiOff = false;
-let ui = {deck: 'alle', p1: false, weak: false, fach: null, fachSeen: new Set(), cur: null, revealed: false, verdict: null, last: [], newRun: 0};
+let ui = {deck: 'alle', p1: false, weak: false, fach: null, fachSeen: new Set(), cur: null, revealed: false, verdict: null, last: [], newRun: 0};/*TOUR_HOOK*/
 try{ const s = JSON.parse(localStorage.getItem(LS)||'null'); if(s && s.cards) state = s; if(s && s.ui){ ui.deck=s.ui.deck||'alle'; ui.p1=!!s.ui.p1; } }catch(e){}
 
 const $ = id => document.getElementById(id);

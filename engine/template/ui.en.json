@@ -175,5 +175,12 @@
   "voice_sample_de": "Hallo, so klinge ich beim Vorlesen deiner Karten.",
   "voice_sample_en": "Hello, this is how I sound when reading your cards.",
   "speak_in": ", {lang}",
-  "voice_hint": "Does the voice sound tinny? Better voices are a free download: iPhone Settings → Accessibility → Spoken Content → Voices, pick a voice marked “Enhanced” or “Premium” for the language, then reload this page."
+  "voice_hint": "Does the voice sound tinny? Better voices are a free download: iPhone Settings → Accessibility → Spoken Content → Voices, pick a voice marked “Enhanced” or “Premium” for the language, then reload this page.",
+  "tour_start": "Take the tour",
+  "tour_next": "Next",
+  "tour_back": "Back",
+  "tour_done": "Done",
+  "tour_close": "Close the tour",
+  "tour_step": "{n} / {m}",
+  "tour_claude_only": "Only inside claude.ai"
 }

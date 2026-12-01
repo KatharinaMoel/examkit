@@ -1,0 +1,23 @@
+[
+ "demo-batch",
+ "demo-egress",
+ "demo-elasticity",
+ "demo-ha",
+ "demo-hybrid",
+ "demo-iaas",
+ "demo-least-privilege",
+ "demo-mfa",
+ "demo-of-in",
+ "demo-paas",
+ "demo-pay-as-you-go",
+ "demo-photos",
+ "demo-private",
+ "demo-saas",
+ "demo-shared-folder",
+ "demo-spiky",
+ "demo-steady",
+ "demo-ten-years",
+ "demo-vm-disk",
+ "demo-who-data",
+ "demo-who-hardware"
+]

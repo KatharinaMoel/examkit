@@ -1,0 +1,104 @@
+{
+ "stand": "demo",
+ "links_alle": {
+  "t": "examkit on GitHub",
+  "u": "https://github.com/KatharinaMoel/examkit"
+ },
+ "tage": [
+  {
+   "tag": "Day 1 · Concepts",
+   "hinweis": "Read first, then cards.",
+   "items": [
+    {
+     "id": "d1-read",
+     "was": "Read the note \"Cloud basics\"",
+     "wie": "Notes tab",
+     "dauer": "30 min"
+    },
+    {
+     "id": "d1-cards",
+     "was": "Concept cards, core first",
+     "wie": "Cards tab, core cards",
+     "dauer": "30 min",
+     "act": {}
+    }
+   ]
+  },
+  {
+   "tag": "Day 2 · Security and storage",
+   "hinweis": "",
+   "items": [
+    {
+     "id": "d2-read",
+     "was": "Read \"Storage and cost\" and \"Mnemonics\"",
+     "wie": "Notes tab",
+     "dauer": "30 min"
+    },
+    {
+     "id": "d2-cards",
+     "was": "Security and scenario cards",
+     "wie": "Cards tab",
+     "dauer": "40 min"
+    }
+   ]
+  },
+  {
+   "tag": "Day 3 · Weak spots",
+   "hinweis": "Only what went wrong.",
+   "items": [
+    {
+     "id": "d3-weak",
+     "was": "Repeat the cards you got wrong",
+     "wie": "Filter \"Mistakes only\"",
+     "dauer": "30 min",
+     "act": {
+      "weak": true
+     }
+    },
+    {
+     "id": "d3-print",
+     "was": "Print the study pack",
+     "wie": "PDF of all notes",
+     "dauer": "5 min",
+     "links": [
+      {
+       "t": "Study pack (PDF)",
+       "u": "print/00-complete.pdf",
+       "dl": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "tag": "Exam day",
+   "hinweis": "For an online exam at home.",
+   "items": [
+    {
+     "id": "x-desk",
+     "was": "Clear the desk and the wall behind you",
+     "wie": "Nothing on the desk but the laptop",
+     "dauer": "10 min"
+    },
+    {
+     "id": "x-test",
+     "was": "Run the system test of the exam software",
+     "wie": "Camera, microphone, network",
+     "dauer": "15 min"
+    },
+    {
+     "id": "x-updates",
+     "was": "Install laptop updates the day before",
+     "wie": "Not on the morning of the exam",
+     "dauer": "30 min"
+    },
+    {
+     "id": "x-id",
+     "was": "Have your ID ready",
+     "wie": "Name must match the booking",
+     "dauer": ""
+    }
+   ]
+  }
+ ]
+}
