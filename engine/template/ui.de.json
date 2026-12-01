@@ -182,5 +182,9 @@
   "tour_done": "Fertig",
   "tour_close": "Rundgang schließen",
   "tour_step": "{n} / {m}",
-  "tour_claude_only": "Nur in claude.ai"
+  "tour_claude_only": "Nur in claude.ai",
+  "theme_auto": "Auto",
+  "theme_light": "Hell",
+  "theme_dark": "Dunkel",
+  "aria_theme": "Farbschema"
 }
