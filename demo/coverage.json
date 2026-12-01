@@ -1,0 +1,21 @@
+{"exam_code": "DEMO-101", "source": "sources/demo-guide.md", "fetched": "2026-12-01",
+ "domains": [
+  {"id": "1", "title": "Cloud concepts", "weight": 40, "tasks": [
+   {"id": "1.1", "title": "Explain why organisations move to the cloud.", "knowledge": ["Pay as you go", "Elasticity", "Global reach"], "skills": ["Naming the benefits in a scenario"]},
+   {"id": "1.2", "title": "Tell the deployment models apart.", "knowledge": ["Public, private, hybrid cloud"], "skills": ["Picking a model for a scenario"]},
+   {"id": "1.3", "title": "Tell the service models apart.", "knowledge": ["IaaS, PaaS, SaaS"], "skills": ["Matching a product to a service model"]}]},
+  {"id": "2", "title": "Security and responsibility", "weight": 30, "tasks": [
+   {"id": "2.1", "title": "Describe the shared responsibility model.", "knowledge": ["Security of the cloud vs. in the cloud"], "skills": ["Assigning a task to provider or customer"]},
+   {"id": "2.2", "title": "Apply least privilege and MFA.", "knowledge": ["Least privilege", "Multi-factor authentication"], "skills": ["Spotting too broad permissions"]}]},
+  {"id": "3", "title": "Storage and cost", "weight": 30, "tasks": [
+   {"id": "3.1", "title": "Pick the storage that fits a job.", "knowledge": ["Object, block, file, archive storage"], "skills": ["Choosing storage for a scenario"]},
+   {"id": "3.2", "title": "Describe the main ways to pay.", "knowledge": ["On demand", "Commitment discounts", "Spare capacity"], "skills": ["Choosing the cheapest fitting option"]}]}],
+ "services": [
+  {"id": "svc:object", "name": "Object storage", "category": "Storage"},
+  {"id": "svc:block", "name": "Block storage", "category": "Storage"},
+  {"id": "svc:file", "name": "File storage", "category": "Storage"},
+  {"id": "svc:archive", "name": "Archive storage", "category": "Storage"}],
+ "concepts": [
+  {"id": "concept:elasticity", "name": "Elasticity"},
+  {"id": "concept:ha", "name": "High availability"},
+  {"id": "concept:least-privilege", "name": "Least privilege"}]}

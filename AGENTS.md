@@ -26,16 +26,18 @@ Read this first; it replaces a hand-over. Project rules in short:
 | `engine/build.py` | `python3 engine/build.py <exam_dir> [--check]` → `<exam_dir>/build/index.html` + `build.json`; prints a coverage summary |
 | `engine/notes.py` | frontmatter, Markdown → HTML (python-markdown), Mermaid kept for the browser, TeX spans protected when `exam.json.math` is set (also holds the MathJax URL), note list from `exam.json.notes` |
 | `engine/coverage.py` | cards (`covers`) and notes (frontmatter `covers`) per guide item; green/yellow/red |
-| `engine/template/index.html` | the flashcard page (tabs Cards, Coverage, Notes, Plan); placeholders `/*TITLE*/ /*CONFIG*/ /*UI*/ /*CARDS*/ /*PLAN*/ /*BUILD*/ /*COVERAGE*/ /*NOTES*/ /*MATH*/ /*ORIGIN*/` plus the origin hooks `/*ORIGIN_FILTER|BADGE|SAVE|CLICK|RESET|COV*/` (code in `build.py` `ORIGIN_HOOKS`) |
+| `engine/template/index.html` | the flashcard page (tabs Cards, Coverage, Notes, Plan); placeholders `/*TITLE*/ /*CONFIG*/ /*UI*/ /*CARDS*/ /*PLAN*/ /*BUILD*/ /*COVERAGE*/ /*NOTES*/ /*MATH*/ /*ORIGIN*/ /*TOUR*/` plus the origin hooks `/*ORIGIN_FILTER|BADGE|SAVE|CLICK|RESET|COV*/` (code in `build.py` `ORIGIN_HOOKS`) |
 | `engine/template/origin.html` | origin badge, filter chips and coverage counts (`window.examkitOrigin`), inserted at `/*ORIGIN*/` only with `exam.json` `"origins"`; without it every origin placeholder renders to nothing and the `origin_*` UI strings are dropped |
 | `engine/template/math.html` | MathJax loader, inserted at `/*MATH*/` only with `exam.json` `"math": "mathjax"` (else `/*MATH*/` renders to nothing); a MutationObserver re-typesets changed regions |
-| `engine/template/ui.de.json`, `ui.en.json` | every UI string; `exam.json.ui_language` picks one; `tests/test_ui.py` enforces that the template plus `origin.html` use exactly these keys |
+| `engine/template/tour.html` | guided tour (`window.examkitTour`; the page-script hook `/*TOUR_HOOK*/` adds `window.examkitFront`, which turns a revealed card back), inserted at `/*TOUR*/` only with `exam.json` `"tour"` (validated in `build.py` `check_tour`); without it the placeholder renders to nothing and the `tour_*` UI strings are dropped |
+| `engine/template/ui.de.json`, `ui.en.json` | every UI string; `exam.json.ui_language` picks one; `tests/test_ui.py` enforces that the template plus `origin.html` and `tour.html` use exactly these keys |
 | `engine/chrome.py` | headless Chrome helper: `find_chrome`, `dump_dom`, `print_pdf` (Flatpak paths via `--filesystem`) |
 | `engine/print.py` | `python3 engine/print.py <exam_dir> [--html-only]` → `build/print/NN-<slug>.html` and `.pdf` per note plus `00-complete.*`; PDF needs headless Chrome; fails on unrendered Mermaid or formulas |
-| `engine/check_tracked.py` | `git ls-files \| python3 engine/check_tracked.py` fails on tracked exam content, `sources/` (except `example/sources/`) or `build/` |
-| `.github/workflows/demo.yml` | CI: tracked-path check, tests, build of `example/`; deploys it to GitHub Pages from `main` |
+| `engine/check_tracked.py` | `git ls-files \| python3 engine/check_tracked.py` fails on tracked exam content, `sources/` (except `example/sources/`, `demo/sources/`) or `build/` |
+| `.github/workflows/demo.yml` | CI: tracked-path check, tests, build of `example/` (check only), build and print pack of `demo/`; deploys `demo/build` to GitHub Pages from `main` |
 | `requirements.txt` | `markdown>=3.5` — the only dependency beyond the stdlib |
-| `example/` | minimal exam used by the tests and the public demo |
+| `example/` | minimal exam used by the tests (fixture: many tests hard-code its ids and counts, keep it small and stable) |
+| `demo/` | public demo "Cloud Basics (Demo)" with guided tour; content written for the demo, never copied from `exams/` |
 | `tests/` | `python3 -m pytest -q` — must stay green; `tests/test_smoke.py` drives headless Chrome and is skipped when none is found |
 | `exams/<id>/AGENTS.md` | per-exam hand-over (goal, deadline, state, publish URL) — read it when working on that exam |
 | `docs/superpowers/` | spec and plans (local only, git-ignored); if absent, the README "Status" section is the summary |
@@ -56,7 +58,7 @@ German text (AWS, S3, APIs, FSx; runs like "AWS KMS" as one piece) are read by t
 the voice only (default `{"en": {"SQL": "sequel"}}`). German abbreviations, "/", "&", "%" are spelled out; browser voices read
 whole sentences. The Claude voice gets one line per language piece. After `not_granted` listening mode and the voice sample stay
 silent too; effect voices are also recognised by voiceURI, super-compact ranks below compact, a hint explains how to load
-Enhanced/Premium voices in iOS. 250 tests (`tests/test_tts.py`, real Chrome with fake voices and a fake tts runtime). Repo `KatharinaMoel/examkit`,
+Enhanced/Premium voices in iOS. 250 tests (`tests/test_tts.py`, real Chrome with fake voices and a fake tts runtime). Demo tour (2026-12-01): public demo moved from `example/` to `demo/` ("Cloud Basics (Demo)", 21 cards in 3 decks, 3 notes incl. Mermaid, plan with exam-day checklist and a `dl` link to `print/00-complete.pdf`, coverage 14/14 green); CI builds it plus its print pack and deploys `demo/build`. Optional guided tour `exam.json` `"tour"` (steps `selector`, `title`, `text`, optional `tab`, `before`, `needs_claude`), start button in the title row or `#tour` in the address; without the key the page is unchanged (test `tests/test_tour.py`, two real-Chrome tests). Repo `KatharinaMoel/examkit`,
 demo live at <https://katharinamoel.github.io/examkit/> (first workflow run 2026-10-07 passed). Install:
 `python3 -m pip install --user -r requirements.txt`.
 First exam `exams/aws-clf-c02` is live as a private claude.ai artifact (coverage + notes tabs).

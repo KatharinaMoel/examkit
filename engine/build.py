@@ -24,6 +24,7 @@ from engine import suggest_lang  # noqa: E402
 TEMPLATE = HERE / "template" / "index.html"
 MATH_SNIPPET = HERE / "template" / "math.html"
 ORIGIN_SNIPPET = HERE / "template" / "origin.html"
+TOUR_SNIPPET = HERE / "template" / "tour.html"
 UI_DIR = HERE / "template"
 EMPTY_PLAN = {"stand": "", "links_alle": None, "tage": []}
 # Origin hooks (exam.json "origins"): small code pieces at fixed spots of the page script; each one is
@@ -37,8 +38,14 @@ ORIGIN_HOOKS = {
     "ORIGIN_COV": "${examkitOrigin.cov(t)}",
 }
 ORIGIN_UI_PREFIX = "origin_"   # UI strings only the origin snippet uses; left out of pages without origins
-PLACEHOLDERS = ("TITLE", "CONFIG", "CARDS", "PLAN", "BUILD", "COVERAGE", "NOTES", "UI", "MATH", "ORIGIN",
-                *ORIGIN_HOOKS)
+TOUR_UI_PREFIX = "tour_"       # UI strings only the tour snippet uses; left out of pages without a tour
+TOUR_TABS = ("cards", "coverage", "notes", "plan")
+TOUR_STEP_KEYS = {"selector", "tab", "before", "title", "text", "needs_claude"}
+# Tour hook in the page script (empty without a tour): turns a revealed card back to its question side,
+# so tour steps on the question side still find their targets after a step revealed the answer.
+TOUR_HOOK = "\nwindow.examkitFront = ()=>{ if(ui.cur && ui.revealed){ ui.revealed = false; ui.verdict = null; render(); } };"
+PLACEHOLDERS = ("TITLE", "CONFIG", "CARDS", "PLAN", "BUILD", "COVERAGE", "NOTES", "UI", "MATH", "ORIGIN", "TOUR",
+                "TOUR_HOOK", *ORIGIN_HOOKS)
 PLACEHOLDER_RE = re.compile(r"/\*(" + "|".join(PLACEHOLDERS) + r")\*/")
 
 
@@ -102,6 +109,34 @@ def check_exam(exam):
         errors.append('exam.say_native: must be a list of acronyms, e.g. ["VPN", "KI"]')
     if "math" in exam and exam["math"] not in notes_mod.MATH_MODES:
         errors.append(f'exam.math: must be one of {", ".join(map(repr, notes_mod.MATH_MODES))} or absent (got {exam["math"]!r})')
+    if "tour" in exam:
+        errors += check_tour(exam["tour"])
+    return errors
+
+
+def check_tour(tour):
+    """exam.tour: a non-empty list of steps {selector, title, text, tab?, before?, needs_claude?}."""
+    example = '[{"selector": "#flip", "title": "Show the answer", "text": "..."}]'
+    if not isinstance(tour, list) or not tour:
+        return [f"exam.tour: must be a non-empty list of steps, e.g. {example}"]
+    errors = []
+    for i, s in enumerate(tour, 1):
+        where = f"exam.tour step {i}"
+        if not isinstance(s, dict):
+            errors.append(f"{where}: must be an object, e.g. {example}")
+            continue
+        unknown = sorted(set(s) - TOUR_STEP_KEYS)
+        if unknown:
+            errors.append(f"{where}: unknown key(s) {', '.join(unknown)} (allowed: {', '.join(sorted(TOUR_STEP_KEYS))})")
+        for k in ("selector", "title", "text"):
+            if not isinstance(s.get(k), str) or not s.get(k).strip():
+                errors.append(f"{where}: '{k}' must be a non-empty string")
+        if "before" in s and (not isinstance(s["before"], str) or not s["before"].strip()):
+            errors.append(f"{where}: 'before' must be a non-empty CSS selector of an element to click first")
+        if "tab" in s and s["tab"] not in TOUR_TABS:
+            errors.append(f"{where}: 'tab' must be one of {', '.join(TOUR_TABS)} (got {s['tab']!r})")
+        if "needs_claude" in s and not isinstance(s["needs_claude"], bool):
+            errors.append(f"{where}: 'needs_claude' must be true or false")
     return errors
 
 
@@ -204,10 +239,14 @@ def origin_values(exam):
 
 
 def page_ui(ui, exam):
-    """UI strings embedded in the page; the origin_* strings only when exam.origins is set."""
-    if exam.get("origins"):
-        return ui
-    return {k: val for k, val in ui.items() if not k.startswith(ORIGIN_UI_PREFIX)}
+    """UI strings embedded in the page; origin_* only with exam.origins, tour_* only with exam.tour."""
+    drop = tuple(p for p, on in ((ORIGIN_UI_PREFIX, exam.get("origins")), (TOUR_UI_PREFIX, exam.get("tour"))) if not on)
+    return {k: val for k, val in ui.items() if not (drop and k.startswith(drop))}
+
+
+def tour_block(exam):
+    """The guided tour for the page when exam.json lists "tour" steps, else "" (page unchanged)."""
+    return TOUR_SNIPPET.read_text(encoding="utf-8") if exam.get("tour") else ""
 
 
 def origin_counts(cards, origins):
@@ -303,12 +342,14 @@ def main():
         manifest["by_origin"], manifest["no_origin"] = by_origin, no_origin
     say("4. render             embed config, UI strings, cards, plan, coverage, notes and manifest into template"
         + ("; MathJax loader for formulas (exam.math)" if math_block(exam) else "")
-        + ("; origin badge and filter (exam.origins)" if origins else ""))
+        + ("; origin badge and filter (exam.origins)" if origins else "")
+        + (f"; guided tour with {len(exam['tour'])} steps (exam.tour)" if exam.get("tour") else ""))
     html = render(TEMPLATE.read_text(encoding="utf-8"), {
         "TITLE": html_mod.escape(f"{exam['title']} · {ui['title_suffix']}"),
         "CONFIG": jdump(exam), "CARDS": jdump(cards), "PLAN": jdump(plan),
         "BUILD": jdump(manifest),
         "COVERAGE": jdump(report), "NOTES": jdump(notes), "UI": jdump(page_ui(ui, exam)), "MATH": math_block(exam),
+        "TOUR": tour_block(exam), "TOUR_HOOK": TOUR_HOOK if exam.get("tour") else "",
         **origin_values(exam)})
 
     out = ex / "build"

@@ -1,0 +1,152 @@
+{
+ "id": "demo",
+ "title": "Cloud Basics (Demo)",
+ "exam_code": "DEMO-101",
+ "guide": {
+  "url": "https://github.com/KatharinaMoel/examkit/blob/main/demo/sources/demo-guide.md",
+  "fetched": "2026-12-01",
+  "source": "sources/demo-guide.md"
+ },
+ "languages": [
+  "en"
+ ],
+ "ui_language": "en",
+ "decks": {
+  "concepts": "Concepts",
+  "security": "Security",
+  "scenarios": "Scenarios"
+ },
+ "priorities": {
+  "1": "Core",
+  "2": "Depth",
+  "3": "Background"
+ },
+ "notes_dir": "notes",
+ "notes": [
+  {
+   "group": "Demo notes",
+   "items": [
+    {
+     "slug": "cloud-basics",
+     "title": "Cloud basics",
+     "subtitle": "Why the cloud, models, who secures what"
+    },
+    {
+     "slug": "storage-and-cost",
+     "title": "Storage and cost",
+     "subtitle": "Use A, not B, because …"
+    },
+    {
+     "slug": "mnemonics",
+     "title": "Mnemonics",
+     "subtitle": "Hooks for easy-to-mix-up pairs"
+    }
+   ]
+  }
+ ],
+ "artifact_url": null,
+ "storage_key": "examkit-demo-v1",
+ "grading_prompt": "You grade an answer to a flashcard for the demo exam {exam_code} ({title}).",
+ "tour": [
+  {
+   "selector": "h1",
+   "tab": "cards",
+   "title": "Welcome to examkit",
+   "text": "examkit turns study notes into flashcards. Every card must point to a source (the study guide or a note heading), or the build refuses it. This demo uses a small made-up exam, \"Cloud Basics\"."
+  },
+  {
+   "selector": "#stage .card",
+   "title": "A card",
+   "text": "The question side. The head shows the deck and the priority; core cards come first.",
+   "tab": "cards"
+  },
+  {
+   "selector": "#ans",
+   "title": "Answer first",
+   "text": "Type or dictate your answer before you look. Writing it down makes you notice what you only half know.",
+   "tab": "cards"
+  },
+  {
+   "selector": "#speak",
+   "title": "Read aloud",
+   "text": "The speaker reads the question with your device's voice. Listening mode reads card after card, e.g. on a walk.",
+   "tab": "cards"
+  },
+  {
+   "selector": "#flip",
+   "title": "AI check",
+   "needs_claude": true,
+   "text": "Inside claude.ai a \"Check\" button appears here: the AI grades your typed answer against the solution and the key points. On this public page you grade yourself.",
+   "tab": "cards"
+  },
+  {
+   "selector": ".grade",
+   "before": "#flip",
+   "title": "Grade yourself",
+   "text": "Right, partly or wrong moves the card between boxes. Wrong cards come back soon, right ones later.",
+   "tab": "cards"
+  },
+  {
+   "selector": "details.report",
+   "title": "Feedback on a card",
+   "needs_claude": true,
+   "text": "Inside claude.ai, feedback you leave here is stored so the AI can fix the card in the next session.",
+   "tab": "cards"
+  },
+  {
+   "selector": ".boxes",
+   "title": "Boxes",
+   "text": "New, box 1, box 2, learned: the boxes show where you stand. Tap one to practise only those cards.",
+   "tab": "cards"
+  },
+  {
+   "selector": "#chips",
+   "title": "Decks and filters",
+   "text": "Pick a deck, only core cards, or only the ones you got wrong.",
+   "tab": "cards"
+  },
+  {
+   "selector": "#export",
+   "title": "Your progress",
+   "text": "Progress stays in this browser. Export saves it as a file, import loads it on another device.",
+   "tab": "cards"
+  },
+  {
+   "selector": "#sync",
+   "title": "Sync across devices",
+   "needs_claude": true,
+   "text": "Inside claude.ai progress syncs between laptop and phone by itself. Here it says \"local\".",
+   "tab": "cards"
+  },
+  {
+   "selector": "#coverage-out",
+   "tab": "coverage",
+   "title": "Coverage",
+   "text": "Every item of the study guide, with how many cards and notes cover it. Green means both, yellow one of them, red nothing: you see gaps before the exam does."
+  },
+  {
+   "selector": "#notes-out pre.mermaid",
+   "tab": "notes",
+   "title": "Notes",
+   "text": "The notes behind the cards, with tables and diagrams like this one. Cards link to the heading they come from, and the same notes print as a PDF study pack."
+  },
+  {
+   "selector": "#plan-out .pitem",
+   "tab": "plan",
+   "title": "Study plan",
+   "text": "A plan with checkboxes, up to exam day: clear the desk, run the system test of the online exam, update the laptop."
+  },
+  {
+   "selector": "#plan-out [data-pdl]",
+   "tab": "plan",
+   "title": "Study pack",
+   "text": "Download all notes as one PDF, to read on paper or offline."
+  },
+  {
+   "selector": "#tour-start",
+   "tab": "cards",
+   "title": "That's it",
+   "text": "Start the tour again at any time. The code is open source on GitHub; your own exam lives only on your machine."
+  }
+ ]
+}

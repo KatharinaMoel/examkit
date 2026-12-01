@@ -72,3 +72,9 @@ def test_real_tracked_files_pass():
         pytest.skip("not a git checkout")
     r = run(files.stdout.splitlines())
     assert r.returncode == 0, r.stderr
+
+
+def test_demo_sources_allowed_but_not_nested_lookalikes():
+    assert run(["demo/sources/demo-guide.md"]).returncode == 0
+    assert run(["demo/build/index.html"]).returncode == 1
+    assert run(["x/demo/sources/a.md"]).returncode == 1

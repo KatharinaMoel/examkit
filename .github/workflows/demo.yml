@@ -1,4 +1,5 @@
-# Tests on every push and pull request; the example exam goes to GitHub Pages from main.
+# Tests on every push and pull request; the public demo (demo/) goes to GitHub Pages from main.
+# example/ is the small test fixture and is only built as a check.
 # Pages must be enabled once in the repository settings with source "GitHub Actions".
 name: demo
 
@@ -24,11 +25,15 @@ jobs:
         run: git -c core.quotepath=off ls-files | python3 engine/check_tracked.py
       - name: tests (smoke and PDF tests run when the runner's google-chrome is found, else they are listed as skipped)
         run: python3 -m pytest -q -rs
-      - name: build the example exam
+      - name: build the example exam (test fixture, not published)
         run: python3 engine/build.py example
+      - name: build the public demo (page with guided tour)
+        run: python3 engine/build.py demo
+      - name: print pack of the demo (the plan's download link points to print/00-complete.pdf)
+        run: python3 engine/print.py demo
       - uses: actions/upload-pages-artifact@v5
         with:
-          path: example/build
+          path: demo/build
 
   deploy:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'

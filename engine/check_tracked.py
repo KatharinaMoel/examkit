@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Fail when a tracked path is exam content: anything under exams/ except exams/.gitkeep,
-any sources/ directory except example/sources/, any build/ directory.
+any sources/ directory except example/sources/ and demo/sources/ (self-written public demo material),
+any build/ directory.
 
 Usage: git ls-files | python3 engine/check_tracked.py
 Paths git quotes (non-ASCII, default core.quotePath) are unquoted first; the workflow also passes -c core.quotepath=off.
@@ -9,6 +10,7 @@ Exit 1 and the offending paths on stderr; "ok" on stdout otherwise.
 import sys
 
 ALLOWED = {"exams/.gitkeep"}
+PUBLIC_SOURCES = ("example/sources/", "demo/sources/")
 
 
 def forbidden(path):
@@ -20,7 +22,7 @@ def forbidden(path):
         return True
     if "build" in dirs:
         return True
-    if "sources" in dirs and not path.startswith("example/sources/"):
+    if "sources" in dirs and not path.startswith(PUBLIC_SOURCES):
         return True
     return False
 

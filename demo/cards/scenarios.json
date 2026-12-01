@@ -1,0 +1,139 @@
+[
+ {
+  "id": "demo-photos",
+  "deck": "scenarios",
+  "q": "A web app stores millions of user photos. Which storage fits best?",
+  "a": "Object storage: it grows practically without limit and is reached over the web.",
+  "key": [
+   "object storage"
+  ],
+  "src": "note:storage-and-cost#Which storage for which job",
+  "p": 1,
+  "ctx": "Block storage would tie the photos to one server.",
+  "ctx_src": "note",
+  "covers": [
+   "3.1",
+   "svc:object"
+  ]
+ },
+ {
+  "id": "demo-vm-disk",
+  "deck": "scenarios",
+  "q": "A database runs on one virtual server and needs a fast disk. Which storage?",
+  "a": "Block storage: a disk attached to the server, fast for small reads and writes.",
+  "key": [
+   "block storage"
+  ],
+  "src": "note:storage-and-cost#Which storage for which job",
+  "p": 2,
+  "ctx": "Object storage is not a disk for an operating system.",
+  "ctx_src": "note",
+  "covers": [
+   "3.1",
+   "svc:block"
+  ]
+ },
+ {
+  "id": "demo-shared-folder",
+  "deck": "scenarios",
+  "q": "Ten servers must read and write the same folder. Which storage?",
+  "a": "File storage: it can be mounted by many servers at once.",
+  "key": [
+   "file storage"
+  ],
+  "src": "note:storage-and-cost#Which storage for which job",
+  "p": 2,
+  "ctx": "A block disk is usually attached to one server.",
+  "ctx_src": "note",
+  "covers": [
+   "3.1",
+   "svc:file"
+  ]
+ },
+ {
+  "id": "demo-ten-years",
+  "deck": "scenarios",
+  "q": "Records must be kept for ten years and are almost never read. Cheapest storage?",
+  "a": "Archive storage: very cheap per month; getting data back often takes minutes to hours.",
+  "key": [
+   "archive storage"
+  ],
+  "src": "note:storage-and-cost#Which storage for which job",
+  "p": 1,
+  "ctx": "The trade-off is the waiting time.",
+  "ctx_src": "note",
+  "covers": [
+   "3.1",
+   "svc:archive"
+  ],
+  "memo": "Archive is the basement, not the shelf."
+ },
+ {
+  "id": "demo-steady",
+  "deck": "scenarios",
+  "q": "A workload runs around the clock for the next three years. How to pay least?",
+  "a": "A commitment (one to three years) for a discount: steady use buys a lower price.",
+  "key": [
+   "commitment",
+   "discount"
+  ],
+  "src": "note:storage-and-cost#Ways to pay",
+  "p": 1,
+  "ctx": "On demand would cost more for steady use.",
+  "ctx_src": "note",
+  "covers": [
+   "3.2"
+  ]
+ },
+ {
+  "id": "demo-batch",
+  "deck": "scenarios",
+  "q": "Nightly batch jobs may be interrupted and restarted. Cheapest compute?",
+  "a": "Spare capacity: the cheapest option, but the provider can take it back at short notice.",
+  "key": [
+   "spare capacity",
+   "can be taken back"
+  ],
+  "src": "note:storage-and-cost#Ways to pay",
+  "p": 2,
+  "ctx": "Fine for work that can restart; wrong for a database.",
+  "ctx_src": "note",
+  "covers": [
+   "3.2"
+  ],
+  "memo": "The stand-by seat on a plane."
+ },
+ {
+  "id": "demo-spiky",
+  "deck": "scenarios",
+  "q": "A new app has unpredictable traffic for its first weeks. How to pay?",
+  "a": "On demand: no commitment, pay by the second or hour while the pattern is unknown.",
+  "key": [
+   "on demand",
+   "no commitment"
+  ],
+  "src": "note:storage-and-cost#Ways to pay",
+  "p": 2,
+  "ctx": "Commit later, once use is steady.",
+  "ctx_src": "note",
+  "covers": [
+   "3.2"
+  ]
+ },
+ {
+  "id": "demo-egress",
+  "deck": "scenarios",
+  "q": "Which usually costs more: moving data into a cloud or out of it?",
+  "a": "Out of it. Incoming data transfer is usually free or cheap; outgoing transfer is billed.",
+  "key": [
+   "out"
+  ],
+  "src": "guide:3.2",
+  "p": 3,
+  "ctx": "This background line is model knowledge, not taken from a source; the page counts such cards and marks them.",
+  "ctx_src": "model",
+  "covers": [
+   "3.2"
+  ]
+ }
+]

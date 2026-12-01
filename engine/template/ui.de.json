@@ -175,5 +175,12 @@
   "voice_sample_de": "Hallo, so klinge ich beim Vorlesen deiner Karten.",
   "voice_sample_en": "Hello, this is how I sound when reading your cards.",
   "speak_in": ", {lang}",
-  "voice_hint": "Klingt die Stimme blechern? Bessere Stimmen gibt es kostenlos: iPhone-Einstellungen → Bedienungshilfen → Gesprochene Inhalte → Stimmen, dort für die Sprache eine Stimme „Erweitert“ oder „Premium“ laden. Danach diese Seite neu laden."
+  "voice_hint": "Klingt die Stimme blechern? Bessere Stimmen gibt es kostenlos: iPhone-Einstellungen → Bedienungshilfen → Gesprochene Inhalte → Stimmen, dort für die Sprache eine Stimme „Erweitert“ oder „Premium“ laden. Danach diese Seite neu laden.",
+  "tour_start": "Rundgang",
+  "tour_next": "Weiter",
+  "tour_back": "Zurück",
+  "tour_done": "Fertig",
+  "tour_close": "Rundgang schließen",
+  "tour_step": "{n} / {m}",
+  "tour_claude_only": "Nur in claude.ai"
 }

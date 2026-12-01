@@ -157,7 +157,7 @@ def test_origin_ui_strings_exist_in_every_language():
     for f in TPL.glob("ui.*.json"):
         ui = json.loads(f.read_text(encoding="utf-8"))
         assert {"origin_aria", "origin_all", "origin_none", "origin_reset"} <= set(ui), f.name
-        assert b.page_ui(ui, {}) == {k: val for k, val in ui.items() if not k.startswith("origin_")}
+        assert b.page_ui(ui, {"tour": [{}]}) == {k: val for k, val in ui.items() if not k.startswith("origin_")}
 
 
 def test_origin_build_is_rejected_without_config(tmp_path):

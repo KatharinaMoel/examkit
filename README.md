@@ -28,8 +28,13 @@ certification prep (AWS), shared in case it is useful.
 
 **Try it: <https://katharinamoel.github.io/examkit/>**
 
-The `example/` exam is built by GitHub Actions (`.github/workflows/demo.yml`) and published to this
-repository's GitHub Pages site on every push to `main`. Progress there lives only in your browser.
+The demo exam "Cloud Basics (Demo)" in `demo/` is built by GitHub Actions (`.github/workflows/demo.yml`)
+together with its print pack and published to this repository's GitHub Pages site on every push to `main`.
+Its content was written for the demo. "Take the tour" (or the address ending in `#tour`) walks through the
+page; steps for features that only work inside claude.ai (AI check, Claude voice, card feedback, sync)
+say so. Progress there lives only in your browser.
+
+`example/` is the small fixture the tests build; it is not published.
 
 ## Source tiers
 
@@ -91,6 +96,22 @@ A card may then carry `origin` (one of these keys) and `origin_detail` (short fr
 - Without `origins` the page is built exactly as before: the origin code (`engine/template/origin.html`
   and the `/*ORIGIN_...*/` hooks in the template) and the `origin_*` UI strings are left out.
 
+## Guided tour
+
+`exam.json` may list tour steps; the page then gets a "Take the tour" button in the title row:
+
+    "tour": [{"selector": "#ans", "title": "Answer first", "text": "Type before you look."},
+             {"selector": ".grade", "before": "#flip", "title": "Grade yourself", "text": "..."},
+             {"selector": "#coverage-out", "tab": "coverage", "title": "Coverage", "text": "...", "needs_claude": false}]
+
+- `selector` (CSS) is the element the step points at; `tab` (`cards`, `coverage`, `notes`, `plan`) opens a tab
+  first; `before` is clicked first when the target is not visible yet (e.g. `#flip` to show the grading buttons);
+  `needs_claude: true` adds the badge "Only inside claude.ai". Unknown keys are build errors.
+- A step whose target is missing is skipped. Esc closes the tour, the arrow keys step through it. It never
+  starts by itself, except when the address ends in `#tour`.
+- Without `tour` the page is built exactly as before: `engine/template/tour.html` and the `tour_*` UI
+  strings are left out.
+
 ## Mnemonics
 
 A card may carry `memo`, a short memory aid (an image or a play on the name) shown on the back of the
@@ -126,3 +147,5 @@ notes tab (Markdown + Mermaid), UI language files `de`/`en`, hardening.
 Session 2b (2026-10-07): progress export/import, retired.json, browser smoke test, print pack, GitHub Pages demo.
 Math (2026-10-23): optional MathJax formulas (`exam.json` `math`), protected in notes, checked in the print pack.
 Origins (2026-10-23): optional card origin (`exam.json` `origins`, card `origin`/`origin_detail`): badge, filter, counts.
+Demo tour (2026-12-01): public demo `demo/` ("Cloud Basics (Demo)", 21 cards, 3 notes, plan with print-pack download)
+and an optional guided tour (`exam.json` `tour`).
