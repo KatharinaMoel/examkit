@@ -187,5 +187,12 @@
   "theme_auto": "Auto",
   "theme_light": "Light",
   "theme_dark": "Dark",
-  "aria_theme": "Colour scheme"
+  "aria_theme": "Colour scheme",
+  "filter_title": "Choose cards",
+  "filter_all": "All decks",
+  "filter_clear": "Clear filters",
+  "more": "More",
+  "done": "Done",
+  "help": "Help",
+  "boxes_show": "Show boxes"
 }

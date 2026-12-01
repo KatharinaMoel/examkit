@@ -114,16 +114,30 @@ A card may then carry `origin` (one of these keys) and `origin_detail` (short fr
 
 ## Colour scheme
 
-The title row has a switch Auto | Light | Dark. Auto follows the device (or the theme the claude.ai
+The title row has a switch Auto | Light | Dark (three icons, named in `aria-label` and `title`). Auto follows the device (or the theme the claude.ai
 viewer sets on the page); Light and Dark override it. The choice is kept per page and device under
 `<storage_key>-theme` and applied by a small script in `<head>` before the first paint; Mermaid diagrams
 are drawn again in the new colours. Control borders use their own token `--edge`, so chips, buttons and
 fields keep at least 3:1 against the page in both schemes; `tests/test_theme.py` recomputes the WCAG
 contrast of the tokens.
 
-Filters and modes look different on the Cards tab: filters (decks, priority 1 only, mistakes only) are pills
-grouped in `#filters` and show a tick when on; modes (listen mode, answer by voice, thinking pause) sit in
-their own bar `#listenbar` as a play/stop button, a switch (`role="switch"`) and a select (5/10/20 s).
+## Cards tab header
+
+One row above the card: a filter button, listen mode and a "⋯" button.
+
+- **Filter button** (`#filterbtn`) names what is on ("All decks", or e.g. "Security · Priority 1 only · Mistakes
+  only"); "Mistakes only" turns its border red, because that filter is not saved and easy to forget. × clears
+  every filter. A tap opens the filter sheet (`#filtersheet`, a `<dialog>`) with the deck chips, the
+  priority 1 / mistakes chips and the origin chips; a tap on a chip applies at once.
+- **Listen mode** (`#listenbar`) shows only its play button until it runs; then the bar takes its own row with
+  pause, answer by voice (`role="switch"`) and the thinking pause (select, 5/10/20 s).
+- **⋯** opens the More sheet (`#moresheet`): history, save and load progress, reading voice, help (the former
+  footer texts) and, set apart in red, reset.
+- **Boxes** fold into a thin bar with one line of counts after the first grade of a session; a tap on the bar
+  opens them for the rest of the session (memory only, nothing stored).
+
+The ids of all moved controls stayed the same; only their parent changed. Sheets use `showModal()`, so focus
+stays inside, Esc and a tap on the backdrop close them, and focus returns to the button that opened them.
 
 ## Mnemonics
 
@@ -164,3 +178,5 @@ Demo tour (2026-12-01): public demo `demo/` ("Cloud Basics (Demo)", 21 cards, 3 
 and an optional guided tour (`exam.json` `tour`).
 Contrast and colour scheme (2026-12-01): `--edge` token for controls (WCAG 3:1), darker dark ground, switch Auto/Light/Dark,
 tour pop-up with accent border and arrow.
+Cards tab header (2026-12-01): one row with filter button, listen mode and "⋯"; filter and More sheets (`<dialog>`),
+boxes fold into a bar after the first grade, icon-only colour scheme switch.

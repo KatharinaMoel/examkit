@@ -183,7 +183,7 @@ def test_failing_claude_voice_falls_back_to_the_browser_voice(tmp_path, built):
 
 def test_speaker_icons_sit_top_right_and_the_text_buttons_are_gone(tmp_path, built):
     """Question: speaker as the last item of the card head; solution: in the head row of the solution box.
-    History and "last graded" share the solution markup but get no speaker; the chooser moved to the foot."""
+    History and "last graded" share the solution markup but get no speaker; the chooser sits in the More sheet."""
     html, _ = built
     probe = UI + """
   const q = document.getElementById('speak'), head = document.querySelector('#stage .card-head');
@@ -192,7 +192,7 @@ def test_speaker_icons_sit_top_right_and_the_text_buttons_are_gone(tmp_path, bui
   d.dataset.want = UIS.speak;
   d.dataset.textbtns = String(document.querySelectorAll('#stage .btn[data-speak]').length);
   d.dataset.skip = String(!!document.getElementById('skip'));
-  d.dataset.foot = String(!!document.getElementById('voices').closest('.foot'));
+  d.dataset.foot = String(!!document.getElementById('voices').closest('#moresheet'));
   document.getElementById('flip').click();
   d.dataset.ahead = String(document.querySelectorAll('#stage .solution .sol-head [data-speak^="a:"]').length);
   d.dataset.badges = String(document.querySelectorAll('#stage .spk .lng').length);

@@ -156,7 +156,7 @@ def test_browser_walks_the_demo_tour(tmp_path):
 @needs_chrome
 def test_browser_skips_a_missing_target(tmp_path):
     tour = [{"selector": "h1", "title": "One", "text": "a"}, {"selector": "#nowhere", "title": "Gone", "text": "b"},
-            {"selector": "#export", "title": "Three", "text": "c"}]
+            {"selector": "#morebtn", "title": "Three", "text": "c"}]
     ex = with_tour(tmp_path, tour)
     assert build(ex).returncode == 0
     html = (ex / "build" / "index.html").read_text(encoding="utf-8")

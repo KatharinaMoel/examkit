@@ -187,5 +187,12 @@
   "theme_auto": "Auto",
   "theme_light": "Hell",
   "theme_dark": "Dunkel",
-  "aria_theme": "Farbschema"
+  "aria_theme": "Farbschema",
+  "filter_title": "Karten auswählen",
+  "filter_all": "Alle Stapel",
+  "filter_clear": "Filter zurücksetzen",
+  "more": "Mehr",
+  "done": "Fertig",
+  "help": "Hilfe",
+  "boxes_show": "Kästen zeigen"
 }
