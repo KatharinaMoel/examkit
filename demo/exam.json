@@ -102,9 +102,14 @@
   },
   {
    "selector": "#filterbtn",
-   "title": "Decks and filters",
-   "text": "This button says which cards you study: all decks or one, only core cards, only the ones you got wrong. Tap it to change the choice; × clears every filter.",
+   "title": "Decks",
+   "text": "This button says which decks you study: all of them, one, or a mix. Tap it and tap several decks to study them together.",
    "tab": "cards"
+  },
+  {
+   "selector": "#qfilters",
+   "title": "Focus",
+   "text": "Only core cards, or only the cards you got wrong. A card leaves “Mistakes only” once you answer it right again. While a filter is on, you see how many cards are in play; × clears every filter."
   },
   {
    "selector": "#listenbar",

@@ -123,12 +123,18 @@ contrast of the tokens.
 
 ## Cards tab header
 
-One row above the card: a filter button, listen mode and a "⋯" button.
+Two rows above the card: the deck button, listen mode and a "⋯" button; below them the two quick filters.
 
-- **Filter button** (`#filterbtn`) names what is on ("All decks", or e.g. "Security · Priority 1 only · Mistakes
-  only"); "Mistakes only" turns its border red, because that filter is not saved and easy to forget. × clears
-  every filter. A tap opens the filter sheet (`#filtersheet`, a `<dialog>`) with the deck chips, the
-  priority 1 / mistakes chips and the origin chips; a tap on a chip applies at once.
+- **Deck button** (`#filterbtn`) names the chosen decks ("All decks", "Security" or a mix like "Concepts,
+  Security") and the origin. A tap opens the sheet (`#filtersheet`, a `<dialog>`) with the deck chips and the
+  origin chips. Tap several deck chips to mix them; "All" clears the mix, and picking every deck is the same as all.
+  One deck is stored as before (`ui.deck`); a mix goes into the new field `ui.decks` next to `deck: "alle"`, so an
+  older page shows all decks rather than none.
+- **Quick filters** (`#qfilters`): "Priority 1 only" and "Mistakes only" as switches (`aria-pressed`), one tap
+  away; "Mistakes only" turns red while on. While any filter is on, the row says how many cards are in play
+  ("13 of 21 cards") and × clears every filter. "Mistakes only" has an end: a card got wrong leaves it once it
+  is back in box "almost", i.e. answered right after the mistake (computed from the stored fields); when none
+  is left, the card area says so and offers to turn the filter off.
 - **Listen mode** (`#listenbar`) shows only its play button until it runs; then the bar takes its own row with
   pause, answer by voice (`role="switch"`) and the thinking pause (select, 5/10/20 s).
 - **⋯** opens the More sheet (`#moresheet`): history, save and load progress, reading voice, help (the former
@@ -179,4 +185,5 @@ and an optional guided tour (`exam.json` `tour`).
 Contrast and colour scheme (2026-12-01): `--edge` token for controls (WCAG 3:1), darker dark ground, switch Auto/Light/Dark,
 tour pop-up with accent border and arrow.
 Cards tab header (2026-12-01): one row with filter button, listen mode and "⋯"; filter and More sheets (`<dialog>`),
-boxes fold into a bar after the first grade, icon-only colour scheme switch.
+boxes fold into a bar after the first grade, icon-only colour scheme switch. Quick filters (2026-12-01): priority 1
+and mistakes as switches below the deck button, decks can be mixed, count of cards in play, "Mistakes only" ends.

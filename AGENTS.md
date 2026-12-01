@@ -65,7 +65,14 @@ all), `#listenbar` (only the play button until listen mode runs, then its own ro
 `<dialog id="moresheet">` (the old `.foot` is gone, `#aistate` sits under the card). The boxes fold into `#boxbar` after the
 first grade of a session (`ui.folded`, `ui.headOpen`, memory only). Theme buttons are icons named via `aria-label`/`title`.
 Ids of moved controls are unchanged; elements in a closed sheet are not visible, so tour steps point at `#filterbtn` and
-`#morebtn`, and the boxes step opens the bar first (`before: "#boxbar"`). Tests `tests/test_header.py`. Repo `KatharinaMoel/examkit`,
+`#morebtn`, and the boxes step opens the bar first (`before: "#boxbar"`). Tests `tests/test_header.py`. Quick filters (2026-12-01, after a learning-app and a UX review): `#p1only`
+and `#weakonly` moved out of the sheet into a second header row `#qfilters`; `#filterbtn` names only decks and
+origin; while a filter is on `#fcount` shows "n of m cards" plus `#filterclear` (the red border on the filter button
+is gone, the pressed "Mistakes only" chip is red). Decks can be mixed (`ui.decks`, a Set; empty = all): one deck is
+stored as before in `ui.deck`, a mix as `ui.decks` array next to `deck: "alle"` (new field in the local `ui`
+object, like `ui.origin`; old pages fall back to all decks). "Mistakes only" (`isWeak`) = `w>0 && b<2` and not
+tagged low, so a card leaves it once answered right after the mistake; empty state with "turn off". Origin chips now
+follow `#chips` (`origin.html`). Demo tour: `#filterbtn` step "Decks" plus a `#qfilters` step. Repo `KatharinaMoel/examkit`,
 demo live at <https://katharinamoel.github.io/examkit/> (first workflow run 2026-10-07 passed). Install:
 `python3 -m pip install --user -r requirements.txt`.
 First exam `exams/aws-clf-c02` is live as a private claude.ai artifact (coverage + notes tabs).
@@ -92,7 +99,7 @@ Next:
    without `math`/`origins` has no golden test; the frontmatter parser silently drops YAML block lists for `covers`; card
    fields are not type-checked and duplicate `covers` count twice; reset does not propagate across devices (merge never
    deletes), the first plan snapshot can replace local ticks, import accepts any numeric box and future timestamps (storage
-   protocol is frozen, so fixes need care); "Nur Fehler" (`w>0`) never empties; small touch targets in the footer; `mermaid@11`
+   protocol is frozen, so fixes need care); small touch targets in the footer; `mermaid@11`
    unpinned; the full `exam.json` incl. `notes_dir` is embedded in the page.
 
 Before starting any of this: run the tests, then `python3 engine/build.py example`.
