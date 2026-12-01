@@ -39,12 +39,16 @@ html,body{height:100%}
 body{background:var(--ground);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.45;padding-inline:16px;padding-block:12px 28px}
 .wrap{max-width:560px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
 header{display:flex;flex-direction:column;gap:10px}
-.top{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.titles{flex:1;min-width:0;display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}
+.titles h1{flex-basis:100%}
 h1{font-size:19px;margin:0;letter-spacing:.01em;text-wrap:balance}
 .sync{font-family:var(--mono);font-size:11.5px;color:var(--muted)}
-.topr{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-left:auto}
-.theme{display:inline-flex;border:1px solid var(--edge);border-radius:999px;overflow:hidden;background:var(--card)}
-.theme button{font:inherit;font-size:13px;border:0;background:none;color:var(--ink);padding:5px 11px;min-height:32px;cursor:pointer}
+/* Colour scheme: three icon buttons (name in aria-label and title), so the title row stays one row on phones */
+.theme{flex:none;display:inline-flex;border:1px solid var(--edge);border-radius:999px;overflow:hidden;background:var(--card)}
+.theme button{border:0;background:none;color:var(--ink);width:36px;min-height:32px;padding:0;display:grid;place-items:center;cursor:pointer}
+.theme svg{width:16px;height:16px}
+@media (pointer:coarse){.theme button{width:44px;min-height:44px}}
 .theme button+button{border-left:1px solid var(--edge)}
 .theme button[aria-pressed="true"]{background:var(--accent);color:var(--on-accent)}
 /* Progress: the four boxes of the Leitner system */
@@ -65,7 +69,52 @@ h1{font-size:19px;margin:0;letter-spacing:.01em;text-wrap:balance}
 .chip[aria-pressed="true"]::before{content:"\2713\00a0" / ""}
 .filters{display:flex;flex-direction:column;gap:6px}
 @media (pointer:coarse){.chip{min-height:44px}}
-.listenbar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:8px;margin-top:6px;background:var(--card);border:1px solid var(--line);border-radius:12px}
+/* Header: one row (filter summary, listen, more). Filters and rarely used actions open in sheets.
+   While listen mode runs the bar takes its own row and shows pause, answer by voice and the thinking pause. */
+.headbar{display:grid;grid-template-columns:minmax(0,1fr) auto auto;grid-template-areas:"filter listen more";gap:8px;align-items:center}
+/* An active filter or a running listen mode takes the row's width: the summary must stay readable */
+.headbar[data-listen],.headbar[data-filtered]{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"filter more" "listen listen"}
+.fgroup{grid-area:filter;display:flex;gap:6px;min-width:0}
+.headbar .listenbar{grid-area:listen}
+.morebtn{grid-area:more}
+.listenbar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:8px;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.headbar:not([data-listen]) .listenbar{padding:0;background:none;border:0}
+.headbar:not([data-listen]) .listenbar>:not(#hoerbtn){display:none}
+.filterbtn{flex:1 1 auto;min-width:0;font:inherit;font-size:15px;min-height:44px;padding:0 12px;border:1px solid var(--edge);border-radius:999px;background:var(--card);color:var(--ink);display:inline-flex;gap:8px;align-items:center;cursor:pointer;text-align:left}
+.filterbtn svg{width:15px;height:15px;flex:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linejoin:round}
+.filterbtn{padding-block:6px}
+.filterbtn .fsum{flex:1;min-width:0;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
+.filterbtn .caret{flex:none;color:var(--muted)}
+/* "Only mistakes" is not saved and easy to forget: the summary shows it in the error colour */
+.filterbtn.warn{border-color:var(--bad);box-shadow:0 0 0 1px var(--bad) inset}
+.fclear,.morebtn{flex:none;width:44px;height:44px;padding:0;border:1px solid var(--edge);border-radius:50%;background:var(--card);color:var(--ink);display:grid;place-items:center;cursor:pointer;font:inherit;font-size:20px;line-height:1}
+.morebtn svg{width:18px;height:18px;fill:currentColor}
+/* After the first grade the four boxes fold into a thin bar with one line of counts; a tap opens them again */
+.boxbar{font:inherit;width:100%;min-height:44px;padding:4px 2px;border:0;background:none;color:var(--muted);display:flex;flex-direction:column;justify-content:center;gap:6px;cursor:pointer;text-align:left}
+.boxbar .bar{display:flex;gap:2px;height:6px;border-radius:3px;overflow:hidden;background:var(--line)}
+.boxbar .bar i{display:block;min-width:0}
+.boxbar .bar i[data-seg="0"]{background:var(--edge)}.boxbar .bar i[data-seg="1"]{background:var(--mid)}
+.boxbar .bar i[data-seg="2"]{background:var(--accent)}.boxbar .bar i[data-seg="3"]{background:var(--ok)}
+.boxbar-t{font-family:var(--mono);font-size:12px}
+/* Sheets: bottom sheet on phones, a centred panel from 720px on */
+dialog.sheet{border:0;padding:0;margin:auto auto 0;width:100%;max-width:560px;max-height:85vh;box-sizing:border-box;overflow:auto;overscroll-behavior:contain;
+  background:var(--pop);color:var(--ink);border-radius:14px 14px 0 0;border-top:2px solid var(--accent)}
+dialog.sheet::backdrop{background:var(--shade)}
+@media (min-width:720px){dialog.sheet{margin:auto;border-radius:14px;border:2px solid var(--accent)}}
+.sheet-in{padding:0 16px 20px;display:flex;flex-direction:column;gap:10px}
+.sheet-head{position:sticky;top:0;z-index:1;background:var(--pop);display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0 6px}
+.sheet h2{font-size:17px;margin:0}
+.sheet h3{font-size:13px;font-weight:700;color:var(--muted);margin:6px 0 0}
+.sheet-done{font:inherit;font-size:15px;font-weight:700;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--accent);background:var(--accent);color:var(--on-accent);cursor:pointer}
+.morelist{display:flex;flex-direction:column}
+.mitem{font:inherit;font-size:15.5px;text-align:left;min-height:48px;padding:8px 2px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);cursor:pointer}
+.mitem-d{border-bottom:1px solid var(--line)}
+.mitem-d>summary{min-height:48px;box-sizing:border-box;padding:12px 2px;cursor:pointer;font-size:15.5px;color:var(--ink)}
+.help p{font-size:14px;line-height:1.5;color:var(--muted);margin:0 0 10px}
+.danger{margin-top:14px;display:flex;flex-direction:column;gap:8px}
+.mitem.bad{color:var(--bad);border:1px solid var(--bad);border-radius:8px;padding:8px 12px}
+.aistate{font-size:13px;color:var(--muted);margin:0}.aistate:empty{display:none}
+#importstate:empty{display:none}
 .mode{font:inherit;font-size:15px;min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--edge);background:var(--card);color:var(--ink);display:inline-flex;gap:8px;align-items:center;cursor:pointer}
 .mode svg{width:14px;height:14px;fill:currentColor;flex:none}
 .mode.play{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
@@ -81,7 +130,7 @@ h1{font-size:19px;margin:0;letter-spacing:.01em;text-wrap:balance}
 .hoerstate{font-family:var(--mono);font-size:12.5px;color:var(--accent)}
 .hoerstate:empty{display:none}
 .chip small{font-family:var(--mono);font-size:11px;opacity:.75;margin-left:4px}
-details.voices summary{cursor:pointer;font-size:14px;color:var(--muted)}
+
 .vrow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px}
 .vrow label{flex:none;font-size:14px}
 .vrow select{flex:1 1 12em;min-width:0;max-width:100%;font:inherit;font-size:16px;min-height:36px;border:1px solid var(--edge);border-radius:8px;background:var(--card);color:var(--ink)}
@@ -146,11 +195,10 @@ footer.build{max-width:560px;margin:14px auto 0;font-family:var(--mono);font-siz
 .g-ok{color:var(--ok)!important;border-color:var(--ok)!important}
 .grade .btn.sug{outline:2px solid currentColor;outline-offset:1px}
 .empty{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 14px;display:flex;flex-direction:column;gap:10px}
-.foot{font-size:13px;color:var(--muted);display:flex;flex-direction:column;gap:6px}
 .resetbox{font-size:13px;padding:8px 10px;border:1px solid #c0392b;border-radius:8px;background:color-mix(in srgb,#c0392b 8%,transparent)}
 .resetbox button{margin:0 2px}
 .resetbox button[disabled]{opacity:.5;cursor:default;text-decoration:none}
-.foot button{font:inherit;font-size:13px;background:none;border:none;color:var(--accent);padding:0;cursor:pointer;text-decoration:underline;align-self:flex-start}
+.resetbox button,#importstate button{font:inherit;font-size:13px;background:none;border:none;color:var(--accent);padding:0;cursor:pointer;text-decoration:underline}
 /* Tabs */
 .tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:var(--line);padding:3px;border-radius:10px}
 .tab{font:inherit;font-size:14px;font-weight:700;border:none;border-radius:8px;padding:8px 4px;background:transparent;color:var(--muted);cursor:pointer;min-height:40px}
@@ -207,14 +255,14 @@ details.cov .covnotes button{font:inherit;font-size:13px;border:1px solid var(--
 
 <div class="wrap">
   <div class="top">
-    <h1></h1>
-    <div class="topr">
+    <div class="titles">
+      <h1></h1>
       <span class="sync" id="sync" data-ui="sync_loading"></span>
-      <div class="theme" id="theme" role="group" data-ui-label="aria_theme">
-        <button type="button" data-theme-set="auto" aria-pressed="true" data-ui="theme_auto"></button>
-        <button type="button" data-theme-set="light" aria-pressed="false" data-ui="theme_light"></button>
-        <button type="button" data-theme-set="dark" aria-pressed="false" data-ui="theme_dark"></button>
-      </div>
+    </div>
+    <div class="theme" id="theme" role="group" data-ui-label="aria_theme">
+      <button type="button" data-theme-set="auto" aria-pressed="true" data-ui-label="theme_auto"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 2.4a5.6 5.6 0 0 1 0 11.2z" fill="currentColor"/></svg></button>
+      <button type="button" data-theme-set="light" aria-pressed="false" data-ui-label="theme_light"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3" fill="currentColor"/><path d="M8 1.2v1.9M8 12.9v1.9M1.2 8h1.9M12.9 8h1.9M3.2 3.2l1.3 1.3M11.5 11.5l1.3 1.3M3.2 12.8l1.3-1.3M11.5 4.5l1.3-1.3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+      <button type="button" data-theme-set="dark" aria-pressed="false" data-ui-label="theme_dark"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13.6 10.2A6 6 0 0 1 5.8 2.4a6 6 0 1 0 7.8 7.8z" fill="currentColor"/></svg></button>
     </div>
   </div>
   <div class="tabs" role="tablist">
@@ -246,48 +294,73 @@ details.cov .covnotes button{font:inherit;font-size:13px;border:1px solid var(--
 
   <section id="view-cards">
   <div class="wrap">
-  <header>
-    <div class="boxes" data-ui-label="aria_boxes">
+  <header id="head">
+    <div class="boxes" id="boxes" data-ui-label="aria_boxes">
       <button type="button" class="box" data-fach="0" aria-pressed="false"><b id="n0">0</b><span data-ui="box_0"></span></button>
       <button type="button" class="box" data-fach="1" aria-pressed="false"><b id="n1">0</b><span data-ui="box_1"></span></button>
       <button type="button" class="box" data-fach="2" aria-pressed="false"><b id="n2">0</b><span data-ui="box_2"></span></button>
       <button type="button" class="box done" data-fach="3" aria-pressed="false"><b id="n3">0</b><span data-ui="box_3"></span></button>
     </div>
+    <button type="button" class="boxbar" id="boxbar" hidden><span class="bar" aria-hidden="true"><i data-seg="0"></i><i data-seg="1"></i><i data-seg="2"></i><i data-seg="3"></i></span><span class="boxbar-t" id="boxbar-t"></span></button>
     <div class="fachinfo" id="fachinfo" hidden></div>
-    <div class="filters" id="filters">
-      <div class="chips" id="chips" role="group" data-ui-label="aria_decks"></div>
-      <div class="chips" role="group" data-ui-label="aria_filter">
-        <button class="chip" id="p1only" aria-pressed="false" data-ui="filter_p1"></button>
-        <button class="chip" id="weakonly" aria-pressed="false" data-ui="filter_weak"></button>
+    <div class="headbar" id="headbar">
+      <div class="fgroup">
+        <button type="button" class="filterbtn" id="filterbtn" aria-haspopup="dialog" aria-expanded="false" aria-controls="filtersheet"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3h12l-4.6 5.4v4.4l-2.8 1.4V8.4z"/></svg><span class="fsum" id="filtersum"></span><span class="caret" aria-hidden="true">▾</span></button>
+        <button type="button" class="fclear" id="filterclear" hidden data-ui-label="filter_clear">×</button>
       </div>
-    </div>
-    <div class="listenbar" id="listenbar" role="group" data-ui-label="listen">
-      <button class="mode play" id="hoerbtn" type="button" aria-pressed="false"><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"/></svg><svg class="i-stop" viewBox="0 0 16 16" aria-hidden="true"><rect x="3.5" y="3.5" width="9" height="9" rx="1"/></svg><span id="hoerlabel" data-ui="listen"></span></button>
-      <button class="mode" id="hoerhalt" type="button" hidden data-ui="pause"></button>
-      <button class="switch" id="hoervoice" type="button" role="switch" aria-checked="false"><span class="track" aria-hidden="true"><span class="knob"></span></span><span data-ui="listen_voice"></span></button>
-      <label class="pausesel"><span data-ui="think_pause"></span><select id="hoerpause"></select></label>
+      <div class="listenbar" id="listenbar" role="group" data-ui-label="listen">
+        <button class="mode play" id="hoerbtn" type="button" aria-pressed="false"><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"/></svg><svg class="i-stop" viewBox="0 0 16 16" aria-hidden="true"><rect x="3.5" y="3.5" width="9" height="9" rx="1"/></svg><span id="hoerlabel" data-ui="listen"></span></button>
+        <button class="mode" id="hoerhalt" type="button" hidden data-ui="pause"></button>
+        <button class="switch" id="hoervoice" type="button" role="switch" aria-checked="false"><span class="track" aria-hidden="true"><span class="knob"></span></span><span data-ui="listen_voice"></span></button>
+        <label class="pausesel"><span data-ui="think_pause"></span><select id="hoerpause"></select></label>
+      </div>
+      <button type="button" class="morebtn" id="morebtn" aria-haspopup="dialog" aria-expanded="false" aria-controls="moresheet" data-ui-label="more"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="3" cy="8" r="1.6"/><circle cx="8" cy="8" r="1.6"/><circle cx="13" cy="8" r="1.6"/></svg></button>
     </div>
     <div class="hoerstate" id="hoerstate" aria-live="polite"></div>
   </header>
 
   <main id="stage"></main>
+  <p class="aistate" id="aistate"></p>
 
-  <div class="foot">
-    <span data-ui="foot_repeat"></span>
-    <span data-ui="foot_box"></span>
-    <span data-ui="foot_dictate"></span>
-    <span data-ui="foot_listen"></span>
-    <span id="aistate"></span>
-    <button id="histbtn" type="button" data-ui="hist_btn"></button>
-    <div id="hist" hidden></div>
-    <button id="reset" type="button" data-ui="reset_btn"></button>
-    <div id="resetbox" class="resetbox" hidden></div>
-    <button id="export" type="button" data-ui="export_btn"></button>
-    <button id="import" type="button" data-ui="import_btn"></button>
-    <input id="importfile" type="file" accept="application/json,.json" hidden>
-    <span id="importstate" aria-live="polite"></span>
-    <details class="voices" id="voices" hidden><summary data-ui="voice"></summary><div id="voicelist"></div></details>
-  </div>
+  <dialog class="sheet" id="filtersheet" aria-labelledby="filtersheet-h">
+    <div class="sheet-in">
+      <div class="sheet-head"><h2 id="filtersheet-h" data-ui="filter_title"></h2><button type="button" class="sheet-done" data-close data-ui="done"></button></div>
+      <div class="filters" id="filters">
+        <h3 data-ui="aria_decks"></h3>
+        <div class="chips" id="chips" role="group" data-ui-label="aria_decks"></div>
+        <h3 data-ui="aria_filter"></h3>
+        <div class="chips" role="group" data-ui-label="aria_filter">
+          <button class="chip" id="p1only" aria-pressed="false" data-ui="filter_p1"></button>
+          <button class="chip" id="weakonly" aria-pressed="false" data-ui="filter_weak"></button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="sheet" id="moresheet" aria-labelledby="moresheet-h">
+    <div class="sheet-in">
+      <div class="sheet-head"><h2 id="moresheet-h" data-ui="more"></h2><button type="button" class="sheet-done" data-close data-ui="done"></button></div>
+      <div class="morelist">
+        <button id="histbtn" class="mitem" type="button" data-ui="hist_btn"></button>
+        <div id="hist" hidden></div>
+        <button id="export" class="mitem" type="button" data-ui="export_btn"></button>
+        <button id="import" class="mitem" type="button" data-ui="import_btn"></button>
+        <input id="importfile" type="file" accept="application/json,.json" hidden>
+        <span id="importstate" aria-live="polite"></span>
+        <details class="voices mitem-d" id="voices" hidden><summary data-ui="voice"></summary><div id="voicelist"></div></details>
+        <details class="help mitem-d"><summary data-ui="help"></summary>
+          <p data-ui="foot_repeat"></p>
+          <p data-ui="foot_box"></p>
+          <p data-ui="foot_dictate"></p>
+          <p data-ui="foot_listen"></p>
+        </details>
+        <div class="danger">
+          <button id="reset" class="mitem bad" type="button" data-ui="reset_btn"></button>
+          <div id="resetbox" class="resetbox" hidden></div>
+        </div>
+      </div>
+    </div>
+  </dialog>
   </div>
   </section>
 </div>
@@ -311,6 +384,7 @@ document.querySelector('h1').textContent = CONFIG.title;
 for(const el of document.querySelectorAll('[data-ui]')) el.textContent = T(el.dataset.ui);
 for(const el of document.querySelectorAll('[data-ui-placeholder]')) el.placeholder = T(el.dataset.uiPlaceholder);
 for(const el of document.querySelectorAll('[data-ui-label]')) el.setAttribute('aria-label', T(el.dataset.uiLabel));
+for(const el of document.querySelectorAll('#theme button')) el.title = el.getAttribute('aria-label');
 document.getElementById('build-stamp').textContent = T('build_stamp', {t: BUILD.built_at, cards: BUILD.cards, model: BUILD.model_cards});
 </script>/*ORIGIN*//*TOUR*/
 <script>
@@ -519,6 +593,10 @@ function pool(){ const B = base(); return ui.fach==null ? B : B.filter(c=>fachOf
 function counts(){
   const n=[0,0,0,0]; for(const c of base()) n[fachOf(c.id)]++;
   n.forEach((v,i)=>$('n'+i).textContent=v);
+  const line = n.map((v,i)=>`${v} ${FACHNAME[i]}`).join(' · ');
+  $('boxbar-t').textContent = line; $('boxbar').setAttribute('aria-label', T('boxes_show') + ': ' + line);
+  document.querySelectorAll('#boxbar [data-seg]').forEach(i=>{ const v = n[+i.dataset.seg]; i.style.flex = v ? `${v} 1 0` : '0 0 0'; i.hidden = !v; });
+  filterSum(); headUI();
   document.querySelectorAll('[data-fach]').forEach(b=>b.setAttribute('aria-pressed', String(ui.fach===+b.dataset.fach)));
   const info = $('fachinfo');
   if(ui.fach==null){ info.hidden = true; return; }
@@ -528,6 +606,40 @@ function counts(){
   $('fachaus').onclick = ()=>setFach(null);
 }
 const FACHNAME = [0,1,2,3].map(i=>T(`box_${i}`));
+// Header in two states: choosing (boxes open) and studying. The first grade of a session folds the boxes into a
+// thin bar; a tap on the bar opens them for the rest of the session. Memory only, never stored.
+function headUI(){ const f = ui.folded && !ui.headOpen && ui.fach==null; $('boxes').hidden = f; $('boxbar').hidden = !f; }
+$('boxbar').onclick = ()=>{ ui.headOpen = true; headUI(); const b = document.querySelector('#boxes .box'); if(b) b.focus({preventScroll: true}); };
+// The filter button names what is on: deck, priority 1, origin, only mistakes. × clears all of them.
+function filterSum(){
+  const parts = [ui.deck==='alle' ? T('filter_all') : (DECKS[ui.deck] || ui.deck)];
+  if(ui.p1) parts.push(T('filter_p1'));
+  const o = document.querySelector('#origins [aria-pressed="true"]:not([data-origin=""])');
+  if(o && o.firstChild) parts.push(o.firstChild.textContent);
+  if(ui.weak) parts.push(T('filter_weak'));
+  const sum = parts.join(' · '), b = $('filterbtn');
+  $('filtersum').textContent = sum; b.setAttribute('aria-label', T('filter_title') + ': ' + sum);
+  b.classList.toggle('warn', !!ui.weak);
+  $('filterclear').hidden = ui.deck==='alle' && parts.length===1;
+  $('headbar').toggleAttribute('data-filtered', !$('filterclear').hidden);
+}
+$('filterclear').onclick = ()=>{
+  ui.deck = 'alle'; ui.p1 = false; ui.weak = false; ui.fachSeen = new Set(); ui.cur = null; saveLocal(); renderChips();
+  const o = document.querySelector('#origins [data-origin=""][aria-pressed="false"]');
+  if(o) o.click(); else next();   // the origin chip takes the page's own path (save, next)
+  $('filterbtn').focus({preventScroll: true});
+};
+// Sheets are <dialog>s: showModal gives the focus trap, Esc and the backdrop; a tap on the backdrop closes too
+function sheet(id, btnId){
+  const d = $(id), b = $(btnId);
+  // the close event comes a task later; button state and focus are set at once, Esc reaches them through the event
+  const after = ()=>{ if(b.getAttribute('aria-expanded')==='false') return; b.setAttribute('aria-expanded', 'false'); b.focus({preventScroll: true}); };
+  const shut = ()=>{ if(d.close) d.close(); else d.removeAttribute('open'); after(); };
+  b.onclick = ()=>{ if(d.open) return; if(d.showModal) d.showModal(); else d.setAttribute('open', ''); b.setAttribute('aria-expanded', 'true'); };
+  d.addEventListener('close', after);
+  d.addEventListener('click', e=>{ if(e.target===d || e.target.closest('[data-close]')) shut(); });
+}
+sheet('filtersheet', 'filterbtn'); sheet('moresheet', 'morebtn');
 function setFach(f){ ui.fach = (f===ui.fach) ? null : f; ui.fachSeen = new Set(); ui.cur = null; next(); }
 function pick(){
   if(ui.fach!=null){
@@ -555,6 +667,7 @@ function renderChips(){
     `<button class="chip" data-deck="${esc(k)}" aria-pressed="${ui.deck===k}">${esc(v)}<small>${k==='alle'?CARDS.length:byDeck[k]}</small></button>`).join('');
   $('p1only').setAttribute('aria-pressed', ui.p1);
   $('weakonly').setAttribute('aria-pressed', ui.weak);
+  filterSum();
 }
 
 // Late "sample" runtime: put the check button next to "flip" without rebuilding the card (keeps typing/dictation alive)
@@ -923,6 +1036,7 @@ function hoerUI(msg){
   if(!ps.options.length) ps.innerHTML = [5, 10, 20].map(n => `<option value="${n}">${esc(T('seconds', {n}))}</option>`).join('');
   ps.value = String(hoer.pause);
   $('hoerhalt').hidden = !hoer.on;
+  $('headbar').toggleAttribute('data-listen', !!hoer.on);
   $('hoerhalt').textContent = hoer.paused ? T('resume') : T('pause');
   $('hoerhalt').setAttribute('aria-pressed', String(hoer.paused));
   if(msg!=null) $('hoerstate').textContent = msg;
@@ -1077,6 +1191,7 @@ function grade(c, g){
   const S = applyGrade(prev, g);
   state.cards[c.id] = S; saveLocal(); persist(c.id, S);
   logHist(c.id, g, prev); ui.lastGraded = {id: c.id, t: hist[0].t};
+  ui.folded = true;
   remember(c.id); next(); toCard();
 }
 

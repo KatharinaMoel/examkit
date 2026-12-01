@@ -96,13 +96,14 @@
   {
    "selector": ".boxes",
    "title": "Boxes",
-   "text": "New, box 1, box 2, learned: the boxes show where you stand. Tap one to practise only those cards.",
-   "tab": "cards"
+   "text": "New, box 1, box 2, learned: the boxes show where you stand. Tap one to practise only those cards. After your first grade they fold into a thin bar; tap it to open them again.",
+   "tab": "cards",
+   "before": "#boxbar"
   },
   {
-   "selector": "#filters",
+   "selector": "#filterbtn",
    "title": "Decks and filters",
-   "text": "Filters choose which cards you study: a deck, only core cards, or only the ones you got wrong. A tick shows what is on.",
+   "text": "This button says which cards you study: all decks or one, only core cards, only the ones you got wrong. Tap it to change the choice; × clears every filter.",
    "tab": "cards"
   },
   {
@@ -112,9 +113,9 @@
    "text": "Modes change how you study, not which cards. Listen mode reads card after card aloud, e.g. on a walk; with \"Answer by voice\" you answer aloud, and the thinking pause gives you time before the answer is read."
   },
   {
-   "selector": "#export",
-   "title": "Your progress",
-   "text": "Progress stays in this browser. Export saves it as a file, import loads it on another device.",
+   "selector": "#morebtn",
+   "title": "More",
+   "text": "History, export and import of your progress, the reading voice, help and reset live here. Progress stays in this browser; export saves it as a file, import loads it on another device.",
    "tab": "cards"
   },
   {
