@@ -194,5 +194,9 @@
   "more": "Mehr",
   "done": "Fertig",
   "help": "Hilfe",
-  "boxes_show": "Kästen zeigen"
+  "boxes_show": "Kästen zeigen",
+  "filter_count": "{n} von {total} Karten",
+  "decks_multi": "Mehrere antippen, um Stapel zu mischen.",
+  "empty_weak": "Keine offenen Fehler in dieser Auswahl.",
+  "weak_off": "„Nur Fehler“ ausschalten"
 }

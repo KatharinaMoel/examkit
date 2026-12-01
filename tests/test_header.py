@@ -1,4 +1,4 @@
-"""Cards-tab header: filter summary with a filter sheet, a More sheet, boxes that fold after the first grade,
+"""Cards-tab header: deck filter button with a sheet (decks can be mixed), priority 1 and mistakes as switches below, a More sheet, boxes that fold after the first grade,
 a listen bar that grows only while listen mode runs, icon-only colour scheme buttons."""
 import json
 import pathlib
@@ -18,33 +18,78 @@ shown = "el => !!el && el.getClientRects().length > 0"
 
 
 @needs_chrome
-def test_browser_filter_summary_and_clear(tmp_path):
+def test_browser_filter_summary_mix_and_clear(tmp_path):
     html = built(tmp_path)
     js = """
-    const sum = () => document.getElementById('filtersum').textContent, clr = document.getElementById('filterclear');
-    const btn = document.getElementById('filterbtn');
-    d.dataset.start = sum() + '|' + clr.hidden + '|' + btn.getAttribute('aria-label');
-    document.querySelector('#chips [data-deck=security]').click();
-    document.getElementById('p1only').click();
-    document.getElementById('weakonly').click();
-    d.dataset.on = sum() + '|' + clr.hidden + '|' + btn.classList.contains('warn');
+    const sum = () => document.getElementById('filtersum').textContent, cnt = document.getElementById('fcount');
+    const btn = document.getElementById('filterbtn'), saved = () => JSON.stringify(JSON.parse(localStorage.getItem(CONFIG.storage_key)).ui);
     const top = el => Math.round(el.getBoundingClientRect().top);
-    d.dataset.ownrow = String(top(document.getElementById('hoerbtn')) > top(btn));
-    d.dataset.saved = JSON.stringify(JSON.parse(localStorage.getItem(CONFIG.storage_key)).ui);
-    clr.click();
-    d.dataset.off = sum() + '|' + clr.hidden + '|' + btn.classList.contains('warn') + '|' + (document.activeElement === btn);
-    d.dataset.chips = [...document.querySelectorAll('#filters [aria-pressed=true]')].map(b => b.dataset.deck || b.id).join();
-    d.dataset.cleared = JSON.stringify(JSON.parse(localStorage.getItem(CONFIG.storage_key)).ui);
+    d.dataset.start = sum() + '|' + cnt.hidden + '|' + btn.getAttribute('aria-label');
+    const chip = k => document.querySelector('#chips [data-deck=' + k + ']');
+    chip('security').click();
+    d.dataset.one = sum() + '|' + saved();
+    chip('concepts').click();
+    d.dataset.mix = sum() + '|' + saved() + '|' + [...document.querySelectorAll('#chips [aria-pressed=true]')].map(b => b.dataset.deck).join();
+    document.getElementById('p1only').click();
+    const cards = JSON.parse(document.getElementById('cards').textContent);
+    const want = cards.filter(c => ['security','concepts'].includes(c.deck) && c.p === 1).length;
+    d.dataset.count = [cnt.hidden, document.getElementById('fcount-t').textContent === want + ' of ' + cards.length + ' cards'].join();
+    d.dataset.rows = [top(document.getElementById('hoerbtn')) === top(btn), top(document.getElementById('p1only')) > top(btn)].join();
+    document.getElementById('weakonly').click();
+    d.dataset.saved = saved();
+    document.getElementById('filterclear').click();
+    d.dataset.off = sum() + '|' + cnt.hidden + '|' + document.getElementById('p1only').getAttribute('aria-pressed') + document.getElementById('weakonly').getAttribute('aria-pressed') + '|' + (document.activeElement === btn);
+    d.dataset.cleared = saved();
+    chip('security').click(); chip('concepts').click(); chip('scenarios').click();
+    d.dataset.all = sum() + '|' + document.querySelector('#chips [data-deck=alle]').getAttribute('aria-pressed');
     """
     got = smoke(tmp_path, html, extra_js=js)
     assert json.loads(got["errors"]) == []
     assert got["start"] == "All decks|true|Choose cards: All decks"
-    assert got["on"] == "Security · Priority 1 only · Mistakes only|false|true", got["on"]
-    assert got["ownrow"] == "true"                    # an active filter pushes listen mode to the next row
-    assert json.loads(got["saved"]) == {"deck": "security", "p1": True}       # storage protocol unchanged
-    assert got["off"] == "All decks|true|false|true"
-    assert got["chips"] == "alle"
+    assert got["one"] == 'Security|{"deck":"security","p1":false}'      # one deck: stored exactly as before
+    assert got["mix"] == 'Concepts, Security|{"deck":"alle","decks":["security","concepts"],"p1":false}|concepts,security', got["mix"]
+    assert got["count"] == "false,true"
+    assert got["rows"] == "true,true"                 # listen stays beside the filter button, the switches below
+    assert json.loads(got["saved"]) == {"deck": "alle", "decks": ["security", "concepts"], "p1": True}   # mistakes only is never stored
+    assert got["off"] == "All decks|true|falsefalse|true"
     assert json.loads(got["cleared"]) == {"deck": "alle", "p1": False}
+    assert got["all"] == "All decks|true"             # every deck picked is the same as all
+
+
+@needs_chrome
+@pytest.mark.parametrize("ui, want", [
+    ({"deck": "alle", "decks": ["scenarios", "security", "gone"], "p1": False}, "Security, Scenarios"),
+    ({"deck": "security", "p1": False}, "Security"),
+    ({"deck": "gone", "p1": False}, "All decks"),          # a deck that no longer exists falls back to all
+])
+def test_browser_stored_decks_load(tmp_path, ui, want):
+    html = built(tmp_path)
+    key = json.loads((ROOT / "demo" / "exam.json").read_text(encoding="utf-8"))["storage_key"]
+    plant = "<script>localStorage.setItem(%s, %s)</script>" % (json.dumps(key), json.dumps(json.dumps({"cards": {}, "ui": ui})))
+    html = html.replace('<meta charset="utf-8">', '<meta charset="utf-8">' + plant, 1)
+    got = smoke(tmp_path, html, extra_js="d.dataset.sum = document.getElementById('filtersum').textContent;")
+    assert json.loads(got["errors"]) == []
+    assert got["sum"] == want
+
+
+@needs_chrome
+def test_browser_mistakes_only_ends_when_answered_right(tmp_path):
+    html = built(tmp_path)
+    js = """
+    const stage = document.getElementById('stage'), weak = document.getElementById('weakonly');
+    document.getElementById('flip').click(); document.querySelector('#stage [data-g="0"]').click();
+    weak.click();
+    d.dataset.pool = [document.getElementById('fcount-t').textContent, weak.getAttribute('aria-pressed')].join('|');
+    document.getElementById('flip').click(); document.querySelector('#stage [data-g="2"]').click();
+    d.dataset.done = [document.getElementById('fcount-t').textContent, stage.textContent.includes('No open mistakes'), !!document.getElementById('weakoff')].join('|');
+    document.getElementById('weakoff').click();
+    d.dataset.back = [weak.getAttribute('aria-pressed'), !!document.querySelector('#stage .card'), document.getElementById('fcount').hidden].join();
+    """
+    got = smoke(tmp_path, html, extra_js=js)
+    assert json.loads(got["errors"]) == []
+    assert got["pool"] == "1 of 21 cards|true"
+    assert got["done"] == "0 of 21 cards|true|true"   # one right answer after the mistake ends it
+    assert got["back"] == "false,true,true"
 
 
 @needs_chrome
@@ -55,8 +100,8 @@ def test_browser_sheets_hold_filters_and_rare_actions(tmp_path):
     const fb = document.getElementById('filterbtn'), mb = document.getElementById('morebtn');
     d.dataset.closed = [fs.open, ms.open, vis(document.getElementById('chips')), vis(document.getElementById('export'))].join();
     fb.click();
-    d.dataset.fopen = [fs.open, fb.getAttribute('aria-expanded'), vis(document.getElementById('chips')), vis(document.getElementById('weakonly'))].join();
-    document.getElementById('p1only').click();
+    d.dataset.fopen = [fs.open, fb.getAttribute('aria-expanded'), vis(document.getElementById('chips')), fs.contains(document.getElementById('weakonly'))].join();
+    document.querySelector('#chips [data-deck=security]').click();
     d.dataset.stays = String(fs.open);
     fs.querySelector('[data-close]').click();
     d.dataset.fshut = [fs.open, fb.getAttribute('aria-expanded'), document.activeElement === fb].join();
@@ -71,7 +116,7 @@ def test_browser_sheets_hold_filters_and_rare_actions(tmp_path):
     got = smoke(tmp_path, html, extra_js=js)
     assert json.loads(got["errors"]) == []
     assert got["closed"] == "false,false,false,false"
-    assert got["fopen"] == "true,true,true,true"
+    assert got["fopen"] == "true,true,true,false"   # the quick switches live in the header row, not in the sheet
     assert got["stays"] == "true"                    # a filter tap applies at once and leaves the sheet open
     assert got["fshut"] == "false,false,true"
     assert got["inmore"] == "true,true,true,true,true,true,true"
@@ -144,7 +189,7 @@ def test_browser_summary_names_the_origin_and_clear_resets_it(tmp_path):
     js = """
     d.dataset.inside = String(document.getElementById('filtersheet').contains(document.getElementById('origins')));
     document.querySelector('#origins [data-origin=vl]').click();
-    d.dataset.sum = document.getElementById('filtersum').textContent + '|' + document.getElementById('filterclear').hidden;
+    d.dataset.sum = document.getElementById('filtersum').textContent + '|' + document.getElementById('fcount').hidden;
     document.getElementById('filterclear').click();
     d.dataset.after = document.getElementById('filtersum').textContent + '|' + document.querySelector('#origins [aria-pressed=true]').dataset.origin;
     d.dataset.saved = JSON.stringify(JSON.parse(localStorage.getItem(CONFIG.storage_key)).ui);

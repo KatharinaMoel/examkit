@@ -163,7 +163,7 @@ def test_browser_modes_have_their_own_controls(tmp_path):
     js = """
     const bar = document.getElementById('listenbar'), sel = document.getElementById('hoerpause'), v = document.getElementById('hoervoice');
     d.dataset.inbar = ['hoerbtn','hoervoice','hoerpause'].map(id => bar.contains(document.getElementById(id))).join();
-    d.dataset.filters = ['chips','p1only','weakonly'].map(id => document.getElementById('filters').contains(document.getElementById(id))).join();
+    d.dataset.filters = [document.getElementById('filters').contains(document.getElementById('chips'))].concat(['p1only','weakonly'].map(id => document.getElementById('qfilters').contains(document.getElementById(id)))).join();
     d.dataset.opts = [...sel.options].map(o => o.value + '=' + o.textContent).join();
     d.dataset.pause = sel.value;
     sel.value = '20'; sel.dispatchEvent(new Event('change'));

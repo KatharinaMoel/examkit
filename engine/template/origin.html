@@ -21,11 +21,11 @@ window.examkitOrigin = (function(){
   let sel = ALL;
   try{ const s = JSON.parse(localStorage.getItem(CONFIG.storage_key)||'null'); const o = s && s.ui && s.ui.origin; if(typeof o==='string' && known(o)) sel = o; }catch(e){}
   const label = k => k===NONE ? T('origin_none') : (ORIGINS[k] || k);
-  // Chip row right after the priority/errors filters; hidden while no card has an origin
+  // Chip row right after the deck chips in the filter sheet; hidden while no card has an origin
   const row = document.createElement('div');
   row.className = 'chips'; row.id = 'origins'; row.setAttribute('role', 'group'); row.setAttribute('aria-label', T('origin_aria'));
-  const anchor = document.getElementById('p1only');
-  if(anchor) anchor.parentElement.after(row);
+  const anchor = document.getElementById('chips');
+  if(anchor) anchor.after(row);
   function chips(){
     const used = Object.keys(ORIGINS).filter(k => count[k]);
     row.hidden = !used.length;

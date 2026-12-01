@@ -71,9 +71,15 @@ h1{font-size:19px;margin:0;letter-spacing:.01em;text-wrap:balance}
 @media (pointer:coarse){.chip{min-height:44px}}
 /* Header: one row (filter summary, listen, more). Filters and rarely used actions open in sheets.
    While listen mode runs the bar takes its own row and shows pause, answer by voice and the thinking pause. */
-.headbar{display:grid;grid-template-columns:minmax(0,1fr) auto auto;grid-template-areas:"filter listen more";gap:8px;align-items:center}
-/* An active filter or a running listen mode takes the row's width: the summary must stay readable */
-.headbar[data-listen],.headbar[data-filtered]{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"filter more" "listen listen"}
+.headbar{display:grid;grid-template-columns:minmax(0,1fr) auto auto;grid-template-areas:"filter listen more" "quick quick quick";gap:8px;align-items:center}
+/* A running listen mode takes a row of its own */
+.headbar[data-listen]{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"filter more" "quick quick" "listen listen"}
+/* Second row: the two quick filters stay one tap away; while a filter is on it says how many cards are in play */
+.qfilters{grid-area:quick;display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center}
+.qfilters .chip{min-height:44px}
+#weakonly[aria-pressed="true"]{background:var(--bad);border-color:var(--bad);color:var(--on-accent)}
+.fcount{margin-left:auto;display:flex;gap:6px;align-items:center;font-size:13.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.decks-hint{margin:0;font-size:13.5px;color:var(--muted)}
 .fgroup{grid-area:filter;display:flex;gap:6px;min-width:0}
 .headbar .listenbar{grid-area:listen}
 .morebtn{grid-area:more}
@@ -85,8 +91,6 @@ h1{font-size:19px;margin:0;letter-spacing:.01em;text-wrap:balance}
 .filterbtn{padding-block:6px}
 .filterbtn .fsum{flex:1;min-width:0;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
 .filterbtn .caret{flex:none;color:var(--muted)}
-/* "Only mistakes" is not saved and easy to forget: the summary shows it in the error colour */
-.filterbtn.warn{border-color:var(--bad);box-shadow:0 0 0 1px var(--bad) inset}
 .fclear,.morebtn{flex:none;width:44px;height:44px;padding:0;border:1px solid var(--edge);border-radius:50%;background:var(--card);color:var(--ink);display:grid;place-items:center;cursor:pointer;font:inherit;font-size:20px;line-height:1}
 .morebtn svg{width:18px;height:18px;fill:currentColor}
 /* After the first grade the four boxes fold into a thin bar with one line of counts; a tap opens them again */
@@ -306,7 +310,11 @@ details.cov .covnotes button{font:inherit;font-size:13px;border:1px solid var(--
     <div class="headbar" id="headbar">
       <div class="fgroup">
         <button type="button" class="filterbtn" id="filterbtn" aria-haspopup="dialog" aria-expanded="false" aria-controls="filtersheet"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3h12l-4.6 5.4v4.4l-2.8 1.4V8.4z"/></svg><span class="fsum" id="filtersum"></span><span class="caret" aria-hidden="true">▾</span></button>
-        <button type="button" class="fclear" id="filterclear" hidden data-ui-label="filter_clear">×</button>
+      </div>
+      <div class="qfilters" id="qfilters" role="group" data-ui-label="aria_filter">
+        <button class="chip" id="p1only" type="button" aria-pressed="false" data-ui="filter_p1"></button>
+        <button class="chip" id="weakonly" type="button" aria-pressed="false" data-ui="filter_weak"></button>
+        <span class="fcount" id="fcount" hidden><span id="fcount-t"></span><button type="button" class="fclear" id="filterclear" data-ui-label="filter_clear">×</button></span>
       </div>
       <div class="listenbar" id="listenbar" role="group" data-ui-label="listen">
         <button class="mode play" id="hoerbtn" type="button" aria-pressed="false"><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"/></svg><svg class="i-stop" viewBox="0 0 16 16" aria-hidden="true"><rect x="3.5" y="3.5" width="9" height="9" rx="1"/></svg><span id="hoerlabel" data-ui="listen"></span></button>
@@ -327,12 +335,8 @@ details.cov .covnotes button{font:inherit;font-size:13px;border:1px solid var(--
       <div class="sheet-head"><h2 id="filtersheet-h" data-ui="filter_title"></h2><button type="button" class="sheet-done" data-close data-ui="done"></button></div>
       <div class="filters" id="filters">
         <h3 data-ui="aria_decks"></h3>
+        <p class="decks-hint" data-ui="decks_multi"></p>
         <div class="chips" id="chips" role="group" data-ui-label="aria_decks"></div>
-        <h3 data-ui="aria_filter"></h3>
-        <div class="chips" role="group" data-ui-label="aria_filter">
-          <button class="chip" id="p1only" aria-pressed="false" data-ui="filter_p1"></button>
-          <button class="chip" id="weakonly" aria-pressed="false" data-ui="filter_weak"></button>
-        </div>
       </div>
     </div>
   </dialog>
@@ -568,8 +572,11 @@ const LS = CONFIG.storage_key;
 let state = {cards:{}};          // id -> {b, r, w, t, k, dn}
 let db = null, docRef = null, docExists = false, dirty = false, writeChain = Promise.resolve();
 let sample = null, aiOff = false;
-let ui = {deck: 'alle', p1: false, weak: false, fach: null, fachSeen: new Set(), cur: null, revealed: false, verdict: null, last: [], newRun: 0};/*TOUR_HOOK*/
-try{ const s = JSON.parse(localStorage.getItem(LS)||'null'); if(s && s.cards) state = s; if(s && s.ui){ ui.deck=s.ui.deck||'alle'; ui.p1=!!s.ui.p1; } }catch(e){}
+let ui = {decks: new Set(), p1: false, weak: false, fach: null, fachSeen: new Set(), cur: null, revealed: false, verdict: null, last: [], newRun: 0};/*TOUR_HOOK*/
+// Decks: an empty set means all. Stored as before under ui.deck ('alle' or one key); a mix of several decks goes
+// into the new field ui.decks (array) next to deck 'alle', so an older page shows all decks instead of none
+function loadDecks(u){ const D = Array.isArray(u.decks) ? u.decks : [u.deck]; return new Set(D.filter(k=>typeof k==='string' && k!=='alle' && DECKS[k])); }
+try{ const s = JSON.parse(localStorage.getItem(LS)||'null'); if(s && s.cards) state = s; if(s && s.ui){ ui.decks = loadDecks(s.ui); ui.p1=!!s.ui.p1; } }catch(e){}
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -580,12 +587,15 @@ const counter = () => Object.values(state.cards).reduce((m,S)=>Math.max(m, S.k||
 function hash(id){ let h=0; for(const ch of id) h=(h*31+ch.charCodeAt(0))|0; return Math.abs(h); }
 const dueAt = (id, S) => S.dn!=null ? S.dn : (S.b>0 ? 1 + hash(id) % GAP[Math.min(3,S.b)] : 0);
 
-function saveLocal(){ try{ localStorage.setItem(LS, JSON.stringify({cards:state.cards, ui:{deck:ui.deck,p1:ui.p1/*ORIGIN_SAVE*/}})); }catch(e){} }
+function saveLocal(){ try{ localStorage.setItem(LS, JSON.stringify({cards:state.cards, ui:{deck:ui.decks.size===1 ? [...ui.decks][0] : 'alle', ...(ui.decks.size>1 ? {decks:[...ui.decks]} : {}), p1:ui.p1/*ORIGIN_SAVE*/}})); }catch(e){} }
 
 // A custom label beats the card priority: "hoch" (high) = priority 1, "niedrig" (low) = priority 3. 'alle' (German for all) is the stored value of the all-decks filter and part of the frozen storage protocol
+// "Only mistakes": a card got wrong at least once, until it is in box "fast" (almost) again, i.e. answered right
+// after the mistake. Computed from the stored fields, the storage protocol stays as it is. A card tagged low stays out.
+const isWeak = c => { const S = st(c.id); return S.w>0 && S.b<2 && S.u!=='niedrig'; };
 const prio = c => { const u = st(c.id).u; return u==='hoch' ? 1 : u==='niedrig' ? 3 : c.p; };
 function base(){
-  return CARDS.filter(c => (ui.deck==='alle'||c.deck===ui.deck)/*ORIGIN_FILTER*/ && (!ui.p1||prio(c)===1) && (!ui.weak||(st(c.id).w>0 && st(c.id).u!=='niedrig')));
+  return CARDS.filter(c => (!ui.decks.size||ui.decks.has(c.deck))/*ORIGIN_FILTER*/ && (!ui.p1||prio(c)===1) && (!ui.weak||isWeak(c)));
 }
 // Round mode: only the cards of one box (the box that was tapped)
 const fachOf = id => Math.min(3, st(id).b);
@@ -610,21 +620,22 @@ const FACHNAME = [0,1,2,3].map(i=>T(`box_${i}`));
 // thin bar; a tap on the bar opens them for the rest of the session. Memory only, never stored.
 function headUI(){ const f = ui.folded && !ui.headOpen && ui.fach==null; $('boxes').hidden = f; $('boxbar').hidden = !f; }
 $('boxbar').onclick = ()=>{ ui.headOpen = true; headUI(); const b = document.querySelector('#boxes .box'); if(b) b.focus({preventScroll: true}); };
-// The filter button names what is on: deck, priority 1, origin, only mistakes. × clears all of them.
+// The filter button names the decks and the origin; priority 1 and mistakes are switches in the row below. × clears all.
+const USED_DECKS = Object.keys(DECKS).filter(k=>k!=='alle' && CARDS.some(c=>c.deck===k));
+const deckNames = () => USED_DECKS.filter(k=>ui.decks.has(k)).map(k=>DECKS[k]).join(', ');
 function filterSum(){
-  const parts = [ui.deck==='alle' ? T('filter_all') : (DECKS[ui.deck] || ui.deck)];
-  if(ui.p1) parts.push(T('filter_p1'));
+  const parts = [ui.decks.size ? deckNames() : T('filter_all')];
   const o = document.querySelector('#origins [aria-pressed="true"]:not([data-origin=""])');
   if(o && o.firstChild) parts.push(o.firstChild.textContent);
-  if(ui.weak) parts.push(T('filter_weak'));
   const sum = parts.join(' · '), b = $('filterbtn');
   $('filtersum').textContent = sum; b.setAttribute('aria-label', T('filter_title') + ': ' + sum);
-  b.classList.toggle('warn', !!ui.weak);
-  $('filterclear').hidden = ui.deck==='alle' && parts.length===1;
-  $('headbar').toggleAttribute('data-filtered', !$('filterclear').hidden);
+  // While any filter is on, the second row says how many cards are in play, so a subset never goes unnoticed
+  const on = parts.length>1 || ui.decks.size>0 || ui.p1 || ui.weak;
+  $('fcount').hidden = !on;
+  if(on) $('fcount-t').textContent = T('filter_count', {n: base().length, total: CARDS.length});
 }
 $('filterclear').onclick = ()=>{
-  ui.deck = 'alle'; ui.p1 = false; ui.weak = false; ui.fachSeen = new Set(); ui.cur = null; saveLocal(); renderChips();
+  ui.decks = new Set(); ui.p1 = false; ui.weak = false; ui.fachSeen = new Set(); ui.cur = null; saveLocal(); renderChips();
   const o = document.querySelector('#origins [data-origin=""][aria-pressed="false"]');
   if(o) o.click(); else next();   // the origin chip takes the page's own path (save, next)
   $('filterbtn').focus({preventScroll: true});
@@ -664,7 +675,7 @@ function pick(){
 function renderChips(){
   const byDeck = {}; for(const c of CARDS) byDeck[c.deck]=(byDeck[c.deck]||0)+1;
   $('chips').innerHTML = Object.entries(DECKS).filter(([k])=>k==='alle'||byDeck[k]).map(([k,v])=>
-    `<button class="chip" data-deck="${esc(k)}" aria-pressed="${ui.deck===k}">${esc(v)}<small>${k==='alle'?CARDS.length:byDeck[k]}</small></button>`).join('');
+    `<button class="chip" data-deck="${esc(k)}" aria-pressed="${k==='alle' ? !ui.decks.size : ui.decks.has(k)}">${esc(v)}<small>${k==='alle'?CARDS.length:byDeck[k]}</small></button>`).join('');
   $('p1only').setAttribute('aria-pressed', ui.p1);
   $('weakonly').setAttribute('aria-pressed', ui.weak);
   filterSum();
@@ -697,6 +708,12 @@ function render(){
       s.innerHTML = `<div class="empty"><strong>${T('empty_box', {name: FACHNAME[ui.fach]})}</strong><div class="row"><button class="btn primary" type="button" id="fachnochmal">${T('again_box')}</button><button class="btn" type="button" id="fachende">${T('back_normal')}</button></div></div>`;
       $('fachnochmal').onclick = ()=>{ ui.fachSeen = new Set(); ui.cur = null; next(); toCard(); };
       $('fachende').onclick = ()=>{ setFach(null); toCard(); };
+      return;
+    }
+    if(ui.weak){
+      // "Only mistakes" has an end: every mistake of this selection was answered right again
+      s.innerHTML = `<div class="empty"><strong>${T('empty_weak')}</strong><div class="row"><button class="btn primary" type="button" id="weakoff">${T('weak_off')}</button></div></div>`;
+      $('weakoff').onclick = ()=>{ $('weakonly').click(); toCard(); };
       return;
     }
     s.innerHTML = `<div class="empty"><strong>${T('empty_selection')}</strong></div>`;
@@ -1306,9 +1323,15 @@ function merge(remote){
 }
 
 document.addEventListener('click', e=>{
-  /*ORIGIN_CLICK*/const d = e.target.closest('[data-deck]'); if(d){ ui.deck=d.dataset.deck; saveLocal(); renderChips(); ui.fachSeen = new Set(); ui.cur = null; next(); }
+  /*ORIGIN_CLICK*/const d = e.target.closest('[data-deck]'); if(d){ toggleDeck(d.dataset.deck); saveLocal(); renderChips(); ui.fachSeen = new Set(); ui.cur = null; next(); }
   const f = e.target.closest('[data-fach]'); if(f){ setFach(+f.dataset.fach); }
 });
+// "All" clears the mix; a deck chip adds or removes its deck; all decks picked is the same as "all"
+function toggleDeck(k){
+  if(k==='alle' || !USED_DECKS.includes(k)){ ui.decks = new Set(); return; }
+  if(ui.decks.has(k)) ui.decks.delete(k); else ui.decks.add(k);
+  if(ui.decks.size===USED_DECKS.length) ui.decks = new Set();
+}
 $('p1only').onclick=()=>{ ui.p1=!ui.p1; saveLocal(); renderChips(); next(); };
 $('weakonly').onclick=()=>{ ui.weak=!ui.weak; renderChips(); next(); };
 // Reset in three steps (button, "Weiter", "Endgueltig" (final) - the last one locked for 3 s), with a backup first
@@ -1317,7 +1340,7 @@ let resetStep = 0, resetTimer = null, resetBackup = null;
 function resetRender(){
   const box = $('resetbox'); clearTimeout(resetTimer);
   const ids = pool().map(c=>c.id).filter(id=>state.cards[id]);
-  const wo = (ui.deck==='alle' ? T('reset_all') : T('reset_deck', {deck: esc(ui.deck)})) + (ui.fach==null ? '' : T('reset_box', {name: FACHNAME[ui.fach]})) + (ui.p1 ? T('reset_p1') : '')/*ORIGIN_RESET*/;
+  const wo = (ui.decks.size ? T('reset_deck', {deck: esc(deckNames())}) : T('reset_all')) + (ui.fach==null ? '' : T('reset_box', {name: FACHNAME[ui.fach]})) + (ui.p1 ? T('reset_p1') : '')/*ORIGIN_RESET*/;
   const nein = `<button type="button" data-r="nein">${T('cancel')}</button>`;
   if(resetStep===0){ box.hidden = true; box.innerHTML = ''; return; }
   box.hidden = false;
@@ -1392,7 +1415,7 @@ async function planDownload(l, b){
 }
 function savePlan(){ try{ localStorage.setItem(LSP, JSON.stringify(planDone)); }catch(e){} if(planRef) planRef.set({done: planDone}).catch(()=>{}); }
 function planAct(a){
-  ui.deck = 'alle'; ui.p1 = true; ui.weak = !!a.weak; ui.fach = null; ui.fachSeen = new Set(); ui.cur = null;
+  ui.decks = new Set(); ui.p1 = true; ui.weak = !!a.weak; ui.fach = null; ui.fachSeen = new Set(); ui.cur = null;
   saveLocal(); renderChips();
   if(a.fach!=null) setFach(a.fach); else next();
   window.examkitShow('cards');

@@ -194,5 +194,9 @@
   "more": "More",
   "done": "Done",
   "help": "Help",
-  "boxes_show": "Show boxes"
+  "boxes_show": "Show boxes",
+  "filter_count": "{n} of {total} cards",
+  "decks_multi": "Tap several to mix decks.",
+  "empty_weak": "No open mistakes in this selection.",
+  "weak_off": "Turn off “Mistakes only”"
 }
