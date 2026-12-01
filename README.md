@@ -121,6 +121,10 @@ are drawn again in the new colours. Control borders use their own token `--edge`
 fields keep at least 3:1 against the page in both schemes; `tests/test_theme.py` recomputes the WCAG
 contrast of the tokens.
 
+Filters and modes look different on the Cards tab: filters (decks, priority 1 only, mistakes only) are pills
+grouped in `#filters` and show a tick when on; modes (listen mode, answer by voice, thinking pause) sit in
+their own bar `#listenbar` as a play/stop button, a switch (`role="switch"`) and a select (5/10/20 s).
+
 ## Mnemonics
 
 A card may carry `memo`, a short memory aid (an image or a play on the name) shown on the back of the

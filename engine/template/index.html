@@ -60,6 +60,24 @@ h1{font-size:19px;margin:0;letter-spacing:.01em;text-wrap:balance}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chip{flex:none;font:inherit;font-size:14px;border:1px solid var(--edge);background:var(--card);color:var(--ink);border-radius:999px;padding:5px 12px;cursor:pointer}
 .chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+/* Filters (which cards) are loose pills with a check when on; modes (how you study) sit in their own bar
+   and each has its own control type: play/stop, a switch, a select. Alt text "" keeps the check silent. */
+.chip[aria-pressed="true"]::before{content:"\2713\00a0" / ""}
+.filters{display:flex;flex-direction:column;gap:6px}
+@media (pointer:coarse){.chip{min-height:44px}}
+.listenbar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:8px;margin-top:6px;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.mode{font:inherit;font-size:15px;min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--edge);background:var(--card);color:var(--ink);display:inline-flex;gap:8px;align-items:center;cursor:pointer}
+.mode svg{width:14px;height:14px;fill:currentColor;flex:none}
+.mode.play{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.mode.play .i-stop,.mode.play[aria-pressed="true"] .i-play{display:none}
+.mode.play[aria-pressed="true"] .i-stop{display:block}
+.switch{font:inherit;font-size:15px;min-height:44px;border:0;background:none;color:var(--ink);display:inline-flex;gap:8px;align-items:center;padding:0 4px;cursor:pointer}
+.switch .track{position:relative;width:40px;height:24px;border-radius:12px;border:1px solid var(--edge);background:var(--card);flex:none;box-sizing:border-box}
+.switch .knob{position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:var(--edge)}
+.switch[aria-checked="true"] .track{background:var(--accent);border-color:var(--accent)}
+.switch[aria-checked="true"] .knob{left:19px;background:var(--on-accent)}
+.pausesel{display:inline-flex;gap:8px;align-items:center;font-size:15px}
+.pausesel select{font:inherit;font-family:var(--mono);font-size:15px;min-height:44px;border:1px solid var(--edge);border-radius:8px;background:var(--card);color:var(--ink);padding:0 8px}
 .hoerstate{font-family:var(--mono);font-size:12.5px;color:var(--accent)}
 .hoerstate:empty{display:none}
 .chip small{font-family:var(--mono);font-size:11px;opacity:.75;margin-left:4px}
@@ -236,16 +254,18 @@ details.cov .covnotes button{font:inherit;font-size:13px;border:1px solid var(--
       <button type="button" class="box done" data-fach="3" aria-pressed="false"><b id="n3">0</b><span data-ui="box_3"></span></button>
     </div>
     <div class="fachinfo" id="fachinfo" hidden></div>
-    <div class="chips" id="chips" role="group" data-ui-label="aria_decks"></div>
-    <div class="chips" role="group" data-ui-label="aria_filter">
-      <button class="chip" id="p1only" aria-pressed="false" data-ui="filter_p1"></button>
-      <button class="chip" id="weakonly" aria-pressed="false" data-ui="filter_weak"></button>
+    <div class="filters" id="filters">
+      <div class="chips" id="chips" role="group" data-ui-label="aria_decks"></div>
+      <div class="chips" role="group" data-ui-label="aria_filter">
+        <button class="chip" id="p1only" aria-pressed="false" data-ui="filter_p1"></button>
+        <button class="chip" id="weakonly" aria-pressed="false" data-ui="filter_weak"></button>
+      </div>
     </div>
-    <div class="chips" role="group" data-ui-label="listen">
-      <button class="chip" id="hoerbtn" type="button" aria-pressed="false" data-ui="listen"></button>
-      <button class="chip" id="hoerhalt" type="button" hidden data-ui="pause"></button>
-      <button class="chip" id="hoervoice" type="button" aria-pressed="false" data-ui="listen_voice"></button>
-      <button class="chip" id="hoerpause" type="button" data-ui="think_pause"></button>
+    <div class="listenbar" id="listenbar" role="group" data-ui-label="listen">
+      <button class="mode play" id="hoerbtn" type="button" aria-pressed="false"><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"/></svg><svg class="i-stop" viewBox="0 0 16 16" aria-hidden="true"><rect x="3.5" y="3.5" width="9" height="9" rx="1"/></svg><span id="hoerlabel" data-ui="listen"></span></button>
+      <button class="mode" id="hoerhalt" type="button" hidden data-ui="pause"></button>
+      <button class="switch" id="hoervoice" type="button" role="switch" aria-checked="false"><span class="track" aria-hidden="true"><span class="knob"></span></span><span data-ui="listen_voice"></span></button>
+      <label class="pausesel"><span data-ui="think_pause"></span><select id="hoerpause"></select></label>
     </div>
     <div class="hoerstate" id="hoerstate" aria-live="polite"></div>
   </header>
@@ -897,9 +917,11 @@ const Rec = window.SpeechRecognition || window.webkitSpeechRecognition;
 function hoerSave(){ try{ localStorage.setItem(LSA, JSON.stringify({voice:hoer.voice, pause:hoer.pause})); }catch(e){} }
 function hoerUI(msg){
   $('hoerbtn').setAttribute('aria-pressed', String(hoer.on));
-  $('hoerbtn').textContent = hoer.on ? T('listen_stop') : T('listen');
-  $('hoervoice').setAttribute('aria-pressed', String(hoer.voice && !hoer.micOff));
-  $('hoerpause').textContent = T('think_pause', {n: hoer.pause});
+  $('hoerlabel').textContent = hoer.on ? T('listen_stop') : T('listen');
+  $('hoervoice').setAttribute('aria-checked', String(hoer.voice && !hoer.micOff));
+  const ps = $('hoerpause');
+  if(!ps.options.length) ps.innerHTML = [5, 10, 20].map(n => `<option value="${n}">${esc(T('seconds', {n}))}</option>`).join('');
+  ps.value = String(hoer.pause);
   $('hoerhalt').hidden = !hoer.on;
   $('hoerhalt').textContent = hoer.paused ? T('resume') : T('pause');
   $('hoerhalt').setAttribute('aria-pressed', String(hoer.paused));
@@ -1015,7 +1037,7 @@ $('hoervoice').onclick = ()=>{
   if(!Rec){ hoerUI(T('hoer_novoice')); return; }
   hoer.voice = !hoer.voice; hoer.micOff = false; hoerSave(); hoerUI(hoer.on ? null : '');
 };
-$('hoerpause').onclick = ()=>{ hoer.pause = {5:10, 10:20, 20:5}[hoer.pause]; hoerSave(); hoerUI(); };
+$('hoerpause').onchange = e=>{ const n = +e.target.value; if([5,10,20].includes(n)){ hoer.pause = n; hoerSave(); } hoerUI(); };
 document.addEventListener('visibilitychange', ()=>{ if(hoer.on && document.visibilityState==='visible') lockOn(); });
 hoerUI('');
 

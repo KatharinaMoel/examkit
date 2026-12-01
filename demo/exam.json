@@ -100,10 +100,16 @@
    "tab": "cards"
   },
   {
-   "selector": "#chips",
+   "selector": "#filters",
    "title": "Decks and filters",
-   "text": "Pick a deck, only core cards, or only the ones you got wrong.",
+   "text": "Filters choose which cards you study: a deck, only core cards, or only the ones you got wrong. A tick shows what is on.",
    "tab": "cards"
+  },
+  {
+   "selector": "#listenbar",
+   "tab": "cards",
+   "title": "Listen mode",
+   "text": "Modes change how you study, not which cards. Listen mode reads card after card aloud, e.g. on a walk; with \"Answer by voice\" you answer aloud, and the thinking pause gives you time before the answer is read."
   },
   {
    "selector": "#export",

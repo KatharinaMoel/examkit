@@ -57,7 +57,7 @@ def test_contrast_meets_wcag(name):
 
 
 def test_controls_use_the_edge_token():
-    for sel in (".chip{", ".box{", ".btn{", "textarea{", ".search{"):
+    for sel in (".chip{", ".box{", ".btn{", "textarea{", ".search{", ".mode{", ".pausesel select{", ".switch .track{"):
         rule = TPL[TPL.index(sel):TPL.index("}", TPL.index(sel))]
         assert "var(--edge)" in rule, sel
 
@@ -154,3 +154,28 @@ def test_browser_diagrams_follow_the_theme_switch(tmp_path):
         pytest.skip("Mermaid could not be loaded (no network to cdn.jsdelivr.net)")
     assert v["a"] != "none" and v["b"] != "none"
     assert v["a"] != v["b"] and v["c"] == v["a"]
+
+
+@needs_chrome
+def test_browser_modes_have_their_own_controls(tmp_path):
+    """Filters stay pills; listen mode, answer by voice and the thinking pause live in #listenbar with their own types."""
+    html = built(tmp_path)
+    js = """
+    const bar = document.getElementById('listenbar'), sel = document.getElementById('hoerpause'), v = document.getElementById('hoervoice');
+    d.dataset.inbar = ['hoerbtn','hoervoice','hoerpause'].map(id => bar.contains(document.getElementById(id))).join();
+    d.dataset.filters = ['chips','p1only','weakonly'].map(id => document.getElementById('filters').contains(document.getElementById(id))).join();
+    d.dataset.opts = [...sel.options].map(o => o.value + '=' + o.textContent).join();
+    d.dataset.pause = sel.value;
+    sel.value = '20'; sel.dispatchEvent(new Event('change'));
+    d.dataset.saved = String(JSON.parse(localStorage.getItem(CONFIG.storage_key + '-hoer')).pause);
+    d.dataset.role = v.getAttribute('role') + ':' + v.getAttribute('aria-checked');
+    d.dataset.label = document.getElementById('hoerlabel').textContent;
+    d.dataset.tick = getComputedStyle(document.querySelector('#chips .chip[aria-pressed=true]'), '::before').content;
+    """
+    got = smoke(tmp_path, html, extra_js=js)
+    assert json.loads(got["errors"]) == []
+    assert got["inbar"] == "true,true,true" and got["filters"] == "true,true,true"
+    assert got["opts"] == "5=5 s,10=10 s,20=20 s" and got["pause"] == "10"
+    assert got["saved"] == "20"
+    assert got["role"] == "switch:false" and got["label"] == "Listen mode"
+    assert "✓" in got["tick"]
