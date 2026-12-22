@@ -1,3 +1,9 @@
+<style>
+/* A formula does not wrap. Its text block scrolls sideways, so nothing is cut off and the page keeps its width;
+   .wide (set after typesetting) shades the right edge as a hint, because phones hide the scrollbar */
+.q,.pq,.solution .a,.solution .ctx>div,.solution .memo>div,.solution .unsure,.hsol summary,.notebody{overflow-x:auto;overflow-y:hidden}
+.wide:not(.end){box-shadow:inset -14px 0 12px -12px var(--edge)}
+</style>
 <script>
 // Math (exam.json "math": "mathjax"): build.py inserts this block at the end of the page only when math is on.
 // MathJax 3 (SVG output) typesets $...$, $$...$$, \(...\) and \[...\] in the regions below. The page code
@@ -6,6 +12,7 @@
 // A hidden region (tab not shown) waits until it is shown. Without network the TeX source stays readable.
 window.MathJax = {
   tex: __MATHJAX_TEX__,
+  options: {enableMenu: false},   // the menu would make every formula a stop for the Tab key
   startup: {typeset: false}
 };
 (function(){
@@ -22,8 +29,20 @@ window.MathJax = {
     todo.forEach(el => dirty.delete(el));
     // One typeset at a time; MathJax's own DOM changes mark the region once more, the next pass finds nothing new.
     chain = chain.then(() => MathJax.typesetPromise(todo)).catch(() => {})
-      .then(() => { document.documentElement.dataset.mathjax = 'done'; });
+      .then(() => { todo.forEach(mark); document.documentElement.dataset.mathjax = 'done'; });
   }
+  const BLOCKS = '.q,.pq,.solution .a,.solution .ctx>div,.solution .memo>div,.solution .unsure,.notebody';
+  function mark(root){
+    for(const el of root.querySelectorAll(BLOCKS)){
+      const wide = el.scrollWidth > el.clientWidth + 1;
+      el.classList.toggle('wide', wide);
+      if(wide) el.tabIndex = 0; else el.removeAttribute('tabindex');   // scrollable with the arrow keys
+    }
+  }
+  document.addEventListener('scroll', e => { const el = e.target;   // no hint once the end is reached
+    if(el.classList && el.classList.contains('wide')) el.classList.toggle('end', el.scrollLeft + el.clientWidth >= el.scrollWidth - 1);
+  }, true);
+  addEventListener('resize', () => ROOTS.filter(shown).forEach(mark));
   const later = () => { if(timer === null) timer = setTimeout(flush, 0); };
   const observer = new MutationObserver(records => {
     for(const r of records){ const root = ROOTS.find(el => el.contains(r.target)); if(root) dirty.add(root); }
@@ -36,5 +55,113 @@ window.MathJax = {
   s.onload = () => { MathJax.startup.promise.then(() => { ready = true; later(); }); };
   s.onerror = () => { document.documentElement.dataset.mathjax = 'failed'; };
   document.head.appendChild(s);
+})();
+</script>
+<script>
+// Formulas for the ear: TeX inside the math delimiters becomes words, the rest of the text stays as it is.
+// window.examkitSayMath(text, lang) is called by the page's read-aloud code. A small reader of the TeX that cards use,
+// not a TeX engine: an unknown command is spoken by its name (\sigma: "sigma"), no TeX sign is ever left over.
+window.examkitSayMath = (function(){
+  const W = {   // command or sign: [English, German]
+    '=': ['equals','gleich'], '+': ['plus','plus'], '-': ['minus','minus'], '<': ['less than','kleiner als'], '>': ['greater than','größer als'],
+    '/': ['over','durch'], '*': ['star','Stern'], '|': ['bar','Strich'], "'": ['prime','Strich'],
+    ne: ['is not equal to','ungleich'], le: ['at most','höchstens'], ge: ['at least','mindestens'],
+    in: ['in','in'], notin: ['not in','nicht in'], ni: ['contains','enthält'], subset: ['subset of','Teilmenge von'], supset: ['superset of','Obermenge von'],
+    subsetneq: ['proper subset of','echte Teilmenge von'], supsetneq: ['proper superset of','echte Obermenge von'],
+    cap: ['intersected with','geschnitten mit'], cup: ['union','vereinigt mit'], sqcup: ['disjoint union','disjunkt vereinigt mit'], setminus: ['without','ohne'],
+    to: ['to','nach'], mapsto: ['maps to','wird abgebildet auf'], hookrightarrow: ['embeds into','eingebettet in'], leftrightarrow: ['corresponds to','entspricht'],
+    iff: ['if and only if','genau dann wenn'], Rightarrow: ['implies','impliziert'], Leftarrow: ['is implied by','folgt aus'],
+    cdot: ['times','mal'], times: ['times','mal'], otimes: ['tensor','tensor'], oplus: ['direct sum','direkte Summe'], pm: ['plus minus','plus minus'],
+    circ: ['composed with','verknüpft mit'], cong: ['isomorphic to','isomorph zu'], sim: ['equivalent to','äquivalent zu'], equiv: ['congruent to','kongruent zu'], approx: ['approximately','ungefähr'],
+    prec: ['precedes','vor'], preceq: ['precedes or equals','vor oder gleich'], perp: ['perpendicular to','senkrecht zu'], mid: ['with','mit'], not: ['not','nicht'],
+    vee: ['or','oder'], wedge: ['and','und'], forall: ['for all','für alle'], exists: ['there exists','es gibt'], circlearrowright: ['acts on','wirkt auf'],
+    dots: ['and so on','und so weiter'], emptyset: ['the empty set','die leere Menge'], infty: ['infinity','unendlich'], partial: ['partial','partial'], ell: ['l','l'],
+    dim: ['dimension','Dimension'], ker: ['kernel','Kern'], det: ['determinant','Determinante'], deg: ['degree','Grad'], bmod: ['modulo','modulo'], ast: ['star','Stern'], top: ['top','top'],
+    '\\{': ['the set','die Menge'], langle: ['bracket','Klammer'], lfloor: ['floor','abgerundet'], lceil: ['ceiling','aufgerundet'], '\\|': ['norm','Norm'],
+    sum: ['sum','Summe'], prod: ['product','Produkt'], int: ['integral','Integral'], lim: ['limit','Grenzwert'], bigcup: ['union','Vereinigung'], bigcap: ['intersection','Durchschnitt'],
+    bigoplus: ['direct sum','direkte Summe'], bigsqcup: ['disjoint union','disjunkte Vereinigung'],
+    _sup: ['to the','hoch'], sup: ['supremum','Supremum'], inf: ['infimum','Infimum'], circle: ['circle','Kreis'], bidual: ['double dual','bidual'], sq: ['squared','hoch 2'], cube: ['cubed','hoch 3'], dual: ['dual','dual'], perpS: ['perp','senkrecht'], trans: ['transposed','transponiert'],
+    over: ['over','über'], upto: ['to','bis'], choose: ['choose','über'], root: ['root of','Wurzel aus'], matrix: ['matrix','Matrix'], capital: ['capital','großes'],
+    dot: ['dot','Punkt'], restricted: ['restricted to','eingeschränkt auf'],
+    hat: ['hat','Dach'], bar: ['bar','quer'], tilde: ['tilde','Schlange'], vec: ['vector','Vektor'],
+  };
+  const SAME = {neq:'ne', leq:'le', leqslant:'le', geq:'ge', geqslant:'ge', subseteq:'subset', supseteq:'supset', rightarrow:'to', longrightarrow:'to', longmapsto:'mapsto', Leftrightarrow:'iff',
+    implies:'Rightarrow', simeq:'cong', ldots:'dots', cdots:'dots', vdots:'dots', varnothing:'emptyset', lvert:'|', rvert:'|', vert:'|', prime:"'", colon:':', land:'wedge', lor:'vee', lbrace:'\\{',
+    widehat:'hat', overline:'bar', widetilde:'tilde', varphi:'phi', varepsilon:'epsilon', vartheta:'theta', varrho:'rho', setminus:'setminus', smallsetminus:'setminus', bigwedge:'wedge'};
+  const FONT = /^(mathbb|mathbf|mathcal|mathfrak|mathit|mathrm|mathscr|mathsf|mathtt|boldsymbol|bm|text|textbf|textit|textrm|operatorname|mbox)$/;
+  const SILENT = /^(left|right|middle|[bB]igg?[lrm]?|displaystyle|textstyle|scriptstyle|limits|nolimits|quad|qquad|rangle|rfloor|rceil|rbrace|underbrace|overbrace|hspace|vphantom|phantom|,|;|!|:|>| |\})$/;
+  const BIG = /^(sup|inf|sum|prod|int|lim|bigcup|bigcap|bigoplus|bigsqcup)$/, GREEK = /^(Gamma|Delta|Theta|Lambda|Xi|Pi|Sigma|Upsilon|Phi|Psi|Omega)$/;
+  function words(tex, l){
+    const tok = tex.match(/\\[a-zA-Z]+\*?|\\[\s\S]|\d+(?:\.\d+)?|\s+|[\s\S]/g) || [];
+    let i = 0;
+    const w = k => W[k][l];
+    const skip = () => { while(i < tok.length && /^\s+$/.test(tok[i])) i++; };
+    // the raw TeX of the next argument: a {group} or one token
+    function raw(){
+      skip();
+      if(/^\d\d/.test(tok[i])) tok.splice(i, 1, tok[i][0], tok[i].slice(1));   // \frac12 is 1 over 2: one digit per argument
+      if(tok[i] !== '{') return tok[i++] || '';
+      let d = 1, out = ''; i++;
+      while(i < tok.length){ const t = tok[i++]; if(t === '{') d++; else if(t === '}' && !--d) break; out += t; }
+      return out;
+    }
+    const arg = () => words(raw(), l);
+    function power(r){
+      const t = r.trim();
+      if(t === '2') return w('sq'); if(t === '3') return w('cube');
+      if(t === '\\vee') return w('dual'); if(t === '\\vee\\vee') return w('bidual');
+      if(t === '\\circ') return w('circle'); if(t === '\\times') return w('*'); if(t === '\\perp') return w('perpS'); if(t === '\\top' || t === 'T') return w('trans');
+      if(/^('|\\prime)+$/.test(t)) return w("'"); if(t === '*' || t === '\\ast') return w('*');
+      return w('_sup') + ' ' + words(t, l);
+    }
+    function env(name){
+      if(/^array/.test(name)) raw();
+      let d = 1, body = '';
+      while(i < tok.length){ const t = tok[i++]; if(t === '\\begin') d++; if(t === '\\end' && !--d){ raw(); break; } body += t; }
+      const table = /matrix|array/.test(name);
+      return (table ? w('matrix') + ' ' : '') + body.split('\\\\').map(z => z.split('&').map(c => words(c, l)).join(table ? ', ' : ' ')).filter(z => z.trim()).join('; ');
+    }
+    const out = [];
+    while(i < tok.length){
+      let t = tok[i++], big = false, say;
+      if(/^\s+$/.test(t) || t === '~' || t === '}' || t === '&') continue;
+      if(t === '^' || t === '_'){ i--; say = ''; }            // a script without a base, as in {}^t
+      else if(t === '{'){ i--; say = arg(); }
+      else if(t[0] === '\\' && t !== '\\{' && t !== '\\|'){
+        let c = t.slice(1).replace(/\*$/, ''); c = SAME[c] || c;
+        if(c === '\\') say = ',';
+        else if(c === 'begin') say = env(raw());
+        else if(/^[dtc]?frac$/.test(c)){ const a = arg(); say = a + ' ' + w('/') + ' ' + arg(); }
+        else if(/^[dt]?binom$/.test(c)){ const a = arg(); say = a + ' ' + w('choose') + ' ' + arg(); }
+        else if(c === 'sqrt'){ skip(); if(tok[i] === '['){ while(i < tok.length && tok[i++] !== ']'); } say = w('root') + ' ' + arg(); }
+        else if(/^(hat|bar|tilde|vec)$/.test(c)) say = arg() + ' ' + w(c);
+        else if(FONT.test(c)){ const a = raw(); say = /^[\w\s.,;:()-]*$/.test(a) && !a.includes('_') ? a.trim() : words(a.replace(/\$/g, ''), l); }
+        else if(SILENT.test(c)){ if(/^(left|right)$/.test(c) && tok[i] === '.') i++; continue; }
+        else if(/^[#%$_&]$/.test(c)) say = c === '&' ? w('wedge') : c === '_' ? ' ' : c;
+        else if(c === ':' || c === '|' || c === "'") say = c === ':' ? ':' : w(c);
+        else if(GREEK.test(c)) say = w('capital') + ' ' + c;
+        else if(c === 'cdot' && /^([,)]|\\rangle)?$/.test(tok[i] || '')) say = w('dot');   // a placeholder, not a product
+        else { big = BIG.test(c); say = Object.hasOwn(W, c) ? w(c) : c; }
+      }
+      else say = Object.hasOwn(W, t) ? w(t) : /^[[\]()]$/.test(t) ? t.replace('[', '(').replace(']', ')') : t;
+      // scripts: index first, then the power; under and over a big operator they are its range
+      let sub = null, sup = null;
+      for(skip(); tok[i] === '_' || tok[i] === '^' || tok[i] === "'"; skip()){
+        const k = tok[i++];
+        if(k === '_') sub = raw(); else if(k === "'") say += ' ' + w("'"); else sup = raw();
+      }
+      if(t === '|' && sub !== null) say = w('restricted');
+      const rel = sub !== null && /^\s*(\\[gl]eq?|[<>])/.test(sub) && sup !== null;   // R^2_{\ge0}: the power first
+      if(rel){ say += ' ' + power(sup); sup = null; }
+      if(sub !== null) say += ' ' + (big ? w('over') + ' ' : '') + words(sub, l);
+      if(sup !== null) say += ' ' + (big ? w('upto') + ' ' + words(sup, l) : power(sup));
+      out.push(say);
+    }
+    return out.join(' ').replace(/[\\{}^_$]/g, ' ').replace(/\s+/g, ' ').replace(/([(]) /g, '$1').replace(/ ([),;:.])/g, '$1').trim();
+  }
+  return (text, lang) => {
+    const l = String(lang||'').slice(0,2).toLowerCase() === 'de' ? 1 : 0;
+    return String(text).replace(/\$\$([\s\S]+?)\$\$|\\\[([\s\S]+?)\\\]|\\\(([\s\S]+?)\\\)|\$((?:\\[\s\S]|[^$\\])+)\$/g, (all, a, b, c, d) => words(a || b || c || d, l));
+  };
 })();
 </script>

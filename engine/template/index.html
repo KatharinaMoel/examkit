@@ -68,7 +68,7 @@ h1{font-size:19px;margin:0;letter-spacing:.01em;text-wrap:balance}
    and each has its own control type: play/stop, a switch, a select. Alt text "" keeps the check silent. */
 .chip[aria-pressed="true"]::before{content:"\2713\00a0" / ""}
 .filters{display:flex;flex-direction:column;gap:6px}
-@media (pointer:coarse){.chip{min-height:44px}}
+@media (pointer:coarse){.chip,.tabs .tab,.tagrow .tag,.resetbox button,details.cov .covnotes button{min-height:44px}}
 /* Header: one row (filter summary, listen, more). Filters and rarely used actions open in sheets.
    While listen mode runs the bar takes its own row and shows pause, answer by voice and the thinking pause. */
 .headbar{display:grid;grid-template-columns:minmax(0,1fr) auto auto;grid-template-areas:"filter listen more" "quick quick quick";gap:8px;align-items:center}
@@ -133,7 +133,7 @@ dialog.sheet::backdrop{background:var(--shade)}
 .pausesel select{font:inherit;font-family:var(--mono);font-size:15px;min-height:44px;border:1px solid var(--edge);border-radius:8px;background:var(--card);color:var(--ink);padding:0 8px}
 .hoerstate{font-family:var(--mono);font-size:12.5px;color:var(--accent)}
 .hoerstate:empty{display:none}
-.chip small{font-family:var(--mono);font-size:11px;opacity:.75;margin-left:4px}
+.chip small{font-family:var(--mono);font-size:11px;margin-left:4px}
 
 .vrow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px}
 .vrow label{flex:none;font-size:14px}
@@ -270,33 +270,33 @@ details.cov .covnotes button{font:inherit;font-size:13px;border:1px solid var(--
     </div>
   </div>
   <div class="tabs" role="tablist">
-    <button class="tab" role="tab" id="tab-cards" aria-selected="true" data-ui="tab_cards"></button>
-    <button class="tab" role="tab" id="tab-coverage" aria-selected="false" data-ui="tab_coverage"></button>
-    <button class="tab" role="tab" id="tab-notes" aria-selected="false" data-ui="tab_notes"></button>
-    <button class="tab" role="tab" id="tab-plan" aria-selected="false" data-ui="tab_plan"></button>
+    <button class="tab" role="tab" id="tab-cards" aria-controls="view-cards" tabindex="0" aria-selected="true" data-ui="tab_cards"></button>
+    <button class="tab" role="tab" id="tab-coverage" aria-controls="view-coverage" tabindex="-1" aria-selected="false" data-ui="tab_coverage"></button>
+    <button class="tab" role="tab" id="tab-notes" aria-controls="view-notes" tabindex="-1" aria-selected="false" data-ui="tab_notes"></button>
+    <button class="tab" role="tab" id="tab-plan" aria-controls="view-plan" tabindex="-1" aria-selected="false" data-ui="tab_plan"></button>
   </div>
 
-  <section id="view-coverage" hidden>
+  <section id="view-coverage" role="tabpanel" aria-labelledby="tab-coverage" hidden>
     <div class="wrap">
-      <input class="search" id="cov-q" type="search" data-ui-placeholder="cov_search" autocomplete="off">
+      <input class="search" id="cov-q" type="search" data-ui-placeholder="cov_search" data-ui-label="cov_search" autocomplete="off">
       <div class="chips" role="group" data-ui-label="aria_filter"><button class="chip" id="cov-gaps" type="button" aria-pressed="false" data-ui="cov_gaps"></button></div>
       <div id="coverage-out"></div>
     </div>
   </section>
 
-  <section id="view-notes" hidden>
+  <section id="view-notes" role="tabpanel" aria-labelledby="tab-notes" hidden>
     <div class="wrap">
-      <input class="search" id="notes-q" type="search" data-ui-placeholder="notes_search" autocomplete="off">
+      <input class="search" id="notes-q" type="search" data-ui-placeholder="notes_search" data-ui-label="notes_search" autocomplete="off">
       <nav class="notes-nav" id="notes-nav"></nav>
       <div id="notes-out"></div>
     </div>
   </section>
 
-  <section id="view-plan" hidden>
+  <section id="view-plan" role="tabpanel" aria-labelledby="tab-plan" hidden>
     <div class="wrap" id="plan-out"></div>
   </section>
 
-  <section id="view-cards">
+  <section id="view-cards" role="tabpanel" aria-labelledby="tab-cards">
   <div class="wrap">
   <header id="head">
     <div class="boxes" id="boxes" data-ui-label="aria_boxes">
@@ -314,7 +314,7 @@ details.cov .covnotes button{font:inherit;font-size:13px;border:1px solid var(--
       <div class="qfilters" id="qfilters" role="group" data-ui-label="aria_filter">
         <button class="chip" id="p1only" type="button" aria-pressed="false" data-ui="filter_p1"></button>
         <button class="chip" id="weakonly" type="button" aria-pressed="false" data-ui="filter_weak"></button>
-        <span class="fcount" id="fcount" hidden><span id="fcount-t"></span><button type="button" class="fclear" id="filterclear" data-ui-label="filter_clear">×</button></span>
+        <span class="fcount" id="fcount" hidden><span id="fcount-t" role="status"></span><button type="button" class="fclear" id="filterclear" data-ui-label="filter_clear">×</button></span>
       </div>
       <div class="listenbar" id="listenbar" role="group" data-ui-label="listen">
         <button class="mode play" id="hoerbtn" type="button" aria-pressed="false"><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"/></svg><svg class="i-stop" viewBox="0 0 16 16" aria-hidden="true"><rect x="3.5" y="3.5" width="9" height="9" rx="1"/></svg><span id="hoerlabel" data-ui="listen"></span></button>
@@ -328,7 +328,7 @@ details.cov .covnotes button{font:inherit;font-size:13px;border:1px solid var(--
   </header>
 
   <main id="stage"></main>
-  <p class="aistate" id="aistate"></p>
+  <p class="aistate" id="aistate" role="status"></p>
 
   <dialog class="sheet" id="filtersheet" aria-labelledby="filtersheet-h">
     <div class="sheet-in">
@@ -402,7 +402,8 @@ function show(which){
   if(!VIEWS.includes(which)) which = 'cards';
   for(const v of VIEWS){
     document.getElementById('view-'+v).hidden = v!==which;
-    document.getElementById('tab-'+v).setAttribute('aria-selected', v===which);
+    const t = document.getElementById('tab-'+v);
+    t.setAttribute('aria-selected', v===which); t.tabIndex = v===which ? 0 : -1;
   }
   try{ localStorage.setItem(CONFIG.storage_key + '-tab', which); }catch(e){}
   document.dispatchEvent(new CustomEvent('examkit:show', {detail: which}));
@@ -430,6 +431,14 @@ darkMQ.addEventListener && darkMQ.addEventListener('change', ()=>{ if(themePref(
 themeUI();
 window.examkitTheme = setTheme;
 for(const v of VIEWS) document.getElementById('tab-'+v).onclick = ()=>show(v);
+// Tab list by keyboard: arrows move and switch, Home and End jump; only the open tab is a tab stop
+document.querySelector('[role=tablist]').addEventListener('keydown', e=>{
+  const i = VIEWS.indexOf(String(document.activeElement.id).slice(4)), n = VIEWS.length;
+  const to = {ArrowRight: (i+1)%n, ArrowLeft: (i+n-1)%n, Home: 0, End: n-1}[e.key];
+  if(i<0 || to===undefined) return;
+  e.preventDefault(); show(VIEWS[to]); document.getElementById('tab-'+VIEWS[to]).focus();
+});
+document.documentElement.lang = T('locale');
 
 // Coverage: per objective, service and concept, the number of cards (covers) and notes (frontmatter covers)
 const out = document.getElementById('coverage-out'), q = document.getElementById('cov-q'), gaps = document.getElementById('cov-gaps');
@@ -587,7 +596,10 @@ const counter = () => Object.values(state.cards).reduce((m,S)=>Math.max(m, S.k||
 function hash(id){ let h=0; for(const ch of id) h=(h*31+ch.charCodeAt(0))|0; return Math.abs(h); }
 const dueAt = (id, S) => S.dn!=null ? S.dn : (S.b>0 ? 1 + hash(id) % GAP[Math.min(3,S.b)] : 0);
 
-function saveLocal(){ try{ localStorage.setItem(LS, JSON.stringify({cards:state.cards, ui:{deck:ui.decks.size===1 ? [...ui.decks][0] : 'alle', ...(ui.decks.size>1 ? {decks:[...ui.decks]} : {}), p1:ui.p1/*ORIGIN_SAVE*/}})); }catch(e){} }
+// Two tabs of the same page share localStorage: read what the other one saved before writing the whole state.
+// A reset deletes cards, so it calls pullLocal() first and then saves with `replace`.
+function pullLocal(){ try{ const s = JSON.parse(localStorage.getItem(LS)||'null'); if(s) merge(s.cards); }catch(e){} }
+function saveLocal(replace){ if(!replace) pullLocal(); try{ localStorage.setItem(LS, JSON.stringify({cards:state.cards, ui:{deck:ui.decks.size===1 ? [...ui.decks][0] : 'alle', ...(ui.decks.size>1 ? {decks:[...ui.decks]} : {}), p1:ui.p1/*ORIGIN_SAVE*/}})); }catch(e){} }
 
 // A custom label beats the card priority: "hoch" (high) = priority 1, "niedrig" (low) = priority 3. 'alle' (German for all) is the stored value of the all-decks filter and part of the frozen storage protocol
 // "Only mistakes": a card got wrong at least once, until it is in box "fast" (almost) again, i.e. answered right
@@ -613,7 +625,7 @@ function counts(){
   const P = pool(), offen = P.filter(c=>!ui.fachSeen.has(c.id)).length;
   info.hidden = false;
   info.innerHTML = `${T('walk_info', {name: FACHNAME[ui.fach], open: offen, total: P.length + [...ui.fachSeen].filter(id=>BYID[id] && !P.includes(BYID[id])).length})} <button type="button" id="fachaus">${T('end')}</button>`;
-  $('fachaus').onclick = ()=>setFach(null);
+  $('fachaus').onclick = ()=>{ const b = document.querySelector(`#boxes [data-fach="${ui.fach}"]`); setFach(null); if(b) b.focus({preventScroll: true}); };
 }
 const FACHNAME = [0,1,2,3].map(i=>T(`box_${i}`));
 // Header in two states: choosing (boxes open) and studying. The first grade of a session folds the boxes into a
@@ -674,8 +686,10 @@ function pick(){
 
 function renderChips(){
   const byDeck = {}; for(const c of CARDS) byDeck[c.deck]=(byDeck[c.deck]||0)+1;
+  const a = document.activeElement, had = a && $('chips').contains(a) ? a.dataset.deck : null;
   $('chips').innerHTML = Object.entries(DECKS).filter(([k])=>k==='alle'||byDeck[k]).map(([k,v])=>
     `<button class="chip" data-deck="${esc(k)}" aria-pressed="${k==='alle' ? !ui.decks.size : ui.decks.has(k)}">${esc(v)}<small>${k==='alle'?CARDS.length:byDeck[k]}</small></button>`).join('');
+  if(had) document.querySelector(`#chips [data-deck="${CSS.escape(had)}"]`).focus({preventScroll: true});
   $('p1only').setAttribute('aria-pressed', ui.p1);
   $('weakonly').setAttribute('aria-pressed', ui.weak);
   filterSum();
@@ -705,7 +719,7 @@ function render(){
   const old = $('ans'), keep = old && c && old.dataset.cid===c.id ? {v: old.value, f: document.activeElement===old, a: old.selectionStart, b: old.selectionEnd} : null;
   if(!c){
     if(ui.fach!=null){
-      s.innerHTML = `<div class="empty"><strong>${T('empty_box', {name: FACHNAME[ui.fach]})}</strong><div class="row"><button class="btn primary" type="button" id="fachnochmal">${T('again_box')}</button><button class="btn" type="button" id="fachende">${T('back_normal')}</button></div></div>`;
+      s.innerHTML = `<div class="empty"><strong>${ui.fachSeen.size ? T('empty_box', {name: FACHNAME[ui.fach]}) : T('empty_selection')}</strong><div class="row"><button class="btn primary" type="button" id="fachnochmal">${T('again_box')}</button><button class="btn" type="button" id="fachende">${T('back_normal')}</button></div></div>`;
       $('fachnochmal').onclick = ()=>{ ui.fachSeen = new Set(); ui.cur = null; next(); toCard(); };
       $('fachende').onclick = ()=>{ setFach(null); toCard(); };
       return;
@@ -722,7 +736,7 @@ function render(){
   const S = st(c.id);
   const fach = S.b===0 ? T('box_0') : S.b>=3 ? T('box_3') : T('box_n', {n: S.b});
   let html = `<article class="card" tabindex="-1"><div class="card-head"><span>${esc(DECKS[c.deck]||c.deck)}${prio(c)===1 ? T('prio1') : prio(c)===3 ? T('prio3') : ''}${S.u ? T('own_choice') : ''}</span><span>${fach}${S.w ? T('wrong_times', {n: S.w}) : ''}</span>${speakIcon('q:'+c.id, cardLang(c), 'speak')}</div>/*ORIGIN_BADGE*/
-    <div class="q">${esc(c.q)}</div></article>`;
+    <div class="q" lang="${esc(cardLang(c))}">${esc(c.q)}</div></article>`;
   if(!ui.revealed){
     html += `<div class="answer-in"><label class="hint" for="ans">${T('answer_label')}</label>
       <textarea id="ans" data-cid="${esc(c.id)}" placeholder="${esc(T('answer_placeholder'))}"></textarea>
@@ -738,7 +752,7 @@ function render(){
       else if(v.err) html += `<div class="verdict teilweise">${esc(v.err)}</div>`;
       else html += `<div class="verdict ${v.urteil}"><b>${esc(T(`verdict_${v.urteil}`))}</b>${v.fehlt? ' · '+esc(v.fehlt):''}</div>`;
     }
-    html += `<div class="solution">${solutionHTML(c, speakIcon('a:'+c.id, ansLang(c)))}</div>
+    html += `<div class="solution" tabindex="-1">${solutionHTML(c, speakIcon('a:'+c.id, ansLang(c)))}</div>
       <div class="grade">
         <button class="btn g-bad ${v&&v.urteil==='falsch'?'sug':''}" data-g="0">${T('grade_0')}</button>
         <button class="btn g-mid ${v&&v.urteil==='teilweise'?'sug':''}" data-g="1">${T('grade_1')}</button>
@@ -747,14 +761,15 @@ function render(){
       <div class="tagrow"><span>${T('relevance')}</span><button type="button" class="tag" data-u="hoch" aria-pressed="${S.u==='hoch'}">${T('tag_high')}</button><button type="button" class="tag" data-u="niedrig" aria-pressed="${S.u==='niedrig'}">${T('tag_low')}</button></div>
       ${reportBlock(c)}</div>`;
   }
-  const draft = reportDraft(c);
+  const draft = reportDraft(c), back = focusKey(s, c);
   s.innerHTML = html;
   const ans = $('ans');
   if(keep && ans){ ans.value = keep.v; if(keep.f){ ans.focus(); try{ ans.setSelectionRange(keep.a, keep.b); }catch(e){} } }
   wireReport(c, draft);
   if(!ui.revealed){
     $('flip').onclick = ()=>{ ui.revealed=true; render(); };
-    $('skip').onclick = ()=>later(c);
+    const shown = Date.now();   // the second click of a double click would skip the next card too
+    $('skip').onclick = e=>{ if(e.detail<2 || Date.now()-shown>250) later(c); };
     const ch=$('check'); if(ch) ch.onclick = ()=>check(c, $('ans').value.trim());
   } else {
     s.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>grade(c, +b.dataset.g));
@@ -762,11 +777,22 @@ function render(){
   }
   s.querySelectorAll('[data-speak]').forEach(b=>{ b.onclick = ()=>speakBtn(b.dataset.speak, b.dataset.speak[0]==='q' ? c.q : c.a, b.dataset.lang); });
   paintSpeak();
+  if(back && !(keep && keep.f && ans)){ const el = (back!=='*' && s.querySelector(back)) || s.querySelector('.solution') || s.querySelector('.card'); if(el) el.focus({preventScroll: true}); }
+}
+// The stage is rebuilt as a whole, which would drop the keyboard focus to the top of the page. Selector of the
+// focused control, so that it gets the focus back; '*' = it is gone, then the solution or the card takes it.
+// Never the answer field of a new card (the iOS keyboard would pop up). null = the focus was not in the stage.
+function focusKey(s, c){
+  const a = document.activeElement; if(!a || !s.contains(a)) return null;
+  if(a.id==='ans') return '*';
+  if(a.id==='rep') return a.closest('details').dataset.card===c.id ? '#rep' : '*';
+  for(const k of ['u', 'speak']) if(a.dataset[k]) return `[data-${k}="${CSS.escape(a.dataset[k])}"]`;
+  return '*';
 }
 
 // The inside of a solution box: answer, notes, context, memo, source. Shared by the card back, the history and "last graded".
 function solutionHTML(c, spk){
-  return `${spk ? `<div class="sol-head"><span class="lbl">${T('solution')}</span>${spk}</div>` : `<span class="lbl">${T('solution')}</span>`}<div class="a">${esc(c.a)}</div>${c.unsure?`<div class="unsure">${T('unsure_prefix')}${esc(c.unsure)}</div>`:''}${c.conflict?`<div class="unsure">${T('conflict_prefix')}${esc(c.conflict)}</div>`:''}${c.ctx?`<div class="ctx"><span class="lbl">${T('context')}${c.ctx_src === 'model' ? T('model_marker') : ''}</span><div>${esc(c.ctx)}</div></div>`:''}${c.memo?`<div class="memo"><span class="lbl">${T('memo')}</span><div>${esc(c.memo)}</div></div>`:''}
+  return `${spk ? `<div class="sol-head"><span class="lbl">${T('solution')}</span>${spk}</div>` : `<span class="lbl">${T('solution')}</span>`}<div class="a" lang="${esc(ansLang(c))}">${esc(c.a)}</div>${c.unsure?`<div class="unsure">${T('unsure_prefix')}${esc(c.unsure)}</div>`:''}${c.conflict?`<div class="unsure">${T('conflict_prefix')}${esc(c.conflict)}</div>`:''}${c.ctx?`<div class="ctx"><span class="lbl">${T('context')}${c.ctx_src === 'model' ? T('model_marker') : ''}</span><div>${esc(c.ctx)}</div></div>`:''}${c.memo?`<div class="memo"><span class="lbl">${T('memo')}</span><div>${esc(c.memo)}</div></div>`:''}
       <span class="src">${T('source_prefix')}${esc(c.src)}</span>${noteRef(c.src)?`<button type="button" class="more" data-readnote="${esc(c.id)}">${T('read_note')}</button>`:''}`;
 }
 // Collapsed answer of the card graded last in this session, on the front of the next card (memory only, never stored)
@@ -901,6 +927,7 @@ const sprech = (t, lang) => {
 // Only a sentence longer than ~280 characters is cut, at a comma or semicolon if possible.
 function stuecke(text, lang){
   const out = [];
+  if(window.examkitSayMath) text = window.examkitSayMath(text, lang);   // formulas as words (template/math.html)
   for(const line of String(text).split(/\n+/))
     for(let s of sprech(line, lang).replace(/([.!?]) +(?=[A-Z\u00c4\u00d6\u00dc])/g, '$1\u0001').split('\u0001')){
       s = s.trim();
@@ -1217,6 +1244,7 @@ const LSH = LS + '-verlauf', HMAX = 50, GNAME = [0,1,2].map(i=>T(`grade_${i}`));
 let hist = []; try{ hist = JSON.parse(localStorage.getItem(LSH)||'[]'); }catch(e){}
 let histRef = null;
 function saveHist(){
+  try{ mergeHist(JSON.parse(localStorage.getItem(LSH)||'[]')); }catch(e){}   // entries of another tab
   try{ localStorage.setItem(LSH, JSON.stringify(hist)); }catch(e){}
   if(histRef) histRef.set({e: hist}).catch(()=>{});
 }
@@ -1246,7 +1274,7 @@ function regrade(i, g){
   const h = hist[i]; if(!h || h.g===g) return;
   const S = applyGrade(h.prev, g);
   state.cards[h.id] = S; saveLocal(); persist(h.id, S);
-  h.g = g; h.m = Date.now(); saveHist(); renderHist(); counts();
+  h.g = g; h.m = Date.now(); saveHist(); renderHist(); render();   // the card front names the last grade
 }
 $('histbtn').onclick = ()=>{ const box = $('hist'); box.hidden = !box.hidden; if(!box.hidden) renderHist(); };
 
@@ -1256,7 +1284,7 @@ function reportBlock(c){
   return `<details class="report" data-card="${esc(c.id)}"><summary>\u270e ${T('report_summary')}</summary>
         <textarea id="rep" placeholder="${esc(T('report_placeholder'))}"></textarea>
         <div class="row"><button class="btn" id="repsend" type="button">${T('report_send')}</button></div>
-        <span class="repstate" id="repstate"></span></details>`;
+        <span class="repstate" id="repstate" role="status"></span></details>`;
 }
 // An unsent note survives re-renders of the same card (flip, AI check): read it before the stage is replaced
 function reportDraft(c){
@@ -1314,6 +1342,25 @@ function persist(id, S){
     }catch(e){ dirty = true; $('sync').textContent = T('sync_pending'); }
   });
 }
+// Another tab saved: take its grades over. Cards missing in its new state were reset there only if the backup, which a
+// reset writes first, is fresh and holds them. Otherwise that tab wrote an outdated state (an older page left open,
+// which never reads before it writes): keep the cards and put them back into the storage at once.
+window.addEventListener('storage', e=>{
+  const read = v => { try{ return JSON.parse(v||'null'); }catch(err){ return null; } };
+  const neu = read(e.newValue); if(!neu) return;
+  if(e.key===LS){
+    const was = (read(e.oldValue)||{}).cards || {}, now = neu.cards || {};
+    let bak = null; try{ bak = read(localStorage.getItem(LS + '-sicherung')); }catch(err){}
+    let lost = false;
+    for(const id of Object.keys(was)){
+      const L = state.cards[id]; if(now[id] || !L) continue;
+      if(!(bak && bak.cards && bak.cards[id] && bak.t >= (L.t||0))) lost = true;
+      else if(Date.now() - bak.t < 10000) delete state.cards[id];
+    }
+    merge(now); if(lost) saveLocal(); counts();
+  } else if(e.key===LSH){ mergeHist(neu); if(!$('hist').hidden) renderHist(); }
+  else if(e.key===LSP){ planDone = neu; renderPlan(); }
+});
 function pushAll(){ if(docRef && dirty) persist(null, null); }
 window.addEventListener('online', pushAll);
 
@@ -1332,15 +1379,15 @@ function toggleDeck(k){
   if(ui.decks.has(k)) ui.decks.delete(k); else ui.decks.add(k);
   if(ui.decks.size===USED_DECKS.length) ui.decks = new Set();
 }
-$('p1only').onclick=()=>{ ui.p1=!ui.p1; saveLocal(); renderChips(); next(); };
-$('weakonly').onclick=()=>{ ui.weak=!ui.weak; renderChips(); next(); };
+$('p1only').onclick=()=>{ ui.p1=!ui.p1; saveLocal(); renderChips(); ui.cur = null; next(); };
+$('weakonly').onclick=()=>{ ui.weak=!ui.weak; renderChips(); ui.cur = null; next(); };
 // Reset in three steps (button, "Weiter", "Endgueltig" (final) - the last one locked for 3 s), with a backup first
 // of the whole learner state in localStorage and in the database (fortschritt/sicherung), then "Rückgängig" (undo).
 let resetStep = 0, resetTimer = null, resetBackup = null;
 function resetRender(){
   const box = $('resetbox'); clearTimeout(resetTimer);
   const ids = pool().map(c=>c.id).filter(id=>state.cards[id]);
-  const wo = (ui.decks.size ? T('reset_deck', {deck: esc(deckNames())}) : T('reset_all')) + (ui.fach==null ? '' : T('reset_box', {name: FACHNAME[ui.fach]})) + (ui.p1 ? T('reset_p1') : '')/*ORIGIN_RESET*/;
+  const wo = (ui.decks.size ? T('reset_deck', {deck: esc(deckNames())}) : T('reset_all')) + (ui.fach==null ? '' : T('reset_box', {name: FACHNAME[ui.fach]})) + (ui.p1 ? T('reset_p1') : '') + (ui.weak ? T('reset_weak') : '')/*ORIGIN_RESET*/;
   const nein = `<button type="button" data-r="nein">${T('cancel')}</button>`;
   if(resetStep===0){ box.hidden = true; box.innerHTML = ''; return; }
   box.hidden = false;
@@ -1363,16 +1410,23 @@ $('resetbox').onclick=async e=>{
   if(was==='nein'){ resetStep = 0; resetRender(); return; }
   if(was==='weiter'){ resetStep = 2; resetRender(); return; }
   if(was==='los'){
+    pullLocal();
     resetBackup = {t: Date.now(), cards: JSON.parse(JSON.stringify(state.cards))};
     try{ localStorage.setItem(LS + '-sicherung', JSON.stringify(resetBackup)); }catch(err){}
     if(db){ try{ await db.doc('fortschritt/sicherung').set(resetBackup); }catch(err){} }
     for(const c of pool()) delete state.cards[c.id];
-    saveLocal();
+    saveLocal(true);
     if(docRef){ writeChain = writeChain.then(()=>docRef.set({cards: state.cards, v:1}).then(()=>{docExists=true;}).catch(()=>{})); }
     resetStep = 3; resetRender(); counts(); next(); return;
   }
   if(was==='undo' && resetBackup){
-    state.cards = JSON.parse(JSON.stringify(resetBackup.cards));
+    // A card graded since the reset (only a grade sets k) keeps the newer grade; one that was only postponed or
+    // tagged gets its box back, stamped now, so that the postponed version does not win the next merge
+    for(const [id,B] of Object.entries(JSON.parse(JSON.stringify(resetBackup.cards)))){
+      const L = state.cards[id];
+      if(!L) state.cards[id] = B;
+      else if((L.t||0) > (B.t||0) && L.k==null) state.cards[id] = Object.assign(B, {t: Date.now()}, L.u!=null ? {u: L.u} : {});
+    }
     saveLocal();
     if(docRef){ writeChain = writeChain.then(()=>docRef.set({cards: state.cards, v:1}).then(()=>{docExists=true;}).catch(()=>{})); }
     resetStep = 0; resetRender(); counts(); next();
@@ -1437,7 +1491,11 @@ function importProgress(data){
   // Keep only well-formed entries, so a damaged file cannot reach the shared progress data.
   const num = v => v===undefined || (typeof v==='number' && Number.isFinite(v));
   const cards = {};
-  for(const [id,S] of Object.entries(data.cards)) if(S && typeof S==='object' && !Array.isArray(S) && num(S.t) && typeof S.b==='number' && Number.isFinite(S.b) && num(S.dn)) cards[id] = S;
+  for(const [id,S] of Object.entries(data.cards)) if(S && typeof S==='object' && !Array.isArray(S) && num(S.t) && typeof S.b==='number' && Number.isFinite(S.b) && num(S.dn)){
+    cards[id] = Object.assign({}, S);   // a broken counter must not poison the next grades, the card itself stays
+    if(!num(S.k)) delete cards[id].k;
+    for(const f of ['r','w']) if(!num(S[f])) cards[id][f] = 0;
+  }
   const histIn = (Array.isArray(data.hist) ? data.hist : []).filter(h => h && typeof h==='object' && typeof h.id==='string' && typeof h.t==='number');
   let histChanged = false, planChanged = false;
   try{
@@ -1447,7 +1505,7 @@ function importProgress(data){
   }catch(e){ return {ok:false, reason:'import_bad'}; }
   saveLocal(); if(histChanged) saveHist(); if(planChanged) savePlan();
   dirty = true; pushAll();
-  counts(); renderPlan(); if(!$('hist').hidden) renderHist(); if(!ui.revealed) next();
+  counts(); renderPlan(); if(!$('hist').hidden) renderHist(); if(!ui.revealed && !answering()){ ui.cur = null; next(); }
   return {ok:true, cards: Object.keys(cards).length};
 }
 async function exportFile(){
@@ -1494,7 +1552,7 @@ renderChips(); next();
     const remote = snap.exists ? ((snap.data()||{}).cards || {}) : {};
     // Does this device have grades that are not in the cloud yet (e.g. answered offline)?
     const ahead = Object.entries(state.cards).some(([id,L]) => !remote[id] || (L.t||0) > (remote[id].t||0));
-    if(snap.exists){ merge(remote); saveLocal(); counts(); if(!ui.revealed && !answering()) next(); }
+    if(snap.exists){ merge(remote); saveLocal(); counts(); if(!ui.revealed && !answering()){ ui.cur = null; next(); } }
     if(ahead){ dirty = true; pushAll(); }
     $('sync').textContent = T('sync_synced');
     planRef = db.doc('fortschritt/plan');
