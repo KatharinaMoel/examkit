@@ -30,7 +30,9 @@ window.examkitOrigin = (function(){
     const used = Object.keys(ORIGINS).filter(k => count[k]);
     row.hidden = !used.length;
     const items = [[ALL, T('origin_all'), CARDS.length], ...used.map(k => [k, label(k), count[k]]), ...(none ? [[NONE, label(NONE), none]] : [])];
+    const a = document.activeElement, had = a && row.contains(a) ? a.dataset.origin : null;
     row.innerHTML = items.map(([k, v, n]) => `<button class="chip" type="button" data-origin="${esc(k)}" aria-pressed="${sel===k}">${esc(v)}<small>${n}</small></button>`).join('');
+    if(had !== null) row.querySelector(`[data-origin="${CSS.escape(had)}"]`).focus({preventScroll: true});
   }
   chips();
   return {

@@ -45,6 +45,7 @@
   "reset_deck": "deck \"{deck}\"",
   "reset_box": ", box \"{name}\"",
   "reset_p1": ", priority 1 only",
+  "reset_weak": ", mistakes only",
   "reset_none": "There is no progress to reset here ({where}).",
   "reset_warn": "<b>Warning:</b> the progress of <b>{n} cards</b> will be lost ({where}). They go back to \"new\".",
   "reset_last": "<b>Last check:</b> really reset {n} cards?",

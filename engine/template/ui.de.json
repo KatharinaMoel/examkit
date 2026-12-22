@@ -45,6 +45,7 @@
   "reset_deck": "Stapel „{deck}“",
   "reset_box": ", Fach „{name}“",
   "reset_p1": ", nur Priorität 1",
+  "reset_weak": ", nur Fehler",
   "reset_none": "Hier gibt es keinen Lernstand zum Zurücksetzen ({where}).",
   "reset_warn": "<b>Achtung:</b> Der Lernstand von <b>{n} Karten</b> geht verloren ({where}). Sie stehen danach wieder auf „neu“.",
   "reset_last": "<b>Letzte Rückfrage:</b> {n} Karten wirklich zurücksetzen?",

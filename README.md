@@ -69,6 +69,10 @@ error). Without the key the page is built exactly as before.
 - Notes: before Markdown runs, every formula outside code is swapped for a placeholder and put back
   afterwards, HTML-escaped and wrapped in `<span class="math">`, so `_`, `*`, `\\` and `|` (also in
   table cells) reach MathJax unchanged. Code spans and fenced blocks are never formulas.
+- A formula wider than the screen scrolls inside its own text block (shaded right edge); the page never gets wider.
+- Read aloud: `window.examkitSayMath` in `engine/template/math.html` turns TeX into English or German words
+  (`$\sigma^\vee\cap\mathbb Z^2$` → "sigma dual intersected with Z squared"). It knows the common commands; an
+  unknown one is spoken by its name. It is a reading aid, not a TeX engine.
 - Print pack: pages with formulas load MathJax and typeset inside Chrome's page time
   (`--budget-ms`); afterwards every `<span class="math">` must hold MathJax output, otherwise the run
   names the note and exits 1 (like the Mermaid check).

@@ -28,7 +28,7 @@ Read this first; it replaces a hand-over. Project rules in short:
 | `engine/coverage.py` | cards (`covers`) and notes (frontmatter `covers`) per guide item; green/yellow/red |
 | `engine/template/index.html` | the flashcard page (tabs Cards, Coverage, Notes, Plan); placeholders `/*TITLE*/ /*CONFIG*/ /*UI*/ /*CARDS*/ /*PLAN*/ /*BUILD*/ /*COVERAGE*/ /*NOTES*/ /*MATH*/ /*ORIGIN*/ /*TOUR*/` plus the origin hooks `/*ORIGIN_FILTER|BADGE|SAVE|CLICK|RESET|COV*/` (code in `build.py` `ORIGIN_HOOKS`) |
 | `engine/template/origin.html` | origin badge, filter chips and coverage counts (`window.examkitOrigin`), inserted at `/*ORIGIN*/` only with `exam.json` `"origins"`; without it every origin placeholder renders to nothing and the `origin_*` UI strings are dropped |
-| `engine/template/math.html` | MathJax loader, inserted at `/*MATH*/` only with `exam.json` `"math": "mathjax"` (else `/*MATH*/` renders to nothing); a MutationObserver re-typesets changed regions |
+| `engine/template/math.html` | MathJax loader, inserted at `/*MATH*/` only with `exam.json` `"math": "mathjax"` (else `/*MATH*/` renders to nothing); a MutationObserver re-typesets changed regions; wide formulas scroll in their block (`.wide`); `examkitSayMath` turns TeX into words for the read-aloud code. All math-only CSS and code belongs here, so pages without math stay as they are |
 | `engine/template/tour.html` | guided tour (`window.examkitTour`; the page-script hook `/*TOUR_HOOK*/` adds `window.examkitFront`, which turns a revealed card back), inserted at `/*TOUR*/` only with `exam.json` `"tour"` (validated in `build.py` `check_tour`); without it the placeholder renders to nothing and the `tour_*` UI strings are dropped |
 | `engine/template/ui.de.json`, `ui.en.json` | every UI string; `exam.json.ui_language` picks one; `tests/test_ui.py` enforces that the template plus `origin.html` and `tour.html` use exactly these keys |
 | `engine/chrome.py` | headless Chrome helper: `find_chrome`, `dump_dom`, `print_pdf` (Flatpak paths via `--filesystem`) |
@@ -41,6 +41,15 @@ Read this first; it replaces a hand-over. Project rules in short:
 | `tests/` | `python3 -m pytest -q` — must stay green; `tests/test_smoke.py` drives headless Chrome and is skipped when none is found |
 | `exams/<id>/AGENTS.md` | per-exam hand-over (goal, deadline, state, publish URL) — read it when working on that exam |
 | `docs/superpowers/` | spec and plans (local only, git-ignored); if absent, the README "Status" section is the summary |
+
+## Rules for progress, focus and walks (`tests/test_study_bugs.py`)
+
+- `saveLocal()` merges what another tab stored before it writes; code that deletes cards calls `pullLocal()` first and
+  then `saveLocal(true)`. A `storage` event carries grades and resets over to the
+  other open tabs; cards missing there count as reset only with a fresh `-sicherung` backup, else an outdated tab wrote.
+- `render()` rebuilds the stage: `focusKey()` puts the focus back. Never focus the answer field of a new card (iOS keyboard).
+- A filter or import that calls `next()` sets `ui.cur = null` first, else the walk through a box counts the card as seen.
+- Undo after a reset merges: a card graded since the reset keeps the newer grade, a postponed one gets its box back.
 
 ## Current state (2026-10-23, after the math and origin sessions)
 
