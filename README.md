@@ -34,6 +34,9 @@ Its content was written for the demo. "Take the tour" (or the address ending in 
 page; steps for features that only work inside claude.ai (AI check, Claude voice, card feedback, sync)
 say so. Progress there lives only in your browser.
 
+A second workflow (`.github/workflows/security.yml`) scans the git history for secrets (gitleaks) and
+the workflow files for known weaknesses (zizmor). Actions are pinned to a commit hash.
+
 `example/` is the small fixture the tests build; it is not published.
 
 ## Source tiers
