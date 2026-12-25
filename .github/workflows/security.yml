@@ -1,5 +1,6 @@
 # Two scans on every pull request and on every push to main:
-# - gitleaks: no secret in any commit of the history, also one that a later commit removed.
+# - gitleaks: no secret in the content of any file in the history, also one that a later commit removed.
+#   It does not search commit messages.
 # - zizmor: no known weakness in the workflow files (unpinned actions, script injection, wide tokens).
 # Red gitleaks: revoke the secret first, then clean up. A false positive goes into .gitleaksignore,
 # one per line as file:rule:line. Leave out the commit hash in front of the printed fingerprint: on a pull request
@@ -35,9 +36,22 @@ jobs:
       - name: Scan the history
         # --redact: the log of a public repo must not show the secret again.
         # --diff-merges: without it, a secret added while solving a merge conflict is not seen.
+        # --text: search binary files too. The default rules still skip some file types, for example .bin.
+        # Exceptions belong only in .gitleaksignore, so that there is one place to review.
+        shell: bash # stops when gitleaks fails, although its output goes on to tee
+        env:
+          GITLEAKS_CONFIG_TOML: |
+            [extend]
+            useDefault = true
         run: |
-          "$RUNNER_TEMP/gitleaks" git --no-banner --redact --verbose \
-            --log-opts="--all --full-history --diff-merges=first-parent" .
+          log="$RUNNER_TEMP/gitleaks.log"
+          "$RUNNER_TEMP/gitleaks" git --no-banner --no-color --redact --verbose --ignore-gitleaks-allow \
+            --log-opts="--all --text --full-history --diff-merges=first-parent" . 2>&1 | tee "$log"
+          # The scan must also be complete. The search needs --no-color above.
+          if grep -q " ERR " "$log"; then
+            echo "The scan reported an error, see above."
+            exit 1
+          fi
 
   zizmor:
     runs-on: ubuntu-latest
@@ -47,4 +61,4 @@ jobs:
         with:
           persist-credentials: false
       - name: Scan the workflows
-        run: pipx run zizmor==1.33.1 --offline .github/workflows
+        run: pipx run zizmor==1.33.1 --offline --no-config .github/workflows
