@@ -40,12 +40,15 @@ try{
   await until('the texts', () => $('make').textContent);
   seen.early = {field: !$('table').disabled, progress: !$('loading').hidden};
   document.querySelector('[data-language=de]').click();
+  $('sample').click();
   type('table', TABLE);                                   // pasted before the engine is ready
   await until('the cards', () => !$('make').disabled);
   seen.ready = $('loading').hidden;
   seen.cards = $('cards').textContent; seen.proof = $('proof').textContent; seen.first = $('first').textContent;
   seen.problems = [...document.querySelectorAll('#problems li')].map(li => li.textContent);
-  $('make').click();
+  $('make').click();                                      // own table, but still the name of the sample
+  seen.samplename = [$('name').value, $('name-problem').textContent, document.activeElement.id, $('making').textContent];
+  type('name', ''); $('make').click();
   seen.noname = $('name-problem').textContent;
   type('name', 'Käfer & <Garten>'); $('make').click();
   await until('the trainer', () => !$('result').hidden);
@@ -67,6 +70,11 @@ try{
   seen.table = $('table').value === TABLE;
   type('table', TABLE + 'neu');
   seen.dropped = $('result').hidden;
+  window.confirm = () => true;
+  type('name', seen.samplename[0]); $('sample').click();
+  await until('the sample cards', () => !$('make').disabled);
+  $('make').click();
+  await until('the sample trainer', () => !$('result').hidden);
 }catch(e){ seen.errors.push(String(e.stack || e)); }
 await fetch('/seen', {method: 'POST', body: JSON.stringify(seen)});
 </script>
@@ -113,6 +121,8 @@ def test_from_pasted_table_to_trainer(tmp_path):
     assert seen["cards"] == "Karten: 3" and "nicht geprüft: 1" in seen["proof"] and "Kein Beleg: 1" in seen["proof"]
     assert "Was frisst der Käfer?" in seen["first"] and "Grüne Blätter" in seen["first"]
     assert len(seen["problems"]) == 1 and seen["problems"][0].startswith("Zeile 5: Die Antwort ist leer")
+    texts = trainer.TEXTS["de"]
+    assert seen["samplename"] == [texts["sample_name"], texts["name_of_sample"], "name", ""]
     assert seen["noname"] == trainer.TEXTS["de"]["name_missing"]
     assert seen["file"] == "Käfer-Garten.html"
     assert seen["badge"] in [trainer.TEXTS["de"][f"proof_{p}"] for p in trainer.PROOFS]

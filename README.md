@@ -59,15 +59,18 @@ published anywhere, and you start it on your own computer.
 Verify: the page shows "Your trainer is ready" with the buttons "Open the trainer here" and "Download as a file".
 
 - **Table:** copy the cells from a spreadsheet, so that tabs separate them. The columns are question, answer, source
-  link and quote, in this order or with column names in the first row. Only question and answer are mandatory.
+  link and quote, in this order or with column names in the first row. One row with only a title may stand above the
+  column names; the page ignores it and says so. Only question and answer are mandatory.
 - **Problems** name their row, and such a row is left out: an empty question or answer, a formula, a second row with
   the same question but another answer, too few or too many cells. Row 1 is the first row of the pasted text.
 - **Proof:** the source of every card is the pasted table itself (`source:pasted-table.tsv`). That says where the card
   comes from, not that it is true. So each card shows "Quote, not checked", "Link, not checked" or "No proof", and the
-  page and the trainer count them. Nobody opens the link or compares the quote. The link is shown as text.
+  page and the trainer count them. A link or quote cell without a letter or digit, such as `-`, counts as empty. A link
+  counts only if the cell has nothing else in it. Nobody opens the link or compares the quote. The link is shown as text.
 - **Progress** hangs on the name of the trainer and the text of each question. With the same name, a corrected table
   keeps the progress of every question that did not change; new rows and another order do not matter. A changed
-  question starts as a new card. Another name starts from zero. Do not use one name for two tables.
+  question starts as a new card. Another name starts from zero. Do not use one name for two tables. The page refuses
+  the name of the sample trainer for any other table.
 - **Files:** everything that the page loads is in `builder/build/site/`. The table is not sent anywhere. The finished
   trainer loads its fonts from Google Fonts, like every page that the engine builds.
 - **Browsers:** tried in desktop Chrome 159 and Firefox 162. Nobody has tried Safari or a phone yet.

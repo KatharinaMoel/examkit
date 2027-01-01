@@ -18,8 +18,8 @@ import io
 import json
 import pathlib
 import re
-import shutil
 import sys
+import tempfile
 import unicodedata
 
 HERE = pathlib.Path(__file__).resolve().parent
@@ -78,6 +78,18 @@ def _column(name):
     return next((column for column, names in COLUMN_NAMES.items() if name in names), None)
 
 
+def _find_header(filled):
+    """Index in ``filled`` of the row with the column names, or None. One row with only a title may stand above it."""
+    def has_names(cells):
+        return {"question", "answer"} <= {_column(name) for name in cells}
+
+    if has_names(filled[0][1]):
+        return 0
+    if len(filled) > 1 and sum(map(bool, filled[0][1])) == 1 and has_names(filled[1][1]):
+        return 1
+    return None
+
+
 def read_table(text, language="en"):
     """Cards, problems and notes of a pasted table.
 
@@ -106,17 +118,20 @@ def read_table(text, language="en"):
         add(problems, "one_column")
         return result()
 
-    first, head = filled[0]
-    found = [_column(name) for name in head]
+    start = filled[0][0]
     place = dict(zip(COLUMNS, range(len(COLUMNS))))
-    has_header = "question" in found and "answer" in found
-    if has_header:
+    header = _find_header(filled)
+    if header is not None:
+        if header > 0:
+            add(notes, "title_ignored", start, title=next(filter(None, filled[0][1])))
+        first, head = filled[header]
+        found = [_column(name) for name in head]
         for column in COLUMNS:
             if found.count(column) > 1:
                 add(problems, "column_twice", first, column=texts[column])
                 return result()
         place = {column: found.index(column) for column in COLUMNS if column in found}
-        filled = filled[1:]
+        filled = filled[header + 1:]
         for i in range(max(len(cells) for _, cells in [(first, head), *filled])):
             name = head[i] if i < len(head) else ""
             if i not in place.values() and (name or any(len(cells) > i and cells[i] for _, cells in filled)):
@@ -124,22 +139,28 @@ def read_table(text, language="en"):
         if not filled:
             add(problems, "only_header")
             return result()
-    elif [c for c, name in zip(found, head) if c in ("question", "answer") and len(name) > 1] in (["question"], ["answer"]):
+    else:
         # One known name alone is most likely a header. Two equal ones are a vocabulary row ("Antwort", "answer"),
         # and a single letter can be a word.
-        known = "question" if "question" in found else "answer"
-        add(problems, "column_missing", first, found=head[found.index(known)],
-            missing=texts["answer" if known == "question" else "question"])
-        return result()
+        known = [(column, name) for name in filled[0][1]
+                 if (column := _column(name)) in ("question", "answer") and len(name) > 1]
+        if len(known) == 1:
+            [(column, name)] = known
+            add(problems, "column_missing", start, found=name,
+                missing=texts["answer" if column == "question" else "question"])
+            return result()
 
     seen = {}
     for n, cells in filled:
         cell = {column: cells[i] if i < len(cells) else "" for column, i in place.items()}
-        bad = len(problems)
+        for column in ("link", "quote"):
+            if not any(map(str.isalnum, cell.get(column, ""))):
+                cell[column] = ""   # people write "-" or "?" when they have no source
+        problems_before = len(problems)
         if len(cells) == 1:
             add(problems, "one_cell", n)
             continue
-        if not has_header and any(cells[len(COLUMNS):]):
+        if header is None and any(cells[len(COLUMNS):]):
             add(problems, "too_many_cells", n)
         for column in place:
             if FORMULA.match(cell[column]):
@@ -147,7 +168,7 @@ def read_table(text, language="en"):
         for column in ("question", "answer"):
             if not cell[column]:
                 add(problems, f"{column}_empty", n)
-        if len(problems) > bad:
+        if len(problems) > problems_before:
             continue
         question = _same(cell["question"])
         if question in seen:
@@ -158,13 +179,13 @@ def read_table(text, language="en"):
                 add(problems, "double_other", n, first=other_row)
             continue
         seen[question] = n, _same(cell["answer"])
-        link, quote = cell.get("link", ""), cell.get("quote", "")
+        link, quote = cell["link"], cell["quote"]
         is_link = bool(WEB_LINK.fullmatch(link))
         if link and not is_link:
             add(notes, "no_link", n, cell=link)
         cards.append({"row": n, "q": cell["question"], "a": cell["answer"], "link": link, "quote": quote,
                       "proof": "quote" if quote else "link" if is_link else "none"})
-    empty = len([1 for n, cells in rows if n > first and not any(cells)])
+    empty = len([1 for n, cells in rows if n > start and not any(cells)])
     if empty:
         add(notes, "empty_rows", count=empty)
     return result()
@@ -224,24 +245,25 @@ def write_exam(folder, files):
         target.write_text(content, encoding="utf-8", newline="")
 
 
-def make_trainer(name, text, language, folder):
-    """The finished trainer as one HTML page. ``folder`` is emptied first: each call is a new exam."""
+def make_trainer(name, text, language):
+    """The finished trainer as one HTML page."""
     files = exam_files(name, read_table(text, language), language)
-    shutil.rmtree(folder, ignore_errors=True)
-    write_exam(folder, files)
     log, argv = io.StringIO(), sys.argv
-    sys.argv = ["build.py", str(folder)]
-    try:
-        with contextlib.redirect_stderr(log), contextlib.redirect_stdout(log):
-            build.main()
-    except SystemExit as e:
-        raise RuntimeError(f"the engine refused the exam:\n{log.getvalue()}") from e
-    finally:
-        sys.argv = argv
-    return (pathlib.Path(folder) / "build" / "index.html").read_text(encoding="utf-8")
+    # A new folder for each call: the engine refuses an exam if cards of its last build are missing.
+    with tempfile.TemporaryDirectory() as folder:
+        write_exam(folder, files)
+        sys.argv = ["build.py", folder]
+        try:
+            with contextlib.redirect_stderr(log), contextlib.redirect_stdout(log):
+                build.main()
+        except SystemExit as e:
+            raise RuntimeError(f"the engine refused the exam:\n{log.getvalue()}") from e
+        finally:
+            sys.argv = argv
+        return (pathlib.Path(folder) / "build" / "index.html").read_text(encoding="utf-8")
 
 
-def answer(request):
+def handle_request(request):
     """Answer one request of the page (builder/worker.mjs), JSON in and JSON out.
 
     "problem" is something that the person can correct. Every other exception is a mistake in the code.
@@ -251,7 +273,7 @@ def answer(request):
         reply = read_table(r["text"], r["language"])
     else:
         try:
-            reply = {"html": make_trainer(r["name"], r["text"], r["language"], "/tmp/trainer")}
+            reply = {"html": make_trainer(r["name"], r["text"], r["language"])}
         except ValueError as e:
             reply = {"problem": str(e)}
     return json.dumps(reply, ensure_ascii=False)

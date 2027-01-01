@@ -28,7 +28,7 @@ async function start(){
   total = COUNTED.reduce((sum, name) => sum + sizes[name], 0);
   const [pyodide, app] = await Promise.all([loadPyodide(), load('./app.zip')]);
   pyodide.unpackArchive(app, 'zip', {extractDir: '/app'});
-  return pyodide.runPython('import sys; sys.path.insert(0, "/app")\nfrom builder import trainer\ntrainer.answer');
+  return pyodide.runPython('import sys; sys.path.insert(0, "/app")\nfrom builder import trainer\ntrainer.handle_request');
 }
 
 // No await outside a function here: a request that arrives before self.onmessage is set would be lost.

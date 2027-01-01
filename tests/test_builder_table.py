@@ -143,6 +143,45 @@ def test_single_letters_name_columns_only_as_a_pair():
     assert [c["q"] for c in trainer.read_table("A\tQ\nfour\tWhat is two and two?\n")["cards"]] == ["What is two and two?"]
 
 
+def test_missing_column_names_the_cell_that_was_found():
+    got = trainer.read_table("a\tAnswer\nfour\tWhat is two and two?\n")
+    assert [p["code"] for p in got["problems"]] == ["column_missing"] and "“Answer”" in got["problems"][0]["text"]
+
+
+@pytest.mark.parametrize("title", ["My garden", "My garden\t\t", "\tMy garden\t"])
+def test_title_above_the_column_names_is_ignored(title):
+    got = trainer.read_table(f"\n{title}\n\nAnswer\tQuestion\tTopic\nblue\tWhich colour has the gate?\tgate\n\tWho is there?\n")
+    assert [(c["row"], c["q"], c["a"]) for c in got["cards"]] == [(5, "Which colour has the gate?", "blue")]
+    assert [(p["row"], p["code"]) for p in got["problems"]] == [(6, "answer_empty")]
+    assert [(n["row"], n["code"]) for n in got["notes"]] == [(2, "title_ignored"), (4, "column_ignored"), (None, "empty_rows")]
+    assert "My garden" in got["notes"][0]["text"]
+
+
+def test_one_cell_without_column_names_below_it_is_still_a_problem():
+    got = trainer.read_table("My garden\nWhich colour has the gate?\tblue\nQuestion\tAnswer\n")
+    assert [(p["row"], p["code"]) for p in got["problems"]] == [(1, "one_cell")]
+    assert [c["q"] for c in got["cards"]] == ["Which colour has the gate?", "Question"] and got["notes"] == []
+
+
+@pytest.mark.parametrize("mark", ["-", "?", "—", "...", "=-"])
+def test_cell_without_letter_or_digit_is_no_proof(mark):
+    got = trainer.read_table(f"Question\tAnswer\tLink\tQuote\nq1\ta1\t{mark}\t{mark}\nq2\ta2\t{LINK}\t{mark}\n")
+    assert [(c["link"], c["quote"], c["proof"]) for c in got["cards"]] == [("", "", "none"), (LINK, "", "link")]
+    assert got["problems"] == [] and got["notes"] == []
+
+
+def test_words_and_other_scripts_stay_a_quote():
+    got = trainer.read_table("Question\tAnswer\tLink\tQuote\nq1\ta1\t\tn/a\nq2\ta2\t\t門\nq3\ta3\t\t7\n")
+    assert [(c["quote"], c["proof"]) for c in got["cards"]] == [("n/a", "quote"), ("門", "quote"), ("7", "quote")]
+
+
+@pytest.mark.parametrize("cell", [f"{LINK} , page 3", f"{LINK} {LINK}2"])
+def test_link_with_other_text_stays_as_text_without_proof(cell):
+    got = trainer.read_table(f"Question\tAnswer\tLink\nq1\ta1\t{cell}\n")
+    assert [(c["link"], c["proof"]) for c in got["cards"]] == [(cell, "none")]
+    assert [(n["row"], n["code"]) for n in got["notes"]] == [(2, "no_link")]
+
+
 def test_counts_of_proof():
     got = trainer.read_table(TABLES["german_header_umlauts_windows_line_ends"][0])
     assert got["counts"] == {"quote": 1, "link": 1, "none": 1}
@@ -198,7 +237,7 @@ def without_build_data(html):
 @pytest.mark.parametrize("language", ["en", "de"])
 def test_trainer_equals_command_line_build(tmp_path, language):
     text = TABLES["german_header_umlauts_windows_line_ends"][0]
-    html = trainer.make_trainer("Käfer & <Garten>", text, language, tmp_path / "here")
+    html = trainer.make_trainer("Käfer & <Garten>", text, language)
     exam = tmp_path / "exam"
     trainer.write_exam(exam, trainer.exam_files("Käfer & <Garten>", trainer.read_table(text, language), language))
     r = subprocess.run([sys.executable, str(ROOT / "engine" / "build.py"), str(exam)], capture_output=True, text=True)
@@ -209,14 +248,14 @@ def test_trainer_equals_command_line_build(tmp_path, language):
                                                    ("Wie heißt die Straße?", "Ölmühlenweg"), ("Wie viele Füße hat er?", "sechs")]
 
 
-def test_second_trainer_with_fewer_cards_is_not_refused(tmp_path):
-    trainer.make_trainer("Garden", "q1\ta1\nq2\ta2\n", "en", tmp_path / "w")
-    assert '"q": "q2"' not in trainer.make_trainer("Garden", "q1\ta1\n", "en", tmp_path / "w")
+def test_second_trainer_with_fewer_cards_is_not_refused():
+    trainer.make_trainer("Garden", "q1\ta1\nq2\ta2\n", "en")
+    assert '"q": "q2"' not in trainer.make_trainer("Garden", "q1\ta1\n", "en")
 
 
-def test_trainer_needs_a_card(tmp_path):
+def test_trainer_needs_a_card():
     with pytest.raises(ValueError):
-        trainer.make_trainer("Garden", "q1\t\n", "en", tmp_path / "w")
+        trainer.make_trainer("Garden", "q1\t\n", "en")
 
 
 def test_texts_have_the_same_keys_and_placeholders():

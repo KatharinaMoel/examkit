@@ -152,7 +152,7 @@ function fill(list, items){
 
 function showCheck(){
   const cards = checked ? checked.cards : [], problems = checked ? checked.problems : [], notes = checked ? checked.notes : [];
-  const stopped = problems.length > 0 && !cards.length && problems.length === 1;
+  const stopped = !cards.length && problems.length === 1;
   $('cards').textContent = checked ? text('count_cards', {count: cards.length}) : '';
   $('proof').textContent = cards.length ? text('count_proof', checked.counts) : '';
   $('stopped').hidden = !stopped;
@@ -174,6 +174,12 @@ function showCheck(){
   $('make').disabled = !cards.length;
 }
 
+// Saved progress belongs to the name. An own table with the name of the sample would share it with other tables.
+// The names are compared as in trainer.py: upper case and extra spaces make no difference.
+const sameName = name => name.normalize('NFC').trim().replace(/\s+/g, ' ').toLowerCase();
+const isSampleName = name => Object.values(TEXTS).some(t => sameName(t.sample_name) === sameName(name));
+const isSampleTable = table => Object.values(TEXTS).some(t => t.sample_table === table);
+
 // Make the trainer
 function dropTrainer(){
   $('result').hidden = true; $('making').textContent = ''; $('name-problem').textContent = '';
@@ -186,6 +192,7 @@ $('make').addEventListener('click', async () => {
   dropTrainer();
   const name = $('name').value, number = checkNumber;
   if(!name.trim()){ $('name-problem').textContent = text('name_missing'); $('name').focus(); return; }
+  if(isSampleName(name) && !isSampleTable($('table').value)){ $('name-problem').textContent = text('name_of_sample'); $('name').focus(); return; }
   $('make').disabled = true; $('making').textContent = text('making');
   try{
     const reply = await ask({do: 'make', name, text: $('table').value, language});
@@ -222,9 +229,9 @@ addEventListener('popstate', () => {
 
 $('sample').addEventListener('click', () => {
   const now = $('table').value;
-  if(now.trim() && !Object.values(TEXTS).some(t => t.sample_table === now) && !confirm(text('replace_sample'))) return;
+  if(now.trim() && !isSampleTable(now) && !confirm(text('replace_sample'))) return;
   $('table').value = text('sample_table');
-  if(!$('name').value.trim() || Object.values(TEXTS).some(t => t.sample_name === $('name').value)) $('name').value = text('sample_name');
+  if(!$('name').value.trim() || isSampleName($('name').value)) $('name').value = text('sample_name');
   changed();
 });
 $('table').addEventListener('input', changed);
