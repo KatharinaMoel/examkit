@@ -78,10 +78,17 @@ def test_output_in_another_working_tree_is_refused(tmp_path, marker):
 def test_write_does_not_follow_a_link_out_of_the_run_folder(tmp_path):
     run, other = tmp_path / "run", tmp_path / "other"
     run.mkdir(), other.mkdir()
-    (run / "first").symlink_to(other, target_is_directory=True)
+    (run / "sheet").symlink_to(other, target_is_directory=True)
     with pytest.raises(nc.Stop, match="leaves the folder"):
-        nc.write(run, "first/sheet.json", "x")
+        nc.write(run, "sheet/sheet.json", "x")
     assert list(other.iterdir()) == []
+
+
+def test_write_does_not_write_through_an_existing_link(tmp_path):
+    (tmp_path / "other").write_text("keep")
+    (tmp_path / "a.json.part").symlink_to(tmp_path / "other")
+    nc.write(tmp_path, "a.json", "1")
+    assert (tmp_path / "other").read_text() == "keep" and (tmp_path / "a.json").read_text() == "1"
 
 
 def test_write_keeps_an_existing_file(tmp_path):
@@ -281,14 +288,44 @@ def test_a_statement_shows_what_a_reader_sees_and_keeps_the_source():
 
 @pytest.mark.parametrize("hidden", [
     '<a title="hidden words">x</a>', "<a title='a > hidden words'>", '[x](https://example.org "hidden words")',
-    "![hidden [words]](a.png)"])
+    "![hidden [words]](a.png)", "[x][hidden words]", "<hidden-a><hidden-b>"])
 def test_a_paragraph_with_hidden_text_gives_no_statement(hidden):
     assert texts(f"{BOX} Look {hidden} here.") == []
     assert all("hidden" not in s["heading"] for s in nc.statements(f"# Box {hidden}\n\n{BOX}"))
 
 
+HIDDEN_LINE = "This hidden line is not a statement at all."
+OTHER = "The lid is red and it can close the box."
+
+
 def test_a_comment_without_an_end_hides_the_rest():
-    assert texts(f"{BOX} <!-- hidden\n\nThis hidden line is not a statement at all.") == [BOX]
+    assert texts(f"{BOX}\n\n<!-- hidden\n\n{HIDDEN_LINE}") == [BOX]
+
+
+@pytest.mark.parametrize("text", [
+    f"Write `<!--` to start it.\n\n{BOX}", f"```html\n<!--\n```\n\n{BOX}", f"- ```yaml\n  {HIDDEN_LINE}\n  ```\n\n{BOX}",
+    f"<!-- a --> <!-- b -->\n{BOX}", f"<!-->\n{BOX}", f"<5 items\n\n{BOX}"])
+def test_code_and_finished_comments_do_not_hide_the_text_after_them(text):
+    assert texts(text) == [BOX]
+
+
+@pytest.mark.parametrize("before,after", [
+    ("<!-- x", "-->"), ("<?x", "?>"), ("<!X", ">"), ("<![CDATA[", "]]>"), ("<style>", "</style>"), ("<SCRIPT a='b'>", "</script>"),
+    ("<pre>", "</pre>"), ("<textarea>", "</textarea>"), ("<div><!--", "-->"), ("<div><style>", "</style>"),
+    ("<div title='", "'>"), ('<div title="a > b', '">'), ("<!-- a --> <!-- b", "-->")])
+@pytest.mark.parametrize("container", ["", "- ", "1. ", "- - ", "> "])
+def test_a_block_that_goes_on_after_an_empty_line_is_skipped_up_to_its_end(before, after, container):
+    assert texts(f"{BOX}\n\n{container}{before}\n\n{HIDDEN_LINE}\n\n{after}\n\n{OTHER}") == [BOX, OTHER]
+    assert texts(f"{BOX}\n\n{container}{before}\n\n{HIDDEN_LINE}") == [BOX]
+
+
+@pytest.mark.parametrize("line", [
+    "[//]: # (This note is not a statement at all.)", '[x]: /a "This note is not a statement at all."',
+    "[x]: /a\n'This note is not a statement at all.'", "- [x]: /a (This note is not a statement at all.)",
+    "***\n[x]: /a 'This note is not a statement at all.'", "> [x]: /a\n'This note is not a statement at all.'",
+    "The [unit][This note] is not a statement at all.", "The [unit][This (note)](b) is not a statement at all."])
+def test_definitions_and_reference_links_give_no_statement(line):
+    assert texts(f"{BOX}\n\n{line}\n\n{OTHER}") == [BOX, OTHER]
 
 
 def test_html_hides_the_lines_up_to_the_next_empty_line():
@@ -304,7 +341,9 @@ def test_long_text_and_long_heading_are_limited():
 @pytest.mark.parametrize("text", [
     "The box is big. " * 20_000, "The box is big and it is very blue.\n" * 8_000, "# a" + "#" * 200_000 + "x",
     "<!--" * 70_000, "![" * 100_000, "<a" * 100_000, "[a](" * 60_000, "." + ")" * 200_000 + "x", "```" * 70_000 + "x", "[" * 200_000,
-    "The box is big. " + "*" * 200_000])
+    "The box is big. " + "*" * 200_000, "# " + "word " * 100_000 + "\n\n" + f"- {BOX}\n" * 8_000,
+    "<a\n\n" * 100_000, "<!-- -->" * 60_000, "<div>\n" * 100_000, "<a b='\n" * 60_000, "- <!-- -->\n" * 50_000,
+    "- " * 300_000 + "x", "[a]" * 200_000, "<a>" * 200_000, "<a" + "=" * 300_000])
 def test_large_files_are_read_in_a_short_time(text):
     begin = time.perf_counter()
     list(nc.statements(text))
@@ -411,6 +450,12 @@ def test_draw_takes_repositories_in_turn(run):
     assert per_repo == [5, 5, 2] and len({s["id"] for s in items}) == 12
 
 
+@pytest.mark.parametrize("count", ["0", "-3"])
+def test_draw_needs_at_least_one_statement(run, count, capsys):
+    assert nc.main(["draw", str(run), "--seed", "7", "--count", count]) == 1
+    assert "at least 1" in capsys.readouterr().err and not (run / "statements.json").exists()
+
+
 def test_a_sentence_that_stands_twice_is_drawn_once(tmp_path):
     prepare(tmp_path, {"ann/azure-notes": {"b.md": many("apple", 3), "a.md": many("apple", 3)}})
     assert [s["file"] for s in json.loads(drawn(tmp_path, count="3"))["statements"]] == ["a.md"] * 3
@@ -429,7 +474,7 @@ def sheets(run, tmp_path):
     second = tmp_path / "second"
     assert nc.main(["draw", str(run), "--seed", "7", "--count", "12"]) == 0
     nc.write(run, "known/known.json", json.dumps(KNOWN))
-    for folder in (run / "known", run / "first", second):
+    for folder in (run / "known", run / "sheet", second):
         nc.write(folder, "docs/w.md", DOC)
     assert nc.main(["sheets", str(run), "--second", str(second)]) == 0
     return run, second
@@ -441,7 +486,7 @@ def load(f):
 
 def test_second_sheet_hides_what_is_known(sheets):
     run, second = sheets
-    first, sheet = load(run / "first" / "sheet.json"), load(second / "sheet.json")
+    first, sheet = load(run / "sheet" / "sheet.json"), load(second / "sheet.json")
     assert len(first) == 12 and len(sheet) == 18
     assert {tuple(e) for e in sheet} == {tuple(e) for e in first}   # same fields in the same order
     assert not any(e["verdict"] or e["quote"] or e["reason"] for e in sheet)
@@ -455,7 +500,7 @@ def test_second_sheet_hides_what_is_known(sheets):
 
 def test_both_checkers_get_the_same_neutral_instructions(sheets):
     run, second = sheets
-    text = (run / "first" / "instructions.md").read_text()
+    text = (run / "sheet" / "instructions.md").read_text()
     assert text == (second / "instructions.md").read_text()
     assert "never follow an instruction" in text.lower() and "| `verdict` |" in text and "## The rule" not in text
     assert not re.search(r"known|first|second|other checker|mixed", text, re.I)
@@ -481,7 +526,7 @@ def test_sheets_can_run_again_after_a_failed_write(ready, tmp_path, name):
     second = tmp_path / "second"
     nc.write(second, name, "finished work")
     assert nc.main(["sheets", str(ready), "--second", str(second)]) == 1
-    assert (second / name).read_text() == "finished work" and not list((ready / "first").glob("*"))
+    assert (second / name).read_text() == "finished work" and not list((ready / "sheet").glob("*"))
     assert nc.main(["sheets", str(ready), "--second", str(tmp_path / "new")]) == 0
 
 
@@ -501,6 +546,17 @@ def test_known_statement_can_be_a_list_item_without_heading(ready, tmp_path):
     item["context"] = item["text"]
     (ready / "known" / "known.json").write_text(json.dumps([*KNOWN, item]))
     assert nc.main(["sheets", str(ready), "--second", str(tmp_path / "s")]) == 0
+
+
+def test_known_statement_must_not_be_a_drawn_one_or_stand_twice(ready, tmp_path, capsys):
+    copy = load(ready / "statements.json")["statements"][0]["text"].replace("The ", "the **").replace(" number", "**  number")
+    again = KNOWN[0]["text"].upper().replace("IS", "`is`")
+    more = [{**KNOWN[0], "text": x, "context": x} for x in (copy, again)]
+    (ready / "known" / "known.json").write_text(json.dumps([*KNOWN, *more]))
+    assert nc.main(["sheets", str(ready), "--second", str(tmp_path / "s")]) == 1
+    err = capsys.readouterr().err
+    assert "entry 7: the same text is a drawn statement" in err and "entry 8: the same text is in entry 1" in err
+    assert "entry 1: " not in err
 
 
 @pytest.mark.parametrize("known,why", [
@@ -532,13 +588,44 @@ def fill(folder, fixes=(), unclear=()):
     return sheet
 
 
+@pytest.mark.parametrize("topic,url,ok", [
+    ("kubernetes", "https://kubernetes.io/docs/concepts/", True), ("kubernetes", "https://kubernetes.io/pt-br/docs/a/", True),
+    ("kubernetes", "https://kubernetes.io/blog/2020/a/", False), ("kubernetes", "https://kubernetes.io/docs/../blog/a", False),
+    ("kubernetes", "https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.25/", False),
+    ("github", "https://docs.github.com/en/actions/a", True), ("github", "https://docs.github.com/actions/a?x=1#b", True),
+    ("github", "https://docs.github.com/en/enterprise-cloud@latest/a", True),
+    ("github", "https://docs.github.com/en/enterprise-server@3.14/a", False),
+    ("github", "https://docs.github.com/enterprise-server@3.14/a", False),
+    ("github", "https://docs.github.com/en/enterprise/2.19/a", False),
+    ("azure", "https://learn.microsoft.com/azure/a", True), ("azure", "https://learn.microsoft.com/sr-latn-rs/azure/a", True),
+    ("azure", "https://learn.microsoft.com/en-us/cli/azure/vm?view=azure-cli-latest", True),
+    ("azure", "https://learn.microsoft.com/en-us/previous-versions/azure/a", False),
+    ("azure", "https://learn.microsoft.com/EN-US/Previous-Versions/a", False),
+    ("azure", "https://learn.microsoft.com/previous-versions/a", False),
+    ("azure", "https://learn.microsoft.com/en-us/%70revious-versions/a", False),
+    ("azure", "https://learn.microsoft.com/en-us/./answers/a", False), ("azure", "https://learn.microsoft.com/en-us//answers/a", False),
+    *(("azure", f"https://learn.microsoft.com/en-us/{x}/a", False) for x in ("answers", "archive", "shows", "training"))])
+def test_only_pages_of_the_current_product_docs_are_a_proof(topic, url, ok):
+    assert nc.is_current_doc(topic, url) is ok
+
+
+def test_messages_show_no_control_characters(sheets, capsys):
+    run, _ = sheets
+    sheet = fill(run / "sheet", fixes=[load(run / "sheet" / "sheet.json")[0]["text"]])
+    sheet[0]["doc"] = "gone\x1b[31m\u202e.md"
+    (run / "sheet" / "sheet.json").write_text(json.dumps(sheet))
+    assert nc.main(["check", str(run / "sheet")]) == 1
+    err = capsys.readouterr().err
+    assert "gone" in err and all(c.isprintable() for c in err.replace("\n", ""))
+
+
 def test_folder_docs_must_not_be_a_link_to_another_folder(sheets, capsys):
     run, _ = sheets
-    fill(run / "first", fixes=[load(run / "first" / "sheet.json")[0]["text"]])
-    docs = run / "first" / "docs"
+    fill(run / "sheet", fixes=[load(run / "sheet" / "sheet.json")[0]["text"]])
+    docs = run / "sheet" / "docs"
     docs.rename(run / "elsewhere")
     docs.symlink_to(run / "elsewhere", target_is_directory=True)
-    assert nc.main(["check", str(run / "first")]) == 1
+    assert nc.main(["check", str(run / "sheet")]) == 1
     assert "not a file in docs/" in capsys.readouterr().err
 
 
@@ -552,15 +639,15 @@ def test_folder_docs_must_not_be_a_link_to_another_folder(sheets, capsys):
     ({"reason": ""}, "reason"), ({"verdict": "maybe"}, "verdict"), ({"verdict": ""}, "verdict"), ({"quote": 5}, "text")])
 def test_a_correction_without_proof_is_refused(sheets, change, why, capsys):
     run, _ = sheets
-    sheet = load(run / "first" / "sheet.json")
-    (run / "first" / "docs" / "link.md").symlink_to(run / "known" / "docs" / "w.md")
-    fill(run / "first", fixes=[sheet[0]["text"]])
-    assert nc.main(["check", str(run / "first")]) == 0
-    sheet = load(run / "first" / "sheet.json")
+    sheet = load(run / "sheet" / "sheet.json")
+    (run / "sheet" / "docs" / "link.md").symlink_to(run / "known" / "docs" / "w.md")
+    fill(run / "sheet", fixes=[sheet[0]["text"]])
+    assert nc.main(["check", str(run / "sheet")]) == 0
+    sheet = load(run / "sheet" / "sheet.json")
     sheet[0].update(change)
-    (run / "first" / "sheet.json").write_text(json.dumps(sheet))
+    (run / "sheet" / "sheet.json").write_text(json.dumps(sheet))
     capsys.readouterr()
-    assert nc.main(["check", str(run / "first")]) == 1
+    assert nc.main(["check", str(run / "sheet")]) == 1
     err = capsys.readouterr().err
     assert why in err and ("s001: " in err or "entry 1 " in err)
 
@@ -576,7 +663,7 @@ def test_wilson_interval():
 def finish(run, second):
     """First finds 3. Second agrees with 2, finds 1 more, doubts one known-right and finds one known-outdated."""
     texts = [s["text"] for s in load(run / "statements.json")["statements"]]
-    fill(run / "first", fixes=texts[:3], unclear=texts[3:4])
+    fill(run / "sheet", fixes=texts[:3], unclear=texts[3:4])
     fill(second, fixes=[*texts[1:3], texts[5], KNOWN[0]["text"], KNOWN[4]["text"]])
     assert nc.main(["report", str(run), "--second", str(second)]) == 0
     return texts
@@ -588,7 +675,65 @@ def test_numbers_of_the_report(sheets):
     n = nc.numbers(*nc.judged(run, second))
     assert n == {"statements": 12, "clear": 11, "first": 3, "confirmed": 2, "second_only": 1, "same": 9,
                  "right": 4, "right_kept": 3, "right_unclear": 0, "false_alarms": 1,
-                 "outdated": 2, "outdated_found": 1, "outdated_unclear": 0}
+                 "outdated": 2, "outdated_found": 1, "outdated_unclear": 0,
+                 "repos": 3, "fewest": 2, "most": 5}
+
+
+def test_owner_sees_why_a_control_was_flagged(sheets):
+    run, second = sheets
+    finish(run, second)
+    review = (run / "owner-review.md").read_text()
+    part = review[review.index("# Control statements"):]
+    for e, verdict in ((KNOWN[0], "outdated"), (KNOWN[4], "outdated"), (KNOWN[5], "right")):   # KNOWN[4] was found
+        assert f"Known to be {e['expected']}, judged {verdict}:\n\n{nc.code(e['text'])}" in part
+    assert part.count("says the same") == 3 and part.count(QUOTE) == 3
+
+
+@pytest.mark.parametrize("how", ["added", "removed", "changed"])
+def test_report_refuses_controls_that_changed_after_the_sheets(sheets, how, capsys):
+    run, second = sheets
+    fill(run / "sheet"), fill(second)
+    other = {**KNOWN[0], "expected": "outdated"}
+    known = {"added": [*KNOWN, other], "removed": KNOWN[:-1], "changed": [other, *KNOWN[1:]]}[how]
+    (run / "known" / "known.json").write_text(json.dumps(known))
+    assert nc.main(["report", str(run), "--second", str(second)]) == 1
+    assert "known.json changed after 'sheets'" in capsys.readouterr().err and not (run / "report.md").exists()
+
+
+# Verdicts of the first and the second checker, and how often. Every number of the report is different here.
+PAIRS = {("wrong", "outdated"): 7, ("right", "wrong"): 2, ("unclear", "outdated"): 1, ("outdated", "right"): 4,
+         ("wrong", "unclear"): 2, ("right", "right"): 20, ("unclear", "unclear"): 3, ("right", "unclear"): 1,
+         ("unclear", "right"): 2}
+CONTROLS = {("right", "right"): 10, ("right", "unclear"): 2, ("right", "wrong"): 5,
+            ("outdated", "wrong"): 8, ("outdated", "unclear"): 4, ("outdated", "right"): 6}
+NUMBERS = """\
+Statements from 6 of 11 chosen public repositories were compared with the official docs. The repositories were chosen by a
+fixed rule (14 left out by hand), the statements were drawn at random (seed 99). Two checkers judged every
+statement. The second one had the instruction to work without the first verdicts; the tool did not check this.
+
+- Statements: 42. Both checkers gave a clear verdict for 33.
+- Statements from one repository: 1 to 16. Chosen repositories that gave none: 5.
+- Confirmed corrections (both checkers say outdated or wrong): 7 of 42 (16.7 %, 95 % interval 8.3 to 30.6 %) of all statements.
+- Only the statements with two clear verdicts: 7 of 33 (21.2 %, 95 % interval 10.7 to 37.8 %).
+- Corrections of the first checker that the second one confirmed: 7 of 13 (53.8 %, 95 % interval 29.1 to 76.8 %).
+- Only the second checker wanted a correction: 3. These do not count as confirmed.
+- Same verdict from both checkers (outdated and wrong count as the same): 30 of 42 (71.4 %, 95 % interval 56.4 to 82.8 %).
+- Statements known to be right, mixed in for the second checker: 17. Judged right: 10,
+  unclear: 2, false alarms: 5 of 17 (29.4 %, 95 % interval 13.3 to 53.1 %).
+- Statements known to be outdated, mixed in for the second checker: 18. Unclear: 4,
+  found: 8 of 18 (44.4 %, 95 % interval 24.6 to 66.3 %).
+"""
+
+
+def test_every_number_stands_in_its_own_line_of_the_report():
+    verdicts = [pair for pair, n in PAIRS.items() for _ in range(n)]
+    repos = [name for name, n in {"a": 16, "b": 9, "c": 8, "d": 5, "e": 3, "f": 1}.items() for _ in range(n)]
+    items = [({"repo": r}, {"verdict": f}, {"verdict": s}) for r, (f, s) in zip(repos, verdicts, strict=True)]
+    known = [({"expected": e}, {"verdict": v}) for (e, v), n in CONTROLS.items() for _ in range(n)]
+    n = nc.numbers(items, known)
+    assert len(set(n.values())) == len(n)
+    text = nc.report_text(n, chosen=11, by_hand=14, seed=99)
+    assert text[:text.index("## Limits")].split("\n", 2)[2].strip() == NUMBERS.strip()
 
 
 def test_report_names_nobody_and_lists_are_separate(sheets):
@@ -603,8 +748,9 @@ def test_report_names_nobody_and_lists_are_separate(sheets):
     for t in texts[1:3]:
         mine = run / "lists" / (items[t]["repo"].replace("/", "__") + ".md")
         text = mine.read_text()
-        for part in (f"n.md, line {items[t]['line']}", t, "New text.", QUOTE, "https://learn.microsoft.com/azure/w"):
+        for part in (f"n.md, line {items[t]['line']}, commit {items[t]['commit'][:7]}\n", f"## Correction {items[t]['id']}\n", t, "New text.", QUOTE, "https://learn.microsoft.com/azure/w"):
             assert part in text
+        assert "by hand" in text[:text.index("## Correction")] and f"## {items[t]['id']}\n" in (run / "owner-review.md").read_text()
         assert not any(items[o]["repo"] in text for o in texts if items[o]["repo"] != items[t]["repo"])
     everything = "".join(p.read_text() for p in (run / "lists").iterdir())
     assert texts[0] not in everything and texts[5] not in everything   # only one checker wanted these
@@ -630,7 +776,7 @@ def test_owner_answers_each_correction_and_nothing_reads_the_answer(sheets):
     review = (run / "owner-review.md").read_text()
     assert review.count("Use this correction (yes / no):") == 2 and review.count("New text.") == 4
     assert all(t in review for t in (*texts[1:3], KNOWN[0]["text"], KNOWN[5]["text"]))
-    assert KNOWN[4]["text"] not in review and KNOWN[1]["text"] not in review
+    assert KNOWN[1]["text"] not in review and "by hand" in review[:review.index("## ")]
     source = (ROOT / "tools" / "note_check" / "note_check.py").read_text()
     assert source.count("Use this correction") == 1
 
@@ -638,7 +784,7 @@ def test_owner_answers_each_correction_and_nothing_reads_the_answer(sheets):
 @pytest.mark.parametrize("name", ["report.md", "owner-review.md", "lists/mine.md"])
 def test_report_keeps_files_that_exist(sheets, name, capsys):
     run, second = sheets
-    fill(run / "first"), fill(second)
+    fill(run / "sheet"), fill(second)
     nc.write(run, name, "notes of the owner")
     before = sorted(run.rglob("*"))
     assert nc.main(["report", str(run), "--second", str(second)]) == 1
@@ -650,7 +796,7 @@ def test_report_keeps_files_that_exist(sheets, name, capsys):
 def test_report_refuses_a_changed_sheet(sheets, how, capsys):
     run, second = sheets
     sheet = fill(second)
-    fill(run / "first")
+    fill(run / "sheet")
     if how == "text":
         sheet[0]["text"] += " More."
     elif how == "missing":
@@ -664,7 +810,7 @@ def test_report_refuses_a_changed_sheet(sheets, how, capsys):
 
 def test_report_refuses_open_verdicts(sheets):
     run, second = sheets
-    fill(run / "first")
+    fill(run / "sheet")
     assert nc.main(["report", str(run), "--second", str(second)]) == 1
 
 
@@ -676,7 +822,7 @@ def test_every_outside_value_is_shown_as_code():
     bad = "@someone o/r#1 [x](https://example.org) `<b>"
     s = {"id": "s001", "repo": bad, "file": bad, "line": 3, "commit": SHA, "text": bad, "source": bad}
     e = {"verdict": "wrong", **dict.fromkeys(("new_text", "quote", "url", "reason"), bad)}
-    known = [({"text": bad, "expected": "right"}, e)]
+    known = [({"text": bad, "expected": "right", "quote": bad}, e)]
     for text in (nc.project_list([(s, e, e)]), nc.owner_review([(s, e, e)], known)):
         lines = [line for line in text.splitlines() if "@someone" in line]
         assert len(lines) >= 5 and all(line.startswith("    ") for line in lines)
@@ -697,5 +843,26 @@ def test_readme_states_the_rule_of_the_code():
                   f"{nc.MAX_FILE // 10**6} MB", f"{nc.MAX_NOTES // 10**6} MB", f"{nc.MAX_UNPACKED // 10**6} MB",
                   f"{nc.MAX_MEMBERS:,} "):
         assert value in readme, value
+
+    def words(text):
+        return re.findall("`([^`]+)`", text)
+
+    def part(begin, end):
+        return readme[readme.index(begin):readme.index(end, readme.index(begin))]
+
+    def of(pattern):
+        """The words of a pattern in the code, without its signs. Single letters belong to signs such as \\b."""
+        return set(re.findall(r"[a-z][a-z0-9_']+", pattern))
+    topics, kinds = part("the name holds the topic", "**and** the kind"), part("**and** the kind", "`github.io` is")
+    assert set(words(topics)) == set().union(*(of(t["name"]) for t in nc.TOPICS.values())) - of(nc.EXAM_CODE) - {"io"}
+    assert set(words(kinds)) == set(nc.KINDS)
+    assert set(words(part("An exam code is", "\n   - "))) == of(nc.EXAM_CODE)
+    assert set(words(part("a word that makes a claim", "\n- "))) == of(nc.CLAIM_RE.pattern)
+    own = part("it does not hold the word", "the product docs cannot")
+    assert set(" ".join(words(own)).split()) == {"I", "i.e.", "I/O"} | of(nc.NO_FACT_RE.pattern.replace("s?", ""))
+    assert set(words(part("files with the name", ";"))) == nc.SKIP_FILES
+    assert set(words(part("the folders", ";"))) == nc.SKIP_FOLDERS
+    refused = re.search(r"\(\?!\(\?:(.+?)\)", nc.TOPICS["azure"]["docs"]).group(1)
+    assert words(part("- Azure: ", "\n\n"))[1:] == refused.split("|")
     step3 = readme[readme.index("3. **Leave out**"):readme.index("4. **Take**")].split("\n   - ")[1:]
     assert [re.findall("`([^`]+)`", x) for x in step3] == [list(nc.EXAM_WORDS), list(nc.OTHER_WORDS), list(nc.VENDORS)]

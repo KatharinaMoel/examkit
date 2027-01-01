@@ -13,6 +13,7 @@ Usage: python3 tools/note_check/note_check.py <command> <folder> [options]
 """
 import argparse
 import bisect
+import collections
 import gzip
 import hashlib
 import io
@@ -34,14 +35,20 @@ sys.path.insert(0, str(ROOT))
 from engine.validate import QUOTE_MIN_WORDS, quote_in_text  # noqa: E402  (used only in quote_error)
 
 # The rule for repositories. README.md explains it; change both together, and never after a run has started.
+# "docs" is the path of a page that counts as a proof, see is_current_doc(). "(...)?+" takes the language if there is one and
+# never gives it back: else the language could pass as the first part of the path behind it.
 TOPICS = {
     "kubernetes": {"search": ("kubernetes notes", "kubernetes study", "kubernetes cheatsheet", "cka", "ckad"),
-                   "name": r"kubernetes|k8s|cka|ckad|cks|kcna", "host": "kubernetes.io"},
+                   "name": r"kubernetes|k8s|cka|ckad|cks|kcna", "host": "kubernetes.io",
+                   "docs": r"(?:/[a-z]{2}(?:-[a-z]{2})?)?/docs/(?!reference/generated/kubernetes-api/).+"},
     "github": {"search": ("github notes", "github study", "github cheatsheet", "github foundations",
                           "github certification"),
-               "name": r"github(?!\.io)|gh-?[0-9]{3}", "host": "docs.github.com"},
+               "name": r"github(?!\.io)|gh-?[0-9]{3}", "host": "docs.github.com",
+               "docs": r"(?:/[a-z]{2}(?=/))?+(?:/enterprise-cloud@latest(?=/))?+/(?!enterprise/)[^@]+"},
     "azure": {"search": ("azure notes", "azure study", "azure cheatsheet", "az-900", "az-104"),
-              "name": r"azure|(?:az|ai|dp|sc)-?[0-9]{3}", "host": "learn.microsoft.com"},
+              "name": r"azure|(?:az|ai|dp|sc)-?[0-9]{3}", "host": "learn.microsoft.com",
+              "docs": r"(?:/[a-z]{2}(?:-[a-z]+)?-[a-z]{2}(?=/))?+/(?!(?:previous-versions|answers|archive|shows|events|"
+                      r"community|training|credentials|samples|users|collections|plans)(?:/|$)).+"},
 }
 KINDS = ("note", "notes", "study", "cheatsheet", "cheatsheets", "cheat-sheet", "cheat-sheets", "certification")
 EXAM_CODE = r"cka|ckad|cks|kcna|(?:az|ai|dp|sc|gh)-?[0-9]{3}"
@@ -54,7 +61,7 @@ OTHER_WORDS = ("book", "published", "release", "plugin")
 OTHER_RE = re.compile(rf"(?<![a-z])(?:{'|'.join(OTHER_WORDS)})s?(?![a-z])", re.I)
 
 # Limits for large archives, in bytes and entries. MAX_NOTES counts only the notes.
-MAX_UNPACKED, MAX_MEMBERS, MAX_NOTES = 1_000_000_000, 100_000, 20_000_000
+MAX_UNPACKED, MAX_MEMBERS, MAX_NOTES = 1_000_000_000, 100_000, 10_000_000
 
 # What counts as a statement.
 MIN_WORDS, MAX_WORDS, MAX_FILE = 6, 60, 1_000_000
@@ -72,8 +79,15 @@ SENTENCE_RE = re.compile(r"[.!?][\"')\]*_`]*\s+(?=[\"'(\[*_`]*[A-Z0-9])")
 SHORT_RE = re.compile(r"\b(?:e\.g|i\.e|etc|vs|approx|no)\.\s*$", re.I)
 # The target of a link. One pair of brackets inside is allowed.
 TARGET = r"\]\([^\s()]*(?:\([^\s()]*\)[^\s()]*)*\)"
-# Markup that is left after _visible(): link titles, pictures, HTML tags with more than a name.
-HIDDEN_RE = re.compile(r"\]\(|!\[|<[/!?a-z](?![\w-]{0,29}\s?/?>)", re.I)
+# Markup that is left after _visible(): link titles, pictures, HTML tags with more than a name or directly in a row.
+HIDDEN_RE = re.compile(r"\]\(|!\[|><|<[/!?a-z](?![\w-]{0,29}\s?/?>)", re.I)
+# A link to a definition "[text][name]", and the definition "[name]: address". Python code such as "a[0][1]" looks the same.
+REFERENCE_RE = re.compile(r"\]\[|\]:")
+# HTML that goes on after an empty line, each kind with its end. A plain tag ends at the ">" that is not in an attribute.
+OPEN_RE = re.compile(r"<(?:!--|!\[CDATA\[|[!?]|(?:pre|script|style|textarea)(?![\w-])|[/a-z])", re.I)
+OPEN_ENDS = {"<!--": "-->", "<![cdata[": r"\]\]>", "<!": ">", "<?": r"\?>", "<pre": "</pre", "<script": "</script",
+             "<style": "</style", "<textarea": "</textarea"}
+TAG_RE = re.compile(r"""<(?:=\s*(?:"[^"]*"|'[^']*'|(?!["'\s]))|[^=>])*+>""")
 BLANK = "\u115f\u1160\u2800\u3164\uffa0"   # Python calls these printable, but they look like a space
 
 VERDICTS = ("right", "outdated", "wrong", "unclear")
@@ -113,6 +127,7 @@ def write(folder, name, content, replace=False):
     part = target.with_name(target.name + ".part")   # a stopped write never looks like a finished file
     try:
         target.parent.mkdir(parents=True, exist_ok=True)
+        part.unlink(missing_ok=True)   # it can be a link to a file somewhere else
         part.write_bytes(content if isinstance(content, bytes) else content.encode("utf-8"))
         part.replace(target)
     except OSError as e:
@@ -353,52 +368,76 @@ def _clean(text):
     return " ".join("".join(" " if _invisible(c) else c for c in text).split())
 
 
-def _without_comments(markdown):
-    """The same lines without HTML comments. A comment without an end hides the rest, as on the page."""
-    parts, position = [], 0
-    while (begin := markdown.find("<!--", position)) >= 0:
-        end = markdown.find("-->", begin + 4)
-        if end < 0:
-            return "".join(parts) + markdown[position:begin]
-        parts += [markdown[position:begin], "\n" * markdown.count("\n", begin, end)]
-        position = end + 3
-    return "".join(parts) + markdown[position:]
+def _shown(text, limit):
+    """The visible text, cut after ``limit`` characters. Empty when a part of it may be hidden from a reader."""
+    visible = _visible(text)
+    if REFERENCE_RE.search(text) or HIDDEN_RE.search(visible):
+        return ""
+    return _clean(_clean(visible)[:limit])
+
+
+def _html_end(text, position, one_line):
+    """Where the HTML that starts here ends: with its line or at the next empty line, but never inside a comment or a tag."""
+    stop = re.compile(rf"{'\\n' if one_line else '\\n[ \\t]*\\n'}|{OPEN_RE.pattern}", re.I)
+    while found := stop.search(text, position):
+        if found.group()[0] == "\n":
+            return found.start()
+        end = OPEN_ENDS.get(found.group().lower())
+        closed = (re.compile(end, re.I).search(text, found.start() + 2) if end    # + 2: "<!-->" is a whole comment
+                  else TAG_RE.match(text, found.start()))
+        if not closed:
+            break
+        position = closed.end()
+    return len(text)
 
 
 def _blocks(markdown):
-    """Yield (heading, is list item, [(line number, text), ...]) for paragraphs and list items."""
-    lines = re.split(r"\r\n|\r|\n", _without_comments(markdown))
+    """Yield (visible heading, is list item, [(line number, text), ...]) for paragraphs and list items."""
+    markdown = re.sub(r"\r\n?", "\n", markdown)
+    lines = markdown.split("\n")
     start = 0
     if lines[0].strip() == "---" and "---" in (x.strip() for x in lines[1:]):   # front matter
         start = [x.strip() for x in lines].index("---", 1) + 1
-    heading, fence, html, item, block = "", "", False, False, []
-    for number, line in enumerate(lines[start:], start + 1):
+    heading, fence, quoted, item, block, html_end, next_line = "", "", False, False, [], 0, 0
+    for number, line in enumerate(lines, 1):
+        position, next_line = next_line, next_line + len(line) + 1   # where this line and the next one start in the file
+        if number <= start or position < html_end:
+            continue
         text = line.strip()
-        mark = re.match(r"`{3,}(?=[^`]*$)|~{3,}", text)   # code between backticks in one line opens no block
+        bullet = re.match(r"(?:(?:[*+-]|\d+[.)])\s+(?:\[[ xX]\]\s+)?)*", text).group()
+        mark = re.match(r"`{3,}(?=[^`]*$)|~{3,}", text[len(bullet):])   # code between backticks in one line opens no block
         if fence:
             if mark and mark.group().startswith(fence) and not text.strip(fence[0]):
                 fence = ""
             continue
-        html = bool(text) and (html or text[0] == "<")   # HTML goes on up to the next empty line
         if block and re.fullmatch(r"=+|-+", text):   # the line under a heading
-            heading, block = " ".join(t for _, t in block), []
+            heading, block = _shown(" ".join(t for _, t in block), MAX_HEADING), []
             continue
+        inside = text[re.match(r"(?:(?:>|(?:[*+-]|\d+[.)])\s)\s*)*", text).end():]   # without the signs of lists and quotes
+        html = inside.startswith("<")
+        if html:
+            kind = OPEN_RE.match(inside)   # None for a text such as "<5 items"
+            one_line = inside != text or bool(kind) and kind.group().lower() in OPEN_ENDS
+            end = _html_end(markdown, position + len(line.rstrip()) - len(inside), one_line)
+            html = inside == text or end >= next_line   # HTML inside one line of a list is text with tags
+            html_end = end if html else 0
         head = re.match(r"#{1,6}\s+", text)
-        bullet = re.match(r"(?:[*+-]|\d+[.)])\s+(?:\[[ xX]\]\s+)?", text)
+        # a line directly below a quote belongs to it, also without the sign
+        quoted = bool(text) and not (head or mark or bullet) and (quoted or text[0] == ">")
         code = not block and not bullet and re.match(r" {4}|\t", line)
-        if block and (head or mark or bullet or html or not text or text[0] in "|>"):
+        if block and (head or mark or bullet or html or quoted or not text or text[0] == "|"):
             yield heading, item, block
             block = []
-        if html:
+        if html or quoted:
             continue
         if mark:
             fence = mark.group()
         elif head:
-            heading = text[head.end():].rstrip("# \t")
-        elif text and not code and text[0] not in "|>":
+            heading = _shown(text[head.end():].rstrip("# \t"), MAX_HEADING)
+        elif text and not code and text[0] != "|":
             if not block:
                 item = bool(bullet)
-            block.append((number, text[bullet.end():] if bullet else text))
+            block.append((number, text[len(bullet):]))
     if block:
         yield heading, item, block
 
@@ -425,11 +464,9 @@ def statements(markdown):
         for _, text in block:
             offsets.append(len(whole))
             whole += text + " "
-        heading, context = _visible(heading), _visible(whole)
-        if HIDDEN_RE.search(context):
+        context = _shown(whole, MAX_CONTEXT)
+        if not context:
             continue
-        heading = "" if HIDDEN_RE.search(heading) else _clean(_clean(heading)[:MAX_HEADING])
-        context = _clean(_clean(context)[:MAX_CONTEXT])
         # SHORT_RE gets only the end of the sentence: the whole text each time takes too long in a large block.
         cuts = [0] + [m.end() for m in SENTENCE_RE.finditer(whole)
                       if not SHORT_RE.search(whole[max(0, m.start() - 8):m.end()])] + [len(whole)]
@@ -442,6 +479,8 @@ def statements(markdown):
 
 
 def cmd_draw(a):
+    if a.count < 1:
+        raise Stop("--count must be at least 1")
     print(f"1. read     find the statements in the saved archives (seed {a.seed})")
     per_repo = []
     for r in read_json(a.run, "repos.json")["chosen"]:
@@ -474,16 +513,23 @@ def quote_error(quote, text):
     return None if quote_in_text(quote, text) else "quote does not stand word for word in one paragraph of the document"
 
 
+def is_current_doc(topic, url):
+    """Is this the address of a page in the current product docs? Old versions, blogs and user questions prove nothing."""
+    try:
+        parts = urllib.parse.urlsplit(url)
+    except ValueError:
+        return False
+    # A browser changes "/../", "//" and "%70" before it opens the page, so the pattern would see another path.
+    return bool(parts.scheme == "https" and parts.netloc == TOPICS[topic]["host"]
+                and re.fullmatch(r"[a-z0-9/._@-]+", parts.path, re.I | re.A) and not re.search(r"/[/.]", parts.path)
+                and re.fullmatch(TOPICS[topic]["docs"], parts.path, re.I))
+
+
 def proof_errors(e, folder):
     """Problems with quote, document and link of one entry. The document must be in <folder>/docs/."""
     errors = []
-    try:
-        url = urllib.parse.urlsplit(e["url"])
-        official = url.scheme == "https" and url.netloc == TOPICS[e["topic"]]["host"]
-    except ValueError:
-        official = False
-    if not official:
-        errors.append(f"url must start with https://{TOPICS[e['topic']]['host']}/")
+    if not is_current_doc(e["topic"], e["url"]):
+        errors.append(f"url must be a page of the current product docs on https://{TOPICS[e['topic']]['host']}/")
     docs = pathlib.Path(folder).resolve() / "docs"   # not resolved itself: a link to another folder must not pass
     doc = (docs / _clean(e["doc"])).resolve()
     if not e["doc"].strip() or not doc.is_relative_to(docs) or not doc.is_file():
@@ -539,14 +585,23 @@ def can_be_drawn(e):
                for bullet in ("", "- ") for s in statements(head + bullet + e["context"]))
 
 
-def read_known(run):
-    """The control statements, each with its expected verdict. Stop when one has no proof or looks different."""
+def _same_text(text):
+    """A sentence without case, markup, signs and spaces, to find the same one in another form."""
+    return re.sub(r"[\W_]+", "", text).lower()
+
+
+def read_known(run, drawn):
+    """The control statements, each with its expected verdict. Stop when one has no proof, looks different or stands twice."""
     known = read_json(run, "known/known.json")
     if problem := _shape_error(known, (*GIVEN, "quote", "doc", "url", "expected")):
         raise Stop(f"known.json {problem}")
     errors = [f"no entry has the expected verdict '{x}'" for x in EXPECTED if x not in {e["expected"] for e in known}]
+    seen = {_same_text(s["text"]): "is a drawn statement" for s in drawn}
     for i, e in enumerate(known, 1):
         found = proof_errors(e, run / "known")
+        if (same := _same_text(e["text"])) in seen:
+            found.append(f"the same text {seen[same]}")
+        seen.setdefault(same, f"is in entry {i}")
         if e["expected"] not in EXPECTED:
             found.append(f"expected must be one of {', '.join(EXPECTED)}")
         if not can_be_drawn(e):
@@ -570,7 +625,7 @@ def cmd_sheets(a):
                    "one's work")
     drawn = read_json(a.run, "statements.json")
     print("1. known    prove the statements with a known verdict (known/known.json)")
-    known = read_known(a.run)
+    known = read_known(a.run, drawn["statements"])
     print("2. sheets   one for each checker; the second one is mixed and has its own numbers")
     blank = dict.fromkeys(ANSWER, "")
     mixed = sorted([(s["id"], s) for s in drawn["statements"]] + [(f"k{i:03d}", e) for i, e in enumerate(known, 1)],
@@ -579,13 +634,13 @@ def cmd_sheets(a):
     written = []
     try:
         for folder, name, content in (
-                (a.run, "first/sheet.json",
+                (a.run, "sheet/sheet.json",
                  dump([{"id": s["id"], **{f: s[f] for f in GIVEN}, **blank} for s in drawn["statements"]])),
-                (a.run, "first/instructions.md", instructions()),
+                (a.run, "sheet/instructions.md", instructions()),
                 (a.second, "sheet.json", dump([{"id": q, **{f: s[f] for f in GIVEN}, **blank}
                                                for q, (_, s) in zip(key, mixed)])),
                 (a.second, "instructions.md", instructions()),
-                (a.run, "second-key.json", dump(key))):
+                (a.run, "second-key.json", dump({"ids": key, "known": known}))):
             write(folder, name, content)
             written.append(_inside(folder, name))
     except BaseException:
@@ -614,11 +669,14 @@ def wilson(hits, n):
 def judged(run, second):
     """([(statement, first, second)], [(known entry, second)]). Stop when a sheet is not the one we wrote."""
     drawn = {s["id"]: s for s in read_json(run, "statements.json")["statements"]}
-    known = {f"k{i:03d}": e for i, e in enumerate(read_json(run, "known/known.json"), 1)}
-    key = read_json(run, "second-key.json")
+    saved = read_json(run, "second-key.json")
+    if read_json(run, "known/known.json") != saved["known"]:
+        raise Stop("known.json changed after 'sheets'. The second sheet was made with the old entries, which are saved in "
+                   "second-key.json: put them back.")
+    known, key = {f"k{i:03d}": e for i, e in enumerate(saved["known"], 1)}, saved["ids"]
     wanted = {"first": drawn, "second": {q: {**drawn, **known}[i] for q, i in key.items()}}
     answers = {}
-    for who, folder in (("first", pathlib.Path(run) / "first"), ("second", second)):
+    for who, folder in (("first", pathlib.Path(run) / "sheet"), ("second", second)):
         sheet = read_sheet(folder)
         if sorted(e["id"] for e in sheet) != sorted(wanted[who]) or any(
                 e[f] != wanted[who][e["id"]][f] for e in sheet for f in GIVEN):
@@ -632,7 +690,8 @@ def numbers(items, known):
     def group(e):
         return "fix" if needs_fix(e) else e["verdict"]
     right, outdated = ([group(s) for e, s in known if e["expected"] == x] for x in EXPECTED)
-    return {"statements": len(items),
+    per_repo = collections.Counter(s["repo"] for s, _, _ in items).values()
+    return {"statements": len(items), "repos": len(per_repo), "fewest": min(per_repo), "most": max(per_repo),
             "clear": sum("unclear" not in (f["verdict"], s["verdict"]) for _, f, s in items),
             "first": sum(needs_fix(f) for _, f, _ in items),
             "confirmed": sum(needs_fix(f) and needs_fix(s) for _, f, s in items),
@@ -651,14 +710,15 @@ def share(hits, n):
     return f"{hits} of {n} ({hits / n * 100:.1f} %, 95 % interval {low * 100:.1f} to {high * 100:.1f} %)"
 
 
-def report_text(n, repos, by_hand, seed):
+def report_text(n, chosen, by_hand, seed):
     return f"""# Check of public study notes
 
-Statements from {repos} public repositories were compared with the official docs. The repositories were chosen by a
+Statements from {n['repos']} of {chosen} chosen public repositories were compared with the official docs. The repositories were chosen by a
 fixed rule ({by_hand} left out by hand), the statements were drawn at random (seed {seed}). Two checkers judged every
 statement. The second one had the instruction to work without the first verdicts; the tool did not check this.
 
 - Statements: {n['statements']}. Both checkers gave a clear verdict for {n['clear']}.
+- Statements from one repository: {n['fewest']} to {n['most']}. Chosen repositories that gave none: {chosen - n['repos']}.
 - Confirmed corrections (both checkers say outdated or wrong): {share(n['confirmed'], n['statements'])} of all statements.
 - Only the statements with two clear verdicts: {share(n['confirmed'], n['clear'])}.
 - Corrections of the first checker that the second one confirmed: {share(n['confirmed'], n['first'])}.
@@ -673,7 +733,7 @@ statement. The second one had the instruction to work without the first verdicts
 
 - The Wilson interval treats the statements as independent. Statements from the same repository are alike, so the
   real uncertainty is larger.
-- Each repository gives about the same number of statements. The share is not weighted by the size of the notes, and it
+- The statements were taken from the repositories in turn. The share is not weighted by the size of the notes, and it
   counts only for repositories that fit the rule.
 - "Confirmed" means that both checkers see a problem. If their new texts say the same is judged by the reader of the
   owner review. A quote proves that the words stand in the saved document, not that they support the correction.
@@ -686,10 +746,12 @@ def code(text):
 
 
 def project_list(rows):
-    out = ["# Suggested corrections\n"]
-    for i, (s, first, _) in enumerate(rows, 1):
-        out.append(f"## Correction {i}\n")
-        for title, value in (("File", f"{s['file']}, line {s['line']}"), ("Old text", s["source"]),
+    out = ["# Suggested corrections\n",
+           "Private draft. It was written before the owner said yes or no, and no command changes it later. For each \"no\" in\n"
+           "owner-review.md, delete the correction with the same number here by hand. Then delete these lines too.\n"]
+    for s, first, _ in rows:
+        out.append(f"## Correction {s['id']}\n")
+        for title, value in (("File", f"{s['file']}, line {s['line']}, commit {s['commit'][:7]}"), ("Old text", s["source"]),
                              ("New text", first["new_text"]), ("Quote from the official docs", first["quote"]),
                              ("Link", first["url"])):
             out.append(f"{title}:\n\n{code(value)}")
@@ -699,7 +761,9 @@ def project_list(rows):
 def owner_review(rows, known):
     out = ["# For the owner: both checkers side by side\n",
            "Private: names repositories. Do the two new texts say the same, and does each quote support it?\n"
-           "The answers are only for you: no command reads them or sends anything.\n"]
+           "The answers are only for you: no command reads them or sends anything.\n"
+           "The files in lists/ already hold every correction below. After a \"no\", delete the one with the same number there\n"
+           "by hand.\n"]
     for s, first, second in rows:
         place = f"{s['repo']}, {s['file']}, line {s['line']}, commit {s['commit'][:7]}"
         out.append(f"## {s['id']}\n\n{code(place)}\nOld text:\n\n{code(s['source'])}")
@@ -707,11 +771,10 @@ def owner_review(rows, known):
             out.append(f"{who} checker ({e['verdict']}):\n\n"
                        + "\n".join(code(e[f]) for f in ("new_text", "quote", "url", "reason")))
         out.append("Use this correction (yes / no):\n")
-    out.append("# Control statements that the second checker judged differently\n")
-    missed = [(e, s) for e, s in known
-              if (not needs_fix(s) if e["expected"] == "outdated" else s["verdict"] != "right")]
-    out += [f"Known to be {e['expected']}, judged {s['verdict']}:\n\n{code(e['text'])}\n{code(s['reason'])}"
-            for e, s in missed] or ["None.\n"]
+    out.append("# Control statements\n\nAll except those that are known to be right and were judged right. Each one: the statement, "
+               "the quote that\nproves the known verdict, the reason of the second checker. Is the reason the right one?\n")
+    out += [f"Known to be {e['expected']}, judged {s['verdict']}:\n\n{code(e['text'])}\n{code(e['quote'])}\n{code(s['reason'])}"
+            for e, s in known if (e["expected"], s["verdict"]) != ("right", "right")] or ["None.\n"]
     return "\n".join(out)
 
 
@@ -722,12 +785,12 @@ def cmd_report(a):
                        "another folder outside of every repository, then run 'report' again.")
     print("1. check    both sheets again: complete, unchanged statements, proven quotes")
     items, known = judged(a.run, a.second)
-    left_out = read_json(a.run, "repos.json")["left_out"]
+    repos = read_json(a.run, "repos.json")
     n = numbers(items, known)
     print("2. write    report.md (no names), owner-review.md and lists/ (private, one file per project)")
     rows = [x for x in items if needs_fix(x[1]) and needs_fix(x[2])]
-    write(a.run, "report.md", report_text(n, len({s["repo"] for s, _, _ in items}),
-                                          sum(x["reason"].startswith("by hand") for x in left_out),
+    write(a.run, "report.md", report_text(n, len(repos["chosen"]),
+                                          sum(x["reason"].startswith("by hand") for x in repos["left_out"]),
                                           read_json(a.run, "statements.json")["seed"]))
     write(a.run, "owner-review.md", owner_review(rows, known))
     for repo in sorted({s["repo"] for s, _, _ in rows}):
@@ -759,7 +822,8 @@ def main(argv=None):
             a.second = outside_git(a.second)
         a.func(a)
     except Stop as e:
-        print(f"ERROR: {e}", file=sys.stderr)
+        # names and values from files of others can hold control characters that change what the terminal shows
+        print("ERROR: " + "".join(c if c.isprintable() or c == "\n" else " " for c in str(e)), file=sys.stderr)
         return 1
     return 0
 

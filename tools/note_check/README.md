@@ -16,6 +16,9 @@ or candidate repositories, or of their authors.
 instruction that stands in a statement. If a checker is an AI agent, start it without a `gh` login or any other token that
 can write. It does not need one: the docs are public pages.
 
+**Look at terminal output before you paste it somewhere.** An error message can hold the name of a repository, for example after
+a failed `gh` call or a file that could not be written.
+
 Needs: Python 3.12 or newer, `python3 -m pip install -r requirements.txt`, and the logged-in GitHub command line tool `gh`.
 
 ## The rule for repositories
@@ -25,7 +28,7 @@ Do not change it after a run has started.
 
 1. **Search.** For each topic, one GitHub search for each of these terms, in name, description and topics:
 
-   | Topic | Search terms | Official docs |
+   | Topic | Search terms | Official docs, see "How to fill in a sheet" |
    |---|---|---|
    | Kubernetes | `kubernetes notes`, `kubernetes study`, `kubernetes cheatsheet`, `cka`, `ckad` | `kubernetes.io` |
    | GitHub | `github notes`, `github study`, `github cheatsheet`, `github foundations`, `github certification` | `docs.github.com` |
@@ -36,9 +39,11 @@ Do not change it after a run has started.
    - public, not archived, not a fork, issues are switched on (else nobody could be asked)
    - at least 10 stars, last push on or after 2024-01-01, at most 200,000 KB
    - GitHub shows one of these licences: MIT, Apache-2.0, CC-BY-4.0, CC-BY-SA-4.0, CC0-1.0, Unlicense
-   - the name holds the topic (`kubernetes`, `k8s`, `github`, `azure` or an exam code such as `cka`, `az-900`,
-     `gh-900`) **and** the kind: `note`, `notes`, `study`, `cheatsheet`, `cheatsheets`, `cheat-sheet`,
-     `cheat-sheets`, `certification` or an exam code. `github.io` is not the topic GitHub.
+   - the name holds the topic (`kubernetes`, `k8s`, `github`, `azure` or an exam code of the topic) **and** the kind:
+     `note`, `notes`, `study`, `cheatsheet`, `cheatsheets`, `cheat-sheet`, `cheat-sheets`, `certification` or an exam code.
+     `github.io` is not the topic GitHub.
+   - An exam code is `cka`, `ckad`, `cks` or `kcna` for Kubernetes, `gh` and three digits for GitHub, and `az`, `ai`, `dp` or
+     `sc` and three digits for Azure, with or without a hyphen, as in az-900.
    - name, description and topics have only letters of the English alphabet
 3. **Leave out** collections of exam questions and things that are not notes:
    - name, description or topics hold `dump`, `question`, `quiz`, `mock`, `practice test`, `practice exam`, `exercise`,
@@ -49,7 +54,7 @@ Do not change it after a run has started.
    If a topic has fewer, take fewer.
 5. **Look at each one.** If it holds real exam questions, or you cannot rule that out, write a line
    `owner/name reason` into `exclude.txt` in the run folder and run `repos` again. The next one moves up. Do the same if
-   `fetch` stops because an archive is too large: more than 1000 MB unpacked, more than 100,000 entries, or more than 20 MB of
+   `fetch` stops because an archive is too large: more than 1000 MB unpacked, more than 100,000 entries, or more than 10 MB of
    notes. These are the only two reasons to leave one out by hand, and the report gives the number.
 
 Two people get the same list on the same day. Later the answers of GitHub change (stars, new pushes). So the first
@@ -62,18 +67,23 @@ needs no full stop at the end. All of this must be true:
 
 - 6 to 60 words and at most 600 characters
 - only letters of the English alphabet, no bare web address, no invisible characters
-- its paragraph has no markup that can hide text: no link or picture with a title or with a space in the address, no HTML tag with more
-  than a name (`<br>` and `<pod-name>` are fine)
-- it holds a word that makes a claim: is, are, was, were, can, cannot, must, may, will, has, have, does, do, uses,
-  provides, allows, requires, supports, runs, creates
+- its paragraph has no markup that can hide text: no link or picture with a title or with a space in the address, no comment,
+  no HTML tag with more than a name (`<br>` and `<pod-name>` are fine) and no two tags directly in a row, no link in the form
+  `[text][name]` and no `[name]: address`
+- it holds a word that makes a claim: `is`, `are`, `was`, `were`, `can`, `cannot`, `must`, `may`, `will`, `has`, `have`, `does`,
+  `do`, `uses`, `provides`, `allows`, `requires`, `supports`, `runs`, `creates`
 - it is not a question and does not end with a colon
-- it does not hold the word I ("i.e." and "I/O" are fine), my, we, our, let's, exam, certification,
-  certified, course or study guide (also in the plural): the product docs cannot settle these
+- it does not hold the word `I` (`i.e.` and `I/O` are fine), `my`, `we`, `our`, `let's`, `exam`, `certification`,
+  `certified`, `course` or `study guide` (also in the plural): the product docs cannot settle these
 
-Not read: front matter, headings, code blocks, tables, quoted text, comments (one without an end hides the rest of the file),
-HTML from a line that starts with `<` to the next empty line; files such as licence, changelog, security and
-contribution rules; the folders `.github`, `node_modules`, `vendor` and `third_party`; paths with a word for exam questions from step 3; files over 1 MB. A sentence that stands twice in
-a repository counts once.
+Not read: front matter, headings, code blocks, tables, quoted text, HTML from a line that starts with `<` to the next empty
+line or to the end of an open comment, tag, script, style or preformatted block (one without an end hides the rest of the file);
+files with the name `license`, `licence`, `contributing`, `code_of_conduct`, `changelog`, `security` or `support`;
+the folders `.github`, `node_modules`, `vendor` and `third_party`; paths with a word for exam questions from step 3; files over
+1 MB. A sentence that stands twice in a repository counts once.
+
+Two limits: a line that starts with `<!--` in a code block that is only indented counts as a real comment. A code block in a list
+item needs its closing line: without it, the text up to the next closing line is skipped.
 
 Checkers get what a reader of the page sees: links without their address, no pictures. The heading is cut after
 200 characters, the paragraph around the statement after 1,500 characters. The lists for the authors hold the sentence with its
@@ -90,11 +100,12 @@ one statement from each repository in turn until it has enough. Same seed and sa
 Fix the seed before you start and do not try others. For the first small run it is `20270101`, with about 50 statements.
 That is a guide, not a target: if `draw` finds fewer, take a smaller `--count`. There is no target for corrections either.
 
-1. Choose two folders outside of every repository, apart from each other, and get the statements:
+1. Choose two folders outside of every repository, apart from each other, and get the statements. The second checker sees the
+   name of the second folder, so it must not say what it is for:
 
    ```bash
    RUN=~/note-check/run1
-   SECOND=~/note-check-second/run1
+   SECOND=~/statements/run1
    python3 tools/note_check/note_check.py repos "$RUN"      # then do step 5 of the rule
    python3 tools/note_check/note_check.py fetch "$RUN"
    python3 tools/note_check/note_check.py draw "$RUN" --seed 20270101 --count 50
@@ -110,8 +121,9 @@ That is a guide, not a target: if `draw` finds fewer, take a smaller `--count`. 
    ```
 
    They must look like the drawn ones: same style, same length, same mix of topics, a heading and some text around them. Do
-   not copy the sentence from the docs. `text` is one sentence of `context`, and `context` is one paragraph without links. The
-   next step refuses a statement that could not come from the draw.
+   not copy the sentence from the docs, and do not use a drawn statement or the same control twice. `text` is one
+   sentence of `context`, and `context` is one paragraph without links. The next step refuses a statement that could not come
+   from the draw. Do not change `known.json` after it.
 
 3. Write the sheets. The second one holds all drawn statements and the control statements, mixed, with new numbers
    and the same fields. Nothing in it shows which ones are controls or what the first checker thinks. Both folders also get
@@ -121,13 +133,13 @@ That is a guide, not a target: if `draw` finds fewer, take a smaller `--count`. 
    python3 tools/note_check/note_check.py sheets "$RUN" --second "$SECOND"
    ```
 
-4. The first checker works only in `$RUN/first/`, the second one only in `$SECOND`. They must be different people or fresh
+4. The first checker works only in `$RUN/sheet/`, the second one only in `$SECOND`. They must be different people or fresh
    sessions, and neither may have written the control statements. Give each one only its folder, not this page, and tell them
    nothing about the other one's work or about control statements. The tool cannot check this. When a sheet is filled in, run
    the check yourself:
 
    ```bash
-   python3 tools/note_check/note_check.py check "$RUN/first"
+   python3 tools/note_check/note_check.py check "$RUN/sheet"
    python3 tools/note_check/note_check.py check "$SECOND"
    ```
 
@@ -142,11 +154,14 @@ That is a guide, not a target: if `draw` finds fewer, take a smaller `--count`. 
 | File | What | Private |
 |---|---|---|
 | `report.md` | numbers, intervals and limits, without any name | no names, but see below |
-| `owner-review.md` | for each confirmed correction both checkers side by side, and a line for your yes or no | yes |
-| `lists/<owner>__<name>.md` | one list for each project: file, line, old text, new text, quote, link | yes |
+| `owner-review.md` | for each confirmed correction both checkers side by side, and a line for your yes or no; then the control statements that were flagged or not recognised | yes |
+| `lists/<owner>__<name>.md` | one list for each project: file, line, commit, old text, new text, quote, link | yes |
 
-Your yes or no in `owner-review.md` is only a note for you: no command reads it, and nothing is sent after it. `report` never
-overwrites these files. To run it again, first move them to another folder outside of every repository.
+**The lists are written before you decide.** They hold every confirmed correction. Your yes or no in `owner-review.md` is only a
+note for you: no command reads it, and nothing is sent after it. So for each "no", delete the correction in the list of its
+project by hand. It has the same number in both files, for example `s001`.
+
+`report` never overwrites these files. To run it again, first move them to another folder outside of every repository.
 
 Before you share `report.md`: the rule on this page is public. Somebody who follows it at about the same time can find nearly
 the same repositories, also without the seed.
@@ -165,7 +180,18 @@ Change only these fields. Every value is a text in quotation marks.
 | `new_text` | for `outdated` and `wrong`: the corrected statement |
 | `quote` | for `outdated` and `wrong`: the sentence of the official docs, word for word and without markup, at least 4 words |
 | `doc` | the saved file with this sentence, as a path inside your own `docs/` folder |
-| `url` | the page of this sentence, on the official host of the topic |
+| `url` | the page of this sentence in the current product docs, see below |
+
+The sentence must be true for the current version of the product. These pages count:
+
+- Kubernetes: `https://kubernetes.io/docs/...`, not the generated API pages of one version
+  (`/docs/reference/generated/kubernetes-api/`)
+- GitHub: `https://docs.github.com/...`, not the pages of GitHub Enterprise Server or of another old version
+- Azure: `https://learn.microsoft.com/...`, but only product docs: not `previous-versions`, `answers`, `archive`, `shows`,
+  `events`, `community`, `training`, `credentials`, `samples`, `users`, `collections` or `plans`
+
+A language such as `/en/` or `/en-us/` in the address is fine. `check` refuses other addresses. It cannot see if a page speaks
+about an old version in its text, or if `?view=` in the address chooses one: look at the page.
 
 Save the Markdown source of each page that you quote as a UTF-8 file in `docs/` next to your sheet. For Kubernetes and
 GitHub the sources are public, for example:
