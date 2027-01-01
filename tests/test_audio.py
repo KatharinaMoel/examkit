@@ -129,6 +129,70 @@ def test_only_changed_cards_get_new_files(tmp_path, monkeypatch, capsys):
     assert len(other.files) == 4 and ["other-en", "AWS KMS"] in other.said
 
 
+def test_the_gap_keeps_the_speech_and_cuts_only_the_silence():
+    samples, rate = audio._with_gap([0.0] * 1000 + [0.5] * 300 + [0.0] * 1000, 1000, 0.2)
+    assert rate == 1000 and samples.count(0.5) == 300
+    assert samples[-200:] == [0.0] * 200 and len(samples) < 300 + 200 + 100
+
+
+@needs_chrome
+def test_the_page_makes_no_request_while_its_text_is_read(tmp_path):
+    asked = []
+
+    class Handler(http.server.BaseHTTPRequestHandler):
+        def do_GET(self):
+            asked.append(self.path)
+            self.send_error(404)
+
+        def log_message(self, *args):
+            pass
+
+    with http.server.ThreadingHTTPServer(("127.0.0.1", 0), Handler) as server:
+        threading.Thread(target=server.serve_forever, daemon=True).start()
+        text = f'<script type="application/json" id="{audio.TEXT_ID}">[]</script>'
+        page = f'<!doctype html><html><head>{CHARSET}</head><body><img src="http://127.0.0.1:{server.server_port}/x">{text}</body></html>'
+        assert audio._spoken(page) == [] and asked == []
+        chrome.dump_dom(write(tmp_path / "open.html", page))
+        assert asked == ["/x"]   # without the rule the request does arrive, so the line above proves something
+        server.shutdown()
+
+
+def write(f, text):
+    f.write_text(text, encoding="utf-8")
+    return f
+
+
+@needs_chrome
+@pytest.mark.parametrize("samples", [[], [0.0] * 500])
+def test_a_silent_voice_gives_no_files(tmp_path, monkeypatch, capsys, samples):
+    monkeypatch.setattr(FakeVoices, "load", lambda self, name: lambda text: (samples, 1000))
+    fake, page, log = run_build(make_exam(tmp_path, CARDS, audio=CONFIG), monkeypatch, capsys)
+    assert "no audio files in this page" in log and "fake-de" in log and "examkitAudio" not in page
+    assert all(name.startswith("pause-") for name in fake.files)
+
+
+@needs_chrome
+def test_half_files_of_a_stopped_build_are_deleted(tmp_path, monkeypatch, capsys):
+    ex = make_exam(tmp_path, CARDS, audio=CONFIG)
+    folder = ex / "build" / "audio"
+    folder.mkdir(parents=True)
+    for name in (f"new-{'a' * 20}.m4a", "new-pause-5.m4a", "my-own.m4a"):
+        (folder / name).write_bytes(b"half")
+    run_build(ex, monkeypatch, capsys)
+    left = {f.name for f in folder.iterdir()}
+    assert not [name for name in left if name.startswith("new-")]
+    assert "my-own.m4a" in left and "pause-5.m4a" in left
+
+
+@needs_chrome
+def test_a_folder_that_cannot_be_written_is_no_crash(tmp_path, monkeypatch, capsys):
+    ex = make_exam(tmp_path, CARDS, audio=CONFIG)
+    (ex / "build").mkdir()
+    write(ex / "build" / "audio", "a file where the folder should be")
+    _, page, log = run_build(ex, monkeypatch, capsys)
+    assert "no audio files in this page" in log and "audio" in log and "examkitAudio" not in page
+
+
 @needs_chrome
 def test_language_without_a_voice_is_named(tmp_path, monkeypatch, capsys):
     _, page, log = run_build(make_exam(tmp_path, CARDS, audio={"voices": {"de": "fake-de"}}), monkeypatch, capsys)
@@ -188,7 +252,9 @@ window.__plays = []; window.__handlers = {}; window.__error = null;
   P.load = () => {};
   P.finish = function(){ paused = true; ended = true; fire(this, 'pause'); fire(this, 'ended'); };
   P.play = function(){
-    window.__el = this; paused = false; ended = false; __plays.push(src);
+    window.__el = this;
+    if(window.__refuse) return Promise.reject(new DOMException('no tap', 'NotAllowedError'));
+    paused = false; ended = false; __plays.push(src);
     if(window.__nofiles){ setTimeout(() => { window.__error = {code: 4}; fire(this, 'error'); }, 1); return Promise.resolve(); }
     fire(this, 'play'); fire(this, 'playing');
     return Promise.resolve();
@@ -202,6 +268,9 @@ const names = () => { const F = files(), m = {};   // file -> "au-de q"
   for(const [n, f] of Object.entries(F.pause)) m[f] = 'pause ' + n;
   return __plays.map(f => m[f]); };
 const el = id => document.getElementById(id);
+const now = () => el('ans').dataset.cid;   // id of the card on the page
+const grade = () => { if(el('flip')) el('flip').click(); document.querySelector('#stage [data-g="2"]').click(); };
+const toTheEnd = () => { for(let i = 0; i < 30 && el('hoerbtn').getAttribute('aria-pressed') === 'true'; i++) __el.finish(); };
 const progress = () => JSON.stringify([window.examkitExport().cards, window.examkitExport().hist]);
 </script>"""
 
@@ -219,7 +288,7 @@ def test_all_cards_play_without_a_tap_and_change_no_progress(tmp_path, built_pag
     _, page, _ = built_page
     got = listen(tmp_path, page, "window.__before = progress(); el('hoerpause').value = '5';"
                  "el('hoerpause').dispatchEvent(new Event('change')); el('hoerbtn').click();"
-                 "for(let i = 0; i < 30 && el('hoerbtn').getAttribute('aria-pressed') === 'true'; i++) __el.finish();", """
+                 "toTheEnd();", """
   d.dataset.names = JSON.stringify(names());
   d.dataset.same = String(window.__before === progress());
   d.dataset.pressed = el('hoerbtn').getAttribute('aria-pressed');
@@ -259,22 +328,134 @@ def test_interruption_then_play_goes_on_at_the_same_card(tmp_path, built_page):
 
 @needs_chrome
 def test_next_back_and_a_grade_while_listening(tmp_path, built_page):
+    """A card whose question only started is not heard: it comes again after the grade of the card before it."""
     _, page, _ = built_page
     got = listen(tmp_path, page, """
   el('hoerbtn').click();
   __handlers.nexttrack(); __handlers.previoustrack();
   __el.finish(); __el.finish();
-  document.querySelector('#stage [data-g="2"]').click();
+  grade();
+  toTheEnd();
 """, """
-  d.dataset.names = JSON.stringify(names());
+  d.dataset.names = JSON.stringify(names().filter(n => !n.startsWith('pause')));
   d.dataset.graded = JSON.stringify(Object.keys(window.examkitExport().cards));
-  d.dataset.kept = JSON.stringify(Object.keys(window.examkitExport()));
+  d.dataset.end = String(el('hoerstate').textContent === T('audio_end'));
 """)
     names = json.loads(got["names"])
-    first, second = names[0].split()[0], names[1].split()[0]
-    assert names[:5] == [f"{first} q", f"{second} q", f"{first} q", "pause 10", f"{first} a"]
-    assert json.loads(got["graded"]) == [first]
-    assert len(names) == 6 and names[5].split()[0] not in (first, second)   # both were already heard
+    first, second, third = names[0].split()[0], names[1].split()[0], names[-1].split()[0]
+    assert names == [f"{first} q", f"{second} q", f"{first} q", f"{first} a",
+                     f"{second} q", f"{second} a", f"{third} q", f"{third} a"]
+    assert len({first, second, third}) == 3
+    assert json.loads(got["graded"]) == [first] and got["end"] == "true"
+
+
+@needs_chrome
+def test_a_new_filter_during_a_question_loses_no_card(tmp_path, built_page):
+    _, page, _ = built_page
+    got = listen(tmp_path, page, """
+  el('hoerbtn').click(); __el.finish(); __el.finish(); __el.finish();   // first card heard, second question plays
+  document.querySelector('[data-deck="alle"]').click();
+  toTheEnd();
+""", """
+  d.dataset.answers = JSON.stringify(names().filter(n => n.endsWith(' a')));
+  d.dataset.end = String(el('hoerstate').textContent === T('audio_end'));
+""")
+    assert sorted(json.loads(got["answers"])) == sorted(f"{c['id']} a" for c in CARDS) and got["end"] == "true"
+
+
+@needs_chrome
+@pytest.mark.parametrize("move", ["grade();", "el('skip').click();"])
+@pytest.mark.parametrize("start", ["__el.play();", "el('hoerhalt').click();"])   # the system, the learner
+def test_after_a_grade_in_the_pause_the_card_on_the_page_plays(tmp_path, built_page, move, start):
+    """The old file is still in the player. If it went on, its end would show the answer of the wrong card."""
+    _, page, _ = built_page
+    got = listen(tmp_path, page, """
+  el('hoerbtn').click(); __el.pause();
+  const old = now(); %s
+  __plays.length = 0;
+  window.__card = now(); %s
+  window.__last = names().pop();
+  __el.finish(); window.__then = names().pop();
+  window.__open = [!el('flip'), now() === __card];
+  toTheEnd();
+  window.__again = names().includes(old + ' a');
+""" % (move, start), "d.dataset.got = JSON.stringify([__last === __card + ' q', __then, ...__open, __again]);")
+    # the last value: the card that was graded or postponed does not come again in this round
+    assert json.loads(got["got"]) == [True, "pause 10", False, True, False]
+
+
+@needs_chrome
+def test_next_after_a_grade_in_the_pause_skips_the_card_on_the_page(tmp_path, built_page):
+    _, page, _ = built_page
+    got = listen(tmp_path, page, """
+  el('hoerbtn').click(); el('hoernext').click(); el('hoerprev').click();
+  __el.pause(); grade();
+  const shown = now(); el('hoernext').click();
+  window.__got = [shown !== now(), names().pop() === now() + ' q'];
+""", "d.dataset.got = JSON.stringify(__got);")
+    assert json.loads(got["got"]) == [True, True]
+
+
+@needs_chrome
+def test_the_speaker_button_and_the_files_never_sound_together(tmp_path, built_page):
+    _, page, _ = built_page
+    got = listen(tmp_path, page, """
+  const reading = () => el('speak').getAttribute('aria-pressed');
+  el('hoerbtn').click(); el('speak').click();
+  window.__got = [__el.paused, el('hoerhalt').getAttribute('aria-pressed'), reading()];
+  el('hoerhalt').click();
+  __got.push(__el.paused, reading());
+""", GUARD + "d.dataset.got = JSON.stringify(__got);")
+    needs_speech(got)
+    assert json.loads(got["got"]) == [True, "true", "true", False, "false"]
+
+
+@needs_chrome
+def test_when_the_browser_refuses_to_play_the_page_says_pause(tmp_path, built_page):
+    _, page, _ = built_page
+    got = listen(tmp_path, page, "window.__refuse = true; el('hoerbtn').click();", """
+  d.dataset.got = JSON.stringify([el('hoerhalt').getAttribute('aria-pressed'), el('hoerstate').textContent === T('hoer_paused')]);
+""")
+    assert json.loads(got["got"]) == ["true", True]
+
+
+@needs_chrome
+def test_the_screen_may_go_off_only_with_the_files(tmp_path, built_page):
+    _, page, _ = built_page
+    got = listen(tmp_path, page, """
+  window.__locks = 0;
+  Object.defineProperty(navigator, 'wakeLock', {configurable: true, value: {request: async () => {
+    __locks++; return {addEventListener(){}, release: async () => {}}; }}});
+  const help = () => [...document.querySelectorAll('details.help p')].filter(p => !p.hidden).map(p => p.textContent);
+  const check = () => { document.dispatchEvent(new Event('visibilitychange')); el('morebtn').click();
+    const h = help(); document.querySelector('#moresheet [data-close]').click();
+    return [__locks > 0, h.includes(T('audio_help')), h.includes(T('foot_listen'))]; };
+  el('hoerbtn').click(); window.__files = check();
+  window.SpeechRecognition || (window.webkitSpeechRecognition = function(){});
+  el('hoervoice').click(); window.__voice = check();
+""", "d.dataset.files = JSON.stringify(__files); d.dataset.voice = JSON.stringify(__voice);")
+    assert json.loads(got["files"]) == [False, True, False]
+    assert json.loads(got["voice"]) == [True, False, True]
+
+
+@needs_chrome
+def test_after_listening_only_the_last_three_cards_wait(tmp_path, monkeypatch, capsys):
+    """The round leaves out all heard cards. Without listen mode, a card that was heard earlier may come again."""
+    # cards of the same priority come in random order; here "terms" always comes before "signals"
+    cards = [{"id": f"au-{i}", "q": f"Question {i}?", "a": "Yes.", "deck": deck, "p": p, "covers": []}
+             for i, (deck, p) in enumerate([("terms", 1)] * 4 + [("signals", 3)] * 2)]
+    _, page, _ = run_build(make_exam(tmp_path, cards, audio=CONFIG), monkeypatch, capsys)
+    got = listen(tmp_path, page, """
+  const chip = () => document.querySelector('[data-deck="signals"]').click(), order = [];
+  const skip = () => { order.push(now()); __handlers.nexttrack(); };
+  chip(); el('hoerbtn').click(); skip();
+  chip(); skip(); skip(); skip();   // all decks again
+  order.push(now()); window.__order = order;
+  el('hoerbtn').click(); grade();
+""", "d.dataset.order = JSON.stringify(__order); d.dataset.next = now();")
+    order = json.loads(got["order"])
+    assert order[0] in ("au-4", "au-5") and sorted(order[1:]) == ["au-0", "au-1", "au-2", "au-3"]
+    assert got["next"] == order[1]
 
 
 @needs_chrome
@@ -319,3 +500,21 @@ def test_serve_answers_byte_ranges(tmp_path):
         with pytest.raises(urllib.error.HTTPError, match="416"):
             get("bytes=10-")
         server.shutdown()
+
+
+def test_serve_listens_on_one_address_and_names_the_audio_type(tmp_path, monkeypatch, capsys):
+    (tmp_path / "build").mkdir()
+    write(tmp_path / "build" / "index.html", "page")
+    used = []
+
+    class Server(http.server.ThreadingHTTPServer):
+        def serve_forever(self):
+            used.append(self.server_address[0])
+
+    monkeypatch.setattr(serve.http.server, "ThreadingHTTPServer", Server)
+    monkeypatch.setattr(serve, "own_address", lambda: "127.0.0.1")
+    monkeypatch.setattr(sys, "argv", ["serve.py", str(tmp_path), "--port", "0"])
+    serve.main()
+    out = capsys.readouterr().out
+    assert used == ["127.0.0.1"] and "http://127.0.0.1:" in out and "public Wi-Fi" in out
+    assert serve.Handler.extensions_map[".m4a"] == "audio/mp4"

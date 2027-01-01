@@ -30,7 +30,9 @@ PAUSES = (5, 10, 20)      # the thinking pauses that the page offers, in seconds
 RATE = 24000
 FORMAT = 1                # raise it when the sound of the files changes for the same text, for example other gaps
 SENTENCE_GAP, WORD_GAP, CARD_GAP = 0.35, 0.06, 1.5    # silence after a sentence, inside one, after a solution (seconds)
-OWN_FILE = re.compile(r"[0-9a-f]{20}\.m4a")
+# Names that encode() writes; "new-" is the start of a file that is not complete
+OWN_FILE = re.compile(r"(new-)?([0-9a-f]{20}|pause-\d+)\.m4a")
+LOUD = 0.01               # a sample above this is speech and not silence, on a scale to 1
 VOICE_NAME = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]*")
 
 # Replaces the listen-mode functions of the page script with the player in template/audio.html.
@@ -48,7 +50,8 @@ document.addEventListener('DOMContentLoaded', () => {
   s.textContent = JSON.stringify(all).replace(/[^ -~]|</g, ch => '\\u' + ch.charCodeAt(0).toString(16).padStart(4, '0'));
   document.body.appendChild(s);
 });""" % TEXT_ID
-# Blocks fonts, MathJax and everything else from the network while the text is read
+# Blocks what the page would load while the text is read, for example fonts and MathJax. The rule does not cover everything:
+# a form, a meta refresh or a script that changes the address could still open another page.
 OFFLINE = '<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src \'unsafe-inline\'">'
 
 
@@ -75,7 +78,7 @@ def build(text_page, voices, folder, say):
     for card_id, sides in _spoken(text_page):
         names = []
         for pieces, gap in zip(sides, (0, CARD_GAP)):
-            pieces = [(text, lang[:2].lower()) for text, lang in pieces if re.search(r"\w", text)]
+            pieces = [(text, lang[:2].lower()) for text, lang in pieces if re.search(r"[^\W_]", text)]
             missing = sorted({lang for _, lang in pieces} - set(voices))
             if missing:
                 raise NoAudio(f'exam.audio.voices has no voice for "{missing[0]}", needed by card {card_id}')
@@ -97,12 +100,18 @@ def build(text_page, voices, folder, say):
         encode([([0.0] * 8000 * n, 8000)], folder / pauses[n])
     for i, name in enumerate(new, 1):
         parts, gap = jobs[name]
-        encode([_with_gap(*speakers[voice](text), _gap(text, k == len(parts) - 1, gap))
-                for k, (text, _, voice) in enumerate(parts)], folder / name)
+        sounds = []
+        for k, (text, _, voice) in enumerate(parts):
+            samples, rate = speakers[voice](text)
+            # Without this check a silent file would be kept, and every later build would use it again
+            if not any(abs(x) > LOUD for x in samples):
+                raise NoAudio(f'the voice {voice} made no sound for "{text[:60]}"')
+            sounds.append(_with_gap(samples, rate, _gap(text, k == len(parts) - 1, gap)))
+        encode(sounds, folder / name)
         if i % 10 == 0:
             say(f"   audio: {i} of {len(new)} new files")
     for f in folder.iterdir():
-        if OWN_FILE.fullmatch(f.name) and f.name not in jobs:
+        if OWN_FILE.fullmatch(f.name) and f.name not in jobs and f.name not in pauses.values():
             f.unlink()
     size = sum(f.stat().st_size for f in folder.iterdir())
     say(f"   audio: {len(jobs)} files for {len(cards)} cards, {len(new)} new, {size / 1e6:.1f} MB in {folder}")
@@ -163,7 +172,7 @@ def _gap(text, last, card_gap):
 
 def _with_gap(samples, rate, gap):
     """Cut the silence that a voice leaves around each piece, so that "Mit AWS KMS" has no holes, then add our own."""
-    loud = [i for i, x in enumerate(samples) if abs(x) > 0.01]
+    loud = [i for i, x in enumerate(samples) if abs(x) > LOUD]
     edge = int(rate * 0.04)
     core = list(samples[max(0, loud[0] - edge):loud[-1] + edge]) if loud else []
     return core + [0.0] * max(int(rate * gap), 1), rate

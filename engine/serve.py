@@ -4,7 +4,8 @@
 Usage: python3 engine/serve.py <exam_dir> [--port 8000]
 
 `python3 -m http.server` is not enough: Safari on the iPhone asks for parts of an audio file (HTTP "Range"),
-and that server cannot answer this. Everybody in the same network can open the page while this runs.
+and that server cannot answer this. Everybody in the same network can open the page while this runs, so do not
+use it in a public Wi-Fi. With a VPN the address may be the one of the VPN: then the phone cannot open it.
 """
 import argparse
 import functools
@@ -18,6 +19,8 @@ import sys
 
 class Handler(http.server.SimpleHTTPRequestHandler):
     """Files of one folder, with support for one byte range per request."""
+    # Some Python versions do not know this type without a list of the system
+    extensions_map = {**http.server.SimpleHTTPRequestHandler.extensions_map, ".m4a": "audio/mp4"}
     left = None   # bytes of the range that are still to send
 
     def send_head(self):
@@ -74,8 +77,10 @@ def main():
     folder = a.exam_dir.resolve() / "build"
     if not (folder / "index.html").is_file():
         sys.exit(f"{folder}/index.html not found: run engine/build.py first")
-    with http.server.ThreadingHTTPServer(("", a.port), functools.partial(Handler, directory=os.fspath(folder))) as server:
-        print(f"Open http://{own_address()}:{server.server_port}/ on the phone. Everybody in this network can open it. Ctrl+C stops.", flush=True)
+    address = own_address()
+    with http.server.ThreadingHTTPServer((address, a.port), functools.partial(Handler, directory=os.fspath(folder))) as server:
+        print(f"Open http://{address}:{server.server_port}/ on the phone. Everybody in this network can open it,"
+              " so do not use it in a public Wi-Fi. Ctrl+C stops.", flush=True)
         try:
             server.serve_forever()
         except KeyboardInterrupt:

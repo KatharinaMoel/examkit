@@ -12,7 +12,9 @@ window.examkitAudio = function(page){
   const $ = id => document.getElementById(id);
   const audio = new Audio();
   let on = false, step = '', playing = null;   // step: 'q', 'think' or 'a'; playing: id of the card in the player
-  let heard = new Set(), trail = [], at = -1;  // this round only, never stored. trail and at serve "previous card"
+  // This round only, never stored. heard: the answer ended, or the learner skipped, graded or postponed the card.
+  // trail and at serve "previous card".
+  let heard = new Set(), trail = [], at = -1;
 
   // Are the files there? null = not known yet. A page opened from the disk may not use fetch.
   let found = null;
@@ -33,6 +35,10 @@ window.examkitAudio = function(page){
     audio.play().catch(e => { if(e.name === 'NotAllowedError' && on) hold(T('hoer_paused')); });
     hoerUI(msg); session();
   }
+  const hear = id => { heard.delete(id); heard.add(id); };   // the card heard last stands at the end
+  const place = id => { if(trail[at] !== id){ trail = [...trail.slice(0, at + 1), id]; at++; } };
+  // After a grade in the pause, the page shows the next card, but the player still has the file of the old one
+  const moved = () => !ui.cur || playing !== ui.cur.id;
   function hold(msg){ hoer.paused = true; hoerUI(msg); session(); }
   function answer(){
     const file = FILES.cards[playing][1];
@@ -42,8 +48,7 @@ window.examkitAudio = function(page){
   function card(){
     const c = ui.cur;
     if(!c){ end(); return; }
-    playing = c.id; heard.add(c.id);
-    if(trail[at] !== c.id){ trail = [...trail.slice(0, at + 1), c.id]; at++; }
+    playing = c.id; place(c.id);
     const file = FILES.cards[c.id][0];
     if(ui.revealed || !file) answer(); else play('q', file, T('hoer_q'));
   }
@@ -52,6 +57,7 @@ window.examkitAudio = function(page){
   // Without a grade the card stays where it is in the boxes, so nothing is saved here
   function forward(){
     hoer.paused = false;
+    if(ui.cur) hear(ui.cur.id);
     if(at < trail.length - 1){ show(trail[++at]); return; }
     if(allHeard()){ end(); return; }
     if(ui.cur) ui.newRun = isNew(ui.cur) ? ui.newRun + 1 : 0;
@@ -59,7 +65,7 @@ window.examkitAudio = function(page){
   }
   function back(){ if(at > 0) at--; show(trail[at]); }
   function resume(){
-    if(!ui.cur || playing !== ui.cur.id){ hoer.paused = false; card(); return; }
+    if(moved()){ hoer.paused = false; card(); return; }
     // after a lost connection the file has to be loaded again: the same step of the same card
     if(audio.error || audio.readyState < 2) play(step, audio.src, stepText());
     else audio.play().catch(() => {});
@@ -68,14 +74,22 @@ window.examkitAudio = function(page){
 
   audio.addEventListener('ended', () => {
     if(!on || hoer.paused) return;
+    if(moved()){ card(); return; }   // never show the answer of a card that was not asked
+    if(step === 'a') hear(playing);
     if(step === 'q' && !ui.revealed) play('think', FILES.pause[hoer.pause], T('hoer_think', {n: hoer.pause}));
     else if(step !== 'a') answer();
     else if(($('rep') || {}).value) hold(T('hoer_paused'));   // the next card would drop a half-written note
     else forward();
   });
-  // A phone call or another app pauses the element, and the system may start it again
+  // A phone call or another app pauses the element, and the system may start it again without a call of resume()
   audio.addEventListener('pause', () => { if(on && !audio.ended && audio.paused) hold(T('hoer_paused')); });
-  audio.addEventListener('play', () => { if(on && hoer.paused){ hoer.paused = false; hoerUI(stepText()); session(); } });
+  audio.addEventListener('play', () => {
+    if(!on) return;
+    page.stopReading();   // a speaker button may still be reading
+    if(!hoer.paused) return;
+    if(moved()){ resume(); return; }
+    hoer.paused = false; hoerUI(stepText()); session();
+  });
   audio.addEventListener('playing', () => { found = true; });
   audio.addEventListener('error', () => {
     if(!on) return;
@@ -105,8 +119,12 @@ window.examkitAudio = function(page){
   };
   const prevBtn = btn('hoerprev', '\u2039', T('audio_prev'), back), nextBtn = btn('hoernext', '\u203a', T('audio_next'), forward);
   $('hoerhalt').before(prevBtn); $('hoerhalt').after(nextBtn);
-  const help = document.createElement('p'); help.textContent = T('audio_help');
-  document.querySelector('[data-ui="foot_listen"]').after(help);
+  const oldMode = () => found === false || (hoer.voice && !hoer.micOff) || page.speechOff();
+  // The help text of the old listen mode asks to keep the screen on, so the page shows only the text that is true now
+  const oldHelp = document.querySelector('[data-ui="foot_listen"]'), help = document.createElement('p');
+  help.textContent = T('audio_help'); oldHelp.after(help);
+  const helpUI = () => { help.hidden = oldMode(); oldHelp.hidden = !help.hidden; };
+  $('morebtn').addEventListener('click', helpUI); helpUI();
   const power = v => { on = v; prevBtn.hidden = nextBtn.hidden = !v; };
 
   const oldHalt = $('hoerhalt').onclick;
@@ -115,7 +133,7 @@ window.examkitAudio = function(page){
   $('hoervoice').addEventListener('click', () => { if(on && hoer.voice){ hoerStop(); hoerStart(); } });
 
   function hoerStart(){
-    if(found === false || (hoer.voice && !hoer.micOff) || page.speechOff()){ page.hoerStart(); return; }
+    if(oldMode()){ page.hoerStart(); return; }
     page.stopReading();
     heard = new Set(); trail = []; at = -1;
     hoer.on = true; hoer.paused = false; power(true);
@@ -131,11 +149,16 @@ window.examkitAudio = function(page){
     }
     page.hoerStop();
   }
-  // Also called after a grade, "later" and a new filter
+  // Also called after a grade, "later", a new filter, an import and a reset. Only the first two are done with the card:
+  // they put it at the end of ui.last before they call next().
   function next(){
-    if(on && allHeard()) end();
-    if(on) ui.last = [...heard];   // pick() leaves out these cards
+    if(on){
+      if(ui.cur && ui.last[ui.last.length - 1] === ui.cur.id) hear(ui.cur.id);
+      ui.last = [...heard];   // pick() leaves out these cards
+      if(allHeard()) end();
+    }
     page.next();
+    if(on && ui.cur) place(ui.cur.id);   // in the pause, page.next() does not call card()
   }
   return {
     hoerStart, hoerStop, next,

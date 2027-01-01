@@ -371,7 +371,7 @@ def main():
                                     out / audio_mod.FOLDER, say)
             values.update(AUDIO=audio_mod.SNIPPET.read_text(encoding="utf-8").replace("__AUDIO_FILES__", jdump(files)),
                           AUDIO_HOOK=audio_mod.PAGE_HOOK, UI=jdump(page_ui({**ui, **audio_ui}, exam)))
-        except audio_mod.NoAudio as e:
+        except (audio_mod.NoAudio, OSError) as e:   # OSError: for example a folder without write permission
             say(f"   note: no audio files in this page, listen mode uses the voices of the browser ({e})")
     html = render(template, values)
 

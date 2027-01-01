@@ -34,7 +34,7 @@ Read this first; it replaces a hand-over. Project rules in short:
 | `engine/template/math.html` | MathJax loader, inserted at `/*MATH*/` only with `exam.json` `"math": "mathjax"` (else `/*MATH*/` renders to nothing); a MutationObserver re-typesets changed regions; wide formulas scroll in their block (`.wide`); `examkitSayMath` turns TeX into words for the read-aloud code. All math-only CSS and code belongs here, so pages without math stay as they are |
 | `engine/template/tour.html` | guided tour (`window.examkitTour`; the page-script hook `/*TOUR_HOOK*/` adds `window.examkitFront`, which turns a revealed card back), inserted at `/*TOUR*/` only with `exam.json` `"tour"` (validated in `build.py` `check_tour`); without it the placeholder renders to nothing and the `tour_*` UI strings are dropped |
 | `engine/audio.py`, `engine/template/audio.html` | audio files for listen mode and their player, only with `exam.json` `"audio"`; `engine/serve.py` shows a build on a phone in the same Wi-Fi |
-| `engine/template/ui.de.json`, `ui.en.json` | every UI string; `exam.json.ui_language` picks one; `tests/test_ui.py` enforces that the template plus `origin.html` and `tour.html` use exactly these keys |
+| `engine/template/ui.de.json`, `ui.en.json` | every UI string; `exam.json.ui_language` picks one; `tests/test_ui.py` enforces that the template plus `origin.html`, `tour.html` and `audio.html` use exactly these keys |
 | `engine/chrome.py` | headless Chrome helper: `find_chrome`, `dump_dom`, `print_pdf` (Flatpak paths via `--filesystem`) |
 | `engine/print.py` | `python3 engine/print.py <exam_dir> [--html-only]` → `build/print/NN-<slug>.html` and `.pdf` per note plus `00-complete.*`; PDF needs headless Chrome; fails on unrendered Mermaid or formulas |
 | `engine/check_tracked.py` | `git ls-files \| python3 engine/check_tracked.py` fails on tracked exam content, `sources/` (except `example/sources/`, `demo/sources/`) or `build/` |
@@ -98,7 +98,7 @@ Audio build (2027-01-01): optional `exam.json` `"audio": {"voices": {"de": "<fol
 the page in headless Chrome, takes the text pieces that read aloud would say, so the rules for the voice exist only in the
 page script, and writes one file per question and solution to `build/audio/`. The package (`requirements-audio.txt`) and the
 voice models are optional; never commit models or audio. Limits: locked-screen playback needs a test on a real iPhone,
-and the German voice is not checked for publishing.
+and audio of the German voice must not be published until its terms are clear (README, "Licences of the voices").
 
 Decisions worth knowing: coverage counts explicit markers only (card `covers`, note frontmatter
 `covers`), never text search; the storage protocol (storage key, localStorage suffixes, DB documents

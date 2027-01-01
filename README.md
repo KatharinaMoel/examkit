@@ -152,12 +152,20 @@ For this you need headless Chrome, `ffmpeg`, Python 3.8 to 3.14 (`sherpa-onnx` 1
        python3.12 -m venv ~/.cache/examkit/venv
        ~/.cache/examkit/venv/bin/python -m pip install -r requirements.txt -r requirements-audio.txt
 
-2. Download the two voices:
+2. Download the two voices, compare them with the checksums that GitHub shows for these files, and unpack them:
 
-       mkdir -p ~/.cache/examkit/voices
+       mkdir -p ~/.cache/examkit/voices && cd ~/.cache/examkit/voices
        for v in vits-piper-de_DE-thorsten-high kokoro-int8-en-v0_19; do
-         curl -fL "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/$v.tar.bz2" | tar -xj -C ~/.cache/examkit/voices
+         curl -fLO "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/$v.tar.bz2"
        done
+       printf '%s  %s\n' \
+         dd4ed1b0d42c30a1a4862fc2b243e8044d52b8889c9ff3d1e99e92028888bc4a vits-piper-de_DE-thorsten-high.tar.bz2 \
+         c9f0dd393615805b0bab050c340834d5e684e732aec91c0e860cd30e982c08bd kokoro-int8-en-v0_19.tar.bz2 > SHA256SUMS
+       sha256sum -c SHA256SUMS && for f in *.tar.bz2; do tar -xjf "$f"; done
+       cd -
+
+   You must see "OK" two times. If not, nothing is unpacked: delete the two `.tar.bz2` files and download them again.
+   After this step you can delete them too. On a Mac, use `shasum -a 256 -c` for `sha256sum -c`.
 
 3. Add the key `audio` to `exam.json`, then build:
 
@@ -176,12 +184,13 @@ Verify: the build prints "audio: 42 files for 21 cards, 42 new, ...", and the fi
 ### Use it
 
 - Put the whole folder `build/` on the host, not only `index.html`. If the page does not find the files, it uses the old
-  listen mode.
+  listen mode. Do not publish audio of the German voice, see [Licences of the voices](#licences-of-the-voices).
 - To try it on a phone in the same Wi-Fi: `python3 engine/serve.py exams/<id>`. Everybody in this network can open the
-  page while the command runs. `python3 -m http.server` is not enough, because
+  page while the command runs, so do not use it in a public Wi-Fi. `python3 -m http.server` is not enough, because
   [iOS asks for parts of a file](https://developer.apple.com/library/archive/documentation/AppleApplications/Reference/SafariWebContent/CreatingVideoforSafarioniPhone/CreatingVideoforSafarioniPhone.html)
   and that server cannot send parts.
-- Listening changes no grade and no box. A tap on a grade works as always. Each card comes once per round.
+- Listening changes no grade and no box. A tap on a grade works as always. Each card comes once per round. It counts as
+  heard when its answer has ended, or when you skip, grade or postpone it.
 - The buttons ‹ and › and the lock screen go one card back or forward.
 - "Answer by voice" needs the old listen mode. While it is on, the audio files are not used.
 
@@ -190,10 +199,11 @@ Verify: the build prints "audio: 42 files for 21 cards, 42 new, ...", and the fi
 Nobody has tested this on every iOS version. What the WebKit project says (read on 2027-01-01):
 
 - A page may start the next file while the phone is locked. This was broken in some versions, for example in
-  [iOS 17.2](https://bugs.webkit.org/show_bug.cgi?id=261554); users there report that 17.5 works again.
-- Newer versions refuse to start audio in a hidden page that was
-  [silent for more than 10 seconds](https://bugs.webkit.org/show_bug.cgi?id=310600). So the thinking pause is a silent
-  audio file and not a timer.
+  [iOS 17.2](https://bugs.webkit.org/show_bug.cgi?id=267606). That report is still open. In the comments of
+  [another report](https://bugs.webkit.org/show_bug.cgi?id=261554), a user writes that iOS 17.5 solved the problem.
+- Newer versions refuse to start audio in a hidden page, except
+  [within 10 seconds after the last sound](https://github.com/WebKit/WebKit/commit/a09645c2ee47c1aa9191f8fba1a0c60ce3cdc10e).
+  So the thinking pause is a silent audio file and not a timer.
 - After about 10 seconds of pause the controls can
   [disappear from the lock screen](https://bugs.webkit.org/show_bug.cgi?id=336598), or "play" can
   [do nothing](https://bugs.webkit.org/show_bug.cgi?id=336563). Then open the page and tap "Resume": it goes on at the
@@ -204,9 +214,16 @@ Nobody has tested this on every iOS version. What the WebKit project says (read 
 examkit contains no voice. You download them from the release
 [tts-models](https://github.com/k2-fsa/sherpa-onnx/releases/tag/tts-models) of sherpa-onnx.
 
-- **German, `vits-piper-de_DE-thorsten-high`: not checked for publishing.** Its model card says CC0 for the recordings. But
-  the model was trained further from the English voice "lessac", which has its own terms, and nobody has read them yet.
+- **German, `vits-piper-de_DE-thorsten-high`: do not publish audio made with this voice until its terms are clear.** Its
+  model card says CC0 for the recordings. But the model was trained further from the English voice "lessac". The
+  [model card of lessac](https://huggingface.co/rhasspy/piper-voices/blob/main/en/en_US/lessac/high/MODEL_CARD) links to
+  [these terms](https://www.cstr.ed.ac.uk/projects/blizzard/2013/lessac_blizzard2013/license.html) for its recordings
+  (read on 2027-01-01). They allow use "exclusively for Research Purposes only" and exclude "any commercial purpose". Do
+  these terms also reach a model that was trained further from lessac, or the audio that it makes? That is an open legal
+  question, and examkit cannot answer it.
 - **English, `kokoro-int8-en-v0_19`:** the package contains the Apache 2.0 licence.
+- **If you pass a voice package on:** both contain the folder `espeak-ng-data`. It belongs to eSpeak NG, which is released
+  under the [GPL version 3 or later](https://github.com/espeak-ng/espeak-ng#license-information).
 
 ## Guided tour
 
