@@ -54,6 +54,25 @@ absolute paths and symlinks that point outside `sources/` are always refused. Th
 summary and `build.json` (`by_tier`) count cards per tier (`guide`, `note`, and `source` when no tiers
 are set).
 
+## Quotes and public trainers
+
+With `"quotes": "required"` in `exam.json` every card carries a `quote`: a passage that stands word for word in its source.
+`engine/build.py` compares it with the text snapshot in `sources/` (only white space may differ; whole sentences, list items
+or table cells; up to three passages of the same file, joined by ` […] `) and refuses the exam when one quote is wrong, a card
+has no source, or a source has no checked open licence. `sources.json` names title, address, licence, attribution and revision of each
+snapshot; the page shows them under every answer. `"notice"` (required) is the line that says the trainer is unofficial.
+
+A machine can check that a quote is verbatim, not that it proves the answer. That is checked by readers who did not write the card;
+the result of the last check of 50 random cards is in `trainers/<id>/review.json` and on the overview page.
+
+```bash
+python3 engine/snapshot.py pool.json pool/          # licensed sources -> text snapshots + sources.json
+python3 engine/site.py trainers                     # build all trainers and the overview into trainers/build/
+```
+
+The trainers in `trainers/` are unofficial study aids. Their questions are our own; none comes from an exam or a question catalogue. Only the
+quoted snapshots are in the repository, under the licence named in `sources.json` (CC BY 4.0, US public domain, German law texts).
+
 ## Math
 
 Formulas are opt-in per exam: set `"math": "mathjax"` in `exam.json` (any other value is a build

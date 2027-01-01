@@ -20,11 +20,13 @@ from engine import validate as v  # noqa: E402
 from engine import coverage as cov_mod  # noqa: E402
 from engine import notes as notes_mod  # noqa: E402
 from engine import suggest_lang  # noqa: E402
+from engine import quotes as quotes_mod  # noqa: E402
 
 TEMPLATE = HERE / "template" / "index.html"
 MATH_SNIPPET = HERE / "template" / "math.html"
 ORIGIN_SNIPPET = HERE / "template" / "origin.html"
 TOUR_SNIPPET = HERE / "template" / "tour.html"
+QUOTES_SNIPPET = HERE / "template" / "quotes.html"
 UI_DIR = HERE / "template"
 EMPTY_PLAN = {"stand": "", "links_alle": None, "tage": []}
 # Origin hooks (exam.json "origins"): small code pieces at fixed spots of the page script; each one is
@@ -38,6 +40,8 @@ ORIGIN_HOOKS = {
     "ORIGIN_COV": "${examkitOrigin.cov(t)}",
 }
 ORIGIN_UI_PREFIX = "origin_"   # UI strings only the origin snippet uses; left out of pages without origins
+QUOTE_UI_PREFIX = "quote_"     # UI strings only the quotes snippet uses; left out of pages without quotes
+QUOTE_HOOK = "${examkitQuotes.html(c)}"   # in solutionHTML; empty without exam.quotes
 TOUR_UI_PREFIX = "tour_"       # UI strings only the tour snippet uses; left out of pages without a tour
 TOUR_TABS = ("cards", "coverage", "notes", "plan")
 TOUR_STEP_KEYS = {"selector", "tab", "before", "title", "text", "needs_claude"}
@@ -45,7 +49,7 @@ TOUR_STEP_KEYS = {"selector", "tab", "before", "title", "text", "needs_claude"}
 # so tour steps on the question side still find their targets after a step revealed the answer.
 TOUR_HOOK = "\nwindow.examkitFront = ()=>{ if(ui.cur && ui.revealed){ ui.revealed = false; ui.verdict = null; render(); } };"
 PLACEHOLDERS = ("TITLE", "CONFIG", "CARDS", "PLAN", "BUILD", "COVERAGE", "NOTES", "UI", "MATH", "ORIGIN", "TOUR", "THEME_KEY",
-                "TOUR_HOOK", *ORIGIN_HOOKS)
+                "TOUR_HOOK", "QUOTES", "QUOTE_HTML", *ORIGIN_HOOKS)
 PLACEHOLDER_RE = re.compile(r"/\*(" + "|".join(PLACEHOLDERS) + r")\*/")
 
 
@@ -239,8 +243,9 @@ def origin_values(exam):
 
 
 def page_ui(ui, exam):
-    """UI strings embedded in the page; origin_* only with exam.origins, tour_* only with exam.tour."""
-    drop = tuple(p for p, on in ((ORIGIN_UI_PREFIX, exam.get("origins")), (TOUR_UI_PREFIX, exam.get("tour"))) if not on)
+    """UI strings embedded in the page; origin_*, tour_* and quote_* only with exam.origins, exam.tour and exam.quotes."""
+    drop = tuple(p for p, on in ((ORIGIN_UI_PREFIX, exam.get("origins")), (TOUR_UI_PREFIX, exam.get("tour")),
+                                 (QUOTE_UI_PREFIX, exam.get("quotes"))) if not on)
     return {k: val for k, val in ui.items() if not (drop and k.startswith(drop))}
 
 
@@ -292,9 +297,14 @@ def main():
 
     say(f"2. validate           {len(cards)} cards: fields, decks, priorities, languages, resolvable src, source tiers; ids against card-ids.json, the previous build and retired.json")
     errors = exam_errors + v.validate(cards, exam, coverage, notes_dir, sources_dir) + check_retired(ex, cards, previous)
+    quoted = "quotes" in exam
+    if quoted:
+        say("   quotes             every quote word for word against sources/, licence and link from sources.json")
+        errors += quotes_mod.check(cards, exam, ex)
     say(f"3. notes + coverage   render notes from {notes_dir}; count cards and notes per guide item")
     notes, note_errors = notes_mod.load_notes(notes_dir, exam)
-    report, cov_errors = cov_mod.compute(coverage, cards, notes_dir, exam.get("origins") if isinstance(exam.get("origins"), dict) else None)
+    report, cov_errors = cov_mod.compute(coverage, cards, notes_dir, exam.get("origins") if isinstance(exam.get("origins"), dict) else None,
+                                         quoted=quoted)
     errors += note_errors + cov_errors
     if errors:
         say("\n".join(errors))
@@ -305,7 +315,7 @@ def main():
     for c in cards:
         c.pop("_file", None)
     cards.sort(key=lambda c: c["p"])
-    model_cards = sum(c["ctx_src"] == "model" for c in cards)
+    model_cards = sum(c.get("ctx_src") == "model" for c in cards)
     by_deck = {}
     for c in cards:
         by_deck[c["deck"]] = by_deck.get(c["deck"], 0) + 1
@@ -340,16 +350,25 @@ def main():
     }
     if origins:
         manifest["by_origin"], manifest["no_origin"] = by_origin, no_origin
+    page_exam = exam
+    if quoted:
+        page_exam = {**exam, "sources": quotes_mod.cited(cards, ex)}
+        by_license = {}
+        for c in cards:
+            lic = page_exam["sources"][c["src"].removeprefix("source:")]["license"]
+            by_license[lic] = by_license.get(lic, 0) + 1
+        manifest["quotes"], manifest["quoted_sources"], manifest["by_license"] = len(cards), len(page_exam["sources"]), by_license
     say("4. render             embed config, UI strings, cards, plan, coverage, notes and manifest into template"
         + ("; MathJax loader for formulas (exam.math)" if math_block(exam) else "")
         + ("; origin badge and filter (exam.origins)" if origins else "")
         + (f"; guided tour with {len(exam['tour'])} steps (exam.tour)" if exam.get("tour") else ""))
     html = render(TEMPLATE.read_text(encoding="utf-8"), {
         "TITLE": html_mod.escape(f"{exam['title']} · {ui['title_suffix']}"),
-        "CONFIG": jdump(exam), "CARDS": jdump(cards), "PLAN": jdump(plan),
+        "CONFIG": jdump(page_exam), "CARDS": jdump(cards), "PLAN": jdump(plan),
         "BUILD": jdump(manifest),
         "COVERAGE": jdump(report), "NOTES": jdump(notes), "UI": jdump(page_ui(ui, exam)), "MATH": math_block(exam),
         "TOUR": tour_block(exam), "THEME_KEY": jdump(exam["storage_key"]), "TOUR_HOOK": TOUR_HOOK if exam.get("tour") else "",
+        "QUOTES": QUOTES_SNIPPET.read_text(encoding="utf-8") if quoted else "", "QUOTE_HTML": QUOTE_HOOK if quoted else "",
         **origin_values(exam)})
 
     out = ex / "build"

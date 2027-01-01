@@ -390,12 +390,12 @@ for(const el of document.querySelectorAll('[data-ui-placeholder]')) el.placehold
 for(const el of document.querySelectorAll('[data-ui-label]')) el.setAttribute('aria-label', T(el.dataset.uiLabel));
 for(const el of document.querySelectorAll('#theme button')) el.title = el.getAttribute('aria-label');
 document.getElementById('build-stamp').textContent = T('build_stamp', {t: BUILD.built_at, cards: BUILD.cards, model: BUILD.model_cards});
-</script>/*ORIGIN*//*TOUR*/
+</script>/*QUOTES*//*ORIGIN*//*TOUR*/
 <script>
 (function(){
 // Tabs: Cards, Coverage, Notes, Plan. The tab that was open last is remembered (localStorage).
 const COV = JSON.parse(document.getElementById('coverage').textContent);
-const VIEWS = ['cards','coverage','notes','plan'];
+const VIEWS = ['cards','coverage','notes','plan'].filter(v => !document.getElementById('tab-'+v).hidden);
 const esc = s => String(s).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const norm = s => String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
 function show(which){
@@ -793,7 +793,7 @@ function focusKey(s, c){
 // The inside of a solution box: answer, notes, context, memo, source. Shared by the card back, the history and "last graded".
 function solutionHTML(c, spk){
   return `${spk ? `<div class="sol-head"><span class="lbl">${T('solution')}</span>${spk}</div>` : `<span class="lbl">${T('solution')}</span>`}<div class="a" lang="${esc(ansLang(c))}">${esc(c.a)}</div>${c.unsure?`<div class="unsure">${T('unsure_prefix')}${esc(c.unsure)}</div>`:''}${c.conflict?`<div class="unsure">${T('conflict_prefix')}${esc(c.conflict)}</div>`:''}${c.ctx?`<div class="ctx"><span class="lbl">${T('context')}${c.ctx_src === 'model' ? T('model_marker') : ''}</span><div>${esc(c.ctx)}</div></div>`:''}${c.memo?`<div class="memo"><span class="lbl">${T('memo')}</span><div>${esc(c.memo)}</div></div>`:''}
-      <span class="src">${T('source_prefix')}${esc(c.src)}</span>${noteRef(c.src)?`<button type="button" class="more" data-readnote="${esc(c.id)}">${T('read_note')}</button>`:''}`;
+      /*QUOTE_HTML*/<span class="src">${T('source_prefix')}${esc(c.src)}</span>${noteRef(c.src)?`<button type="button" class="more" data-readnote="${esc(c.id)}">${T('read_note')}</button>`:''}`;
 }
 // Collapsed answer of the card graded last in this session, on the front of the next card (memory only, never stored)
 function prevBlock(c){

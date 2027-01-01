@@ -22,11 +22,13 @@ def notes_covers(notes_dir):
     return by_id
 
 
-def status(n_cards, n_notes):
+def status(n_cards, n_notes, quoted=False):
+    if quoted:   # every card brings its own quoted source, so a card alone covers the item
+        return "green" if n_cards else "yellow" if n_notes else "red"
     return "green" if n_cards and n_notes else "yellow" if n_cards or n_notes else "red"
 
 
-def compute(coverage, cards, notes_dir, origins=None):
+def compute(coverage, cards, notes_dir, origins=None, quoted=False):
     """Return (report, errors). The report mirrors coverage.json; every item row gains
     cards, p1, notes (slugs) and status. errors lists note ids that are not in coverage.json.
 
@@ -49,7 +51,7 @@ def compute(coverage, cards, notes_dir, origins=None):
         cid = item["id"]
         r = dict(item)
         r.update(cards=n_cards.get(cid, 0), p1=n_p1.get(cid, 0), notes=by_note.get(cid, []))
-        r["status"] = status(r["cards"], len(r["notes"]))
+        r["status"] = status(r["cards"], len(r["notes"]), quoted)
         if origins:
             per = n_origin.get(cid, {})
             r["origins"] = {k: per[k] for k in origins if per.get(k)}

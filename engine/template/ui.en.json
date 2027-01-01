@@ -199,5 +199,10 @@
   "filter_count": "{n} of {total} cards",
   "decks_multi": "Tap several to mix decks.",
   "empty_weak": "No open mistakes in this selection.",
-  "weak_off": "Turn off “Mistakes only”"
+  "weak_off": "Turn off “Mistakes only”",
+  "quote_label": "Word for word in the source",
+  "quote_cov_green": "card with quote",
+  "quote_cov_yellow": "note only",
+  "quote_cov_red": "nothing",
+  "quote_cov_counts": "{cards} cards{p1}"
 }

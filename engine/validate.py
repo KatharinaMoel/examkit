@@ -236,7 +236,7 @@ def validate(cards, exam, coverage, notes_dir, sources_dir) -> list[str]:
             continue
         cid = c.get("id") if isinstance(c.get("id"), str) else "?"
         label = f"{cid} ({where})"
-        for f in REQUIRED:
+        for f in (REQUIRED if "quotes" not in exam or "ctx" in c or "ctx_src" in c else REQUIRED[:-2]):   # a quote replaces ctx
             if f not in c or c[f] in ("", None, []):
                 errors.append(f"{label}: field {f} missing")
         if "id" in c and not isinstance(c["id"], str):
@@ -252,7 +252,7 @@ def validate(cards, exam, coverage, notes_dir, sources_dir) -> list[str]:
         if type(p) is not int or p not in (1, 2, 3):
             errors.append(f"{label}: p must be 1, 2 or 3")
         ctx_src = c.get("ctx_src")
-        if not isinstance(ctx_src, str) or ctx_src not in CTX_SRC:
+        if ("quotes" not in exam or "ctx_src" in c) and (not isinstance(ctx_src, str) or ctx_src not in CTX_SRC):
             errors.append(f"{label}: ctx_src '{ctx_src}' not in {sorted(CTX_SRC)}")
         for f in ("lang", "a_lang"):   # a_lang: language of the solution when it differs from the card's
             if f in c and (not isinstance(c[f], str) or c[f] not in langs):

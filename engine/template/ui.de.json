@@ -199,5 +199,10 @@
   "filter_count": "{n} von {total} Karten",
   "decks_multi": "Mehrere antippen, um Stapel zu mischen.",
   "empty_weak": "Keine offenen Fehler in dieser Auswahl.",
-  "weak_off": "„Nur Fehler“ ausschalten"
+  "weak_off": "„Nur Fehler“ ausschalten",
+  "quote_label": "Wörtlich in der Quelle",
+  "quote_cov_green": "Karte mit Zitat",
+  "quote_cov_yellow": "nur Notiz",
+  "quote_cov_red": "nichts",
+  "quote_cov_counts": "{cards} Karten{p1}"
 }

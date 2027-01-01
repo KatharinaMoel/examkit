@@ -89,7 +89,7 @@ def test_tour_strings_exist_in_every_language():
         ui = json.loads(f.read_text(encoding="utf-8"))
         tour_keys = {k for k in ui if k.startswith("tour_")}
         assert {"tour_start", "tour_next", "tour_back", "tour_done", "tour_close", "tour_step", "tour_claude_only"} == tour_keys, f.name
-        assert b.page_ui(ui, {"origins": {"a": "A"}}) == {k: v for k, v in ui.items() if k not in tour_keys}
+        assert b.page_ui(ui, {"origins": {"a": "A"}}) == {k: v for k, v in ui.items() if k not in tour_keys and not k.startswith("quote_")}
 
 
 # --- the public demo -------------------------------------------------------------------------

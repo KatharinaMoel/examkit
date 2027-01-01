@@ -18,6 +18,10 @@ Read this first; it replaces a hand-over. Project rules in short:
   content may be in any language the exam config allows; the page UI comes from
   `engine/template/ui.<ui_language>.json` (`de`, `en`).
 
+- **Public trainers (`trainers/`).** Own questions only, never from an exam, a dump or an official question catalogue. Quote only sources with
+  a licence in `engine/quotes.py` `LICENSES`; the quote alone must prove the whole answer. After changing cards, a reader who did not write
+  them checks them again. Card ids are permanent once published (`card-ids.json`, `retired.json`).
+
 ## Where things are
 
 | Path | What |
@@ -31,9 +35,13 @@ Read this first; it replaces a hand-over. Project rules in short:
 | `engine/template/math.html` | MathJax loader, inserted at `/*MATH*/` only with `exam.json` `"math": "mathjax"` (else `/*MATH*/` renders to nothing); a MutationObserver re-typesets changed regions; wide formulas scroll in their block (`.wide`); `examkitSayMath` turns TeX into words for the read-aloud code. All math-only CSS and code belongs here, so pages without math stay as they are |
 | `engine/template/tour.html` | guided tour (`window.examkitTour`; the page-script hook `/*TOUR_HOOK*/` adds `window.examkitFront`, which turns a revealed card back), inserted at `/*TOUR*/` only with `exam.json` `"tour"` (validated in `build.py` `check_tour`); without it the placeholder renders to nothing and the `tour_*` UI strings are dropped |
 | `engine/template/ui.de.json`, `ui.en.json` | every UI string; `exam.json.ui_language` picks one; `tests/test_ui.py` enforces that the template plus `origin.html` and `tour.html` use exactly these keys |
+| `engine/quotes.py`, `engine/template/quotes.html` | verbatim quotes, active only with `exam.json` `"quotes": "required"`: checks each `quote` against its snapshot, licences against `LICENSES`, duplicates; the snippet shows quote, link, licence. Without the key a page is unchanged and the `quote_*` UI strings are dropped |
+| `engine/snapshot.py` | `python3 engine/snapshot.py <pool.json> <out_dir>`: local clones or downloads of licensed sources → plain text as a reader sees it, plus `sources.json`; text it cannot resolve becomes `⟦?⟧` and can never be quoted |
+| `engine/site.py`, `engine/template/site.html` | `python3 engine/site.py trainers [--embed] [--owner FILE]` → `trainers/build/`: every trainer plus the overview (`trainers/site.json` = order, `trainers/<id>/review.json` = independent check); `--embed` opens trainers in a frame (claude.ai artifact) |
+| `trainers/<id>/` | public trainers with quotes; only the quoted snapshots are committed (`sources/<folder>/<file>.txt`) |
 | `engine/chrome.py` | headless Chrome helper: `find_chrome`, `dump_dom`, `print_pdf` (Flatpak paths via `--filesystem`) |
 | `engine/print.py` | `python3 engine/print.py <exam_dir> [--html-only]` → `build/print/NN-<slug>.html` and `.pdf` per note plus `00-complete.*`; PDF needs headless Chrome; fails on unrendered Mermaid or formulas |
-| `engine/check_tracked.py` | `git ls-files \| python3 engine/check_tracked.py` fails on tracked exam content, `sources/` (except `example/sources/`, `demo/sources/`) or `build/` |
+| `engine/check_tracked.py` | `git ls-files \| python3 engine/check_tracked.py` fails on tracked exam content, `sources/` (except `example/sources/`, `demo/sources/`, `trainers/<id>/sources/<folder>/*.txt`) or `build/` |
 | `.github/workflows/demo.yml` | CI: tracked-path check, tests, build of `example/` (check only), build and print pack of `demo/`; deploys `demo/build` to GitHub Pages from `main` |
 | `requirements.txt` | `markdown>=3.5` — the only dependency beyond the stdlib |
 | `example/` | minimal exam used by the tests (fixture: many tests hard-code its ids and counts, keep it small and stable) |

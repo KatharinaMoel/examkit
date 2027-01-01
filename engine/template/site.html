@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>/*TITLE*/</title>
+<meta name="claude:search" content="Free flashcard trainers for ten certification and official exams, such as GitHub, Kubernetes, Azure, FAA Part 107 and two German exams. Pick an exam, answer a card, then compare with a sentence quoted word for word from the official source, with link and licence. A list of exams with a sample card on top; in English and German.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<style>
+:root{color-scheme:light dark;--ground:light-dark(#E9EDF3,#0E1218);--card:light-dark(#FFF,#1E2633);--ink:light-dark(#18212E,#E6EBF2);--muted:light-dark(#566173,#A7B1C1);
+--line:light-dark(#DDE3EB,#343E4E);--edge:light-dark(#788599,#707D93);--accent:light-dark(#0E6770,#5CB8BF);--soft:light-dark(#D6ECEE,#18363A);--on:light-dark(#FFF,#0B1316);
+--deep:#0B3F46;--deepink:#F2FAFA;--mark:#FFD866}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--ground);color:var(--ink);font:17px/1.5 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+.in{max-width:1080px;margin:0 auto;padding:0 16px}
+a{color:var(--accent)}button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--mark);outline-offset:2px}
+.hero{background:var(--deep);color:var(--deepink);padding:20px 0 36px}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px}.bar b{font-size:18px}
+.lang{background:none;border:1px solid currentColor;border-radius:8px;color:inherit;min-height:44px;padding:0 14px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:36px;align-items:center}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.06;margin:0 0 14px;letter-spacing:-.01em;text-wrap:balance}
+.lead{margin:0;font-size:18px;max-width:34em}.nums{display:flex;flex-wrap:wrap;gap:8px 28px;margin:20px 0 0;padding:0}.nums div{display:flex;flex-direction:column-reverse}.nums dt{font-size:15px}.nums dd{margin:0;font-size:30px;font-weight:700;line-height:1.1}
+.demo{background:var(--card);color:var(--ink);border-radius:14px;padding:18px 20px;min-height:280px;display:flex;flex-direction:column;gap:12px}
+.demo small,.demo figcaption{font-size:14px;color:var(--muted)}.demo p{margin:0}.demo .q{font-size:20px;font-weight:700;line-height:1.3}
+figure{margin:0}blockquote{margin:0 0 6px;background:var(--soft);padding:10px 14px;border-radius:8px}
+.btn{background:var(--accent);color:var(--on);border:0;border-radius:10px;min-height:44px;padding:0 18px;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.btn.alt{background:none;color:var(--accent);border:1px solid var(--edge)}.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto}
+h2{font-size:26px;line-height:1.2;margin:40px 0 12px}
+.exams{display:grid;gap:10px}
+.ex{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 20px;align-items:center}
+.ex h3{margin:0;font-size:20px;line-height:1.25}.ex p{margin:0}.ex .meta{font-size:15px;color:var(--muted)}.ex .go{grid-row:1/span 3;grid-column:2}
+.ex .unoff{font-size:13.5px;color:var(--muted)}.prog{height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin-top:6px}.prog i{display:block;height:100%;background:var(--accent)}
+.todo{background:var(--card);border-radius:12px;padding:4px 22px 18px;margin-top:28px}.todo h2{margin-top:20px}.todo li{margin:8px 0}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}.how h3{margin:0 0 4px;font-size:18px}.how p{margin:0}
+footer{margin:44px 0 32px;font-size:14.5px;color:var(--muted)}
+#frame{position:fixed;inset:0;background:var(--ground);display:flex;flex-direction:column;z-index:5}#frame header{display:flex;gap:12px;align-items:center;padding:6px 12px;background:var(--deep);color:var(--deepink)}
+#frame header button{background:none;border:1px solid currentColor;color:inherit;border-radius:8px;min-height:44px;padding:0 14px}#frame iframe{flex:1;border:0;width:100%}
+@media(max-width:760px){.two,.how{grid-template-columns:minmax(0,1fr)}.ex{grid-template-columns:minmax(0,1fr)}.ex .go{grid-row:auto;grid-column:1;margin-top:6px}}
+</style>
+</head>
+<body>
+<div class="hero"><div class="in">
+  <div class="bar"><b>examkit</b><button class="lang" id="lang" type="button"></button></div>
+  <div class="two">
+    <div><h1 data-t="h1"></h1><p class="lead" data-t="lead"></p><dl class="nums" id="nums"></dl></div>
+    <div class="demo" id="demo" aria-live="polite"></div>
+  </div>
+</div></div>
+<main class="in">
+  /*OWNER*/
+  <h2 data-t="exams"></h2>
+  <div class="exams" id="exams"></div>
+  <h2 data-t="how"></h2>
+  <div class="how"><div><h3 data-t="how1"></h3><p data-t="how1t"></p></div><div><h3 data-t="how2"></h3><p data-t="how2t"></p></div><div><h3 data-t="how3"></h3><p data-t="how3t"></p></div></div>
+  <footer><p data-t="foot"></p><p id="lic"></p></footer>
+</main>
+<div id="frame" hidden><header><button type="button" id="back" data-t="back"></button><span id="ftitle"></span></header><iframe id="if" title=""></iframe></div>
+<script id="data" type="application/json">/*DATA*/</script>
+<script>
+{
+const D = JSON.parse(document.getElementById('data').textContent), $ = i => document.getElementById(i);
+const TX = {
+ en:{other:'Deutsch', h1:'Practise with proof', lead:'Free flashcards for exams. Under every answer stands the sentence it rests on: word for word from an official source, with link and licence.',
+  cards:'cards', quotes:'quotes checked word for word', exn:'exams', exams:'Choose an exam', start:'Start', go:'Continue', back:'Back to all exams', show:'Show answer', next:'Another card', src:'Word for word in the source',
+  meta:'{cards} cards · {green} of {total} topics covered · cards in {l}', l_en:'English', l_de:'German', done:'{n} learned', checked:'Independent check on {date}: in {ok} of {n} random cards the quote alone proves the answer.', open:'Independent check still to come.',
+  how:'What you can rely on', how1:'Own questions', how1t:'No card comes from an exam or a question catalogue. All questions are written for free, official texts.', how2:'Checked quotes', how2t:'A program compares every quote with the source, character by character. A card with a wrong quote is not published.', how3:'Nothing to sign up for', how3t:'No account, no cost. Your progress stays in this browser; you can save it as a file.',
+  foot:'Unofficial study aids, written and checked with AI. Not affiliated with any exam provider. Exam names only say what the cards are about. Rules and exam content change: check the official description before you register.', lic:'Licences of the quoted sources: '},
+ de:{other:'English', h1:'Lernen mit Beleg', lead:'Kostenlose Lernkarten für Prüfungen. Unter jeder Antwort steht der Satz, auf dem sie beruht: wörtlich aus einer offiziellen Quelle, mit Link und Lizenz.',
+  cards:'Karten', quotes:'Zitate wörtlich geprüft', exn:'Prüfungen', exams:'Prüfung wählen', start:'Starten', go:'Weiterlernen', back:'Zurück zur Übersicht', show:'Antwort zeigen', next:'Andere Karte', src:'Wörtlich in der Quelle',
+  meta:'{cards} Karten · {green} von {total} Themen abgedeckt · Karten auf {l}', l_en:'Englisch', l_de:'Deutsch', done:'{n} gelernt', checked:'Unabhängige Kontrolle am {date}: Bei {ok} von {n} zufälligen Karten belegt das Zitat allein die Antwort.', open:'Unabhängige Kontrolle steht noch aus.',
+  how:'Worauf du dich verlassen kannst', how1:'Eigene Fragen', how1t:'Keine Karte stammt aus einer Prüfung oder einem Fragenkatalog. Alle Fragen sind zu freien, offiziellen Texten geschrieben.', how2:'Geprüfte Zitate', how2t:'Ein Programm vergleicht jedes Zitat Zeichen für Zeichen mit der Quelle. Eine Karte mit falschem Zitat wird nicht veröffentlicht.', how3:'Ohne Anmeldung', how3t:'Kein Konto, keine Kosten. Dein Lernstand bleibt in diesem Browser, du kannst ihn als Datei sichern.',
+  foot:'Inoffizielle Lernhilfen, mit KI geschrieben und geprüft. Nicht verbunden mit einem Prüfungsanbieter. Die Namen der Prüfungen sagen nur, worum es geht. Regeln und Prüfungsinhalte ändern sich: Lies vor der Anmeldung die offizielle Beschreibung.', lic:'Lizenzen der zitierten Quellen: '}};
+let lang = (navigator.language||'').startsWith('de') ? 'de' : 'en'; try{ lang = localStorage.getItem('examkit-site-lang') || lang; }catch(e){}
+const esc = s => String(s).replace(/[&<>"']/g, c => '&#'+c.charCodeAt(0)+';');
+const t = (k, v={}) => TX[lang][k].replace(/\{(\w+)\}/g, (m, n) => v[n] ?? m), num = n => n.toLocaleString(lang);
+const learned = e => { try{ return Object.values(JSON.parse(localStorage.getItem(e.storage_key)||'{}').cards||{}).filter(c => c.b>=3).length; }catch(x){ return 0; } };
+const begun = e => { try{ return Object.keys(JSON.parse(localStorage.getItem(e.storage_key)||'{}').cards||{}).length>0; }catch(x){ return false; } };
+let pick = 0, open = false;
+function demo(){
+  const S = D.samples; if(!S.length){ $('demo').hidden = true; return; }
+  const c = S[pick % S.length];
+  $('demo').innerHTML = `<small>${esc(c.exam)}</small><p class="q" lang="${c.lang}">${esc(c.q)}</p>` + (open
+    ? `<p lang="${c.lang}">${esc(c.a)}</p><figure><small>${t('src')}</small><blockquote lang="${c.lang}">${esc(c.quote)}</blockquote><figcaption><a href="${esc(c.source.url)}" target="_blank" rel="noopener">${esc(c.source.title)}</a> · ${esc(c.source.license)}</figcaption></figure><div class="row"><button class="btn alt" type="button" id="dn">${t('next')}</button></div>`
+    : `<div class="row"><button class="btn" type="button" id="ds">${t('show')}</button></div>`);
+  if(open) $('dn').onclick = () => { pick++; open = false; demo(); $('ds').focus(); }; else $('ds').onclick = () => { open = true; demo(); $('dn').focus({preventScroll:true}); };
+}
+function draw(){
+  document.documentElement.lang = lang; $('lang').textContent = t('other'); $('lang').lang = lang==='de' ? 'en' : 'de';
+  for(const e of document.querySelectorAll('[data-t]')) e.textContent = t(e.dataset.t);
+  const all = D.exams.reduce((s, e) => s+e.cards, 0);
+  $('nums').innerHTML = [[num(D.exams.length), t('exn')], [num(all), t('cards')], ['100 %', t('quotes')]].map(([n, l]) => `<div><dt>${l}</dt><dd>${n}</dd></div>`).join('');
+  $('exams').innerHTML = D.exams.map(e => { const n = learned(e), r = e.review;
+    return `<article class="ex"><h3>${esc(e.title)}</h3><p>${esc(lang==='de' ? e.description_de||e.description : e.description)}</p>
+    <div><p class="meta">${t('meta', {cards: num(e.cards), green: e.covered, total: e.topics, l: t('l_'+e.lang)})}${n ? ' · '+t('done', {n}) : ''}</p><p class="meta">${r ? t('checked', {date: new Date(r.date+'T12:00').toLocaleDateString(lang), ok: r.supported, n: r.sample}) : t('open')}</p>${n ? `<div class="prog"><i style="width:${100*n/e.cards}%"></i></div>` : ''}</div>
+    <a class="btn go" href="${D.embed ? '#' : ''}${esc(e.id)}${D.embed ? '' : '/'}" data-id="${esc(e.id)}" aria-label="${esc((begun(e) ? t('go') : t('start'))+': '+e.title)}">${begun(e) ? t('go') : t('start')}</a></article>`; }).join('');
+  $('lic').textContent = t('lic') + D.licenses.join(', ') + '.';
+  demo();
+}
+// Inside claude.ai a page cannot move to a second file, so the trainer opens in a frame on this page (--embed)
+function route(){
+  if(!D.embed) return;
+  const e = D.exams.find(x => '#'+x.id === location.hash);
+  $('frame').hidden = !e; document.body.style.overflow = e ? 'hidden' : '';
+  if(e){ $('ftitle').textContent = e.title; $('if').title = e.title; if($('if').getAttribute('src') !== e.id+'/index.html') $('if').src = e.id+'/index.html'; $('back').focus(); } else { $('if').removeAttribute('src'); draw(); }
+}
+$('back').onclick = () => { const id = location.hash.slice(1); location.hash = 'exams'; setTimeout(() => document.querySelector(`[data-id="${CSS.escape(id)}"]`)?.focus(), 50); };
+addEventListener('hashchange', route);
+$('lang').onclick = () => { lang = lang==='de' ? 'en' : 'de'; try{ localStorage.setItem('examkit-site-lang', lang); }catch(e){} draw(); };
+draw(); route();
+}
+</script>
+</body>
+</html>

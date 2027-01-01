@@ -1,4 +1,4 @@
-# Tests on every push and pull request; the public demo (demo/) goes to GitHub Pages from main.
+# Tests on every push and pull request; the public demo (demo/) and the trainers (trainers/) go to GitHub Pages from main.
 # example/ is the small test fixture and is only built as a check.
 # Pages must be enabled once in the repository settings with source "GitHub Actions".
 name: demo
@@ -33,6 +33,10 @@ jobs:
         run: python3 engine/build.py demo
       - name: print pack of the demo (the plan's download link points to print/00-complete.pdf)
         run: python3 engine/print.py demo
+      - name: public trainers (a quote that is not word for word in its source stops the job) under /trainers/
+        run: |
+          python3 engine/site.py trainers
+          cp -r trainers/build demo/build/trainers
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: demo/build

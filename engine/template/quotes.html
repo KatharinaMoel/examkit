@@ -1,0 +1,40 @@
+
+<style>
+/* Verbatim quote (exam.json "quotes"): the proof under every solution, with link, licence and author */
+.quote{margin:2px 0 0;border-top:1px solid var(--rule);padding-top:8px;display:flex;flex-direction:column;gap:4px}
+.quote blockquote{margin:0;padding:6px 12px;border-left:3px solid var(--accent);background:var(--accent-soft);border-radius:4px;font-size:15.5px;line-height:1.5;overflow-wrap:anywhere}
+.quote figcaption{font-size:13px;line-height:1.5;color:var(--muted);overflow-wrap:anywhere}
+.quote a{color:var(--accent)}
+.solution .src{display:none}
+.notice{margin:0;font-size:13px;line-height:1.45;color:var(--muted)}
+.cov-sum.one{display:flex;gap:10px}
+</style>
+<script>
+// Verbatim quotes (exam.json "quotes"): build.py inserts this block and one hook in solutionHTML. The quoted files
+// (title, url, licence, author) come with CONFIG.sources; the build has checked every quote word for word.
+window.examkitQuotes = (function(){
+  const esc = s => String(s).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  UI.cov_legend_green = T('quote_cov_green'); UI.cov_legend_yellow = T('quote_cov_yellow'); UI.cov_legend_red = T('quote_cov_red');
+  UI.cov_counts = T('quote_cov_counts', {cards: '{cards}', p1: '{p1}'});
+  // Tabs without content stay away: these exams have cards and coverage, notes and a plan only when someone writes them
+  const empty = id => { const d = JSON.parse(document.getElementById(id).textContent); return id==='notes' ? !d.some(g=>g.items.length) : !(d.tage||[]).length; };
+  let shown = 4;
+  for(const id of ['notes','plan']) if(empty(id)){ document.getElementById('tab-'+id).hidden = true; shown--; }
+  document.querySelector('.tabs').style.gridTemplateColumns = `repeat(${shown},1fr)`;
+  const n = document.createElement('p'); n.className = 'notice'; n.textContent = CONFIG.notice;
+  document.querySelector('.top').after(n);
+  // Link to the sentence itself where the source is a web page (text fragment); browsers without support open the page
+  function deep(url, quote){
+    if(/\.pdf(#|$)/.test(url)) return url;
+    const w = quote.split('[…]')[0].trim().split(/\s+/), enc = s => encodeURIComponent(s).replace(/-/g, '%2D');
+    const frag = w.length>8 ? enc(w.slice(0,4).join(' ')) + ',' + enc(w.slice(-4).join(' ')) : enc(w.join(' '));
+    return url + (url.includes('#') ? '' : '#') + ':~:text=' + frag;
+  }
+  return { html(c){
+    const s = (CONFIG.sources||{})[String(c.src).replace(/^source:/, '')]; if(!s || !c.quote) return '';
+    return `<figure class="quote"><span class="lbl">${T('quote_label')}</span><blockquote cite="${esc(s.url)}">${esc(c.quote)}</blockquote>`
+      + `<figcaption><a href="${esc(deep(s.url, c.quote))}" target="_blank" rel="noopener">${esc(s.title)}</a><br>${esc(s.attribution)} · `
+      + `<a href="${esc(s.license_url)}" target="_blank" rel="noopener">${esc(s.license)}</a> · ${esc(s.revision)}</figcaption></figure>`;
+  }};
+})();
+</script>

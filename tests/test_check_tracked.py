@@ -78,3 +78,9 @@ def test_demo_sources_allowed_but_not_nested_lookalikes():
     assert run(["demo/sources/demo-guide.md"]).returncode == 0
     assert run(["demo/build/index.html"]).returncode == 1
     assert run(["x/demo/sources/a.md"]).returncode == 1
+
+
+def test_trainer_snapshots_allowed_but_nothing_else_under_sources():
+    assert run(["trainers/kcna/sources/kubernetes/pods.txt", "trainers/kcna/sources.json"]).returncode == 0
+    assert run(["trainers/kcna/sources/book.pdf"]).returncode == 1
+    assert run(["trainers/build/index.html"]).returncode == 1
