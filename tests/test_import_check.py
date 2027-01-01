@@ -1,5 +1,5 @@
-"""Progress from a file, another tab or the database: numbers stay numbers, broken fields are repaired, a valid file
-arrives unchanged, and the card head shows a saved value as plain text. Skipped without Chrome."""
+"""Progress from the browser storage, a file, another tab or the database: broken values are repaired, a valid file
+arrives unchanged, and saved values are escaped when shown. Skipped without Chrome."""
 import json
 
 import pytest
@@ -11,7 +11,7 @@ from .test_tts import page
 pytestmark = pytest.mark.skipif(chrome.find_chrome() is None, reason="no headless Chrome found (set EXAMKIT_CHROME)")
 
 IDS = ["ex-basic-def", "ex-model", "ex-svc-thing"]
-# A count that is text instead of a number
+# Text where a number belongs; the <b> shows whether the page escapes it
 TEXT = "4<b>x</b>"
 HEAD = """
   const head = () => document.querySelector('#stage .card-head');
@@ -92,11 +92,14 @@ def test_stored_cards_are_repaired_at_load(tmp_path, built):
     assert json.loads(got["errors"]) == []
 
 
-@pytest.mark.parametrize("broken", [{"k": TEXT}, {"b": {"toString": 1, "valueOf": 1}}], ids=["counter", "box"])
+# "box": an object that JavaScript cannot turn into text or a number
+# "extra": a field that is not part of a card state
+@pytest.mark.parametrize("broken", [{"k": TEXT}, {"b": {"toString": 1, "valueOf": 1}}, {"k": None, "__proto__": {"k": TEXT}}],
+                         ids=["counter", "box", "extra"])
 def test_broken_stored_card_does_not_disturb_the_next_grade(tmp_path, built, broken):
     """One stored card has a broken number: the page starts, and a grade of another card gets a proper position."""
-    card = json.dumps({"ex-model": {"b": 1, "r": 1, "w": 0, "t": 5, "k": 1, "dn": 1000, **broken}})
-    plant = f"<script>localStorage.setItem('{KEY}', JSON.stringify({{cards: {card}}}));</script>"
+    text = json.dumps({"cards": {"ex-model": {"b": 1, "r": 1, "w": 0, "t": 5, "k": 1, "dn": 1000, **broken}}})
+    plant = f"<script>localStorage.setItem('{KEY}', {json.dumps(text)});</script>"
     got = smoke(tmp_path, page(built[0], plant), extra_js=f"""
   const id = (document.getElementById('ans') || {{dataset: {{}}}}).dataset.cid; d.dataset.id = String(id);
   if(id){{ document.getElementById('flip').click(); document.querySelector('#stage [data-g="2"]').click();
@@ -105,6 +108,14 @@ def test_broken_stored_card_does_not_disturb_the_next_grade(tmp_path, built, bro
     assert got["id"] in ("ex-basic-def", "ex-svc-thing"), got
     card = json.loads(got["card"])
     assert isinstance(card["k"], int) and card["dn"] == card["k"] + 100, card
+
+
+def test_stored_card_without_a_valid_time_yields_to_a_dated_one(tmp_path, built):
+    got = smoke(tmp_path, page(built[0], stored(bad_cards(b=3, t=TEXT))), extra_js=OTHER_TAB + """
+  const card = () => JSON.stringify(window.examkitExport().cards['ex-model']);
+  d.dataset.before = card(); tell(other({'ex-model': {b: 1, r: 1, w: 0, t: 5, k: 1, dn: 21}})); d.dataset.after = card();""")
+    assert json.loads(got["before"]) == {"b": 3, "r": 1, "w": 1, "k": 1, "dn": 21}
+    assert json.loads(got["after"]) == {"b": 1, "r": 1, "w": 0, "t": 5, "k": 1, "dn": 21}
 
 
 def test_stored_text_is_shown_as_text(tmp_path, built):
@@ -117,8 +128,8 @@ def test_stored_text_is_shown_as_text(tmp_path, built):
 
 
 def test_valid_file_arrives_unchanged(tmp_path, built):
-    """Also old shapes: a card without counters, one with the former field `due`, a tag, an unknown card,
-    history entries without an earlier state."""
+    """Also old shapes: a card without counts, one with the former field "due", one with the learner's own priority ("u"),
+    an unknown card, history entries without an earlier state."""
     got = smoke(tmp_path, built[0], extra_js=PROGRESS + """
   const f = P({'ex-basic-def': {b: 3, t: 9}, 'ex-model': {b: 1, r: 2, w: 1, t: 8, k: 4, dn: 24, u: 'hoch'},
                'ex-svc-thing': {b: 2, r: 2, w: 0, t: 7, due: 12345}, 'gone-card': {b: 0, r: 0, w: 0, t: 6, dn: 30, u: ''}});

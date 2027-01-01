@@ -1232,6 +1232,7 @@ async function check(c, answer){
 
 // Apply a grade to a card state (also for corrections from the history)
 function applyGrade(prev, g){
+  // prev can come from a history entry of another tab or the database, which is not repaired before
   const S = Object.assign({r:0, w:0}, cleanState(prev)); const N = counter() + 1;
   // New card known right away: straight to box 2, otherwise it would need three rounds to reach "sitzt" (settled)
   if(g===2){ S.b = S.b===0 ? 2 : Math.min(3, S.b+1); S.r++; }
@@ -1378,10 +1379,10 @@ window.addEventListener('online', pushAll);
 function isPlainObject(v){ return v!==null && typeof v==='object' && !Array.isArray(v); }
 // A missing number is allowed (older pages wrote fewer fields), anything else must be finite
 function numOrMissing(v){ return v===undefined || Number.isFinite(v); }
-// A copy of a card state whose broken numbers are repaired, for data from the browser storage, a file, another tab or
-// the database: box and counts become 0, time and position go. A valid state keeps its fields and their order.
+// A copy of a card state with broken numbers repaired, so later grades can count on them: box and counts become 0;
+// time, grade number k and due position dn are removed. A valid state stays as it is.
 function cleanState(S){
-  const C = Object.assign({}, isPlainObject(S) ? S : {});
+  const C = {...(isPlainObject(S) ? S : {})}; delete C['__proto__'];   // a field that is not part of a card state
   if(!Number.isFinite(C.b)) C.b = 0;
   for(const f of ['r','w']) if(!numOrMissing(C[f])) C[f] = 0;
   for(const f of ['t','k','dn']) if(!numOrMissing(C[f])) delete C[f];
@@ -1390,7 +1391,8 @@ function cleanState(S){
 function merge(remote){
   // Per card the most recently graded state wins, regardless of device
   for(const [id,V] of Object.entries(remote||{})){
-    if(id==='__proto__' || !isPlainObject(V)) continue;   // a key that is not a card id, or no card state
+    // skip a reserved key and values that are not card states; cards this build does not know stay
+    if(id==='__proto__' || !isPlainObject(V)) continue;
     const R = cleanState(V), L = state.cards[id];
     if(!L || (R.t||0) > (L.t||0)) state.cards[id] = R;
   }
@@ -1514,14 +1516,15 @@ function exportProgress(){
 function importProgress(data){
   if(!data || typeof data!=='object' || data.examkit_progress!==PROGRESS_FORMAT || !isPlainObject(data.cards)) return {ok:false, reason:'import_bad'};
   if(data.storage_key!==LS) return {ok:false, reason:'import_wrong_exam'};
-  // Keep only well-formed entries, so a damaged file cannot reach the shared progress data.
+  // Stricter than merge(): a card with a broken box, time or due position is left out; broken r, w or k are repaired.
   const cards = {};
   for(const [id,S] of Object.entries(data.cards)) if(isPlainObject(S) && numOrMissing(S.t) && Number.isFinite(S.b) && numOrMissing(S.dn))
-    cards[id] = cleanState(S);   // a broken counter must not poison the next grades, the card itself stays
+    cards[id] = cleanState(S);
   const histIn = (Array.isArray(data.hist) ? data.hist : []).filter(h => h && typeof h==='object' && typeof h.id==='string' && Number.isFinite(h.t))
     .map(h => {
       const H = Object.assign({}, h);
-      if(H.prev!=null) H.prev = cleanState(H.prev);   // comes back when a grade is corrected; a missing one stays missing
+      // the card state before the grade; correcting the grade starts from it; a missing one stays missing
+      if(H.prev!=null) H.prev = cleanState(H.prev);
       if(!numOrMissing(H.m)) delete H.m;
       return H;
     });
