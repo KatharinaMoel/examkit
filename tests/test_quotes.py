@@ -81,6 +81,9 @@ def test_quote_that_is_not_in_the_source(tmp_path, quote):
     ("> [!NOTE]\n> Forks keep the\n> visibility of their parent.", "Forks keep the visibility of their parent."),
     ("* Guests can read\n  every public page.\n* Members can write.", "Guests can read every public page."),
     ("Open the page ![icon](/x.png) and save the file.", "Open the page and save the file."),
+    ("Open the **<svg><path/></svg>** menu, then click **Settings** there.", "Open the menu, then click Settings there."),
+    ("```yaml\npaths: ['sub/**', '!docs/**'] # all\n\n# run the tests\nrun: make `all` now\n```", "paths: ['sub/**', '!docs/**'] # all"),
+    ("~~~\na: 1\n\nrun: make `all` *now* please\n~~~", "run: make `all` *now* please"),
     ("Only non-admin users can push.\r\nIt costs 1.5 GB.", "Only non-admin users can push."),
 ])
 def test_source_is_read_as_rendered(tmp_path, source, quote):
@@ -103,6 +106,13 @@ def test_source_is_read_as_rendered(tmp_path, source, quote):
     ("# Guests can not\nMembers can push to every branch", "Guests can not Members can push"),
     ("Guests can not\n## Members can push to every branch", "Guests can not ## Members can push"),
     ("| Guests | no |\n| Members | yes |", "Guests | no | | Members | yes"),
+    # a code block or a quoted box ends the sentence before it, also without a blank line
+    ("Never run\n```\ngit push --force\n```\nYou can run this at any time.", "Never run git push --force You can run this"),
+    ("Never run\n```\ngit push --force\n```\nYou can run this at any time.", "git push --force You can run this at any time."),
+    ("1. Never run\n   ~~~\n   git push --force\n   ~~~\n   You can run this.", "Never run git push --force You can run this."),
+    ("Guests can not\n> Members can push to every branch.", "Guests can not Members can push to every branch."),
+    ("```\npaths: ['a']\n\npaths: ['sub/**', '!docs/**'] # all\n```", "paths: ['sub/', '!docs/'] # all"),
+    ("Guests write `<!--` but never push. Admins write `-->` and push to main.", "Guests write `` and push to main."),
     # parts of a word or number
     ("Only non-admin users can push to main.", "admin users can push to main."),
     ("You get 1.5 GB of free storage.", "5 GB of free storage."),

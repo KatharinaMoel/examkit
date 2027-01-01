@@ -23,6 +23,7 @@ stand word for word in the file its ``source:`` src names (see ``quote_in_text``
 sentence exists, not that it supports the answer; that needs a reader.
 """
 import datetime
+import functools
 import json
 import pathlib
 import re
@@ -171,28 +172,51 @@ def _squeeze(text) -> str:
 
 
 BLOCK_START_RE = re.compile(r"\s*(?:[*+-]|\d+[.)])\s|\s*\|")           # list item or table row
+# [text](target) or ![image](target); text and target may hold one more pair of brackets
 LINK_RE = re.compile(r"(!?)\[((?:[^\[\]]|\[[^\[\]]*\])*)\]\((?:[^()]|\([^()]*\))*\)")
+# *text*, **text**, _text_ ...; not 2*3 and not snake_case
 EMPHASIS_RE = re.compile(r"(\*{1,3})(?=\S)(.+?)(?<=\S)\1|(?<!\w)(_{1,3})(?=\S)(.+?)(?<=\S)\3(?!\w)")
 
 
+# an HTML comment; code spans are matched first and kept, because `<!--` inside one is text
+COMMENT_RE = re.compile(r"(?<!`)(`+)(?!`)[^\n]*?(?<!`)\1(?!`)|<!--.*?-->", re.S)
+
+
 def _blocks(markdown):
-    """Paragraphs, list items, table rows and headings of a Markdown text, each as one raw string."""
-    block = []
-    for line in [*re.sub(r"<!--.*?-->", "", markdown, flags=re.S).splitlines(), ""]:
+    """Yield (raw text, is code) for every paragraph, list item, table row, heading and fenced code block."""
+    block, fence, quoted = [], "", False
+    for line in COMMENT_RE.sub(lambda m: m.group(0) if m.group(1) else "", markdown).splitlines():
+        was_quoted, quoted = quoted, bool(re.match(r"\s*>", line))
         line = re.sub(r"^\s*(?:>\s?)+", "", line)   # quoted line, GitHub's [!NOTE] boxes
+        mark = re.match(r"\s*(`{3,}|~{3,})", line)
+        if fence:   # blank lines, '#' and '-' inside a code block are content
+            if mark and mark.group(1).startswith(fence):
+                yield "\n".join(block), True
+                block, fence = [], ""
+            else:
+                block.append(line)
+            continue
         heading = re.match(r"\s*#{1,6}\s", line)
-        if block and (heading or not line.strip() or BLOCK_START_RE.match(line)):
-            yield "\n".join(block)
+        if block and (heading or mark or not line.strip() or BLOCK_START_RE.match(line) or quoted and not was_quoted):
+            yield "\n".join(block), False
             block = []
-        if heading:
-            yield line
+        if mark:
+            fence = mark.group(1)
+        elif heading:
+            yield line, False
         elif line.strip():
             block.append(line)
+    if block:
+        yield "\n".join(block), bool(fence)
 
 
 def _rendered(block) -> str:
-    """One Markdown block as a reader sees it. Covers what documentation uses, not all of Markdown:
-    whatever is not known here stays in the text, so at worst an honest quote is refused."""
+    """One Markdown block as a reader sees it. Covers what documentation uses, not all of Markdown.
+
+    Unknown syntax stays in the text. Mostly that refuses an honest quote, but text in an HTML attribute
+    or a link definition can be quoted although no reader sees it. Two footnote asterisks in one block
+    ("5 GB*, 10 GB*") are taken for emphasis.
+    """
     kept = []
 
     def keep(text):   # code and escaped characters are content: hide them from the rules below
@@ -202,7 +226,7 @@ def _rendered(block) -> str:
     text = re.sub("[\ue000\ue001]", "", block)
     text = re.sub(r"(?<![\\`])(`+)(?!`)(.+?)(?<!`)\1(?!`)", lambda m: keep(m.group(2).strip()), text, flags=re.S)
     text = re.sub(r"\\([!-/:-@\[-`{-~])", lambda m: keep(m.group(1)), text)
-    text = re.sub(r"<svg\b.*?</svg>\s*", "", text, flags=re.S)
+    text = re.sub(r"\*\*<svg\b(?:(?!</svg>).)*</svg>\*\*|<svg\b.*?</svg>\s*", "", text, flags=re.S)   # icons
     text = LINK_RE.sub(lambda m: "" if m.group(1) else m.group(2), text)
     text = _squeeze(text)
     for _ in range(3):   # bold inside italics and the like
@@ -210,8 +234,13 @@ def _rendered(block) -> str:
     return _squeeze(re.sub("\ue000(\\d+)\ue001", lambda m: kept[int(m.group(1))], text))
 
 
+@functools.lru_cache(maxsize=64)   # many cards quote the same file
+def _passages(markdown) -> tuple[str, ...]:
+    return tuple(_squeeze(text) if is_code else _rendered(text) for text, is_code in _blocks(markdown))
+
+
 def quote_in_text(quote, markdown) -> bool:
-    """True when ``quote`` stands word for word inside one paragraph, list item, table row or heading.
+    """True when ``quote`` stands word for word inside one paragraph, list item, table row, heading or code block.
 
     Only the source is stripped of its Markdown. The quote is compared as the page shows it, else a
     learner could see text the comparison never saw (e.g. inside a link target). Letter case and
@@ -220,7 +249,7 @@ def quote_in_text(quote, markdown) -> bool:
     """
     want = re.compile(r"(?<![\w*-])(?<!\w['’])(?<!\d[.,])" + re.escape(_squeeze(quote))
                       + r"(?![\w*])(?!-\w)(?!['’]\w)(?![.,]\d)")
-    return any(want.search(_rendered(block)) for block in _blocks(markdown))
+    return any(want.search(passage) for passage in _passages(markdown))
 
 
 def _in_folder(src, folder, sources_dir) -> bool:
