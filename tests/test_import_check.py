@@ -23,11 +23,12 @@ def bad_cards(**fields):
     return json.dumps({i: {"b": 1, "r": 1, "w": 1, "t": 5, "k": 1, "dn": 21, **fields} for i in IDS})
 
 
-@pytest.mark.parametrize("way", ["file", "tab"])
-def test_corrected_history_entry_gives_a_clean_card(tmp_path, built, way):
+@pytest.mark.parametrize("take", [
+    "const f = P({}); f.hist = [entry]; window.examkitImport(f);",
+    "dispatchEvent(new StorageEvent('storage', {key: LS + '-verlauf', newValue: JSON.stringify([entry])}));",
+], ids=["file", "tab"])
+def test_corrected_history_entry_gives_a_clean_card(tmp_path, built, take):
     """The state before a grade comes back when the grade is corrected: broken numbers in it count as 0."""
-    take = {"file": "const f = P({}); f.hist = [entry]; window.examkitImport(f);",
-            "tab": "dispatchEvent(new StorageEvent('storage', {key: LS + '-verlauf', newValue: JSON.stringify([entry])}));"}[way]
     got = smoke(tmp_path, built[0], extra_js=PROGRESS + OTHER_TAB + HEAD + f"""
   const id = document.getElementById('ans').dataset.cid;
   const entry = {{id, g: 0, prev: {{b: 1, r: '{TEXT}', w: '{TEXT}', t: 5, k: 1, dn: 21}}, t: 5}};
@@ -69,20 +70,61 @@ def test_cards_of_the_database_are_repaired(tmp_path, built):
     assert json.loads(got["errors"]) == []
 
 
+def test_only_card_states_are_taken_from_another_tab(tmp_path, built):
+    got = smoke(tmp_path, built[0], extra_js=OTHER_TAB + """
+  tell(other(JSON.parse('{"__proto__": {"b": 1, "t": 5}, "ex-model": [1], "ex-basic-def": {"b": 1, "t": 5}}')));
+  const cards = window.examkitExport().cards;
+  d.dataset.plain = String(Object.getPrototypeOf(cards) === Object.prototype); d.dataset.ids = Object.keys(cards).join(',');""")
+    assert got["plain"] == "true" and got["ids"] == "ex-basic-def"
+
+
+def stored(cards):
+    return f"<script>localStorage.setItem('{KEY}', JSON.stringify({{cards: {cards}, ui: {{deck: 'alle', p1: true}}}}));</script>"
+
+
+def test_stored_cards_are_repaired_at_load(tmp_path, built):
+    got = smoke(tmp_path, page(built[0], stored(bad_cards(b=TEXT, w=TEXT, k=TEXT))), extra_js=HEAD + """
+  report(); d.dataset.card = JSON.stringify(window.examkitExport().cards['ex-model']);
+  d.dataset.filter = document.getElementById('p1only').getAttribute('aria-pressed');""")
+    assert got["tags"] == "0" and "4" not in got["head"], got
+    assert json.loads(got["card"]) == {"b": 0, "r": 1, "w": 0, "t": 5, "dn": 21}
+    assert got["filter"] == "true"
+    assert json.loads(got["errors"]) == []
+
+
+@pytest.mark.parametrize("broken", [{"k": TEXT}, {"b": {"toString": 1, "valueOf": 1}}], ids=["counter", "box"])
+def test_broken_stored_card_does_not_disturb_the_next_grade(tmp_path, built, broken):
+    """One stored card has a broken number: the page starts, and a grade of another card gets a proper position."""
+    card = json.dumps({"ex-model": {"b": 1, "r": 1, "w": 0, "t": 5, "k": 1, "dn": 1000, **broken}})
+    plant = f"<script>localStorage.setItem('{KEY}', JSON.stringify({{cards: {card}}}));</script>"
+    got = smoke(tmp_path, page(built[0], plant), extra_js=f"""
+  const id = (document.getElementById('ans') || {{dataset: {{}}}}).dataset.cid; d.dataset.id = String(id);
+  if(id){{ document.getElementById('flip').click(); document.querySelector('#stage [data-g="2"]').click();
+    d.dataset.card = JSON.stringify(JSON.parse(localStorage.getItem('{KEY}')).cards[id]); }}""")
+    assert json.loads(got["errors"]) == []
+    assert got["id"] in ("ex-basic-def", "ex-svc-thing"), got
+    card = json.loads(got["card"])
+    assert isinstance(card["k"], int) and card["dn"] == card["k"] + 100, card
+
+
 def test_stored_text_is_shown_as_text(tmp_path, built):
-    """A state that an older page already stored is read as it is, so the card head itself has to escape it."""
-    stored = f"<script>localStorage.setItem('{KEY}', JSON.stringify({{cards: {bad_cards(b=TEXT, w=TEXT)}}}));</script>"
-    got = smoke(tmp_path, page(built[0], stored), extra_js=HEAD + "report();")
+    """The card head escapes by itself: with the repair switched off, a stored text still shows as plain text."""
+    start = "function cleanState(S){"
+    assert built[0].count(start) == 1
+    html = built[0].replace(start, start + " return S;")
+    got = smoke(tmp_path, page(html, stored(bad_cards(b=TEXT, w=TEXT))), extra_js=HEAD + "report();")
     assert got["tags"] == "0" and got["head"].count(TEXT) == 2, got
 
 
 def test_valid_file_arrives_unchanged(tmp_path, built):
-    """Also old shapes: a card without counters, one with the former field `due`, a tag, an unknown card."""
+    """Also old shapes: a card without counters, one with the former field `due`, a tag, an unknown card,
+    history entries without an earlier state."""
     got = smoke(tmp_path, built[0], extra_js=PROGRESS + """
   const f = P({'ex-basic-def': {b: 3, t: 9}, 'ex-model': {b: 1, r: 2, w: 1, t: 8, k: 4, dn: 24, u: 'hoch'},
                'ex-svc-thing': {b: 2, r: 2, w: 0, t: 7, due: 12345}, 'gone-card': {b: 0, r: 0, w: 0, t: 6, dn: 30, u: ''}});
   f.hist = [{id: 'ex-model', g: 0, prev: {b: 2, r: 2, w: 0, t: 4, k: 2, dn: 102, u: 'hoch'}, t: 8, m: 9},
-            {id: 'ex-svc-thing', g: 2, prev: {b: 1, r: 1, w: 0, t: 3, due: 99}, t: 7}, {id: 'gone-card', g: 1, prev: {b: 0, r: 0, w: 0, t: 0}, t: 6}];
+            {id: 'ex-svc-thing', g: 2, prev: {b: 1, r: 1, w: 0, t: 3, due: 99}, t: 7}, {id: 'gone-card', g: 1, prev: {b: 0, r: 0, w: 0, t: 0}, t: 6},
+            {id: 'ex-model', g: 2, t: 5}, {id: 'ex-model', g: 2, prev: null, t: 4}];
   f.plan = {'day-1': true};
   const want = JSON.stringify([f.cards, f.hist, f.plan]), r = window.examkitImport(JSON.parse(JSON.stringify(f)));
   const e = window.examkitExport();

@@ -588,7 +588,7 @@ let ui = {decks: new Set(), p1: false, weak: false, fach: null, fachSeen: new Se
 // Decks: an empty set means all. Stored as before under ui.deck ('alle' or one key); a mix of several decks goes
 // into the new field ui.decks (array) next to deck 'alle', so an older page shows all decks instead of none
 function loadDecks(u){ const D = Array.isArray(u.decks) ? u.decks : [u.deck]; return new Set(D.filter(k=>typeof k==='string' && k!=='alle' && DECKS[k])); }
-try{ const s = JSON.parse(localStorage.getItem(LS)||'null'); if(s && s.cards) state = s; if(s && s.ui){ ui.decks = loadDecks(s.ui); ui.p1=!!s.ui.p1; } }catch(e){}
+try{ const s = JSON.parse(localStorage.getItem(LS)||'null'); if(s && s.cards){ state = {...s, cards: {}}; merge(s.cards); } if(s && s.ui){ ui.decks = loadDecks(s.ui); ui.p1=!!s.ui.p1; } }catch(e){}
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -1375,20 +1375,25 @@ window.addEventListener('storage', e=>{
 function pushAll(){ if(docRef && dirty) persist(null, null); }
 window.addEventListener('online', pushAll);
 
+function isPlainObject(v){ return v!==null && typeof v==='object' && !Array.isArray(v); }
 // A missing number is allowed (older pages wrote fewer fields), anything else must be finite
-function num(v){ return v===undefined || Number.isFinite(v); }
-// A copy of a card state whose broken numbers are repaired, for data from a file, another tab or the database:
-// box and counts become 0, time and position go. A valid state comes out with the same fields in the same order.
+function numOrMissing(v){ return v===undefined || Number.isFinite(v); }
+// A copy of a card state whose broken numbers are repaired, for data from the browser storage, a file, another tab or
+// the database: box and counts become 0, time and position go. A valid state keeps its fields and their order.
 function cleanState(S){
-  const C = Object.assign({}, S && typeof S==='object' && !Array.isArray(S) ? S : {});
+  const C = Object.assign({}, isPlainObject(S) ? S : {});
   if(!Number.isFinite(C.b)) C.b = 0;
-  for(const f of ['r','w']) if(!num(C[f])) C[f] = 0;
-  for(const f of ['t','k','dn']) if(!num(C[f])) delete C[f];
+  for(const f of ['r','w']) if(!numOrMissing(C[f])) C[f] = 0;
+  for(const f of ['t','k','dn']) if(!numOrMissing(C[f])) delete C[f];
   return C;
 }
 function merge(remote){
   // Per card the most recently graded state wins, regardless of device
-  for(const [id,V] of Object.entries(remote||{})){ if(!V || typeof V!=='object') continue; const R = cleanState(V), L = state.cards[id]; if(!L || (R.t||0) > (L.t||0)) state.cards[id]=R; }
+  for(const [id,V] of Object.entries(remote||{})){
+    if(id==='__proto__' || !isPlainObject(V)) continue;   // a key that is not a card id, or no card state
+    const R = cleanState(V), L = state.cards[id];
+    if(!L || (R.t||0) > (L.t||0)) state.cards[id] = R;
+  }
 }
 
 document.addEventListener('click', e=>{
@@ -1507,15 +1512,19 @@ function exportProgress(){
           exported_at: new Date().toISOString(), cards: state.cards, hist, plan: planDone};
 }
 function importProgress(data){
-  if(!data || typeof data!=='object' || data.examkit_progress!==PROGRESS_FORMAT || !data.cards || typeof data.cards!=='object') return {ok:false, reason:'import_bad'};
-  if(Array.isArray(data.cards)) return {ok:false, reason:'import_bad'};
+  if(!data || typeof data!=='object' || data.examkit_progress!==PROGRESS_FORMAT || !isPlainObject(data.cards)) return {ok:false, reason:'import_bad'};
   if(data.storage_key!==LS) return {ok:false, reason:'import_wrong_exam'};
   // Keep only well-formed entries, so a damaged file cannot reach the shared progress data.
   const cards = {};
-  for(const [id,S] of Object.entries(data.cards)) if(S && typeof S==='object' && !Array.isArray(S) && num(S.t) && Number.isFinite(S.b) && num(S.dn))
+  for(const [id,S] of Object.entries(data.cards)) if(isPlainObject(S) && numOrMissing(S.t) && Number.isFinite(S.b) && numOrMissing(S.dn))
     cards[id] = cleanState(S);   // a broken counter must not poison the next grades, the card itself stays
   const histIn = (Array.isArray(data.hist) ? data.hist : []).filter(h => h && typeof h==='object' && typeof h.id==='string' && Number.isFinite(h.t))
-    .map(h => { const H = Object.assign({}, h, {prev: cleanState(h.prev)}); if(!num(H.m)) delete H.m; return H; });   // prev comes back when a grade is corrected
+    .map(h => {
+      const H = Object.assign({}, h);
+      if(H.prev!=null) H.prev = cleanState(H.prev);   // comes back when a grade is corrected; a missing one stays missing
+      if(!numOrMissing(H.m)) delete H.m;
+      return H;
+    });
   let histChanged = false, planChanged = false;
   try{
     merge(cards);
