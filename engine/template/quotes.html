@@ -6,7 +6,14 @@
 .quote figcaption{font-size:13px;line-height:1.5;color:var(--muted);overflow-wrap:anywhere}
 .quote a{color:var(--accent)}
 .solution .src{display:none}
-.notice{margin:0;font-size:13px;line-height:1.45;color:var(--muted)}
+/* The notice is one quiet word next to the progress line and opens on demand */
+.notice{margin:0;font-size:13.5px;line-height:1.45;color:var(--muted)}
+.noticebtn{font:inherit;font-size:13px;color:var(--muted);background:none;border:0;padding:8px 4px;margin:-8px -4px;min-height:32px;text-align:left;cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px}
+@media (pointer:coarse){.noticebtn{min-height:44px;margin:-14px -4px}}
+/* Inside the frame of the overview its bar already shows the title */
+[data-framed] .titles h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+[data-framed] .top{align-items:center}
+.sync{font-family:inherit;font-size:13px}
 .cov-sum.one{display:flex;gap:10px}
 </style>
 <script>
@@ -22,7 +29,12 @@ window.examkitQuotes = (function(){
   for(const id of ['notes','plan']) if(empty(id)){ document.getElementById('tab-'+id).hidden = true; shown--; }
   document.querySelector('.tabs').style.gridTemplateColumns = `repeat(${shown},1fr)`;
   const n = document.createElement('p'); n.className = 'notice'; n.textContent = CONFIG.notice + ' ' + T('quote_changes');
-  document.querySelector('.top').after(n);
+  n.id = 'notice'; n.hidden = true; document.querySelector('.top').after(n);
+  const nb = document.createElement('button'); nb.type = 'button'; nb.className = 'noticebtn'; nb.textContent = T('quote_notice');
+  nb.setAttribute('aria-expanded', 'false'); nb.setAttribute('aria-controls', 'notice');
+  nb.onclick = ()=>{ n.hidden = !n.hidden; nb.setAttribute('aria-expanded', String(!n.hidden)); };
+  document.querySelector('.titles').append(nb);
+  if(window.name==='examkit-trainer') document.documentElement.dataset.framed = '';
   // Snapshot marks (heading, bullet, table bar) are not on the source page, so neither the reader nor the link needs them
   const bare = p => p.trim().replace(/^(?:#{1,6}|[-•▪ο|])\s+/, '').replace(/\s+\|$/, '');
   const plain = q => q.split(' […] ').map(p => p.split('\n').map(bare).join('\n')).join(' […] ');

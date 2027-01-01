@@ -201,6 +201,7 @@
   "empty_weak": "No open mistakes in this selection.",
   "weak_off": "Turn off “Mistakes only”",
   "quote_label": "Word for word in the source",
+  "quote_notice": "Unofficial · made with AI",
   "quote_changes": "Source texts were converted to plain text; “[…]” marks omissions. Their publishers have not reviewed this page.",
   "quote_cov_green": "card with quote",
   "quote_cov_yellow": "note only",

@@ -126,7 +126,7 @@ def test_browser_sheets_hold_filters_and_rare_actions(tmp_path):
 
 
 @needs_chrome
-def test_browser_boxes_fold_after_the_first_grade(tmp_path):
+def test_browser_boxes_start_folded(tmp_path):
     html = built(tmp_path)
     js = """
     const vis = %s, boxes = document.getElementById('boxes'), bar = document.getElementById('boxbar');
@@ -143,7 +143,7 @@ def test_browser_boxes_fold_after_the_first_grade(tmp_path):
     """ % shown
     got = smoke(tmp_path, html, extra_js=js)
     assert json.loads(got["errors"]) == []
-    assert got["before"] == "true,false"
+    assert got["before"] == "false,true"               # a thin bar from the start: the card is on the first screen
     assert got["folded"] == "false,true"
     assert got["line"] == "20 new · 0 shaky · 1 almost · 0 known", got["line"]
     assert got["label"] == "Show boxes: " + got["line"]

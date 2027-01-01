@@ -102,6 +102,11 @@ The workflow uses checkout@v7, setup-python@v7, upload-pages-artifact@v5, deploy
 the GitHub release pages on 2026-10-07; keep the last two on matching majors). Enable Pages once with
 source "GitHub Actions". Whether `ubuntu-latest` has Chrome shows in the first run's `-rs` output.
 
+Card view (2027-01-01, after the owner's first try on a phone): the solution unfolds inside the card; a tap on the card turns it, a tap on the
+question turns it back (not after an AI verdict, not in listen mode); `#flip` is the card's foot. `#stage` is at least one screen high and has
+`overflow-anchor:none`, so the next card starts where the last one did; `.grade` is sticky at the bottom; `data-move` on the stage limits motion to a new card
+or an unfolding solution. The boxes start folded (`#boxbar`). Long notices never stand open: the trainer notice opens from `.noticebtn`. Tests `tests/test_card_view.py`.
+
 Public trainers (2027-01-01): ten trainers in `trainers/` (GitHub Foundations, Actions, Copilot; KCNA, KCSA; AZ-900, AI-901; FAA Part 107; `aevo-recht` = legal
 part of the Ausbildereignungsprüfung; `einbuergerung`), every card with a verbatim quote, link and licence, all official topics covered. AI agents wrote the cards, and a
 second agent that had not written it read each card (no human review yet); the result of the independent sample is in `trainers/<id>/review.json` and on the overview page. The cards of `einbuergerung`
