@@ -11,8 +11,8 @@ def load(lang):
 
 
 def template():
-    # the page plus the snippets build.py inserts with exam.origins and exam.tour: together they must use every UI key
-    return "".join((TPL / f).read_text(encoding="utf-8") for f in ("index.html", "origin.html", "tour.html"))
+    # the page plus the snippets build.py inserts with exam.origins, exam.tour and exam.audio: together they must use every UI key
+    return "".join((TPL / f).read_text(encoding="utf-8") for f in ("index.html", "origin.html", "tour.html", "audio.html"))
 
 
 def test_de_and_en_have_same_keys():

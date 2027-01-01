@@ -203,5 +203,10 @@
   "filter_count": "{n} of {total} cards",
   "decks_multi": "Tap several to mix decks.",
   "empty_weak": "No open mistakes in this selection.",
-  "weak_off": "Turn off “Mistakes only”"
+  "weak_off": "Turn off “Mistakes only”",
+  "audio_help": "This page has its own audio files: with \"Answer by voice\" off, listen mode plays them like a podcast. Nobody has to tap, the next card follows by itself, and the screen can be off. Listening alone changes no grade. To grade a card, tap as usual while it is there; \"Previous card\" brings back the one you just heard.",
+  "audio_end": "You have heard all cards of this selection.",
+  "audio_prev": "Previous card",
+  "audio_next": "Next card",
+  "audio_failed": "The audio file did not load. Tap \"Resume\" to go on with this card."
 }

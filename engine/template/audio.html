@@ -1,0 +1,147 @@
+<script>
+// Listen mode with audio files (exam.json "audio"): build.py inserts this block only when the build has the files.
+// The page script calls examkitAudio(page) once. It gets back its listen-mode functions, which now play the files
+// and pass the call on to the old ones while this player is off, for example without files next to the page.
+//
+// One <audio> element plays everything: question, thinking pause, answer, next card. The pause is a silent file,
+// because iOS refuses to start audio in a hidden page that has been silent for more than 10 seconds.
+// The sources for this are in the README, section "Listen mode with audio files".
+window.examkitAudio = function(page){
+  const FILES = __AUDIO_FILES__;   // {cards: {id: [question, answer]}, pause: {seconds: file}}
+  const {ui, hoer, hoerUI, render, pool, isNew, byId} = page;
+  const $ = id => document.getElementById(id);
+  const audio = new Audio();
+  let on = false, step = '', playing = null;   // step: 'q', 'think' or 'a'; playing: id of the card in the player
+  let heard = new Set(), trail = [], at = -1;  // this round only, never stored. trail and at serve "previous card"
+
+  // Are the files there? null = not known yet. A page opened from the disk may not use fetch.
+  let found = null;
+  const probe = Object.values(FILES.pause)[0];
+  if(location.protocol === 'file:'){
+    const a = new Audio(); a.preload = 'metadata';
+    a.onloadedmetadata = () => { found = true; }; a.onerror = () => { found = false; };
+    a.src = probe;
+  } else {
+    // some hosts answer every unknown address with their start page
+    fetch(probe, {method: 'HEAD'}).then(r => { found = r.ok && !/text\/html/.test(r.headers.get('content-type') || ''); })
+      .catch(() => { found = false; });
+  }
+
+  function play(s, file, msg){
+    step = s; hoer.paused = false;
+    audio.src = file;
+    audio.play().catch(e => { if(e.name === 'NotAllowedError' && on) hold(T('hoer_paused')); });
+    hoerUI(msg); session();
+  }
+  function hold(msg){ hoer.paused = true; hoerUI(msg); session(); }
+  function answer(){
+    const file = FILES.cards[playing][1];
+    if(!ui.revealed){ ui.revealed = true; render(); }
+    if(file) play('a', file, T('hoer_a')); else forward();
+  }
+  function card(){
+    const c = ui.cur;
+    if(!c){ end(); return; }
+    playing = c.id; heard.add(c.id);
+    if(trail[at] !== c.id){ trail = [...trail.slice(0, at + 1), c.id]; at++; }
+    const file = FILES.cards[c.id][0];
+    if(ui.revealed || !file) answer(); else play('q', file, T('hoer_q'));
+  }
+  function show(id){ ui.cur = byId[id]; ui.revealed = false; ui.verdict = null; render(); card(); }
+  const allHeard = () => ui.fach == null && pool().every(c => heard.has(c.id));
+  // Without a grade the card stays where it is in the boxes, so nothing is saved here
+  function forward(){
+    hoer.paused = false;
+    if(at < trail.length - 1){ show(trail[++at]); return; }
+    if(allHeard()){ end(); return; }
+    if(ui.cur) ui.newRun = isNew(ui.cur) ? ui.newRun + 1 : 0;
+    next();
+  }
+  function back(){ if(at > 0) at--; show(trail[at]); }
+  function resume(){
+    if(!ui.cur || playing !== ui.cur.id){ hoer.paused = false; card(); return; }
+    // after a lost connection the file has to be loaded again: the same step of the same card
+    if(audio.error || audio.readyState < 2) play(step, audio.src, stepText());
+    else audio.play().catch(() => {});
+  }
+  function end(){ hoerStop(); hoerUI(pool().length ? T('audio_end') : T('hoer_none')); }
+
+  audio.addEventListener('ended', () => {
+    if(!on || hoer.paused) return;
+    if(step === 'q' && !ui.revealed) play('think', FILES.pause[hoer.pause], T('hoer_think', {n: hoer.pause}));
+    else if(step !== 'a') answer();
+    else if(($('rep') || {}).value) hold(T('hoer_paused'));   // the next card would drop a half-written note
+    else forward();
+  });
+  // A phone call or another app pauses the element, and the system may start it again
+  audio.addEventListener('pause', () => { if(on && !audio.ended && audio.paused) hold(T('hoer_paused')); });
+  audio.addEventListener('play', () => { if(on && hoer.paused){ hoer.paused = false; hoerUI(stepText()); session(); } });
+  audio.addEventListener('playing', () => { found = true; });
+  audio.addEventListener('error', () => {
+    if(!on) return;
+    if(found){ hold(T('audio_failed')); return; }
+    found = false; hoerStop(); hoerStart();   // never a file played: read with the browser voices
+  });
+  const stepText = () => step === 'q' ? T('hoer_q') : step === 'a' ? T('hoer_a') : T('hoer_think', {n: hoer.pause});
+
+  // Lock screen, headphones, keyboard keys. Each part is optional in a browser.
+  const ms = navigator.mediaSession;
+  const title = c => window.examkitSayMath ? examkitSayMath(c.q, page.cardLang(c)) : c.q;   // no TeX on the lock screen
+  const ACTIONS = {play: resume, pause: () => audio.pause(), nexttrack: forward, previoustrack: back};
+  function session(){
+    if(!ms) return;
+    for(const [name, fn] of Object.entries(ACTIONS)) try{ ms.setActionHandler(name, on ? fn : null); }catch(e){}
+    ms.playbackState = !on ? 'none' : hoer.paused ? 'paused' : 'playing';
+    if(!window.MediaMetadata) return;
+    const c = on && ui.cur;
+    ms.metadata = c ? new MediaMetadata({title: title(c), artist: (CONFIG.decks || {})[c.deck] || c.deck, album: CONFIG.title}) : null;
+  }
+
+  const btn = (id, sign, label, fn) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'mode'; b.id = id; b.hidden = true; b.textContent = sign;
+    b.title = label; b.setAttribute('aria-label', label); b.onclick = fn;
+    return b;
+  };
+  const prevBtn = btn('hoerprev', '\u2039', T('audio_prev'), back), nextBtn = btn('hoernext', '\u203a', T('audio_next'), forward);
+  $('hoerhalt').before(prevBtn); $('hoerhalt').after(nextBtn);
+  const help = document.createElement('p'); help.textContent = T('audio_help');
+  document.querySelector('[data-ui="foot_listen"]').after(help);
+  const power = v => { on = v; prevBtn.hidden = nextBtn.hidden = !v; };
+
+  const oldHalt = $('hoerhalt').onclick;
+  $('hoerhalt').onclick = e => { if(!on) oldHalt(e); else if(hoer.paused) resume(); else audio.pause(); };
+  // Answers by voice need the old listen mode. This runs after the page's own handler has changed the switch.
+  $('hoervoice').addEventListener('click', () => { if(on && hoer.voice){ hoerStop(); hoerStart(); } });
+
+  function hoerStart(){
+    if(found === false || (hoer.voice && !hoer.micOff) || page.speechOff()){ page.hoerStart(); return; }
+    page.stopReading();
+    heard = new Set(); trail = []; at = -1;
+    hoer.on = true; hoer.paused = false; power(true);
+    // iOS wants the first play() inside the tap, so nothing here may wait
+    if(ui.cur){ ui.revealed = false; ui.verdict = null; render(); card(); } else next();
+  }
+  function hoerStop(){
+    if(on){
+      power(false); playing = null;
+      audio.pause(); audio.removeAttribute('src'); audio.load();
+      ui.last = ui.last.slice(-3);   // the page's own length, see remember()
+      session();
+    }
+    page.hoerStop();
+  }
+  // Also called after a grade, "later" and a new filter
+  function next(){
+    if(on && allHeard()) end();
+    if(on) ui.last = [...heard];   // pick() leaves out these cards
+    page.next();
+  }
+  return {
+    hoerStart, hoerStop, next,
+    hoerCard: () => on ? card() : page.hoerCard(),
+    lockOn: async () => { if(!on) await page.lockOn(); },   // the screen may go off
+    speak: (...a) => { if(on) audio.pause(); return page.speak(...a); }
+  };
+};
+</script>

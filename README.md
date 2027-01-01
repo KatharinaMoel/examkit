@@ -132,6 +132,82 @@ A card may then carry `quote` and `quote_url` (an `https://` link to the passage
   answer or if the quote stops before an important "only if …", and it does not open the link. Text hidden in
   HTML attributes of the source is not recognised as hidden. Let someone who did not write the cards read them.
 
+## Listen mode with audio files
+
+Optional: listen to the cards like a podcast. Question, pause to think, answer, next card, without a tap and with the
+screen off. The build makes the audio on your computer, and no card text goes to a service.
+
+    "audio": {"voices": {"de": "vits-piper-de_DE-thorsten-high", "en": "kokoro-int8-en-v0_19"}}
+
+A name is the folder of a voice model in `~/.cache/examkit/voices` (or in `$EXAMKIT_VOICES`). German cards need an
+English voice too, because it reads acronyms such as AWS. Without the key the page is built exactly as before.
+
+### Make the audio files
+
+For this you need headless Chrome, `ffmpeg`, Python 3.8 to 3.14 (`sherpa-onnx` 1.13.8 has no ready-made package for
+3.15) and about 350 MB for the package and the voices.
+
+1. Install the packages into their own environment:
+
+       python3.12 -m venv ~/.cache/examkit/venv
+       ~/.cache/examkit/venv/bin/python -m pip install -r requirements.txt -r requirements-audio.txt
+
+2. Download the two voices:
+
+       mkdir -p ~/.cache/examkit/voices
+       for v in vits-piper-de_DE-thorsten-high kokoro-int8-en-v0_19; do
+         curl -fL "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/$v.tar.bz2" | tar -xj -C ~/.cache/examkit/voices
+       done
+
+3. Add the key `audio` to `exam.json`, then build:
+
+       ~/.cache/examkit/venv/bin/python engine/build.py exams/<id>
+
+Verify: the build prints "audio: 42 files for 21 cards, 42 new, ...", and the files are in `build/audio/`.
+
+- **Later builds** make only files for new or changed text, language or voice, and delete files that no card uses. If
+  nothing changed, they need no voice and no `ffmpeg`, so every Python works.
+- **If something is missing,** the build says "no audio files in this page" with the reason in one line. Listen mode then
+  reads with the voices of the browser, as it does without the key.
+- **Time and size:** about 0.5 MB for each minute of speech. The 21 cards of `demo/` gave 42 files, 3.7 minutes and 1.9 MB.
+  The English voice is slow: it needs at least as long as the speech itself. On a busy computer, the build of `demo/` took
+  12 minutes. You can stop a build; the next one goes on with the files that are missing.
+
+### Use it
+
+- Put the whole folder `build/` on the host, not only `index.html`. If the page does not find the files, it uses the old
+  listen mode.
+- To try it on a phone in the same Wi-Fi: `python3 engine/serve.py exams/<id>`. Everybody in this network can open the
+  page while the command runs. `python3 -m http.server` is not enough, because
+  [iOS asks for parts of a file](https://developer.apple.com/library/archive/documentation/AppleApplications/Reference/SafariWebContent/CreatingVideoforSafarioniPhone/CreatingVideoforSafarioniPhone.html)
+  and that server cannot send parts.
+- Listening changes no grade and no box. A tap on a grade works as always. Each card comes once per round.
+- The buttons ‹ and › and the lock screen go one card back or forward.
+- "Answer by voice" needs the old listen mode. While it is on, the audio files are not used.
+
+### Limits on the iPhone
+
+Nobody has tested this on every iOS version. What the WebKit project says (read on 2027-01-01):
+
+- A page may start the next file while the phone is locked. This was broken in some versions, for example in
+  [iOS 17.2](https://bugs.webkit.org/show_bug.cgi?id=261554); users there report that 17.5 works again.
+- Newer versions refuse to start audio in a hidden page that was
+  [silent for more than 10 seconds](https://bugs.webkit.org/show_bug.cgi?id=310600). So the thinking pause is a silent
+  audio file and not a timer.
+- After about 10 seconds of pause the controls can
+  [disappear from the lock screen](https://bugs.webkit.org/show_bug.cgi?id=336598), or "play" can
+  [do nothing](https://bugs.webkit.org/show_bug.cgi?id=336563). Then open the page and tap "Resume": it goes on at the
+  same card.
+
+### Licences of the voices
+
+examkit contains no voice. You download them from the release
+[tts-models](https://github.com/k2-fsa/sherpa-onnx/releases/tag/tts-models) of sherpa-onnx.
+
+- **German, `vits-piper-de_DE-thorsten-high`: not checked for publishing.** Its model card says CC0 for the recordings. But
+  the model was trained further from the English voice "lessac", which has its own terms, and nobody has read them yet.
+- **English, `kokoro-int8-en-v0_19`:** the package contains the Apache 2.0 licence.
+
 ## Guided tour
 
 `exam.json` may list tour steps; the page then gets a "Take the tour" button in the title row:
