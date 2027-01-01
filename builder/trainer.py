@@ -35,7 +35,7 @@ COLUMN_NAMES = {
     "link": {"link", "links", "url", "source", "source link", "source url", "quelle", "quellen", "quellenlink"},
     "quote": {"quote", "quotes", "citation", "zitat", "zitate"},
 }
-ROWS_ABOVE_HEADER = 2
+MAX_TITLE_ROWS = 2
 PROOFS = ("quote", "link", "none")
 # A cell in quote marks, as spreadsheets copy a cell with a line break. Without a tab inside, a single
 # stray quote mark cannot swallow the cells behind it.
@@ -80,13 +80,12 @@ def _column(name):
 
 
 def _find_header(filled):
-    """Index in ``filled`` of the row with the column names, or None. Other rows, such as a title, may stand above it."""
-    for i, (_, cells) in enumerate(filled[:ROWS_ABOVE_HEADER + 1]):
+    """Index in ``filled`` of the row with the column names, or None. Title rows with one cell may stand above it."""
+    for i, (_, cells) in enumerate(filled[:MAX_TITLE_ROWS + 1]):
         if {"question", "answer"} <= {_column(name) for name in cells}:
-            # A row above with several cells can be a card. If no row follows, the names are most likely a card
-            # too, such as "front" and "back" in a list of words.
-            only_titles = all(sum(map(bool, above)) == 1 for _, above in filled[:i])
-            return i if only_titles or i + 1 < len(filled) else None
+            return i
+        if sum(map(bool, cells)) > 1:
+            return None   # this can be a card, and "front" and "back" below it a card in a list of words
     return None
 
 
@@ -124,7 +123,7 @@ def read_table(text, language="en"):
     if header is not None:
         first, head = filled[header]
         for n, cells in filled[:header]:
-            add(notes, "title_ignored", n, title=" ".join(filter(None, cells)), names=first)
+            add(notes, "title_ignored", n, title="".join(cells), names=first)
         found = [_column(name) for name in head]
         for column in COLUMNS:
             if found.count(column) > 1:

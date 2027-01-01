@@ -3,6 +3,7 @@
 The expected cards are written by hand: a comparison with the command line build cannot see swapped
 columns, because both ways use the same code. All cards are made up for these tests.
 """
+import hashlib
 import json
 import pathlib
 import re
@@ -157,8 +158,8 @@ def test_title_above_the_column_names_is_ignored(title):
     assert "My garden" in got["notes"][0]["text"]
 
 
-@pytest.mark.parametrize("above", [["My garden", "Spring"], ["My garden\t1 Jan"], ["My garden\t1 Jan", "made by\tme\tand you"]])
-def test_up_to_two_rows_above_the_column_names_are_ignored(above):
+@pytest.mark.parametrize("above", [["My garden"], ["My garden", "Spring"], ["My garden\t\t", "\tSpring"]])
+def test_up_to_two_title_rows_above_the_column_names_are_ignored(above):
     got = trainer.read_table("\n".join([*above, "", "Answer\tQuestion", "blue\tWhich colour has the gate?", "\tWho is there?"]))
     names = len(above) + 2
     assert [(c["row"], c["q"], c["a"]) for c in got["cards"]] == [(names + 1, "Which colour has the gate?", "blue")]
@@ -166,12 +167,23 @@ def test_up_to_two_rows_above_the_column_names_are_ignored(above):
     assert [(n["row"], n["code"]) for n in got["notes"]] == [
         *[(row, "title_ignored") for row in range(1, names - 1)], (None, "empty_rows")]
     for note, line in zip(got["notes"], above):
-        assert all(cell in note["text"] for cell in line.split("\t")) and f"row {names}." in note["text"]
+        assert f"“{line.strip()}”" in note["text"] and f"row {names}." in note["text"]
 
 
-def test_column_names_below_three_rows_are_a_card():
-    got = trainer.read_table("one\teins\ntwo\tzwei\nthree\tdrei\nquestion\tanswer\nfour\tvier\n")
-    assert [c["q"] for c in got["cards"]] == ["one", "two", "three", "question", "four"] and got["notes"] == []
+def test_column_names_below_three_title_rows_are_a_card():
+    got = trainer.read_table("one\ntwo\nthree\nquestion\tanswer\nfour\tvier\n")
+    assert [c["q"] for c in got["cards"]] == ["question", "four"] and got["notes"] == []
+    assert [(p["row"], p["code"]) for p in got["problems"]] == [(1, "one_cell"), (2, "one_cell"), (3, "one_cell")]
+
+
+@pytest.mark.parametrize("pair", [("front", "back"), ("back", "front"), ("question", "answer")])
+@pytest.mark.parametrize("title", ["", "My words\n"])
+def test_word_list_with_a_pair_of_column_names_keeps_all_cards(title, pair):
+    words = [("left", "right"), pair, ("up", "down")]
+    text = title + "".join(f"{q}\t{a}\n" for q, a in words)
+    got = trainer.read_table(text)
+    assert [(c["q"], c["a"]) for c in got["cards"]] == words and got["notes"] == []
+    assert ids(text) == {q: "q-" + hashlib.sha256(q.encode()).hexdigest()[:12] for q, _ in words}
 
 
 def test_column_names_in_the_last_row_below_a_full_row_are_a_card():

@@ -59,8 +59,9 @@ published anywhere, and you start it on your own computer.
 Verify: the page shows "Your trainer is ready" with the buttons "Open the trainer here" and "Download as a file".
 
 - **Table:** copy the cells from a spreadsheet, so that tabs separate them. The columns are question, answer, source
-  link and quote, in this order or with column names in the first row. Up to two other rows, such as a title, may
-  stand above the column names; the page ignores them and names each one. Only question and answer are mandatory.
+  link and quote, in this order or with column names in the first row. Up to two title rows, each with only one
+  filled cell, may stand above the column names; the page ignores them and names each one. Only question and answer
+  are mandatory.
 - **Problems** name their row, and such a row is left out: an empty question or answer, a formula, a second row with
   the same question but another answer, too few or too many cells. Row 1 is the first row of the pasted text.
 - **Proof:** the source of every card is the pasted table itself (`source:pasted-table.tsv`). That says where the card
