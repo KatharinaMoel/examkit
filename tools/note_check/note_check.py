@@ -12,9 +12,11 @@ README.md next to this file has the rules, the file formats and the order of the
 Usage: python3 tools/note_check/note_check.py <command> <folder> [options]
 """
 import argparse
+import bisect
 import gzip
 import hashlib
 import io
+import itertools
 import json
 import math
 import pathlib
@@ -23,7 +25,9 @@ import subprocess
 import sys
 import tarfile
 import time
+import unicodedata
 import urllib.parse
+import zlib
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
@@ -43,23 +47,37 @@ KINDS = ("note", "notes", "study", "cheatsheet", "cheatsheets", "cheat-sheet", "
 EXAM_CODE = r"cka|ckad|cks|kcna|(?:az|ai|dp|sc|gh)-?[0-9]{3}"
 LICENCES = ("MIT", "Apache-2.0", "CC-BY-4.0", "CC-BY-SA-4.0", "CC0-1.0", "Unlicense")
 PUSHED_SINCE, MIN_STARS, MAX_SIZE_KB, PER_TOPIC = "2024-01-01", 10, 200_000, 3
-EXAM_RE = re.compile(r"dump|question|quiz|mock|practice[-_ ]?(?:test|exam)|exercise|examtopics|answers", re.I)
+EXAM_WORDS = ("dump", "question", "quiz", "mock", "practice test", "practice exam", "exercise", "examtopics", "answers")
+EXAM_RE = re.compile("|".join(EXAM_WORDS).replace(" ", "[-_ ]?"), re.I)
 VENDORS = ("microsoft", "azure", "github", "kubernetes")   # official course material is not a study note of a learner
-OTHER_RE = re.compile(r"(?<![a-z])(?:books?|published|releases?|plugins?)(?![a-z])", re.I)
+OTHER_WORDS = ("book", "published", "release", "plugin")
+OTHER_RE = re.compile(rf"(?<![a-z])(?:{'|'.join(OTHER_WORDS)})s?(?![a-z])", re.I)
+
+# Limits for large archives, in bytes and entries. MAX_NOTES counts only the notes.
+MAX_UNPACKED, MAX_MEMBERS, MAX_NOTES = 1_000_000_000, 100_000, 20_000_000
 
 # What counts as a statement.
 MIN_WORDS, MAX_WORDS, MAX_FILE = 6, 60, 1_000_000
+MAX_CHARS, MAX_HEADING, MAX_CONTEXT = 600, 200, 1500
 SKIP_FILES = {"license", "licence", "contributing", "code_of_conduct", "changelog", "security", "support"}
 SKIP_FOLDERS = {".github", "node_modules", "vendor", "third_party"}
 CLAIM_RE = re.compile(r"\b(?:is|are|was|were|can|cannot|must|may|will|has|have|does|do|uses|provides|allows|"
                       r"requires|supports|runs|creates)\b", re.I)
 # Own opinions, and statements about an exam or a course: the product docs cannot settle them.
-NO_FACT_RE = re.compile(r"\b(?:I|my|we|our|let's|exams?|certifications?|certified|courses?|study guides?)\b", re.I)
+# The word I has its own rule: "i.e." and "I/O" are something else.
+NO_FACT_RE = re.compile(r"\b(?:(?-i:(?<![/.])I(?!/|\.\w))|my|we|our|let's|exams?|certifications?|certified|courses?|"
+                        r"study guides?)\b", re.I)
 # A point, then maybe closing marks and white space; the next sentence starts with a capital letter or a digit.
 SENTENCE_RE = re.compile(r"[.!?][\"')\]*_`]*\s+(?=[\"'(\[*_`]*[A-Z0-9])")
 SHORT_RE = re.compile(r"\b(?:e\.g|i\.e|etc|vs|approx|no)\.\s*$", re.I)
+# The target of a link. One pair of brackets inside is allowed.
+TARGET = r"\]\([^\s()]*(?:\([^\s()]*\)[^\s()]*)*\)"
+# Markup that is left after _visible(): link titles, pictures, HTML tags with more than a name.
+HIDDEN_RE = re.compile(r"\]\(|!\[|<[/!?a-z](?![\w-]{0,29}\s?/?>)", re.I)
+BLANK = "\u115f\u1160\u2800\u3164\uffa0"   # Python calls these printable, but they look like a space
 
 VERDICTS = ("right", "outdated", "wrong", "unclear")
+EXPECTED = ("right", "outdated")
 GIVEN = ("topic", "text", "heading", "context")
 ANSWER = ("verdict", "new_text", "quote", "doc", "url", "reason")
 
@@ -81,7 +99,7 @@ def outside_git(path):
 
 def _inside(folder, name):
     """Real path of a file in the folder. A link that leads out of it is refused."""
-    root = outside_git(folder)
+    root = outside_git(folder)   # again for each file: the folder can become a repository between two steps
     target = (root / name).resolve()
     if not target.is_relative_to(root):
         raise Stop(f"'{name}' leaves the folder '{folder}'")
@@ -92,8 +110,13 @@ def write(folder, name, content, replace=False):
     target = _inside(folder, name)
     if target.exists() and not replace:
         raise Stop(f"'{target}' exists. It may hold finished work, so it is not replaced: use a new folder.")
-    target.parent.mkdir(parents=True, exist_ok=True)
-    target.write_bytes(content if isinstance(content, bytes) else content.encode("utf-8"))
+    part = target.with_name(target.name + ".part")   # a stopped write never looks like a finished file
+    try:
+        target.parent.mkdir(parents=True, exist_ok=True)
+        part.write_bytes(content if isinstance(content, bytes) else content.encode("utf-8"))
+        part.replace(target)
+    except OSError as e:
+        raise Stop(f"cannot write '{target}': {e}") from e
 
 
 def read_json(folder, name):
@@ -122,7 +145,12 @@ def gh_get(path, binary=False):
         raise Stop("the GitHub command line tool 'gh' is missing") from e
     if r.returncode:
         raise Stop(f"GitHub did not answer '{path}': {r.stderr.decode(errors='replace').strip()}")
-    return r.stdout if binary else json.loads(r.stdout)
+    if binary:
+        return r.stdout
+    try:
+        return json.loads(r.stdout)
+    except ValueError as e:
+        raise Stop(f"the answer of GitHub to '{path}' is not JSON: {e}") from e
 
 
 def search_all():
@@ -239,70 +267,135 @@ def _safe_note(path):
             and not SKIP_FOLDERS & {p.lower() for p in parts[:-1]} and not EXAM_RE.search(path))
 
 
+class _Unpacked:
+    """The unpacked bytes of an archive, piece by piece. It stops when there are too many."""
+
+    def __init__(self, data):
+        self.file, self.left = gzip.GzipFile(fileobj=io.BytesIO(data)), MAX_UNPACKED
+
+    def read(self, size):
+        piece = self.file.read(size)
+        self.left -= len(piece)
+        if self.left < 0:
+            raise _too_large("MB of data", MAX_UNPACKED // 10**6)
+        return piece
+
+
+class _Member(tarfile.TarInfo):
+    """tarfile takes a broken header for the end of the archive. Then files would be missing without a word."""
+
+    @classmethod
+    def fromtarfile(cls, tar):
+        try:
+            return super().fromtarfile(tar)
+        except tarfile.EOFHeaderError:   # the regular end
+            raise
+        except tarfile.HeaderError as e:
+            raise Stop(f"an archive is damaged: {e}") from e
+
+
+def _too_large(what, limit):
+    return Stop(f"an archive is too large: more than {limit:,} {what}. Write its repository into exclude.txt, "
+                "see step 5 of the rule in README.md.")
+
+
 def note_files(data, commit):
     """Yield (path, text) of the Markdown files in an archive. Nothing is unpacked to the disk, so no path can escape."""
+    notes = 0
+    unpacked = _Unpacked(data)
     try:
-        with tarfile.open(fileobj=io.BytesIO(data), mode="r:gz") as tar:
+        with tarfile.open(fileobj=unpacked, mode="r|", tarinfo=_Member) as tar:
             if tar.pax_headers.get("comment") != commit:
                 raise Stop(f"an archive does not hold the commit {commit}")
-            for member in tar:
+            for count, member in enumerate(tar, 1):
+                if count > MAX_MEMBERS:
+                    raise _too_large("entries", MAX_MEMBERS)
                 path = member.name.partition("/")[2]   # without the top folder that GitHub adds
                 if member.isreg() and member.size <= MAX_FILE and _safe_note(path):
+                    notes += member.size
+                    if notes > MAX_NOTES:
+                        raise _too_large("MB of notes", MAX_NOTES // 10**6)
                     yield path, tar.extractfile(member).read().decode("utf-8", errors="replace")
-    except (tarfile.TarError, gzip.BadGzipFile, EOFError, OSError) as e:
+        while unpacked.read(1 << 16):   # only at its very end gzip compares the checksum
+            pass
+    except (tarfile.TarError, zlib.error, EOFError, OSError, ValueError, LookupError, ArithmeticError,
+            RecursionError) as e:
         raise Stop(f"an archive cannot be read: {e}") from e
 
 
 def cmd_fetch(a):
     print("1. fetch    save the archive of each fixed commit; nothing is unpacked or run")
-    for r in read_json(a.run, "repos.json")["chosen"]:
+    for i, r in enumerate(read_json(a.run, "repos.json")["chosen"], 1):
         name = archive_name(r["full_name"])
         if not re.fullmatch(r"[0-9a-f]{40}", r["commit"]):
             raise Stop("repos.json: a commit is not a full commit id")
         if not _inside(a.run, name).exists():
             data = gh_get(f"repos/{r['full_name']}/tarball/{r['commit']}", binary=True)
+            print(f"   entry {i} of repos.json, {r['topic']}: ", end="", flush=True)
             count = sum(1 for _ in note_files(data, r["commit"]))
             write(a.run, name, data)
-            print(f"   {r['topic']}: {count} Markdown files")
+            print(f"{count} Markdown files")
 
 
 # --- statements ------------------------------------------------------------------------------------------------------
 
-def _plain(text):
-    """A sentence roughly as a reader sees it, only to count words and look for a verb."""
-    text = re.sub(r"!\[[^\]]*\]\([^)]*\)|<[^>]+>", "", text)
-    return re.sub(r"[*_`]", "", re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", text)).strip()
+def _visible(text):
+    """Links as a reader sees them, and no pictures."""
+    return re.sub(rf"\[([^\[\]]*){TARGET}", r"\1", re.sub(rf"!\[[^\[\]]*{TARGET}", "", text))
+
+
+def _invisible(c):
+    """Control characters, marks such as variation selectors, and letters that look like a space."""
+    return not c.isprintable() or unicodedata.category(c)[0] == "M" or c in BLANK
+
+
+def _clean(text):
+    return " ".join("".join(" " if _invisible(c) else c for c in text).split())
+
+
+def _without_comments(markdown):
+    """The same lines without HTML comments. A comment without an end hides the rest, as on the page."""
+    parts, position = [], 0
+    while (begin := markdown.find("<!--", position)) >= 0:
+        end = markdown.find("-->", begin + 4)
+        if end < 0:
+            return "".join(parts) + markdown[position:begin]
+        parts += [markdown[position:begin], "\n" * markdown.count("\n", begin, end)]
+        position = end + 3
+    return "".join(parts) + markdown[position:]
 
 
 def _blocks(markdown):
     """Yield (heading, is list item, [(line number, text), ...]) for paragraphs and list items."""
-    markdown = re.sub(r"<!--.*?-->", lambda m: "\n" * m.group().count("\n"), markdown, flags=re.S)
-    lines = re.split(r"\r\n|\r|\n", markdown)
+    lines = re.split(r"\r\n|\r|\n", _without_comments(markdown))
     start = 0
     if lines[0].strip() == "---" and "---" in (x.strip() for x in lines[1:]):   # front matter
         start = [x.strip() for x in lines].index("---", 1) + 1
-    heading, fence, item, block = "", "", False, []
+    heading, fence, html, item, block = "", "", False, False, []
     for number, line in enumerate(lines[start:], start + 1):
         text = line.strip()
-        mark = re.match(r"(`{3,}|~{3,})", text)
+        mark = re.match(r"`{3,}(?=[^`]*$)|~{3,}", text)   # code between backticks in one line opens no block
         if fence:
             if mark and mark.group().startswith(fence) and not text.strip(fence[0]):
                 fence = ""
             continue
+        html = bool(text) and (html or text[0] == "<")   # HTML goes on up to the next empty line
         if block and re.fullmatch(r"=+|-+", text):   # the line under a heading
             heading, block = " ".join(t for _, t in block), []
             continue
-        head = re.match(r"#{1,6}\s+(.*?)[\s#]*$", text)
+        head = re.match(r"#{1,6}\s+", text)
         bullet = re.match(r"(?:[*+-]|\d+[.)])\s+(?:\[[ xX]\]\s+)?", text)
         code = not block and not bullet and re.match(r" {4}|\t", line)
-        if block and (head or mark or bullet or not text or text[0] in "|><"):
+        if block and (head or mark or bullet or html or not text or text[0] in "|>"):
             yield heading, item, block
             block = []
+        if html:
+            continue
         if mark:
             fence = mark.group()
         elif head:
-            heading = head.group(1)
-        elif text and not code and text[0] not in "|><":
+            heading = text[head.end():].rstrip("# \t")
+        elif text and not code and text[0] not in "|>":
             if not block:
                 item = bool(bullet)
             block.append((number, text[bullet.end():] if bullet else text))
@@ -310,28 +403,42 @@ def _blocks(markdown):
         yield heading, item, block
 
 
+def is_statement(text, item):
+    """Does a sentence count? The conditions have the order of the list in README.md."""
+    plain = re.sub(r"[*_`]", "", text).strip()
+    words = sum(any(c.isalnum() for c in w) for w in plain.split())
+    return bool(
+        MIN_WORDS <= words <= MAX_WORDS and len(text) <= MAX_CHARS
+        and all(c.isascii() for c in plain if c.isalpha()) and "://" not in plain
+        and not any(map(_invisible, text)) and not HIDDEN_RE.search(text) and " | " not in plain
+        and CLAIM_RE.search(plain)
+        and (re.search(r"[.!][\"')\]]*$", plain) or item and plain[-1:] not in "?:")
+        and not NO_FACT_RE.search(plain))
+
+
 def statements(markdown):
-    """Yield {line, text, heading, context} for every statement. README.md says what counts as one."""
+    """Yield {line, text, source, heading, context} for every statement. README.md says what counts as one.
+
+    ``source`` is the sentence with its markup, for the author of the notes. Checkers only get the visible text."""
     for heading, item, block in _blocks(markdown):
-        whole, starts = "", []
-        for number, text in block:
-            starts.append((len(whole), number))
+        whole, offsets = "", []
+        for _, text in block:
+            offsets.append(len(whole))
             whole += text + " "
-        cuts = [0] + [m.end() for m in SENTENCE_RE.finditer(whole) if not SHORT_RE.search(whole[:m.end()])] + [len(whole)]
+        heading, context = _visible(heading), _visible(whole)
+        if HIDDEN_RE.search(context):
+            continue
+        heading = "" if HIDDEN_RE.search(heading) else _clean(_clean(heading)[:MAX_HEADING])
+        context = _clean(_clean(context)[:MAX_CONTEXT])
+        # SHORT_RE gets only the end of the sentence: the whole text each time takes too long in a large block.
+        cuts = [0] + [m.end() for m in SENTENCE_RE.finditer(whole)
+                      if not SHORT_RE.search(whole[max(0, m.start() - 8):m.end()])] + [len(whole)]
         for begin, end in zip(cuts, cuts[1:]):
-            text = whole[begin:end].strip()
-            plain = _plain(text)
-            words = sum(any(c.isalnum() for c in w) for w in plain.split())
-            complete = re.search(r"[.!][\"')\]]*$", plain) or item and plain[-1:] not in "?:"
-            if (complete and MIN_WORDS <= words <= MAX_WORDS and CLAIM_RE.search(plain) and not NO_FACT_RE.search(plain)
-                    and "://" not in plain and " | " not in plain and text.isprintable()
-                    and all(c.isascii() for c in plain if c.isalpha())):
-                yield {"line": max(n for offset, n in starts if offset <= begin), "text": text,
-                       "heading": _clean(heading), "context": _clean(whole)[:1500]}
-
-
-def _clean(text):
-    return " ".join("".join(c if c.isprintable() else " " for c in text).split())
+            source = whole[begin:end].strip()
+            text = " ".join(_visible(source).split())
+            if is_statement(text, item):
+                yield {"line": block[bisect.bisect_right(offsets, begin) - 1][0], "text": text, "source": source,
+                       "heading": heading, "context": context}
 
 
 def cmd_draw(a):
@@ -342,15 +449,16 @@ def cmd_draw(a):
         if not f.exists():
             raise Stop("an archive is missing: run 'fetch' first")
         unique = {}
-        for path, text in sorted(note_files(f.read_bytes(), r["commit"])):
+        for path, text in note_files(f.read_bytes(), r["commit"]):
             for s in statements(text):
-                unique.setdefault(s["text"], {"topic": r["topic"], "repo": r["full_name"], "commit": r["commit"],
-                                              "file": path, **s})
+                if s["text"] not in unique or path < unique[s["text"]]["file"]:   # the first file by name counts
+                    unique[s["text"]] = {"topic": r["topic"], "repo": r["full_name"], "commit": r["commit"],
+                                         "file": path, **s}
         print(f"   {r['topic']}: {len(unique)} statements")
         per_repo.append(sorted(unique.values(), key=lambda s: rank(a.seed, s["repo"], s["commit"], s["file"], s["text"])))
     print(f"2. draw     take {a.count}, one repository after the other, so that no large one dominates")
     per_repo.sort(key=lambda found: rank(a.seed, found[0]["repo"]) if found else "")
-    turns = [found[i] for i in range(max(map(len, per_repo), default=0)) for found in per_repo if i < len(found)]
+    turns = [s for row in itertools.zip_longest(*per_repo) for s in row if s]
     if len(turns) < a.count:
         raise Stop(f"only {len(turns)} statements found, {a.count} wanted")
     drawn = [{"id": f"s{i:03d}", **s} for i, s in enumerate(turns[:a.count], 1)]
@@ -376,7 +484,7 @@ def proof_errors(e, folder):
         official = False
     if not official:
         errors.append(f"url must start with https://{TOPICS[e['topic']]['host']}/")
-    docs = (pathlib.Path(folder) / "docs").resolve()
+    docs = pathlib.Path(folder).resolve() / "docs"   # not resolved itself: a link to another folder must not pass
     doc = (docs / _clean(e["doc"])).resolve()
     if not e["doc"].strip() or not doc.is_relative_to(docs) or not doc.is_file():
         return errors + [f"doc '{e['doc']}' is not a file in docs/"]
@@ -424,28 +532,66 @@ def needs_fix(entry):
     return entry["verdict"] in ("outdated", "wrong")
 
 
-def cmd_sheets(a):
-    run, second = outside_git(a.run), outside_git(a.second)
-    if run.is_relative_to(second) or second.is_relative_to(run):
-        raise Stop("--second must be a folder apart from the run folder: the second checker must not see the first one's work")
-    drawn = read_json(run, "statements.json")
-    print("1. known    prove the statements that are known to be right (known/known.json)")
+def can_be_drawn(e):
+    """Would the tool find exactly this statement in a note? Else a checker could see that it is a control."""
+    head = f"# {e['heading']}\n\n" if e["heading"] else ""
+    return any(all(s[f] == e[f] for f in ("text", "heading", "context"))
+               for bullet in ("", "- ") for s in statements(head + bullet + e["context"]))
+
+
+def read_known(run):
+    """The control statements, each with its expected verdict. Stop when one has no proof or looks different."""
     known = read_json(run, "known/known.json")
-    if problem := _shape_error(known, (*GIVEN, "quote", "doc", "url")):
+    if problem := _shape_error(known, (*GIVEN, "quote", "doc", "url", "expected")):
         raise Stop(f"known.json {problem}")
-    errors = [f"entry {i}: {x}" for i, e in enumerate(known, 1) for x in proof_errors(e, run / "known")]
-    errors += [f"entry {i}: {f} is empty" for i, e in enumerate(known, 1) for f in GIVEN if not e[f].strip() and f != "heading"]
+    errors = [f"no entry has the expected verdict '{x}'" for x in EXPECTED if x not in {e["expected"] for e in known}]
+    for i, e in enumerate(known, 1):
+        found = proof_errors(e, run / "known")
+        if e["expected"] not in EXPECTED:
+            found.append(f"expected must be one of {', '.join(EXPECTED)}")
+        if not can_be_drawn(e):
+            found.append("could not be drawn from a note. 'text' must be a sentence of 'context', without links, and "
+                         "follow the rule in README.md, 'What counts as a statement'")
+        errors += [f"entry {i}: {x}" for x in found]
     if errors:
         raise Stop("known.json:\n  " + "\n  ".join(errors))
+    return known
+
+
+def instructions():
+    """The same text for both checkers, from README.md. It must not say that there are control statements."""
+    readme = pathlib.Path(__file__).with_name("README.md").read_text(encoding="utf-8")
+    return "# How to fill in a sheet" + readme.split("\n## How to fill in a sheet")[1].split("\n## ")[0]
+
+
+def cmd_sheets(a):
+    if a.run.is_relative_to(a.second) or a.second.is_relative_to(a.run):
+        raise Stop("--second must be a folder apart from the run folder: the second checker must not see the first "
+                   "one's work")
+    drawn = read_json(a.run, "statements.json")
+    print("1. known    prove the statements with a known verdict (known/known.json)")
+    known = read_known(a.run)
     print("2. sheets   one for each checker; the second one is mixed and has its own numbers")
     blank = dict.fromkeys(ANSWER, "")
     mixed = sorted([(s["id"], s) for s in drawn["statements"]] + [(f"k{i:03d}", e) for i, e in enumerate(known, 1)],
                    key=lambda x: rank(drawn["seed"], "second", x[1]["text"], x[0]))
     key = {f"q{i:03d}": original for i, (original, _) in enumerate(mixed, 1)}
-    write(run, "first/sheet.json", dump([{"id": s["id"], **{f: s[f] for f in GIVEN}, **blank} for s in drawn["statements"]]))
-    write(second, "sheet.json", dump([{"id": q, **{f: s[f] for f in GIVEN}, **blank}
-                                      for q, (_, s) in zip(key, mixed)]))
-    write(run, "second-key.json", dump(key))
+    written = []
+    try:
+        for folder, name, content in (
+                (a.run, "first/sheet.json",
+                 dump([{"id": s["id"], **{f: s[f] for f in GIVEN}, **blank} for s in drawn["statements"]])),
+                (a.run, "first/instructions.md", instructions()),
+                (a.second, "sheet.json", dump([{"id": q, **{f: s[f] for f in GIVEN}, **blank}
+                                               for q, (_, s) in zip(key, mixed)])),
+                (a.second, "instructions.md", instructions()),
+                (a.run, "second-key.json", dump(key))):
+            write(folder, name, content)
+            written.append(_inside(folder, name))
+    except BaseException:
+        for f in written:   # only files of this call, so that the command can run again
+            f.unlink()
+        raise
 
 
 def cmd_check(a):
@@ -466,7 +612,7 @@ def wilson(hits, n):
 
 
 def judged(run, second):
-    """([(statement, first, second)], [(known-right entry, second)]). Stop when a sheet is not the one we wrote."""
+    """([(statement, first, second)], [(known entry, second)]). Stop when a sheet is not the one we wrote."""
     drawn = {s["id"]: s for s in read_json(run, "statements.json")["statements"]}
     known = {f"k{i:03d}": e for i, e in enumerate(read_json(run, "known/known.json"), 1)}
     key = read_json(run, "second-key.json")
@@ -485,15 +631,17 @@ def judged(run, second):
 def numbers(items, known):
     def group(e):
         return "fix" if needs_fix(e) else e["verdict"]
+    right, outdated = ([group(s) for e, s in known if e["expected"] == x] for x in EXPECTED)
     return {"statements": len(items),
             "clear": sum("unclear" not in (f["verdict"], s["verdict"]) for _, f, s in items),
             "first": sum(needs_fix(f) for _, f, _ in items),
             "confirmed": sum(needs_fix(f) and needs_fix(s) for _, f, s in items),
             "second_only": sum(needs_fix(s) and not needs_fix(f) for _, f, s in items),
             "same": sum(group(f) == group(s) for _, f, s in items),
-            "known": len(known), "known_right": sum(s["verdict"] == "right" for _, s in known),
-            "known_fix": sum(needs_fix(s) for _, s in known),
-            "known_unclear": sum(s["verdict"] == "unclear" for _, s in known)}
+            "right": len(right), "right_kept": right.count("right"), "right_unclear": right.count("unclear"),
+            "false_alarms": right.count("fix"),
+            "outdated": len(outdated), "outdated_found": outdated.count("fix"),
+            "outdated_unclear": outdated.count("unclear")}
 
 
 def share(hits, n):
@@ -504,24 +652,22 @@ def share(hits, n):
 
 
 def report_text(n, repos, by_hand, seed):
-    goal = ("There are no corrections, so the goal of 95 % cannot be judged." if not n["first"] else
-            f"The goal of at least 95 % confirmed corrections is {'' if n['confirmed'] >= 0.95 * n['first'] else 'not '}"
-            "reached (the share itself, not its interval).")
     return f"""# Check of public study notes
 
 Statements from {repos} public repositories were compared with the official docs. The repositories were chosen by a
 fixed rule ({by_hand} left out by hand), the statements were drawn at random (seed {seed}). Two checkers judged every
-statement; the second one did not see the first verdicts.
+statement. The second one had the instruction to work without the first verdicts; the tool did not check this.
 
 - Statements: {n['statements']}. Both checkers gave a clear verdict for {n['clear']}.
 - Confirmed corrections (both checkers say outdated or wrong): {share(n['confirmed'], n['statements'])} of all statements.
 - Only the statements with two clear verdicts: {share(n['confirmed'], n['clear'])}.
 - Corrections of the first checker that the second one confirmed: {share(n['confirmed'], n['first'])}.
-  {goal}
 - Only the second checker wanted a correction: {n['second_only']}. These do not count as confirmed.
 - Same verdict from both checkers (outdated and wrong count as the same): {share(n['same'], n['statements'])}.
-- Statements known to be right, mixed in for the second checker: {n['known']}. Judged right: {n['known_right']},
-  unclear: {n['known_unclear']}, false alarm: {share(n['known_fix'], n['known'])}.
+- Statements known to be right, mixed in for the second checker: {n['right']}. Judged right: {n['right_kept']},
+  unclear: {n['right_unclear']}, false alarms: {share(n['false_alarms'], n['right'])}.
+- Statements known to be outdated, mixed in for the second checker: {n['outdated']}. Unclear: {n['outdated_unclear']},
+  found: {share(n['outdated_found'], n['outdated'])}.
 
 ## Limits
 
@@ -541,41 +687,51 @@ def code(text):
 
 def project_list(rows):
     out = ["# Suggested corrections\n"]
-    for s, first, _ in rows:
-        out.append(f"## {_clean(s['file']).replace('`', '')}, line {s['line']}\n\nOld text:\n\n{code(s['text'])}\nNew text:\n\n"
-                   f"{code(first['new_text'])}\nQuote from the official docs:\n\n{code(first['quote'])}\nLink:\n\n{code(first['url'])}")
+    for i, (s, first, _) in enumerate(rows, 1):
+        out.append(f"## Correction {i}\n")
+        for title, value in (("File", f"{s['file']}, line {s['line']}"), ("Old text", s["source"]),
+                             ("New text", first["new_text"]), ("Quote from the official docs", first["quote"]),
+                             ("Link", first["url"])):
+            out.append(f"{title}:\n\n{code(value)}")
     return "\n".join(out)
 
 
 def owner_review(rows, known):
-    out = ["# For the owner: both checkers side by side\n", "Private: names repositories. Do the two new texts say the same, "
-           "and does each quote support it?\n"]
+    out = ["# For the owner: both checkers side by side\n",
+           "Private: names repositories. Do the two new texts say the same, and does each quote support it?\n"
+           "The answers are only for you: no command reads them or sends anything.\n"]
     for s, first, second in rows:
-        out.append(f"## {s['id']}: {s['repo']}, {_clean(s['file'])}, line {s['line']} (commit {s['commit'][:7]})\n\nOld text:\n\n{code(s['text'])}")
+        place = f"{s['repo']}, {s['file']}, line {s['line']}, commit {s['commit'][:7]}"
+        out.append(f"## {s['id']}\n\n{code(place)}\nOld text:\n\n{code(s['source'])}")
         for who, e in (("First", first), ("Second", second)):
-            out.append(f"{who} checker ({e['verdict']}):\n\n" + "\n".join(code(e[f]) for f in ("new_text", "quote", "url", "reason")))
-    out.append("# Known to be right, but the second checker disagrees\n")
-    out += [f"{s['verdict']}:\n\n{code(e['text'])}\n{code(s['reason'])}" for e, s in known if s["verdict"] != "right"] or ["None.\n"]
+            out.append(f"{who} checker ({e['verdict']}):\n\n"
+                       + "\n".join(code(e[f]) for f in ("new_text", "quote", "url", "reason")))
+        out.append("Use this correction (yes / no):\n")
+    out.append("# Control statements that the second checker judged differently\n")
+    missed = [(e, s) for e, s in known
+              if (not needs_fix(s) if e["expected"] == "outdated" else s["verdict"] != "right")]
+    out += [f"Known to be {e['expected']}, judged {s['verdict']}:\n\n{code(e['text'])}\n{code(s['reason'])}"
+            for e, s in missed] or ["None.\n"]
     return "\n".join(out)
 
 
 def cmd_report(a):
-    run = outside_git(a.run)
+    for name in ("report.md", "owner-review.md", "lists"):
+        if _inside(a.run, name).exists():
+            raise Stop(f"'{name}' exists and may hold your notes. Move report.md, owner-review.md and lists/ to "
+                       "another folder outside of every repository, then run 'report' again.")
     print("1. check    both sheets again: complete, unchanged statements, proven quotes")
-    items, known = judged(run, outside_git(a.second))
-    repos = read_json(run, "repos.json")
+    items, known = judged(a.run, a.second)
+    left_out = read_json(a.run, "repos.json")["left_out"]
     n = numbers(items, known)
     print("2. write    report.md (no names), owner-review.md and lists/ (private, one file per project)")
     rows = [x for x in items if needs_fix(x[1]) and needs_fix(x[2])]
-    write(run, "report.md", report_text(n, len({s["repo"] for s, _, _ in items}),
-                                        sum(x["reason"].startswith("by hand") for x in repos["left_out"]),
-                                        read_json(run, "statements.json")["seed"]), replace=True)
-    write(run, "owner-review.md", owner_review(rows, known), replace=True)
-    _inside(run, "lists").mkdir(exist_ok=True)
-    for old in _inside(run, "lists").glob("*.md"):   # a correction that is no longer confirmed must not stay here
-        old.unlink()
+    write(a.run, "report.md", report_text(n, len({s["repo"] for s, _, _ in items}),
+                                          sum(x["reason"].startswith("by hand") for x in left_out),
+                                          read_json(a.run, "statements.json")["seed"]))
+    write(a.run, "owner-review.md", owner_review(rows, known))
     for repo in sorted({s["repo"] for s, _, _ in rows}):
-        write(run, f"lists/{repo.replace('/', '__')}.md", project_list([x for x in rows if x[0]["repo"] == repo]))
+        write(a.run, f"lists/{repo.replace('/', '__')}.md", project_list([x for x in rows if x[0]["repo"] == repo]))
     print(f"   {n['statements']} statements, {n['confirmed']} confirmed corrections. Nothing was sent.")
 
 
@@ -598,7 +754,9 @@ def main(argv=None):
             c.add_argument("--second", required=True, help="folder of the second checker, apart from the run folder")
     a = p.parse_args(argv)
     try:
-        outside_git(a.run)
+        a.run = outside_git(a.run)
+        if "second" in a:
+            a.second = outside_git(a.second)
         a.func(a)
     except Stop as e:
         print(f"ERROR: {e}", file=sys.stderr)
