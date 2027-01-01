@@ -8,9 +8,10 @@ with) and a ``sources.json`` next to it that describes every quoted file:
                              "revision": "kubernetes/website@03dcb4c7f68c"}}
 
 A card then needs ``quote``: one passage, or several from the same source joined by `` […] `` in the order of
-the source. Only white space may differ from the source. Each passage starts and ends at the border of a
+the source. Only white space may differ from the source; the page breaks the lines where the source does, so two list items never look
+like one sentence. Each passage starts and ends at the border of a
 sentence, a line, a list item or a table cell, so that a cut cannot turn its meaning around. The check finds
-wrong words; whether the quote supports the answer stays a question for a reader.
+wrong words, not weak evidence: whether the quote supports the answer stays a question for a reader.
 """
 import json
 import pathlib
@@ -25,6 +26,8 @@ META = ("title", "url", "license", "license_url", "attribution", "revision")
 LICENSES = ("CC BY 4.0", "Apache-2.0", "MIT",
             "US government work, public domain (17 U.S.C. § 105)", "Amtliches Werk, gemeinfrei (§ 5 Abs. 1 UrhG)")
 MIN_PART, MAX_QUOTE, MAX_SAME_QUOTE, MAX_PARTS = 12, 700, 3, 3
+MIN_WORDS = 4   # a shorter quote is found almost anywhere; allowed only when it is a whole line (Art. 31 GG) or table cell of the source
+HTTPS_RE = re.compile(r"https://(?:(?![<>\"'])[!-~])+")
 # a token that may precede a passage inside its line: bullet, number, letter in brackets, heading mark, table bar
 LEAD_RE = re.compile(r"^(?:[-•▪ο|]|#{1,6}|\(?[0-9]{1,3}[a-z]?[.)]|\(?[a-z]{1,4}[.)]|\([0-9ivxA-Z]{1,5}\))$")
 END_RE = re.compile(r"[.!?][\"'”’»“)\]]*$")
@@ -120,7 +123,20 @@ def check_quote(quote, text):
         if why:
             return f"quote passage '{p[:80]}' {why}" + (f" after the passage before it" if pos else "")
         pos = i + len(p.split())
+        if len(quote.split()) < MIN_WORDS and not (
+                (ws[i][1] or ws[i - 1][0] == "|") and (ws[pos - 1][2] or ws[pos][0] == "|")):
+            return f"quote must have at least {MIN_WORDS} words, unless it is a whole line or table cell of the source"
     return None
+
+
+def shown(quote, text):
+    """The checked quote with the line breaks of its source, as the page shows it."""
+    ws, pos, out = words(text), 0, []
+    for p in parts(quote):
+        i, _ = find(ws, p, pos)
+        pos = i + len(p.split())
+        out.append(ws[i][0] + "".join(("\n" if first else " ") + w for w, first, _ in ws[i + 1:pos]))
+    return f" {GAP} ".join(out)
 
 
 def load_manifest(exam_dir):
@@ -143,8 +159,8 @@ def load_manifest(exam_dir):
             if not isinstance(s.get(k), str) or not s[k].strip():
                 errors.append(f"sources.json {path}: {k} missing")
         for k in ("url", "license_url"):
-            if isinstance(s.get(k), str) and not s[k].startswith("https://"):
-                errors.append(f"sources.json {path}: {k} must start with https://")
+            if isinstance(s.get(k), str) and not HTTPS_RE.fullmatch(s[k]):
+                errors.append(f"sources.json {path}: {k} must start with https:// and hold no space, quote mark or bracket < >")
         if s.get("license") not in LICENSES:
             errors.append(f"sources.json {path}: license '{s.get('license')}' is not on the list of checked licences {LICENSES}")
     return m, errors
@@ -153,7 +169,8 @@ def load_manifest(exam_dir):
 def check(cards, exam, exam_dir):
     """All quote errors of an exam with exam.quotes."""
     if exam.get("quotes") not in MODES:
-        return [f"exam.quotes: must be one of {', '.join(MODES)} or absent"]
+        hint = " (the object with label and licence was replaced: describe each quoted file in sources.json)" if isinstance(exam.get("quotes"), dict) else ""
+        return [f"exam.quotes: must be one of {', '.join(MODES)} or absent{hint}"]
     manifest, errors = load_manifest(exam_dir)
     if not isinstance(exam.get("notice"), str) or not exam["notice"].strip():
         errors.append("exam.notice: missing (say that the page is unofficial and with whom it is not affiliated)")
@@ -171,12 +188,19 @@ def check(cards, exam, exam_dir):
         if not src.startswith("source:"):
             errors.append(f"{label}: src must be source:<path> with exam.quotes")
             continue
+        if "quote_url" in c:
+            errors.append(f"{label}: quote_url is not used, the link comes from sources.json")
         if path not in manifest:
             errors.append(f"{label}: source '{path}' is not described in sources.json")
         if path not in texts:
-            f = pathlib.Path(exam_dir) / "sources" / path
-            texts[path] = f.read_text(encoding="utf-8") if f.is_file() else None
-        if texts[path] is not None:   # a missing file is reported by validate.resolve_src
+            root = (pathlib.Path(exam_dir) / "sources").resolve()
+            f, texts[path] = (root / path).resolve(), None
+            if f.is_relative_to(root) and f.is_file():   # anything else is reported by validate.resolve_src
+                try:
+                    texts[path] = f.read_text(encoding="utf-8")
+                except (UnicodeDecodeError, OSError) as e:
+                    errors.append(f"{label}: quote cannot be checked, '{path}' cannot be read as UTF-8 text ({type(e).__name__})")
+        if texts[path] is not None:
             msg = check_quote(c.get("quote"), texts[path])
             if msg:
                 errors.append(f"{label}: {msg} [{path}]")

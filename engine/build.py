@@ -41,7 +41,7 @@ ORIGIN_HOOKS = {
 }
 ORIGIN_UI_PREFIX = "origin_"   # UI strings only the origin snippet uses; left out of pages without origins
 QUOTE_UI_PREFIX = "quote_"     # UI strings only the quotes snippet uses; left out of pages without quotes
-QUOTE_HOOK = "${examkitQuotes.html(c)}"   # in solutionHTML; empty without exam.quotes
+QUOTE_HOOK = "${examkitQuotes.html(c, guessLang(c.quote))}"   # in solutionHTML; empty without exam.quotes
 TOUR_UI_PREFIX = "tour_"       # UI strings only the tour snippet uses; left out of pages without a tour
 TOUR_TABS = ("cards", "coverage", "notes", "plan")
 TOUR_STEP_KEYS = {"selector", "tab", "before", "title", "text", "needs_claude"}
@@ -295,7 +295,7 @@ def main():
         except ValueError:
             say("   note: previous build.json unreadable, id check skipped")
 
-    say(f"2. validate           {len(cards)} cards: fields, decks, priorities, languages, resolvable src, source tiers; ids against card-ids.json, the previous build and retired.json")
+    say(f"2. validate           {len(cards)} cards: fields, decks, priorities, languages, resolvable src, source tiers, quotes; ids against card-ids.json, the previous build and retired.json")
     errors = exam_errors + v.validate(cards, exam, coverage, notes_dir, sources_dir) + check_retired(ex, cards, previous)
     quoted = "quotes" in exam
     if quoted:
@@ -357,6 +357,7 @@ def main():
         for c in cards:
             lic = page_exam["sources"][c["src"].removeprefix("source:")]["license"]
             by_license[lic] = by_license.get(lic, 0) + 1
+            c["quote"] = quotes_mod.shown(c["quote"], (sources_dir / c["src"].removeprefix("source:")).read_text(encoding="utf-8"))
         manifest["quotes"], manifest["quoted_sources"], manifest["by_license"] = len(cards), len(page_exam["sources"]), by_license
     say("4. render             embed config, UI strings, cards, plan, coverage, notes and manifest into template"
         + ("; MathJax loader for formulas (exam.math)" if math_block(exam) else "")

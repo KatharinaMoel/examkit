@@ -270,6 +270,8 @@ def validate(cards, exam, coverage, notes_dir, sources_dir) -> list[str]:
                 for cv in c["covers"]:
                     if cv not in cov_ids:
                         errors.append(f"{label}: covers '{cv}' is not an id in coverage.json")
+        if "quote" in c and "quotes" not in exam:
+            errors.append(f"{label}: quote needs exam.quotes in exam.json (else nothing checks it and the page does not show it)")
         if "src" in c:
             if not isinstance(c["src"], str):
                 errors.append(f"{label}: src '{c['src']}' must be guide:<id>, note:<slug>#<heading> or source:<path>")

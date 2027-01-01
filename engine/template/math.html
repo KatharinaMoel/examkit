@@ -1,7 +1,7 @@
 <style>
 /* A formula does not wrap. Its text block scrolls sideways, so nothing is cut off and the page keeps its width;
    .wide (set after typesetting) shades the right edge as a hint, because phones hide the scrollbar */
-.q,.pq,.solution .a,.solution .ctx>div,.solution .memo>div,.solution .unsure,.hsol summary,.notebody{overflow-x:auto;overflow-y:hidden}
+.q,.pq,.solution .a,.solution .ctx>div,.solution .memo>div,.solution .unsure,.solution .quote blockquote,.hsol summary,.notebody{overflow-x:auto;overflow-y:hidden}
 .wide:not(.end){box-shadow:inset -14px 0 12px -12px var(--edge)}
 </style>
 <script>
@@ -31,7 +31,7 @@ window.MathJax = {
     chain = chain.then(() => MathJax.typesetPromise(todo)).catch(() => {})
       .then(() => { todo.forEach(mark); document.documentElement.dataset.mathjax = 'done'; });
   }
-  const BLOCKS = '.q,.pq,.solution .a,.solution .ctx>div,.solution .memo>div,.solution .unsure,.notebody';
+  const BLOCKS = '.q,.pq,.solution .a,.solution .ctx>div,.solution .memo>div,.solution .unsure,.solution .quote blockquote,.notebody';
   function mark(root){
     for(const el of root.querySelectorAll(BLOCKS)){
       const wide = el.scrollWidth > el.clientWidth + 1;

@@ -2,7 +2,7 @@
 <style>
 /* Verbatim quote (exam.json "quotes"): the proof under every solution, with link, licence and author */
 .quote{margin:2px 0 0;border-top:1px solid var(--rule);padding-top:8px;display:flex;flex-direction:column;gap:4px}
-.quote blockquote{margin:0;padding:6px 12px;border-left:3px solid var(--accent);background:var(--accent-soft);border-radius:4px;font-size:15.5px;line-height:1.5;overflow-wrap:anywhere}
+.quote blockquote{margin:0;padding:6px 12px;border-left:3px solid var(--accent);background:var(--accent-soft);border-radius:4px;font-size:15.5px;line-height:1.5;overflow-wrap:anywhere;white-space:pre-line}
 .quote figcaption{font-size:13px;line-height:1.5;color:var(--muted);overflow-wrap:anywhere}
 .quote a{color:var(--accent)}
 .solution .src{display:none}
@@ -25,17 +25,17 @@ window.examkitQuotes = (function(){
   document.querySelector('.top').after(n);
   // Snapshot marks (heading, bullet, table bar) are not on the source page, so neither the reader nor the link needs them
   const bare = p => p.trim().replace(/^(?:#{1,6}|[-•▪ο|])\s+/, '').replace(/\s+\|$/, '');
-  const plain = q => q.split(' […] ').map(bare).join(' […] ');
+  const plain = q => q.split(' […] ').map(p => p.split('\n').map(bare).join('\n')).join(' […] ');
   // Link to the sentence itself where the source is a web page (text fragment); browsers without support open the page
   function deep(url, quote){
     if(/\.pdf(#|$)/.test(url)) return url;
-    const ps = quote.split('[…]'), w = bare(ps.find(p => !/^\s*#/.test(p) && !p.includes('|')) || ps[0]).split(/\s+/), enc = s => encodeURIComponent(s).replace(/-/g, '%2D');
+    const ps = quote.split('[…]'), w = bare(ps.find(p => !/^\s*#/.test(p) && !p.includes('|')) || ps[0]).split('\n').map(bare).join(' ').split(/\s+/), enc = s => encodeURIComponent(s).replace(/-/g, '%2D');
     const frag = w.length>8 ? enc(w.slice(0,4).join(' ')) + ',' + enc(w.slice(-4).join(' ')) : enc(w.join(' '));
     return url + (url.includes('#') ? '' : '#') + ':~:text=' + frag;
   }
-  return { html(c){
+  return { html(c, lang){
     const s = (CONFIG.sources||{})[String(c.src).replace(/^source:/, '')]; if(!s || !c.quote) return '';
-    return `<figure class="quote"><span class="lbl">${T('quote_label')}</span><blockquote cite="${esc(s.url)}">${esc(plain(c.quote))}</blockquote>`
+    return `<figure class="quote"><span class="lbl">${T('quote_label')}</span><blockquote lang="${esc(lang)}" cite="${esc(s.url)}">${esc(plain(c.quote))}</blockquote>`
       + `<figcaption><a href="${esc(deep(s.url, c.quote))}" target="_blank" rel="noopener">${esc(s.title)}</a><br>${esc(s.attribution)} · `
       + `<a href="${esc(s.license_url)}" target="_blank" rel="noopener">${esc(s.license)}</a> · ${esc(s.revision)}</figcaption></figure>`;
   }};

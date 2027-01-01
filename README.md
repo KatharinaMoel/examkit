@@ -10,7 +10,8 @@ certification prep (AWS), shared in case it is useful.
   sources live in `exams/<id>/`, which never enters this repository.
 - **Every card is sourced**: `build.py` refuses a card whose `src` does not
   resolve to a guide item, a note heading or a source file; source folders
-  can carry trust tiers (see Source tiers below).
+  can carry trust tiers (see Source tiers below), and a card can quote the
+  sentence behind its answer (see Quotes and public trainers below).
 - **Model knowledge is visible**: cards that rest on an LLM's memory are
   marked as such, on the card and in the build summary.
 - **Explain-then-run**: the build prints each step with a one-line explanation.
@@ -86,7 +87,7 @@ error). Without the key the page is built exactly as before.
   (`https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js`) and no stylesheet, so the
   page still loads scripts only from cdnjs and stylesheets only from Google Fonts. TeX extensions that
   MathJax autoloads come from the same cdnjs folder. Offline, the TeX source stays visible.
-- Where: card front and back (question, answer, context, conflict, source), the AI verdict, the history,
+- Where: card front and back (question, answer, quote, context, conflict, source), the AI verdict, the history,
   the Notes tab (navigation and text), the Coverage tab and the Plan tab. A changed region is typeset
   again after every re-render; a hidden tab is typeset when it is shown (`engine/template/math.html`).
 - Notes: before Markdown runs, every formula outside code is swapped for a placeholder and put back
@@ -209,6 +210,7 @@ Math (2026-10-23): optional MathJax formulas (`exam.json` `math`), protected in 
 Origins (2026-10-23): optional card origin (`exam.json` `origins`, card `origin`/`origin_detail`): badge, filter, counts.
 Demo tour (2026-12-01): public demo `demo/` ("Cloud Basics (Demo)", 21 cards, 3 notes, plan with print-pack download)
 and an optional guided tour (`exam.json` `tour`).
+Quotes (2027-01-01): optional word-for-word quotes (`exam.json` `"quotes": "required"`, card `quote`, `sources.json`), checked against the source file.
 Contrast and colour scheme (2026-12-01): `--edge` token for controls (WCAG 3:1), darker dark ground, switch Auto/Light/Dark,
 tour pop-up with accent border and arrow.
 Cards tab header (2026-12-01): one row with filter button, listen mode and "⋯"; filter and More sheets (`<dialog>`),
