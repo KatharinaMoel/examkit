@@ -40,6 +40,38 @@ the workflow files for known weaknesses (zizmor). Actions are pinned to a commit
 
 `example/` is the small fixture the tests build; it is not published.
 
+## Make a trainer from a table
+
+A page in `builder/` makes a trainer from a pasted table, without Python or a terminal for the person who uses it.
+The unchanged engine runs in the browser with [Pyodide](https://pyodide.org/). This is a first version: it is not
+published anywhere, and you start it on your own computer.
+
+1. Put the page together. The first run downloads Pyodide 314.0.8 (6.8 MB) and compares its checksum:
+
+       python3 builder/make.py
+
+2. Start a local web server:
+
+       python3 -m http.server 8011 --bind 127.0.0.1 --directory builder/build/site
+
+3. Open <http://127.0.0.1:8011/>, press "Use the sample table", then "Make my trainer".
+
+Verify: the page shows "Your trainer is ready" with the buttons "Open the trainer here" and "Download as a file".
+
+- **Table:** copy the cells from a spreadsheet, so that tabs separate them. The columns are question, answer, source
+  link and quote, in this order or with column names in the first row. Only question and answer are mandatory.
+- **Problems** name their row, and such a row is left out: an empty question or answer, a formula, a second row with
+  the same question but another answer, too few or too many cells. Row 1 is the first row of the pasted text.
+- **Proof:** the source of every card is the pasted table itself (`source:pasted-table.tsv`). That says where the card
+  comes from, not that it is true. So each card shows "Quote, not checked", "Link, not checked" or "No proof", and the
+  page and the trainer count them. Nobody opens the link or compares the quote. The link is shown as text.
+- **Progress** hangs on the name of the trainer and the text of each question. With the same name, a corrected table
+  keeps the progress of every question that did not change; new rows and another order do not matter. A changed
+  question starts as a new card. Another name starts from zero. Do not use one name for two tables.
+- **Files:** everything that the page loads is in `builder/build/site/`. The table is not sent anywhere. The finished
+  trainer loads its fonts from Google Fonts, like every page that the engine builds.
+- **Browsers:** tried in desktop Chrome 159 and Firefox 162. Nobody has tried Safari or a phone yet.
+
 ## Source tiers
 
 `exam.json` may map each first-level folder of `sources/` to a trust tier:
@@ -224,3 +256,4 @@ tour pop-up with accent border and arrow.
 Cards tab header (2026-12-01): one row with filter button, listen mode and "⋯"; filter and More sheets (`<dialog>`),
 boxes fold into a bar after the first grade, icon-only colour scheme switch. Quick filters (2026-12-01): priority 1
 and mistakes as switches below the deck button, decks can be mixed, count of cards in play, "Mistakes only" ends.
+Table to trainer (2027-01-01): page in `builder/` that runs the engine in the browser; first step, not published.

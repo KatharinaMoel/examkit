@@ -37,11 +37,12 @@ Read this first; it replaces a hand-over. Project rules in short:
 | `engine/chrome.py` | headless Chrome helper: `find_chrome`, `dump_dom`, `print_pdf` (Flatpak paths via `--filesystem`) |
 | `engine/print.py` | `python3 engine/print.py <exam_dir> [--html-only]` → `build/print/NN-<slug>.html` and `.pdf` per note plus `00-complete.*`; PDF needs headless Chrome; fails on unrendered Mermaid or formulas |
 | `engine/check_tracked.py` | `git ls-files \| python3 engine/check_tracked.py` fails on tracked exam content, `sources/` (except `example/sources/`, `demo/sources/`) or `build/` |
+| `builder/` | page that makes a trainer from a pasted table in the browser (README, "Make a trainer from a table"): `trainer.py` reads the table, fills the card fields and calls `engine/build.py`; `worker.mjs` runs it in Pyodide; `index.html` is the form; `texts.json` has its texts (de, en); `make.py` downloads Pyodide and writes `builder/build/site/` (git-ignored, not published) |
 | `.github/workflows/demo.yml` | CI: tracked-path check, tests, build of `example/` (check only), build and print pack of `demo/`; deploys `demo/build` to GitHub Pages from `main` |
 | `requirements.txt` | `markdown>=3.5` — the only dependency beyond the stdlib |
 | `example/` | minimal exam used by the tests (fixture: many tests hard-code its ids and counts, keep it small and stable) |
 | `demo/` | public demo "Cloud Basics (Demo)" with guided tour; content written for the demo, never copied from `exams/` |
-| `tests/` | `python3 -m pytest -q` — must stay green; `tests/test_smoke.py` drives headless Chrome and is skipped when none is found |
+| `tests/` | `python3 -m pytest -q` — must stay green; `tests/test_smoke.py` drives headless Chrome and is skipped when none is found; `tests/test_builder_browser.py` also needs the archive that `python3 builder/make.py` downloads, so it is skipped on GitHub |
 | `exams/<id>/AGENTS.md` | per-exam hand-over (goal, deadline, state, publish URL) — read it when working on that exam |
 | `docs/superpowers/` | spec and plans (local only, git-ignored); if absent, the README "Status" section is the summary |
 
