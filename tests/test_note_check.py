@@ -1,0 +1,486 @@
+"""tools/note_check: choice of repositories, random draw, quote proof, two blind verdicts, report. No network."""
+import io
+import json
+import os
+import pathlib
+import subprocess
+import sys
+import tarfile
+
+import pytest
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "tools" / "note_check"))
+import note_check as nc  # noqa: E402
+
+SHA = "a" * 40
+DOC = "# Widgets\n\nA **widget** starts in version 2 by [default](https://example.org).\n\n- Gadgets are gone.\n"
+QUOTE = "A widget starts in version 2 by default."
+
+
+@pytest.fixture(autouse=True)
+def no_network(monkeypatch):
+    def refuse(*a, **k):
+        raise AssertionError("a test tried to start a program")
+    monkeypatch.setattr(nc.subprocess, "run", refuse)
+
+
+def repo(name, stars=100, **kw):
+    return {"full_name": name, "description": "My notes", "topics": [], "stars": stars, "size": 10, "licence": "MIT",
+            "has_issues": True, "pushed_at": "2026-01-01T00:00:00Z", "archived": False, "fork": False,
+            "private": False, **kw}
+
+
+def tarball(files, sha=SHA, extra=()):
+    """Bytes of an archive as GitHub builds it: one top folder, the commit in the pax header."""
+    buf = io.BytesIO()
+    with tarfile.open(fileobj=buf, mode="w:gz", format=tarfile.PAX_FORMAT, pax_headers={"comment": sha}) as tar:
+        for name, text in files.items():
+            info = tarfile.TarInfo("top/" + name)
+            data = text.encode()
+            info.size = len(data)
+            tar.addfile(info, io.BytesIO(data))
+        for info in extra:
+            tar.addfile(info)
+    return buf.getvalue()
+
+
+def many(word, n=30):
+    return "\n\n".join(f"The {word} number {i} is stored in a small blue box." for i in range(n))
+
+
+# --- output folder ---------------------------------------------------------------------------------------------------
+
+def test_output_inside_the_repository_is_refused(tmp_path):
+    for p in (ROOT, ROOT / "tools" / "new", ROOT / "exams" / "x" / "y"):
+        with pytest.raises(nc.Stop, match="git working tree"):
+            nc.outside_git(p)
+    assert nc.outside_git(tmp_path / "run") == (tmp_path / "run").resolve()
+
+
+def test_output_through_a_symlink_into_the_repository_is_refused(tmp_path):
+    (tmp_path / "link").symlink_to(ROOT, target_is_directory=True)
+    for p in (tmp_path / "link", tmp_path / "link" / "new" / "run"):
+        with pytest.raises(nc.Stop, match="git working tree"):
+            nc.outside_git(p)
+
+
+@pytest.mark.parametrize("marker", ["file", "folder"])
+def test_output_in_another_working_tree_is_refused(tmp_path, marker):
+    (tmp_path / ".git").write_text("gitdir: elsewhere") if marker == "file" else (tmp_path / ".git").mkdir()
+    with pytest.raises(nc.Stop, match="git working tree"):
+        nc.outside_git(tmp_path / "a" / "b")
+
+
+def test_write_does_not_follow_a_link_out_of_the_run_folder(tmp_path):
+    run, other = tmp_path / "run", tmp_path / "other"
+    run.mkdir(), other.mkdir()
+    (run / "first").symlink_to(other, target_is_directory=True)
+    with pytest.raises(nc.Stop, match="leaves the folder"):
+        nc.write(run, "first/sheet.json", "x")
+    assert list(other.iterdir()) == []
+
+
+def test_write_keeps_an_existing_file(tmp_path):
+    nc.write(tmp_path, "a.json", "1")
+    with pytest.raises(nc.Stop, match="exists"):
+        nc.write(tmp_path, "a.json", "2")
+    assert (tmp_path / "a.json").read_text() == "1"
+
+
+@pytest.mark.parametrize("command", [["repos"], ["fetch"], ["draw", "--seed", "1"], ["sheets", "--second", "/tmp/x"],
+                                     ["check"], ["report", "--second", "/tmp/x"]])
+def test_every_command_refuses_the_repository(command, capsys):
+    assert nc.main([command[0], str(ROOT / "tools"), *command[1:]]) == 1
+    assert "git working tree" in capsys.readouterr().err
+
+
+# --- rule for repositories -------------------------------------------------------------------------------------------
+
+def test_rule_sorts_by_stars_and_takes_one_per_owner():
+    found = {"kubernetes": [repo("b/kubernetes-notes", 50), repo("a/k8s-notes", 50), repo("c/cka", 900),
+                            repo("c/kubernetes-notes", 800), repo("d/ckad-study", 20)]}
+    chosen, _ = nc.choose(found, {})
+    assert [r["full_name"] for r in chosen] == ["c/cka", "a/k8s-notes", "b/kubernetes-notes"]
+
+
+@pytest.mark.parametrize("change,why", [
+    ({"description": "Real exam dumps"}, "exam questions"),
+    ({"topics": ["practice-test"]}, "exam questions"),
+    ({"full_name": "x/azure-notes-questions"}, "exam questions"),
+    ({"licence": None}, "licence"), ({"stars": nc.MIN_STARS - 1}, "stars"), ({"archived": True}, "archived"),
+    ({"fork": True}, "fork"), ({"private": True}, "private"), ({"has_issues": False}, "issues"),
+    ({"pushed_at": "2023-12-31T23:59:59Z"}, "last change"), ({"description": "Заметки"}, "English"),
+    ({"full_name": "x/azure-app"}, "name"), ({"full_name": "x/notes"}, "name"), ({"size": nc.MAX_SIZE_KB + 1}, "size"),
+    ({"description": "Code for the book"}, "book"), ({"full_name": "AzureTeam/azure-notes"}, "vendor")])
+def test_rule_leaves_out(change, why):
+    chosen, out = nc.choose({"azure": [repo("x/azure-notes", **{k: v for k, v in change.items() if k != "full_name"})
+                                       | ({"full_name": change["full_name"]} if "full_name" in change else {})]}, {})
+    assert chosen == [] and why in out[0]["reason"]
+
+
+def test_name_of_a_github_page_is_not_the_topic_github():
+    assert nc.choose({"github": [repo("x/notes.github.io")]}, {})[0] == []
+    assert len(nc.choose({"github": [repo("x/github-foundations-notes")]}, {})[0]) == 1
+
+
+def test_repository_excluded_by_hand_is_replaced_by_the_next():
+    found = {"azure": [repo(f"o{i}/azure-notes", 100 - i) for i in range(5)]}
+    chosen, out = nc.choose(found, {"o1/azure-notes": "holds exam questions"})
+    assert [r["full_name"][:2] for r in chosen] == ["o0", "o2", "o3"]
+    assert out == [{"topic": "azure", "full_name": "o1/azure-notes", "reason": "by hand: holds exam questions"}]
+
+
+def test_second_run_of_repos_uses_the_saved_answer_and_commits(tmp_path, monkeypatch):
+    calls = []
+
+    def gh(path, binary=False):
+        calls.append(path)
+        if path.startswith("search/"):
+            return {"incomplete_results": False, "items": [{
+                "full_name": "o/azure-notes", "description": None, "topics": [], "stargazers_count": 99, "size": 1,
+                "license": {"spdx_id": "MIT"}, "has_issues": True, "pushed_at": "2026-01-01T00:00:00Z",
+                "archived": False, "fork": False, "private": False}]}
+        return {"sha": SHA}
+    monkeypatch.setattr(nc, "gh_get", gh)
+    monkeypatch.setattr(nc.time, "sleep", lambda s: None)
+    assert nc.main(["repos", str(tmp_path)]) == 0
+    first, n = (tmp_path / "repos.json").read_text(), len(calls)
+    assert json.loads(first)["chosen"][0]["commit"] == SHA
+    assert nc.main(["repos", str(tmp_path)]) == 0
+    assert len(calls) == n and (tmp_path / "repos.json").read_text() == first
+
+
+def test_incomplete_search_answer_stops(tmp_path, monkeypatch):
+    monkeypatch.setattr(nc, "gh_get", lambda p, binary=False: {"incomplete_results": True, "items": []})
+    monkeypatch.setattr(nc.time, "sleep", lambda s: None)
+    assert nc.main(["repos", str(tmp_path)]) == 1
+    assert list(tmp_path.iterdir()) == []
+
+
+def test_github_is_only_read(monkeypatch):
+    seen = []
+
+    def run(cmd, **kw):
+        seen.append(cmd)
+        return subprocess.CompletedProcess(cmd, 0, b'{"a": 1}', b"")
+    monkeypatch.setattr(nc.subprocess, "run", run)
+    assert nc.gh_get("rate_limit") == {"a": 1}
+    assert seen == [["gh", "api", "--method", "GET", "rate_limit"]]
+    source = (ROOT / "tools" / "note_check" / "note_check.py").read_text()
+    assert source.count("subprocess.run(") == 1 and "urlopen" not in source
+
+
+# --- statements ------------------------------------------------------------------------------------------------------
+
+NOTE = """---
+title: The front matter is not a statement at all.
+---
+# Pods
+
+A pod is the smallest unit that you can deploy. It can hold
+one or more containers, e.g. Nginx is a common choice. Is this a question that has an answer?
+
+Setext heading is not a statement here
+--------------------------------------
+
+- A [service](https://example.org/a.b) is a stable address for `pods` in the cluster
+1. Short item is out.
+
+```
+This code line is not a statement at all.
+```
+
+    This indented code is not a statement either.
+
+| This table row | is not a statement |
+> This quoted text is not a statement at all.
+<!-- This comment is not
+a statement at all. -->
+I think this is only my own opinion here.
+
+The exam is two hours long and has many parts.
+Look at https://example.org because it is a good page.
+"""
+
+
+def test_what_counts_as_a_statement():
+    got = [(s["line"], s["text"], s["heading"]) for s in nc.statements(NOTE)]
+    assert got == [
+        (6, "A pod is the smallest unit that you can deploy.", "Pods"),
+        (6, "It can hold one or more containers, e.g. Nginx is a common choice.", "Pods"),
+        (12, "A [service](https://example.org/a.b) is a stable address for `pods` in the cluster",
+         "Setext heading is not a statement here")]
+
+
+def test_line_is_where_the_statement_starts():
+    s = list(nc.statements("The first one is a short statement.\nThe second one is a short statement.\n"))
+    assert [x["line"] for x in s] == [1, 2]
+
+
+def test_text_with_hidden_characters_is_no_statement():
+    assert list(nc.statements("The box is blue and\u202e it can hold many things.")) == []
+
+
+# --- archive ---------------------------------------------------------------------------------------------------------
+
+def link(name, target, kind=tarfile.SYMTYPE):
+    info = tarfile.TarInfo(name)
+    info.type, info.linkname = kind, target
+    return info
+
+
+def test_archive_gives_only_plain_markdown_files_with_safe_paths():
+    data = tarball({"a.md": "ok", "b/c.markdown": "ok", "x.txt": "no", "../up.md": "no", "b/../../up.md": "no",
+                    "/abs.md": "no", "b\\c.md": "no", "LICENSE.md": "no", "exam-dumps/q.md": "no",
+                    "node_modules/p/r.md": "no", ".github/t.md": "no", "big.md": "x" * (nc.MAX_FILE + 1)},
+                   extra=[link("top/link.md", "/etc/passwd"), link("top/hard.md", "top/a.md", tarfile.LNKTYPE)])
+    assert dict(nc.note_files(data, SHA)) == {"a.md": "ok", "b/c.markdown": "ok"}
+
+
+def test_archive_of_another_commit_is_refused():
+    with pytest.raises(nc.Stop, match="commit"):
+        list(nc.note_files(tarball({"a.md": "x"}, sha="b" * 40), SHA))
+
+
+def test_fetch_saves_the_archive_and_unpacks_nothing(tmp_path, monkeypatch):
+    chosen = [{"topic": "azure", "full_name": "o/azure-notes", "commit": SHA}]
+    nc.write(tmp_path, "repos.json", json.dumps({"chosen": chosen}))
+    monkeypatch.setattr(nc, "gh_get", lambda p, binary=False: tarball({"a.md": "x", "../../evil.md": "x"}))
+    assert nc.main(["fetch", str(tmp_path)]) == 0
+    assert sorted(p.name for p in tmp_path.rglob("*") if p.is_file()) == ["o__azure-notes.tar.gz", "repos.json"]
+
+
+@pytest.mark.parametrize("name", ["../x", "o/..", "o/a/b", "o", "-o/x y", "o/a?b"])
+def test_repository_name_cannot_change_a_path(name):
+    with pytest.raises(nc.Stop, match="name"):
+        nc.archive_name(name)
+
+
+# --- draw ------------------------------------------------------------------------------------------------------------
+
+def prepare(run, files_by_repo):
+    chosen = []
+    for i, (name, files) in enumerate(files_by_repo.items()):
+        sha = f"{i + 1:040x}"
+        chosen.append({"topic": "azure", "full_name": name, "commit": sha})
+        nc.write(run, nc.archive_name(name), tarball(files, sha))
+    nc.write(run, "repos.json", json.dumps({"chosen": chosen, "left_out": []}))
+
+
+@pytest.fixture
+def run(tmp_path):
+    run = tmp_path / "run"
+    prepare(run, {"ann/azure-notes": {"n.md": many("apple")}, "bob/azure-study": {"n.md": many("pear")},
+                  "cem/az-900": {"n.md": many("plum", 2)}})
+    return run
+
+
+def drawn(run, seed="7", count="12"):
+    assert nc.main(["draw", str(run), "--seed", seed, "--count", count]) == 0
+    f = run / "statements.json"
+    text = f.read_text()
+    f.unlink()
+    return text
+
+
+def test_same_seed_and_commits_give_the_same_list(run):
+    a = drawn(run)
+    data = json.loads((run / "repos.json").read_text())
+    data["chosen"].reverse()
+    (run / "repos.json").write_text(json.dumps(data))
+    assert drawn(run) == a and drawn(run, seed="8") != a
+
+
+def test_draw_takes_repositories_in_turn(run):
+    items = json.loads(drawn(run))["statements"]
+    per_repo = [sum(s["repo"] == r for s in items) for r in ("ann/azure-notes", "bob/azure-study", "cem/az-900")]
+    assert per_repo == [5, 5, 2] and len({s["id"] for s in items}) == 12
+
+
+def test_a_sentence_that_stands_twice_is_drawn_once(tmp_path):
+    prepare(tmp_path, {"ann/azure-notes": {"a.md": many("apple", 3), "b.md": many("apple", 3)}})
+    assert len(json.loads(drawn(tmp_path, count="3"))["statements"]) == 3
+    assert nc.main(["draw", str(tmp_path), "--seed", "1", "--count", "4"]) == 1
+
+
+# --- sheets and verdicts ---------------------------------------------------------------------------------------------
+
+KNOWN = [{"topic": "azure", "text": f"Known thing {i} is right since version 2.", "heading": "Widgets",
+          "context": f"Known thing {i} is right since version 2.", "quote": QUOTE, "doc": "w.md",
+          "url": "https://learn.microsoft.com/azure/w"} for i in range(4)]
+
+
+@pytest.fixture
+def sheets(run, tmp_path):
+    second = tmp_path / "second"
+    assert nc.main(["draw", str(run), "--seed", "7", "--count", "12"]) == 0
+    nc.write(run, "known/known.json", json.dumps(KNOWN))
+    for folder in (run / "known", run / "first", second):
+        nc.write(folder, "docs/w.md", DOC)
+    assert nc.main(["sheets", str(run), "--second", str(second)]) == 0
+    return run, second
+
+
+def load(f):
+    return json.loads(pathlib.Path(f).read_text())
+
+
+def test_second_sheet_hides_what_is_known(sheets):
+    run, second = sheets
+    first, sheet = load(run / "first" / "sheet.json"), load(second / "sheet.json")
+    assert len(first) == 12 and len(sheet) == 16
+    assert {tuple(e) for e in sheet} == {tuple(e) for e in first}   # same fields in the same order
+    assert not any(e["verdict"] or e["quote"] or e["reason"] for e in sheet)
+    assert [e["id"] for e in sheet] == [f"q{i:03d}" for i in range(1, 17)]
+    text = (second / "sheet.json").read_text()
+    assert not any(name in text for name in ("ann", "bob", "cem", "known.json"))
+    where = [e["text"].startswith("Known") for e in sheet]
+    assert where != sorted(where) and where != sorted(where, reverse=True)
+    assert sorted(p.name for p in second.rglob("*") if p.is_file()) == ["sheet.json", "w.md"]
+
+
+def test_second_folder_must_be_apart_from_the_run(run):
+    assert nc.main(["draw", str(run), "--seed", "7", "--count", "5"]) == 0
+    for folder in (run, run / "second", run.parent):
+        assert nc.main(["sheets", str(run), "--second", str(folder)]) == 1
+
+
+def test_known_right_statement_needs_a_proven_quote(run, tmp_path, capsys):
+    assert nc.main(["draw", str(run), "--seed", "7", "--count", "5"]) == 0
+    nc.write(run, "known/docs/w.md", DOC)
+    nc.write(run, "known/known.json", json.dumps([{**KNOWN[0], "quote": "A widget starts in version 3 by default."}]))
+    assert nc.main(["sheets", str(run), "--second", str(tmp_path / "s")]) == 1
+    assert "word for word" in capsys.readouterr().err and not (tmp_path / "s").exists()
+
+
+def fill(folder, fixes=(), unclear=()):
+    sheet = load(folder / "sheet.json")
+    for e in sheet:
+        e.update(verdict="right", reason="says the same")
+        if e["text"] in fixes:
+            e.update(verdict="outdated", new_text="New text.", quote=QUOTE, doc="w.md",
+                     url="https://learn.microsoft.com/azure/w")
+        if e["text"] in unclear:
+            e["verdict"] = "unclear"
+    (folder / "sheet.json").write_text(json.dumps(sheet))
+    return sheet
+
+
+@pytest.mark.parametrize("change,why", [
+    ({"quote": "A widget starts in version 3 by default."}, "word for word"), ({"quote": "A widget starts"}, "words"),
+    ({"quote": "default. Gadgets are gone."}, "word for word"), ({"quote": ""}, "quote"), ({"new_text": " "}, "new_text"),
+    ({"doc": "../../run/statements.json"}, "doc"), ({"doc": "/etc/passwd"}, "doc"), ({"doc": "gone.md"}, "doc"),
+    ({"doc": "link.md"}, "doc"), ({"doc": "w\0.md"}, "doc"), ({"url": "http://learn.microsoft.com/a"}, "url"),
+    ({"url": "https://learn.microsoft.com.example.org/a"}, "url"), ({"url": "https://kubernetes.io/docs/"}, "url"),
+    ({"url": "https://learn.microsoft.com@example.org/a"}, "url"), ({"url": "https://[x"}, "url"),
+    ({"reason": ""}, "reason"), ({"verdict": "maybe"}, "verdict"), ({"verdict": ""}, "verdict"), ({"quote": 5}, "text")])
+def test_a_correction_without_proof_is_refused(sheets, change, why, capsys):
+    run, _ = sheets
+    sheet = load(run / "first" / "sheet.json")
+    (run / "first" / "docs" / "link.md").symlink_to(run / "known" / "docs" / "w.md")
+    fill(run / "first", fixes=[sheet[0]["text"]])
+    assert nc.main(["check", str(run / "first")]) == 0
+    sheet = load(run / "first" / "sheet.json")
+    sheet[0].update(change)
+    (run / "first" / "sheet.json").write_text(json.dumps(sheet))
+    capsys.readouterr()
+    assert nc.main(["check", str(run / "first")]) == 1
+    err = capsys.readouterr().err
+    assert why in err and ("s001: " in err or "entry 1 " in err)
+
+
+# --- report ----------------------------------------------------------------------------------------------------------
+
+def test_wilson_interval():
+    low, high = nc.wilson(4, 53)   # the trial named in the issue: 3 to 18 %
+    assert (round(low, 3), round(high, 3)) == (0.030, 0.179)
+    assert nc.wilson(0, 10)[0] == 0 and nc.wilson(10, 10)[1] == pytest.approx(1) and nc.wilson(0, 0) is None
+
+
+def finish(run, second):
+    """First finds 3, second agrees with 2 of them, finds 1 more and doubts one known-right statement."""
+    texts = [s["text"] for s in load(run / "statements.json")["statements"]]
+    fill(run / "first", fixes=texts[:3], unclear=texts[3:4])
+    fill(second, fixes=[*texts[1:3], texts[5], KNOWN[0]["text"]])
+    assert nc.main(["report", str(run), "--second", str(second)]) == 0
+    return texts
+
+
+def test_numbers_of_the_report(sheets):
+    run, second = sheets
+    finish(run, second)
+    n = nc.numbers(*nc.judged(run, second))
+    assert n == {"statements": 12, "clear": 11, "first": 3, "confirmed": 2, "second_only": 1, "same": 9,
+                 "known": 4, "known_right": 3, "known_fix": 1, "known_unclear": 0}
+
+
+def test_report_names_nobody_and_lists_are_separate(sheets):
+    run, second = sheets
+    texts = finish(run, second)
+    report = (run / "report.md").read_text()
+    low, high = nc.wilson(2, 12)
+    assert f"2 of 12 (16.7 %, 95 % interval {low * 100:.1f} to {high * 100:.1f} %)" in report
+    for word in ("ann", "bob", "cem", "azure-", "n.md", *texts):
+        assert word not in report
+    items = {s["text"]: s for s in load(run / "statements.json")["statements"]}
+    for t in texts[1:3]:
+        mine = run / "lists" / (items[t]["repo"].replace("/", "__") + ".md")
+        text = mine.read_text()
+        for part in (f"n.md, line {items[t]['line']}", t, "New text.", QUOTE, "https://learn.microsoft.com/azure/w"):
+            assert part in text
+        assert not any(items[o]["repo"] in text for o in texts if items[o]["repo"] != items[t]["repo"])
+    everything = "".join(p.read_text() for p in (run / "lists").iterdir())
+    assert texts[0] not in everything and texts[5] not in everything   # only one checker wanted these
+    assert KNOWN[0]["text"] in (run / "owner-review.md").read_text()
+
+
+def test_report_removes_the_list_of_a_correction_that_is_gone(sheets):
+    run, second = sheets
+    finish(run, second)
+    fill(run / "first")
+    for e in (sheet := load(run / "first" / "sheet.json")):
+        e["verdict"] = "right"
+    (run / "first" / "sheet.json").write_text(json.dumps(sheet))
+    assert nc.main(["report", str(run), "--second", str(second)]) == 0
+    assert list((run / "lists").iterdir()) == [] and "no corrections" in (run / "report.md").read_text()
+
+
+@pytest.mark.parametrize("how", ["text", "missing", "twice"])
+def test_report_refuses_a_changed_sheet(sheets, how, capsys):
+    run, second = sheets
+    sheet = fill(second)
+    fill(run / "first")
+    if how == "text":
+        sheet[0]["text"] += " More."
+    elif how == "missing":
+        sheet.pop()
+    else:
+        sheet.append(sheet[0])
+    (second / "sheet.json").write_text(json.dumps(sheet))
+    assert nc.main(["report", str(run), "--second", str(second)]) == 1
+    assert "sheet" in capsys.readouterr().err and not (run / "report.md").exists()
+
+
+def test_report_refuses_open_verdicts(sheets):
+    run, second = sheets
+    fill(run / "first")
+    assert nc.main(["report", str(run), "--second", str(second)]) == 1
+
+
+def test_text_of_a_note_stays_a_code_block(sheets):
+    assert nc.code("a\n# b @name\u2028x") == "    a # b @name x\n"
+
+
+def test_quote_check_is_imported_in_one_place():
+    folder = ROOT / "tools" / "note_check"
+    hits = [line for f in folder.glob("*.py") for line in f.read_text().splitlines() if "from engine" in line or "import engine" in line]
+    assert len(hits) == 1
+
+
+def test_readme_states_the_rule_of_the_code():
+    readme = (ROOT / "tools" / "note_check" / "README.md").read_text()
+    for value in (*nc.LICENCES, nc.PUSHED_SINCE, f"at least {nc.MIN_STARS} stars", f"first {nc.PER_TOPIC} ",
+                  *(q for topic in nc.TOPICS.values() for q in topic["search"]), *nc.KINDS, *nc.VENDORS,
+                  *(t["host"] for t in nc.TOPICS.values()), f"{nc.MIN_WORDS} to {nc.MAX_WORDS} words"):
+        assert value in readme, value
