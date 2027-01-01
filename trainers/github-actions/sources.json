@@ -1,0 +1,839 @@
+{
+ "github-docs/actions__concepts__about-actions-policies.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/actions/concepts/about-actions-policies.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "About Actions policies",
+  "url": "https://docs.github.com/en/actions/concepts/about-actions-policies"
+ },
+ "github-docs/actions__concepts__metrics.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/actions/concepts/metrics.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "About GitHub Actions metrics",
+  "url": "https://docs.github.com/en/actions/concepts/metrics"
+ },
+ "github-docs/actions__concepts__runners__github-hosted-runners.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/actions/concepts/runners/github-hosted-runners.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "GitHub-hosted runners",
+  "url": "https://docs.github.com/en/actions/concepts/runners/github-hosted-runners"
+ },
+ "github-docs/actions__concepts__runners__private-networking.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/actions/concepts/runners/private-networking.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Private networking with GitHub-hosted runners",
+  "url": "https://docs.github.com/en/actions/concepts/runners/private-networking"
+ },
+ "github-docs/actions__concepts__runners__runner-groups.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/actions/concepts/runners/runner-groups.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Runner groups",
+  "url": "https://docs.github.com/en/actions/concepts/runners/runner-groups"
+ },
+ "github-docs/actions__concepts__runners__self-hosted-runners.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/actions/concepts/runners/self-hosted-runners.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Self-hosted runners",
+  "url": "https://docs.github.com/en/actions/concepts/runners/self-hosted-runners"
+ },
+ "github-docs/actions__concepts__security__artifact-attestations.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/actions/concepts/security/artifact-attestations.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Artifact attestations",
+  "url": "https://docs.github.com/en/actions/concepts/security/artifact-attestations"
+ },
+ "github-docs/actions__concepts__security__compromised-runners.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/actions/concepts/security/compromised-runners.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Compromised runners",
+  "url": "https://docs.github.com/en/actions/concepts/security/compromised-runners"
+ },
+ "github-docs/actions__concepts__security__github_token.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/actions/concepts/security/github_token.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "GITHUB_TOKEN",
+  "url": "https://docs.github.com/en/actions/concepts/security/github_token"
+ },
+ "github-docs/actions__concepts__security__openid-connect.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/actions/concepts/security/openid-connect.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "OpenID Connect",
+  "url": "https://docs.github.com/en/actions/concepts/security/openid-connect"
+ },
+ "github-docs/actions__concepts__security__script-injections.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/actions/concepts/security/script-injections.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Script injections",
+  "url": "https://docs.github.com/en/actions/concepts/security/script-injections"
+ },
+ "github-docs/actions__concepts__security__secrets.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/actions/concepts/security/secrets.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Secrets",
+  "url": "https://docs.github.com/en/actions/concepts/security/secrets"
+ },
+ "github-docs/actions__concepts__security__workflow-dependency-lockfiles.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/actions/concepts/security/workflow-dependency-lockfiles.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Workflow dependency lockfiles",
+  "url": "https://docs.github.com/en/actions/concepts/security/workflow-dependency-lockfiles"
+ },
+ "github-docs/actions__concepts__workflows-and-actions__concurrency.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/actions/concepts/workflows-and-actions/concurrency.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Concurrency",
+  "url": "https://docs.github.com/en/actions/concepts/workflows-and-actions/concurrency"
+ },
+ "github-docs/actions__concepts__workflows-and-actions__custom-actions.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/actions/concepts/workflows-and-actions/custom-actions.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "About custom actions",
+  "url": "https://docs.github.com/en/actions/concepts/workflows-and-actions/custom-actions"
+ },
+ "github-docs/actions__concepts__workflows-and-actions__dependency-caching.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/actions/concepts/workflows-and-actions/dependency-caching.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Dependency caching",
+  "url": "https://docs.github.com/en/actions/concepts/workflows-and-actions/dependency-caching"
+ },
+ "github-docs/actions__concepts__workflows-and-actions__deployment-environments.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/actions/concepts/workflows-and-actions/deployment-environments.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Deployment environments",
+  "url": "https://docs.github.com/en/actions/concepts/workflows-and-actions/deployment-environments"
+ },
+ "github-docs/actions__concepts__workflows-and-actions__reusing-workflow-configurations.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/actions/concepts/workflows-and-actions/reusing-workflow-configurations.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Reusing workflow configurations",
+  "url": "https://docs.github.com/en/actions/concepts/workflows-and-actions/reusing-workflow-configurations"
+ },
+ "github-docs/actions__concepts__workflows-and-actions__variables.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/actions/concepts/workflows-and-actions/variables.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Variables",
+  "url": "https://docs.github.com/en/actions/concepts/workflows-and-actions/variables"
+ },
+ "github-docs/actions__concepts__workflows-and-actions__workflow-artifacts.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/actions/concepts/workflows-and-actions/workflow-artifacts.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Workflow artifacts",
+  "url": "https://docs.github.com/en/actions/concepts/workflows-and-actions/workflow-artifacts"
+ },
+ "github-docs/actions__concepts__workflows-and-actions__workflows.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/actions/concepts/workflows-and-actions/workflows.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Workflows",
+  "url": "https://docs.github.com/en/actions/concepts/workflows-and-actions/workflows"
+ },
+ "github-docs/actions__get-started__quickstart.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/actions/get-started/quickstart.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Quickstart for GitHub Actions",
+  "url": "https://docs.github.com/en/actions/get-started/quickstart"
+ },
+ "github-docs/actions__how-tos__create-and-publish-actions__manage-custom-actions.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/actions/how-tos/create-and-publish-actions/manage-custom-actions.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Managing custom actions",
+  "url": "https://docs.github.com/en/actions/how-tos/create-and-publish-actions/manage-custom-actions"
+ },
+ "github-docs/actions__how-tos__create-and-publish-actions__publish-in-github-marketplace.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/actions/how-tos/create-and-publish-actions/publish-in-github-marketplace.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Publishing actions in GitHub Marketplace",
+  "url": "https://docs.github.com/en/actions/how-tos/create-and-publish-actions/publish-in-github-marketplace"
+ },
+ "github-docs/actions__how-tos__create-and-publish-actions__set-exit-codes.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/actions/how-tos/create-and-publish-actions/set-exit-codes.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Setting exit codes for actions",
+  "url": "https://docs.github.com/en/actions/how-tos/create-and-publish-actions/set-exit-codes"
+ },
+ "github-docs/actions__how-tos__create-and-publish-actions__using-immutable-releases-and-tags-to-manage-your-actions-releases.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/actions/how-tos/create-and-publish-actions/using-immutable-releases-and-tags-to-manage-your-actions-releases.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Using immutable releases and tags to manage your action's releases",
+  "url": "https://docs.github.com/en/actions/how-tos/create-and-publish-actions/using-immutable-releases-and-tags-to-manage-your-actions-releases"
+ },
+ "github-docs/actions__how-tos__deploy__configure-and-manage-deployments__manage-environments.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/actions/how-tos/deploy/configure-and-manage-deployments/manage-environments.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Managing environments for deployment",
+  "url": "https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/manage-environments"
+ },
+ "github-docs/actions__how-tos__deploy__configure-and-manage-deployments__review-deployments.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/actions/how-tos/deploy/configure-and-manage-deployments/review-deployments.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Reviewing deployments",
+  "url": "https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/review-deployments"
+ },
+ "github-docs/actions__how-tos__manage-runners__github-hosted-runners__customize-runners.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/actions/how-tos/manage-runners/github-hosted-runners/customize-runners.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Customizing GitHub-hosted runners",
+  "url": "https://docs.github.com/en/actions/how-tos/manage-runners/github-hosted-runners/customize-runners"
+ },
+ "github-docs/actions__how-tos__manage-runners__larger-runners__use-custom-images.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/actions/how-tos/manage-runners/larger-runners/use-custom-images.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Using custom images",
+  "url": "https://docs.github.com/en/actions/how-tos/manage-runners/larger-runners/use-custom-images"
+ },
+ "github-docs/actions__how-tos__manage-runners__self-hosted-runners__add-runners.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/actions/how-tos/manage-runners/self-hosted-runners/add-runners.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Adding self-hosted runners",
+  "url": "https://docs.github.com/en/actions/how-tos/manage-runners/self-hosted-runners/add-runners"
+ },
+ "github-docs/actions__how-tos__manage-runners__self-hosted-runners__monitor-and-troubleshoot.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/actions/how-tos/manage-runners/self-hosted-runners/monitor-and-troubleshoot.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Monitoring and troubleshooting self-hosted runners",
+  "url": "https://docs.github.com/en/actions/how-tos/manage-runners/self-hosted-runners/monitor-and-troubleshoot"
+ },
+ "github-docs/actions__how-tos__manage-runners__self-hosted-runners__remove-runners.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/actions/how-tos/manage-runners/self-hosted-runners/remove-runners.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Removing self-hosted runners",
+  "url": "https://docs.github.com/en/actions/how-tos/manage-runners/self-hosted-runners/remove-runners"
+ },
+ "github-docs/actions__how-tos__manage-runners__use-proxy-servers.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/actions/how-tos/manage-runners/use-proxy-servers.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Using proxy servers with a runner",
+  "url": "https://docs.github.com/en/actions/how-tos/manage-runners/use-proxy-servers"
+ },
+ "github-docs/actions__how-tos__manage-workflow-runs__delete-a-workflow-run.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/actions/how-tos/manage-workflow-runs/delete-a-workflow-run.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Deleting a workflow run",
+  "url": "https://docs.github.com/en/actions/how-tos/manage-workflow-runs/delete-a-workflow-run"
+ },
+ "github-docs/actions__how-tos__manage-workflow-runs__disable-and-enable-workflows.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/actions/how-tos/manage-workflow-runs/disable-and-enable-workflows.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Disabling and enabling a workflow",
+  "url": "https://docs.github.com/en/actions/how-tos/manage-workflow-runs/disable-and-enable-workflows"
+ },
+ "github-docs/actions__how-tos__manage-workflow-runs__download-workflow-artifacts.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/actions/how-tos/manage-workflow-runs/download-workflow-artifacts.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Downloading workflow artifacts",
+  "url": "https://docs.github.com/en/actions/how-tos/manage-workflow-runs/download-workflow-artifacts"
+ },
+ "github-docs/actions__how-tos__manage-workflow-runs__re-run-workflows-and-jobs.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/actions/how-tos/manage-workflow-runs/re-run-workflows-and-jobs.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Re-running workflows and jobs",
+  "url": "https://docs.github.com/en/actions/how-tos/manage-workflow-runs/re-run-workflows-and-jobs"
+ },
+ "github-docs/actions__how-tos__manage-workflow-runs__remove-workflow-artifacts.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/actions/how-tos/manage-workflow-runs/remove-workflow-artifacts.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Removing workflow artifacts",
+  "url": "https://docs.github.com/en/actions/how-tos/manage-workflow-runs/remove-workflow-artifacts"
+ },
+ "github-docs/actions__how-tos__manage-workflow-runs__skip-workflow-runs.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/actions/how-tos/manage-workflow-runs/skip-workflow-runs.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Skipping workflow runs",
+  "url": "https://docs.github.com/en/actions/how-tos/manage-workflow-runs/skip-workflow-runs"
+ },
+ "github-docs/actions__how-tos__monitor-workflows__add-a-status-badge.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/actions/how-tos/monitor-workflows/add-a-status-badge.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Adding a workflow status badge",
+  "url": "https://docs.github.com/en/actions/how-tos/monitor-workflows/add-a-status-badge"
+ },
+ "github-docs/actions__how-tos__monitor-workflows__enable-debug-logging.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/actions/how-tos/monitor-workflows/enable-debug-logging.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Enabling debug logging",
+  "url": "https://docs.github.com/en/actions/how-tos/monitor-workflows/enable-debug-logging"
+ },
+ "github-docs/actions__how-tos__monitor-workflows__use-workflow-run-logs.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/actions/how-tos/monitor-workflows/use-workflow-run-logs.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Using workflow run logs",
+  "url": "https://docs.github.com/en/actions/how-tos/monitor-workflows/use-workflow-run-logs"
+ },
+ "github-docs/actions__how-tos__monitor-workflows__view-job-condition-logs.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/actions/how-tos/monitor-workflows/view-job-condition-logs.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Viewing job condition expression logs",
+  "url": "https://docs.github.com/en/actions/how-tos/monitor-workflows/view-job-condition-logs"
+ },
+ "github-docs/actions__how-tos__reuse-automations__create-workflow-templates.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/actions/how-tos/reuse-automations/create-workflow-templates.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Creating workflow templates for your organization",
+  "url": "https://docs.github.com/en/actions/how-tos/reuse-automations/create-workflow-templates"
+ },
+ "github-docs/actions__how-tos__reuse-automations__reuse-workflows.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/actions/how-tos/reuse-automations/reuse-workflows.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Reuse workflows",
+  "url": "https://docs.github.com/en/actions/how-tos/reuse-automations/reuse-workflows"
+ },
+ "github-docs/actions__how-tos__reuse-automations__share-across-private-repositories.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/actions/how-tos/reuse-automations/share-across-private-repositories.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Sharing actions and workflows from your private repository",
+  "url": "https://docs.github.com/en/actions/how-tos/reuse-automations/share-across-private-repositories"
+ },
+ "github-docs/actions__how-tos__reuse-automations__share-with-your-enterprise.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/actions/how-tos/reuse-automations/share-with-your-enterprise.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Sharing actions and workflows with your enterprise",
+  "url": "https://docs.github.com/en/enterprise-cloud@latest/actions/how-tos/reuse-automations/share-with-your-enterprise"
+ },
+ "github-docs/actions__how-tos__reuse-automations__share-with-your-organization.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/actions/how-tos/reuse-automations/share-with-your-organization.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Sharing actions and workflows with your organization",
+  "url": "https://docs.github.com/en/actions/how-tos/reuse-automations/share-with-your-organization"
+ },
+ "github-docs/actions__how-tos__secure-your-work__security-harden-deployments__oidc-in-cloud-providers.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/actions/how-tos/secure-your-work/security-harden-deployments/oidc-in-cloud-providers.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Configuring OpenID Connect in cloud providers",
+  "url": "https://docs.github.com/en/actions/how-tos/secure-your-work/security-harden-deployments/oidc-in-cloud-providers"
+ },
+ "github-docs/actions__how-tos__secure-your-work__use-artifact-attestations__use-artifact-attestations.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/actions/how-tos/secure-your-work/use-artifact-attestations/use-artifact-attestations.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Using artifact attestations to establish provenance for builds",
+  "url": "https://docs.github.com/en/actions/how-tos/secure-your-work/use-artifact-attestations/use-artifact-attestations"
+ },
+ "github-docs/actions__how-tos__troubleshoot-workflows.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/actions/how-tos/troubleshoot-workflows.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Troubleshooting workflows",
+  "url": "https://docs.github.com/en/actions/how-tos/troubleshoot-workflows"
+ },
+ "github-docs/actions__how-tos__write-workflows__choose-what-workflows-do__find-and-customize-actions.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/actions/how-tos/write-workflows/choose-what-workflows-do/find-and-customize-actions.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Using pre-written building blocks in your workflow",
+  "url": "https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/find-and-customize-actions"
+ },
+ "github-docs/actions__how-tos__write-workflows__choose-what-workflows-do__run-job-variations.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/actions/how-tos/write-workflows/choose-what-workflows-do/run-job-variations.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Running variations of jobs in a workflow",
+  "url": "https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/run-job-variations"
+ },
+ "github-docs/actions__how-tos__write-workflows__choose-what-workflows-do__use-secrets.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/actions/how-tos/write-workflows/choose-what-workflows-do/use-secrets.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Using secrets in GitHub Actions",
+  "url": "https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-secrets"
+ },
+ "github-docs/actions__how-tos__write-workflows__choose-what-workflows-do__use-variables.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/actions/how-tos/write-workflows/choose-what-workflows-do/use-variables.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Store information in variables",
+  "url": "https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-variables"
+ },
+ "github-docs/actions__how-tos__write-workflows__choose-when-workflows-run__control-jobs-with-conditions.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/actions/how-tos/write-workflows/choose-when-workflows-run/control-jobs-with-conditions.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Using conditions to control job execution",
+  "url": "https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/control-jobs-with-conditions"
+ },
+ "github-docs/actions__how-tos__write-workflows__choose-where-workflows-run__choose-the-runner-for-a-job.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/actions/how-tos/write-workflows/choose-where-workflows-run/choose-the-runner-for-a-job.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Choosing the runner for a job",
+  "url": "https://docs.github.com/en/actions/how-tos/write-workflows/choose-where-workflows-run/choose-the-runner-for-a-job"
+ },
+ "github-docs/actions__how-tos__write-workflows__use-workflow-templates.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/actions/how-tos/write-workflows/use-workflow-templates.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Using workflow templates",
+  "url": "https://docs.github.com/en/actions/how-tos/write-workflows/use-workflow-templates"
+ },
+ "github-docs/actions__reference__limits.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/actions/reference/limits.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Actions limits",
+  "url": "https://docs.github.com/en/actions/reference/limits"
+ },
+ "github-docs/actions__reference__runners__github-hosted-runners.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/actions/reference/runners/github-hosted-runners.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "GitHub-hosted runners reference",
+  "url": "https://docs.github.com/en/actions/reference/runners/github-hosted-runners"
+ },
+ "github-docs/actions__reference__runners__larger-runners.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/actions/reference/runners/larger-runners.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Larger runners reference",
+  "url": "https://docs.github.com/en/actions/reference/runners/larger-runners"
+ },
+ "github-docs/actions__reference__runners__self-hosted-runners.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/actions/reference/runners/self-hosted-runners.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Self-hosted runners reference",
+  "url": "https://docs.github.com/en/actions/reference/runners/self-hosted-runners"
+ },
+ "github-docs/actions__reference__security__oidc.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/actions/reference/security/oidc.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "OpenID Connect reference",
+  "url": "https://docs.github.com/en/actions/reference/security/oidc"
+ },
+ "github-docs/actions__reference__security__secrets.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/actions/reference/security/secrets.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Secrets reference",
+  "url": "https://docs.github.com/en/actions/reference/security/secrets"
+ },
+ "github-docs/actions__reference__security__secure-use.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/actions/reference/security/secure-use.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Secure use reference",
+  "url": "https://docs.github.com/en/actions/reference/security/secure-use"
+ },
+ "github-docs/actions__reference__workflows-and-actions__contexts.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/actions/reference/workflows-and-actions/contexts.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Contexts reference",
+  "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/contexts"
+ },
+ "github-docs/actions__reference__workflows-and-actions__dependency-caching.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/actions/reference/workflows-and-actions/dependency-caching.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Dependency caching reference",
+  "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/dependency-caching"
+ },
+ "github-docs/actions__reference__workflows-and-actions__deployments-and-environments.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/actions/reference/workflows-and-actions/deployments-and-environments.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Deployments and environments",
+  "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/deployments-and-environments"
+ },
+ "github-docs/actions__reference__workflows-and-actions__dockerfile-support.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/actions/reference/workflows-and-actions/dockerfile-support.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Dockerfile support for GitHub Actions",
+  "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/dockerfile-support"
+ },
+ "github-docs/actions__reference__workflows-and-actions__events-that-trigger-workflows.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/actions/reference/workflows-and-actions/events-that-trigger-workflows.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Events that trigger workflows",
+  "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows"
+ },
+ "github-docs/actions__reference__workflows-and-actions__expressions.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/actions/reference/workflows-and-actions/expressions.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Evaluate expressions in workflows and actions",
+  "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/expressions"
+ },
+ "github-docs/actions__reference__workflows-and-actions__metadata-syntax.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/actions/reference/workflows-and-actions/metadata-syntax.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Metadata syntax reference",
+  "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/metadata-syntax"
+ },
+ "github-docs/actions__reference__workflows-and-actions__reusing-workflow-configurations.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/actions/reference/workflows-and-actions/reusing-workflow-configurations.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Reusing workflow configurations",
+  "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/reusing-workflow-configurations"
+ },
+ "github-docs/actions__reference__workflows-and-actions__workflow-commands.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/actions/reference/workflows-and-actions/workflow-commands.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Workflow commands for GitHub Actions",
+  "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-commands"
+ },
+ "github-docs/actions__reference__workflows-and-actions__workflow-syntax.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/actions/reference/workflows-and-actions/workflow-syntax.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Workflow syntax for GitHub Actions",
+  "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax"
+ },
+ "github-docs/actions__tutorials__authenticate-with-github_token.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/actions/tutorials/authenticate-with-github_token.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Use GITHUB_TOKEN for authentication in workflows",
+  "url": "https://docs.github.com/en/actions/tutorials/authenticate-with-github_token"
+ },
+ "github-docs/actions__tutorials__create-actions__create-a-javascript-action.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/actions/tutorials/create-actions/create-a-javascript-action.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Creating a JavaScript action",
+  "url": "https://docs.github.com/en/actions/tutorials/create-actions/create-a-javascript-action"
+ },
+ "github-docs/actions__tutorials__migrate-to-github-actions__manual-migrations__migrate-from-circleci.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/actions/tutorials/migrate-to-github-actions/manual-migrations/migrate-from-circleci.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Migrating from CircleCI to GitHub Actions",
+  "url": "https://docs.github.com/en/actions/tutorials/migrate-to-github-actions/manual-migrations/migrate-from-circleci"
+ },
+ "github-docs/actions__tutorials__store-and-share-data.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/actions/tutorials/store-and-share-data.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Store and share data with workflow artifacts",
+  "url": "https://docs.github.com/en/actions/tutorials/store-and-share-data"
+ },
+ "github-docs/actions__tutorials__use-containerized-services__create-a-docker-container-action.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/actions/tutorials/use-containerized-services/create-a-docker-container-action.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Creating a Docker container action",
+  "url": "https://docs.github.com/en/actions/tutorials/use-containerized-services/create-a-docker-container-action"
+ },
+ "github-docs/actions__tutorials__use-containerized-services__create-postgresql-service-containers.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/actions/tutorials/use-containerized-services/create-postgresql-service-containers.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Creating PostgreSQL service containers",
+  "url": "https://docs.github.com/en/actions/tutorials/use-containerized-services/create-postgresql-service-containers"
+ },
+ "github-docs/actions__tutorials__use-containerized-services__use-docker-service-containers.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/actions/tutorials/use-containerized-services/use-docker-service-containers.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Communicating with Docker service containers",
+  "url": "https://docs.github.com/en/actions/tutorials/use-containerized-services/use-docker-service-containers"
+ },
+ "github-docs/admin__enforcing-policies__enforcing-policies-for-your-enterprise__enforcing-policies-for-github-actions-in-your-enterprise.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/admin/enforcing-policies/enforcing-policies-for-your-enterprise/enforcing-policies-for-github-actions-in-your-enterprise.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Enforcing policies for GitHub Actions in your enterprise",
+  "url": "https://docs.github.com/en/enterprise-cloud@latest/admin/enforcing-policies/enforcing-policies-for-your-enterprise/enforcing-policies-for-github-actions-in-your-enterprise"
+ },
+ "github-docs/organizations__managing-organization-settings__configuring-the-retention-period-for-github-actions-artifacts-and-logs-in-your-organization.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/organizations/managing-organization-settings/configuring-the-retention-period-for-github-actions-artifacts-and-logs-in-your-organization.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Configuring the retention period for checks, workflow runs, commit statuses, artifacts, and logs in your organization",
+  "url": "https://docs.github.com/en/organizations/managing-organization-settings/configuring-the-retention-period-for-github-actions-artifacts-and-logs-in-your-organization"
+ },
+ "github-docs/organizations__managing-organization-settings__disabling-or-limiting-github-actions-for-your-organization.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/organizations/managing-organization-settings/disabling-or-limiting-github-actions-for-your-organization.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Disabling or limiting GitHub Actions for your organization",
+  "url": "https://docs.github.com/en/organizations/managing-organization-settings/disabling-or-limiting-github-actions-for-your-organization"
+ },
+ "github-docs/rest__actions__secrets.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/rest/actions/secrets.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "REST API endpoints for GitHub Actions Secrets",
+  "url": "https://docs.github.com/en/rest/actions/secrets"
+ },
+ "ms-learn/github__create-custom-github-actions__create-custom-github-action.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/github/create-custom-github-actions/includes/create-custom-github-action.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "Create a custom GitHub action (module: Create and publish custom GitHub actions)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/create-custom-github-actions/create-custom-github-action"
+ },
+ "ms-learn/github__github-actions-automate-tasks__2c-configure-github-actions-workflow.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/github/github-actions-automate-tasks/includes/2c-configure-github-actions-workflow.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "Configure a GitHub Actions workflow (module: Automate development tasks by using GitHub Actions)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/github-actions-automate-tasks/2c-configure-github-actions-workflow"
+ },
+ "ms-learn/github__github-actions-cd__2b-manage-workflow-runs.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/github/github-actions-cd/includes/2b-manage-workflow-runs.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "Remove artifacts, create status badges, and configure environment protections (module: Build and deploy applications to Azure by using GitHub Actions)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/github-actions-cd/2b-manage-workflow-runs"
+ },
+ "ms-learn/github__github-actions-ci__cache-share-debug-workflows.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/github/github-actions-ci/includes/cache-share-debug-workflows.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "Cache, share and debug workflows (module: Build continuous integration workflows by using GitHub Actions)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/github-actions-ci/cache-share-debug-workflows"
+ },
+ "ms-learn/github__github-actions-ci__github-actions-manage-and-debug-workflows.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/github/github-actions-ci/includes/github-actions-manage-and-debug-workflows.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "Manage and debug workflows in GitHub Actions (module: Build continuous integration workflows by using GitHub Actions)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/github-actions-ci/github-actions-manage-and-debug-workflows"
+ },
+ "ms-learn/github__manage-github-actions-enterprise__manage-actions-workflows.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/github/manage-github-actions-enterprise/includes/manage-actions-workflows.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "Manage actions and workflows (module: Manage GitHub Actions in the enterprise)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/manage-github-actions-enterprise/manage-actions-workflows"
+ }
+}

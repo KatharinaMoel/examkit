@@ -1,0 +1,2636 @@
+[
+ {
+  "id": "kcna-cluster-two-parts",
+  "deck": "core",
+  "q": "What two parts make up a Kubernetes cluster, and what is the minimum number of worker nodes for running Pods?",
+  "a": "A control plane plus a set of worker machines called nodes, which run the containerized applications. At least one worker node is needed to run Pods.",
+  "key": [
+   "control plane",
+   "worker nodes",
+   "at least one worker node"
+  ],
+  "quote": "A Kubernetes cluster consists of a control plane plus a set of worker machines, called nodes, that run containerized applications. Every cluster needs at least one worker node in order to run Pods.",
+  "src": "source:kubernetes/docs__concepts__architecture.txt",
+  "p": 1,
+  "covers": [
+   "1.1"
+  ]
+ },
+ {
+  "id": "kcna-control-plane-vs-worker-role",
+  "deck": "core",
+  "q": "How is the work divided between worker nodes and the control plane?",
+  "a": "Worker nodes host the Pods that make up the application workload. The control plane manages the worker nodes and the Pods in the cluster.",
+  "key": [
+   "nodes host Pods",
+   "control plane manages nodes and Pods"
+  ],
+  "quote": "The worker node(s) host the Pods that are the components of the application workload. The control plane manages the worker nodes and the Pods in the cluster.",
+  "src": "source:kubernetes/docs__concepts__architecture.txt",
+  "p": 1,
+  "covers": [
+   "1.1"
+  ]
+ },
+ {
+  "id": "kcna-control-plane-multiple-machines",
+  "deck": "core",
+  "q": "Why does a production cluster usually spread its control plane over several computers and use several nodes?",
+  "a": "To provide fault tolerance and high availability.",
+  "key": [
+   "fault tolerance",
+   "high availability"
+  ],
+  "quote": "In production environments, the control plane usually runs across multiple computers and a cluster usually runs multiple nodes, providing fault-tolerance and high availability.",
+  "src": "source:kubernetes/docs__concepts__architecture.txt",
+  "p": 2,
+  "covers": [
+   "1.1"
+  ]
+ },
+ {
+  "id": "kcna-apiserver-front-end",
+  "deck": "core",
+  "q": "Which control plane component exposes the Kubernetes API and acts as the front end of the control plane?",
+  "a": "The API server. Its main implementation is kube-apiserver.",
+  "key": [
+   "API server",
+   "kube-apiserver"
+  ],
+  "quote": "The API server is a component of the Kubernetes control plane that exposes the Kubernetes API. The API server is the front end for the Kubernetes control plane. The main implementation of a Kubernetes API server is kube-apiserver.",
+  "src": "source:kubernetes/docs__concepts__architecture.txt",
+  "p": 1,
+  "covers": [
+   "1.1"
+  ]
+ },
+ {
+  "id": "kcna-apiserver-scales-horizontally",
+  "deck": "core",
+  "q": "Your kube-apiserver has to handle more load. How is it designed to scale?",
+  "a": "Horizontally: you deploy more instances and can balance traffic between them.",
+  "key": [
+   "more instances",
+   "balance traffic"
+  ],
+  "quote": "kube-apiserver is designed to scale horizontally—that is, it scales by deploying more instances. You can run several instances of kube-apiserver and balance traffic between those instances.",
+  "src": "source:kubernetes/docs__concepts__architecture.txt",
+  "p": 2,
+  "covers": [
+   "1.1"
+  ]
+ },
+ {
+  "id": "kcna-etcd-purpose",
+  "deck": "core",
+  "q": "Where does the API server keep its data, and what kind of store is it?",
+  "a": "In etcd, a consistent and highly available key value store for all API server data.",
+  "key": [
+   "etcd",
+   "key value store",
+   "consistent, highly available"
+  ],
+  "quote": "etcd : Consistent and highly-available key value store for all API server data.",
+  "src": "source:kubernetes/docs__concepts__overview__components.txt",
+  "p": 1,
+  "covers": [
+   "1.1"
+  ]
+ },
+ {
+  "id": "kcna-controller-manager-single-binary",
+  "deck": "core",
+  "q": "Logically each controller is a separate process. Why does kube-controller-manager still run as just one process?",
+  "a": "To reduce complexity, all of these controllers are compiled into a single binary and run in a single process.",
+  "key": [
+   "one binary",
+   "reduces complexity"
+  ],
+  "quote": "kube-controller-manager Control plane component that runs controller processes. Logically, each controller is a separate process, but to reduce complexity, they are all compiled into a single binary and run in a single process.",
+  "src": "source:kubernetes/docs__reference__glossary__kube-controller-manager.txt",
+  "p": 2,
+  "covers": [
+   "1.1"
+  ]
+ },
+ {
+  "id": "kcna-cloud-controller-manager-purpose",
+  "deck": "core",
+  "q": "Why does Kubernetes have a separate cloud-controller-manager?",
+  "a": "It embeds the cloud-specific control logic: it links the cluster to the cloud provider's API and separates components that interact with that cloud platform from those that only interact with the cluster.",
+  "key": [
+   "cloud-specific logic",
+   "links to provider API",
+   "separation"
+  ],
+  "quote": "A Kubernetes control plane component that embeds cloud-specific control logic. The cloud controller manager lets you link your cluster into your cloud provider's API, and separates out the components that interact with that cloud platform from components that only interact with your cluster.",
+  "src": "source:kubernetes/docs__concepts__architecture.txt",
+  "p": 1,
+  "covers": [
+   "1.1"
+  ]
+ },
+ {
+  "id": "kcna-cloud-controller-on-premises",
+  "deck": "core",
+  "q": "You run Kubernetes on your own premises. Does the cluster have a cloud controller manager?",
+  "a": "No. It only runs controllers specific to a cloud provider, so a cluster on your own premises or in a learning environment on your PC does not have one.",
+  "key": [
+   "not on premises",
+   "cloud provider controllers only"
+  ],
+  "quote": "The cloud-controller-manager only runs controllers that are specific to your cloud provider. If you are running Kubernetes on your own premises, or in a learning environment inside your own PC, the cluster does not have a cloud controller manager.",
+  "src": "source:kubernetes/docs__concepts__architecture.txt",
+  "p": 2,
+  "covers": [
+   "1.1"
+  ]
+ },
+ {
+  "id": "kcna-kubelet-unmanaged-containers",
+  "deck": "core",
+  "q": "Someone starts a container on a node by hand, outside Kubernetes. Does the kubelet look after it?",
+  "a": "No. The kubelet ensures that containers described in its PodSpecs are running and healthy, but it does not manage containers that were not created by Kubernetes.",
+  "key": [
+   "PodSpecs only",
+   "ignores foreign containers"
+  ],
+  "quote": "The kubelet takes a set of PodSpecs that are provided through various mechanisms and ensures that the containers described in those PodSpecs are running and healthy. The kubelet doesn't manage containers which were not created by Kubernetes.",
+  "src": "source:kubernetes/docs__reference__glossary__kubelet.txt",
+  "p": 2,
+  "covers": [
+   "1.1"
+  ]
+ },
+ {
+  "id": "kcna-kubelet-definition",
+  "deck": "core",
+  "q": "Which node component ensures that Pods, including their containers, are running?",
+  "a": "The kubelet. It runs on every node.",
+  "key": [
+   "kubelet",
+   "runs on every node"
+  ],
+  "quote": "Run on every node, maintaining running pods and providing the Kubernetes runtime environment: kubelet : Ensures that Pods are running, including their containers.",
+  "src": "source:kubernetes/docs__concepts__overview__components.txt",
+  "p": 1,
+  "covers": [
+   "1.1"
+  ]
+ },
+ {
+  "id": "kcna-kube-proxy-role",
+  "deck": "core",
+  "q": "What does kube-proxy do on a node?",
+  "a": "It is a network proxy that implements part of the Service concept. It maintains network rules on the node that allow network communication to your Pods from inside or outside the cluster.",
+  "key": [
+   "network proxy",
+   "network rules",
+   "Services"
+  ],
+  "quote": "kube-proxy is a network proxy that runs on each node in your cluster, implementing part of the Kubernetes Service concept. kube-proxy maintains network rules on nodes. These network rules allow network communication to your Pods from network sessions inside or outside of your cluster.",
+  "src": "source:kubernetes/docs__concepts__architecture.txt",
+  "p": 1,
+  "covers": [
+   "1.1"
+  ]
+ },
+ {
+  "id": "kcna-kube-proxy-optional",
+  "deck": "core",
+  "q": "When can you leave out kube-proxy on the nodes?",
+  "a": "When you use a network plugin that implements packet forwarding for Services itself and provides behavior equivalent to kube-proxy.",
+  "key": [
+   "network plugin forwards packets",
+   "equivalent behavior"
+  ],
+  "quote": "If you use a network plugin that implements packet forwarding for Services by itself, and providing equivalent behavior to kube-proxy, then you do not need to run kube-proxy on the nodes in your cluster.",
+  "src": "source:kubernetes/docs__concepts__architecture.txt",
+  "p": 2,
+  "covers": [
+   "1.1"
+  ]
+ },
+ {
+  "id": "kcna-object-record-of-intent",
+  "deck": "core",
+  "q": "Why is a Kubernetes object called a \"record of intent\"?",
+  "a": "Once you create it, Kubernetes constantly works to ensure that the object exists. By creating it you tell the system what your workload should look like: the desired state.",
+  "key": [
+   "desired state",
+   "Kubernetes works to keep it"
+  ],
+  "quote": "A Kubernetes object is a \"record of intent\"--once you create the object, the Kubernetes system will constantly work to ensure that the object exists. By creating an object, you're effectively telling the Kubernetes system what you want your cluster's workload to look like; this is your cluster's desired state.",
+  "src": "source:kubernetes/docs__concepts__overview__working-with-objects.txt",
+  "p": 1,
+  "covers": [
+   "1.1"
+  ]
+ },
+ {
+  "id": "kcna-spec-vs-status",
+  "deck": "core",
+  "q": "What is the difference between an object's spec and its status?",
+  "a": "The spec describes the desired state and is set by you when you create the object. The status describes the current state and is supplied and updated by Kubernetes and its components.",
+  "key": [
+   "spec = desired",
+   "status = current"
+  ],
+  "quote": "For objects that have a spec, you have to set this when you create the object, providing a description of the characteristics you want the resource to have: its desired state. […] The status describes the current state of the object, supplied and updated by the Kubernetes system and its components.",
+  "src": "source:kubernetes/docs__concepts__overview__working-with-objects.txt",
+  "p": 1,
+  "covers": [
+   "1.1"
+  ]
+ },
+ {
+  "id": "kcna-manifest-required-fields",
+  "deck": "core",
+  "q": "Besides the spec, which fields do you set in a manifest to say which API version, what type of object and which identifying data?",
+  "a": "apiVersion, kind and metadata.",
+  "key": [
+   "apiVersion",
+   "kind",
+   "metadata"
+  ],
+  "quote": "In the manifest (YAML or JSON file) for the Kubernetes object you want to create, you'll need to set values for the following fields: - apiVersion - Which version of the Kubernetes API you're using to create this object - kind - What kind of object you want to create - metadata - Data that helps uniquely identify the object, including a name string, UID, and optional namespace - spec - What state you desire for the object",
+  "src": "source:kubernetes/docs__concepts__overview__working-with-objects.txt",
+  "p": 1,
+  "covers": [
+   "1.1"
+  ]
+ },
+ {
+  "id": "kcna-manifest-format",
+  "deck": "core",
+  "q": "In what format are manifests usually written, and what does kubectl do with them for the API request?",
+  "a": "By convention in YAML, though JSON also works. Tools such as kubectl convert the information into JSON or another supported serialization format for the request over HTTP.",
+  "key": [
+   "YAML by convention",
+   "converted for the API"
+  ],
+  "quote": "By convention, manifests are YAML (you could also use JSON format). Tools such as kubectl convert the information from a manifest into JSON or another supported serialization format when making the API request over HTTP.",
+  "src": "source:kubernetes/docs__concepts__overview__working-with-objects.txt",
+  "p": 3,
+  "covers": [
+   "1.1"
+  ]
+ },
+ {
+  "id": "kcna-control-loop-controllers",
+  "deck": "core",
+  "q": "How do Kubernetes controllers bring a cluster to the state you asked for?",
+  "a": "They are control loops that watch the state of the cluster and make or request changes where needed. Each one tries to move the current state closer to the desired state.",
+  "key": [
+   "control loop",
+   "watch state",
+   "current towards desired"
+  ],
+  "quote": "In Kubernetes, controllers are control loops that watch the state of your cluster, then make or request changes where needed. Each controller tries to move the current cluster state closer to the desired state.",
+  "src": "source:kubernetes/docs__concepts__architecture__controller.txt",
+  "p": 1,
+  "covers": [
+   "1.1"
+  ]
+ },
+ {
+  "id": "kcna-job-controller-runs-no-pods",
+  "deck": "core",
+  "q": "The Job controller sees a new Job. Does it start the containers itself?",
+  "a": "No. It runs no Pods or containers itself. It tells the API server to create or remove Pods, and other control plane components act on the new information.",
+  "key": [
+   "via the API server",
+   "other components act"
+  ],
+  "quote": "The Job controller does not run any Pods or containers itself. Instead, the Job controller tells the API server to create or remove Pods. Other components in the control plane act on the new information (there are new Pods to schedule and run), and eventually the work is done.",
+  "src": "source:kubernetes/docs__concepts__architecture__controller.txt",
+  "p": 2,
+  "covers": [
+   "1.1"
+  ]
+ },
+ {
+  "id": "kcna-many-simple-controllers",
+  "deck": "core",
+  "q": "Why does Kubernetes use many simple controllers instead of one large, interlinked set of control loops?",
+  "a": "Because controllers can fail, and Kubernetes is designed to allow for that.",
+  "key": [
+   "controllers can fail",
+   "designed for failure"
+  ],
+  "quote": "It's useful to have simple controllers rather than one, monolithic set of control loops that are interlinked. Controllers can fail, so Kubernetes is designed to allow for that.",
+  "src": "source:kubernetes/docs__concepts__architecture__controller.txt",
+  "p": 3,
+  "covers": [
+   "1.1"
+  ]
+ },
+ {
+  "id": "kcna-name-vs-uid",
+  "deck": "core",
+  "q": "How does the uniqueness of an object's name differ from that of its UID?",
+  "a": "A name is unique for that type of resource; for example, there can be only one Pod with a given name within the same namespace. A UID is unique across the whole cluster.",
+  "key": [
+   "name: per resource type",
+   "UID: whole cluster"
+  ],
+  "quote": "Each object in your cluster has a Name that is unique for that type of resource. Every Kubernetes object also has a UID that is unique across your whole cluster. For example, you can only have one Pod named myapp-1234 within the same namespace, but you can have one Pod and one Deployment that are each named myapp-1234.",
+  "src": "source:kubernetes/docs__concepts__overview__working-with-objects__names.txt",
+  "p": 1,
+  "covers": [
+   "1.1"
+  ]
+ },
+ {
+  "id": "kcna-same-name-different-kinds",
+  "deck": "core",
+  "q": "A Pod called myapp-1234 already exists in a namespace. May you create a second Pod or a Deployment with that name there?",
+  "a": "A second Pod with that name in the same namespace: no. A Deployment with the same name: yes.",
+  "key": [
+   "one Pod per name and namespace",
+   "other kind may share it"
+  ],
+  "quote": "For example, you can only have one Pod named myapp-1234 within the same namespace, but you can have one Pod and one Deployment that are each named myapp-1234.",
+  "src": "source:kubernetes/docs__concepts__overview__working-with-objects__names.txt",
+  "p": 2,
+  "covers": [
+   "1.1"
+  ]
+ },
+ {
+  "id": "kcna-hub-and-spoke-api",
+  "deck": "core",
+  "q": "What does it mean that Kubernetes has a \"hub-and-spoke\" API pattern?",
+  "a": "All API usage from nodes, or from the Pods they run, terminates at the API server. No other control plane component is designed to expose remote services.",
+  "key": [
+   "everything ends at the API server",
+   "no other remote services"
+  ],
+  "quote": "Kubernetes has a \"hub-and-spoke\" API pattern. All API usage from nodes (or the pods they run) terminates at the API server. None of the other control plane components are designed to expose remote services.",
+  "src": "source:kubernetes/docs__concepts__architecture__control-plane-node-communication.txt",
+  "p": 2,
+  "covers": [
+   "1.1"
+  ]
+ },
+ {
+  "id": "kcna-node-heartbeat-lease",
+  "deck": "core",
+  "q": "How does the control plane learn through Leases that a node is still available?",
+  "a": "Every node has a Lease object with a matching name in the kube-node-lease namespace. Each kubelet heartbeat updates spec.renewTime of that Lease, and the control plane uses this time stamp to determine availability.",
+  "key": [
+   "kube-node-lease",
+   "renewTime updated by kubelet"
+  ],
+  "quote": "For every Node , there is a Lease object with a matching name in the kube-node-lease namespace. Under the hood, every kubelet heartbeat is an update request to this Lease object, updating the spec.renewTime field for the Lease. The Kubernetes control plane uses the time stamp of this field to determine the availability of this Node.",
+  "src": "source:kubernetes/docs__concepts__architecture__leases.txt",
+  "p": 2,
+  "covers": [
+   "1.1"
+  ]
+ },
+ {
+  "id": "kcna-leader-election-lease",
+  "deck": "core",
+  "q": "Several instances of kube-scheduler run for high availability. What ensures that only one of them is active?",
+  "a": "Leases. Only one instance should be actively running while the others are on stand-by.",
+  "key": [
+   "Leases",
+   "one active, others stand-by"
+  ],
+  "quote": "Kubernetes also uses Leases to ensure only one instance of a component is running at any given time. This is used by control plane components like kube-controller-manager and kube-scheduler in HA configurations, where only one instance of the component should be actively running while the other instances are on stand-by.",
+  "src": "source:kubernetes/docs__concepts__architecture__leases.txt",
+  "p": 3,
+  "covers": [
+   "1.1"
+  ]
+ },
+ {
+  "id": "kcna-node-self-registration",
+  "deck": "core",
+  "q": "What are the two main ways for a node to be added to the API server?",
+  "a": "The kubelet on the node registers itself with the control plane, or a human user manually adds a Node object.",
+  "key": [
+   "kubelet self-registers",
+   "manual Node object"
+  ],
+  "quote": "There are two main ways to have Nodes added to the API server: 1. The kubelet on a node self-registers to the control plane 2. You (or another human user) manually add a Node object",
+  "src": "source:kubernetes/docs__concepts__architecture__nodes.txt",
+  "p": 2,
+  "covers": [
+   "1.1"
+  ]
+ },
+ {
+  "id": "kcna-api-groups-purpose",
+  "deck": "core",
+  "q": "Why does Kubernetes divide its API into API groups?",
+  "a": "To make it easier to evolve and extend the API. The groups can be enabled or disabled.",
+  "key": [
+   "easier to extend",
+   "can be switched on or off"
+  ],
+  "quote": "To make it easier to evolve and to extend its API, Kubernetes implements API groups that can be enabled or disabled.",
+  "src": "source:kubernetes/docs__concepts__overview__kubernetes-api.txt",
+  "p": 2,
+  "covers": [
+   "1.1"
+  ]
+ },
+ {
+  "id": "kcna-api-extension-two-ways",
+  "deck": "core",
+  "q": "In which two ways can the Kubernetes API be extended?",
+  "a": "With custom resources, which declaratively define how the API server should provide your resource API, or by implementing an aggregation layer.",
+  "key": [
+   "custom resources",
+   "aggregation layer"
+  ],
+  "quote": "The Kubernetes API can be extended in one of two ways: 1. Custom resources let you declaratively define how the API server should provide your chosen resource API. 1. You can also extend the Kubernetes API by implementing an aggregation layer.",
+  "src": "source:kubernetes/docs__concepts__overview__kubernetes-api.txt",
+  "p": 3,
+  "covers": [
+   "1.1"
+  ]
+ },
+ {
+  "id": "kcna-k8s-not-a-ci-system",
+  "deck": "core",
+  "q": "Does Kubernetes build your application from its source code?",
+  "a": "No. It does not deploy source code and does not build your application.",
+  "key": [
+   "no build",
+   "no source deployment"
+  ],
+  "quote": "Kubernetes: - Does not limit the types of applications supported. Kubernetes aims to support an extremely diverse variety of workloads, including stateless, stateful, and data-processing workloads. If an application can run in a container, it should run great on Kubernetes. - Does not deploy source code and does not build your application.",
+  "src": "source:kubernetes/docs__concepts__overview.txt",
+  "p": 3,
+  "covers": [
+   "1.1"
+  ]
+ },
+ {
+  "id": "kcna-k8s-self-healing",
+  "deck": "core",
+  "q": "What does the self-healing of Kubernetes cover?",
+  "a": "It restarts containers that fail, replaces containers, kills containers that do not respond to your health check, and does not advertise them to clients until they are ready to serve.",
+  "key": [
+   "restart",
+   "replace",
+   "kill unresponsive",
+   "not advertised until ready"
+  ],
+  "quote": "Self-healing Kubernetes restarts containers that fail, replaces containers, kills containers that don't respond to your user-defined health check, and doesn't advertise them to clients until they are ready to serve.",
+  "src": "source:kubernetes/docs__concepts__overview.txt",
+  "p": 1,
+  "covers": [
+   "1.1"
+  ]
+ },
+ {
+  "id": "kcna-pod-definition",
+  "deck": "core",
+  "q": "What is the smallest deployable unit you can create in Kubernetes, and what does it contain?",
+  "a": "A Pod: a group of one or more containers with shared storage and network resources, plus a specification for how to run the containers.",
+  "key": [
+   "Pod",
+   "one or more containers",
+   "shared storage and network"
+  ],
+  "quote": "Pods are the smallest deployable units of computing that you can create and manage in Kubernetes. A Pod (as in a pod of whales or pea pod) is a group of one or more containers, with shared storage and network resources, and a specification for how to run the containers.",
+  "src": "source:kubernetes/docs__concepts__workloads__pods.txt",
+  "p": 1,
+  "covers": [
+   "1.2"
+  ]
+ },
+ {
+  "id": "kcna-pod-single-container-model",
+  "deck": "core",
+  "q": "Which is the more common use of Pods: one container per Pod or several? How can you picture a Pod in that case?",
+  "a": "One container per Pod is the most common. You can think of the Pod as a wrapper around a single container; Kubernetes manages Pods rather than the containers directly.",
+  "key": [
+   "one container per Pod",
+   "wrapper"
+  ],
+  "quote": "Pods that run a single container. The \"one-container-per-Pod\" model is the most common Kubernetes use case; in this case, you can think of a Pod as a wrapper around a single container; Kubernetes manages Pods rather than managing the containers directly.",
+  "src": "source:kubernetes/docs__concepts__workloads__pods.txt",
+  "p": 1,
+  "covers": [
+   "1.2"
+  ]
+ },
+ {
+  "id": "kcna-pod-multi-container-when",
+  "deck": "core",
+  "q": "When should you put several containers into the same Pod?",
+  "a": "Only in specific cases where the containers are tightly coupled. Grouping several co-located containers in one Pod is a relatively advanced use case.",
+  "key": [
+   "tightly coupled",
+   "advanced use case"
+  ],
+  "quote": "Grouping multiple co-located and co-managed containers in a single Pod is a relatively advanced use case. You should use this pattern only in specific instances in which your containers are tightly coupled.",
+  "src": "source:kubernetes/docs__concepts__workloads__pods.txt",
+  "p": 1,
+  "covers": [
+   "1.2"
+  ]
+ },
+ {
+  "id": "kcna-pod-scaling-replication",
+  "deck": "core",
+  "q": "You want to scale an application horizontally. Do you add more app containers to its Pod?",
+  "a": "No. Each Pod is meant to run a single instance of an application, so you use multiple Pods, one for each instance. This is typically called replication.",
+  "key": [
+   "one Pod per instance",
+   "replication"
+  ],
+  "quote": "Each Pod is meant to run a single instance of a given application. If you want to scale your application horizontally (to provide more overall resources by running more instances), you should use multiple Pods, one for each instance. In Kubernetes, this is typically referred to as replication.",
+  "src": "source:kubernetes/docs__concepts__workloads__pods.txt",
+  "p": 2,
+  "covers": [
+   "1.2"
+  ]
+ },
+ {
+  "id": "kcna-pod-localhost",
+  "deck": "core",
+  "q": "How can two containers in the same Pod reach each other over the network, and why does that work?",
+  "a": "They can use localhost, because every container in a Pod shares the network namespace, including the IP address and network ports.",
+  "key": [
+   "localhost",
+   "shared network namespace",
+   "shared IP and ports"
+  ],
+  "quote": "Every container in a Pod shares the network namespace, including the IP address and network ports. Inside a Pod (and only then), the containers that belong to the Pod can communicate with one another using localhost.",
+  "src": "source:kubernetes/docs__concepts__workloads__pods.txt",
+  "p": 1,
+  "covers": [
+   "1.2"
+  ]
+ },
+ {
+  "id": "kcna-pod-shared-volumes",
+  "deck": "core",
+  "q": "How can the containers of a Pod share files, and what else do volumes give the Pod?",
+  "a": "All containers in the Pod can access its shared storage volumes. Volumes also let persistent data in the Pod survive if one of the containers has to be restarted.",
+  "key": [
+   "shared volumes",
+   "data survives container restart"
+  ],
+  "quote": "A Pod can specify a set of shared storage volumes. All containers in the Pod can access the shared volumes, allowing those containers to share data. Volumes also allow persistent data in a Pod to survive in case one of the containers within needs to be restarted.",
+  "src": "source:kubernetes/docs__concepts__workloads__pods.txt",
+  "p": 2,
+  "covers": [
+   "1.2"
+  ]
+ },
+ {
+  "id": "kcna-pod-ephemeral-why-not-directly",
+  "deck": "core",
+  "q": "Why do you rarely create individual Pods directly?",
+  "a": "Because Pods are designed as relatively ephemeral, disposable entities.",
+  "key": [
+   "ephemeral",
+   "disposable"
+  ],
+  "quote": "You'll rarely create individual Pods directly in Kubernetes—even singleton Pods. This is because Pods are designed as relatively ephemeral, disposable entities.",
+  "src": "source:kubernetes/docs__concepts__workloads__pods.txt",
+  "p": 1,
+  "covers": [
+   "1.2"
+  ]
+ },
+ {
+  "id": "kcna-pod-node-failure-final",
+  "deck": "core",
+  "q": "A node with your Pod has a critical fault and becomes healthy again later. Does the failed Pod come back by itself?",
+  "a": "No. Kubernetes treats that level of failure as final. You would need to create a new Pod to recover, even if the node later becomes healthy.",
+  "key": [
+   "failure is final",
+   "new Pod needed"
+  ],
+  "quote": "For example, once a pod is running in your cluster then a critical fault on the node where that pod is running means that all the pods on that node fail. Kubernetes treats that level of failure as final: you would need to create a new Pod to recover, even if the node later becomes healthy.",
+  "src": "source:kubernetes/docs__concepts__workloads.txt",
+  "p": 2,
+  "covers": [
+   "1.2"
+  ]
+ },
+ {
+  "id": "kcna-pod-template-change",
+  "deck": "core",
+  "q": "You change the pod template of a workload resource. What happens to the Pods that already exist?",
+  "a": "The change has no direct effect on them. The resource needs to create replacement Pods that use the updated template.",
+  "key": [
+   "existing Pods unchanged",
+   "replacement Pods"
+  ],
+  "quote": "Modifying the pod template or switching to a new pod template has no direct effect on the Pods that already exist. If you change the pod template for a workload resource, that resource needs to create replacement Pods that use the updated template.",
+  "src": "source:kubernetes/docs__concepts__workloads__pods.txt",
+  "p": 2,
+  "covers": [
+   "1.2"
+  ]
+ },
+ {
+  "id": "kcna-workload-resources-benefit",
+  "deck": "core",
+  "q": "What do workload resources save you from doing, and how?",
+  "a": "You do not need to manage each Pod directly. Workload resources configure controllers that make sure the right number of the right kind of Pod is running, to match the state you specified.",
+  "key": [
+   "no manual Pod management",
+   "right number and kind"
+  ],
+  "quote": "However, to make life considerably easier, you don't need to manage each Pod directly. Instead, you can use workload resources that manage a set of pods on your behalf. These resources configure controllers that make sure the right number of the right kind of pod are running, to match the state you specified.",
+  "src": "source:kubernetes/docs__concepts__workloads.txt",
+  "p": 1,
+  "covers": [
+   "1.2"
+  ]
+ },
+ {
+  "id": "kcna-deployment-fits-stateless",
+  "deck": "core",
+  "q": "For what kind of application is a Deployment a good fit?",
+  "a": "For a stateless application workload in which any Pod is interchangeable and can be replaced if needed.",
+  "key": [
+   "stateless",
+   "interchangeable Pods"
+  ],
+  "quote": "Deployment is a good fit for managing a stateless application workload on your cluster, where any Pod in the Deployment is interchangeable and can be replaced if needed.",
+  "src": "source:kubernetes/docs__concepts__workloads.txt",
+  "p": 1,
+  "covers": [
+   "1.2"
+  ]
+ },
+ {
+  "id": "kcna-deployment-over-replicaset",
+  "deck": "core",
+  "q": "Why does the documentation recommend Deployments instead of using ReplicaSets directly?",
+  "a": "A Deployment is a higher-level concept that manages ReplicaSets and provides declarative updates to Pods along with many other useful features.",
+  "key": [
+   "higher level",
+   "declarative updates"
+  ],
+  "quote": "However, a Deployment is a higher-level concept that manages ReplicaSets and provides declarative updates to Pods along with a lot of other useful features. […] Therefore, we recommend using Deployments instead of directly using ReplicaSets, unless you require custom update orchestration or don't require updates at all.",
+  "src": "source:kubernetes/docs__concepts__workloads__controllers__replicaset.txt",
+  "p": 1,
+  "covers": [
+   "1.2"
+  ]
+ },
+ {
+  "id": "kcna-deployment-update-new-replicaset",
+  "deck": "core",
+  "q": "What happens with ReplicaSets when you update the PodTemplateSpec of a Deployment?",
+  "a": "A new ReplicaSet is created. The Deployment gradually scales it up while scaling down the old one, so Pods are replaced at a controlled rate.",
+  "key": [
+   "new ReplicaSet up",
+   "old one down",
+   "controlled rate"
+  ],
+  "quote": "Declare the new state of the Pods by updating the PodTemplateSpec of the Deployment. A new ReplicaSet is created, and the Deployment gradually scales it up while scaling down the old ReplicaSet, ensuring Pods are replaced at a controlled rate.",
+  "src": "source:kubernetes/docs__concepts__workloads__controllers__deployment.txt",
+  "p": 2,
+  "covers": [
+   "1.2"
+  ]
+ },
+ {
+  "id": "kcna-replicaset-purpose",
+  "deck": "core",
+  "q": "What does a ReplicaSet guarantee?",
+  "a": "It maintains a stable set of replica Pods running at any given time and is often used to guarantee the availability of a specified number of identical Pods.",
+  "key": [
+   "stable set of replicas",
+   "given number of identical Pods"
+  ],
+  "quote": "A ReplicaSet's purpose is to maintain a stable set of replica Pods running at any given time. As such, it is often used to guarantee the availability of a specified number of identical Pods.",
+  "src": "source:kubernetes/docs__concepts__workloads__controllers__replicaset.txt",
+  "p": 1,
+  "covers": [
+   "1.2"
+  ]
+ },
+ {
+  "id": "kcna-replicaset-acquires-bare-pods",
+  "deck": "core",
+  "q": "You create a bare Pod whose labels match the selector of an existing ReplicaSet. What happens, if nothing else owns the Pod?",
+  "a": "The ReplicaSet immediately acquires the Pod, because it identifies new Pods by its selector.",
+  "key": [
+   "acquired at once",
+   "selector match"
+  ],
+  "quote": "A ReplicaSet identifies new Pods to acquire by using its selector. If there is a Pod that has no OwnerReference or the OwnerReference is not a Controller and it matches a ReplicaSet's selector, it will be immediately acquired by said ReplicaSet.",
+  "src": "source:kubernetes/docs__concepts__workloads__controllers__replicaset.txt",
+  "p": 3,
+  "covers": [
+   "1.2"
+  ]
+ },
+ {
+  "id": "kcna-statefulset-sticky-identity",
+  "deck": "core",
+  "q": "Both manage Pods from an identical container spec. What does a StatefulSet do that a Deployment does not?",
+  "a": "It maintains a sticky identity for each Pod. The Pods are not interchangeable: each has a persistent identifier that it keeps across any rescheduling.",
+  "key": [
+   "sticky identity",
+   "not interchangeable",
+   "survives rescheduling"
+  ],
+  "quote": "Like a Deployment, a StatefulSet manages Pods that are based on an identical container spec. Unlike a Deployment, a StatefulSet maintains a sticky identity for each of its Pods. These pods are created from the same spec, but are not interchangeable: each has a persistent identifier that it maintains across any rescheduling.",
+  "src": "source:kubernetes/docs__concepts__workloads__controllers__statefulset.txt",
+  "p": 1,
+  "covers": [
+   "1.2"
+  ]
+ },
+ {
+  "id": "kcna-statefulset-pod-order",
+  "deck": "core",
+  "q": "A StatefulSet has N replicas and uses the default pod management. In what order are its Pods created and terminated?",
+  "a": "They are created sequentially from 0 to N-1 and terminated in reverse order, from N-1 to 0.",
+  "key": [
+   "created 0 to N-1",
+   "deleted in reverse"
+  ],
+  "quote": "For a StatefulSet with N replicas, when Pods are being deployed, they are created sequentially, in order from {0..N-1}. - When Pods are being deleted, they are terminated in reverse order, from {N-1..0}. […] OrderedReady pod management is the default for StatefulSets. It implements the behavior described in Deployment and Scaling Guarantees.",
+  "src": "source:kubernetes/docs__concepts__workloads__controllers__statefulset.txt",
+  "p": 2,
+  "covers": [
+   "1.2"
+  ]
+ },
+ {
+  "id": "kcna-statefulset-volumes-kept",
+  "deck": "core",
+  "q": "You scale a StatefulSet down. Are the volumes associated with it deleted by default, and why?",
+  "a": "No. They are kept to ensure data safety, which is generally more valuable than automatically purging all related resources.",
+  "key": [
+   "volumes kept",
+   "data safety"
+  ],
+  "quote": "Deleting and/or scaling a StatefulSet down will not delete the volumes associated with the StatefulSet. This is done to ensure data safety, which is generally more valuable than an automatic purge of all related StatefulSet resources. […] Retain (default) : PVCs from the volumeClaimTemplate are not affected when their Pod is deleted. This is the behavior before this new feature.",
+  "src": "source:kubernetes/docs__concepts__workloads__controllers__statefulset.txt",
+  "p": 3,
+  "covers": [
+   "1.2"
+  ]
+ },
+ {
+  "id": "kcna-daemonset-purpose",
+  "deck": "core",
+  "q": "You need a copy of a Pod on every node, including nodes added later. Which workload resource does this?",
+  "a": "A DaemonSet. It ensures that all (or some) nodes run a copy of a Pod, and Pods are added as nodes join the cluster.",
+  "key": [
+   "DaemonSet",
+   "all or some nodes",
+   "follows new nodes"
+  ],
+  "quote": "A DaemonSet ensures that all (or some) Nodes run a copy of a Pod. As nodes are added to the cluster, Pods are added to them.",
+  "src": "source:kubernetes/docs__concepts__workloads__controllers__daemonset.txt",
+  "p": 1,
+  "covers": [
+   "1.2"
+  ]
+ },
+ {
+  "id": "kcna-daemonset-typical-uses",
+  "deck": "core",
+  "q": "Name three typical uses of a DaemonSet.",
+  "a": "Running a cluster storage daemon, a logs collection daemon or a node monitoring daemon on every node.",
+  "key": [
+   "storage daemon",
+   "log collection",
+   "node monitoring"
+  ],
+  "quote": "Some typical uses of a DaemonSet are: - running a cluster storage daemon on every node - running a logs collection daemon on every node - running a node monitoring daemon on every node",
+  "src": "source:kubernetes/docs__concepts__workloads__controllers__daemonset.txt",
+  "p": 2,
+  "covers": [
+   "1.2"
+  ]
+ },
+ {
+  "id": "kcna-daemonset-vs-deployment",
+  "deck": "core",
+  "q": "Deployment or DaemonSet: which one fits a stateless web frontend, and which one fits software that must always run on certain hosts?",
+  "a": "A Deployment fits stateless services like frontends, where scaling and rolling out updates matter more than the exact host. A DaemonSet fits when a copy of a Pod must always run on all or certain hosts and provides node-level functionality.",
+  "key": [
+   "Deployment: stateless, scaling",
+   "DaemonSet: node-level"
+  ],
+  "quote": "Use a Deployment for stateless services, like frontends, where scaling up and down the number of replicas and rolling out updates are more important than controlling exactly which host the Pod runs on. Use a DaemonSet when it is important that a copy of a Pod always run on all or certain hosts, if the DaemonSet provides node-level functionality that allows other Pods to run correctly on that particular node.",
+  "src": "source:kubernetes/docs__concepts__workloads__controllers__daemonset.txt",
+  "p": 2,
+  "covers": [
+   "1.2"
+  ]
+ },
+ {
+  "id": "kcna-job-purpose",
+  "deck": "core",
+  "q": "How does a Job behave until its task is complete?",
+  "a": "It creates one or more Pods and keeps retrying their execution until a specified number of them terminate successfully. Then the Job is complete.",
+  "key": [
+   "one or more Pods",
+   "retries",
+   "number of successes"
+  ],
+  "quote": "A Job creates one or more Pods and will continue to retry execution of the Pods until a specified number of them successfully terminate. As pods successfully complete, the Job tracks the successful completions. When a specified number of successful completions is reached, the task (ie, Job) is complete.",
+  "src": "source:kubernetes/docs__concepts__workloads__controllers__job.txt",
+  "p": 1,
+  "covers": [
+   "1.2"
+  ]
+ },
+ {
+  "id": "kcna-job-vs-cronjob",
+  "deck": "core",
+  "q": "What is the difference between a Job and a CronJob?",
+  "a": "A Job defines a task that runs to completion just once. A CronJob runs the same Job multiple times according to a schedule.",
+  "key": [
+   "Job: once",
+   "CronJob: on a schedule"
+  ],
+  "quote": "You can use a Job to define a task that runs to completion, just once. You can use a CronJob to run the same Job multiple times according a schedule.",
+  "src": "source:kubernetes/docs__concepts__workloads.txt",
+  "p": 1,
+  "covers": [
+   "1.2"
+  ]
+ },
+ {
+  "id": "kcna-job-restart-policies",
+  "deck": "core",
+  "q": "Which restart policies are allowed in the pod template of a Job?",
+  "a": "Only Never or OnFailure.",
+  "key": [
+   "Never",
+   "OnFailure"
+  ],
+  "quote": "In addition to required fields for a Pod, a pod template in a Job must specify appropriate labels (see pod selector) and an appropriate restart policy. Only a RestartPolicy equal to Never or OnFailure is allowed.",
+  "src": "source:kubernetes/docs__concepts__workloads__controllers__job.txt",
+  "p": 3,
+  "covers": [
+   "1.2"
+  ]
+ },
+ {
+  "id": "kcna-job-ttl-cleanup",
+  "deck": "core",
+  "q": "How can you have finished Jobs deleted automatically after some time?",
+  "a": "Set the field .spec.ttlSecondsAfterFinished of the Job. That many seconds after the Job has finished, whether Complete or Failed, it is eligible to be cleaned up by the TTL-after-finished controller.",
+  "key": [
+   "ttlSecondsAfterFinished",
+   "Complete or Failed"
+  ],
+  "quote": "You can use this mechanism to clean up finished Jobs (either Complete or Failed) automatically by specifying the .spec.ttlSecondsAfterFinished field of a Job, as in this example. The TTL-after-finished controller assumes that a Job is eligible to be cleaned up TTL seconds after the Job has finished.",
+  "src": "source:kubernetes/docs__concepts__workloads__controllers__ttlafterfinished.txt",
+  "p": 3,
+  "covers": [
+   "1.2"
+  ]
+ },
+ {
+  "id": "kcna-cronjob-concurrency-forbid",
+  "deck": "core",
+  "q": "The previous run of a CronJob is still going when the next one is due. What happens under the concurrency policies Forbid and Replace?",
+  "a": "Forbid: the CronJob skips the new Job run. Replace: it replaces the currently running Job run with a new one.",
+  "key": [
+   "Forbid: skip new run",
+   "Replace: swap running one"
+  ],
+  "quote": "Forbid: The CronJob does not allow concurrent runs; if it is time for a new Job run and the previous Job run hasn't finished yet, the CronJob skips the new Job run. […] Replace: If it is time for a new Job run and the previous Job run hasn't finished yet, the CronJob replaces the currently running Job run with a new Job run",
+  "src": "source:kubernetes/docs__concepts__workloads__controllers__cron-jobs.txt",
+  "p": 2,
+  "covers": [
+   "1.2"
+  ]
+ },
+ {
+  "id": "kcna-static-pod-managed-by",
+  "deck": "core",
+  "q": "Who manages a static Pod, and what happens if it fails?",
+  "a": "The kubelet on a specific node manages it directly, without the API server observing it. The kubelet watches the static Pod and restarts it if it fails.",
+  "key": [
+   "kubelet",
+   "no API server",
+   "restarted by kubelet"
+  ],
+  "quote": "Static Pods are managed directly by the kubelet daemon on a specific node, without the API server observing them. Unlike Pods that are managed by the control plane (for example, a Deployment), the kubelet watches each static Pod and restarts it if it fails.",
+  "src": "source:kubernetes/docs__concepts__workloads__pods__static-pods.txt",
+  "p": 2,
+  "covers": [
+   "1.2"
+  ]
+ },
+ {
+  "id": "kcna-static-pod-main-use",
+  "deck": "core",
+  "q": "What is the main use of static Pods?",
+  "a": "Running a self-hosted control plane: the kubelet supervises the individual control plane components.",
+  "key": [
+   "self-hosted control plane"
+  ],
+  "quote": "The main use for static Pods is to run a self-hosted control plane: in other words, using the kubelet to supervise the individual control plane components.",
+  "src": "source:kubernetes/docs__concepts__workloads__pods__static-pods.txt",
+  "p": 3,
+  "covers": [
+   "1.2"
+  ]
+ },
+ {
+  "id": "kcna-kubectl-path-to-cluster",
+  "deck": "core",
+  "q": "What happens in the background when you run a kubectl command?",
+  "a": "kubectl translates it into one or more HTTP requests to the Kubernetes API. The API server validates each request, applies it to the cluster state stored in etcd and returns the result.",
+  "key": [
+   "HTTP requests",
+   "API server validates",
+   "state in etcd"
+  ],
+  "quote": "When you run a command, kubectl translates your intent into one or more HTTP requests to the Kubernetes API. The API server validates each request, applies it to the cluster state stored in etcd, and returns the result.",
+  "src": "source:kubernetes/docs__concepts__overview__kubectl.txt",
+  "p": 1,
+  "covers": [
+   "1.3"
+  ]
+ },
+ {
+  "id": "kcna-kubectl-config-location",
+  "deck": "core",
+  "q": "Where does kubectl look for its configuration by default, and how can you point it to another file?",
+  "a": "In a file named config in the $HOME/.kube directory. You can specify other kubeconfig files with the KUBECONFIG environment variable or the --kubeconfig flag.",
+  "key": [
+   "$HOME/.kube/config",
+   "KUBECONFIG",
+   "--kubeconfig"
+  ],
+  "quote": "For configuration, kubectl looks for a file named config in the $HOME/.kube directory. You can specify other kubeconfig files by setting the KUBECONFIG environment variable or by setting the --kubeconfig flag.",
+  "src": "source:kubernetes/docs__concepts__overview__kubectl.txt",
+  "p": 1,
+  "covers": [
+   "1.3"
+  ]
+ },
+ {
+  "id": "kcna-kubectl-use-context",
+  "deck": "core",
+  "q": "Your kubeconfig defines several clusters. With which command do you switch the active context?",
+  "a": "kubectl config use-context",
+  "key": [
+   "kubectl config use-context"
+  ],
+  "quote": "Because your kubeconfig can define multiple clusters, users, and contexts, you can use kubectl to switch between clusters without reconfiguring your environment. Run kubectl config use-context to change the active context.",
+  "src": "source:kubernetes/docs__concepts__overview__kubectl.txt",
+  "p": 2,
+  "covers": [
+   "1.3"
+  ]
+ },
+ {
+  "id": "kcna-kubectl-version-skew",
+  "deck": "core",
+  "q": "How far may the kubectl version differ from the control plane version?",
+  "a": "By one minor version, older or newer.",
+  "key": [
+   "plus or minus one minor version"
+  ],
+  "quote": "The kubectl tool supports a version skew of plus-or-minus one minor version relative to the cluster's control plane.",
+  "src": "source:kubernetes/docs__concepts__overview__kubectl.txt",
+  "p": 2,
+  "covers": [
+   "1.3"
+  ]
+ },
+ {
+  "id": "kcna-kubeconfig-context-parts",
+  "deck": "core",
+  "q": "Which three parameters does a context in a kubeconfig file group together?",
+  "a": "Cluster, namespace and user.",
+  "key": [
+   "cluster",
+   "namespace",
+   "user"
+  ],
+  "quote": "A context element in a kubeconfig file is used to group access parameters under a convenient name. Each context has three parameters: cluster, namespace, and user.",
+  "src": "source:kubernetes/docs__concepts__configuration__organize-cluster-access-kubeconfig.txt",
+  "p": 3,
+  "covers": [
+   "1.3"
+  ]
+ },
+ {
+  "id": "kcna-declarative-for-production",
+  "deck": "core",
+  "q": "Why prefer kubectl apply with version-controlled files over imperative commands for production workloads?",
+  "a": "Declarative management helps you track changes, collaborate and integrate with GitOps workflows. Imperative commands such as kubectl create are harder to reproduce and audit.",
+  "key": [
+   "track changes",
+   "GitOps",
+   "imperative is hard to audit"
+  ],
+  "quote": "For production workloads, prefer declarative object management using kubectl apply with version-controlled configuration files. Declarative management helps you track changes, collaborate, and integrate with GitOps workflows. Imperative commands (such as kubectl create or kubectl run) are useful for development and experimentation, but are harder to reproduce and audit.",
+  "src": "source:kubernetes/docs__concepts__overview__kubectl.txt",
+  "p": 1,
+  "covers": [
+   "1.3"
+  ]
+ },
+ {
+  "id": "kcna-one-management-technique",
+  "deck": "core",
+  "q": "One colleague manages an object with imperative commands, another with declarative files. What is the risk?",
+  "a": "Mixing techniques for the same object results in undefined behavior. An object should be managed using only one technique.",
+  "key": [
+   "undefined behavior",
+   "one technique per object"
+  ],
+  "quote": "A Kubernetes object should be managed using only one technique. Mixing and matching techniques for the same object results in undefined behavior.",
+  "src": "source:kubernetes/docs__concepts__overview__working-with-objects__object-management.txt",
+  "p": 2,
+  "covers": [
+   "1.3"
+  ]
+ },
+ {
+  "id": "kcna-declarative-operations-detected",
+  "deck": "core",
+  "q": "In declarative object configuration, who decides whether an object is created, updated or deleted?",
+  "a": "kubectl detects these operations automatically for each object. The user works on local configuration files but does not define the operations.",
+  "key": [
+   "kubectl detects per object",
+   "local files"
+  ],
+  "quote": "When using declarative object configuration, a user operates on object configuration files stored locally, however the user does not define the operations to be taken on the files. Create, update, and delete operations are automatically detected per-object by kubectl.",
+  "src": "source:kubernetes/docs__concepts__overview__working-with-objects__object-management.txt",
+  "p": 3,
+  "covers": [
+   "1.3"
+  ]
+ },
+ {
+  "id": "kcna-namespace-purpose",
+  "deck": "core",
+  "q": "What do namespaces give you within one cluster?",
+  "a": "A mechanism for isolating groups of resources within a single cluster.",
+  "key": [
+   "isolating groups of resources"
+  ],
+  "quote": "In Kubernetes, namespaces provide a mechanism for isolating groups of resources within a single cluster.",
+  "src": "source:kubernetes/docs__concepts__overview__working-with-objects__namespaces.txt",
+  "p": 1,
+  "covers": [
+   "1.3"
+  ]
+ },
+ {
+  "id": "kcna-namespace-name-uniqueness",
+  "deck": "core",
+  "q": "May two Deployments both be called web if they are in different namespaces?",
+  "a": "Yes. Names of resources need to be unique within a namespace, but not across namespaces.",
+  "key": [
+   "unique within a namespace only"
+  ],
+  "quote": "Names of resources need to be unique within a namespace, but not across namespaces.",
+  "src": "source:kubernetes/docs__concepts__overview__working-with-objects__namespaces.txt",
+  "p": 1,
+  "covers": [
+   "1.3"
+  ]
+ },
+ {
+  "id": "kcna-not-namespaced-resources",
+  "deck": "core",
+  "q": "Which of these are not in any namespace: Pods, Services, Nodes, PersistentVolumes?",
+  "a": "Nodes and PersistentVolumes. Most resources, such as Pods and Services, are in a namespace.",
+  "key": [
+   "Nodes",
+   "PersistentVolumes"
+  ],
+  "quote": "Most Kubernetes resources (e.g. Pods, Services, Deployments, and others) are in some namespaces. However namespace resources are not themselves in a namespace. And low-level resources, such as Nodes and PersistentVolumes, are not in any namespace.",
+  "src": "source:kubernetes/docs__concepts__overview__working-with-objects__namespaces.txt",
+  "p": 2,
+  "covers": [
+   "1.3"
+  ]
+ },
+ {
+  "id": "kcna-namespace-vs-labels",
+  "deck": "core",
+  "q": "You run two versions of the same software. Do you need a separate namespace for each?",
+  "a": "No, that is not necessary. Use labels to distinguish the resources within the same namespace.",
+  "key": [
+   "labels",
+   "same namespace"
+  ],
+  "quote": "It is not necessary to use multiple namespaces to separate slightly different resources, such as different versions of the same software: use labels to distinguish resources within the same namespace.",
+  "src": "source:kubernetes/docs__concepts__overview__working-with-objects__namespaces.txt",
+  "p": 2,
+  "covers": [
+   "1.3"
+  ]
+ },
+ {
+  "id": "kcna-kube-system-namespace",
+  "deck": "core",
+  "q": "Which namespace is meant for objects created by the Kubernetes system itself?",
+  "a": "kube-system",
+  "key": [
+   "kube-system"
+  ],
+  "quote": "kube-system : The namespace for objects created by the Kubernetes system.",
+  "src": "source:kubernetes/docs__concepts__overview__working-with-objects__namespaces.txt",
+  "p": 2,
+  "covers": [
+   "1.3"
+  ]
+ },
+ {
+  "id": "kcna-labels-purpose",
+  "deck": "core",
+  "q": "What are labels, and for what can you use them?",
+  "a": "Key/value pairs attached to objects such as Pods. You can use them to organize objects and to select subsets of them.",
+  "key": [
+   "key/value pairs",
+   "organize",
+   "select"
+  ],
+  "quote": "Labels are key/value pairs that are attached to objects such as Pods. Labels are intended to be used to specify identifying attributes of objects that are meaningful and relevant to users, but do not directly imply semantics to the core system. Labels can be used to organize and to select subsets of objects.",
+  "src": "source:kubernetes/docs__concepts__overview__working-with-objects__labels.txt",
+  "p": 1,
+  "covers": [
+   "1.3"
+  ]
+ },
+ {
+  "id": "kcna-labels-vs-annotations",
+  "deck": "core",
+  "q": "You want to attach a large piece of structured, non-identifying metadata to an object. What do you use?",
+  "a": "An annotation. Its metadata can be small or large, structured or unstructured, and can include characters that labels do not permit.",
+  "key": [
+   "annotation",
+   "non-identifying",
+   "any size"
+  ],
+  "quote": "A key-value pair that is used to attach arbitrary non-identifying metadata to objects. The metadata in an annotation can be small or large, structured or unstructured, and can include characters not permitted by labels.",
+  "src": "source:kubernetes/docs__reference__glossary__annotation.txt",
+  "p": 2,
+  "covers": [
+   "1.3"
+  ]
+ },
+ {
+  "id": "kcna-label-selector-comma",
+  "deck": "core",
+  "q": "A label selector contains several requirements separated by commas. Must an object meet all of them or just one?",
+  "a": "All of them: the comma acts as a logical AND.",
+  "key": [
+   "comma = AND"
+  ],
+  "quote": "A label selector can be made of multiple requirements which are comma-separated. In the case of multiple requirements, all must be satisfied so the comma separator acts as a logical AND (&&) operator.",
+  "src": "source:kubernetes/docs__concepts__overview__working-with-objects__labels.txt",
+  "p": 3,
+  "covers": [
+   "1.3"
+  ]
+ },
+ {
+  "id": "kcna-configmap-purpose",
+  "deck": "core",
+  "q": "What does a ConfigMap store, and how does it help when you move an application between environments?",
+  "a": "It stores non-confidential data in key-value pairs. It decouples environment-specific configuration from the container images, so applications are easily portable.",
+  "key": [
+   "non-confidential key-value data",
+   "decoupled from image"
+  ],
+  "quote": "A ConfigMap is an API object used to store non-confidential data in key-value pairs. Pods can consume ConfigMaps as environment variables, command-line arguments, or as configuration files in a volume. A ConfigMap allows you to decouple environment-specific configuration from your container images, so that your applications are easily portable.",
+  "src": "source:kubernetes/docs__concepts__configuration__configmap.txt",
+  "p": 1,
+  "covers": [
+   "1.3"
+  ]
+ },
+ {
+  "id": "kcna-configmap-env-not-updated",
+  "deck": "core",
+  "q": "You change a ConfigMap that a Pod consumes as environment variables. Does the running Pod see the new values?",
+  "a": "No. Values consumed as environment variables are not updated automatically and require a Pod restart.",
+  "key": [
+   "no automatic update",
+   "Pod restart"
+  ],
+  "quote": "ConfigMaps consumed as environment variables are not updated automatically and require a pod restart.",
+  "src": "source:kubernetes/docs__concepts__configuration__configmap.txt",
+  "p": 2,
+  "covers": [
+   "1.3"
+  ]
+ },
+ {
+  "id": "kcna-configmap-size-limit",
+  "deck": "core",
+  "q": "Your settings need 3 MiB. Can you put them into one ConfigMap?",
+  "a": "No. The data in a ConfigMap cannot exceed 1 MiB. Consider mounting a volume or using a separate database or file service.",
+  "key": [
+   "1 MiB",
+   "volume, database or file service"
+  ],
+  "quote": "A ConfigMap is not designed to hold large chunks of data. The data stored in a ConfigMap cannot exceed 1 MiB. If you need to store settings that are larger than this limit, you may want to consider mounting a volume or use a separate database or file service.",
+  "src": "source:kubernetes/docs__concepts__configuration__configmap.txt",
+  "p": 3,
+  "covers": [
+   "1.3"
+  ]
+ },
+ {
+  "id": "kcna-secret-vs-configmap",
+  "deck": "core",
+  "q": "What distinguishes a Secret from a ConfigMap?",
+  "a": "The two are similar, but Secrets are specifically intended to hold confidential data.",
+  "key": [
+   "confidential data"
+  ],
+  "quote": "Secrets are similar to ConfigMaps but are specifically intended to hold confidential data.",
+  "src": "source:kubernetes/docs__concepts__configuration__secret.txt",
+  "p": 1,
+  "covers": [
+   "1.3"
+  ]
+ },
+ {
+  "id": "kcna-secret-unencrypted-default",
+  "deck": "core",
+  "q": "How are Secrets stored in etcd by default, and who can retrieve them?",
+  "a": "Unencrypted. Anyone with access to etcd can retrieve them, and so can anyone with API access.",
+  "key": [
+   "unencrypted by default",
+   "etcd or API access"
+  ],
+  "quote": "Kubernetes Secrets are, by default, stored unencrypted in the API server's underlying data store (etcd). Anyone with API access can retrieve or modify a Secret, and so can anyone with access to etcd.",
+  "src": "source:kubernetes/docs__concepts__configuration__secret.txt",
+  "p": 1,
+  "covers": [
+   "1.3"
+  ]
+ },
+ {
+  "id": "kcna-api-access-stages",
+  "deck": "core",
+  "q": "A request has passed authentication. What does the API server check next, and on what basis is the request approved?",
+  "a": "Authorization. The request is authorized if an existing policy declares that the user has permission to complete the requested action.",
+  "key": [
+   "authorization",
+   "existing policy"
+  ],
+  "quote": "After the request is authenticated as coming from a specific user, the request must be authorized. This is shown as step 2 in the diagram. A request must include the username of the requester, the requested action, and the object affected by the action. The request is authorized if an existing policy declares that the user has permissions to complete the requested action.",
+  "src": "source:kubernetes/docs__concepts__security__controlling-access.txt",
+  "p": 1,
+  "covers": [
+   "1.3"
+  ]
+ },
+ {
+  "id": "kcna-api-401-vs-403",
+  "deck": "core",
+  "q": "The API server answers one request with 401 and another with 403. What went wrong in each case?",
+  "a": "401: the request could not be authenticated. 403: all authorization modules denied the request.",
+  "key": [
+   "401 authentication",
+   "403 authorization"
+  ],
+  "quote": "If the request cannot be authenticated, it is rejected with HTTP status code 401. […] If all of the modules deny the request, then the request is denied (HTTP status code 403).",
+  "src": "source:kubernetes/docs__concepts__security__controlling-access.txt",
+  "p": 2,
+  "covers": [
+   "1.3"
+  ]
+ },
+ {
+  "id": "kcna-admission-control-what",
+  "deck": "core",
+  "q": "What can admission control modules do with a request, and do they also act on pure read requests?",
+  "a": "They can modify or reject requests. They act on requests that create, modify, delete or connect to an object, but not on requests that merely read objects.",
+  "key": [
+   "modify or reject",
+   "not on reads"
+  ],
+  "quote": "Admission Control modules are software modules that can modify or reject requests. […] Admission controllers act on requests that create, modify, delete, or connect to (proxy) an object. Admission controllers do not act on requests that merely read objects.",
+  "src": "source:kubernetes/docs__concepts__security__controlling-access.txt",
+  "p": 2,
+  "covers": [
+   "1.3"
+  ]
+ },
+ {
+  "id": "kcna-rbac-additive",
+  "deck": "core",
+  "q": "Can an RBAC Role contain a rule that forbids something?",
+  "a": "No. Permissions are purely additive; there are no \"deny\" rules.",
+  "key": [
+   "purely additive",
+   "no deny rules"
+  ],
+  "quote": "An RBAC Role or ClusterRole contains rules that represent a set of permissions. Permissions are purely additive (there are no \"deny\" rules).",
+  "src": "source:kubernetes/docs__reference__access-authn-authz__rbac.txt",
+  "p": 2,
+  "covers": [
+   "1.3"
+  ]
+ },
+ {
+  "id": "kcna-role-vs-clusterrole",
+  "deck": "core",
+  "q": "When do you use a Role and when a ClusterRole?",
+  "a": "A Role to define a role within a namespace, a ClusterRole to define one cluster-wide.",
+  "key": [
+   "Role: namespace",
+   "ClusterRole: cluster-wide"
+  ],
+  "quote": "If you want to define a role within a namespace, use a Role; if you want to define a role cluster-wide, use a ClusterRole.",
+  "src": "source:kubernetes/docs__reference__access-authn-authz__rbac.txt",
+  "p": 1,
+  "covers": [
+   "1.3"
+  ]
+ },
+ {
+  "id": "kcna-rolebinding-purpose",
+  "deck": "core",
+  "q": "A Role exists, but a user still has no rights. What is missing, and how does its cluster-wide variant differ?",
+  "a": "A role binding, which grants the permissions of a role to users, groups or service accounts. A RoleBinding applies within a specific namespace, a ClusterRoleBinding grants access cluster-wide.",
+  "key": [
+   "binding grants the role",
+   "RoleBinding: namespace",
+   "ClusterRoleBinding: cluster"
+  ],
+  "quote": "A role binding grants the permissions defined in a role to a user or set of users. It holds a list of subjects (users, groups, or service accounts), and a reference to the role being granted. A RoleBinding grants permissions within a specific namespace whereas a ClusterRoleBinding grants that access cluster-wide.",
+  "src": "source:kubernetes/docs__reference__access-authn-authz__rbac.txt",
+  "p": 2,
+  "covers": [
+   "1.3"
+  ]
+ },
+ {
+  "id": "kcna-default-serviceaccount",
+  "deck": "core",
+  "q": "You deploy a Pod without assigning a ServiceAccount. Which identity does it get?",
+  "a": "Kubernetes assigns it the default ServiceAccount of its namespace.",
+  "key": [
+   "default ServiceAccount of the namespace"
+  ],
+  "quote": "If you deploy a Pod in a namespace, and you don't manually assign a ServiceAccount to the Pod, Kubernetes assigns the default ServiceAccount for that namespace to the Pod.",
+  "src": "source:kubernetes/docs__concepts__security__service-accounts.txt",
+  "p": 2,
+  "covers": [
+   "1.3"
+  ]
+ },
+ {
+  "id": "kcna-kubectl-describe-vs-get",
+  "deck": "core",
+  "q": "Which kubectl commands do you use to see details of one resource, to read the logs of a container and to run a command inside it?",
+  "a": "kubectl describe shows detailed information about a resource, kubectl logs prints the logs from a container in a Pod, and kubectl exec executes a command on a container in a Pod.",
+  "key": [
+   "describe",
+   "logs",
+   "exec"
+  ],
+  "quote": "kubectl describe - show detailed information about a resource - kubectl logs - print the logs from a container in a pod - kubectl exec - execute a command on a container in a pod",
+  "src": "source:kubernetes/docs__tutorials__kubernetes-basics__explore__explore-intro.txt",
+  "p": 1,
+  "covers": [
+   "1.3"
+  ]
+ },
+ {
+  "id": "kcna-request-vs-limit",
+  "deck": "core",
+  "q": "Who uses a resource request and who enforces a resource limit?",
+  "a": "The kube-scheduler uses the request to decide on which node to place the Pod. The kubelet enforces the limit, so the running workload may not use more of the resource than that.",
+  "key": [
+   "request: kube-scheduler",
+   "limit: kubelet"
+  ],
+  "quote": "When you specify the resource request for a Pod or its containers, the kube-scheduler uses this information to decide which node to place the Pod on. When you specify a resource limit for a Pod or container, the kubelet enforces those limits so that the running workload is not allowed to use more of that resource than the limit you set.",
+  "src": "source:kubernetes/docs__concepts__configuration__manage-resources-containers.txt",
+  "p": 1,
+  "covers": [
+   "1.4"
+  ]
+ },
+ {
+  "id": "kcna-exceed-request-allowed",
+  "deck": "core",
+  "q": "May a container use more of a resource than it requested?",
+  "a": "Yes, if the node where the Pod runs has enough of that resource available.",
+  "key": [
+   "allowed if node has spare"
+  ],
+  "quote": "If the node where a Pod is running has enough of a resource available, it's possible (and allowed) for a container to use more resource than its request for that resource specifies.",
+  "src": "source:kubernetes/docs__concepts__configuration__manage-resources-containers.txt",
+  "p": 2,
+  "covers": [
+   "1.4"
+  ]
+ },
+ {
+  "id": "kcna-cpu-limit-throttling",
+  "deck": "core",
+  "q": "What happens to a container that approaches its CPU limit?",
+  "a": "It is throttled: the kernel restricts its access to the CPU. The CPU limit is a hard limit.",
+  "key": [
+   "throttling",
+   "hard limit"
+  ],
+  "quote": "cpu limits are enforced by CPU throttling. When a container approaches its cpu limit, the kernel will restrict access to the CPU corresponding to the container's limit. Thus, a cpu limit is a hard limit the kernel enforces.",
+  "src": "source:kubernetes/docs__concepts__configuration__manage-resources-containers.txt",
+  "p": 1,
+  "covers": [
+   "1.4"
+  ]
+ },
+ {
+  "id": "kcna-memory-limit-oom",
+  "deck": "core",
+  "q": "A container uses more memory than its limit. Is it always killed at once?",
+  "a": "No. The kernel may terminate it with an out of memory (OOM) kill, but terminations only happen when the kernel detects memory pressure.",
+  "key": [
+   "OOM kill",
+   "only under memory pressure"
+  ],
+  "quote": "memory limits are enforced by the kernel with out of memory (OOM) kills. When a container uses more than its memory limit, the kernel may terminate it. However, terminations only happen when the kernel detects memory pressure. Thus, a container that over allocates memory may not be immediately killed.",
+  "src": "source:kubernetes/docs__concepts__configuration__manage-resources-containers.txt",
+  "p": 1,
+  "covers": [
+   "1.4"
+  ]
+ },
+ {
+  "id": "kcna-limit-without-request",
+  "deck": "core",
+  "q": "You set a memory limit but no request, and no admission-time mechanism applies a default. What request does Kubernetes use?",
+  "a": "It copies the limit and uses it as the request.",
+  "key": [
+   "request = limit"
+  ],
+  "quote": "If you specify a limit for a resource, but do not specify any request, and no admission-time mechanism has applied a default request for that resource, then Kubernetes copies the limit you specified and uses it as the requested value for the resource.",
+  "src": "source:kubernetes/docs__concepts__configuration__manage-resources-containers.txt",
+  "p": 2,
+  "covers": [
+   "1.4"
+  ]
+ },
+ {
+  "id": "kcna-cpu-unit-millicpu",
+  "deck": "core",
+  "q": "What does the CPU quantity 100m mean?",
+  "a": "It is equivalent to 0.1 CPU and is read as \"one hundred millicpu\".",
+  "key": [
+   "0.1 CPU",
+   "millicpu"
+  ],
+  "quote": "For CPU resource units, the quantity expression 0.1 is equivalent to the expression 100m, which can be read as \"one hundred millicpu\".",
+  "src": "source:kubernetes/docs__concepts__configuration__manage-resources-containers.txt",
+  "p": 2,
+  "covers": [
+   "1.4"
+  ]
+ },
+ {
+  "id": "kcna-memory-suffix-case",
+  "deck": "core",
+  "q": "Someone requests 400m of memory. How much is that really, and what was probably meant?",
+  "a": "Only 0.4 bytes, because \"m\" means millibytes. Probably 400 mebibytes (400Mi) or 400 megabytes (400M) was meant.",
+  "key": [
+   "m = millibytes",
+   "400Mi or 400M"
+  ],
+  "quote": "\"M\" means megabytes, while \"m\" means millibytes. If you request 400m of memory, this is a request for 0.4 bytes. Someone who types that probably meant to ask for 400 mebibytes (400Mi) or 400 megabytes (400M).",
+  "src": "source:kubernetes/docs__concepts__configuration__manage-resources-containers.txt",
+  "p": 3,
+  "covers": [
+   "1.4"
+  ]
+ },
+ {
+  "id": "kcna-scheduler-counts-requests",
+  "deck": "core",
+  "q": "The real CPU usage on a node is very low, yet the scheduler refuses to place another Pod there. How can that be?",
+  "a": "The scheduler goes by the sum of the resource requests, not by actual usage. If that capacity check fails, it refuses, which protects against a shortage when usage rises later.",
+  "key": [
+   "sum of requests",
+   "not actual usage",
+   "protects against shortage"
+  ],
+  "quote": "The scheduler ensures that, for each resource type, the sum of the resource requests of the scheduled Pods is less than the capacity of the node. Note that although actual memory or CPU resource usage on nodes is very low, the scheduler still refuses to place a Pod on a node if the capacity check fails. This protects against a resource shortage on a node when resource usage later increases, for example, during a daily peak in request rate.",
+  "src": "source:kubernetes/docs__concepts__configuration__manage-resources-containers.txt",
+  "p": 2,
+  "covers": [
+   "1.4"
+  ]
+ },
+ {
+  "id": "kcna-qos-classes-eviction",
+  "deck": "core",
+  "q": "What are the three QoS classes of Pods, and for what does Kubernetes use them?",
+  "a": "Guaranteed, Burstable and BestEffort. Kubernetes uses them to decide which Pods to evict from a node that is experiencing node pressure.",
+  "key": [
+   "Guaranteed",
+   "Burstable",
+   "BestEffort",
+   "eviction order"
+  ],
+  "quote": "QoS classes are used by Kubernetes to decide which Pods to evict from a Node experiencing Node Pressure. The possible QoS classes are Guaranteed, Burstable, and BestEffort.",
+  "src": "source:kubernetes/docs__concepts__workloads__pods__pod-qos.txt",
+  "p": 1,
+  "covers": [
+   "1.4"
+  ]
+ },
+ {
+  "id": "kcna-qos-besteffort-condition",
+  "deck": "core",
+  "q": "When does a Pod get the QoS class BestEffort?",
+  "a": "Only when none of its containers has a memory or CPU request or limit and the Pod has no Pod-level memory or CPU requests or limits.",
+  "key": [
+   "no CPU or memory requests or limits"
+  ],
+  "quote": "In other words, a Pod is BestEffort only if none of the Containers in the Pod have a memory limit or a memory request, and none of the Containers in the Pod have a CPU limit or a CPU request, and the Pod does not have any Pod-level memory or CPU limits or requests.",
+  "src": "source:kubernetes/docs__concepts__workloads__pods__pod-qos.txt",
+  "p": 3,
+  "covers": [
+   "1.4"
+  ]
+ },
+ {
+  "id": "kcna-qos-guaranteed-eviction",
+  "deck": "core",
+  "q": "Which QoS class is least likely to face eviction?",
+  "a": "Guaranteed. These Pods have the strictest resource limits.",
+  "key": [
+   "Guaranteed",
+   "strictest limits"
+  ],
+  "quote": "Pods that are Guaranteed have the strictest resource limits and are least likely to face eviction.",
+  "src": "source:kubernetes/docs__concepts__workloads__pods__pod-qos.txt",
+  "p": 2,
+  "covers": [
+   "1.4"
+  ]
+ },
+ {
+  "id": "kcna-resourcequota-purpose",
+  "deck": "core",
+  "q": "Several teams share a cluster, and one team should not use more than its share. Which object helps, and what does it limit?",
+  "a": "A ResourceQuota. It limits the aggregate resource consumption per namespace and can also limit how many objects of an API kind may be created there.",
+  "key": [
+   "ResourceQuota",
+   "total per namespace",
+   "object counts"
+  ],
+  "quote": "When several users or teams share a cluster with a fixed number of nodes, there is a concern that one team could use more than its fair share of resources. […] A resource quota, defined by a ResourceQuota object, provides constraints that limit aggregate resource consumption per namespace. A ResourceQuota can also limit the quantity of objects that can be created in a namespace by API kind, as well as the total amount of infrastructure resources that may be consumed by API objects found in that namespace.",
+  "src": "source:kubernetes/docs__concepts__policy__resource-quotas.txt",
+  "p": 1,
+  "covers": [
+   "1.4"
+  ]
+ },
+ {
+  "id": "kcna-resourcequota-violation",
+  "deck": "core",
+  "q": "What happens when creating a resource would violate a quota?",
+  "a": "The control plane rejects the request with HTTP status code 403 Forbidden, with a message explaining the constraint.",
+  "key": [
+   "403 Forbidden",
+   "explanation"
+  ],
+  "quote": "If creating or updating a resource violates a quota constraint, the control plane rejects that request with HTTP status code 403 Forbidden. The error includes a message explaining the constraint that would have been violated.",
+  "src": "source:kubernetes/docs__concepts__policy__resource-quotas.txt",
+  "p": 2,
+  "covers": [
+   "1.4"
+  ]
+ },
+ {
+  "id": "kcna-resourcequota-deployment-short",
+  "deck": "core",
+  "q": "You create a Deployment that needs more resources than are available. Does the creation fail, and where do you see what happened?",
+  "a": "No, the creation succeeds, but the Deployment may not get all of its Pods to exist. Check its status, for example with kubectl describe.",
+  "key": [
+   "creation succeeds",
+   "Pods missing",
+   "kubectl describe"
+  ],
+  "quote": "If you create a Deployment that tries to use more resources than are available, the creation of the Deployment (or other workload management object) succeeds, but the Deployment may not be able to get all of the Pods it manages to exist. In that case you can check the status of the Deployment, for example with kubectl describe, to see what has happened.",
+  "src": "source:kubernetes/docs__concepts__policy__resource-quotas.txt",
+  "p": 3,
+  "covers": [
+   "1.4"
+  ]
+ },
+ {
+  "id": "kcna-limitrange-vs-quota",
+  "deck": "core",
+  "q": "A single Pod should not claim too much of a namespace. What does a LimitRange constrain?",
+  "a": "The resource allocations (limits and requests) that you can specify for each applicable kind of object, such as a Pod or PersistentVolumeClaim, in a namespace.",
+  "key": [
+   "per object",
+   "requests and limits"
+  ],
+  "quote": "A LimitRange is a policy to constrain the resource allocations (limits and requests) that you can specify for each applicable object kind (such as Pod or PersistentVolumeClaim) in a namespace.",
+  "src": "source:kubernetes/docs__concepts__policy__limit-range.txt",
+  "p": 3,
+  "covers": [
+   "1.4"
+  ]
+ },
+ {
+  "id": "kcna-limitrange-defaults",
+  "deck": "core",
+  "q": "Developers keep forgetting to set CPU and memory values. How can a LimitRange help?",
+  "a": "It can set a default request and limit for compute resources in a namespace and automatically inject them into containers at runtime.",
+  "key": [
+   "defaults injected"
+  ],
+  "quote": "A LimitRange provides constraints that can: - Enforce minimum and maximum compute resources usage per Pod or Container in a namespace. - Enforce minimum and maximum storage request per PersistentVolumeClaim in a namespace. - Enforce a ratio between request and limit for a resource in a namespace. - Set default request/limit for compute resources in a namespace and automatically inject them to Containers at runtime.",
+  "src": "source:kubernetes/docs__concepts__policy__limit-range.txt",
+  "p": 2,
+  "covers": [
+   "1.4"
+  ]
+ },
+ {
+  "id": "kcna-node-cordon-effect",
+  "deck": "core",
+  "q": "You mark a node as unschedulable. What happens to new Pods and to the Pods already running there?",
+  "a": "The scheduler places no new Pods on that node, and existing Pods on it are not affected. Pods of a DaemonSet are an exception: they tolerate running on an unschedulable node.",
+  "key": [
+   "no new Pods",
+   "existing Pods stay",
+   "DaemonSet Pods tolerate it"
+  ],
+  "quote": "Marking a node as unschedulable prevents the scheduler from placing new pods onto that Node but does not affect existing Pods on the Node. […] Pods that are part of a DaemonSet tolerate being run on an unschedulable Node.",
+  "src": "source:kubernetes/docs__concepts__architecture__nodes.txt",
+  "p": 1,
+  "covers": [
+   "1.4"
+  ]
+ },
+ {
+  "id": "kcna-drain-purpose",
+  "deck": "core",
+  "q": "You want to do a kernel upgrade on a node. How do you get its Pods off safely first?",
+  "a": "Use kubectl drain. It safely evicts the Pods: containers can terminate gracefully, and your PodDisruptionBudgets are respected.",
+  "key": [
+   "kubectl drain",
+   "graceful",
+   "respects PDBs"
+  ],
+  "quote": "You can use kubectl drain to safely evict all of your pods from a node before you perform maintenance on the node (e.g. kernel upgrade, hardware maintenance, etc.). Safe evictions allow the pod's containers to gracefully terminate and will respect the PodDisruptionBudgets you have specified.",
+  "src": "source:kubernetes/docs__tasks__administer-cluster__safely-drain-node.txt",
+  "p": 1,
+  "covers": [
+   "1.4"
+  ]
+ },
+ {
+  "id": "kcna-drain-daemonset-pods",
+  "deck": "core",
+  "q": "Why does kubectl drain need the option --ignore-daemonsets on a node with DaemonSet Pods?",
+  "a": "Drain alone does not remove these Pods from the node, because the DaemonSet controller immediately replaces missing Pods with new equivalent ones.",
+  "key": [
+   "DaemonSet controller replaces Pods"
+  ],
+  "quote": "If there are pods managed by a DaemonSet, you will need to specify --ignore-daemonsets with kubectl to successfully drain the node. The kubectl drain subcommand on its own does not actually drain a node of its DaemonSet pods: the DaemonSet controller (part of the control plane) immediately replaces missing Pods with new equivalent Pods.",
+  "src": "source:kubernetes/docs__tasks__administer-cluster__safely-drain-node.txt",
+  "p": 3,
+  "covers": [
+   "1.4"
+  ]
+ },
+ {
+  "id": "kcna-uncordon-after-maintenance",
+  "deck": "core",
+  "q": "You left a drained node in the cluster during maintenance. How do you let Kubernetes schedule new Pods there again?",
+  "a": "Run kubectl uncordon with the name of the node.",
+  "key": [
+   "kubectl uncordon"
+  ],
+  "quote": "If you leave the node in the cluster during the maintenance operation, you need to run kubectl uncordon <node name> afterwards to tell Kubernetes that it can resume scheduling new pods onto the node.",
+  "src": "source:kubernetes/docs__tasks__administer-cluster__safely-drain-node.txt",
+  "p": 2,
+  "covers": [
+   "1.4"
+  ]
+ },
+ {
+  "id": "kcna-pdb-purpose",
+  "deck": "core",
+  "q": "What does a PodDisruptionBudget limit?",
+  "a": "The number of Pods of a replicated application that are down simultaneously from voluntary disruptions.",
+  "key": [
+   "Pods down at the same time",
+   "voluntary disruptions"
+  ],
+  "quote": "A PDB limits the number of Pods of a replicated application that are down simultaneously from voluntary disruptions.",
+  "src": "source:kubernetes/docs__concepts__workloads__pods__disruptions.txt",
+  "p": 1,
+  "covers": [
+   "1.4"
+  ]
+ },
+ {
+  "id": "kcna-pdb-involuntary",
+  "deck": "core",
+  "q": "Can a PodDisruptionBudget prevent an outage caused by an involuntary disruption?",
+  "a": "No. PDBs cannot prevent involuntary disruptions, but these do count against the budget.",
+  "key": [
+   "cannot prevent",
+   "counts against budget"
+  ],
+  "quote": "Involuntary disruptions cannot be prevented by PDBs; however they do count against the budget.",
+  "src": "source:kubernetes/docs__reference__glossary__pod-disruption-budget.txt",
+  "p": 2,
+  "covers": [
+   "1.4"
+  ]
+ },
+ {
+  "id": "kcna-node-pressure-eviction",
+  "deck": "core",
+  "q": "Consumption of memory or disk space on a node reaches a specific level. How can the kubelet react?",
+  "a": "It can proactively fail one or more Pods on the node to reclaim resources and prevent starvation.",
+  "key": [
+   "kubelet fails Pods",
+   "reclaim resources"
+  ],
+  "quote": "The kubelet monitors resources like memory, disk space, and filesystem inodes on your cluster's nodes. When one or more of these resources reach specific consumption levels, the kubelet can proactively fail one or more pods on the node to reclaim resources and prevent starvation.",
+  "src": "source:kubernetes/docs__concepts__scheduling-eviction__node-pressure-eviction.txt",
+  "p": 2,
+  "covers": [
+   "1.4"
+  ]
+ },
+ {
+  "id": "kcna-node-pressure-ignores-pdb",
+  "deck": "core",
+  "q": "Does node-pressure eviction respect your PodDisruptionBudget?",
+  "a": "No. In this process the kubelet respects neither the PodDisruptionBudget nor the Pod's terminationGracePeriodSeconds.",
+  "key": [
+   "not respected",
+   "no grace period setting"
+  ],
+  "quote": "Node-pressure eviction is the process by which the kubelet proactively terminates pods to reclaim resource on nodes. […] The kubelet does not respect your configured PodDisruptionBudget or the pod's terminationGracePeriodSeconds.",
+  "src": "source:kubernetes/docs__concepts__scheduling-eviction__node-pressure-eviction.txt",
+  "p": 3,
+  "covers": [
+   "1.4"
+  ]
+ },
+ {
+  "id": "kcna-upgrade-drain-node-first",
+  "deck": "core",
+  "q": "You upgrade a cluster to Kubernetes 1.38. What do you do with each node?",
+  "a": "Drain it, then either replace it with a new node that uses the 1.38 kubelet, or upgrade the kubelet on it and bring it back into service.",
+  "key": [
+   "drain",
+   "replace or upgrade kubelet"
+  ],
+  "quote": "For each node in your cluster, drain that node and then either replace it with a new node that uses the 1.38 kubelet, or upgrade the kubelet on that node and bring the node back into service.",
+  "src": "source:kubernetes/docs__tasks__administer-cluster__cluster-upgrade.txt",
+  "p": 2,
+  "covers": [
+   "1.4"
+  ]
+ },
+ {
+  "id": "kcna-node-autoscaling-trigger",
+  "deck": "core",
+  "q": "Some Pods cannot be scheduled on the existing nodes. How can node autoscaling react?",
+  "a": "New nodes can be automatically added to the cluster to accommodate the Pods.",
+  "key": [
+   "new nodes added"
+  ],
+  "quote": "If there are Pods in a cluster that can't be scheduled on existing Nodes, new Nodes can be automatically added to the cluster—provisioned—to accommodate the Pods.",
+  "src": "source:kubernetes/docs__concepts__cluster-administration__node-autoscaling.txt",
+  "p": 2,
+  "covers": [
+   "1.4"
+  ]
+ },
+ {
+  "id": "kcna-scheduling-meaning",
+  "deck": "core",
+  "q": "What does \"scheduling\" mean in Kubernetes?",
+  "a": "Making sure that Pods are matched to nodes so that the kubelet can run them.",
+  "key": [
+   "match Pods to nodes"
+  ],
+  "quote": "In Kubernetes, scheduling refers to making sure that Pods are matched to Nodes so that Kubelet can run them.",
+  "src": "source:kubernetes/docs__concepts__scheduling-eviction__kube-scheduler.txt",
+  "p": 1,
+  "covers": [
+   "1.5"
+  ]
+ },
+ {
+  "id": "kcna-scheduler-watches-for",
+  "deck": "core",
+  "q": "Which Pods does a scheduler look for, and what is its task for each of them?",
+  "a": "Newly created Pods that have no node assigned. For each one it has to find the best node to run on.",
+  "key": [
+   "Pods without a node",
+   "find best node"
+  ],
+  "quote": "A scheduler watches for newly created Pods that have no Node assigned. For every Pod that the scheduler discovers, the scheduler becomes responsible for finding the best Node for that Pod to run on.",
+  "src": "source:kubernetes/docs__concepts__scheduling-eviction__kube-scheduler.txt",
+  "p": 1,
+  "covers": [
+   "1.5"
+  ]
+ },
+ {
+  "id": "kcna-scheduler-two-steps",
+  "deck": "core",
+  "q": "In which two steps does kube-scheduler choose a node?",
+  "a": "Filtering finds the nodes where it is feasible to schedule the Pod. Scoring then ranks the remaining nodes to choose the most suitable one.",
+  "key": [
+   "filtering",
+   "scoring"
+  ],
+  "quote": "kube-scheduler selects a node for the pod in a 2-step operation: 1. Filtering 1. Scoring […] The filtering step finds the set of Nodes where it's feasible to schedule the Pod. […] In the scoring step, the scheduler ranks the remaining nodes to choose the most suitable Pod placement.",
+  "src": "source:kubernetes/docs__concepts__scheduling-eviction__kube-scheduler.txt",
+  "p": 1,
+  "covers": [
+   "1.5"
+  ]
+ },
+ {
+  "id": "kcna-scheduler-no-suitable-node",
+  "deck": "core",
+  "q": "No node meets the requirements of a Pod. What happens to the Pod?",
+  "a": "It remains unscheduled until the scheduler is able to place it.",
+  "key": [
+   "stays unscheduled"
+  ],
+  "quote": "In a cluster, Nodes that meet the scheduling requirements for a Pod are called feasible nodes. If none of the nodes are suitable, the pod remains unscheduled until the scheduler is able to place it.",
+  "src": "source:kubernetes/docs__concepts__scheduling-eviction__kube-scheduler.txt",
+  "p": 2,
+  "covers": [
+   "1.5"
+  ]
+ },
+ {
+  "id": "kcna-scheduler-binding",
+  "deck": "core",
+  "q": "What is \"binding\" in scheduling?",
+  "a": "The process in which the scheduler notifies the API server of its decision about the node for a Pod.",
+  "key": [
+   "scheduler informs API server"
+  ],
+  "quote": "The scheduler finds feasible Nodes for a Pod and then runs a set of functions to score the feasible Nodes and picks a Node with the highest score among the feasible ones to run the Pod. The scheduler then notifies the API server about this decision in a process called binding.",
+  "src": "source:kubernetes/docs__concepts__scheduling-eviction__kube-scheduler.txt",
+  "p": 3,
+  "covers": [
+   "1.5"
+  ]
+ },
+ {
+  "id": "kcna-scheduler-factors",
+  "deck": "core",
+  "q": "Besides resource requirements, name three factors that go into scheduling decisions.",
+  "a": "For example hardware, software and policy constraints, affinity and anti-affinity specifications, and data locality.",
+  "key": [
+   "constraints",
+   "affinity/anti-affinity",
+   "data locality"
+  ],
+  "quote": "Factors that need to be taken into account for scheduling decisions include individual and collective resource requirements, hardware / software / policy constraints, affinity and anti-affinity specifications, data locality, inter-workload interference, and so on.",
+  "src": "source:kubernetes/docs__concepts__scheduling-eviction__kube-scheduler.txt",
+  "p": 2,
+  "covers": [
+   "1.5"
+  ]
+ },
+ {
+  "id": "kcna-nodeselector-simple",
+  "deck": "core",
+  "q": "What is the simplest way to restrict a Pod to nodes with certain labels?",
+  "a": "Add the nodeSelector field to the Pod specification. Kubernetes then only schedules the Pod onto nodes that have each of the labels you specify.",
+  "key": [
+   "nodeSelector",
+   "all labels must match"
+  ],
+  "quote": "nodeSelector is the simplest recommended form of node selection constraint. You can add the nodeSelector field to your Pod specification and specify the node labels you want the target node to have. Kubernetes only schedules the Pod onto nodes that have each of the labels you specify.",
+  "src": "source:kubernetes/docs__concepts__scheduling-eviction__assign-pod-node.txt",
+  "p": 1,
+  "covers": [
+   "1.5"
+  ]
+ },
+ {
+  "id": "kcna-affinity-over-nodeselector",
+  "deck": "core",
+  "q": "A Pod should prefer certain nodes but still start if none is available. Why is affinity the right tool here?",
+  "a": "With affinity you can mark a rule as soft or preferred, so the scheduler still schedules the Pod even if it cannot find a matching node.",
+  "key": [
+   "soft or preferred rule"
+  ],
+  "quote": "Some of the benefits of affinity and anti-affinity include: - The affinity/anti-affinity language is more expressive. nodeSelector only selects nodes with all the specified labels. Affinity/anti-affinity gives you more control over the selection logic. - You can indicate that a rule is soft or preferred, so that the scheduler still schedules the Pod even if it can't find a matching node.",
+  "src": "source:kubernetes/docs__concepts__scheduling-eviction__assign-pod-node.txt",
+  "p": 2,
+  "covers": [
+   "1.5"
+  ]
+ },
+ {
+  "id": "kcna-node-affinity-required-preferred",
+  "deck": "core",
+  "q": "How do the two types of node affinity differ when no node meets the rule?",
+  "a": "With requiredDuringSchedulingIgnoredDuringExecution the Pod cannot be scheduled. With preferredDuringSchedulingIgnoredDuringExecution the scheduler still schedules it.",
+  "key": [
+   "required: not scheduled",
+   "preferred: scheduled anyway"
+  ],
+  "quote": "requiredDuringSchedulingIgnoredDuringExecution: The scheduler can't schedule the Pod unless the rule is met. This functions like nodeSelector, but with a more expressive syntax. - preferredDuringSchedulingIgnoredDuringExecution: The scheduler tries to find a node that meets the rule. If a matching node is not available, the scheduler still schedules the Pod.",
+  "src": "source:kubernetes/docs__concepts__scheduling-eviction__assign-pod-node.txt",
+  "p": 1,
+  "covers": [
+   "1.5"
+  ]
+ },
+ {
+  "id": "kcna-ignored-during-execution",
+  "deck": "core",
+  "q": "A node's labels change after a Pod was scheduled there by node affinity. What does \"IgnoredDuringExecution\" mean for the Pod?",
+  "a": "The Pod continues to run.",
+  "key": [
+   "keeps running"
+  ],
+  "quote": "In the preceding types, IgnoredDuringExecution means that if the node labels change after Kubernetes schedules the Pod, the Pod continues to run.",
+  "src": "source:kubernetes/docs__concepts__scheduling-eviction__assign-pod-node.txt",
+  "p": 2,
+  "covers": [
+   "1.5"
+  ]
+ },
+ {
+  "id": "kcna-pod-affinity-basis",
+  "deck": "core",
+  "q": "What do inter-pod affinity and anti-affinity look at, in contrast to node affinity?",
+  "a": "At the labels of Pods already running on a node, instead of the labels of the node.",
+  "key": [
+   "Pod labels",
+   "not node labels"
+  ],
+  "quote": "Inter-pod affinity and anti-affinity allow you to constrain which nodes your Pods can be scheduled on based on the labels of Pods already running on that node, instead of the node labels.",
+  "src": "source:kubernetes/docs__concepts__scheduling-eviction__assign-pod-node.txt",
+  "p": 3,
+  "covers": [
+   "1.5"
+  ]
+ },
+ {
+  "id": "kcna-pod-affinity-large-clusters",
+  "deck": "core",
+  "q": "Why are inter-pod affinity and anti-affinity not recommended for clusters with more than several hundred nodes?",
+  "a": "They require substantial amounts of processing, which can slow down scheduling in large clusters significantly.",
+  "key": [
+   "much processing",
+   "slow scheduling"
+  ],
+  "quote": "Inter-pod affinity and anti-affinity require substantial amounts of processing which can slow down scheduling in large clusters significantly. We do not recommend using them in clusters larger than several hundred nodes.",
+  "src": "source:kubernetes/docs__concepts__scheduling-eviction__assign-pod-node.txt",
+  "p": 3,
+  "covers": [
+   "1.5"
+  ]
+ },
+ {
+  "id": "kcna-taint-vs-affinity",
+  "deck": "core",
+  "q": "How do taints work in the opposite direction to node affinity?",
+  "a": "Node affinity is a property of Pods that attracts them to a set of nodes. Taints allow a node to repel a set of Pods.",
+  "key": [
+   "affinity attracts",
+   "taint repels"
+  ],
+  "quote": "Node affinity is a property of Pods that attracts them to a set of nodes (either as a preference or a hard requirement). Taints are the opposite -- they allow a node to repel a set of pods.",
+  "src": "source:kubernetes/docs__concepts__scheduling-eviction__taint-and-toleration.txt",
+  "p": 1,
+  "covers": [
+   "1.5"
+  ]
+ },
+ {
+  "id": "kcna-toleration-no-guarantee",
+  "deck": "core",
+  "q": "A Pod tolerates the taint of a node. Will it certainly run on that node?",
+  "a": "No. Tolerations allow scheduling but do not guarantee it, because the scheduler also evaluates other parameters.",
+  "key": [
+   "allows, no guarantee"
+  ],
+  "quote": "Tolerations are applied to pods. Tolerations allow the scheduler to schedule pods with matching taints. Tolerations allow scheduling but don't guarantee scheduling: the scheduler also evaluates other parameters as part of its function.",
+  "src": "source:kubernetes/docs__concepts__scheduling-eviction__taint-and-toleration.txt",
+  "p": 2,
+  "covers": [
+   "1.5"
+  ]
+ },
+ {
+  "id": "kcna-taint-noexecute-running-pods",
+  "deck": "core",
+  "q": "A node gets a new taint. What happens to Pods already running there without a matching toleration if the effect is NoSchedule, and if it is NoExecute?",
+  "a": "NoSchedule: they are not evicted. NoExecute: they are evicted immediately.",
+  "key": [
+   "NoSchedule: stay",
+   "NoExecute: evicted"
+  ],
+  "quote": "NoExecute : This affects pods that are already running on the node as follows: - Pods that do not tolerate the taint are evicted immediately […] NoSchedule : No new Pods will be scheduled on the tainted node unless they have a matching toleration. Pods currently running on the node are not evicted.",
+  "src": "source:kubernetes/docs__concepts__scheduling-eviction__taint-and-toleration.txt",
+  "p": 2,
+  "covers": [
+   "1.5"
+  ]
+ },
+ {
+  "id": "kcna-taint-prefernoschedule",
+  "deck": "core",
+  "q": "How strict is the taint effect PreferNoSchedule?",
+  "a": "It is a soft version of NoSchedule: the control plane tries to avoid placing a Pod that does not tolerate the taint on the node, but this is not guaranteed.",
+  "key": [
+   "soft",
+   "not guaranteed"
+  ],
+  "quote": "PreferNoSchedule : PreferNoSchedule is a \"preference\" or \"soft\" version of NoSchedule. The control plane will try to avoid placing a Pod that does not tolerate the taint on the node, but it is not guaranteed.",
+  "src": "source:kubernetes/docs__concepts__scheduling-eviction__taint-and-toleration.txt",
+  "p": 3,
+  "covers": [
+   "1.5"
+  ]
+ },
+ {
+  "id": "kcna-taint-special-hardware",
+  "deck": "core",
+  "q": "Only a few nodes have GPUs. How do you keep those nodes free for Pods that need the special hardware?",
+  "a": "Taint the nodes that have the specialized hardware and add a corresponding toleration to the Pods that use it.",
+  "key": [
+   "taint the nodes",
+   "toleration for GPU Pods"
+  ],
+  "quote": "Nodes with Special Hardware: In a cluster where a small subset of nodes have specialized hardware (for example GPUs), it is desirable to keep pods that don't need the specialized hardware off of those nodes, thus leaving room for later-arriving pods that do need the specialized hardware. This can be done by tainting the nodes that have the specialized hardware (e.g. kubectl taint nodes nodename special=true:NoSchedule or kubectl taint nodes nodename special=true:PreferNoSchedule) and adding a corresponding toleration to pods that use the special hardware.",
+  "src": "source:kubernetes/docs__concepts__scheduling-eviction__taint-and-toleration.txt",
+  "p": 2,
+  "covers": [
+   "1.5"
+  ]
+ },
+ {
+  "id": "kcna-nodename-bypasses-scheduler",
+  "deck": "core",
+  "q": "You set .spec.nodeName by hand for a Pod, and the node has a NoSchedule taint. Is the Pod bound to that node?",
+  "a": "Yes. Setting .spec.nodeName bypasses the scheduler, so the Pod is bound to the node even if it has NoSchedule taints.",
+  "key": [
+   "bypasses scheduler",
+   "bound despite NoSchedule"
+  ],
+  "quote": "However, if you manually specify the .spec.nodeName for a Pod, that action bypasses the scheduler; the Pod is then bound onto the node where you assigned it, even if there are NoSchedule taints on that node that you selected.",
+  "src": "source:kubernetes/docs__concepts__scheduling-eviction__taint-and-toleration.txt",
+  "p": 3,
+  "covers": [
+   "1.5"
+  ]
+ },
+ {
+  "id": "kcna-preemption-trigger",
+  "deck": "core",
+  "q": "An important Pod cannot be scheduled. What can the scheduler do with the help of priorities?",
+  "a": "It tries to preempt (evict) lower priority Pods so that the pending Pod can be scheduled.",
+  "key": [
+   "preempt lower priority Pods"
+  ],
+  "quote": "Priority indicates the importance of a Pod relative to other Pods. If a Pod cannot be scheduled, the scheduler tries to preempt (evict) lower priority Pods to make scheduling of the pending Pod possible.",
+  "src": "source:kubernetes/docs__concepts__scheduling-eviction__pod-priority-preemption.txt",
+  "p": 1,
+  "covers": [
+   "1.5"
+  ]
+ },
+ {
+  "id": "kcna-priorityclass-mapping",
+  "deck": "core",
+  "q": "What does a PriorityClass define, and what does a higher value mean?",
+  "a": "It maps a priority class name to an integer value of the priority. The higher the value, the higher the priority.",
+  "key": [
+   "name to integer",
+   "higher = more important"
+  ],
+  "quote": "A PriorityClass is a non-namespaced object that defines a mapping from a priority class name to the integer value of the priority. The name is specified in the name field of the PriorityClass object's metadata. The value is specified in the required value field. The higher the value, the higher the priority.",
+  "src": "source:kubernetes/docs__concepts__scheduling-eviction__pod-priority-preemption.txt",
+  "p": 2,
+  "covers": [
+   "1.5"
+  ]
+ },
+ {
+  "id": "kcna-preemption-never-policy",
+  "deck": "core",
+  "q": "A Pod has preemptionPolicy: Never. What advantage does its priority still give it, and what can it not do?",
+  "a": "It is placed in the scheduling queue ahead of lower-priority Pods, but it cannot preempt other Pods.",
+  "key": [
+   "ahead in queue",
+   "no preemption"
+  ],
+  "quote": "Pods with preemptionPolicy: Never will be placed in the scheduling queue ahead of lower-priority pods, but they cannot preempt other pods.",
+  "src": "source:kubernetes/docs__concepts__scheduling-eviction__pod-priority-preemption.txt",
+  "p": 3,
+  "covers": [
+   "1.5"
+  ]
+ },
+ {
+  "id": "kcna-topology-spread-purpose",
+  "deck": "core",
+  "q": "How can you spread Pods over zones and nodes, and what does this help to achieve?",
+  "a": "With topology spread constraints, which control how Pods are spread among failure domains. This can help to achieve high availability and efficient resource utilization.",
+  "key": [
+   "topology spread constraints",
+   "failure domains",
+   "high availability"
+  ],
+  "quote": "You can use topology spread constraints to control how Pods are spread across your cluster among failure-domains such as regions, zones, nodes, and other user-defined topology domains. This can help to achieve high availability as well as efficient resource utilization.",
+  "src": "source:kubernetes/docs__concepts__scheduling-eviction__topology-spread-constraints.txt",
+  "p": 2,
+  "covers": [
+   "1.5"
+  ]
+ },
+ {
+  "id": "kcna-scheduling-gates",
+  "deck": "core",
+  "q": "A Pod exists already but should not be considered for scheduling yet. Which field controls that?",
+  "a": ".spec.schedulingGates. By specifying or removing it, you control when the Pod is ready to be considered for scheduling.",
+  "key": [
+   ".spec.schedulingGates"
+  ],
+  "quote": "By specifying/removing a Pod's .spec.schedulingGates, you can control when a Pod is ready to be considered for scheduling.",
+  "src": "source:kubernetes/docs__concepts__scheduling-eviction__pod-scheduling-readiness.txt",
+  "p": 3,
+  "covers": [
+   "1.5"
+  ]
+ },
+ {
+  "id": "kcna-preemption-vs-eviction",
+  "deck": "core",
+  "q": "How do preemption and eviction differ?",
+  "a": "Preemption terminates Pods with lower priority so that Pods with higher priority can schedule on nodes. Eviction is the process of terminating one or more Pods on nodes.",
+  "key": [
+   "preemption: for higher priority",
+   "eviction: terminate Pods"
+  ],
+  "quote": "Preemption is the process of terminating Pods with lower Priority so that Pods with higher Priority can schedule on Nodes. Eviction is the process of terminating one or more Pods on Nodes.",
+  "src": "source:kubernetes/docs__concepts__scheduling-eviction.txt",
+  "p": 2,
+  "covers": [
+   "1.5"
+  ]
+ },
+ {
+  "id": "kcna-container-image-contents",
+  "deck": "core",
+  "q": "What does a container image contain?",
+  "a": "Everything needed to run an application: the code and any runtime it requires, application and system libraries, and default values for essential settings.",
+  "key": [
+   "code and runtime",
+   "libraries",
+   "default settings"
+  ],
+  "quote": "A container image is a ready-to-run software package containing everything needed to run an application: the code and any runtime it requires, application and system libraries, and default values for any essential settings.",
+  "src": "source:kubernetes/docs__concepts__containers.txt",
+  "p": 1,
+  "covers": [
+   "1.6"
+  ]
+ },
+ {
+  "id": "kcna-container-change-rebuild",
+  "deck": "core",
+  "q": "You need to change a containerized application that is already running. What is the correct process?",
+  "a": "Build a new image that includes the change, then recreate the container from the updated image. Containers are intended to be immutable, so you should not change the code of a running one.",
+  "key": [
+   "new image",
+   "recreate container",
+   "immutable"
+  ],
+  "quote": "Containers are intended to be stateless and immutable: you should not change the code of a container that is already running. If you have a containerized application and want to make changes, the correct process is to build a new image that includes the change, then recreate the container to start from the updated image.",
+  "src": "source:kubernetes/docs__concepts__containers.txt",
+  "p": 1,
+  "covers": [
+   "1.6"
+  ]
+ },
+ {
+  "id": "kcna-container-vs-vm",
+  "deck": "core",
+  "q": "Why are containers considered lightweight compared with virtual machines?",
+  "a": "They have relaxed isolation properties, so applications share the operating system. A VM is a full machine with its own operating system on virtualized hardware.",
+  "key": [
+   "share the OS",
+   "VM has its own OS"
+  ],
+  "quote": "Each VM is a full machine running all the components, including its own operating system, on top of the virtualized hardware. Container deployment era: Containers are similar to VMs, but they have relaxed isolation properties to share the Operating System (OS) among the applications. Therefore, containers are considered lightweight.",
+  "src": "source:kubernetes/docs__concepts__overview.txt",
+  "p": 1,
+  "covers": [
+   "1.6"
+  ]
+ },
+ {
+  "id": "kcna-container-portability",
+  "deck": "core",
+  "q": "Why are containers portable across clouds and OS distributions?",
+  "a": "Because they are decoupled from the underlying infrastructure.",
+  "key": [
+   "decoupled from infrastructure"
+  ],
+  "quote": "Similar to a VM, a container has its own filesystem, share of CPU, memory, process space, and more. As they are decoupled from the underlying infrastructure, they are portable across clouds and OS distributions.",
+  "src": "source:kubernetes/docs__concepts__overview.txt",
+  "p": 3,
+  "covers": [
+   "1.6"
+  ]
+ },
+ {
+  "id": "kcna-container-runtime-role",
+  "deck": "core",
+  "q": "What is a container runtime responsible for in Kubernetes? Name two that are supported.",
+  "a": "It manages the execution and lifecycle of containers within the Kubernetes environment. Supported examples are containerd and CRI-O.",
+  "key": [
+   "execution and lifecycle",
+   "containerd",
+   "CRI-O"
+  ],
+  "quote": "Container runtimes A fundamental component that empowers Kubernetes to run containers effectively. It is responsible for managing the execution and lifecycle of containers within the Kubernetes environment. Kubernetes supports container runtimes such as containerd, CRI-O, and any other implementation of the Kubernetes CRI (Container Runtime Interface).",
+  "src": "source:kubernetes/docs__concepts__containers.txt",
+  "p": 1,
+  "covers": [
+   "1.6"
+  ]
+ },
+ {
+  "id": "kcna-cri-purpose",
+  "deck": "core",
+  "q": "How can the kubelet work with many different container runtimes without cluster components being recompiled?",
+  "a": "Through the Container Runtime Interface (CRI), a plugin interface. It is the main protocol for communication between the kubelet and the container runtime.",
+  "key": [
+   "CRI",
+   "plugin interface",
+   "kubelet to runtime"
+  ],
+  "quote": "The CRI is a plugin interface which enables the kubelet to use a wide variety of container runtimes, without having a need to recompile the cluster components. You need a working container runtime on each Node in your cluster, so that the kubelet can launch Pods and their containers. The Container Runtime Interface (CRI) is the main protocol for the communication between the kubelet and Container Runtime.",
+  "src": "source:kubernetes/docs__concepts__containers__cri.txt",
+  "p": 1,
+  "covers": [
+   "1.6"
+  ]
+ },
+ {
+  "id": "kcna-dockershim-removal",
+  "deck": "core",
+  "q": "What did dockershim do, and since which version is it gone?",
+  "a": "It allowed the kubelet to communicate with Docker Engine. It was removed from Kubernetes starting with version 1.24.",
+  "key": [
+   "kubelet to Docker Engine",
+   "removed in 1.24"
+  ],
+  "quote": "The dockershim is a component of Kubernetes version 1.23 and earlier. It allows the kubelet to communicate with Docker Engine. Starting with version 1.24, dockershim has been removed from Kubernetes.",
+  "src": "source:kubernetes/docs__reference__glossary__dockershim.txt",
+  "p": 3,
+  "covers": [
+   "1.6"
+  ]
+ },
+ {
+  "id": "kcna-runtimeclass-isolation",
+  "deck": "core",
+  "q": "Some Pods need more isolation than others. How can RuntimeClass help, and what does it cost?",
+  "a": "You can set a different RuntimeClass for those Pods, for example so that they run in a container runtime that uses hardware virtualization. You gain extra isolation at the expense of some additional overhead.",
+  "key": [
+   "RuntimeClass per Pod",
+   "more isolation",
+   "more overhead"
+  ],
+  "quote": "You can set a different RuntimeClass between different Pods to provide a balance of performance versus security. For example, if part of your workload deserves a high level of information security assurance, you might choose to schedule those Pods so that they run in a container runtime that uses hardware virtualization. You'd then benefit from the extra isolation of the alternative runtime, at the expense of some additional overhead.",
+  "src": "source:kubernetes/docs__concepts__containers__runtime-class.txt",
+  "p": 3,
+  "covers": [
+   "1.6"
+  ]
+ },
+ {
+  "id": "kcna-image-default-registry-tag",
+  "deck": "core",
+  "q": "A Pod refers to the image just as \"busybox\". Which registry and which tag does Kubernetes use?",
+  "a": "The Docker public registry and the tag latest.",
+  "key": [
+   "Docker public registry",
+   "latest"
+  ],
+  "quote": "busybox — Image name only, no tag or digest. Kubernetes will use the Docker public registry and latest tag. Equivalent to docker.io/library/busybox:latest.",
+  "src": "source:kubernetes/docs__concepts__containers__images.txt",
+  "p": 2,
+  "covers": [
+   "1.6"
+  ]
+ },
+ {
+  "id": "kcna-image-tag-vs-digest",
+  "deck": "core",
+  "q": "What is the key difference between an image tag and an image digest?",
+  "a": "Tags can be moved to point to different images. Digests are hashes of the image's content and are fixed.",
+  "key": [
+   "tag movable",
+   "digest fixed"
+  ],
+  "quote": "Digests are hashes of the image's content, and are immutable. Tags can be moved to point to different images, but digests are fixed.",
+  "src": "source:kubernetes/docs__concepts__containers__images.txt",
+  "p": 1,
+  "covers": [
+   "1.6"
+  ]
+ },
+ {
+  "id": "kcna-image-latest-production",
+  "deck": "core",
+  "q": "Why should you avoid the :latest tag in production?",
+  "a": "It is harder to track which version of the image is running and more difficult to roll back properly.",
+  "key": [
+   "hard to track",
+   "hard to roll back"
+  ],
+  "quote": "You should avoid using the :latest tag when deploying containers in production as it is harder to track which version of the image is running and more difficult to roll back properly.",
+  "src": "source:kubernetes/docs__concepts__containers__images.txt",
+  "p": 2,
+  "covers": [
+   "1.6"
+  ]
+ },
+ {
+  "id": "kcna-imagepullpolicy-ifnotpresent",
+  "deck": "core",
+  "q": "When does the kubelet pull an image with the pull policies IfNotPresent and Never?",
+  "a": "IfNotPresent: only if the image is not already present locally. Never: the kubelet does not try to fetch it, and startup fails if it is not present locally.",
+  "key": [
+   "IfNotPresent: only if missing",
+   "Never: no fetch"
+  ],
+  "quote": "IfNotPresent : the image is pulled only if it is not already present locally. […] Never : the kubelet does not try fetching the image. If the image is somehow already present locally, the kubelet attempts to start the container; otherwise, startup fails.",
+  "src": "source:kubernetes/docs__concepts__containers__images.txt",
+  "p": 2,
+  "covers": [
+   "1.6"
+  ]
+ },
+ {
+  "id": "kcna-imagepullbackoff",
+  "deck": "core",
+  "q": "A container is waiting with the status ImagePullBackOff. What does this tell you?",
+  "a": "The container could not start because Kubernetes could not pull the image, for example because of an invalid image name. Kubernetes keeps trying with an increasing delay.",
+  "key": [
+   "image pull failed",
+   "retries with growing delay"
+  ],
+  "quote": "The status ImagePullBackOff means that a container could not start because Kubernetes could not pull a container image (for reasons such as invalid image name, or pulling from a private registry without imagePullSecret). The BackOff part indicates that Kubernetes will keep trying to pull the image, with an increasing back-off delay.",
+  "src": "source:kubernetes/docs__concepts__containers__images.txt",
+  "p": 2,
+  "covers": [
+   "1.6"
+  ]
+ },
+ {
+  "id": "kcna-imagepullsecrets-namespace",
+  "deck": "core",
+  "q": "You use imagePullSecrets for a private registry. Where must the Secrets exist?",
+  "a": "In the same namespace as the Pod.",
+  "key": [
+   "same namespace"
+  ],
+  "quote": "Kubernetes supports specifying container image registry keys on a Pod. All imagePullSecrets must be Secrets that exist in the same Namespace as the Pod.",
+  "src": "source:kubernetes/docs__concepts__containers__images.txt",
+  "p": 3,
+  "covers": [
+   "1.6"
+  ]
+ },
+ {
+  "id": "kcna-pod-phase-pending",
+  "deck": "core",
+  "q": "A Pod is in the phase Pending. What might it be waiting for?",
+  "a": "For being scheduled, or for container images to be downloaded over the network. One or more of its containers is not yet set up and ready to run.",
+  "key": [
+   "scheduling",
+   "image download"
+  ],
+  "quote": "| Pending | The Pod has been accepted by the Kubernetes cluster, but one or more of the containers has not been set up and made ready to run. This includes time a Pod spends waiting to be scheduled as well as the time spent downloading container images over the network.",
+  "src": "source:kubernetes/docs__concepts__workloads__pods__pod-lifecycle.txt",
+  "p": 1,
+  "covers": [
+   "1.6"
+  ]
+ },
+ {
+  "id": "kcna-pod-phase-succeeded-failed",
+  "deck": "core",
+  "q": "All containers of a Pod have terminated. When is its phase Succeeded and when Failed?",
+  "a": "Succeeded: all terminated in success and will not be restarted. Failed: at least one terminated in failure.",
+  "key": [
+   "all successful",
+   "at least one failure"
+  ],
+  "quote": "| Succeeded | All containers in the Pod have terminated in success, and will not be restarted. | | Failed | All containers in the Pod have terminated, and at least one container has terminated in failure.",
+  "src": "source:kubernetes/docs__concepts__workloads__pods__pod-lifecycle.txt",
+  "p": 2,
+  "covers": [
+   "1.6"
+  ]
+ },
+ {
+  "id": "kcna-container-states",
+  "deck": "core",
+  "q": "Which three states can a container have?",
+  "a": "Waiting, Running and Terminated.",
+  "key": [
+   "Waiting",
+   "Running",
+   "Terminated"
+  ],
+  "quote": "There are three possible container states: Waiting, Running, and Terminated.",
+  "src": "source:kubernetes/docs__concepts__workloads__pods__pod-lifecycle.txt",
+  "p": 1,
+  "covers": [
+   "1.6"
+  ]
+ },
+ {
+  "id": "kcna-restart-policy-values",
+  "deck": "core",
+  "q": "A container exits without an error. Which restartPolicy restarts it, and which two do not?",
+  "a": "Always restarts the container after any termination. OnFailure restarts it only if it exits with an error, and Never does not restart it automatically.",
+  "key": [
+   "Always",
+   "OnFailure",
+   "Never"
+  ],
+  "quote": "Always: Automatically restarts the container after any termination. - OnFailure: Only restarts the container if it exits with an error (non-zero exit status). - Never: Does not automatically restart the terminated container.",
+  "src": "source:kubernetes/docs__concepts__workloads__pods__pod-lifecycle.txt",
+  "p": 1,
+  "covers": [
+   "1.6"
+  ]
+ },
+ {
+  "id": "kcna-crashloopbackoff",
+  "deck": "core",
+  "q": "What does CrashLoopBackOff indicate?",
+  "a": "That the backoff delay mechanism is in effect for a container in a crash loop, which keeps failing and restarting.",
+  "key": [
+   "crash loop",
+   "backoff delay"
+  ],
+  "quote": "CrashLoopBackOff state: This indicates that the backoff delay mechanism is currently in effect for a given container that is in a crash loop, failing and restarting repeatedly.",
+  "src": "source:kubernetes/docs__concepts__workloads__pods__pod-lifecycle.txt",
+  "p": 2,
+  "covers": [
+   "1.6"
+  ]
+ },
+ {
+  "id": "kcna-liveness-vs-readiness",
+  "deck": "core",
+  "q": "What does Kubernetes decide with a liveness probe, and what with a readiness probe?",
+  "a": "A liveness probe determines when to restart a container. A readiness probe determines when a container is ready to accept traffic.",
+  "key": [
+   "liveness: restart",
+   "readiness: traffic"
+  ],
+  "quote": "Liveness probes determine when to restart a container. […] Readiness probes determine when a container is ready to accept traffic.",
+  "src": "source:kubernetes/docs__concepts__workloads__pods__probes.txt",
+  "p": 1,
+  "covers": [
+   "1.6"
+  ]
+ },
+ {
+  "id": "kcna-startup-probe-effect",
+  "deck": "core",
+  "q": "An application needs a long time to start and its liveness probe should not interfere. Why does a startup probe help?",
+  "a": "If one is configured, Kubernetes does not execute liveness or readiness probes until the startup probe succeeds. This gives the application time to finish its initialization.",
+  "key": [
+   "other probes wait",
+   "time to initialize"
+  ],
+  "quote": "Startup probes verify whether the application within a container is started. If a startup probe is configured, Kubernetes does not execute liveness or readiness probes until the startup probe succeeds, allowing the application time to finish its initialization.",
+  "src": "source:kubernetes/docs__concepts__workloads__pods__probes.txt",
+  "p": 2,
+  "covers": [
+   "1.6"
+  ]
+ },
+ {
+  "id": "kcna-readiness-failure-service",
+  "deck": "core",
+  "q": "A Pod fails its readiness probe. What changes in the EndpointSlices of the Services that match this Pod?",
+  "a": "The EndpointSlice controller removes the Pod's IP address from all of them.",
+  "key": [
+   "IP removed from EndpointSlices"
+  ],
+  "quote": "If the readiness probe returns a failed state, the EndpointSlice controller removes the Pod's IP address from the EndpointSlices of all Services that match the Pod.",
+  "src": "source:kubernetes/docs__concepts__workloads__pods__probes.txt",
+  "p": 3,
+  "covers": [
+   "1.6"
+  ]
+ },
+ {
+  "id": "kcna-init-containers-order",
+  "deck": "core",
+  "q": "When do init containers run, and what must happen before the next one starts?",
+  "a": "They run before the app containers in a Pod. Each init container must complete successfully before the next one starts.",
+  "key": [
+   "before app containers",
+   "one after another"
+  ],
+  "quote": "A Pod can have multiple containers running apps within it, but it can also have one or more init containers, which are run before the app containers are started. […] Each init container must complete successfully before the next one starts.",
+  "src": "source:kubernetes/docs__concepts__workloads__pods__init-containers.txt",
+  "p": 1,
+  "covers": [
+   "1.6"
+  ]
+ },
+ {
+  "id": "kcna-sidecar-vs-init",
+  "deck": "core",
+  "q": "How does a sidecar container behave differently from a regular init container once the Pod is up?",
+  "a": "The sidecar starts before the main application container and continues to run. Init containers run to completion during Pod initialization.",
+  "key": [
+   "sidecar keeps running",
+   "init completes"
+  ],
+  "quote": "In Kubernetes, a sidecar container is a container that starts before the main application container and continues to run. This document is about init containers: containers that run to completion during Pod initialization.",
+  "src": "source:kubernetes/docs__concepts__workloads__pods__init-containers.txt",
+  "p": 2,
+  "covers": [
+   "1.6"
+  ]
+ },
+ {
+  "id": "kcna-ephemeral-container-debug",
+  "deck": "core",
+  "q": "kubectl exec does not help because the container has crashed. What can you add to the Pod for troubleshooting?",
+  "a": "An ephemeral container. It is useful for interactive troubleshooting when kubectl exec is insufficient.",
+  "key": [
+   "ephemeral container"
+  ],
+  "quote": "Ephemeral containers are useful for interactive troubleshooting when kubectl exec is insufficient because a container has crashed or a container image doesn't include debugging utilities.",
+  "src": "source:kubernetes/docs__concepts__workloads__pods__ephemeral-containers.txt",
+  "p": 2,
+  "covers": [
+   "1.6"
+  ]
+ },
+ {
+  "id": "kcna-pod-graceful-termination",
+  "deck": "core",
+  "q": "How long does a Pod get by default to terminate gracefully?",
+  "a": "30 seconds.",
+  "key": [
+   "30 seconds"
+  ],
+  "quote": "A Pod is granted a term to terminate gracefully, which defaults to 30 seconds.",
+  "src": "source:kubernetes/docs__concepts__workloads__pods__pod-lifecycle.txt",
+  "p": 2,
+  "covers": [
+   "1.6"
+  ]
+ },
+ {
+  "id": "kcna-prestop-hook-timing",
+  "deck": "core",
+  "q": "A PreStop hook is still running. Has the container already received the TERM signal?",
+  "a": "No. The hook must complete its execution before the TERM signal can be sent.",
+  "key": [
+   "hook first, then TERM"
+  ],
+  "quote": "PreStop hooks are not executed asynchronously from the signal to stop the Container; the hook must complete its execution before the TERM signal can be sent.",
+  "src": "source:kubernetes/docs__concepts__containers__container-lifecycle-hooks.txt",
+  "p": 3,
+  "covers": [
+   "1.6"
+  ]
+ }
+]

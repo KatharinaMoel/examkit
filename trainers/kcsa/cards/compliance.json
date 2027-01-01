@@ -1,0 +1,271 @@
+[
+ {
+  "id": "kcsa-compliance-node-placement",
+  "deck": "compliance",
+  "q": "Some workloads may only run on nodes with certain regulatory properties. Which Kubernetes means can ensure this?",
+  "a": "Labels on the nodes. With them you can target Pods for scheduling on specific nodes or groups of nodes.",
+  "key": [
+   "node labels",
+   "targeted scheduling"
+  ],
+  "quote": "Adding labels to nodes allows you to target Pods for scheduling on specific nodes or groups of nodes. You can use this functionality to ensure that specific Pods only run on nodes with certain isolation, security, or regulatory properties.",
+  "src": "source:kubernetes/docs__concepts__scheduling-eviction__assign-pod-node.txt",
+  "p": 1,
+  "covers": [
+   "6.1"
+  ]
+ },
+ {
+  "id": "kcsa-compliance-encryption-acceptance",
+  "deck": "compliance",
+  "q": "An environment requires high levels of review for its cryptography. Why might the secretbox provider for encryption at rest be a problem there?",
+  "a": "It uses relatively new encryption technologies that may not be considered acceptable in such environments.",
+  "key": [
+   "relatively new technology",
+   "may not be accepted"
+  ],
+  "quote": "secretbox XSalsa20 and Poly1305 Strong Faster 32-byte Uses relatively new encryption technologies that may not be considered acceptable in environments that require high levels of review.",
+  "src": "source:kubernetes/docs__tasks__administer-cluster__encrypt-data.txt",
+  "p": 3,
+  "covers": [
+   "6.1"
+  ]
+ },
+ {
+  "id": "kcsa-compliance-common-policy-language",
+  "deck": "compliance",
+  "q": "What is the benefit of defining security policies, as in the Pod Security Standards, separately from the mechanism that enforces them?",
+  "a": "It allows a common understanding and a consistent language of policies across clusters, independent of the enforcement mechanism.",
+  "key": [
+   "common understanding",
+   "consistent across clusters"
+  ],
+  "quote": "Decoupling policy definition from policy instantiation allows for a common understanding and consistent language of policies across clusters, independent of the underlying enforcement mechanism.",
+  "src": "source:kubernetes/docs__concepts__security__pod-security-standards.txt",
+  "p": 2,
+  "covers": [
+   "6.1"
+  ]
+ },
+ {
+  "id": "kcsa-compliance-who-did-what",
+  "deck": "compliance",
+  "q": "A reviewer asks for evidence of actions in the cluster. Which questions can audit records answer? Name four.",
+  "a": "For example: what happened, when did it happen, who initiated it, and on what did it happen.",
+  "key": [
+   "what",
+   "when",
+   "who",
+   "on what"
+  ],
+  "quote": "Auditing allows cluster administrators to answer the following questions: - what happened? - when did it happen? - who initiated it? - on what did it happen? - where was it observed? - from where was it initiated? - to where was it going?",
+  "src": "source:kubernetes/docs__tasks__debug__debug-cluster__audit.txt",
+  "p": 1,
+  "covers": [
+   "6.1"
+  ]
+ },
+ {
+  "id": "kcsa-threat-model-phase",
+  "deck": "compliance",
+  "q": "In which lifecycle phase does the Kubernetes documentation place building a threat model?",
+  "a": "In the Develop phase.",
+  "key": [
+   "Develop phase"
+  ],
+  "quote": "Develop lifecycle phase […] Build a threat model of your system or application that identifies trust boundaries. Use that threat model to identify risks and determine how to treat them.",
+  "src": "source:kubernetes/docs__concepts__security__cloud-native-security.txt",
+  "p": 3,
+  "covers": [
+   "6.2"
+  ]
+ },
+ {
+  "id": "kcsa-threat-csr-masquerading",
+  "deck": "compliance",
+  "q": "Which threat does an approver address by checking that the subject of a certificate signing request controls the private key?",
+  "a": "The threat of a third party masquerading as an authorized subject.",
+  "key": [
+   "masquerading third party"
+  ],
+  "quote": "The subject of the CSR controls the private key used to sign the CSR. This addresses the threat of a third party masquerading as an authorized subject.",
+  "src": "source:kubernetes/docs__tasks__tls__managing-tls-in-a-cluster.txt",
+  "p": 2,
+  "covers": [
+   "6.2"
+  ]
+ },
+ {
+  "id": "kcsa-threat-bypass-analysis",
+  "deck": "compliance",
+  "q": "Why should cluster operators and security architects analyze the ways in which the API server's security controls can be bypassed?",
+  "a": "So that they can ensure that these bypasses are appropriately restricted.",
+  "key": [
+   "restrict the bypasses"
+  ],
+  "quote": "This page describes the ways in which the security controls built into the Kubernetes API server can be bypassed, so that cluster operators and security architects can ensure that these bypasses are appropriately restricted.",
+  "src": "source:kubernetes/docs__concepts__security__api-server-bypass-risks.txt",
+  "p": 2,
+  "covers": [
+   "6.2"
+  ]
+ },
+ {
+  "id": "kcsa-slsa-image-summary",
+  "deck": "compliance",
+  "q": "The image promoter publishes a Kubernetes image on registry.k8s.io. What does it check, and how does it record the result?",
+  "a": "It checks the provenance of the image and records the result in a signed SLSA verification summary.",
+  "key": [
+   "provenance checked",
+   "signed SLSA summary"
+  ],
+  "quote": "When the image promoter publishes an image on registry.k8s.io, it checks the provenance of the image and records the result in a signed SLSA verification summary.",
+  "src": "source:kubernetes/docs__tasks__administer-cluster__verify-signed-artifacts.txt",
+  "p": 2,
+  "covers": [
+   "6.3"
+  ]
+ },
+ {
+  "id": "kcsa-sbom-kubernetes-verify",
+  "deck": "compliance",
+  "q": "How can you verify the Software Bill of Materials (SBOM) of Kubernetes? Name the two ways.",
+  "a": "With the sigstore certificate and signature, or with the corresponding SHA files.",
+  "key": [
+   "sigstore certificate and signature",
+   "SHA files"
+  ],
+  "quote": "You can verify the Kubernetes Software Bill of Materials (SBOM) by using the sigstore certificate and signature, or the corresponding SHA files:",
+  "src": "source:kubernetes/docs__tasks__administer-cluster__verify-signed-artifacts.txt",
+  "p": 2,
+  "covers": [
+   "6.3"
+  ]
+ },
+ {
+  "id": "kcsa-slsa-image-provenance-builder",
+  "deck": "compliance",
+  "q": "You verify the provenance of a Kubernetes image. In which two cases does the documented check fail?",
+  "a": "If the image has no provenance, or if the provenance does not name the Kubernetes release process as the builder.",
+  "key": [
+   "no provenance",
+   "wrong builder"
+  ],
+  "quote": "For the same releases, the release process also attaches signed SLSA build provenance to the images that it builds, which registry.k8s.io serves as an OCI referrer of the image. […] The command prints true. It fails if the image has no provenance, or if the provenance doesn't name the Kubernetes release process as the builder.",
+  "src": "source:kubernetes/docs__tasks__administer-cluster__verify-signed-artifacts.txt",
+  "p": 3,
+  "covers": [
+   "6.3"
+  ]
+ },
+ {
+  "id": "kcsa-supply-compliance-digest-or-signature",
+  "deck": "compliance",
+  "q": "Which two ways does the security checklist offer to make sure that a deployed image is the intended one?",
+  "a": "Reference images by sha256 digest rather than by tag, or validate the provenance by verifying the image's digital signature at deploy time via admission control.",
+  "key": [
+   "sha256 digest",
+   "signature check at deploy time"
+  ],
+  "quote": "[ ] References to container images are made by sha256 digests (rather than tags) or the provenance of the image is validated by verifying the image's digital signature at deploy time via admission control.",
+  "src": "source:kubernetes/docs__concepts__security__security-checklist.txt",
+  "p": 1,
+  "covers": [
+   "6.3"
+  ]
+ },
+ {
+  "id": "kcsa-supply-compliance-pipeline-rules",
+  "deck": "compliance",
+  "q": "How can a pipeline make sure that only properly patched images end up in production?",
+  "a": "By combining the results of the image scans with the pipeline compliance rules.",
+  "key": [
+   "scan results plus compliance rules"
+  ],
+  "quote": "If the result of the image scans is combined with the pipeline compliance rules, only properly patched container images will end up in Production.",
+  "src": "source:kubernetes/docs__concepts__security__security-checklist.txt",
+  "p": 1,
+  "covers": [
+   "6.3"
+  ]
+ },
+ {
+  "id": "kcsa-tool-policy-engines",
+  "deck": "compliance",
+  "q": "Name three dynamic admission controllers from the Kubernetes ecosystem that act as flexible policy engines.",
+  "a": "Kubewarden, Kyverno, and OPA Gatekeeper.",
+  "key": [
+   "Kubewarden",
+   "Kyverno",
+   "OPA Gatekeeper"
+  ],
+  "quote": "Dynamic Admission Controllers that act as flexible policy engines are being developed in the Kubernetes ecosystem, such as: - Kubewarden - Kyverno - OPA Gatekeeper",
+  "src": "source:kubernetes/docs__concepts__policy.txt",
+  "p": 1,
+  "covers": [
+   "6.4"
+  ]
+ },
+ {
+  "id": "kcsa-tool-vap-noncompliant",
+  "deck": "compliance",
+  "q": "Which three reactions to non-compliant configurations does a ValidatingAdmissionPolicy offer?",
+  "a": "It can block them, audit them, and warn users about them.",
+  "key": [
+   "block",
+   "audit",
+   "warn"
+  ],
+  "quote": "A ValidatingAdmissionPolicy operates on an API request and can be used to block, audit, and warn users about non-compliant configurations.",
+  "src": "source:kubernetes/docs__concepts__policy.txt",
+  "p": 1,
+  "covers": [
+   "6.4"
+  ]
+ },
+ {
+  "id": "kcsa-tool-audit-alert-secrets",
+  "deck": "compliance",
+  "q": "How can you automatically notice that one user reads many Secrets at the same time?",
+  "a": "Implement audit rules that alert on specific events, such as concurrent reading of multiple Secrets by a single user.",
+  "key": [
+   "audit rules with alerts"
+  ],
+  "quote": "Implement audit rules that alert on specific events, such as concurrent reading of multiple Secrets by a single user",
+  "src": "source:kubernetes/docs__concepts__security__secrets-good-practices.txt",
+  "p": 2,
+  "covers": [
+   "6.4"
+  ]
+ },
+ {
+  "id": "kcsa-tool-seccomp-operator",
+  "deck": "compliance",
+  "q": "Which project facilitates the management of seccomp in clusters?",
+  "a": "The Kubernetes Security Profiles Operator.",
+  "key": [
+   "Security Profiles Operator"
+  ],
+  "quote": "In addition, the Kubernetes Security Profiles Operator is a project that facilitates the management and use of seccomp in clusters.",
+  "src": "source:kubernetes/docs__concepts__security__security-checklist.txt",
+  "p": 3,
+  "covers": [
+   "6.4"
+  ]
+ },
+ {
+  "id": "kcsa-tool-webhook-staging",
+  "deck": "compliance",
+  "q": "You want to change an admission webhook that enforces your policies in production. Where should you test the change first?",
+  "a": "If possible, in a staging environment that closely resembles your production clusters.",
+  "key": [
+   "staging like production"
+  ],
+  "quote": "If possible, test any changes to your cluster webhooks in a staging environment that closely resembles your production clusters.",
+  "src": "source:kubernetes/docs__concepts__cluster-administration__admission-webhooks-good-practices.txt",
+  "p": 2,
+  "covers": [
+   "6.4"
+  ]
+ }
+]

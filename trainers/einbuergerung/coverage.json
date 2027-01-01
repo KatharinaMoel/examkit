@@ -1,0 +1,212 @@
+{
+ "exam_code": "Einbürgerungstest",
+ "source": "https://www.gesetze-im-internet.de/einbtestv/anlage_2.html",
+ "fetched": "2027-01-01",
+ "note": "Themen in eigenen Worten nach dem amtlichen Rahmencurriculum (Anlage 2 der Einbürgerungstestverordnung). Der Fragenkatalog (Anlage 1) wurde nicht verwendet.",
+ "domains": [
+  {
+   "id": "1",
+   "title": "Demokratie und Staat",
+   "tasks": [
+    {
+     "id": "1.1",
+     "title": "Demokratie, Rechtsstaat und Gewaltenteilung (Artikel 20 GG)"
+    },
+    {
+     "id": "1.2",
+     "title": "Föderalismus: Bund und Länder"
+    },
+    {
+     "id": "1.3",
+     "title": "Bundestag: Aufgaben und Gesetzgebung"
+    },
+    {
+     "id": "1.4",
+     "title": "Bundesrat: Mitwirkung der Länder"
+    },
+    {
+     "id": "1.5",
+     "title": "Bundesregierung: Kanzler und Minister"
+    },
+    {
+     "id": "1.6",
+     "title": "Bundespräsident"
+    },
+    {
+     "id": "1.7",
+     "title": "Bundesverfassungsgericht"
+    },
+    {
+     "id": "1.8",
+     "title": "Wahlen: Grundsätze und Ablauf"
+    },
+    {
+     "id": "1.9",
+     "title": "Parteien und ihre Aufgaben"
+    },
+    {
+     "id": "1.10",
+     "title": "Staatssymbole"
+    }
+   ]
+  },
+  {
+   "id": "2",
+   "title": "Rechte und Pflichten",
+   "tasks": [
+    {
+     "id": "2.1",
+     "title": "Aufbau des Grundgesetzes und Bindung an die Grundrechte"
+    },
+    {
+     "id": "2.2",
+     "title": "Menschenwürde und freie Entfaltung (Artikel 1 und 2 GG)"
+    },
+    {
+     "id": "2.3",
+     "title": "Gleichheit und Gleichberechtigung (Artikel 3 GG)"
+    },
+    {
+     "id": "2.4",
+     "title": "Glaubens-, Meinungs- und Pressefreiheit (Artikel 4 und 5 GG)"
+    },
+    {
+     "id": "2.5",
+     "title": "Ehe, Familie und Schule (Artikel 6 und 7 GG)"
+    },
+    {
+     "id": "2.6",
+     "title": "Rechte der Deutschen: Versammlung, Vereine, Beruf, Freizügigkeit"
+    },
+    {
+     "id": "2.7",
+     "title": "Weitere Grundrechte: Wohnung, Eigentum, Asyl, Petition"
+    },
+    {
+     "id": "2.8",
+     "title": "Pflichten der Bürger"
+    },
+    {
+     "id": "2.9",
+     "title": "Sozialstaat und soziale Sicherung"
+    },
+    {
+     "id": "2.10",
+     "title": "Ehrenamt und Verantwortung: Schöffen, Wahlhelfer, Freiwillige"
+    }
+   ]
+  },
+  {
+   "id": "3",
+   "title": "Konflikte friedlich lösen",
+   "tasks": [
+    {
+     "id": "3.1",
+     "title": "Regeln im Alltag: Gewaltfreiheit, Kompromiss, Mehrheit"
+    },
+    {
+     "id": "3.2",
+     "title": "Gerichte und faires Verfahren"
+    },
+    {
+     "id": "3.3",
+     "title": "Gewaltmonopol, Polizei und Strafrecht"
+    },
+    {
+     "id": "3.4",
+     "title": "Streit in der Politik: Opposition, Demonstration, Initiativen"
+    },
+    {
+     "id": "3.5",
+     "title": "Bundesländer und Gemeinden: Mitwirkung vor Ort"
+    },
+    {
+     "id": "3.6",
+     "title": "Volksbegehren und Volksentscheid"
+    }
+   ]
+  },
+  {
+   "id": "4",
+   "title": "Geschichte und Verantwortung",
+   "tasks": [
+    {
+     "id": "4.1",
+     "title": "Paulskirche, Kaiserreich und Weimarer Republik"
+    },
+    {
+     "id": "4.2",
+     "title": "Nationalsozialismus und seine Folgen"
+    },
+    {
+     "id": "4.3",
+     "title": "Gründung der Bundesrepublik"
+    },
+    {
+     "id": "4.4",
+     "title": "Teilung, DDR und Nachkriegszeit"
+    },
+    {
+     "id": "4.5",
+     "title": "Wiedervereinigung"
+    },
+    {
+     "id": "4.6",
+     "title": "Deutschland in Europa"
+    },
+    {
+     "id": "4.7",
+     "title": "Migrationsgeschichte"
+    }
+   ]
+  },
+  {
+   "id": "5",
+   "title": "Mensch und Gesellschaft",
+   "tasks": [
+    {
+     "id": "5.1",
+     "title": "Kultur und Vielfalt der Regionen"
+    },
+    {
+     "id": "5.2",
+     "title": "Familie und Zusammenleben"
+    },
+    {
+     "id": "5.3",
+     "title": "Religion und Staat"
+    },
+    {
+     "id": "5.4",
+     "title": "Bildung"
+    },
+    {
+     "id": "5.5",
+     "title": "Arbeit und Schutz vor Benachteiligung"
+    }
+   ]
+  },
+  {
+   "id": "6",
+   "title": "Einbürgerung und Staatsangehörigkeit",
+   "tasks": [
+    {
+     "id": "6.1",
+     "title": "Wege zur deutschen Staatsangehörigkeit"
+    },
+    {
+     "id": "6.2",
+     "title": "Voraussetzungen der Einbürgerung"
+    },
+    {
+     "id": "6.3",
+     "title": "Einbürgerungstest: Ablauf und Regeln"
+    },
+    {
+     "id": "6.4",
+     "title": "Verlust der Staatsangehörigkeit und Folgen"
+    }
+   ]
+  }
+ ]
+}

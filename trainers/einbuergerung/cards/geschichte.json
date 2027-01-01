@@ -1,0 +1,916 @@
+[
+ {
+  "id": "einb-paulskirche-ursprung",
+  "deck": "geschichte",
+  "q": "In welchem Parlament des 19. Jahrhunderts haben wichtige Elemente der heutigen deutschen Demokratie ihren Ursprung?",
+  "a": "Im Paulskirchenparlament von 1848/49.",
+  "key": [
+   "Paulskirchenparlament",
+   "1848/49"
+  ],
+  "quote": "wissen, dass wichtige Elemente der bundesrepublikanischen Demokratie ihren Ursprung 1848/49 im Paulskirchenparlament haben.",
+  "src": "source:gesetze/einbtestv__anlage-2.txt",
+  "p": 1,
+  "covers": [
+   "4.1"
+  ]
+ },
+ {
+  "id": "einb-paulskirche-verfassung",
+  "deck": "geschichte",
+  "q": "Was hat das Paulskirchenparlament 1848/49 verabschiedet, und was war darin enthalten?",
+  "a": "Eine Verfassung. Sie enthielt auch Grundrechte.",
+  "key": [
+   "Verfassung",
+   "mit Grundrechten"
+  ],
+  "quote": "Paulskirchenparlament 1848/49: […] Verabschiedung einer Verfassung inkl. Grundrechte",
+  "src": "source:gesetze/einbtestv__anlage-2.txt",
+  "p": 1,
+  "covers": [
+   "4.1"
+  ]
+ },
+ {
+  "id": "einb-paulskirche-farben",
+  "deck": "geschichte",
+  "q": "Welche Farben gehörten zur Staatssymbolik des Paulskirchenparlaments?",
+  "a": "Schwarz, Rot und Gold.",
+  "key": [
+   "Schwarz-Rot-Gold"
+  ],
+  "quote": "Paulskirchenparlament 1848/49: […] Staatssymbolik Schwarz-Rot-Gold",
+  "src": "source:gesetze/einbtestv__anlage-2.txt",
+  "p": 2,
+  "covers": [
+   "4.1"
+  ]
+ },
+ {
+  "id": "einb-paulskirche-scheitern",
+  "deck": "geschichte",
+  "q": "1848/49 wurde in Deutschland zum ersten Mal versucht, einen demokratischen Nationalstaat zu gründen. Woran scheiterte der Versuch?",
+  "a": "Am Widerstand der herrschenden Fürsten in Deutschland.",
+  "key": [
+   "Widerstand der Fürsten"
+  ],
+  "quote": "Paulskirchenparlament 1848/49: […] Erster Versuch zur Gründung eines demokratischen Nationalstaates in Deutschland […] Scheitern am Widerstand der herrschenden Fürsten in Deutschland",
+  "src": "source:gesetze/einbtestv__anlage-2.txt",
+  "p": 2,
+  "covers": [
+   "4.1"
+  ]
+ },
+ {
+  "id": "einb-kaiserreich-nationalstaat",
+  "deck": "geschichte",
+  "q": "Was wurde mit dem deutschen Kaiserreich verwirklicht, und was noch nicht?",
+  "a": "Der Nationalstaat wurde verwirklicht, die parlamentarische Demokratie noch nicht.",
+  "key": [
+   "Nationalstaat ja",
+   "parlamentarische Demokratie nein"
+  ],
+  "quote": "wissen, dass mit dem deutschen Kaiserreich zwar der Nationalstaat, nicht aber die parlamentarische Demokratie verwirklicht wurde.",
+  "src": "source:gesetze/einbtestv__anlage-2.txt",
+  "p": 1,
+  "covers": [
+   "4.1"
+  ]
+ },
+ {
+  "id": "einb-kaiserreich-parlament",
+  "deck": "geschichte",
+  "q": "Im deutschen Kaiserreich gab es ein Parlament. Welche wichtige Befugnis fehlte ihm?",
+  "a": "Es durfte keine Regierung bilden.",
+  "key": [
+   "keine Kompetenz zur Regierungsbildung"
+  ],
+  "quote": "Deutsches Kaiserreich: […] Parlament ohne Kompetenz zur Regierungsbildung",
+  "src": "source:gesetze/einbtestv__anlage-2.txt",
+  "p": 2,
+  "covers": [
+   "4.1"
+  ]
+ },
+ {
+  "id": "einb-weimar-erste-demokratie",
+  "deck": "geschichte",
+  "q": "Was war an der Weimarer Republik in der deutschen Geschichte neu?",
+  "a": "Mit ihr wurde in Deutschland zum ersten Mal die parlamentarische Demokratie verwirklicht.",
+  "key": [
+   "erste parlamentarische Demokratie"
+  ],
+  "quote": "wissen, dass mit der Weimarer Republik erstmalig die parlamentarische Demokratie in Deutschland verwirklicht wurde.",
+  "src": "source:gesetze/einbtestv__anlage-2.txt",
+  "p": 1,
+  "covers": [
+   "4.1"
+  ]
+ },
+ {
+  "id": "einb-weimar-scheitern",
+  "deck": "geschichte",
+  "q": "Welche zwei Gründe nennt das Rahmencurriculum für das Scheitern der Weimarer Republik?",
+  "a": "Soziale Not (Weltwirtschaftskrise) und politischer Extremismus.",
+  "key": [
+   "soziale Not, Weltwirtschaftskrise",
+   "politischer Extremismus"
+  ],
+  "quote": "Weimarer Republik: […] Scheitern durch soziale Not (Weltwirtschaftskrise) und politischen Extremismus",
+  "src": "source:gesetze/einbtestv__anlage-2.txt",
+  "p": 1,
+  "covers": [
+   "4.1"
+  ]
+ },
+ {
+  "id": "einb-ns-diktatur-rechtsstaat",
+  "deck": "geschichte",
+  "q": "Welche zwei Prinzipien hat die nationalsozialistische Diktatur verneint?",
+  "a": "Die Rechtsstaatlichkeit und die Demokratie.",
+  "key": [
+   "Rechtsstaatlichkeit",
+   "Demokratie"
+  ],
+  "quote": "Am Beispiel der nationalsozialistischen Diktatur werden die Folgen der Negierung von Rechtsstaatlichkeit und Demokratie und die daraus resultierende Verantwortung zum Erhalt der demokratischen Verfassung aufgezeigt.",
+  "src": "source:gesetze/einbtestv__anlage-2.txt",
+  "p": 1,
+  "covers": [
+   "4.2"
+  ]
+ },
+ {
+  "id": "einb-ns-diktatur-mittel",
+  "deck": "geschichte",
+  "q": "Mit welchen Mitteln wurden in der nationalsozialistischen Diktatur ideologische Vorstellungen durchgesetzt?",
+  "a": "Mit Terror und menschenverachtenden Mitteln.",
+  "key": [
+   "Terror",
+   "menschenverachtende Mittel"
+  ],
+  "quote": "Dazu gehört auch das Wissen, dass dem Parlament im deutschen Kaiserreich und in der Weimarer Republik jeweils eine unterschiedliche politische Bedeutung zukam und dass mit der nationalsozialistischen Diktatur die Prinzi-pien Demokratie und Rechtsstaatlichkeit aufgehoben und darüber hinaus mit Terror und menschenverachtenden Mitteln ideologische Vorstellungen durchgesetzt wurden.",
+  "src": "source:gesetze/einbtestv__anlage-2.txt",
+  "p": 2,
+  "covers": [
+   "4.2"
+  ]
+ },
+ {
+  "id": "einb-ns-werte-grundgesetz",
+  "deck": "geschichte",
+  "q": "Wie verhalten sich die Normen und Werte der NS-Zeit zum Grundgesetz?",
+  "a": "Sie stehen im Widerspruch zum Grundgesetz.",
+  "key": [
+   "Widerspruch zum Grundgesetz"
+  ],
+  "quote": "erkennen, dass die Normen und Werte der NS-Zeit im Widerspruch zum GG stehen.",
+  "src": "source:gesetze/einbtestv__anlage-2.txt",
+  "p": 1,
+  "covers": [
+   "4.2"
+  ]
+ },
+ {
+  "id": "einb-ns-verantwortung-neuanfang",
+  "deck": "geschichte",
+  "q": "Nach der NS-Zeit gab es eine große Verantwortung für einen demokratischen Neuanfang. Was soll er unmöglich machen?",
+  "a": "Eine Wiederholung der Geschichte.",
+  "key": [
+   "keine Wiederholung der Geschichte"
+  ],
+  "quote": "Die Zeit des Nationalsozialismus und ihre Folgen […] erkennen die große Verantwortung für einen demokratischen Neuanfang, der eine Wiederholung der Geschichte unmöglich machen soll.",
+  "src": "source:gesetze/einbtestv__anlage-2.txt",
+  "p": 1,
+  "covers": [
+   "4.2"
+  ]
+ },
+ {
+  "id": "einb-ns-diktatur-stichworte",
+  "deck": "geschichte",
+  "q": "Nenne mindestens drei Stichworte, mit denen das Rahmencurriculum die NS-Diktatur beschreibt.",
+  "a": "Aufhebung der Rechtsordnung, Gleichschaltung, Holocaust, Zweiter Weltkrieg und Emigration.",
+  "key": [
+   "Aufhebung der Rechtsordnung, Gleichschaltung",
+   "Holocaust",
+   "Zweiter Weltkrieg",
+   "Emigration"
+  ],
+  "quote": "NS-Diktatur: Aufhebung der Rechtsordnung, Gleichschaltung, Holocaust, Zweiter Weltkrieg, Emigration",
+  "src": "source:gesetze/einbtestv__anlage-2.txt",
+  "p": 1,
+  "covers": [
+   "4.2"
+  ]
+ },
+ {
+  "id": "einb-ns-ausbuergerung-rueckkehr",
+  "deck": "geschichte",
+  "q": "Ruths Großvater wurde 1938 die deutsche Staatsangehörigkeit entzogen, weil er Jude war. Ruth möchte heute Deutsche werden. Was sagt Artikel 116 Grundgesetz dazu?",
+  "a": "Wenn sie einen Antrag stellt, muss sie eingebürgert werden. Das gilt für Menschen, denen die Staatsangehörigkeit zwischen dem 30. Januar 1933 und dem 8. Mai 1945 aus politischen, rassischen oder religiösen Gründen entzogen wurde, und auch für ihre Nachkommen.",
+  "key": [
+   "auf Antrag einzubürgern",
+   "auch Nachkommen",
+   "Entzug zwischen 1933 und 1945"
+  ],
+  "quote": "Frühere deutsche Staatsangehörige, denen zwischen dem 30. Januar 1933 und dem 8. Mai 1945 die Staatsangehörigkeit aus politischen, rassischen oder religiösen Gründen entzogen worden ist, und ihre Abkömmlinge sind auf Antrag wieder einzubürgern.",
+  "src": "source:gesetze/gg__art-116.txt",
+  "p": 2,
+  "covers": [
+   "4.2"
+  ]
+ },
+ {
+  "id": "einb-brd-rechtsstaat-wiederhergestellt",
+  "deck": "geschichte",
+  "q": "Was wurde mit der Gründung der Bundesrepublik wiederhergestellt, nachdem die NS-Diktatur es außer Kraft gesetzt hatte?",
+  "a": "Die Rechtsstaatlichkeit.",
+  "key": [
+   "Rechtsstaatlichkeit"
+  ],
+  "quote": "wissen, dass mit der Gründung der Bundesrepublik die Rechtsstaatlichkeit wiederhergestellt wurde, die durch die NS-Diktatur außer Kraft gesetzt wurde.",
+  "src": "source:gesetze/einbtestv__anlage-2.txt",
+  "p": 1,
+  "covers": [
+   "4.3"
+  ]
+ },
+ {
+  "id": "einb-demokratischer-neubeginn",
+  "deck": "geschichte",
+  "q": "Was gehörte zum demokratischen Neubeginn bei der Gründung der Bundesrepublik? Nenne mindestens drei Punkte.",
+  "a": "Die Wiederherstellung der Rechtsstaatlichkeit, das Grundgesetz, freie Wahlen und eine freie Presse.",
+  "key": [
+   "Rechtsstaatlichkeit",
+   "Grundgesetz",
+   "freie Wahlen",
+   "freie Presse"
+  ],
+  "quote": "Gründung der Bundesrepublik Deutschland […] Demokratischer Neubeginn: Wiederherstellung der Rechtsstaatlichkeit, Grundgesetz, freie Wahlen, freie Presse",
+  "src": "source:gesetze/einbtestv__anlage-2.txt",
+  "p": 1,
+  "covers": [
+   "4.3"
+  ]
+ },
+ {
+  "id": "einb-grundgesetz-beschlossen",
+  "deck": "geschichte",
+  "q": "Welches Gremium hat das Grundgesetz beschlossen, und in welchem Jahr?",
+  "a": "Der Parlamentarische Rat, im Jahr 1949.",
+  "key": [
+   "Parlamentarischer Rat",
+   "1949"
+  ],
+  "quote": "Der Parlamentarische Rat hat am 23. Mai 1949 in Bonn am Rhein in öffentlicher Sitzung festgestellt, daß das am 8. Mai des Jahres 1949 vom Parlamentarischen Rat beschlossene Grundgesetz für die Bundesrepublik Deutschland in der Woche vom 16. bis 22. Mai 1949 durch die Volksvertretungen von mehr als Zweidritteln der beteiligten deutschen Länder angenommen worden ist.",
+  "src": "source:gesetze/gg__eingangsformel.txt",
+  "p": 1,
+  "covers": [
+   "4.3"
+  ]
+ },
+ {
+  "id": "einb-grundgesetz-artikel-von-1919",
+  "deck": "geschichte",
+  "q": "Sind bei der Gründung der Bundesrepublik alle früheren Verfassungsregeln verschwunden, oder gilt etwas aus der Verfassung von 1919 weiter?",
+  "a": "Einiges gilt weiter: Fünf Artikel der deutschen Verfassung vom 11. August 1919 sind Bestandteil des Grundgesetzes.",
+  "key": [
+   "Artikel der Verfassung von 1919",
+   "Bestandteil des Grundgesetzes"
+  ],
+  "quote": "Die Bestimmungen der Artikel 136, 137, 138, 139 und 141 der deutschen Verfassung vom 11. August 1919 sind Bestandteil dieses Grundgesetzes.",
+  "src": "source:gesetze/gg__art-140.txt",
+  "p": 3,
+  "covers": [
+   "4.3"
+  ]
+ },
+ {
+  "id": "einb-marshall-plan",
+  "deck": "geschichte",
+  "q": "Welche Hilfe der USA für die Bundesrepublik nennt das Rahmencurriculum in der Nachkriegsgeschichte?",
+  "a": "Den Marshall-Plan.",
+  "key": [
+   "Marshall-Plan"
+  ],
+  "quote": "Wichtige Stationen der Nachkriegsgeschichte […] Bundesrepublik Deutschland: […] Hilfe der USA (Marshall-Plan)",
+  "src": "source:gesetze/einbtestv__anlage-2.txt",
+  "p": 1,
+  "covers": [
+   "4.4"
+  ]
+ },
+ {
+  "id": "einb-ddr-politisches-system",
+  "deck": "geschichte",
+  "q": "Wie beschreibt das Rahmencurriculum das politische System der DDR? Nenne zwei Merkmale.",
+  "a": "Die DDR hatte ein sozialistisches System und war ein Einparteienstaat.",
+  "key": [
+   "sozialistisches System",
+   "Einparteienstaat"
+  ],
+  "quote": "Deutsche Demokratische Republik: […] Sozialistisches System, Einparteienstaat",
+  "src": "source:gesetze/einbtestv__anlage-2.txt",
+  "p": 1,
+  "covers": [
+   "4.4"
+  ]
+ },
+ {
+  "id": "einb-spaltung-europas",
+  "deck": "geschichte",
+  "q": "Nach dem Zweiten Weltkrieg wurde Deutschland geteilt. Was wurde in dieser Zeit noch gespalten?",
+  "a": "Europa.",
+  "key": [
+   "Spaltung Europas"
+  ],
+  "quote": "kennen die Grundzüge der historischen, politischen und wirtschaftlichen Entwicklung nach dem Zweiten Weltkrieg. ▪ wissen um die Teilung Deutschlands und die Spaltung Europas.",
+  "src": "source:gesetze/einbtestv__anlage-2.txt",
+  "p": 2,
+  "covers": [
+   "4.4"
+  ]
+ },
+ {
+  "id": "einb-einheit-vollendet",
+  "deck": "geschichte",
+  "q": "Auf welche Weise haben die Deutschen laut Präambel des Grundgesetzes die Einheit und Freiheit Deutschlands vollendet?",
+  "a": "In freier Selbstbestimmung.",
+  "key": [
+   "freie Selbstbestimmung"
+  ],
+  "quote": "Die Deutschen in den Ländern Baden-Württemberg, Bayern, Berlin, Brandenburg, Bremen, Hamburg, Hessen, Mecklenburg-Vorpommern, Niedersachsen, Nordrhein-Westfalen, Rheinland-Pfalz, Saarland, Sachsen, Sachsen-Anhalt, Schleswig-Holstein und Thüringen haben in freier Selbstbestimmung die Einheit und Freiheit Deutschlands vollendet.",
+  "src": "source:gesetze/gg__pr-ambel.txt",
+  "p": 1,
+  "covers": [
+   "4.5"
+  ]
+ },
+ {
+  "id": "einb-einheit-grundgesetz-gilt",
+  "deck": "geschichte",
+  "q": "Die Einheit Deutschlands ist vollendet. Was bedeutet das laut Präambel für die Geltung des Grundgesetzes?",
+  "a": "Das Grundgesetz gilt damit für das gesamte deutsche Volk.",
+  "key": [
+   "gilt für das gesamte deutsche Volk"
+  ],
+  "quote": "Die Deutschen in den Ländern Baden-Württemberg, Bayern, Berlin, Brandenburg, Bremen, Hamburg, Hessen, Mecklenburg-Vorpommern, Niedersachsen, Nordrhein-Westfalen, Rheinland-Pfalz, Saarland, Sachsen, Sachsen-Anhalt, Schleswig-Holstein und Thüringen haben in freier Selbstbestimmung die Einheit und Freiheit Deutschlands vollendet. Damit gilt dieses Grundgesetz für das gesamte Deutsche Volk.",
+  "src": "source:gesetze/gg__pr-ambel.txt",
+  "p": 1,
+  "covers": [
+   "4.5"
+  ]
+ },
+ {
+  "id": "einb-ostblock-maueroeffnung",
+  "deck": "geschichte",
+  "q": "Welche zwei Ereignisse der Nachkriegsgeschichte nennt das Rahmencurriculum zusammen mit der Wiedervereinigung?",
+  "a": "Den Zerfall des Ostblocks und die Öffnung der Mauer.",
+  "key": [
+   "Zerfall des Ostblocks",
+   "Maueröffnung"
+  ],
+  "quote": "Wichtige Stationen der Nachkriegsgeschichte […] Zerfall des Ostblocks ▪ Maueröffnung / Wiedervereinigung",
+  "src": "source:gesetze/einbtestv__anlage-2.txt",
+  "p": 1,
+  "covers": [
+   "4.5"
+  ]
+ },
+ {
+  "id": "einb-wiedervereinigung-und-europa",
+  "deck": "geschichte",
+  "q": "Die Entwicklung nach dem Krieg führte zur Wiedervereinigung Deutschlands. Zu welcher zweiten Einigung führte sie?",
+  "a": "Zur Einigung Europas.",
+  "key": [
+   "Einigung Europas"
+  ],
+  "quote": "Wichtige Stationen der Nachkriegsgeschichte […] kennen die Grundzüge der Entwicklung, die zur Wiedervereinigung Deutschlands und zur Einigung Europas geführt haben.",
+  "src": "source:gesetze/einbtestv__anlage-2.txt",
+  "p": 2,
+  "covers": [
+   "4.5"
+  ]
+ },
+ {
+  "id": "einb-teilung-wirkt-nach",
+  "deck": "geschichte",
+  "q": "Deutschland ist wiedervereinigt. Ist die frühere Teilung für die Gegenwart damit ohne Bedeutung?",
+  "a": "Nein. Die deutsche Teilung hat Bedeutung für die Gegenwart der Bundesrepublik und beeinflusst sie.",
+  "key": [
+   "nein",
+   "Einfluss auf die Gegenwart"
+  ],
+  "quote": "Schließlich sollen Bedeutung und Einfluss der deutschen Teilung sowie des europäischen Einigungsprozesses auf die Gegenwart der Bundesrepublik Deutschland verstanden und reflektiert werden.",
+  "src": "source:gesetze/einbtestv__anlage-2.txt",
+  "p": 3,
+  "covers": [
+   "4.5"
+  ]
+ },
+ {
+  "id": "einb-einbuergerung-eu-buerger",
+  "deck": "geschichte",
+  "q": "Amira kommt aus einem Staat außerhalb der EU und wird in Deutschland eingebürgert. Was wird sie dadurch zusätzlich zur deutschen Staatsangehörigen?",
+  "a": "Sie wird auch Bürgerin der Europäischen Union.",
+  "key": [
+   "EU-Bürgerin"
+  ],
+  "quote": "wissen, dass Drittstaatsangehörige mit der Erlangung der deutschen Staatsangehörigkeit auch EU-Bürger werden.",
+  "src": "source:gesetze/einbtestv__anlage-2.txt",
+  "p": 1,
+  "covers": [
+   "4.6"
+  ]
+ },
+ {
+  "id": "einb-europa-einigung-ziele",
+  "deck": "geschichte",
+  "q": "Welche drei Ziele soll die Einigung Europas verwirklichen?",
+  "a": "Frieden, Freiheit und Gerechtigkeit.",
+  "key": [
+   "Frieden",
+   "Freiheit",
+   "Gerechtigkeit"
+  ],
+  "quote": "Zur Erlangung eines tieferen Verständnisses für die deutsche Gegenwart und für den Prozess der Einigung Europas zur Verwirklichung von Frieden, Freiheit und Gerechtigkeit sollen grundlegende Phasen und Ereignisse der deutschen Geschichte und insbesondere der Vorgeschichte der Bundesrepublik Deutschland erörtert und reflektiert werden.",
+  "src": "source:gesetze/einbtestv__anlage-2.txt",
+  "p": 1,
+  "covers": [
+   "4.6"
+  ]
+ },
+ {
+  "id": "einb-binnenmarkt-freiheiten",
+  "deck": "geschichte",
+  "q": "In Europa gibt es einen gemeinsamen Markt ohne Binnengrenzen. Nenne mindestens drei Freiheiten, die dazugehören.",
+  "a": "Freier Warenverkehr, freie Dienstleistungen, freie Niederlassung, Freizügigkeit der Arbeitnehmer und freier Kapitalverkehr.",
+  "key": [
+   "Waren",
+   "Dienstleistungen und Niederlassung",
+   "Arbeitnehmer",
+   "Kapital"
+  ],
+  "quote": "Gemeinsamer Markt ohne Binnengrenzen: Warenverkehrsfreiheit, Dienstleistungsfreiheit, Niederlassungsfreiheit, Arbeitnehmerfreizügigkeit / Freiheit des Kapitalverkehrs",
+  "src": "source:gesetze/einbtestv__anlage-2.txt",
+  "p": 1,
+  "covers": [
+   "4.6"
+  ]
+ },
+ {
+  "id": "einb-europa-motiv",
+  "deck": "geschichte",
+  "q": "Warum haben sich die Staaten Europas zusammengeschlossen? Welches Motiv nennt das Rahmencurriculum?",
+  "a": "Sie wollten alte Gegensätze überwinden.",
+  "key": [
+   "Überwindung alter Gegensätze"
+  ],
+  "quote": "kennen wichtige Stationen der europäischen Integration und deren Motive. […] Überwindung alter Gegensätze",
+  "src": "source:gesetze/einbtestv__anlage-2.txt",
+  "p": 2,
+  "covers": [
+   "4.6"
+  ]
+ },
+ {
+  "id": "einb-praeambel-europa-frieden",
+  "deck": "geschichte",
+  "q": "Welche Rolle in Europa und welches Ziel für die Welt nennt die Präambel des Grundgesetzes?",
+  "a": "Das deutsche Volk will als gleichberechtigtes Glied in einem vereinten Europa dem Frieden der Welt dienen.",
+  "key": [
+   "gleichberechtigt im vereinten Europa",
+   "dem Frieden der Welt dienen"
+  ],
+  "quote": "von dem Willen beseelt, als gleichberechtigtes Glied in einem vereinten Europa dem Frieden der Welt zu dienen, hat sich das Deutsche Volk kraft seiner verfassungsgebenden Gewalt dieses Grundgesetz gegeben.",
+  "src": "source:gesetze/gg__pr-ambel.txt",
+  "p": 2,
+  "covers": [
+   "4.6"
+  ]
+ },
+ {
+  "id": "einb-zuwanderung-praegt-geschichte",
+  "deck": "geschichte",
+  "q": "Ist Zuwanderung für die Geschichte Deutschlands nur eine Randerscheinung?",
+  "a": "Nein. Zuwanderung hat die Geschichte Deutschlands ganz wesentlich geprägt.",
+  "key": [
+   "nein",
+   "prägt die Geschichte wesentlich"
+  ],
+  "quote": "Da die Geschichte Deutschlands ganz wesentlich durch Zuwanderung geprägt worden ist, wird auch das Thema Migrationsgeschichte in den Themenkatalog aufgenommen.",
+  "src": "source:gesetze/einbtestv__anlage-2.txt",
+  "p": 1,
+  "covers": [
+   "4.7"
+  ]
+ },
+ {
+  "id": "einb-migrantengruppen",
+  "deck": "geschichte",
+  "q": "Nach Deutschland kamen verschiedene Gruppen von Migranten. Nenne mindestens vier.",
+  "a": "Zum Beispiel Arbeitsmigranten, Aussiedler und Spätaussiedler, Flüchtlinge und Vertriebene, Asylbewerber und Bürgerkriegsflüchtlinge, jüdische Zuwanderer.",
+  "key": [
+   "Arbeitsmigranten",
+   "(Spät-)Aussiedler",
+   "Flüchtlinge und Vertriebene",
+   "Asylbewerber"
+  ],
+  "quote": "Verschiedene Migrantengruppen in Deutschland: ο Arbeitsmigranten ο (Spät-) Aussiedler / Flüchtlinge / Vertriebene ο Asylbewerber / Bürgerkriegsflüchtlinge ο jüdische Zuwanderer ο ausländische Studierende ο EU-Binnenmigranten",
+  "src": "source:gesetze/einbtestv__anlage-2.txt",
+  "p": 1,
+  "covers": [
+   "4.7"
+  ]
+ },
+ {
+  "id": "einb-eu-binnenmigranten",
+  "deck": "geschichte",
+  "q": "Lucía ist Spanierin und zieht als EU-Bürgerin von Madrid nach München. Zu welcher Migrantengruppe aus dem Rahmencurriculum passt sie?",
+  "a": "Zu den EU-Binnenmigranten.",
+  "key": [
+   "EU-Binnenmigranten"
+  ],
+  "quote": "Verschiedene Migrantengruppen in Deutschland: ο Arbeitsmigranten ο (Spät-) Aussiedler / Flüchtlinge / Vertriebene ο Asylbewerber / Bürgerkriegsflüchtlinge ο jüdische Zuwanderer ο ausländische Studierende ο EU-Binnenmigranten",
+  "src": "source:gesetze/einbtestv__anlage-2.txt",
+  "p": 2,
+  "covers": [
+   "4.7"
+  ]
+ },
+ {
+  "id": "einb-gesellschaft-ergebnis-geschichte",
+  "deck": "geschichte",
+  "q": "Wie ist die heutige Zusammensetzung der Gesellschaft in Deutschland zu erklären?",
+  "a": "Sie ist das Ergebnis einer historischen Entwicklung.",
+  "key": [
+   "Ergebnis historischer Entwicklung"
+  ],
+  "quote": "erkennen in der gegenwärtigen gesellschaftlichen Zusammensetzung und politischen Verfasstheit der Bundesrepublik Deutschland das Ergebnis einer historischen Entwicklung.",
+  "src": "source:gesetze/einbtestv__anlage-2.txt",
+  "p": 3,
+  "covers": [
+   "4.7"
+  ]
+ },
+ {
+  "id": "einb-annahme-des-grundgesetzes",
+  "deck": "geschichte",
+  "q": "Das Grundgesetz brauchte am Anfang eine Zustimmung aus den Ländern. Wer musste es annehmen?",
+  "a": "Die Volksvertretungen in zwei Dritteln der deutschen Länder, in denen es zunächst gelten sollte.",
+  "key": [
+   "Volksvertretungen der Länder",
+   "zwei Drittel der Länder"
+  ],
+  "quote": "(1) Dieses Grundgesetz bedarf der Annahme durch die Volksvertretungen in zwei Dritteln der deutschen Länder, in denen es zunächst gelten soll.",
+  "src": "source:gesetze/gg__art-144.txt",
+  "p": 2,
+  "covers": [
+   "4.3"
+  ]
+ },
+ {
+  "id": "einb-verkuendung-parlamentarischer-rat",
+  "deck": "geschichte",
+  "q": "Was sollte der Parlamentarische Rat nach Artikel 145 mit dem angenommenen Grundgesetz tun, und wann trat es in Kraft?",
+  "a": "Er sollte die Annahme in öffentlicher Sitzung feststellen, das Grundgesetz ausfertigen und verkünden. Es trat mit Ablauf des Tages der Verkündung in Kraft.",
+  "key": [
+   "Annahme feststellen",
+   "ausfertigen und verkünden",
+   "in Kraft am Ende des Verkündungstages"
+  ],
+  "quote": "(1) Der Parlamentarische Rat stellt in öffentlicher Sitzung unter Mitwirkung der Abgeordneten Groß-Berlins die Annahme dieses Grundgesetzes fest, fertigt es aus und verkündet es. (2) Dieses Grundgesetz tritt mit Ablauf des Tages der Verkündung in Kraft.",
+  "src": "source:gesetze/gg__art-145.txt",
+  "p": 2,
+  "covers": [
+   "4.3"
+  ]
+ },
+ {
+  "id": "einb-stasi-akte-einsehen",
+  "deck": "geschichte",
+  "q": "Herr Lehmann lebte in der DDR. Er will wissen, ob es eine Akte des Staatssicherheitsdienstes über ihn gibt. Wen kann er fragen, und was darf er, wenn es Unterlagen gibt?",
+  "a": "Er kann vom Bundesarchiv Auskunft verlangen. Gibt es Unterlagen zu seiner Person, darf er sie nach den Regeln des Gesetzes einsehen und die Herausgabe von Unterlagen verlangen.",
+  "key": [
+   "Bundesarchiv",
+   "Auskunft",
+   "Einsicht und Herausgabe"
+  ],
+  "quote": "(1) Jeder Einzelne hat das Recht, vom Bundesarchiv Auskunft darüber zu verlangen, ob in den erschlossenen Unterlagen Informationen zu seiner Person enthalten sind. Ist das der Fall, hat der Einzelne das Recht auf Auskunft, Einsicht in Unterlagen und Herausgabe von Unterlagen nach Maßgabe dieses Gesetzes.",
+  "src": "source:gesetze/stug__par-3.txt",
+  "p": 1,
+  "covers": [
+   "4.4"
+  ]
+ },
+ {
+  "id": "einb-flucht-aus-der-sowjetzone",
+  "deck": "geschichte",
+  "q": "Manche Menschen flohen aus der sowjetischen Besatzungszone oder aus dem sowjetisch besetzten Teil Berlins. Welche Art von Zwangslage musste vorliegen, um als „Sowjetzonenflüchtling“ zu gelten?",
+  "a": "Eine besondere Zwangslage durch die politischen Verhältnisse, für die man selbst nichts konnte. Zum Beispiel eine unmittelbare Gefahr für Leib und Leben oder für die persönliche Freiheit.",
+  "key": [
+   "politisch bedingte Zwangslage",
+   "z. B. Gefahr für Leben oder Freiheit"
+  ],
+  "quote": "(1) Sowjetzonenflüchtling ist ein deutscher Staatsangehöriger oder deutscher Volkszugehöriger, der seinen Wohnsitz in der sowjetischen Besatzungszone oder im sowjetisch besetzten Sektor von Berlin hat oder gehabt hat und von dort vor dem 1. Juli 1990 geflüchtet ist, um sich einer von ihm nicht zu vertretenden und durch die politischen Verhältnisse bedingten besonderen Zwangslage zu entziehen. Eine besondere Zwangslage ist vor allem dann gegeben, wenn eine unmittelbare Gefahr für Leib und Leben oder die persönliche Freiheit vorgelegen hat.",
+  "src": "source:gesetze/bvfg__par-3.txt",
+  "p": 2,
+  "covers": [
+   "4.4"
+  ]
+ },
+ {
+  "id": "einb-hauptstadt-berlin-einigungsvertrag",
+  "deck": "geschichte",
+  "q": "Welche Stadt legte der Einigungsvertrag als Hauptstadt fest? Und was ließ er noch offen?",
+  "a": "Berlin ist Hauptstadt. Offen blieb der Sitz von Parlament und Regierung. Darüber sollte erst nach der Herstellung der Einheit entschieden werden.",
+  "key": [
+   "Berlin",
+   "Sitz von Parlament und Regierung blieb offen"
+  ],
+  "quote": "(1) Hauptstadt Deutschlands ist Berlin. Die Frage des Sitzes von Parlament und Regierung wird nach der Herstellung der Einheit Deutschlands entschieden.",
+  "src": "source:gesetze/einigvtr__art-2.txt",
+  "p": 2,
+  "covers": [
+   "4.5"
+  ]
+ },
+ {
+  "id": "einb-opfer-sed-unrecht",
+  "deck": "geschichte",
+  "q": "In der DDR wurden Menschen aus politischen Gründen verurteilt. Was wollten beide Seiten im Einigungsvertrag für diese Opfer erreichen?",
+  "a": "Sie sollten durch ein Gesetz rehabilitiert werden können. Damit sollte auch eine angemessene Entschädigung verbunden sein.",
+  "key": [
+   "Rehabilitierung",
+   "Entschädigung"
+  ],
+  "quote": "Die Vertragsparteien bekräftigen ihre Absicht, daß unverzüglich eine gesetzliche Grundlage dafür geschaffen wird, daß alle Personen rehabilitiert werden können, die Opfer einer politisch motivierten Strafverfolgungsmaßnahme oder sonst einer rechtsstaats- und verfassungswidrigen gerichtlichen Entscheidung geworden sind. Die Rehabilitierung dieser Opfer des SED-Unrechts-Regimes ist mit einer angemessenen Entschädigungsregelung zu verbinden.",
+  "src": "source:gesetze/einigvtr__art-17.txt",
+  "p": 3,
+  "covers": [
+   "4.5"
+  ]
+ },
+ {
+  "id": "einb-deutschland-und-eu",
+  "deck": "geschichte",
+  "q": "Das Grundgesetz verpflichtet Deutschland, an der Europäischen Union mitzuwirken. An welche Grundsätze muss die EU dabei gebunden sein? Nenne mindestens zwei.",
+  "a": "An demokratische, rechtsstaatliche, soziale und föderative Grundsätze und an den Grundsatz der Subsidiarität. Sie muss auch die Grundrechte vergleichbar gut schützen.",
+  "key": [
+   "demokratisch",
+   "rechtsstaatlich",
+   "sozial",
+   "föderativ"
+  ],
+  "quote": "(1) Zur Verwirklichung eines vereinten Europas wirkt die Bundesrepublik Deutschland bei der Entwicklung der Europäischen Union mit, die demokratischen, rechtsstaatlichen, sozialen und föderativen Grundsätzen und dem Grundsatz der Subsidiarität verpflichtet ist und einen diesem Grundgesetz im wesentlichen vergleichbaren Grundrechtsschutz gewährleistet.",
+  "src": "source:gesetze/gg__art-23.txt",
+  "p": 1,
+  "covers": [
+   "4.6"
+  ]
+ },
+ {
+  "id": "einb-hoheitsrechte-an-eu",
+  "deck": "geschichte",
+  "q": "Für ein vereintes Europa kann der Bund eigene Hoheitsrechte an die EU übertragen. Kann die Bundesregierung das allein entscheiden?",
+  "a": "Nein. Dafür braucht es ein Gesetz, und der Bundesrat muss zustimmen.",
+  "key": [
+   "nur durch Gesetz",
+   "mit Zustimmung des Bundesrates"
+  ],
+  "quote": "(1) Zur Verwirklichung eines vereinten Europas wirkt die Bundesrepublik Deutschland bei der Entwicklung der Europäischen Union mit, die demokratischen, rechtsstaatlichen, sozialen und föderativen Grundsätzen und dem Grundsatz der Subsidiarität verpflichtet ist und einen diesem Grundgesetz im wesentlichen vergleichbaren Grundrechtsschutz gewährleistet. Der Bund kann hierzu durch Gesetz mit Zustimmung des Bundesrates Hoheitsrechte übertragen.",
+  "src": "source:gesetze/gg__art-23.txt",
+  "p": 3,
+  "covers": [
+   "4.6"
+  ]
+ },
+ {
+  "id": "einb-spaetaussiedler-integrationskurs",
+  "deck": "geschichte",
+  "q": "Welche Hilfe bekommen Spätaussiedler, um Deutsch zu lernen und das Land zu verstehen? Kostet sie etwas?",
+  "a": "Sie haben Anspruch auf einen kostenlosen Integrationskurs. Er besteht aus Sprachkursen und einem Orientierungskurs zu Recht, Kultur und Geschichte. Ausgenommen sind junge Menschen, die hier zur Schule gehen.",
+  "key": [
+   "Integrationskurs",
+   "kostenlos",
+   "Sprache und Orientierung"
+  ],
+  "quote": "(1) Spätaussiedler gemäß § 4 Abs. 1 oder 2 sowie deren Ehegatten oder Abkömmlinge, welche die Voraussetzungen des § 7 Abs. 2 Satz 1 erfüllen, haben Anspruch auf kostenlose Teilnahme an einem Integrationskurs, der einen Basis- und einen Aufbausprachkurs von gleicher Dauer zur Erlangung ausreichender Sprachkenntnisse sowie einen Orientierungskurs zur Vermittlung von Kenntnissen der Rechtsordnung, der Kultur und der Geschichte in Deutschland umfasst. Ausgenommen sind Kinder, Jugendliche und junge Erwachsene, die eine schulische Ausbildung aufnehmen oder ihre bisherige Schullaufbahn in der Bundesrepublik Deutschland fortsetzen.",
+  "src": "source:gesetze/bvfg__par-9.txt",
+  "p": 3,
+  "covers": [
+   "4.7"
+  ]
+ },
+ {
+  "id": "einb-stasi-unterlagen-zweck",
+  "deck": "geschichte",
+  "q": "Das Ministerium für Staatssicherheit der DDR hat Informationen über einzelne Menschen gespeichert. Warum sollen diese Menschen heute Zugang dazu bekommen?",
+  "a": "Damit sie aufklären können, welchen Einfluss der Staatssicherheitsdienst auf ihr persönliches Schicksal hatte.",
+  "key": [
+   "eigenes Schicksal aufklären",
+   "Einfluss des Staatssicherheitsdienstes"
+  ],
+  "quote": "(1) Dieses Gesetz regelt die Erfassung, Erschließung, Verwaltung und Verwendung der Unterlagen des Ministeriums für Staatssicherheit und seiner Vorläufer- und Nachfolgeorganisationen (Staatssicherheitsdienst) der ehemaligen Deutschen Demokratischen Republik, um 1. dem Einzelnen Zugang zu den vom Staatssicherheitsdienst zu seiner Person gespeicherten Informationen zu ermöglichen, damit er die Einflussnahme des Staatssicherheitsdienstes auf sein persönliches Schicksal aufklären kann,",
+  "src": "source:gesetze/stug__par-1.txt",
+  "p": 1,
+  "covers": [
+   "4.4"
+  ]
+ },
+ {
+  "id": "einb-stasi-namen-der-spitzel",
+  "deck": "geschichte",
+  "q": "Frau Berger sieht ihre Unterlagen des Staatssicherheitsdienstes ein. Darin steht ein erwachsener Mitarbeiter nur mit Decknamen, der Informationen über sie gesammelt hat. Darf sie seinen echten Namen erfahren?",
+  "a": "Ja, wenn sie es verlangt und der Name eindeutig aus den Unterlagen hervorgeht.",
+  "key": [
+   "ja, auf Verlangen",
+   "wenn eindeutig aus den Unterlagen"
+  ],
+  "quote": "(5) Sind in den zur Person des Betroffenen vorhandenen und erschlossenen Unterlagen, in die der Betroffene Einsicht genommen oder von denen er Duplikate erhalten hat, Decknamen von Mitarbeitern des Staatssicherheitsdienstes, die Informationen über ihn gesammelt oder verwertet oder die diese Mitarbeiter geführt haben, enthalten, so sind ihm auf Verlangen die Namen der Mitarbeiter und weitere Identifizierungsangaben bekannt zu geben, soweit sie sich aus den Unterlagen des Staatssicherheitsdienstes eindeutig entnehmen lassen.",
+  "src": "source:gesetze/stug__par-13.txt",
+  "p": 3,
+  "covers": [
+   "4.4"
+  ]
+ },
+ {
+  "id": "einb-kollektive-sicherheit",
+  "deck": "geschichte",
+  "q": "Deutschland kann mit anderen Staaten in einem System gegenseitiger kollektiver Sicherheit zusammenarbeiten. Welchem Ziel dient das, und was nimmt der Bund dafür in Kauf?",
+  "a": "Es soll den Frieden wahren. Dafür stimmt der Bund Beschränkungen seiner eigenen Hoheitsrechte zu.",
+  "key": [
+   "Frieden wahren",
+   "Beschränkung eigener Hoheitsrechte"
+  ],
+  "quote": "(2) Der Bund kann sich zur Wahrung des Friedens einem System gegenseitiger kollektiver Sicherheit einordnen; er wird hierbei in die Beschränkungen seiner Hoheitsrechte einwilligen, die eine friedliche und dauerhafte Ordnung in Europa und zwischen den Völkern der Welt herbeiführen und sichern.",
+  "src": "source:gesetze/gg__art-24.txt",
+  "p": 3,
+  "covers": [
+   "4.6"
+  ]
+ },
+ {
+  "id": "einb-vertriebene-nach-dem-krieg",
+  "deck": "geschichte",
+  "q": "Deutsche verloren im Zusammenhang mit dem Zweiten Weltkrieg ihren Wohnsitz, zum Beispiel in den deutschen Ostgebieten unter fremder Verwaltung. Wie nennt das Gesetz sie, und wodurch verloren sie ihre Heimat?",
+  "a": "Es nennt sie Vertriebene. Sie verloren ihren Wohnsitz durch Vertreibung, vor allem durch Ausweisung oder Flucht.",
+  "key": [
+   "Vertriebene",
+   "Ausweisung oder Flucht"
+  ],
+  "quote": "(1) Vertriebener ist, wer als deutscher Staatsangehöriger oder deutscher Volkszugehöriger seinen Wohnsitz in den ehemals unter fremder Verwaltung stehenden deutschen Ostgebieten oder in den Gebieten außerhalb der Grenzen des Deutschen Reiches nach dem Gebietsstande vom 31. Dezember 1937 hatte und diesen im Zusammenhang mit den Ereignissen des zweiten Weltkrieges infolge Vertreibung, insbesondere durch Ausweisung oder Flucht, verloren hat.",
+  "src": "source:gesetze/bvfg__par-1.txt",
+  "p": 2,
+  "covers": [
+   "4.7"
+  ]
+ },
+ {
+  "id": "einb-wer-sind-spaetaussiedler",
+  "deck": "geschichte",
+  "q": "Aus welcher Region kommen Spätaussiedler in der Regel, und zu welcher Volksgruppe gehören sie?",
+  "a": "Sie sind deutsche Volkszugehörige aus den Republiken der ehemaligen Sowjetunion. Sie haben diese nach dem 31. Dezember 1992 im Aufnahmeverfahren verlassen. Das Gesetz nennt noch weitere Bedingungen.",
+  "key": [
+   "ehemalige Sowjetunion",
+   "deutsche Volkszugehörige"
+  ],
+  "quote": "(1) Spätaussiedler ist in der Regel ein deutscher Volkszugehöriger, der die Republiken der ehemaligen Sowjetunion nach dem 31. Dezember 1992 im Wege des Aufnahmeverfahrens verlassen und innerhalb von sechs Monaten im Geltungsbereich des Gesetzes seinen ständigen Aufenthalt genommen hat, wenn er zuvor",
+  "src": "source:gesetze/bvfg__par-4.txt",
+  "p": 2,
+  "covers": [
+   "4.7"
+  ]
+ },
+ {
+  "id": "einb-angeworbene-arbeitskraefte-sprache",
+  "deck": "geschichte",
+  "q": "Herr Yilmaz kam 1972 über ein Abkommen zur Anwerbung von Arbeitskräften in die Bundesrepublik. Er spricht im Alltag gut Deutsch, schreibt aber kaum. Reicht das als Sprachkenntnis für die Einbürgerung?",
+  "a": "Ja. Wer so bis zum 30. Juni 1974 eingereist ist, muss sich nur im Alltag ohne nennenswerte Probleme mündlich auf Deutsch verständigen können.",
+  "key": [
+   "mündliche Verständigung im Alltag reicht",
+   "Einreise bis 30. Juni 1974"
+  ],
+  "quote": "6. über ausreichende Kenntnisse der deutschen Sprache verfügt und […] Für einen Ausländer, der auf Grund eines Abkommens zur Anwerbung und Vermittlung von Arbeitskräften bis zum 30. Juni 1974 in das Gebiet der Bundesrepublik Deutschland nach dem Stand vom 2. Oktober 1990 oder als Vertragsarbeitnehmer bis zum 13. Juni 1990 in das in Artikel 3 des Einigungsvertrages genannte Gebiet eingereist oder als dessen Ehegatte im zeitlichen Zusammenhang nachgezogen ist, ist es zur Erfüllung der Voraussetzungen nach Absatz 1 Satz 1 Nummer 6 ausreichend, wenn er sich ohne nennenswerte Probleme im Alltagsleben in deutscher Sprache mündlich verständigen kann.",
+  "src": "source:gesetze/stag__par-10.txt",
+  "p": 2,
+  "covers": [
+   "4.7"
+  ]
+ },
+ {
+  "id": "einb-enteignung-in-besatzungszeit",
+  "deck": "geschichte",
+  "q": "Familie Krause verlor 1946 ihren Hof. Die sowjetische Besatzungsmacht hatte ihn enteignet. Später hofft die Familie auf die Einheit und will den Hof zurück. Was legten die beiden deutschen Regierungen für solche Fälle fest?",
+  "a": "Diese Enteignungen aus der Besatzungszeit von 1945 bis 1949 werden nicht mehr rückgängig gemacht. Die Familie sollte den Hof also nicht zurückbekommen.",
+  "key": [
+   "Enteignungen 1945 bis 1949",
+   "werden nicht rückgängig gemacht"
+  ],
+  "quote": "Die beiden deutschen Regierungen sind sich über folgende Eckwerte einig: 1. Die Enteignungen auf besatzungsrechtlicher bzw. besatzungshoheitlicher Grundlage (1945 bis 1949) sind nicht mehr rückgängig zu machen. Die Regierungen der Sowjetunion und der Deutschen Demokratischen Republik sehen keine Möglichkeit, die damals getroffenen Maßnahmen zu revidieren.",
+  "src": "source:gesetze/einigvtr__anlage-iii.txt",
+  "p": 3,
+  "covers": [
+   "4.4"
+  ]
+ },
+ {
+  "id": "einb-grundgesetz-nicht-in-ganz-berlin",
+  "deck": "geschichte",
+  "q": "Berlin war nach dem Krieg geteilt. Galt das Grundgesetz vor dem Beitritt der DDR schon in der ganzen Stadt?",
+  "a": "Nein. In einem Teil von Berlin galt es bis dahin nicht. Dort trat es erst mit dem Beitritt in Kraft, so wie in den fünf Ländern Brandenburg, Mecklenburg-Vorpommern, Sachsen, Sachsen-Anhalt und Thüringen.",
+  "key": [
+   "nicht in ganz Berlin",
+   "im anderen Teil erst mit dem Beitritt"
+  ],
+  "quote": "Mit dem Wirksamwerden des Beitritts tritt das Grundgesetz für die Bundesrepublik Deutschland in der im Bundesgesetzblatt Teil III, Gliederungsnummer 100-1, veröffentlichten bereinigten Fassung, zuletzt geändert durch Gesetz vom 21. Dezember 1983 (BGBl. I S. 1481), in den Ländern Brandenburg, Mecklenburg-Vorpommern, Sachsen, Sachsen-Anhalt und Thüringen sowie in dem Teil des Landes Berlin, in dem es bisher nicht galt, mit den sich aus Artikel 4 ergebenden Änderungen in Kraft, soweit in diesem Vertrag nichts anderes bestimmt ist.",
+  "src": "source:gesetze/einigvtr__art-3.txt",
+  "p": 2,
+  "covers": [
+   "4.5"
+  ]
+ },
+ {
+  "id": "einb-volkseigene-wohnungen-in-den-markt",
+  "deck": "geschichte",
+  "q": "In der DDR gab es „volkseigene“ Wohnungen. Mit der Einheit bekamen die Gemeinden viele davon. Nun sollten diese Wohnungen Teil der Marktwirtschaft werden. Wie sollten die Gemeinden dabei vorgehen?",
+  "a": "Schritt für Schritt und mit Rücksicht auf soziale Belange. Die Privatisierung sollte dabei aber beschleunigt werden.",
+  "key": [
+   "schrittweise",
+   "soziale Belange berücksichtigen",
+   "Privatisierung beschleunigen"
+  ],
+  "quote": "Absatz 1 gilt nicht für das zur Wohnungsversorgung genutzte volkseigene Vermögen, das sich in Rechtsträgerschaft der volkseigenen Betriebe der Wohnungswirtschaft befindet. […] Dieses Vermögen geht mit Wirksamwerden des Beitritts mit gleichzeitiger Übernahme der anteiligen Schulden in das Eigentum der Kommunen über. Die Kommunen überführen ihren Wohnungsbestand unter Berücksichtigung sozialer Belange schrittweise in eine marktwirtschaftliche Wohnungswirtschaft. Dabei soll die Privatisierung auch zur Förderung der Bildung individuellen Wohneigentums beschleunigt durchgeführt werden.",
+  "src": "source:gesetze/einigvtr__art-22.txt",
+  "p": 3,
+  "covers": [
+   "4.5"
+  ]
+ },
+ {
+  "id": "einb-westliche-vertraege-nach-einheit",
+  "deck": "geschichte",
+  "q": "Die Bundesrepublik war durch Verträge Mitglied in internationalen Organisationen. Dann trat die DDR bei. Musste Deutschland aus diesen Organisationen austreten und neu anfangen?",
+  "a": "Nein. Beide Seiten gingen davon aus, dass die Verträge gültig bleiben, auch die über Mitgliedschaften. Mit Ausnahme einzelner Verträge sollten die Rechte und Pflichten daraus nun auch im beigetretenen Gebiet gelten.",
+  "key": [
+   "Verträge bleiben gültig",
+   "gelten auch im beigetretenen Gebiet",
+   "einzelne Ausnahmen"
+  ],
+  "quote": "Die Vertragsparteien gehen davon aus, daß völkerrechtliche Verträge und Vereinbarungen, denen die Bundesrepublik Deutschland als Vertragspartei angehört, einschließlich solcher Verträge, die Mitgliedschaften in internationalen Organisationen oder Institutionen begründen, ihre Gültigkeit behalten und die daraus folgenden Rechte und Verpflichtungen sich mit Ausnahme der in Anlage I genannten Verträge auch auf das in Artikel 3 genannte Gebiet beziehen.",
+  "src": "source:gesetze/einigvtr__art-11.txt",
+  "p": 2,
+  "covers": [
+   "4.5"
+  ]
+ },
+ {
+  "id": "einb-haus-nach-flucht-aus-ddr",
+  "deck": "geschichte",
+  "q": "Frau Wolf floh aus der DDR. Wegen der Flucht kam ihr Haus dort unter staatliche Verwaltung. Was vereinbarten die beiden deutschen Regierungen für solche Fälle?",
+  "a": "Die staatliche Verwaltung wird aufgehoben. Frau Wolf kann damit wieder selbst über ihr Eigentum verfügen.",
+  "key": [
+   "staatliche Verwaltung endet",
+   "Eigentümer verfügen wieder selbst"
+  ],
+  "quote": "Die beiden deutschen Regierungen sind sich über folgende Eckwerte einig: […] 2. Treuhandverwaltungen und ähnliche Maßnahmen mit Verfügungsbeschränkungen über Grundeigentum, Gewerbebetriebe und sonstiges Vermögen sind aufzuheben. Damit wird denjenigen Bürgern, deren Vermögen wegen Flucht aus der oder aus sonstigen Gründen in eine staatliche Verwaltung genommen worden ist, die Verfügungsbefugnis über ihr Eigentum zurückgegeben.",
+  "src": "source:gesetze/einigvtr__anlage-iii.txt",
+  "p": 1,
+  "covers": [
+   "4.4"
+  ]
+ },
+ {
+  "id": "einb-ddr-abschluss-nach-einheit",
+  "deck": "geschichte",
+  "q": "Herr Vogel hat in der DDR einen staatlich anerkannten Berufsabschluss gemacht. Wurde der Abschluss durch die Einheit 1990 wertlos?",
+  "a": "Nein. Abschlüsse aus der DDR galten im beigetretenen Gebiet weiter. Mit Prüfungen aus den anderen Bundesländern waren sie grundsätzlich gleichgestellt, wenn sie gleichwertig waren.",
+  "key": [
+   "Abschlüsse galten weiter",
+   "gleichgestellt, wenn gleichwertig"
+  ],
+  "quote": "(1) In der Deutschen Demokratischen Republik erworbene oder staatlich anerkannte schulische, berufliche und akademische Abschlüsse oder Befähigungsnachweise gelten in dem in Artikel 3 genannten Gebiet weiter. In dem in Artikel 3 genannten Gebiet oder in den anderen Ländern der Bundesrepublik Deutschland einschließlich Berlin (West) abgelegte Prüfungen oder erworbene Befähigungsnachweise stehen einander gleich und verleihen die gleichen Berechtigungen, wenn sie gleichwertig sind.",
+  "src": "source:gesetze/einigvtr__art-37.txt",
+  "p": 2,
+  "covers": [
+   "4.5"
+  ]
+ },
+ {
+  "id": "einb-uebergangszeit-nach-einheit",
+  "deck": "geschichte",
+  "q": "Am 3. Oktober 1990 wurde Deutschland vereint. Musste im beigetretenen Gebiet sofort jedes Gesetz vollständig zum Grundgesetz passen?",
+  "a": "Nein. Für eine Übergangszeit durfte Recht dort vom Grundgesetz abweichen, soweit die Verhältnisse noch zu verschieden waren. Das ging grundsätzlich längstens bis Ende 1992, bei einigen Abschnitten des Grundgesetzes bis Ende 1995.",
+  "key": [
+   "Übergangszeit mit Abweichungen",
+   "wegen unterschiedlicher Verhältnisse",
+   "grundsätzlich bis Ende 1992, teils bis Ende 1995"
+  ],
+  "quote": "(1) Recht in dem in Artikel 3 des Einigungsvertrags genannten Gebiet kann längstens bis zum 31. Dezember 1992 von Bestimmungen dieses Grundgesetzes abweichen, soweit und solange infolge der unterschiedlichen Verhältnisse die völlige Anpassung an die grundgesetzliche Ordnung noch nicht erreicht werden kann. […] (2) Abweichungen von den Abschnitten II, VIII, VIIIa, IX, X und XI sind längstens bis zum 31. Dezember 1995 zulässig.",
+  "src": "source:gesetze/gg__art-143.txt",
+  "p": 3,
+  "covers": [
+   "4.5"
+  ]
+ }
+]

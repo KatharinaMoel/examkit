@@ -1,0 +1,786 @@
+[
+ {
+  "id": "ghf-twofa-what",
+  "deck": "admin",
+  "q": "Someone has stolen your GitHub password. Why does two-factor authentication still help?",
+  "a": "With 2FA, signing in takes the username and password and in addition another form of authentication that only you know or have access to. The password alone is not enough.",
+  "key": [
+   "extra layer",
+   "password plus second form",
+   "only you have it"
+  ],
+  "quote": "Two-factor authentication (2FA) is an extra layer of security used when logging into websites or apps. With 2FA, you have to log in with your username and password and provide another form of authentication that only you know or have access to.",
+  "src": "source:github-docs/authentication__securing-your-account-with-two-factor-authentication-2fa__about-two-factor-authentication.txt",
+  "p": 1,
+  "covers": [
+   "6.1"
+  ]
+ },
+ {
+  "id": "ghf-twofa-who-required",
+  "deck": "admin",
+  "q": "Which users does GitHub.com require to enable two-factor authentication?",
+  "a": "As of March 2023, all users who contribute code on GitHub.com. They must enable one or more forms of 2FA.",
+  "key": [
+   "everyone who contributes code",
+   "at least one form of 2FA"
+  ],
+  "quote": "As of March 2023, GitHub required all users who contribute code on GitHub.com to enable one or more forms of two-factor authentication (2FA).",
+  "src": "source:github-docs/authentication__securing-your-account-with-two-factor-authentication-2fa__about-two-factor-authentication.txt",
+  "p": 1,
+  "covers": [
+   "6.1"
+  ]
+ },
+ {
+  "id": "ghf-twofa-recommended-method",
+  "deck": "admin",
+  "q": "Which 2FA method does GitHub recommend as the primary one, and what as a backup?",
+  "a": "A time-based one-time password (TOTP) app as the primary method, with a passkey or security key as a backup.",
+  "key": [
+   "primary: TOTP app",
+   "backup: passkey or security key"
+  ],
+  "quote": "We recommend setting up a time-based one-time password (TOTP) app as your primary 2FA method, and adding a passkey or security key as a backup.",
+  "src": "source:github-docs/authentication__securing-your-account-with-two-factor-authentication-2fa__about-mandatory-two-factor-authentication.txt",
+  "p": 1,
+  "covers": [
+   "6.1"
+  ]
+ },
+ {
+  "id": "ghf-twofa-recovery-codes",
+  "deck": "admin",
+  "q": "Your phone with the authenticator app is gone. What lets you sign in to GitHub anyway, if you prepared for it?",
+  "a": "Your 2FA recovery codes. You download and save them when you configure two-factor authentication.",
+  "key": [
+   "recovery codes",
+   "saved during 2FA setup"
+  ],
+  "quote": "When you configure two-factor authentication, you'll download and save your 2FA recovery codes. If you lose access to your phone, you can authenticate to GitHub using your recovery codes.",
+  "src": "source:github-docs/authentication__securing-your-account-with-two-factor-authentication-2fa__about-two-factor-authentication.txt",
+  "p": 1,
+  "covers": [
+   "6.1"
+  ]
+ },
+ {
+  "id": "ghf-twofa-support-cannot-restore",
+  "deck": "admin",
+  "q": "You lost both your 2FA credentials and access to your recovery methods. Will GitHub Support let you back into the account?",
+  "a": "No. For security reasons, GitHub Support cannot restore access to accounts with 2FA enabled in this situation.",
+  "key": [
+   "no restore by Support",
+   "security reasons"
+  ],
+  "quote": "For security reasons, GitHub Support will not be able to restore access to accounts with two-factor authentication enabled if you lose your two-factor authentication credentials or lose access to your account recovery methods.",
+  "src": "source:github-docs/authentication__securing-your-account-with-two-factor-authentication-2fa__about-two-factor-authentication.txt",
+  "p": 2,
+  "covers": [
+   "6.1"
+  ]
+ },
+ {
+  "id": "ghf-passkey-single-step",
+  "deck": "admin",
+  "q": "You use 2FA and sign in to GitHub with a passkey. Do you still need your password and a second code?",
+  "a": "No. Passkeys satisfy both the password and the 2FA requirement, so you can complete the sign-in in a single step.",
+  "key": [
+   "satisfies password and 2FA",
+   "single step"
+  ],
+  "quote": "If you use two-factor authentication (2FA), passkeys satisfy both password and 2FA requirements, so you can complete your sign in with a single step.",
+  "src": "source:github-docs/authentication__authenticating-with-a-passkey__about-passkeys.txt",
+  "p": 1,
+  "covers": [
+   "6.1"
+  ]
+ },
+ {
+  "id": "ghf-passkey-phishing",
+  "deck": "admin",
+  "q": "Why does a passkey protect better against a fake GitHub login page than an SMS code?",
+  "a": "Passkeys are bound to a website domain, so the browser refuses to authenticate to a lookalike phishing site. SMS or TOTP 2FA can be phished.",
+  "key": [
+   "bound to the domain",
+   "browser refuses lookalike site",
+   "SMS can be phished"
+  ],
+  "quote": "Passkeys are bound to a website domain, like GitHub.com, and require a secure connection, meaning that the web browser will refuse to authenticate to a lookalike phishing website. These properties make passkeys highly phishing-resistant, and much harder to attack than SMS or TOTP 2FA, which can be phished.",
+  "src": "source:github-docs/authentication__authenticating-with-a-passkey__about-passkeys.txt",
+  "p": 2,
+  "covers": [
+   "6.1"
+  ]
+ },
+ {
+  "id": "ghf-passkey-key-pair",
+  "deck": "admin",
+  "q": "What is a passkey technically, and where is it kept?",
+  "a": "It is a pair of cryptographic keys, one public and one private. It is stored by an authenticator you control, such as a phone, a hardware security key or a password manager.",
+  "key": [
+   "public and private key",
+   "stored by your authenticator"
+  ],
+  "quote": "Passkeys are pairs of cryptographic keys (a public key and a private key) that are stored by an authenticator you control. […] Authenticators come in many forms, such as an iPhone or Android device, Windows Hello, a FIDO2 hardware security key, or a password manager.",
+  "src": "source:github-docs/authentication__authenticating-with-a-passkey__about-passkeys.txt",
+  "p": 3,
+  "covers": [
+   "6.1"
+  ]
+ },
+ {
+  "id": "ghf-org-require-twofa-members",
+  "deck": "admin",
+  "q": "An organization starts requiring 2FA. What happens to a member without 2FA, and what to an outside collaborator without it?",
+  "a": "The member stays a member but cannot access the organization's resources until 2FA is enabled. The outside collaborator is removed from the organization and loses access to its repositories.",
+  "key": [
+   "member: no access until 2FA, stays member",
+   "outside collaborator: removed"
+  ],
+  "quote": "- When you require use of two-factor authentication for your organization, members and billing managers who do not use 2FA will not be able to access your organization's resources until they enable 2FA on their account. They will retain membership even without 2FA, including consuming seats in your organization. […] - When you require use of two-factor authentication for your organization, outside collaborators who do not use 2FA will be removed from the organization and lose access to its repositories.",
+  "src": "source:github-docs/organizations__keeping-your-organization-secure__managing-two-factor-authentication-for-your-organization__requiring-two-factor-authentication-in-your-organization.txt",
+  "p": 2,
+  "covers": [
+   "6.1"
+  ]
+ },
+ {
+  "id": "ghf-permission-vs-role",
+  "deck": "admin",
+  "q": "On GitHub, what is the difference between a permission and a role?",
+  "a": "A permission is the ability to perform a specific action, for example to delete an issue. A role is a set of permissions that you can assign to individuals or teams.",
+  "key": [
+   "permission: one action",
+   "role: set of permissions"
+  ],
+  "quote": "A permission is the ability to perform a specific action. For example, the ability to delete an issue is a permission. A role is a set of permissions you can assign to individuals or teams.",
+  "src": "source:github-docs/get-started__learning-about-github__access-permissions-on-github.txt",
+  "p": 1,
+  "covers": [
+   "6.2"
+  ]
+ },
+ {
+  "id": "ghf-org-member-roles-basic",
+  "deck": "admin",
+  "q": "Someone only needs to look after the organization's payment settings. Which organization role fits, and how does it differ from an owner?",
+  "a": "Billing manager: this role can manage billing settings. Owners have complete administrative access to the organization.",
+  "key": [
+   "billing manager: billing settings",
+   "owner: complete access"
+  ],
+  "quote": "Organization members can have owner, billing manager, or member roles. Owners have complete administrative access to your organization, while billing managers can manage billing settings.",
+  "src": "source:github-docs/get-started__learning-about-github__access-permissions-on-github.txt",
+  "p": 1,
+  "covers": [
+   "6.2"
+  ]
+ },
+ {
+  "id": "ghf-repo-roles-order",
+  "deck": "admin",
+  "q": "A documentation reader and a project manager need access to an organization repository. Which roles are recommended if the manager should not get sensitive or destructive actions?",
+  "a": "Read for the reader, since it is meant for non-code contributors who want to view or discuss the project. Maintain for the project manager, who can then manage the repository without access to sensitive or destructive actions.",
+  "key": [
+   "Read: view or discuss",
+   "Maintain: manage without destructive actions"
+  ],
+  "quote": "From least access to most access, the roles for an organization repository are: - Read: Recommended for non-code contributors who want to view or discuss your project […] - Maintain: Recommended for project managers who need to manage the repository without access to sensitive or destructive actions",
+  "src": "source:github-docs/organizations__managing-user-access-to-your-organizations-repositories__managing-repository-roles__repository-roles-for-an-organization.txt",
+  "p": 1,
+  "covers": [
+   "6.2"
+  ]
+ },
+ {
+  "id": "ghf-repo-role-triage",
+  "deck": "admin",
+  "q": "A volunteer should sort issues and pull requests but must not push code. Which repository role is recommended?",
+  "a": "Triage. It is for contributors who need to proactively manage issues, discussions and pull requests without write access.",
+  "key": [
+   "Triage",
+   "manage issues and pull requests",
+   "no write access"
+  ],
+  "quote": "- Triage: Recommended for contributors who need to proactively manage issues, discussions, and pull requests without write access",
+  "src": "source:github-docs/organizations__managing-user-access-to-your-organizations-repositories__managing-repository-roles__repository-roles-for-an-organization.txt",
+  "p": 1,
+  "covers": [
+   "6.2"
+  ]
+ },
+ {
+  "id": "ghf-repo-role-write-vs-admin",
+  "deck": "admin",
+  "q": "Your developers actively push code. Why is the Write role enough for them, and who should have Admin?",
+  "a": "Write is recommended for contributors who actively push to the project. Admin is for people who need full access, including sensitive and destructive actions like managing security or deleting a repository.",
+  "key": [
+   "Write: actively push",
+   "Admin: full access, security, deletion"
+  ],
+  "quote": "- Write: Recommended for contributors who actively push to your project […] - Admin: Recommended for people who need full access to the project, including sensitive and destructive actions like managing security or deleting a repository",
+  "src": "source:github-docs/organizations__managing-user-access-to-your-organizations-repositories__managing-repository-roles__repository-roles-for-an-organization.txt",
+  "p": 2,
+  "covers": [
+   "6.2"
+  ]
+ },
+ {
+  "id": "ghf-base-permissions",
+  "deck": "admin",
+  "q": "What do an organization's base permissions do, and whom do they leave out?",
+  "a": "They apply to all members of the organization when they access any of its repositories. They do not apply to outside collaborators.",
+  "key": [
+   "all members",
+   "any repository of the organization",
+   "not outside collaborators"
+  ],
+  "quote": "You can set base permissions that apply to all members of an organization when accessing any of the organization's repositories. Base permissions do not apply to outside collaborators.",
+  "src": "source:github-docs/organizations__managing-user-access-to-your-organizations-repositories__managing-repository-roles__setting-base-permissions-for-an-organization.txt",
+  "p": 1,
+  "covers": [
+   "6.2"
+  ]
+ },
+ {
+  "id": "ghf-base-permissions-override",
+  "deck": "admin",
+  "q": "The base permission of an organization is low, but a repository admin grants one member more access to a single repository. Which level counts there?",
+  "a": "The one granted for that repository. A higher level of access granted to a member for a repository overrides the base permission.",
+  "key": [
+   "higher level wins",
+   "overrides base permission"
+  ],
+  "quote": "If someone with admin access to an organization's repository grants a member a higher level of access for the repository, the higher level of access overrides the base permission.",
+  "src": "source:github-docs/organizations__managing-user-access-to-your-organizations-repositories__managing-repository-roles__setting-base-permissions-for-an-organization.txt",
+  "p": 2,
+  "covers": [
+   "6.2"
+  ]
+ },
+ {
+  "id": "ghf-outside-collaborator-what",
+  "deck": "admin",
+  "q": "A consultant needs access to a single repository of your organization for three months. As what would you add this person, and why not as a member?",
+  "a": "As an outside collaborator: a person who has access to one or more organization repositories but is not a member. This keeps the organization's data secure while allowing access to repositories.",
+  "key": [
+   "outside collaborator",
+   "access to chosen repositories",
+   "not a member"
+  ],
+  "quote": "To keep your organization's data secure while allowing access to repositories, you can add outside collaborators. An outside collaborator is a person who has access to one or more organization repositories but is not explicitly a member of the organization, such as a consultant or temporary employee.",
+  "src": "source:github-docs/organizations__managing-peoples-access-to-your-organization-with-roles__roles-in-an-organization.txt",
+  "p": 1,
+  "covers": [
+   "6.2"
+  ]
+ },
+ {
+  "id": "ghf-personal-repo-levels",
+  "deck": "admin",
+  "q": "Which permission levels exist in a repository owned by a personal account, and what can you do if you need finer control?",
+  "a": "There are two: the repository owner and collaborators. For more granular access, consider transferring the repository to an organization.",
+  "key": [
+   "owner",
+   "collaborators",
+   "finer control in an organization"
+  ],
+  "quote": "A repository owned by a personal account has two permission levels: the repository owner and collaborators. […] If you require more granular access to a repository owned by your personal account, consider transferring the repository to an organization.",
+  "src": "source:github-docs/repositories__managing-your-repositorys-settings-and-features__repository-access-and-collaboration__permission-levels-for-a-personal-account-repository.txt",
+  "p": 1,
+  "covers": [
+   "6.2"
+  ]
+ },
+ {
+  "id": "ghf-personal-repo-no-read-only",
+  "deck": "admin",
+  "q": "You want to let a friend only read your private personal repository. Why does inviting a collaborator not achieve that?",
+  "a": "In a private repository of a personal account, owners can only grant write access to collaborators. Read-only access is not possible for them.",
+  "key": [
+   "only write access",
+   "no read-only collaborators"
+  ],
+  "quote": "In a private repository, repository owners can only grant write access to collaborators. Collaborators can't have read-only access to repositories owned by a personal account.",
+  "src": "source:github-docs/repositories__managing-your-repositorys-settings-and-features__repository-access-and-collaboration__permission-levels-for-a-personal-account-repository.txt",
+  "p": 3,
+  "covers": [
+   "6.2"
+  ]
+ },
+ {
+  "id": "ghf-emu-what",
+  "deck": "admin",
+  "q": "What does an enterprise control from its identity provider (IdP) when it uses Enterprise Managed Users?",
+  "a": "The lifecycle and authentication of its users. The IdP provisions the accounts on GitHub, and usernames, profile data, organization membership and repository access are controlled from there.",
+  "key": [
+   "user lifecycle",
+   "authentication",
+   "account data and access from the IdP"
+  ],
+  "quote": "With Enterprise Managed Users, you manage the lifecycle and authentication of your users on GitHub.com or GHE.com from an external identity management system, or IdP: - Your IdP provisions new user accounts on GitHub, with access to your enterprise. - Users must authenticate on your IdP to access your enterprise's resources on GitHub. - You control usernames, profile data, organization membership, and repository access from your IdP.",
+  "src": "source:github-docs/admin__concepts__identity-and-access-management__enterprise-managed-users.txt",
+  "p": 1,
+  "covers": [
+   "6.3"
+  ]
+ },
+ {
+  "id": "ghf-emu-vs-personal-accounts",
+  "deck": "admin",
+  "q": "Who creates and manages the accounts with Enterprise Managed Users, and who does so with plain authentication through GitHub.com?",
+  "a": "With Enterprise Managed Users, the enterprise creates and manages the accounts. With authentication solely through GitHub.com, each person must create and manage a personal account.",
+  "key": [
+   "EMU: enterprise",
+   "GitHub.com: each person"
+  ],
+  "quote": "With authentication solely through GitHub.com, each person you want to grant access to your enterprise must create and manage a personal account on GitHub.com. […] With Enterprise Managed Users, you provision and manage accounts for your enterprise members on GitHub using your IdP. Each member signs into an account that you create, and your enterprise manages the account.",
+  "src": "source:github-docs/admin__concepts__identity-and-access-management__identity-and-access-management-fundamentals.txt",
+  "p": 1,
+  "covers": [
+   "6.3"
+  ]
+ },
+ {
+  "id": "ghf-emu-no-password",
+  "deck": "admin",
+  "q": "A person with a managed user account wants to set up two-factor authentication on GitHub. Why is that not how it works?",
+  "a": "Managed user accounts authenticate using only the identity provider. They have no password or two-factor authentication methods stored on GitHub.",
+  "key": [
+   "only identity provider",
+   "no password or 2FA on GitHub"
+  ],
+  "quote": "- Managed user accounts authenticate using only your identity provider, and have no password or two-factor authentication methods stored on GitHub.",
+  "src": "source:github-docs/admin__managing-iam__understanding-iam-for-enterprises__abilities-and-restrictions-of-managed-user-accounts.txt",
+  "p": 2,
+  "covers": [
+   "6.3"
+  ]
+ },
+ {
+  "id": "ghf-emu-public-contribution",
+  "deck": "admin",
+  "q": "Can an employee with a managed user account contribute to a public open source project on GitHub.com with that account?",
+  "a": "No. Managed user accounts can contribute only to private and internal repositories in their enterprise and to their own private repositories. On GitHub.com they have read-only access to the wider community.",
+  "key": [
+   "no",
+   "only inside the enterprise",
+   "read-only outside"
+  ],
+  "quote": "Managed user accounts can contribute only to private and internal repositories within their enterprise and their own private repositories. On GitHub.com, they have read-only access to the wider GitHub community.",
+  "src": "source:github-docs/admin__managing-iam__understanding-iam-for-enterprises__abilities-and-restrictions-of-managed-user-accounts.txt",
+  "p": 1,
+  "covers": [
+   "6.3"
+  ]
+ },
+ {
+  "id": "ghf-emu-copilot-access",
+  "deck": "admin",
+  "q": "A managed user wants to try Copilot Free. Is that possible, and how else can this person use Copilot?",
+  "a": "No, managed user accounts cannot sign up for Copilot Free or Copilot Pro. The user must be granted access to a Copilot Business or Copilot Enterprise subscription.",
+  "key": [
+   "no Free or Pro",
+   "access via Business or Enterprise"
+  ],
+  "quote": "- Managed user accounts cannot sign up for GitHub Copilot Pro or GitHub Copilot Free. To allow a managed user to use Copilot, you must grant the user access to a Copilot Business or Copilot Enterprise subscription.",
+  "src": "source:github-docs/admin__managing-iam__understanding-iam-for-enterprises__abilities-and-restrictions-of-managed-user-accounts.txt",
+  "p": 2,
+  "covers": [
+   "6.3"
+  ]
+ },
+ {
+  "id": "ghf-copilot-policies-what",
+  "deck": "admin",
+  "q": "What can an organization or enterprise govern with GitHub Copilot policies?",
+  "a": "Which Copilot features, agents and models its users can access, and how they can use those features.",
+  "key": [
+   "features, agents, models",
+   "how they may be used"
+  ],
+  "quote": "You will find policies for GitHub Copilot on your enterprise's copilot AI controls tab or in your organization's settings. Policies control which GitHub Copilot features, agents, and models your users can access, and how they can use those features.",
+  "src": "source:github-docs/copilot__concepts__enterprise__policies.txt",
+  "p": 1,
+  "covers": [
+   "6.3"
+  ]
+ },
+ {
+  "id": "ghf-copilot-policies-enterprise-first",
+  "deck": "admin",
+  "q": "An organization belongs to an enterprise. Who decides first about Copilot policies, and how can the organization get a say?",
+  "a": "Policies are set at the enterprise level first. For most policies, enterprise administrators can enable or disable them explicitly, or let organizations decide.",
+  "key": [
+   "enterprise level first",
+   "enable, disable or let organizations decide"
+  ],
+  "quote": "In an enterprise, policies are set at the enterprise level first. For most policies, enterprise administrators can either explicitly enable or disable a policy, or let organizations decide.",
+  "src": "source:github-docs/copilot__concepts__enterprise__policies.txt",
+  "p": 1,
+  "covers": [
+   "6.3"
+  ]
+ },
+ {
+  "id": "ghf-copilot-policies-conflict",
+  "deck": "admin",
+  "q": "A user gets Copilot from two organizations in the same enterprise whose settings for the same policy differ. Which setting usually applies?",
+  "a": "Usually the least restrictive one, but there are some exceptions.",
+  "key": [
+   "usually least restrictive",
+   "exceptions exist"
+  ],
+  "quote": "A user can receive access to Copilot from multiple organizations in the same enterprise. If these organizations have configured the same policy differently, the least restrictive policy usually applies, but there are some exceptions.",
+  "src": "source:github-docs/copilot__concepts__enterprise__policies.txt",
+  "p": 3,
+  "covers": [
+   "6.3"
+  ]
+ },
+ {
+  "id": "ghf-copilot-models-admin-control",
+  "deck": "admin",
+  "q": "A new generally available Copilot model is released, and your enterprise has not configured anything for it. What can decide whether users get it?",
+  "a": "A default policy. Enterprises with Copilot Business or Copilot Enterprise have two policies that control whether unconfigured generally available features and models default to enabled or disabled.",
+  "key": [
+   "default availability policy",
+   "unconfigured features and models",
+   "enabled or disabled"
+  ],
+  "quote": "For enterprises with Copilot Business or Copilot Enterprise plans, two separate policies control whether unconfigured generally available (GA) features and models default to enabled or disabled.",
+  "src": "source:github-docs/copilot__concepts__enterprise__default-availability.txt",
+  "p": 2,
+  "covers": [
+   "6.3"
+  ]
+ },
+ {
+  "id": "ghf-visibility-internal",
+  "deck": "admin",
+  "q": "A repository should be visible to everyone in your enterprise but to nobody outside it. Which visibility fits, and who can use it?",
+  "a": "Internal. Internal repositories are only visible to members of the enterprise that owns them, and they are only available to GitHub Enterprise customers.",
+  "key": [
+   "internal",
+   "visible to enterprise members only",
+   "GitHub Enterprise"
+  ],
+  "quote": "- Internal repositories are only visible to members of the enterprise that owns them. Internal repositories are only available to GitHub Enterprise customers.",
+  "src": "source:ms-learn/github__manage-innersource-program-github__2-manage-innersource-program.txt",
+  "p": 1,
+  "covers": [
+   "6.4"
+  ]
+ },
+ {
+  "id": "ghf-visibility-org-owners-access",
+  "deck": "admin",
+  "q": "A member creates a private repository in an organization and invites nobody. Who else can still access it?",
+  "a": "The organization owners. They always have access to every repository created in the organization.",
+  "key": [
+   "organization owners",
+   "every repository"
+  ],
+  "quote": "Organization owners always have access to every repository created in an organization.",
+  "src": "source:github-docs/repositories__creating-and-managing-repositories__about-repositories.txt",
+  "p": 2,
+  "covers": [
+   "6.4"
+  ]
+ },
+ {
+  "id": "ghf-visibility-who-changes",
+  "deck": "admin",
+  "q": "How can an organization reduce the risk that someone turns a private repository public by mistake?",
+  "a": "By restricting the ability to change repository visibility to organization owners only. The alternative is to allow anyone with admin access to a repository to change it.",
+  "key": [
+   "restrict to organization owners",
+   "alternative: repository admins"
+  ],
+  "quote": "You can restrict the ability to change repository visibility to organization owners only, or you can allow anyone with admin access to a repository to change visibility.",
+  "src": "source:github-docs/organizations__managing-organization-settings__restricting-repository-visibility-changes-in-your-organization.txt",
+  "p": 2,
+  "covers": [
+   "6.4"
+  ]
+ },
+ {
+  "id": "ghf-visibility-public-to-private-forks",
+  "deck": "admin",
+  "q": "You make a public repository private. Does that also hide the public forks others have made, and what happens to its stars?",
+  "a": "No, current forks remain public and are detached from the repository. The stars and watchers of the repository are erased.",
+  "key": [
+   "forks stay public, detached",
+   "stars and watchers erased"
+  ],
+  "quote": "### Changing from public to private […] - Stars and watchers for this repository will be erased, which will affect repository rankings. […] - Current forks will remain public and will be detached from this repository.",
+  "src": "source:github-docs/repositories__managing-your-repositorys-settings-and-features__managing-repository-settings__setting-repository-visibility.txt",
+  "p": 3,
+  "covers": [
+   "6.4"
+  ]
+ },
+ {
+  "id": "ghf-protected-branch-defaults",
+  "deck": "admin",
+  "q": "You add a branch protection rule and leave all its options as they are. What does it already prevent?",
+  "a": "By default it disables force pushes to the matching branches and prevents these branches from being deleted.",
+  "key": [
+   "no force pushes",
+   "no deletion"
+  ],
+  "quote": "By default, each branch protection rule disables force pushes to the matching branches and prevents the matching branches from being deleted.",
+  "src": "source:github-docs/repositories__configuring-branches-and-merges-in-your-repository__managing-protected-branches__about-protected-branches.txt",
+  "p": 1,
+  "covers": [
+   "6.4"
+  ]
+ },
+ {
+  "id": "ghf-protected-branch-required-reviews",
+  "deck": "admin",
+  "q": "Required reviews are enabled for the protected branch \"main\". How do a collaborator's changes get into it?",
+  "a": "Only through a pull request that is approved by the required number of reviewers with write permissions.",
+  "key": [
+   "only via pull request",
+   "required number of approvals",
+   "reviewers with write permissions"
+  ],
+  "quote": "If you enable required reviews, collaborators can only push changes to a protected branch via a pull request that is approved by the required number of reviewers with write permissions.",
+  "src": "source:github-docs/repositories__configuring-branches-and-merges-in-your-repository__managing-protected-branches__about-protected-branches.txt",
+  "p": 1,
+  "covers": [
+   "6.4"
+  ]
+ },
+ {
+  "id": "ghf-protected-branch-status-checks",
+  "deck": "admin",
+  "q": "Changes with failing automated checks keep getting merged into your protected branch. Which protection setting helps, and what does it demand?",
+  "a": "Required status checks. Once enabled, all of them must pass before collaborators can merge changes into the protected branch.",
+  "key": [
+   "required status checks",
+   "all must pass before merging"
+  ],
+  "quote": "After enabling required status checks, all required status checks must pass before collaborators can merge changes into the protected branch.",
+  "src": "source:github-docs/repositories__configuring-branches-and-merges-in-your-repository__managing-protected-branches__about-protected-branches.txt",
+  "p": 1,
+  "covers": [
+   "6.4"
+  ]
+ },
+ {
+  "id": "ghf-protected-branch-admins",
+  "deck": "admin",
+  "q": "Do branch protection rules also bind repository administrators?",
+  "a": "Not by default. You can optionally apply the restrictions to administrators too.",
+  "key": [
+   "not by default",
+   "can be applied to admins"
+  ],
+  "quote": "By default, the restrictions of a branch protection rule don't apply to people with admin permissions to the repository or custom roles with the \"bypass branch protections\" permission. You can optionally apply the restrictions to administrators and roles with the \"bypass branch protections\" permission, too.",
+  "src": "source:github-docs/repositories__configuring-branches-and-merges-in-your-repository__managing-protected-branches__about-protected-branches.txt",
+  "p": 2,
+  "covers": [
+   "6.4"
+  ]
+ },
+ {
+  "id": "ghf-protected-branch-lock",
+  "deck": "admin",
+  "q": "An old release branch must not change any more but should stay readable. Which branch protection setting does this?",
+  "a": "Locking the branch. It makes the branch read-only, so no commits can be made to it, and locked branches cannot be deleted either.",
+  "key": [
+   "lock branch",
+   "read-only",
+   "cannot be deleted"
+  ],
+  "quote": "Locking a branch will make the branch read-only and ensures that no commits can be made to the branch. Locked branches can also not be deleted.",
+  "src": "source:github-docs/repositories__configuring-branches-and-merges-in-your-repository__managing-protected-branches__about-protected-branches.txt",
+  "p": 3,
+  "covers": [
+   "6.4"
+  ]
+ },
+ {
+  "id": "ghf-rulesets-vs-protection",
+  "deck": "admin",
+  "q": "What do rulesets offer over branch protection rules when several rules target the same branch?",
+  "a": "Multiple rulesets can apply to the same branch at the same time, while only one branch protection rule applies.",
+  "key": [
+   "several rulesets at once",
+   "only one branch protection rule"
+  ],
+  "quote": "- Multiple rulesets can apply to the same branch at the same time, while only one branch protection rule applies.",
+  "src": "source:github-docs/repositories__configuring-branches-and-merges-in-your-repository__managing-rulesets__about-rulesets.txt",
+  "p": 2,
+  "covers": [
+   "6.4"
+  ]
+ },
+ {
+  "id": "ghf-org-two-owners",
+  "deck": "admin",
+  "q": "How many people should have the owner role in an organization, and what is the danger of fewer?",
+  "a": "At least two are recommended. With only one owner, the organization's projects can become inaccessible if that person is unreachable.",
+  "key": [
+   "at least two owners",
+   "otherwise projects can become inaccessible"
+  ],
+  "quote": "If an organization only has one owner, the organization's projects can become inaccessible if the owner is unreachable. To ensure that no one will lose access to a project, we recommend that at least two people within each organization have the owner role.",
+  "src": "source:github-docs/organizations__managing-peoples-access-to-your-organization-with-roles__maintaining-ownership-continuity-for-your-organization.txt",
+  "p": 1,
+  "covers": [
+   "6.5"
+  ]
+ },
+ {
+  "id": "ghf-org-default-member",
+  "deck": "admin",
+  "q": "Which role do people normally have in an organization, and what can they create by default?",
+  "a": "Organization member, the default, non-administrative role. By default, members can create repositories and projects, among other things.",
+  "key": [
+   "organization member",
+   "not administrative",
+   "create repositories and projects"
+  ],
+  "quote": "The default, non-administrative role for people in an organization is the organization member. By default, organization members have a number of permissions, including the ability to create repositories and projects.",
+  "src": "source:github-docs/organizations__managing-peoples-access-to-your-organization-with-roles__roles-in-an-organization.txt",
+  "p": 1,
+  "covers": [
+   "6.5"
+  ]
+ },
+ {
+  "id": "ghf-org-security-manager",
+  "deck": "admin",
+  "q": "Your security team should see security alerts for the whole organization without becoming owners. Which role helps, and what does it permit?",
+  "a": "The security manager role. It gives permission to view security alerts and manage settings for security features across the organization, plus read permission for all its repositories.",
+  "key": [
+   "security manager",
+   "alerts and security settings",
+   "read on all repositories"
+  ],
+  "quote": "The security manager role is an organization-level role that organization owners can assign to any member or team in the organization. When applied, it gives permission to view security alerts and manage settings for security features across your organization, as well as read permission for all repositories in the organization.",
+  "src": "source:github-docs/organizations__managing-peoples-access-to-your-organization-with-roles__roles-in-an-organization.txt",
+  "p": 2,
+  "covers": [
+   "6.5"
+  ]
+ },
+ {
+  "id": "ghf-org-moderator",
+  "deck": "admin",
+  "q": "A member should be able to block troublemakers and hide comments in the organization's public repositories. Which role fits?",
+  "a": "Organization moderator. Moderators are members who may also block and unblock non-member contributors, set interaction limits and hide comments in public repositories owned by the organization.",
+  "key": [
+   "moderator",
+   "block and unblock",
+   "interaction limits",
+   "hide comments"
+  ],
+  "quote": "Moderators are organization members who, in addition to their permissions as members, are allowed to block and unblock non-member contributors, set interaction limits, and hide comments in public repositories owned by the organization.",
+  "src": "source:github-docs/organizations__managing-peoples-access-to-your-organization-with-roles__roles-in-an-organization.txt",
+  "p": 3,
+  "covers": [
+   "6.5"
+  ]
+ },
+ {
+  "id": "ghf-org-custom-roles",
+  "deck": "admin",
+  "q": "Why would an organization create a custom organization role instead of making someone an owner?",
+  "a": "A custom role lets a member administer certain subsets of settings without getting full administrative control of the organization and its repositories.",
+  "key": [
+   "only certain settings",
+   "no full administrative control"
+  ],
+  "quote": "You can have more granular control over the access you grant to your organization's settings by creating custom organization roles. Organization roles are a way to grant an organization member the ability to administer certain subsets of settings without granting full administrative control of the organization and its repositories.",
+  "src": "source:github-docs/organizations__managing-peoples-access-to-your-organization-with-roles__roles-in-an-organization.txt",
+  "p": 2,
+  "covers": [
+   "6.5"
+  ]
+ },
+ {
+  "id": "ghf-teams-purpose",
+  "deck": "admin",
+  "q": "What are teams in an organization used for, and who can be on one?",
+  "a": "They are used to manage access for people in the organization and to send notifications. Only members of the organization can be on a team; outside collaborators cannot.",
+  "key": [
+   "manage access",
+   "notifications",
+   "members only"
+  ],
+  "quote": "You can use teams to manage access for people in an organization, and for sending notifications. […] Teams can only be made up of members of your organization, outside collaborators are unable to be on a team.",
+  "src": "source:github-docs/organizations__organizing-members-into-teams__about-teams.txt",
+  "p": 1,
+  "covers": [
+   "6.5"
+  ]
+ },
+ {
+  "id": "ghf-teams-mention-nested",
+  "deck": "admin",
+  "q": "\"Engineering\" has the child team \"Web\". You @mention Engineering in an issue. Who is notified?",
+  "a": "The members of the child team receive the notification as well when the parent team is mentioned.",
+  "key": [
+   "parent mention also reaches child teams"
+  ],
+  "quote": "Members of child teams also receive notifications when the parent team is @mentioned, simplifying communication with multiple groups of people.",
+  "src": "source:github-docs/organizations__organizing-members-into-teams__about-teams.txt",
+  "p": 2,
+  "covers": [
+   "6.5"
+  ]
+ },
+ {
+  "id": "ghf-teams-maintainer",
+  "deck": "admin",
+  "q": "An organization owner no longer wants to add every person to a team personally. Which role can be given to a team member, and what does it allow?",
+  "a": "The team maintainer role. People with this role can manage team membership and settings.",
+  "key": [
+   "team maintainer",
+   "manages membership and settings"
+  ],
+  "quote": "People with the team maintainer role can manage team membership and settings.",
+  "src": "source:github-docs/organizations__organizing-members-into-teams__assigning-the-team-maintainer-role-to-a-team-member.txt",
+  "p": 2,
+  "covers": [
+   "6.5"
+  ]
+ },
+ {
+  "id": "ghf-org-restrict-repo-creation",
+  "deck": "admin",
+  "q": "An organization wants to control who creates repositories. What can it choose for its members, and who is never limited by this?",
+  "a": "It can choose whether members can create repositories at all, and which types. Organization owners can always create any type of repository.",
+  "key": [
+   "members: allowed or not, and types",
+   "owners: always"
+  ],
+  "quote": "You can choose whether members and GitHub Apps can create repositories in your organization. If you allow members and GitHub Apps to create repositories, you can choose whether they can create both public and private repositories or public repositories only. Organization owners can always create any type of repository.",
+  "src": "source:github-docs/organizations__managing-organization-settings__restricting-repository-creation-in-your-organization.txt",
+  "p": 2,
+  "covers": [
+   "6.5"
+  ]
+ },
+ {
+  "id": "ghf-org-private-forking-default",
+  "deck": "admin",
+  "q": "A member of a brand-new organization cannot fork one of its private repositories. Is this a fault?",
+  "a": "No. By default, new organizations are configured to disallow the forking of private repositories. The organization can allow it.",
+  "key": [
+   "disallowed by default",
+   "can be allowed"
+  ],
+  "quote": "You can allow or prevent the forking of any private repositories owned by your organization. […] By default, new organizations are configured to disallow the forking of private repositories.",
+  "src": "source:github-docs/organizations__managing-organization-settings__managing-the-forking-policy-for-your-organization.txt",
+  "p": 3,
+  "covers": [
+   "6.5"
+  ]
+ }
+]

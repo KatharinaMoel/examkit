@@ -1,0 +1,31 @@
+{
+  "id": "az-900",
+  "title": "Azure Fundamentals",
+  "exam_code": "AZ-900",
+  "description": "Cloud concepts, Azure services, management and governance.",
+  "description_de": "AZ-900: Grundlagen der Cloud, Azure-Dienste, Verwaltung und Kosten.",
+  "guide": {
+    "url": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-900",
+    "fetched": "2027-01-01",
+    "version": "Skills outline of 20 July 2026"
+  },
+  "languages": [
+    "en"
+  ],
+  "ui_language": "en",
+  "decks": {
+    "concepts": "Cloud concepts",
+    "services": "Architecture and services",
+    "governance": "Management and governance"
+  },
+  "priorities": {
+    "1": "Core",
+    "2": "Depth",
+    "3": "Background"
+  },
+  "notes_dir": "notes",
+  "storage_key": "examkit-az-900-v1",
+  "grading_prompt": "You grade an answer to a flashcard for the exam {exam_code} ({title}).",
+  "quotes": "required",
+  "notice": "Unofficial study aid, not affiliated with, endorsed or sponsored by Microsoft. All questions are our own, none comes from an exam. Product and exam names only say what the cards are about."
+}

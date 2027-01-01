@@ -1,0 +1,33 @@
+{
+  "id": "faa-part-107",
+  "title": "Remote Pilot (FAA Part 107)",
+  "exam_code": "Part 107",
+  "description": "US rules, airspace, weather and operations for small drones.",
+  "description_de": "Drohnen in den USA: Regeln, Luftraum, Wetter und Betrieb.",
+  "guide": {
+    "url": "https://www.faa.gov/training_testing/testing/acs/uas_acs.pdf",
+    "fetched": "2027-01-01",
+    "version": "FAA-S-ACS-10B, April 2021"
+  },
+  "languages": [
+    "en"
+  ],
+  "ui_language": "en",
+  "decks": {
+    "regulations": "Regulations",
+    "airspace": "Airspace and requirements",
+    "weather": "Weather",
+    "loading": "Loading and performance",
+    "operations": "Operations"
+  },
+  "priorities": {
+    "1": "Core",
+    "2": "Depth",
+    "3": "Background"
+  },
+  "notes_dir": "notes",
+  "storage_key": "examkit-faa-part-107-v1",
+  "grading_prompt": "You grade an answer to a flashcard for the exam {exam_code} ({title}).",
+  "quotes": "required",
+  "notice": "Unofficial study aid, not affiliated with, endorsed or sponsored by the Federal Aviation Administration. All questions are our own, none comes from an exam. Product and exam names only say what the cards are about."
+}

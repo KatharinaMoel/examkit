@@ -1,0 +1,11 @@
+2/1/21
+AC 107-2A •
+Section 107.39: Operation over people.
+•
+Section 107.41: Operation in certain airspace.
+•
+Section 107.51: Operating limitations for small unmanned aircraft.
+•
+Section 107.145: Operations over moving vehicles.
+5.20.1 Applying for a CoW. A CoW can be requested by following the instructions and submitting an application at https://www.faa.gov/uas/. 5.20.2 Application Process. The application must contain a complete description of the proposed operation and a justification, including supporting data and documentation (as necessary), that establishes the proposed operation can safely be conducted under the terms of a CoW. A complete listing of Waiver Safety Explanation Guidelines is posted to the FAA’s website to assist waiver applicants in preparing their proposals and justifications for applications for waiver. They can be found at https://www.faa.gov/uas/commercial_opera tors/part_107_waivers/waiver_safety_explanation_guidelines/. Although not required by part 107, the FAA encourages waiver applicants to submit their application at least 60 days prior to the start of the proposed operation. The FAA will strive to complete review and adjudication of waivers within 60 days; however, the time required for the FAA to make a determination regarding waiver requests will vary based on the complexity of the request. The amount of data and analysis required as part of the application will be proportional to the specific relief that is requested. For example, a request to waive several sections of part 107 for an operation that takes place in a congested metropolitan area with heavy air traffic will likely require significantly more data and analyses than a request to waive a single section for an operation that takes place in a sparsely-populated area with minimal air traffic. If a CoW is granted, that certificate may include specific special provisions designed to ensure the small UAS operation may be conducted as safely as one conducted under the provisions of part 107. A listing of standard special provisions for part 107 waivers is available on the FAA’s website at https://www.faa.gov/uas/. 5.21 Supplemental Operational Information. Appendix B, Supplemental Operational Information, contains expanded information regarding operational topics that should be considered prior to operations.
+5-16

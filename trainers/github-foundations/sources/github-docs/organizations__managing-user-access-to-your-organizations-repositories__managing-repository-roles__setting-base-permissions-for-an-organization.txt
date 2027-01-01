@@ -1,0 +1,19 @@
+# Setting base permissions for an organization
+You can set base permissions for the repositories that an organization owns.
+## About base permissions for an organization
+You can set base permissions that apply to all members of an organization when accessing any of the organization's repositories. Base permissions do not apply to outside collaborators.
+By default, members of an organization will have Read permissions to the organization's public repositories.
+If someone with admin access to an organization's repository grants a member a higher level of access for the repository, the higher level of access overrides the base permission.
+- All changes to base permissions will affect both new and existing members.
+- When you change base permissions for an organization, permissions for private forks are not automatically updated.
+- Internal repositories have a minimum visibility level of read, even if the base permission has been set to none.
+## Setting base permissions
+1. In the upper-right corner of GitHub, click your profile picture, then click organization Organizations.
+1. Select an organization by clicking it.
+1. Under your organization name, click gear Settings. If you cannot see the "Settings" tab, select the More dropdown menu, then click Settings.
+1. In the "Access" section of the sidebar, click people Member privileges.
+1. Under "Base permissions", select the dropdown menu and click a permissions level.
+1. Review the changes. To confirm, click Change default permission to PERMISSION.
+## Further reading
+- Repository roles for an organization
+- Adding outside collaborators to repositories in your organization

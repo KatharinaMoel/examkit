@@ -1,0 +1,836 @@
+[
+ {
+  "id": "gha-action-types-windows-macos",
+  "deck": "actions",
+  "q": "Your action has to work in jobs on Windows and macOS as well as Linux. Which action types are left to choose from?",
+  "a": "JavaScript actions and composite actions. Docker container actions are not supported on macOS or Windows.",
+  "key": [
+   "JavaScript",
+   "composite",
+   "Docker: Linux only"
+  ],
+  "quote": "| Type | Linux | macOS | Windows | | Docker container | Supported | Not supported | Not supported | | JavaScript | Supported | Supported | Supported | | Composite Actions | Supported | Supported | Supported |",
+  "src": "source:github-docs/actions__concepts__workflows-and-actions__custom-actions.txt",
+  "p": 1,
+  "covers": [
+   "3.1"
+  ]
+ },
+ {
+  "id": "gha-docker-action-self-hosted-needs",
+  "deck": "actions",
+  "q": "A team wants to run Docker container actions on its own runner machine. What must that machine have?",
+  "a": "A Linux operating system and an installed Docker.",
+  "key": [
+   "Linux",
+   "Docker installed"
+  ],
+  "quote": "Self-hosted runners must use a Linux operating system and have Docker installed to run Docker container actions.",
+  "src": "source:github-docs/actions__concepts__workflows-and-actions__custom-actions.txt",
+  "p": 1,
+  "covers": [
+   "3.1"
+  ]
+ },
+ {
+  "id": "gha-docker-action-when-ideal",
+  "deck": "actions",
+  "q": "Which action type suits code that only works with a certain operating system and certain tools, and why?",
+  "a": "A Docker container action, because you can customize the operating system and the tools.",
+  "key": [
+   "Docker container action",
+   "customizable OS and tools"
+  ],
+  "quote": "For actions that must run in a specific environment configuration, Docker is an ideal option because you can customize the operating system and tools.",
+  "src": "source:github-docs/actions__concepts__workflows-and-actions__custom-actions.txt",
+  "p": 1,
+  "covers": [
+   "3.1"
+  ]
+ },
+ {
+  "id": "gha-docker-action-slower-why",
+  "deck": "actions",
+  "q": "Two actions do the same work, one in JavaScript and one in a Docker container. Which is slower, and where is the time lost?",
+  "a": "The Docker container action, because the container has to be built and retrieved.",
+  "key": [
+   "Docker is slower",
+   "build and retrieve latency"
+  ],
+  "quote": "Because of the latency to build and retrieve the container, Docker container actions are slower than JavaScript actions.",
+  "src": "source:github-docs/actions__concepts__workflows-and-actions__custom-actions.txt",
+  "p": 1,
+  "covers": [
+   "3.1"
+  ]
+ },
+ {
+  "id": "gha-js-action-pure-javascript",
+  "deck": "actions",
+  "q": "How should you write the packaged code of a JavaScript action so that it runs on all GitHub-hosted runners?",
+  "a": "As pure JavaScript that does not rely on other binaries.",
+  "key": [
+   "pure JavaScript",
+   "no other binaries"
+  ],
+  "quote": "To ensure your JavaScript actions are compatible with all GitHub-hosted runners (Ubuntu, Windows, and macOS), the packaged JavaScript code you write should be pure JavaScript and not rely on other binaries.",
+  "src": "source:github-docs/actions__concepts__workflows-and-actions__custom-actions.txt",
+  "p": 2,
+  "covers": [
+   "3.1"
+  ]
+ },
+ {
+  "id": "gha-composite-bundle-run-commands",
+  "deck": "actions",
+  "q": "The same run commands appear in many workflows. How can a composite action help?",
+  "a": "It combines multiple workflow steps within one action. You can bundle the run commands into it, and a workflow then executes them as a single step.",
+  "key": [
+   "combines multiple steps",
+   "used as a single step"
+  ],
+  "quote": "A composite action allows you to combine multiple workflow steps within one action. For example, you can use this feature to bundle together multiple run commands into an action, and then have a workflow that executes the bundled commands as a single step using that action.",
+  "src": "source:github-docs/actions__concepts__workflows-and-actions__custom-actions.txt",
+  "p": 1,
+  "covers": [
+   "3.1"
+  ]
+ },
+ {
+  "id": "gha-immutable-action-version-release",
+  "deck": "actions",
+  "q": "Immutable releases are enabled on your action's repository. How do you share a version that can no longer be changed?",
+  "a": "Create a release on GitHub with a release-specific tag, for example v1.0.0.",
+  "key": [
+   "release on GitHub",
+   "release-specific tag"
+  ],
+  "quote": "If you enable immutable releases on your action's repository, you can manage your action's releases as follows: […] - If you are ready to share an unchangeable version of your action, create a release on GitHub with a release-specific tag (for example, v1.0.0).",
+  "src": "source:github-docs/actions__how-tos__create-and-publish-actions__using-immutable-releases-and-tags-to-manage-your-actions-releases.txt",
+  "p": 1,
+  "covers": [
+   "3.1",
+   "3.7"
+  ]
+ },
+ {
+  "id": "gha-immutable-keep-tag-movable",
+  "deck": "actions",
+  "q": "With immutable releases enabled, you want to keep a tag that you can update later. What should you avoid, and what do you do instead?",
+  "a": "Do not create a release on GitHub for it. Create just a tag.",
+  "key": [
+   "no GitHub release",
+   "create a tag instead"
+  ],
+  "quote": "If you enable immutable releases on your action's repository, you can manage your action's releases as follows: […] - If you want to be able to update the Git tag of a release later, do not create a release on GitHub. Instead, create a tag as follows:",
+  "src": "source:github-docs/actions__how-tos__create-and-publish-actions__using-immutable-releases-and-tags-to-manage-your-actions-releases.txt",
+  "p": 2,
+  "covers": [
+   "3.1",
+   "3.7"
+  ]
+ },
+ {
+  "id": "gha-core-debug-not-visible",
+  "deck": "actions",
+  "q": "You call core.debug in your JavaScript action, but nothing shows up in the log. What is the likely reason?",
+  "a": "Those debug logs only appear when ACTIONS_STEP_DEBUG is set to true.",
+  "key": [
+   "ACTIONS_STEP_DEBUG must be true"
+  ],
+  "quote": "✅ Use core.debug for debug logs — these only appear when ACTIONS_STEP_DEBUG is set to true.",
+  "src": "source:ms-learn/github__create-custom-github-actions__create-custom-github-action.txt",
+  "p": 2,
+  "covers": [
+   "3.2"
+  ]
+ },
+ {
+  "id": "gha-js-action-inputs-undefined",
+  "deck": "actions",
+  "q": "In your JavaScript action the inputs are undefined. What may be wrong, and what should you check?",
+  "a": "The input name may be incorrect or the input missing. Verify action.yml and how the inputs are passed.",
+  "key": [
+   "wrong name or missing input",
+   "check action.yml"
+  ],
+  "quote": "When working with JavaScript-based GitHub Actions, you may encounter unexpected behavior, errors, or failures during workflow execution. This unit provides techniques and tools to help you identify and resolve issues in your JavaScript actions. […] | Problem | Possible cause | Suggested fix | […] | Inputs are undefined | Incorrect input name or missing input | Verify action.yml and how inputs are passed |",
+  "src": "source:ms-learn/github__create-custom-github-actions__create-custom-github-action.txt",
+  "p": 2,
+  "covers": [
+   "3.2"
+  ]
+ },
+ {
+  "id": "gha-js-action-module-not-found",
+  "deck": "actions",
+  "q": "An action stops with \"Cannot find module '@actions/core'\". How do you fix it?",
+  "a": "Run npm install @actions/core and commit node_modules, or use ncc to bundle the action.",
+  "key": [
+   "install the package",
+   "commit node_modules or bundle with ncc"
+  ],
+  "quote": "Error: Cannot find module '@actions/core' […] ✅ Fix: Run npm install @actions/core and commit node_modules (or use ncc to bundle the action).",
+  "src": "source:ms-learn/github__create-custom-github-actions__create-custom-github-action.txt",
+  "p": 2,
+  "covers": [
+   "3.2"
+  ]
+ },
+ {
+  "id": "gha-docker-entrypoint-permission-denied",
+  "deck": "actions",
+  "q": "A Docker container action fails at start with \"/entrypoint.sh: permission denied\". What is the cause?",
+  "a": "The entrypoint.sh script is not executable. It needs execute permissions before you use it in a workflow.",
+  "key": [
+   "script not executable",
+   "give execute permissions"
+  ],
+  "quote": "Make sure the entrypoint.sh file has execute permissions before using it in a workflow. […] When an ENTRYPOINT shell script is not executable, you'll receive an error similar to this: Error response from daemon: OCI runtime create failed: container_linux.go:348: starting container process caused \"exec: \\\"/entrypoint.sh\\\": permission denied\": unknown",
+  "src": "source:github-docs/actions__reference__workflows-and-actions__dockerfile-support.txt",
+  "p": 1,
+  "covers": [
+   "3.2"
+  ]
+ },
+ {
+  "id": "gha-docker-exec-form-no-substitution",
+  "deck": "actions",
+  "q": "A Docker action prints the text \"$GITHUB_SHA\" instead of the commit value. The Dockerfile uses the exec form of ENTRYPOINT. Why does this happen?",
+  "a": "With the exec form, the args from the metadata file do not run in a command shell, so an environment variable in them is not substituted.",
+  "key": [
+   "exec form: no command shell",
+   "no variable substitution"
+  ],
+  "quote": "If you configure your container to use the exec form of the ENTRYPOINT instruction, the args configured in the action's metadata file won't run in a command shell. If the action's args contain an environment variable, the variable will not be substituted. For example, using the following exec format will not print the value stored in $GITHUB_SHA, but will instead print \"$GITHUB_SHA\".",
+  "src": "source:github-docs/actions__reference__workflows-and-actions__dockerfile-support.txt",
+  "p": 2,
+  "covers": [
+   "3.2"
+  ]
+ },
+ {
+  "id": "gha-docker-action-no-user-instruction",
+  "deck": "actions",
+  "q": "Why should the Dockerfile of an action not contain the USER instruction?",
+  "a": "Docker actions must be run by the default Docker user (root). With USER you won't be able to access the GITHUB_WORKSPACE directory.",
+  "key": [
+   "must run as root",
+   "otherwise no access to GITHUB_WORKSPACE"
+  ],
+  "quote": "Docker actions must be run by the default Docker user (root). Do not use the USER instruction in your Dockerfile, because you won't be able to access the GITHUB_WORKSPACE directory.",
+  "src": "source:github-docs/actions__reference__workflows-and-actions__dockerfile-support.txt",
+  "p": 2,
+  "covers": [
+   "3.2"
+  ]
+ },
+ {
+  "id": "gha-action-nonzero-exit-effect",
+  "deck": "actions",
+  "q": "An action ends with exit code 3. What does GitHub make of it, and what happens to other actions?",
+  "a": "Any nonzero value means the action failed. Concurrent actions are canceled and future actions are skipped; the check run and check suite both get a failure status.",
+  "key": [
+   "nonzero = failure",
+   "concurrent canceled, future skipped"
+  ],
+  "quote": "| Nonzero value (any integer but 0) | failure | Any other exit code indicates the action failed. When an action fails, all concurrent actions are canceled and future actions are skipped. The check run and check suite both get a failure status. |",
+  "src": "source:github-docs/actions__how-tos__create-and-publish-actions__set-exit-codes.txt",
+  "p": 1,
+  "covers": [
+   "3.2"
+  ]
+ },
+ {
+  "id": "gha-action-metadata-filename",
+  "deck": "actions",
+  "q": "What may the metadata file of an action be called, and which name is preferred?",
+  "a": "It must be action.yml or action.yaml. The preferred one is action.yml.",
+  "key": [
+   "action.yml or action.yaml",
+   "action.yml preferred"
+  ],
+  "quote": "Action metadata files use YAML syntax, and the metadata filename must be either action.yml or action.yaml. The preferred format is action.yml.",
+  "src": "source:github-docs/actions__reference__workflows-and-actions__metadata-syntax.txt",
+  "p": 1,
+  "covers": [
+   "3.3"
+  ]
+ },
+ {
+  "id": "gha-action-metadata-required-keys",
+  "deck": "actions",
+  "q": "Which parts of an action.yml are required, and which are optional: name, description, inputs, outputs, runs?",
+  "a": "Required: name, description and runs. Inputs and outputs are not required.",
+  "key": [
+   "required: name, description, runs",
+   "optional: inputs, outputs"
+  ],
+  "quote": "| Name | The name of your action. Helps visually identify the action in a job. | yes | | Description | A summary of what your action does. | yes | | Inputs | Input parameters enable you to specify data that the action expects to use during runtime. These parameters become environment variables in the runner. | no | | Outputs | Output parameters enable you to specify data that subsequent actions can use later in the workflow after the action that defines these outputs has run. | no | | Runs | The command to run when the action executes. | yes |",
+  "src": "source:ms-learn/github__create-custom-github-actions__create-custom-github-action.txt",
+  "p": 1,
+  "covers": [
+   "3.3"
+  ]
+ },
+ {
+  "id": "gha-action-input-required-no-error",
+  "deck": "actions",
+  "q": "A caller forgets an input that your action marks with \"required: true\". Does GitHub stop the action for you?",
+  "a": "No. Such an action does not automatically return an error if the input is not specified.",
+  "key": [
+   "no automatic error"
+  ],
+  "quote": "Actions using required: true will not automatically return an error if the input is not specified.",
+  "src": "source:github-docs/actions__reference__workflows-and-actions__metadata-syntax.txt",
+  "p": 1,
+  "covers": [
+   "3.3"
+  ]
+ },
+ {
+  "id": "gha-action-input-env-name",
+  "deck": "actions",
+  "q": "Your action has an input called \"user name\". Under which environment variable does GitHub offer it, and by which rule?",
+  "a": "INPUT_USER_NAME. The name starts with INPUT_, letters become uppercase and spaces become underscores.",
+  "key": [
+   "INPUT_ prefix",
+   "uppercase",
+   "spaces to _"
+  ],
+  "quote": "When you specify an input, GitHub creates an environment variable for the input with the name INPUT_<VARIABLE_NAME>. The environment variable created converts input names to uppercase letters and replaces spaces with _ characters.",
+  "src": "source:github-docs/actions__reference__workflows-and-actions__metadata-syntax.txt",
+  "p": 2,
+  "covers": [
+   "3.3"
+  ]
+ },
+ {
+  "id": "gha-composite-inputs-context",
+  "deck": "actions",
+  "q": "Your composite action has an input named color, but there is no INPUT_COLOR variable. Why, and what do you use instead?",
+  "a": "A composite action does not automatically get INPUT_<VARIABLE_NAME>. Use the inputs context to access its inputs.",
+  "key": [
+   "no automatic INPUT_ variable",
+   "inputs context"
+  ],
+  "quote": "If the action is written using a composite, then it will not automatically get INPUT_<VARIABLE_NAME>. With composite actions you can use the inputs context to access action inputs.",
+  "src": "source:github-docs/actions__reference__workflows-and-actions__metadata-syntax.txt",
+  "p": 1,
+  "covers": [
+   "3.3"
+  ]
+ },
+ {
+  "id": "gha-composite-run-needs-shell",
+  "deck": "actions",
+  "q": "Which key must accompany a run command in the steps of a composite action?",
+  "a": "shell. It is required if run is set.",
+  "key": [
+   "shell required with run"
+  ],
+  "quote": "## runs for composite actions […] #### runs.steps[*].shell Optional The shell where you want to run the command. You can use any of the shells listed in Workflow syntax for GitHub Actions. Required if run is set.",
+  "src": "source:github-docs/actions__reference__workflows-and-actions__metadata-syntax.txt",
+  "p": 2,
+  "covers": [
+   "3.3"
+  ]
+ },
+ {
+  "id": "gha-composite-output-value",
+  "deck": "actions",
+  "q": "How does the output of a composite action get its content from one of its steps?",
+  "a": "Through the required value key of the output. You can set it to an expression, for example one that uses the steps context to take the output value of a step.",
+  "key": [
+   "value key",
+   "steps context"
+  ],
+  "quote": "## outputs for composite actions […] ### outputs.<output_id>.value Required The value that the output parameter will be mapped to. You can set this to a string or an expression with context. For example, you can use the steps context to set the value of an output to the output value of a step.",
+  "src": "source:github-docs/actions__reference__workflows-and-actions__metadata-syntax.txt",
+  "p": 2,
+  "covers": [
+   "3.3"
+  ]
+ },
+ {
+  "id": "gha-action-pre-script-default",
+  "deck": "actions",
+  "q": "What does runs.pre do in a JavaScript action, and where does it not work?",
+  "a": "It lets you run a script at the start of a job, before the main action begins. It is not supported for local actions.",
+  "key": [
+   "script before main",
+   "not for local actions"
+  ],
+  "quote": "## runs for JavaScript actions […] Optional Allows you to run a script at the start of a job, before the main: action begins. […] runs.pre is not supported for local actions.",
+  "src": "source:github-docs/actions__reference__workflows-and-actions__metadata-syntax.txt",
+  "p": 3,
+  "covers": [
+   "3.3"
+  ]
+ },
+ {
+  "id": "gha-docker-action-dockerfile-reference",
+  "deck": "actions",
+  "q": "Your Docker action should use a Dockerfile from its own repository. What must you observe about the file name and the path?",
+  "a": "The file must be named Dockerfile, and the path must be relative to the action metadata file.",
+  "key": [
+   "name: Dockerfile",
+   "path relative to metadata file"
+  ],
+  "quote": "To reference a Dockerfile local to your repository, the file must be named Dockerfile and you must use a path relative to your action metadata file.",
+  "src": "source:github-docs/actions__reference__workflows-and-actions__metadata-syntax.txt",
+  "p": 2,
+  "covers": [
+   "3.3"
+  ]
+ },
+ {
+  "id": "gha-js-action-include-dependencies",
+  "deck": "actions",
+  "q": "Why does a JavaScript action have to ship its package dependencies?",
+  "a": "GitHub downloads the action at runtime and executes it as a complete package of code, before you can use workflow commands like run.",
+  "key": [
+   "downloaded at runtime",
+   "runs as a complete package"
+  ],
+  "quote": "GitHub downloads each action run in a workflow during runtime and executes it as a complete package of code before you can use workflow commands like run to interact with the runner machine. This means you must include any package dependencies required to run the JavaScript code.",
+  "src": "source:github-docs/actions__tutorials__create-actions__create-a-javascript-action.txt",
+  "p": 1,
+  "covers": [
+   "3.3"
+  ]
+ },
+ {
+  "id": "gha-action-set-output-docker",
+  "deck": "actions",
+  "q": "A shell script in your Docker action computes a value that later steps need. How does GitHub recognize it as an output?",
+  "a": "Write it as <output name>=<value> to the $GITHUB_OUTPUT environment file.",
+  "key": [
+   "GITHUB_OUTPUT file",
+   "name=value"
+  ],
+  "quote": "In order for GitHub to recognize output variables, you must write them to the $GITHUB_OUTPUT environment file: echo \"<output name>=<value>\" >> $GITHUB_OUTPUT.",
+  "src": "source:github-docs/actions__tutorials__use-containerized-services__create-a-docker-container-action.txt",
+  "p": 1,
+  "covers": [
+   "3.4"
+  ]
+ },
+ {
+  "id": "gha-action-state-pre-post",
+  "deck": "actions",
+  "q": "A main action creates a temporary file, and the post action should delete it. How can you hand over the file path?",
+  "a": "Write it to the file at GITHUB_STATE. The value is saved as an environment value with the prefix STATE_ and is only available within the action.",
+  "key": [
+   "GITHUB_STATE",
+   "STATE_ prefix",
+   "only within the action"
+  ],
+  "quote": "You can create environment variables for sharing with your workflow's pre: or post: actions by writing to the file located at GITHUB_STATE. […] The GITHUB_STATE file is only available within an action. The saved value is stored as an environment value with the STATE_ prefix.",
+  "src": "source:github-docs/actions__reference__workflows-and-actions__workflow-commands.txt",
+  "p": 2,
+  "covers": [
+   "3.4"
+  ]
+ },
+ {
+  "id": "gha-action-setfailed-equivalent",
+  "deck": "actions",
+  "q": "Which two things does the toolkit function core.setFailed stand for?",
+  "a": "It is a shortcut for ::error and exit 1.",
+  "key": [
+   "::error",
+   "exit 1"
+  ],
+  "quote": "| Toolkit function | Equivalent workflow command | […] | core.setFailed | Used as a shortcut for ::error and exit 1 |",
+  "src": "source:github-docs/actions__reference__workflows-and-actions__workflow-commands.txt",
+  "p": 1,
+  "covers": [
+   "3.4"
+  ]
+ },
+ {
+  "id": "gha-action-path-not-current",
+  "deck": "actions",
+  "q": "Your setup action adds a folder to the system PATH. Who can use the new path, and who can't?",
+  "a": "All subsequent actions in the current job can. The currently running action cannot access the updated path.",
+  "key": [
+   "subsequent actions in the job: yes",
+   "current action: no"
+  ],
+  "quote": "Prepends a directory to the system PATH variable and automatically makes it available to all subsequent actions in the current job; the currently running action cannot access the updated path variable.",
+  "src": "source:github-docs/actions__reference__workflows-and-actions__workflow-commands.txt",
+  "p": 2,
+  "covers": [
+   "3.4"
+  ]
+ },
+ {
+  "id": "gha-action-stop-commands-why",
+  "deck": "actions",
+  "q": "An action wants to log an arbitrary script that might contain text that looks like workflow commands. How can it do this safely, and how does it switch back?",
+  "a": "Use stop-commands with a unique token; then no workflow commands are processed. Pass the same token to resume.",
+  "key": [
+   "stop-commands",
+   "same token resumes"
+  ],
+  "quote": "Stops processing any workflow commands. This special command allows you to log anything without accidentally running a workflow command. For example, you could stop logging to output an entire script that has comments. […] To stop the processing of workflow commands, pass a unique token to stop-commands. To resume processing workflow commands, pass the same token that you used to stop workflow commands.",
+  "src": "source:github-docs/actions__reference__workflows-and-actions__workflow-commands.txt",
+  "p": 3,
+  "covers": [
+   "3.4"
+  ]
+ },
+ {
+  "id": "gha-action-getinput-setoutput-files",
+  "deck": "actions",
+  "q": "What is behind the toolkit functions core.getInput and core.setOutput if you do it without the toolkit?",
+  "a": "getInput corresponds to the environment variable INPUT_{NAME}, setOutput to the environment file GITHUB_OUTPUT.",
+  "key": [
+   "INPUT_{NAME}",
+   "GITHUB_OUTPUT"
+  ],
+  "quote": "| Toolkit function | Equivalent workflow command | […] | core.getInput | Accessible using environment variable INPUT_{NAME} | […] | core.setOutput | Accessible using environment file GITHUB_OUTPUT |",
+  "src": "source:github-docs/actions__reference__workflows-and-actions__workflow-commands.txt",
+  "p": 2,
+  "covers": [
+   "3.4"
+  ]
+ },
+ {
+  "id": "gha-composite-change-workflow-env",
+  "deck": "actions",
+  "q": "In a composite action, what is the difference between setting env on a step and writing to GITHUB_ENV?",
+  "a": "env sets variables for only that step. Writing {name}={value} to GITHUB_ENV modifies the environment variable stored in the workflow.",
+  "key": [
+   "env: this step only",
+   "GITHUB_ENV: workflow variable"
+  ],
+  "quote": "#### runs.steps[*].env Optional Sets a map of environment variables for only that step. If you want to modify the environment variable stored in the workflow, use echo \"{name}={value}\" >> $GITHUB_ENV in a composite step.",
+  "src": "source:github-docs/actions__reference__workflows-and-actions__metadata-syntax.txt",
+  "p": 3,
+  "covers": [
+   "3.4"
+  ]
+ },
+ {
+  "id": "gha-public-action-without-marketplace",
+  "deck": "actions",
+  "q": "Does an action have to be listed on GitHub Marketplace before others can use it?",
+  "a": "No. Public actions can be used even if they are not published there.",
+  "key": [
+   "public is enough",
+   "Marketplace optional"
+  ],
+  "quote": "Public actions can be used even if they're not published to GitHub Marketplace.",
+  "src": "source:github-docs/actions__tutorials__use-containerized-services__create-a-docker-container-action.txt",
+  "p": 1,
+  "covers": [
+   "3.5"
+  ]
+ },
+ {
+  "id": "gha-private-action-who-can-use",
+  "deck": "actions",
+  "q": "How does the reach of an action in a public repository differ from one in a private repository?",
+  "a": "Workflows in any repository can use the public one. For the private one, the repository settings dictate whether it is available only within the same repository or also to others owned by the same user or organization.",
+  "key": [
+   "public: any repository",
+   "private: decided by repository settings"
+  ],
+  "quote": "Public actions can be used by workflows in any repository. When an action is in a private repository, the repository settings dictate whether the action is available only within the same repository or also to other repositories owned by the same user or organization. For more information, see Managing GitHub Actions settings for a repository.",
+  "src": "source:github-docs/actions__tutorials__create-actions__create-a-javascript-action.txt",
+  "p": 1,
+  "covers": [
+   "3.5"
+  ]
+ },
+ {
+  "id": "gha-action-own-repository-why",
+  "deck": "actions",
+  "q": "You develop an action for other people. Why should it live in its own repository rather than next to your application code?",
+  "a": "You can version, track and release it like other software. It is easier to discover, the code base to work on is narrower, and its versioning is decoupled from other application code.",
+  "key": [
+   "version and release separately",
+   "easier to discover",
+   "narrower code base"
+  ],
+  "quote": "If you're developing an action for other people to use, we recommend keeping the action in its own repository instead of bundling it with other application code. This allows you to version, track, and release the action just like any other software. Storing an action in its own repository makes it easier for the GitHub community to discover the action, narrows the scope of the code base for developers fixing issues and extending the action, and decouples the action's versioning from the versioning of other application code.",
+  "src": "source:github-docs/actions__how-tos__create-and-publish-actions__manage-custom-actions.txt",
+  "p": 1,
+  "covers": [
+   "3.5"
+  ]
+ },
+ {
+  "id": "gha-action-internal-github-directory",
+  "deck": "actions",
+  "q": "Action, workflow and application code are to share one repository. Where does GitHub recommend storing the actions?",
+  "a": "In the .github directory, for example .github/actions/action-a.",
+  "key": [
+   ".github directory"
+  ],
+  "quote": "If you plan to combine action, workflow, and application code in a single repository, we recommend storing actions in the .github directory. For example, .github/actions/action-a and .github/actions/action-b.",
+  "src": "source:github-docs/actions__how-tos__create-and-publish-actions__manage-custom-actions.txt",
+  "p": 2,
+  "covers": [
+   "3.5"
+  ]
+ },
+ {
+  "id": "gha-action-hardcoded-api-url",
+  "deck": "actions",
+  "q": "Your action calls https://api.github.com directly. Why is that a problem, and what are the alternatives for REST and GraphQL?",
+  "a": "It may not be compatible with other platforms. Use the environment variables GITHUB_API_URL for REST and GITHUB_GRAPHQL_URL for GraphQL.",
+  "key": [
+   "no hard-coded URLs",
+   "GITHUB_API_URL",
+   "GITHUB_GRAPHQL_URL"
+  ],
+  "quote": "To ensure that your action is compatible with other platforms, do not use any hard-coded references to API URLs such as https://api.github.com. […] - For the REST API, use the GITHUB_API_URL environment variable. - For GraphQL, use the GITHUB_GRAPHQL_URL environment variable.",
+  "src": "source:github-docs/actions__how-tos__create-and-publish-actions__manage-custom-actions.txt",
+  "p": 2,
+  "covers": [
+   "3.5"
+  ]
+ },
+ {
+  "id": "gha-internal-private-action-visibility",
+  "deck": "actions",
+  "q": "An enterprise stores one action in an internal repository and another in a private one. In which repositories can they not be used?",
+  "a": "The one from the internal repository not in public repositories; the one from the private repository not in public or internal repositories.",
+  "key": [
+   "internal: not in public",
+   "private: not in public or internal"
+  ],
+  "quote": "Actions and reusable workflows stored in internal repositories cannot be used in public repositories and actions and reusable workflows stored in private repositories cannot be used in public or internal repositories.",
+  "src": "source:github-docs/actions__how-tos__reuse-automations__share-with-your-enterprise.txt",
+  "p": 2,
+  "covers": [
+   "3.5",
+   "4.2"
+  ]
+ },
+ {
+  "id": "gha-private-action-outside-collaborators",
+  "deck": "actions",
+  "q": "You open a private repository with an action to workflows in other repositories. What side effect does this have for outside collaborators there?",
+  "a": "They can indirectly access the private repository: they can view logs of workflow runs in which its actions or workflows are used.",
+  "key": [
+   "indirect access",
+   "can view run logs"
+  ],
+  "quote": "- If you make a private repository accessible to GitHub Actions workflows in other repositories, outside collaborators on the other repositories can indirectly access the private repository, even though they do not have direct access to these repositories. The outside collaborators can view logs for workflow runs when actions or workflows from the private repository are used.",
+  "src": "source:github-docs/actions__how-tos__reuse-automations__share-across-private-repositories.txt",
+  "p": 3,
+  "covers": [
+   "3.5"
+  ]
+ },
+ {
+  "id": "gha-marketplace-basic-requirements",
+  "deck": "actions",
+  "q": "Under what conditions concerning the repository can an action go to GitHub Marketplace without a review?",
+  "a": "It must be in a public repository with a single metadata file (action.yml or action.yaml) at the root.",
+  "key": [
+   "public repository",
+   "single metadata file at the root"
+  ],
+  "quote": "Actions are published to GitHub Marketplace immediately and aren't reviewed by GitHub as long as they meet these requirements: - The action must be in a public repository. - Each repository must contain a single action metadata file (action.yml or action.yaml) at the root.",
+  "src": "source:github-docs/actions__how-tos__create-and-publish-actions__publish-in-github-marketplace.txt",
+  "p": 1,
+  "covers": [
+   "3.6"
+  ]
+ },
+ {
+  "id": "gha-marketplace-subfolder-actions",
+  "deck": "actions",
+  "q": "Your repository holds further actions in sub-folders. What happens to them when you publish to Marketplace?",
+  "a": "Their metadata files are allowed, but they are not automatically listed in the marketplace.",
+  "key": [
+   "allowed",
+   "not automatically listed"
+  ],
+  "quote": "- Repositories may include other actions metadata files in sub-folders, but they will not be automatically listed in the marketplace.",
+  "src": "source:github-docs/actions__how-tos__create-and-publish-actions__publish-in-github-marketplace.txt",
+  "p": 2,
+  "covers": [
+   "3.6"
+  ]
+ },
+ {
+  "id": "gha-marketplace-name-of-org",
+  "deck": "actions",
+  "q": "May you publish an action on Marketplace that has the same name as a GitHub organization?",
+  "a": "Only if the owner of that organization is publishing the action.",
+  "key": [
+   "only the organization owner"
+  ],
+  "quote": "- The name cannot match a user or organization on GitHub, unless the user or organization owner is publishing the action. For example, only the GitHub organization can publish an action named github.",
+  "src": "source:github-docs/actions__how-tos__create-and-publish-actions__publish-in-github-marketplace.txt",
+  "p": 2,
+  "covers": [
+   "3.6"
+  ]
+ },
+ {
+  "id": "gha-marketplace-publish-how",
+  "deck": "actions",
+  "q": "Which step adds a finished action to GitHub Marketplace, and how must your account be protected?",
+  "a": "Tag it as a new release and publish it. Publishing requires two-factor authentication.",
+  "key": [
+   "tag as a new release",
+   "two-factor authentication"
+  ],
+  "quote": "You can add the action you've created to GitHub Marketplace by tagging it as a new release and publishing it. […] Publishing requires you to use two-factor authentication.",
+  "src": "source:github-docs/actions__how-tos__create-and-publish-actions__publish-in-github-marketplace.txt",
+  "p": 1,
+  "covers": [
+   "3.6"
+  ]
+ },
+ {
+  "id": "gha-marketplace-remove-action",
+  "deck": "actions",
+  "q": "What do you have to do to remove an action from GitHub Marketplace again?",
+  "a": "Update each published release of the action.",
+  "key": [
+   "every published release"
+  ],
+  "quote": "To remove a published action from GitHub Marketplace, you'll need to update each published release. Perform the following steps for each release of the action you've published to GitHub Marketplace.",
+  "src": "source:github-docs/actions__how-tos__create-and-publish-actions__publish-in-github-marketplace.txt",
+  "p": 3,
+  "covers": [
+   "3.6"
+  ]
+ },
+ {
+  "id": "gha-marketplace-branding-purpose",
+  "deck": "actions",
+  "q": "What does the branding section of the metadata file do?",
+  "a": "It uses a color and a Feather icon to create a badge, which is shown next to the action name in GitHub Marketplace.",
+  "key": [
+   "color and Feather icon",
+   "badge in Marketplace"
+  ],
+  "quote": "Optional You can use a color and Feather icon to create a badge to personalize and distinguish your action. Badges are shown next to your action name in GitHub Marketplace.",
+  "src": "source:github-docs/actions__reference__workflows-and-actions__metadata-syntax.txt",
+  "p": 3,
+  "covers": [
+   "3.6"
+  ]
+ },
+ {
+  "id": "gha-marketplace-delete-repository",
+  "deck": "actions",
+  "q": "What happens on GitHub Marketplace if you delete the repository of a published action?",
+  "a": "The listing is deleted too, and its unique name identifier becomes available.",
+  "key": [
+   "listing deleted",
+   "name free again"
+  ],
+  "quote": "If an action repository is deleted, the GitHub Marketplace listing is also deleted, and the unique name identifier becomes available.",
+  "src": "source:github-docs/actions__how-tos__create-and-publish-actions__publish-in-github-marketplace.txt",
+  "p": 3,
+  "covers": [
+   "3.6"
+  ]
+ },
+ {
+  "id": "gha-version-major-tag-move",
+  "deck": "actions",
+  "q": "You have just released v1.0.1 of your action. What should you do with the tag v1, if you follow the recommended tag approach?",
+  "a": "Move it to point to the Git ref of the current release.",
+  "key": [
+   "move v1 to the current release"
+  ],
+  "quote": "We recommend using tags for actions release management. […] Create a release with a release tag using semantic versioning (for example, v1.0.1). […] Move the major version tag (for example, v1) to point to the Git ref of the current release.",
+  "src": "source:github-docs/actions__how-tos__create-and-publish-actions__manage-custom-actions.txt",
+  "p": 1,
+  "covers": [
+   "3.7"
+  ]
+ },
+ {
+  "id": "gha-version-new-major-when",
+  "deck": "actions",
+  "q": "You rename an input of your action. Which version change is appropriate?",
+  "a": "A new major version tag, because changing inputs will break existing workflows.",
+  "key": [
+   "new major version",
+   "breaking change"
+  ],
+  "quote": "Introduce a new major version tag (for example, v2) for changes that will break existing workflows, such as changing an action's inputs.",
+  "src": "source:github-docs/actions__how-tos__create-and-publish-actions__manage-custom-actions.txt",
+  "p": 1,
+  "covers": [
+   "3.7"
+  ]
+ },
+ {
+  "id": "gha-version-not-default-branch",
+  "deck": "actions",
+  "q": "Why should users of your action not reference its default branch, and what can you recommend instead?",
+  "a": "It likely contains the latest code and might be unstable. Recommend a major version, and a more specific one only if they encounter issues.",
+  "key": [
+   "default branch may be unstable",
+   "recommend major version"
+  ],
+  "quote": "Under this release management approach, users should not be referencing an action's default branch, as it's likely to contain the latest code and consequently might be unstable. Instead, you can recommend that your users specify a major version when using your action, and only direct them to a more specific version if they encounter issues.",
+  "src": "source:github-docs/actions__how-tos__create-and-publish-actions__manage-custom-actions.txt",
+  "p": 1,
+  "covers": [
+   "3.7"
+  ]
+ },
+ {
+  "id": "gha-version-sha-tradeoff",
+  "deck": "actions",
+  "q": "What do users of an action gain, and what do they lose, when they reference a commit SHA instead of a tag?",
+  "a": "It can be more reliable, as a tag could be deleted or moved. But they receive no further updates to the action.",
+  "key": [
+   "more reliable than a tag",
+   "no further updates"
+  ],
+  "quote": "Your action's users might prefer to rely on a commit's SHA value, as this approach can be more reliable than specifying a tag, which could be deleted or moved. However, this means that users will not receive further updates made to the action.",
+  "src": "source:github-docs/actions__how-tos__create-and-publish-actions__manage-custom-actions.txt",
+  "p": 1,
+  "covers": [
+   "3.7"
+  ]
+ },
+ {
+  "id": "gha-version-minor-vs-patch-tag",
+  "deck": "actions",
+  "q": "Two changes to your action are backwards compatible: a new function and a bug fix. Which kind of version tag fits each?",
+  "a": "A minor version tag for the new function (for example v1.1), a patch version tag for the bug fix (for example v1.1.1).",
+  "key": [
+   "new functionality: minor",
+   "bug fix: patch"
+  ],
+  "quote": "- If your release contains new backwards-compatible functionality, create a minor version tag (for example, v1.1). - If your release contains backwards-compatible bug fixes, create a patch version tag (for example, v1.1.1).",
+  "src": "source:github-docs/actions__how-tos__create-and-publish-actions__using-immutable-releases-and-tags-to-manage-your-actions-releases.txt",
+  "p": 2,
+  "covers": [
+   "3.7"
+  ]
+ },
+ {
+  "id": "gha-version-metadata-rename-effect",
+  "deck": "actions",
+  "q": "Between two releases you rename action.yml to action.yaml. What happens to the older versions?",
+  "a": "All release versions with the previous file name are hidden from GitHub Marketplace. They are still accessible through the source repository.",
+  "key": [
+   "hidden from Marketplace",
+   "still in the source repository"
+  ],
+  "quote": "While the actions metadata file supports both YAML formats, changing the metadata file name (from action.yml to action.yaml or vice versa) between releases will affect previous release versions that have been published to GitHub Marketplace. Changing the file name will hide all release versions associated with the previous file name from GitHub Marketplace. Previous release versions will still be accessible to users through the source repository.",
+  "src": "source:github-docs/actions__reference__workflows-and-actions__metadata-syntax.txt",
+  "p": 3,
+  "covers": [
+   "3.7",
+   "3.6"
+  ]
+ }
+]

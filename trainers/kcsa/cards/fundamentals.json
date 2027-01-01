@@ -1,0 +1,1107 @@
+[
+ {
+  "id": "kcsa-pss-three-levels",
+  "deck": "fundamentals",
+  "q": "Name the three Pod Security Standards levels and say what each one stands for.",
+  "a": "Privileged: unrestricted, allows known privilege escalations. Baseline: minimally restrictive, prevents known privilege escalations. Restricted: heavily restricted, follows current Pod hardening best practices.",
+  "key": [
+   "Privileged: unrestricted",
+   "Baseline: prevents known escalations",
+   "Restricted: hardening best practices"
+  ],
+  "quote": "| Privileged | Unrestricted policy, providing the widest possible level of permissions. This policy allows for known privilege escalations. | | Baseline | Minimally restrictive policy which prevents known privilege escalations. Allows the default (minimally specified) Pod configuration. | | Restricted | Heavily restricted policy, following current Pod hardening best practices. |",
+  "src": "source:kubernetes/docs__concepts__security__pod-security-standards.txt",
+  "p": 1,
+  "covers": [
+   "3.1"
+  ]
+ },
+ {
+  "id": "kcsa-pss-cumulative",
+  "deck": "fundamentals",
+  "q": "How do the three policies of the Pod Security Standards relate to one another: are they alternatives side by side, or do they build on each other?",
+  "a": "They are cumulative, and they range from highly permissive to highly restrictive.",
+  "key": [
+   "cumulative",
+   "permissive to restrictive"
+  ],
+  "quote": "The Pod Security Standards define three different policies to broadly cover the security spectrum. These policies are cumulative and range from highly-permissive to highly-restrictive.",
+  "src": "source:kubernetes/docs__concepts__security__pod-security-standards.txt",
+  "p": 2,
+  "covers": [
+   "3.1"
+  ]
+ },
+ {
+  "id": "kcsa-pss-privileged-audience",
+  "deck": "fundamentals",
+  "q": "For which workloads is the Privileged policy typically meant, and who should manage them?",
+  "a": "For system- and infrastructure-level workloads that are managed by privileged, trusted users.",
+  "key": [
+   "system and infrastructure workloads",
+   "privileged, trusted users"
+  ],
+  "quote": "The Privileged policy is purposely-open, and entirely unrestricted. This type of policy is typically aimed at system- and infrastructure-level workloads managed by privileged, trusted users.",
+  "src": "source:kubernetes/docs__concepts__security__pod-security-standards.txt",
+  "p": 1,
+  "covers": [
+   "3.1"
+  ]
+ },
+ {
+  "id": "kcsa-pss-baseline-goal",
+  "deck": "fundamentals",
+  "q": "You run ordinary, non-critical containerized applications and want a policy that is easy to adopt. Which Pod Security Standard is aimed at this, and what does it still prevent?",
+  "a": "Baseline. It still prevents known privilege escalations.",
+  "key": [
+   "Baseline",
+   "prevents known privilege escalations"
+  ],
+  "quote": "The Baseline policy is aimed at ease of adoption for common containerized workloads while preventing known privilege escalations. This policy is targeted at application operators and developers of non-critical applications.",
+  "src": "source:kubernetes/docs__concepts__security__pod-security-standards.txt",
+  "p": 1,
+  "covers": [
+   "3.1"
+  ]
+ },
+ {
+  "id": "kcsa-pss-restricted-tradeoff",
+  "deck": "fundamentals",
+  "q": "What is the price of the Restricted policy, and for whom is it meant?",
+  "a": "It costs some compatibility. It is targeted at operators and developers of security-critical applications and at lower-trust users.",
+  "key": [
+   "some compatibility lost",
+   "security-critical applications",
+   "lower-trust users"
+  ],
+  "quote": "The Restricted policy is aimed at enforcing current Pod hardening best practices, at the expense of some compatibility. It is targeted at operators and developers of security-critical applications, as well as lower-trust users.",
+  "src": "source:kubernetes/docs__concepts__security__pod-security-standards.txt",
+  "p": 1,
+  "covers": [
+   "3.1"
+  ]
+ },
+ {
+  "id": "kcsa-pss-privileged-bypass",
+  "deck": "fundamentals",
+  "q": "What can a Pod do under the Privileged policy that containers normally cannot? Give an example.",
+  "a": "It can bypass typical container isolation mechanisms. For example, it can have access to the node's host network.",
+  "key": [
+   "bypass container isolation",
+   "e.g. host network"
+  ],
+  "quote": "If you define a Pod where the Privileged security policy applies, the Pod you define is able to bypass typical container isolation mechanisms. For example, you can define a Pod that has access to the node's host network.",
+  "src": "source:kubernetes/docs__concepts__security__pod-security-standards.txt",
+  "p": 2,
+  "covers": [
+   "3.1"
+  ]
+ },
+ {
+  "id": "kcsa-pss-one-container-fails",
+  "deck": "fundamentals",
+  "q": "A Pod has three containers, and only one violates a Baseline requirement. What happens to the Pod?",
+  "a": "The entire Pod fails validation.",
+  "key": [
+   "whole Pod fails"
+  ],
+  "quote": "The Baseline policy is aimed at ease of adoption for common containerized workloads while preventing known privilege escalations. This policy is targeted at application operators and developers of non-critical applications. […] If any of the listed containers fails to meet the requirements, the entire pod will fail validation.",
+  "src": "source:kubernetes/docs__concepts__security__pod-security-standards.txt",
+  "p": 2,
+  "covers": [
+   "3.1"
+  ]
+ },
+ {
+  "id": "kcsa-pss-profile-vs-context",
+  "deck": "fundamentals",
+  "q": "What is the difference between a security context and a security profile?",
+  "a": "A security context is part of the Pod and container specifications and configures them at runtime. A security profile is a control plane mechanism that enforces specific settings in the security context and other related parameters.",
+  "key": [
+   "context: configures Pod at runtime",
+   "profile: control plane enforces settings"
+  ],
+  "quote": "Security Contexts configure Pods and Containers at runtime. Security contexts are defined as part of the Pod and container specifications in the Pod manifest, and represent parameters to the container runtime. Security profiles are control plane mechanisms to enforce specific settings in the Security Context, as well as other related parameters outside the Security Context.",
+  "src": "source:kubernetes/docs__concepts__security__pod-security-standards.txt",
+  "p": 2,
+  "covers": [
+   "3.1"
+  ]
+ },
+ {
+  "id": "kcsa-pss-windows-relaxed",
+  "deck": "fundamentals",
+  "q": "Which three controls of the Restricted policy are only required if the Pod's OS is not Windows?",
+  "a": "Privilege escalation, seccomp, and Linux capabilities.",
+  "key": [
+   "privilege escalation",
+   "seccomp",
+   "Linux capabilities"
+  ],
+  "quote": "Another important change, made in Kubernetes v1.25 is that the Restricted policy has been updated to use the pod.spec.os.name field. […] Restrictions on the following controls are only required if .spec.os.name is not windows: - Privilege Escalation - Seccomp - Linux Capabilities",
+  "src": "source:kubernetes/docs__concepts__security__pod-security-standards.txt",
+  "p": 3,
+  "covers": [
+   "3.1"
+  ]
+ },
+ {
+  "id": "kcsa-pss-hostprocess",
+  "deck": "fundamentals",
+  "q": "A Windows HostProcess Pod is to run in a namespace that enforces the Baseline level. Does that work?",
+  "a": "No. HostProcess Pods are disallowed by the Baseline and Restricted policies. The recommendation is to run them in alignment with the Privileged profile.",
+  "key": [
+   "disallowed in Baseline and Restricted",
+   "use Privileged profile"
+  ],
+  "quote": "Of the policies defined in the Pod Security Standards HostProcess pods are disallowed by the baseline and restricted policies. It is therefore recommended that HostProcess pods run in alignment with the privileged profile.",
+  "src": "source:kubernetes/docs__tasks__configure-pod-container__create-hostprocess-pod.txt",
+  "p": 3,
+  "covers": [
+   "3.1"
+  ]
+ },
+ {
+  "id": "kcsa-psa-modes",
+  "deck": "fundamentals",
+  "q": "Pod Security Admission knows three modes. What does each do when a Pod violates the policy?",
+  "a": "enforce rejects the Pod. audit adds an audit annotation to the event in the audit log, but allows the Pod. warn triggers a user-facing warning, but allows the Pod.",
+  "key": [
+   "enforce: reject",
+   "audit: annotation in audit log",
+   "warn: warning to user"
+  ],
+  "quote": "| enforce | Policy violations will cause the pod to be rejected. | | audit | Policy violations will trigger the addition of an audit annotation to the event recorded in the audit log, but are otherwise allowed. | | warn | Policy violations will trigger a user-facing warning, but are otherwise allowed. |",
+  "src": "source:kubernetes/docs__concepts__security__pod-security-admission.txt",
+  "p": 1,
+  "covers": [
+   "3.2"
+  ]
+ },
+ {
+  "id": "kcsa-psa-scope",
+  "deck": "fundamentals",
+  "q": "At which level are the restrictions of Pod Security Admission applied, and when?",
+  "a": "At the namespace level, when Pods are created.",
+  "key": [
+   "namespace level",
+   "at Pod creation"
+  ],
+  "quote": "Kubernetes offers a built-in Pod Security admission controller to enforce the Pod Security Standards. Pod security restrictions are applied at the namespace level when pods are created.",
+  "src": "source:kubernetes/docs__concepts__security__pod-security-admission.txt",
+  "p": 1,
+  "covers": [
+   "3.2"
+  ]
+ },
+ {
+  "id": "kcsa-psa-deployment-enforce",
+  "deck": "fundamentals",
+  "q": "A Deployment with a violating Pod template is created in a namespace with the mode enforce. Is the Deployment itself rejected?",
+  "a": "No. enforce is not applied to workload resources, only to the resulting Pod objects. Only the audit and warning modes are applied to workload resources, to catch violations early.",
+  "key": [
+   "enforce: only Pod objects",
+   "audit and warn: also workload resources"
+  ],
+  "quote": "To help catch violations early, both the audit and warning modes are applied to the workload resources. However, enforce mode is not applied to workload resources, only to the resulting pod objects.",
+  "src": "source:kubernetes/docs__concepts__security__pod-security-admission.txt",
+  "p": 1,
+  "covers": [
+   "3.2"
+  ]
+ },
+ {
+  "id": "kcsa-psa-mixed-levels",
+  "deck": "fundamentals",
+  "q": "Can a namespace use enforce with one level and warn with a different one?",
+  "a": "Yes. A namespace can configure any or all modes, and even set a different level for different modes.",
+  "key": [
+   "any or all modes",
+   "different level per mode"
+  ],
+  "quote": "A namespace can configure any or all modes, or even set a different level for different modes.",
+  "src": "source:kubernetes/docs__concepts__security__pod-security-admission.txt",
+  "p": 2,
+  "covers": [
+   "3.2"
+  ]
+ },
+ {
+  "id": "kcsa-psa-safe-rollout",
+  "deck": "fundamentals",
+  "q": "You want to move existing namespaces to a stricter level without breaking workloads. Which modes help, and how do you choose between them?",
+  "a": "audit and warn. Use warn if you expect the workload authors to make changes, and audit if you want to use audit logs to monitor or drive changes.",
+  "key": [
+   "audit and warn first",
+   "warn: authors change",
+   "audit: via audit logs"
+  ],
+  "quote": "The audit and warn modes of the Pod Security Standards admission controller make it easy to collect important security insights about your pods without breaking existing workloads. […] If you expect workload authors to make changes to fit within the desired level, enable the warn mode. If you expect to use audit logs to monitor/drive changes to fit within the desired level, enable the audit mode.",
+  "src": "source:kubernetes/docs__setup__best-practices__enforcing-pod-security-standards.txt",
+  "p": 1,
+  "covers": [
+   "3.2"
+  ]
+ },
+ {
+  "id": "kcsa-psa-unlabeled-namespace",
+  "deck": "fundamentals",
+  "q": "How should you regard a namespace that has no Pod Security configuration at all?",
+  "a": "As a significant gap in the cluster security model. A missing label should only mean that the namespace has yet to be evaluated.",
+  "key": [
+   "significant gap",
+   "not yet evaluated"
+  ],
+  "quote": "Namespaces that lack any configuration at all should be considered significant gaps in your cluster security model. […] Unlabeled namespaces should only indicate that they've yet to be evaluated.",
+  "src": "source:kubernetes/docs__setup__best-practices__enforcing-pod-security-standards.txt",
+  "p": 1,
+  "covers": [
+   "3.2"
+  ]
+ },
+ {
+  "id": "kcsa-psa-exemption-dimensions",
+  "deck": "fundamentals",
+  "q": "By which three criteria can you exempt requests from Pod Security enforcement?",
+  "a": "By username, by RuntimeClass name, and by namespace.",
+  "key": [
+   "usernames",
+   "RuntimeClassNames",
+   "namespaces"
+  ],
+  "quote": "Exemption dimensions include: - Usernames: requests from users with an exempt authenticated (or impersonated) username are ignored. - RuntimeClassNames: pods and workload resources specifying an exempt runtime class name are ignored. - Namespaces: pods and workload resources in an exempt namespace are ignored.",
+  "src": "source:kubernetes/docs__concepts__security__pod-security-admission.txt",
+  "p": 2,
+  "covers": [
+   "3.2"
+  ]
+ },
+ {
+  "id": "kcsa-psa-exempt-controller",
+  "deck": "fundamentals",
+  "q": "Why should you generally not exempt a controller service account from Pod Security enforcement?",
+  "a": "Because that would implicitly exempt any user who can create the corresponding workload resource.",
+  "key": [
+   "implicitly exempts all creators of the workload"
+  ],
+  "quote": "Controller service accounts (such as system:serviceaccount:kube-system:replicaset-controller) should generally not be exempted, as doing so would implicitly exempt any user that can create the corresponding workload resource.",
+  "src": "source:kubernetes/docs__concepts__security__pod-security-admission.txt",
+  "p": 2,
+  "covers": [
+   "3.2"
+  ]
+ },
+ {
+  "id": "kcsa-psa-version-pin",
+  "deck": "fundamentals",
+  "q": "You pin enforce to an older policy version. What do you gain by setting audit and warn to the same level but to the latest version?",
+  "a": "You see settings that the older versions allowed but that are not allowed by current best practices.",
+  "key": [
+   "visibility of newly disallowed settings"
+  ],
+  "quote": "In Namespaces that pin enforce to a specific non-latest version, setting the audit and warn modes to the same level as enforce, but to the latest version, gives visibility into settings that were allowed by previous versions but are not allowed per current best practices.",
+  "src": "source:kubernetes/docs__setup__best-practices__enforcing-pod-security-standards.txt",
+  "p": 3,
+  "covers": [
+   "3.2"
+  ]
+ },
+ {
+  "id": "kcsa-psa-dry-run",
+  "deck": "fundamentals",
+  "q": "How do you find out how a stricter Pod Security level would treat the existing Pods of a namespace without changing the policy?",
+  "a": "Apply the --dry-run flag. The Pod Security Standard checks still run and tell you how the new policy would treat existing Pods, without actually updating the policy.",
+  "key": [
+   "--dry-run",
+   "checks still run"
+  ],
+  "quote": "It is helpful to apply the --dry-run flag when initially evaluating security profile changes for namespaces. The Pod Security Standard checks will still be run in dry run mode, giving you information about how the new policy would treat existing pods, without actually updating a policy.",
+  "src": "source:kubernetes/docs__tasks__configure-pod-container__enforce-standards-namespace-labels.txt",
+  "p": 2,
+  "covers": [
+   "3.2"
+  ]
+ },
+ {
+  "id": "kcsa-authn-user-categories",
+  "deck": "fundamentals",
+  "q": "Which two categories of users does every Kubernetes cluster have, and which of them is managed by Kubernetes?",
+  "a": "Service accounts and normal users. Kubernetes manages the service accounts.",
+  "key": [
+   "service accounts (managed by Kubernetes)",
+   "normal users"
+  ],
+  "quote": "All Kubernetes clusters have two categories of users: service accounts managed by Kubernetes, and normal users.",
+  "src": "source:kubernetes/docs__reference__access-authn-authz__authentication.txt",
+  "p": 1,
+  "covers": [
+   "3.3"
+  ]
+ },
+ {
+  "id": "kcsa-authn-no-user-object",
+  "deck": "fundamentals",
+  "q": "A colleague wants to create a user with an API call. Why does this not work for normal users?",
+  "a": "Kubernetes has no objects that represent normal user accounts, and normal users cannot be added through an API call.",
+  "key": [
+   "no User object",
+   "not possible through the API"
+  ],
+  "quote": "In this regard, Kubernetes does not have objects which represent normal user accounts. Normal users cannot be added to a cluster through an API call.",
+  "src": "source:kubernetes/docs__reference__access-authn-authz__authentication.txt",
+  "p": 1,
+  "covers": [
+   "3.3"
+  ]
+ },
+ {
+  "id": "kcsa-authn-cert-identity",
+  "deck": "fundamentals",
+  "q": "A client authenticates with an X.509 certificate. From which fields does Kubernetes take the user name and the groups?",
+  "a": "The user name comes from the common name of the subject, the groups from the organization fields of the certificate.",
+  "key": [
+   "common name = user",
+   "organization = groups"
+  ],
+  "quote": "If a client certificate is presented and verified, the common name of the subject is used as the user name for the request. Client certificates can also indicate a user's group memberships using the certificate's organization fields.",
+  "src": "source:kubernetes/docs__reference__access-authn-authz__authentication.txt",
+  "p": 1,
+  "covers": [
+   "3.3"
+  ]
+ },
+ {
+  "id": "kcsa-authn-cert-not-revocable",
+  "deck": "fundamentals",
+  "q": "An employee's client certificate for the cluster was stolen. Why is that hard to fix, and what reduces the risk beforehand?",
+  "a": "Client certificates cannot be individually revoked, so an attacker can use the certificate until it expires. Short lifetimes mitigate the risk.",
+  "key": [
+   "no individual revocation",
+   "valid until expiry",
+   "short lifetimes"
+  ],
+  "quote": "Client certificates cannot be individually revoked. Once compromised, a certificate can be used by an attacker until it expires. To mitigate this risk, it is recommended to configure short lifetimes for user authentication credentials created using client certificates.",
+  "src": "source:kubernetes/docs__concepts__security__hardening-guide__authentication-mechanisms.txt",
+  "p": 1,
+  "covers": [
+   "3.3"
+  ]
+ },
+ {
+  "id": "kcsa-authn-anonymous-identity",
+  "deck": "fundamentals",
+  "q": "The API server has token authentication and anonymous access enabled. What happens to a request with an invalid bearer token, and what to one without any token?",
+  "a": "The request with the invalid token receives a 401 Unauthorized error. The request without a token is treated as an anonymous request.",
+  "key": [
+   "invalid token: 401",
+   "no token: anonymous request"
+  ],
+  "quote": "When enabled, requests that are not rejected by other configured authentication methods are treated as anonymous requests, and given a username of system:anonymous and a group of system:unauthenticated. For example, on a server with token authentication configured, and anonymous access enabled, a request providing an invalid bearer token would receive a 401 Unauthorized error. A request providing no bearer token would be treated as an anonymous request.",
+  "src": "source:kubernetes/docs__reference__access-authn-authz__authentication.txt",
+  "p": 1,
+  "covers": [
+   "3.3"
+  ]
+ },
+ {
+  "id": "kcsa-authn-oidc-recommended",
+  "deck": "fundamentals",
+  "q": "Many people access the API of a production cluster directly. Which kind of authentication source is recommended, and which internal mechanisms do not suit this?",
+  "a": "External sources such as OIDC are recommended. Client certificates and service account tokens are not suitable for this use case.",
+  "key": [
+   "external, e.g. OIDC",
+   "not client certificates",
+   "not service account tokens"
+  ],
+  "quote": "For production clusters with multiple users directly accessing the Kubernetes API, it is recommended to use external authentication sources such as OIDC. The internal authentication mechanisms, such as client certificates and service account tokens, described below, are not suitable for this use case.",
+  "src": "source:kubernetes/docs__concepts__security__hardening-guide__authentication-mechanisms.txt",
+  "p": 1,
+  "covers": [
+   "3.3"
+  ]
+ },
+ {
+  "id": "kcsa-authn-static-token-file",
+  "deck": "fundamentals",
+  "q": "Why is a static token file not recommended for production? Name two reasons.",
+  "a": "The credentials are stored in clear text on control plane node disks, and changing any credential requires a restart of the API server process.",
+  "key": [
+   "clear text on disk",
+   "change needs API server restart"
+  ],
+  "quote": "Although Kubernetes allows you to load credentials from a static token file located on the control plane node disks, this approach is not recommended for production servers due to several reasons: - Credentials are stored in clear text on control plane node disks, which can be a security risk. - Changing any credential requires a restart of the API server process to take effect, which can impact availability.",
+  "src": "source:kubernetes/docs__concepts__security__hardening-guide__authentication-mechanisms.txt",
+  "p": 2,
+  "covers": [
+   "3.3"
+  ]
+ },
+ {
+  "id": "kcsa-authn-401-or-403",
+  "deck": "fundamentals",
+  "q": "How can you tell from the HTTP status code whether a request to the API failed at authentication or at authorization?",
+  "a": "401 means that the request could not be authenticated. 403 means that the request was denied by all authorization modules.",
+  "key": [
+   "401: authentication",
+   "403: authorization"
+  ],
+  "quote": "If the request cannot be authenticated, it is rejected with HTTP status code 401. […] If all of the modules deny the request, then the request is denied (HTTP status code 403).",
+  "src": "source:kubernetes/docs__concepts__security__controlling-access.txt",
+  "p": 2,
+  "covers": [
+   "3.3"
+  ]
+ },
+ {
+  "id": "kcsa-authn-several-modules",
+  "deck": "fundamentals",
+  "q": "Several authenticator modules are enabled. What happens once one of them authenticates the request, and can you rely on their order?",
+  "a": "The first module that succeeds ends the evaluation. The API server does not guarantee the order in which authenticators run.",
+  "key": [
+   "first success short-circuits",
+   "order not guaranteed"
+  ],
+  "quote": "When multiple authenticator modules are enabled, the first module to successfully authenticate the request short-circuits evaluation. The API server does not guarantee the order authenticators run in.",
+  "src": "source:kubernetes/docs__reference__access-authn-authz__authentication.txt",
+  "p": 3,
+  "covers": [
+   "3.3"
+  ]
+ },
+ {
+  "id": "kcsa-authn-tokenreview",
+  "deck": "fundamentals",
+  "q": "Your own service validates service account tokens. Why does the Kubernetes project recommend the TokenReview API over OIDC validation?",
+  "a": "If the Pod with the token is deleted, a TokenReview fails immediately. With OIDC validation, clients continue to treat the token as valid until it expires.",
+  "key": [
+   "TokenReview: fails once the object is gone",
+   "OIDC: valid until expiry"
+  ],
+  "quote": "The Kubernetes project recommends that you use the TokenReview API, because this method invalidates tokens that are bound to API objects such as Secrets, ServiceAccounts, Pods or Nodes when those objects are deleted. For example, if you delete the Pod that contains a projected ServiceAccount token, the cluster invalidates that token immediately and a TokenReview immediately fails. If you use OIDC validation instead, your clients continue to treat the token as valid until the token reaches its expiration timestamp.",
+  "src": "source:kubernetes/docs__concepts__security__service-accounts.txt",
+  "p": 2,
+  "covers": [
+   "3.3"
+  ]
+ },
+ {
+  "id": "kcsa-authn-bound-token-expiry",
+  "deck": "fundamentals",
+  "q": "You no longer trust the token that a Pod obtained through TokenRequest. How do you get rid of it?",
+  "a": "Delete the Pod, which expires its bound service account tokens. There is no specific mechanism to invalidate a token issued via TokenRequest.",
+  "key": [
+   "delete the Pod",
+   "no specific invalidation mechanism"
+  ],
+  "quote": "There is no specific mechanism to invalidate a token issued via TokenRequest. If you no longer trust a bound service account token for a Pod, you can delete that Pod. Deleting a Pod expires its bound service account tokens.",
+  "src": "source:kubernetes/docs__reference__access-authn-authz__service-accounts-admin.txt",
+  "p": 2,
+  "covers": [
+   "3.3"
+  ]
+ },
+ {
+  "id": "kcsa-secret-default-storage",
+  "deck": "fundamentals",
+  "q": "How are Secrets stored in etcd by default?",
+  "a": "Unencrypted.",
+  "key": [
+   "unencrypted by default"
+  ],
+  "quote": "Kubernetes Secrets are, by default, stored unencrypted in the API server's underlying data store (etcd).",
+  "src": "source:kubernetes/docs__concepts__configuration__secret.txt",
+  "p": 1,
+  "covers": [
+   "3.4"
+  ]
+ },
+ {
+  "id": "kcsa-secret-base64",
+  "deck": "fundamentals",
+  "q": "A colleague checks a Secret manifest into the source repository and says the values are protected because they are base64 encoded. What do you reply?",
+  "a": "Base64 is not encryption and adds no confidentiality over plain text. The secret is available to everyone who can read the manifest.",
+  "key": [
+   "base64 is not encryption",
+   "readable by all with the manifest"
+  ],
+  "quote": "If you configure a Secret through a manifest, with the secret data encoded as base64, sharing this file or checking it in to a source repository means the secret is available to everyone who can read the manifest. Base64 encoding is not an encryption method, it provides no additional confidentiality over plain text.",
+  "src": "source:kubernetes/docs__concepts__security__secrets-good-practices.txt",
+  "p": 1,
+  "covers": [
+   "3.4"
+  ]
+ },
+ {
+  "id": "kcsa-secret-first-steps",
+  "deck": "fundamentals",
+  "q": "Which four steps should you take at least to use Secrets safely?",
+  "a": "Enable encryption at rest, use RBAC rules with least-privilege access, restrict Secret access to specific containers, and consider external Secret store providers.",
+  "key": [
+   "encryption at rest",
+   "least-privilege RBAC",
+   "specific containers only",
+   "consider external stores"
+  ],
+  "quote": "In order to safely use Secrets, take at least the following steps: 1. Enable Encryption at Rest for Secrets. 1. Enable or configure RBAC rules with least-privilege access to Secrets. 1. Restrict Secret access to specific containers. 1. Consider using external Secret store providers.",
+  "src": "source:kubernetes/docs__concepts__configuration__secret.txt",
+  "p": 1,
+  "covers": [
+   "3.4"
+  ]
+ },
+ {
+  "id": "kcsa-secret-list-permission",
+  "deck": "fundamentals",
+  "q": "A component should see only the names of Secrets, so you grant it list but not get. Is that safe?",
+  "a": "No. Granting list access implicitly lets the subject fetch the contents of the Secrets.",
+  "key": [
+   "list also reveals contents"
+  ],
+  "quote": "Granting list access to Secrets implicitly lets the subject fetch the contents of the Secrets.",
+  "src": "source:kubernetes/docs__concepts__security__secrets-good-practices.txt",
+  "p": 1,
+  "covers": [
+   "3.4"
+  ]
+ },
+ {
+  "id": "kcsa-secret-identity-first",
+  "deck": "fundamentals",
+  "q": "The API server runs with --encryption-provider-config, and the file lists the identity provider first. Is encryption at rest enabled?",
+  "a": "No. If identity is the first provider, at-rest encryption is not enabled, because identity provides no confidentiality protection.",
+  "key": [
+   "identity first = no encryption"
+  ],
+  "quote": "If you are running the kube-apiserver with the --encryption-provider-config command line argument, and the file that it references specifies the identity provider as the first encryption provider in the list, then you do not have at-rest encryption enabled (the default identity provider does not provide any confidentiality protection.)",
+  "src": "source:kubernetes/docs__tasks__administer-cluster__encrypt-data.txt",
+  "p": 2,
+  "covers": [
+   "3.4"
+  ]
+ },
+ {
+  "id": "kcsa-secret-local-key-vs-kms",
+  "deck": "fundamentals",
+  "q": "Secrets are encrypted at rest with a locally managed key. Against which compromise does this protect, and against which not?",
+  "a": "It protects against an etcd compromise, but not against a compromise of the host, because the keys are stored on the host in the configuration file.",
+  "key": [
+   "protects: etcd compromise",
+   "not: host compromise"
+  ],
+  "quote": "Encrypting secret data with a locally managed key protects against an etcd compromise, but it fails to protect against a host compromise. Since the encryption keys are stored on the host in the EncryptionConfiguration YAML file, a skilled attacker can access that file and extract the encryption keys.",
+  "src": "source:kubernetes/docs__tasks__administer-cluster__encrypt-data.txt",
+  "p": 2,
+  "covers": [
+   "3.4"
+  ]
+ },
+ {
+  "id": "kcsa-secret-kms-benefit",
+  "deck": "fundamentals",
+  "q": "Secrets are encrypted through a KMS provider. What would an attacker have to compromise to read the plaintext values without authorization?",
+  "a": "Both etcd and the third-party KMS provider, because the key encryption key is not stored in Kubernetes.",
+  "key": [
+   "etcd and KMS provider",
+   "key outside Kubernetes"
+  ],
+  "quote": "Using envelope encryption creates dependence on the key encryption key, which is not stored in Kubernetes. In the KMS case, an attacker who intends to get unauthorised access to the plaintext values would need to compromise etcd and the third-party KMS provider.",
+  "src": "source:kubernetes/docs__tasks__administer-cluster__encrypt-data.txt",
+  "p": 2,
+  "covers": [
+   "3.4"
+  ]
+ },
+ {
+  "id": "kcsa-secret-single-container",
+  "deck": "fundamentals",
+  "q": "A Pod has three containers, and only one needs a certain Secret. How should you configure the Pod?",
+  "a": "Define the volume mount or environment variable so that the other containers do not have access to that Secret.",
+  "key": [
+   "mount only where needed"
+  ],
+  "quote": "If you are defining multiple containers in a Pod, and only one of those containers needs access to a Secret, define the volume mount or environment variable configuration so that the other containers do not have access to that Secret.",
+  "src": "source:kubernetes/docs__concepts__security__secrets-good-practices.txt",
+  "p": 2,
+  "covers": [
+   "3.4"
+  ]
+ },
+ {
+  "id": "kcsa-secret-tmpfs",
+  "deck": "fundamentals",
+  "q": "How does the kubelet avoid leaving mounted Secret data on the node's durable storage, and what happens when the Pod is deleted?",
+  "a": "It stores the copy in a tmpfs. Once the Pod that depends on the Secret is deleted, the kubelet deletes its local copy.",
+  "key": [
+   "tmpfs",
+   "deleted with the Pod"
+  ],
+  "quote": "For mounting Secrets into Pods, the kubelet stores a copy of the data into a tmpfs so that the confidential data is not written to durable storage. Once the Pod that depends on the Secret is deleted, the kubelet deletes its local copy of the confidential data from the Secret.",
+  "src": "source:kubernetes/docs__concepts__configuration__secret.txt",
+  "p": 2,
+  "covers": [
+   "3.4"
+  ]
+ },
+ {
+  "id": "kcsa-secret-immutable",
+  "deck": "fundamentals",
+  "q": "A Secret was marked as immutable, and now its value must change. What can you do?",
+  "a": "You can only delete and recreate the Secret. Marking it as immutable cannot be reverted, and its data cannot be changed.",
+  "key": [
+   "delete and recreate",
+   "not reversible"
+  ],
+  "quote": "Once a Secret or ConfigMap is marked as immutable, it is not possible to revert this change nor to mutate the contents of the data field. You can only delete and recreate the Secret.",
+  "src": "source:kubernetes/docs__concepts__configuration__secret.txt",
+  "p": 3,
+  "covers": [
+   "3.4"
+  ]
+ },
+ {
+  "id": "kcsa-isolation-authorization-first",
+  "deck": "fundamentals",
+  "q": "Why is authorization called the most important type of isolation for the control plane?",
+  "a": "If teams or their workloads can access or modify each other's API resources, they can change or disable all other types of policies and so negate their protection.",
+  "key": [
+   "otherwise all other policies can be disabled"
+  ],
+  "quote": "The most important type of isolation for the control plane is authorization. If teams or their workloads can access or modify each others' API resources, they can change or disable all other types of policies thereby negating any protection those policies may offer.",
+  "src": "source:kubernetes/docs__concepts__security__multi-tenancy.txt",
+  "p": 1,
+  "covers": [
+   "3.5"
+  ]
+ },
+ {
+  "id": "kcsa-isolation-namespace-per-workload",
+  "deck": "fundamentals",
+  "q": "Why is it common practice to give every workload its own namespace, even if the same tenant operates several workloads?",
+  "a": "Each workload then has its own identity and can be configured with an appropriate security policy.",
+  "key": [
+   "own identity",
+   "fitting security policy"
+  ],
+  "quote": "In fact, a common practice is to isolate every workload in its own namespace, even if multiple workloads are operated by the same tenant. This ensures that each workload has its own identity and can be configured with an appropriate security policy.",
+  "src": "source:kubernetes/docs__concepts__security__multi-tenancy.txt",
+  "p": 1,
+  "covers": [
+   "3.5"
+  ]
+ },
+ {
+  "id": "kcsa-isolation-inside-namespace",
+  "deck": "fundamentals",
+  "q": "Two applications with different levels of trust share one namespace, separated only by careful permissions. How strong is that boundary, and what should you use instead?",
+  "a": "Boundaries within a namespace should be considered weak. Use namespaces to separate resources that require different levels of trust or tenancy.",
+  "key": [
+   "weak inside a namespace",
+   "separate by namespaces"
+  ],
+  "quote": "For these reasons, namespaces should be used to separate resources requiring different levels of trust or tenancy. It is still considered best practice to follow least privilege principles and assign the minimum set of permissions, but boundaries within a namespace should be considered weak.",
+  "src": "source:kubernetes/docs__concepts__security__rbac-good-practices.txt",
+  "p": 1,
+  "covers": [
+   "3.5"
+  ]
+ },
+ {
+  "id": "kcsa-isolation-tenant-network-default",
+  "deck": "fundamentals",
+  "q": "You need strict network isolation between tenants. Which two policies should you start with?",
+  "a": "A default policy that denies communication between Pods, and a rule that allows all Pods to query the DNS server for name resolution.",
+  "key": [
+   "default deny between Pods",
+   "allow DNS"
+  ],
+  "quote": "In a multi-tenant environment where strict network isolation between tenants is required, starting with a default policy that denies communication between pods is recommended with another rule that allows all pods to query the DNS server for name resolution.",
+  "src": "source:kubernetes/docs__concepts__security__multi-tenancy.txt",
+  "p": 1,
+  "covers": [
+   "3.5"
+  ]
+ },
+ {
+  "id": "kcsa-isolation-storage-reclaim",
+  "deck": "fundamentals",
+  "q": "Several tenants share one StorageClass. Which reclaim policy should you set, and why?",
+  "a": "Delete, to ensure that a PersistentVolume cannot be reused across different namespaces.",
+  "key": [
+   "Delete",
+   "no reuse across namespaces"
+  ],
+  "quote": "If a StorageClass is shared, you should set a reclaim policy of Delete to ensure that a PersistentVolume cannot be reused across different namespaces.",
+  "src": "source:kubernetes/docs__concepts__security__multi-tenancy.txt",
+  "p": 2,
+  "covers": [
+   "3.5"
+  ]
+ },
+ {
+  "id": "kcsa-isolation-node-label-prefix",
+  "deck": "fundamentals",
+  "q": "You use node labels to isolate workloads on certain nodes. Why must the kubelet not be able to modify these labels?",
+  "a": "Otherwise a compromised node could set the labels on itself, so that the scheduler places workloads onto the compromised node.",
+  "key": [
+   "compromised node labels itself",
+   "attracts workloads"
+  ],
+  "quote": "If you use labels for node isolation, choose label keys that the kubelet cannot modify. This prevents a compromised node from setting those labels on itself so that the scheduler schedules workloads onto the compromised node.",
+  "src": "source:kubernetes/docs__concepts__scheduling-eviction__assign-pod-node.txt",
+  "p": 2,
+  "covers": [
+   "3.5"
+  ]
+ },
+ {
+  "id": "kcsa-isolation-dedicated-nodes-taints",
+  "deck": "fundamentals",
+  "q": "Certain nodes are to run only the Pods of one tenant. How can you set this up with taints, and what can a mutating webhook take over?",
+  "a": "Taint the nodes so that only Pods with the corresponding toleration can run on them. A mutating webhook could automatically add tolerations and node affinities to Pods in the tenant's namespaces.",
+  "key": [
+   "taint plus toleration",
+   "webhook adds tolerations and affinities"
+  ],
+  "quote": "For example, nodes for each tenant can be configured with taints so that only pods with the corresponding toleration can run on them. A mutating webhook could then be used to automatically add tolerations and node affinities to pods deployed into tenant namespaces so that they run on a specific set of nodes designated for that tenant.",
+  "src": "source:kubernetes/docs__concepts__security__multi-tenancy.txt",
+  "p": 2,
+  "covers": [
+   "3.5"
+  ]
+ },
+ {
+  "id": "kcsa-isolation-dns-lookup",
+  "deck": "fundamentals",
+  "q": "Can a Pod look up services in other namespaces through the cluster DNS by default, and can you change that?",
+  "a": "Yes, by default the DNS service allows lookups across all namespaces. You can restrict this by configuring security rules for the DNS service.",
+  "key": [
+   "allowed by default",
+   "restrict via DNS service rules"
+  ],
+  "quote": "By default, the Kubernetes DNS service allows lookups across all namespaces in the cluster. […] You can restrict cross-namespace DNS lookups by configuring security rules for the DNS service.",
+  "src": "source:kubernetes/docs__concepts__security__multi-tenancy.txt",
+  "p": 3,
+  "covers": [
+   "3.5"
+  ]
+ },
+ {
+  "id": "kcsa-isolation-kernel-features",
+  "deck": "fundamentals",
+  "q": "Match the Linux kernel features seccomp, AppArmor, and SELinux to what they do.",
+  "a": "seccomp filters which system calls a process can make. AppArmor restricts the access privileges of individual programs. SELinux assigns security labels to objects for more manageable policy enforcement.",
+  "key": [
+   "seccomp: system calls",
+   "AppArmor: program privileges",
+   "SELinux: labels"
+  ],
+  "quote": "Secure computing mode (seccomp): Filter which system calls a process can make - AppArmor: Restrict the access privileges of individual programs - Security Enhanced Linux (SELinux): Assign security labels to objects for more manageable security policy enforcement",
+  "src": "source:kubernetes/docs__concepts__security__linux-kernel-security-constraints.txt",
+  "p": 2,
+  "covers": [
+   "3.5"
+  ]
+ },
+ {
+  "id": "kcsa-audit-purpose",
+  "deck": "fundamentals",
+  "q": "What does Kubernetes auditing provide, and whose activities does it cover?",
+  "a": "A security-relevant, chronological set of records of the actions in a cluster. It covers users, applications that use the Kubernetes API, and the control plane itself.",
+  "key": [
+   "chronological records",
+   "users",
+   "applications using the API",
+   "control plane"
+  ],
+  "quote": "Kubernetes auditing provides a security-relevant, chronological set of records documenting the sequence of actions in a cluster. The cluster audits the activities generated by users, by applications that use the Kubernetes API, and by the control plane itself.",
+  "src": "source:kubernetes/docs__tasks__debug__debug-cluster__audit.txt",
+  "p": 1,
+  "covers": [
+   "3.6"
+  ]
+ },
+ {
+  "id": "kcsa-audit-levels",
+  "deck": "fundamentals",
+  "q": "Which four audit levels exist, and how do they differ?",
+  "a": "None logs nothing. Metadata logs request metadata but no bodies. Request adds the request body. RequestResponse logs metadata, request body, and response body.",
+  "key": [
+   "None",
+   "Metadata: no bodies",
+   "Request: plus request body",
+   "RequestResponse: both bodies"
+  ],
+  "quote": "None - don't log events that match this rule. - Metadata - log events with metadata (requesting user, timestamp, resource, verb, etc.) but not request or response body. - Request - log events with request metadata and body but not response body. This does not apply for non-resource requests. - RequestResponse - log events with request metadata, request body and response body.",
+  "src": "source:kubernetes/docs__tasks__debug__debug-cluster__audit.txt",
+  "p": 1,
+  "covers": [
+   "3.6"
+  ]
+ },
+ {
+  "id": "kcsa-audit-first-match",
+  "deck": "fundamentals",
+  "q": "An event matches two rules in the audit policy. Which one sets its audit level?",
+  "a": "The first matching rule. The event is compared against the list of rules in order.",
+  "key": [
+   "rules in order",
+   "first match"
+  ],
+  "quote": "When an event is processed, it's compared against the list of rules in order. The first matching rule sets the audit level of the event.",
+  "src": "source:kubernetes/docs__tasks__debug__debug-cluster__audit.txt",
+  "p": 1,
+  "covers": [
+   "3.6"
+  ]
+ },
+ {
+  "id": "kcsa-audit-not-enabled",
+  "deck": "fundamentals",
+  "q": "The API server was started without --audit-policy-file. What ends up in the audit log?",
+  "a": "Nothing. If the flag is omitted, no events are logged.",
+  "key": [
+   "no events logged"
+  ],
+  "quote": "You can pass a file with the policy to kube-apiserver using the --audit-policy-file flag. If the flag is omitted, no events are logged.",
+  "src": "source:kubernetes/docs__tasks__debug__debug-cluster__audit.txt",
+  "p": 1,
+  "covers": [
+   "3.6"
+  ]
+ },
+ {
+  "id": "kcsa-audit-backends",
+  "deck": "fundamentals",
+  "q": "Which two audit backends does the kube-apiserver provide out of the box, and where does each send the events?",
+  "a": "The log backend writes events into the filesystem. The webhook backend sends events to an external HTTP API.",
+  "key": [
+   "log: filesystem",
+   "webhook: external HTTP API"
+  ],
+  "quote": "Out of the box, the kube-apiserver provides two backends: - Log backend, which writes events into the filesystem - Webhook backend, which sends events to an external HTTP API",
+  "src": "source:kubernetes/docs__tasks__debug__debug-cluster__audit.txt",
+  "p": 2,
+  "covers": [
+   "3.6"
+  ]
+ },
+ {
+  "id": "kcsa-audit-stages",
+  "deck": "fundamentals",
+  "q": "At which stage is an audit event generated as soon as the audit handler receives the request, and which stage shows that the response is finished?",
+  "a": "RequestReceived is generated on receipt, before the request is delegated down the handler chain. ResponseComplete means that the response body is completed and no more bytes will be sent.",
+  "key": [
+   "RequestReceived",
+   "ResponseComplete"
+  ],
+  "quote": "RequestReceived - The stage for events generated as soon as the audit handler receives the request, and before it is delegated down the handler chain. […] ResponseComplete - The response body has been completed and no more bytes will be sent.",
+  "src": "source:kubernetes/docs__tasks__debug__debug-cluster__audit.txt",
+  "p": 2,
+  "covers": [
+   "3.6"
+  ]
+ },
+ {
+  "id": "kcsa-audit-blocking-strict",
+  "deck": "fundamentals",
+  "q": "With which audit backend mode does a whole API request fail if audit logging fails at the RequestReceived stage?",
+  "a": "blocking-strict.",
+  "key": [
+   "blocking-strict"
+  ],
+  "quote": "blocking-strict - Same as blocking, but when there is a failure during audit logging at the RequestReceived stage, the whole request to the kube-apiserver fails.",
+  "src": "source:kubernetes/docs__tasks__debug__debug-cluster__audit.txt",
+  "p": 3,
+  "covers": [
+   "3.6"
+  ]
+ },
+ {
+  "id": "kcsa-audit-protect-archive",
+  "deck": "fundamentals",
+  "q": "Where should the audit file be kept?",
+  "a": "It should be archived on a secure server.",
+  "key": [
+   "archive on a secure server"
+  ],
+  "quote": "It is recommended to enable audit logging and archive the audit file on a secure server.",
+  "src": "source:kubernetes/docs__tasks__administer-cluster__securing-a-cluster.txt",
+  "p": 2,
+  "covers": [
+   "3.6"
+  ]
+ },
+ {
+  "id": "kcsa-netpol-default-open",
+  "deck": "fundamentals",
+  "q": "A namespace has no NetworkPolicy. Which traffic to and from its Pods is allowed?",
+  "a": "All ingress and egress traffic.",
+  "key": [
+   "all traffic allowed"
+  ],
+  "quote": "By default, if no policies exist in a namespace, then all ingress and egress traffic is allowed to and from pods in that namespace.",
+  "src": "source:kubernetes/docs__concepts__services-networking__network-policies.txt",
+  "p": 1,
+  "covers": [
+   "3.7"
+  ]
+ },
+ {
+  "id": "kcsa-netpol-needs-plugin",
+  "deck": "fundamentals",
+  "q": "You created a NetworkPolicy, but traffic still flows as before. What is a likely cause in the network plugin?",
+  "a": "The networking solution does not support NetworkPolicy. Without a controller that implements it, the resource has no effect.",
+  "key": [
+   "plugin must support NetworkPolicy",
+   "otherwise no effect"
+  ],
+  "quote": "To use network policies, you must be using a networking solution which supports NetworkPolicy. Creating a NetworkPolicy resource without a controller that implements it will have no effect.",
+  "src": "source:kubernetes/docs__concepts__services-networking__network-policies.txt",
+  "p": 1,
+  "covers": [
+   "3.7"
+  ]
+ },
+ {
+  "id": "kcsa-netpol-both-sides",
+  "deck": "fundamentals",
+  "q": "Pod A wants to connect to Pod B. Which policies must allow the connection?",
+  "a": "Both the egress policy on source Pod A and the ingress policy on destination Pod B. If either side does not allow it, the connection will not happen.",
+  "key": [
+   "egress at source",
+   "ingress at destination"
+  ],
+  "quote": "For a connection from a source pod to a destination pod to be allowed, both the egress policy on the source pod and the ingress policy on the destination pod need to allow the connection. If either side does not allow the connection, it will not happen.",
+  "src": "source:kubernetes/docs__concepts__services-networking__network-policies.txt",
+  "p": 1,
+  "covers": [
+   "3.7"
+  ]
+ },
+ {
+  "id": "kcsa-netpol-additive",
+  "deck": "fundamentals",
+  "q": "Two NetworkPolicies apply to the same Pod for ingress and allow different sources. What is allowed in the end, and does the order matter?",
+  "a": "The union of what both policies allow. The policies are additive, and the order of evaluation does not affect the result.",
+  "key": [
+   "union",
+   "additive",
+   "order irrelevant"
+  ],
+  "quote": "Network policies do not conflict; they are additive. If any policy or policies apply to a given pod for a given direction, the connections allowed in that direction from that pod is the union of what the applicable policies allow. Thus, order of evaluation does not affect the policy result.",
+  "src": "source:kubernetes/docs__concepts__services-networking__network-policies.txt",
+  "p": 1,
+  "covers": [
+   "3.7"
+  ]
+ },
+ {
+  "id": "kcsa-netpol-egress-deny-dns",
+  "deck": "fundamentals",
+  "q": "After you introduce a default deny-all egress policy, applications can no longer resolve names. Why, and what do you add?",
+  "a": "The policy also blocks DNS traffic. Add a separate NetworkPolicy that allows egress to the cluster's DNS service.",
+  "key": [
+   "DNS is blocked too",
+   "allow egress to DNS service"
+  ],
+  "quote": "A default deny-all egress policy also blocks DNS traffic. If your workloads need DNS resolution, you must add a separate NetworkPolicy that allows egress to your cluster's DNS service.",
+  "src": "source:kubernetes/docs__concepts__services-networking__network-policies.txt",
+  "p": 1,
+  "covers": [
+   "3.7"
+  ]
+ },
+ {
+  "id": "kcsa-netpol-empty-selector",
+  "deck": "fundamentals",
+  "q": "Which Pods does a NetworkPolicy with an empty podSelector select?",
+  "a": "All Pods in the namespace.",
+  "key": [
+   "all Pods in the namespace"
+  ],
+  "quote": "Each NetworkPolicy includes a podSelector which selects the grouping of pods to which the policy applies. […] An empty podSelector selects all pods in the namespace.",
+  "src": "source:kubernetes/docs__concepts__services-networking__network-policies.txt",
+  "p": 2,
+  "covers": [
+   "3.7"
+  ]
+ },
+ {
+  "id": "kcsa-netpol-selector-and",
+  "deck": "fundamentals",
+  "q": "A single from entry contains both a namespaceSelector and a podSelector. Which Pods are meant?",
+  "a": "Particular Pods within particular namespaces.",
+  "key": [
+   "particular Pods in particular namespaces"
+  ],
+  "quote": "namespaceSelector and podSelector: A single to/from entry that specifies both namespaceSelector and podSelector selects particular Pods within particular namespaces.",
+  "src": "source:kubernetes/docs__concepts__services-networking__network-policies.txt",
+  "p": 2,
+  "covers": [
+   "3.7"
+  ]
+ },
+ {
+  "id": "kcsa-netpol-no-explicit-deny",
+  "deck": "fundamentals",
+  "q": "Can you write a NetworkPolicy rule that explicitly denies traffic from one source?",
+  "a": "No, explicit deny does not exist in the NetworkPolicy API. The model is deny by default, with only the ability to add allow rules.",
+  "key": [
+   "no explicit deny",
+   "only allow rules"
+  ],
+  "quote": "As of Kubernetes 1.38, the following functionality does not exist in the NetworkPolicy API, but you might be able to implement workarounds using Operating System components (such as SELinux, OpenVSwitch, IPTables, and so on) or Layer 7 technologies (Ingress controllers, Service Mesh implementations) or admission controllers. […] The ability to explicitly deny policies (currently the model for NetworkPolicies are deny by default, with only the ability to add allow rules).",
+  "src": "source:kubernetes/docs__concepts__services-networking__network-policies.txt",
+  "p": 2,
+  "covers": [
+   "3.7"
+  ]
+ },
+ {
+  "id": "kcsa-netpol-icmp",
+  "deck": "fundamentals",
+  "q": "A deny-all NetworkPolicy is in place. Is ping (ICMP) guaranteed to be blocked as well?",
+  "a": "No. Only TCP, UDP, and SCTP connections are guaranteed to be denied. For other protocols such as ARP or ICMP the behaviour is undefined.",
+  "key": [
+   "guaranteed: TCP, UDP, SCTP",
+   "ICMP undefined"
+  ],
+  "quote": "When a deny all network policy is defined, it is only guaranteed to deny TCP, UDP and SCTP connections. For other protocols, such as ARP or ICMP, the behaviour is undefined.",
+  "src": "source:kubernetes/docs__concepts__services-networking__network-policies.txt",
+  "p": 3,
+  "covers": [
+   "3.7"
+  ]
+ },
+ {
+  "id": "kcsa-netpol-namespace-by-name",
+  "deck": "fundamentals",
+  "q": "NetworkPolicy has no field for the name of a namespace. How can you still target one specific namespace?",
+  "a": "Use the label kubernetes.io/metadata.name, which the control plane sets on all namespaces and whose value is the namespace name.",
+  "key": [
+   "kubernetes.io/metadata.name label"
+  ],
+  "quote": "The Kubernetes control plane sets an immutable label kubernetes.io/metadata.name on all namespaces, the value of the label is the namespace name. While NetworkPolicy cannot target a namespace by its name with some object field, you can use the standardized label to target a specific namespace.",
+  "src": "source:kubernetes/docs__concepts__services-networking__network-policies.txt",
+  "p": 2,
+  "covers": [
+   "3.7"
+  ]
+ },
+ {
+  "id": "kcsa-netpol-node-traffic",
+  "deck": "fundamentals",
+  "q": "You want to shield a Pod against traffic from the node it runs on. Can NetworkPolicy do this?",
+  "a": "No. With the NetworkPolicy API, Pods currently cannot block access from their resident node, nor can they block localhost access.",
+  "key": [
+   "not possible",
+   "localhost neither"
+  ],
+  "quote": "As of Kubernetes 1.38, the following functionality does not exist in the NetworkPolicy API, but you might be able to implement workarounds using Operating System components (such as SELinux, OpenVSwitch, IPTables, and so on) or Layer 7 technologies (Ingress controllers, Service Mesh implementations) or admission controllers. […] The ability to prevent loopback or incoming host traffic (Pods cannot currently block localhost access, nor do they have the ability to block access from their resident node).",
+  "src": "source:kubernetes/docs__concepts__services-networking__network-policies.txt",
+  "p": 3,
+  "covers": [
+   "3.7"
+  ]
+ }
+]

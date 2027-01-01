@@ -1,0 +1,1349 @@
+[
+ {
+  "id": "az9-cloud-definition",
+  "deck": "concepts",
+  "q": "In cloud computing, what does a provider deliver, and how does it reach the customer?",
+  "a": "Computing services, delivered over the internet.",
+  "key": [
+   "computing services",
+   "over the internet"
+  ],
+  "quote": "Cloud computing is the delivery of computing services over the internet.",
+  "src": "source:ms-learn/wwl-azure__describe-cloud-compute__3-what-cloud-compute.txt",
+  "p": 1,
+  "covers": [
+   "1.1"
+  ]
+ },
+ {
+  "id": "az9-cloud-common-services",
+  "deck": "concepts",
+  "q": "Which common kinds of IT infrastructure count as computing services that a cloud delivers? Name four.",
+  "a": "Virtual machines, storage, databases and networking.",
+  "key": [
+   "virtual machines",
+   "storage",
+   "databases",
+   "networking"
+  ],
+  "quote": "Cloud computing is the delivery of computing services over the internet. Computing services include common IT infrastructure such as virtual machines, storage, databases, and networking.",
+  "src": "source:ms-learn/wwl-azure__describe-cloud-compute__3-what-cloud-compute.txt",
+  "p": 2,
+  "covers": [
+   "1.1"
+  ]
+ },
+ {
+  "id": "az9-cloud-beyond-traditional-it",
+  "deck": "concepts",
+  "q": "Cloud services go beyond traditional IT offerings. Name three areas they add.",
+  "a": "Internet of Things (IoT), machine learning (ML) and artificial intelligence (AI).",
+  "key": [
+   "IoT",
+   "machine learning",
+   "AI"
+  ],
+  "quote": "Cloud services also expand the traditional IT offerings to include things like Internet of Things (IoT), machine learning (ML), and artificial intelligence (AI).",
+  "src": "source:ms-learn/wwl-azure__describe-cloud-compute__3-what-cloud-compute.txt",
+  "p": 3,
+  "covers": [
+   "1.1"
+  ]
+ },
+ {
+  "id": "az9-cloud-rapid-expansion",
+  "deck": "concepts",
+  "q": "Your company must grow its IT infrastructure very quickly. Why is this easier in the cloud than with a traditional datacenter?",
+  "a": "The cloud delivers its services over the internet, so it isn't constrained by physical infrastructure in the same way. You can expand rapidly without waiting for a new datacenter to be built.",
+  "key": [
+   "services come over the internet",
+   "not tied to physical infrastructure the same way",
+   "no waiting for a new datacenter"
+  ],
+  "quote": "Because cloud computing uses the internet to deliver these services, it doesn’t have to be constrained by physical infrastructure the same way that a traditional datacenter is. That means if you need to increase your IT infrastructure rapidly, you don’t have to wait to build a new datacenter—you can use the cloud to rapidly expand your IT footprint.",
+  "src": "source:ms-learn/wwl-azure__describe-cloud-compute__3-what-cloud-compute.txt",
+  "p": 1,
+  "covers": [
+   "1.1"
+  ]
+ },
+ {
+  "id": "az9-cloud-seasonal-launch",
+  "deck": "concepts",
+  "q": "A shop expects a rush during a seasonal launch. What can it do in the cloud instead of buying extra servers months ahead?",
+  "a": "Deploy additional compute capacity for the launch period and scale down afterward.",
+  "key": [
+   "add compute for the launch period",
+   "scale down afterward"
+  ],
+  "quote": "Suppose a retail team expects high traffic during a seasonal launch. Instead of buying and configuring extra physical servers months in advance, they can deploy additional compute capacity in the cloud for the launch period and scale down afterward.",
+  "src": "source:ms-learn/wwl-azure__describe-cloud-compute__3-what-cloud-compute.txt",
+  "p": 2,
+  "covers": [
+   "1.1"
+  ]
+ },
+ {
+  "id": "az9-cloud-global-reach",
+  "deck": "concepts",
+  "q": "What does the global reach of cloud platforms let a team do without building several physical datacenters?",
+  "a": "Place services closer to users and design for regional resilience.",
+  "key": [
+   "services closer to users",
+   "regional resilience"
+  ],
+  "quote": "Cloud platforms also offer global reach, so teams can place services closer to users and design for regional resilience without building multiple physical datacenters.",
+  "src": "source:ms-learn/wwl-azure__describe-cloud-compute__3-what-cloud-compute.txt",
+  "p": 3,
+  "covers": [
+   "1.1"
+  ]
+ },
+ {
+  "id": "az9-shared-provider-duties",
+  "deck": "concepts",
+  "q": "Under the shared responsibility model, who looks after physical security, power, cooling and network connectivity?",
+  "a": "The cloud provider.",
+  "key": [
+   "cloud provider"
+  ],
+  "quote": "With the shared responsibility model, these responsibilities get shared between the cloud provider and the consumer. Physical security, power, cooling, and network connectivity are the responsibility of the cloud provider.",
+  "src": "source:ms-learn/wwl-azure__describe-cloud-compute__4-describe-shared-responsibility-model.txt",
+  "p": 1,
+  "covers": [
+   "1.2"
+  ]
+ },
+ {
+  "id": "az9-shared-sql-managed-vs-vm",
+  "deck": "concepts",
+  "q": "Compare a cloud SQL database with an SQL database you install yourself on a virtual machine: who maintains the database in each case?",
+  "a": "Cloud SQL database: the cloud provider maintains the actual database. Self-installed on a VM: you are responsible for database patches and updates. In both cases you remain responsible for the data.",
+  "key": [
+   "cloud SQL database: provider maintains it",
+   "on your VM: you patch and update",
+   "data is yours in both cases"
+  ],
+  "quote": "If you’re using a cloud SQL database, the cloud provider would be responsible for maintaining the actual database. However, you’re still responsible for the data that gets ingested into the database. If you deployed a virtual machine and installed an SQL database on it, you’d be responsible for database patches and updates, as well as maintaining the data and information stored in the database.",
+  "src": "source:ms-learn/wwl-azure__describe-cloud-compute__4-describe-shared-responsibility-model.txt",
+  "p": 1,
+  "covers": [
+   "1.2"
+  ]
+ },
+ {
+  "id": "az9-shared-most-on-customer",
+  "deck": "concepts",
+  "q": "Which cloud service type leaves the most responsibility with the customer, and which leaves most of it with the provider?",
+  "a": "IaaS places the most responsibility on the consumer; SaaS places most of it with the cloud provider.",
+  "key": [
+   "IaaS: most on the consumer",
+   "SaaS: most with the provider"
+  ],
+  "quote": "IaaS places the most responsibility on the consumer, with the cloud provider being responsible for the basics of physical security, power, and connectivity. On the other end of the spectrum, SaaS places most of the responsibility with the cloud provider.",
+  "src": "source:ms-learn/wwl-azure__describe-cloud-compute__4-describe-shared-responsibility-model.txt",
+  "p": 1,
+  "covers": [
+   "1.2"
+  ]
+ },
+ {
+  "id": "az9-shared-always-yours",
+  "deck": "concepts",
+  "q": "Which three things always remain the customer's responsibility when using a cloud provider?",
+  "a": "The information and data stored in the cloud, the devices allowed to connect to it, and the accounts and identities of the people, services and devices in the environment.",
+  "key": [
+   "data",
+   "connecting devices",
+   "accounts and identities"
+  ],
+  "quote": "When using a cloud provider, you’ll always be responsible for:\n- The information and data stored in the cloud\n- Devices that are allowed to connect to your cloud (cell phones, computers, and so on)\n- The accounts and identities of the people, services, and devices within your environment",
+  "src": "source:ms-learn/wwl-azure__describe-cloud-compute__4-describe-shared-responsibility-model.txt",
+  "p": 1,
+  "covers": [
+   "1.2"
+  ]
+ },
+ {
+  "id": "az9-shared-always-provider",
+  "deck": "concepts",
+  "q": "Three physical things are always the cloud provider's responsibility. Which ones?",
+  "a": "The physical datacenter, the physical network and the physical hosts.",
+  "key": [
+   "physical datacenter",
+   "physical network",
+   "physical hosts"
+  ],
+  "quote": "The cloud provider is always responsible for:\n- The physical datacenter\n- The physical network\n- The physical hosts",
+  "src": "source:ms-learn/wwl-azure__describe-cloud-compute__4-describe-shared-responsibility-model.txt",
+  "p": 1,
+  "covers": [
+   "1.2"
+  ]
+ },
+ {
+  "id": "az9-shared-depends-on-service",
+  "deck": "concepts",
+  "q": "For which areas does the responsible party change with the service model you choose? Name four.",
+  "a": "Operating systems, network controls, applications, and identity and access.",
+  "key": [
+   "operating systems",
+   "network controls",
+   "applications",
+   "identity and access"
+  ],
+  "quote": "Your service model will determine responsibility for things like:\n- Operating systems\n- Network controls\n- Applications\n- Identity and access",
+  "src": "source:ms-learn/wwl-azure__describe-cloud-compute__4-describe-shared-responsibility-model.txt",
+  "p": 2,
+  "covers": [
+   "1.2"
+  ]
+ },
+ {
+  "id": "az9-shared-identity-shared-why",
+  "deck": "concepts",
+  "q": "You always manage your accounts and decide who can access your resources. Why can identity and access still be shown as shared in PaaS and SaaS?",
+  "a": "Because, depending on the service model, the provider might operate the underlying identity platform.",
+  "key": [
+   "provider might run the identity platform",
+   "you still manage accounts and access"
+  ],
+  "quote": "You always manage your accounts and decide who can access your resources. Depending on the cloud service model, the provider might operate the underlying identity platform. This distinction is why the diagram shows identity and access as shared in PaaS and SaaS.",
+  "src": "source:ms-learn/wwl-azure__describe-cloud-compute__4-describe-shared-responsibility-model.txt",
+  "p": 3,
+  "covers": [
+   "1.2"
+  ]
+ },
+ {
+  "id": "az9-private-cloud-definition",
+  "deck": "concepts",
+  "q": "What makes a cloud environment a private cloud?",
+  "a": "It is used by a single entity; its resources stay dedicated to one organization.",
+  "key": [
+   "single entity",
+   "dedicated resources"
+  ],
+  "quote": "A private cloud is a cloud environment used by a single entity. It evolved naturally from the traditional datacenter model, delivering IT services over the internet while keeping resources dedicated to one organization.",
+  "src": "source:ms-learn/wwl-azure__describe-cloud-compute__5-define-cloud-models.txt",
+  "p": 1,
+  "covers": [
+   "1.3"
+  ]
+ },
+ {
+  "id": "az9-private-cloud-location",
+  "deck": "concepts",
+  "q": "Must a private cloud run in the company's own building? Explain the hosting options.",
+  "a": "No. It may be hosted from your on-site datacenter or in a dedicated datacenter offsite, potentially even by a third party.",
+  "key": [
+   "on-site datacenter",
+   "or dedicated offsite datacenter",
+   "third party possible"
+  ],
+  "quote": "A private cloud may be hosted from your on-site datacenter, or in a dedicated datacenter offsite, potentially even by a third party.",
+  "src": "source:ms-learn/wwl-azure__describe-cloud-compute__5-define-cloud-models.txt",
+  "p": 3,
+  "covers": [
+   "1.3"
+  ]
+ },
+ {
+  "id": "az9-public-cloud-operator",
+  "deck": "concepts",
+  "q": "Who builds, controls and maintains a public cloud?",
+  "a": "A third-party cloud provider.",
+  "key": [
+   "third-party cloud provider"
+  ],
+  "quote": "A public cloud is built, controlled, and maintained by a third-party cloud provider.",
+  "src": "source:ms-learn/wwl-azure__describe-cloud-compute__5-define-cloud-models.txt",
+  "p": 1,
+  "covers": [
+   "1.3"
+  ]
+ },
+ {
+  "id": "az9-public-vs-private-key-difference",
+  "deck": "concepts",
+  "q": "What is a key difference between a public and a private cloud?",
+  "a": "General public availability: anyone who wants to buy services can use a public cloud.",
+  "key": [
+   "general public availability"
+  ],
+  "quote": "With a public cloud, anyone that wants to purchase cloud services can access and use resources. The general public availability is a key difference between public and private clouds.",
+  "src": "source:ms-learn/wwl-azure__describe-cloud-compute__5-define-cloud-models.txt",
+  "p": 1,
+  "covers": [
+   "1.3"
+  ]
+ },
+ {
+  "id": "az9-hybrid-cloud-definition",
+  "deck": "concepts",
+  "q": "When do you speak of a hybrid cloud?",
+  "a": "When a computing environment uses both public and private clouds in an inter-connected environment.",
+  "key": [
+   "public plus private",
+   "inter-connected"
+  ],
+  "quote": "A hybrid cloud is a computing environment that uses both public and private clouds in an inter-connected environment.",
+  "src": "source:ms-learn/wwl-azure__describe-cloud-compute__5-define-cloud-models.txt",
+  "p": 1,
+  "covers": [
+   "1.3"
+  ]
+ },
+ {
+  "id": "az9-multicloud-definition",
+  "deck": "concepts",
+  "q": "How does a multicloud environment differ from using one public cloud, and what extra work does it bring?",
+  "a": "You deal with two or more public cloud providers and manage resources and security in both environments.",
+  "key": [
+   "two or more public providers",
+   "manage resources and security in both"
+  ],
+  "quote": "Regardless, in a multicloud environment you deal with two (or more) public cloud providers and manage resources and security in both environments.",
+  "src": "source:ms-learn/wwl-azure__describe-cloud-compute__5-define-cloud-models.txt",
+  "p": 2,
+  "covers": [
+   "1.3"
+  ]
+ },
+ {
+  "id": "az9-private-cloud-tradeoff",
+  "deck": "concepts",
+  "q": "An IT team wants much greater control and considers a private cloud. What does it trade for that control?",
+  "a": "Greater cost and fewer of the benefits of a public cloud deployment.",
+  "key": [
+   "greater cost",
+   "fewer public cloud benefits"
+  ],
+  "quote": "Private cloud provides much greater control for your IT team. However, it also comes with greater cost and fewer of the benefits of a public cloud deployment.",
+  "src": "source:ms-learn/wwl-azure__describe-cloud-compute__5-define-cloud-models.txt",
+  "p": 2,
+  "covers": [
+   "1.4"
+  ]
+ },
+ {
+  "id": "az9-hybrid-temporary-surge",
+  "deck": "concepts",
+  "q": "A company runs a private cloud and has a short-lived demand peak. How can a hybrid cloud help?",
+  "a": "The private cloud can surge for the increased, temporary demand by deploying public cloud resources.",
+  "key": [
+   "private cloud surges",
+   "public cloud resources cover the peak"
+  ],
+  "quote": "A hybrid cloud environment can be used to allow a private cloud to surge for increased, temporary demand by deploying public cloud resources.",
+  "src": "source:ms-learn/wwl-azure__describe-cloud-compute__5-define-cloud-models.txt",
+  "p": 2,
+  "covers": [
+   "1.4"
+  ]
+ },
+ {
+  "id": "az9-model-no-capex-scale",
+  "deck": "concepts",
+  "q": "Which cloud model lets you scale up without capital expenditures, and what control do you give up there?",
+  "a": "The public cloud. You don't have complete control over resources and security.",
+  "key": [
+   "public cloud",
+   "no complete control over resources and security"
+  ],
+  "quote": "| Public cloud | Private cloud | Hybrid cloud |\n| No capital expenditures to scale up | You have complete control over resources and security | Provides the most flexibility | […] | You don't have complete control over resources and security | You are responsible for hardware maintenance and updates |  |",
+  "src": "source:ms-learn/wwl-azure__describe-cloud-compute__5-define-cloud-models.txt",
+  "p": 2,
+  "covers": [
+   "1.4"
+  ]
+ },
+ {
+  "id": "az9-model-data-not-collocated",
+  "deck": "concepts",
+  "q": "A firm insists that its data isn't collocated with other tenants' data and wants complete control over resources and security. Which cloud model offers this, and what must be purchased for it?",
+  "a": "The private cloud. Hardware must be purchased for startup and maintenance.",
+  "key": [
+   "private cloud",
+   "hardware must be purchased"
+  ],
+  "quote": "| Public cloud | Private cloud | Hybrid cloud |\n| No capital expenditures to scale up | You have complete control over resources and security | Provides the most flexibility |\n| Applications can be quickly provisioned and deprovisioned | Data isn't collocated with other tenants' data | You determine where to run your applications |\n| You pay only for what you use | Hardware must be purchased for startup and maintenance | You control security, compliance, or legal requirements |",
+  "src": "source:ms-learn/wwl-azure__describe-cloud-compute__5-define-cloud-models.txt",
+  "p": 2,
+  "covers": [
+   "1.4"
+  ]
+ },
+ {
+  "id": "az9-vmware-to-azure",
+  "deck": "concepts",
+  "q": "You run VMware in a private cloud and want to move toward a public or hybrid cloud. Which service lets you run those workloads in Azure?",
+  "a": "Azure VMware Solution.",
+  "key": [
+   "Azure VMware Solution"
+  ],
+  "quote": "What if you're already established with VMware in a private cloud environment but want to migrate to a public or hybrid cloud? Azure VMware Solution lets you run your VMware workloads in Azure with seamless integration and scalability.",
+  "src": "source:ms-learn/wwl-azure__describe-cloud-compute__5-define-cloud-models.txt",
+  "p": 3,
+  "covers": [
+   "1.4"
+  ]
+ },
+ {
+  "id": "az9-capex-vs-opex",
+  "deck": "concepts",
+  "q": "Explain the difference between CapEx and OpEx.",
+  "a": "CapEx is up-front spending on physical infrastructure such as servers, network hardware and datacenter space. OpEx is ongoing spending on services over time.",
+  "key": [
+   "CapEx: up front, physical infrastructure",
+   "OpEx: ongoing, services"
+  ],
+  "quote": "CapEx refers to up-front spending on physical infrastructure like servers, network hardware, and datacenter space. OpEx refers to ongoing spending on services over time.",
+  "src": "source:ms-learn/wwl-azure__describe-cloud-compute__6-describe-consumption-based-model.txt",
+  "p": 1,
+  "covers": [
+   "1.5"
+  ]
+ },
+ {
+  "id": "az9-cloud-is-opex-why",
+  "deck": "concepts",
+  "q": "Is cloud computing classified as a capital or an operational expense, and why?",
+  "a": "As an operational expense, because you pay for cloud services as you consume them.",
+  "key": [
+   "operational expense",
+   "pay as you consume"
+  ],
+  "quote": "Because you pay for cloud services as you consume them, cloud computing is classified as an operational expense.",
+  "src": "source:ms-learn/wwl-azure__describe-cloud-compute__6-describe-consumption-based-model.txt",
+  "p": 2,
+  "covers": [
+   "1.5"
+  ]
+ },
+ {
+  "id": "az9-consumption-principle",
+  "deck": "concepts",
+  "q": "What do you pay for in a consumption-based model, and what do you do with resources when you're finished?",
+  "a": "You pay for the IT resources you use and nothing more, and you release them when you're done.",
+  "key": [
+   "only what you use",
+   "release when done"
+  ],
+  "quote": "Cloud computing operates on a consumption-based model. You pay for the IT resources you use, and nothing more. Instead of buying and maintaining your own datacenter infrastructure, you rent compute power and storage and release those resources when you're done.",
+  "src": "source:ms-learn/wwl-azure__describe-cloud-compute__6-describe-consumption-based-model.txt",
+  "p": 1,
+  "covers": [
+   "1.5"
+  ]
+ },
+ {
+  "id": "az9-traditional-capacity-misjudged",
+  "deck": "concepts",
+  "q": "With a traditional datacenter you estimate needs in advance. What happens if the estimate is too high, and what if it is too low?",
+  "a": "Too high: you overspend on infrastructure that sits idle. Too low: your applications suffer degraded performance.",
+  "key": [
+   "too high: idle infrastructure",
+   "too low: degraded performance"
+  ],
+  "quote": "With a traditional datacenter, you estimate future resource needs in advance. Overestimate, and you overspend on infrastructure that sits idle. Underestimate, and your applications suffer degraded performance.",
+  "src": "source:ms-learn/wwl-azure__describe-cloud-compute__6-describe-consumption-based-model.txt",
+  "p": 2,
+  "covers": [
+   "1.5"
+  ]
+ },
+ {
+  "id": "az9-consumption-benefits",
+  "deck": "concepts",
+  "q": "List benefits of the consumption-based model.",
+  "a": "No upfront costs for hardware or datacenter infrastructure, no need to buy and manage capacity that may go underutilized, and the ability to add or release resources as demand rises or falls.",
+  "key": [
+   "no upfront costs",
+   "no underutilized capacity",
+   "add and release resources"
+  ],
+  "quote": "The consumption-based model offers several key benefits:\n- No upfront costs for hardware or datacenter infrastructure.\n- No need to purchase and manage capacity that may go underutilized.\n- The ability to add resources when demand increases.\n- The ability to release resources when demand decreases.",
+  "src": "source:ms-learn/wwl-azure__describe-cloud-compute__6-describe-consumption-based-model.txt",
+  "p": 2,
+  "covers": [
+   "1.5"
+  ]
+ },
+ {
+  "id": "az9-capex-equipment-sets-limits",
+  "deck": "concepts",
+  "q": "Without the cloud, what sets the limits of a business's IT capabilities, and what does it cost to go beyond them?",
+  "a": "The equipment it has acquired sets the limits. Expanding means acquiring new IT capital or modifying what you have, which takes time and money.",
+  "key": [
+   "own equipment sets the limits",
+   "expanding takes time and money"
+  ],
+  "quote": "Capital expenditures are the costs of physically acquiring and caring for your IT capital. Without the cloud, this equipment sets the limits of what your business’s IT capabilities can do. If you want to expand your capabilities or even just reorganize the system, you’re going to have to acquire new IT capital or modify what you have, which will take time and money.",
+  "src": "source:ms-learn/wwl-azure__describe-basics-azure-business__3-understand-cloud-economics.txt",
+  "p": 3,
+  "covers": [
+   "1.5"
+  ]
+ },
+ {
+  "id": "az9-payg-billing-cycle",
+  "deck": "concepts",
+  "q": "With pay-as-you-go, what happens to your bill if you use less compute in this billing cycle than in the last?",
+  "a": "You pay less, because you pay for the resources you use during a billing cycle.",
+  "key": [
+   "pay for use per billing cycle",
+   "less use, lower bill"
+  ],
+  "quote": "Pay-as-you-go has been a consistent theme throughout, and that's the cloud payment model where you pay for the resources that you use during a billing cycle. If you use more compute this cycle, you pay more. If you use less in the current cycle, you pay less.",
+  "src": "source:ms-learn/wwl-azure__describe-cost-management-azure__2-describe-factors-affect-costs-azure.txt",
+  "p": 1,
+  "covers": [
+   "1.6"
+  ]
+ },
+ {
+  "id": "az9-pricing-steady-but-flexible",
+  "deck": "concepts",
+  "q": "Your compute usage is steady, but you want flexibility across compute services. Which pricing option fits?",
+  "a": "Azure savings plan for compute.",
+  "key": [
+   "savings plan for compute"
+  ],
+  "quote": "Choose Azure savings plan for compute when usage is steady but you need more flexibility across compute services.",
+  "src": "source:ms-learn/wwl-azure__describe-cost-management-azure__7a-describe-cost-optimization-options.txt",
+  "p": 1,
+  "covers": [
+   "1.6"
+  ]
+ },
+ {
+  "id": "az9-pricing-lowest-cost-first",
+  "deck": "concepts",
+  "q": "Lowest cost is your top priority and your workload can cope with interruptions. Which Azure pricing option fits?",
+  "a": "Spot pricing.",
+  "key": [
+   "Spot pricing"
+  ],
+  "quote": "Choose Spot pricing for fault-tolerant or interruptible workloads where lowest cost is the top priority.",
+  "src": "source:ms-learn/wwl-azure__describe-cost-management-azure__7a-describe-cost-optimization-options.txt",
+  "p": 1,
+  "covers": [
+   "1.6"
+  ]
+ },
+ {
+  "id": "az9-pricing-reservation-services",
+  "deck": "concepts",
+  "q": "Reservations aren't only for virtual machines. Name other services they can apply to.",
+  "a": "Databases and storage.",
+  "key": [
+   "databases",
+   "storage"
+  ],
+  "quote": "With Reservations, you can commit to specific resources for one- or three-year terms to reduce cost. Reservations can apply to services such as virtual machines, databases, and storage.",
+  "src": "source:ms-learn/wwl-azure__describe-cost-management-azure__2-describe-factors-affect-costs-azure.txt",
+  "p": 2,
+  "covers": [
+   "1.6"
+  ]
+ },
+ {
+  "id": "az9-pricing-ondemand-to-commitment",
+  "deck": "concepts",
+  "q": "A workload you pay for on demand becomes more stable over time. What can improve its long-term cost efficiency?",
+  "a": "Shifting from on-demand usage to a commitment model.",
+  "key": [
+   "switch to a commitment model"
+  ],
+  "quote": "Likewise, if a workload becomes more stable over time, shifting from on-demand usage to a commitment model can improve long-term cost efficiency.",
+  "src": "source:ms-learn/wwl-azure__describe-cost-management-azure__7a-describe-cost-optimization-options.txt",
+  "p": 3,
+  "covers": [
+   "1.6"
+  ]
+ },
+ {
+  "id": "az9-pricing-match-examples",
+  "deck": "concepts",
+  "q": "Match each workload to a pricing option: a production SQL workload running 24/7, and batch rendering that can restart.",
+  "a": "The 24/7 SQL workload might align with Reservations; restartable batch rendering is a common candidate for Spot pricing.",
+  "key": [
+   "24/7 SQL: Reservations",
+   "restartable batch: Spot"
+  ],
+  "quote": "For example, a production SQL workload that runs 24/7 might align with Reservations, while a mixed web/API workload that shifts among compute services might fit an Azure savings plan for compute. Batch rendering or test jobs that can restart are common Spot pricing candidates.",
+  "src": "source:ms-learn/wwl-azure__describe-cost-management-azure__7a-describe-cost-optimization-options.txt",
+  "p": 3,
+  "covers": [
+   "1.6"
+  ]
+ },
+ {
+  "id": "az9-pricing-review-why",
+  "deck": "concepts",
+  "q": "Why should you review your pricing option regularly? Give an example.",
+  "a": "Because usage patterns change. An interruptible workload might become business-critical later and need to move from Spot to a more predictable pricing model.",
+  "key": [
+   "usage patterns change",
+   "Spot workload may become critical"
+  ],
+  "quote": "Review these choices regularly as usage patterns change. A workload that starts as interruptible might become business-critical later and need to move from Spot to a more predictable pricing model.",
+  "src": "source:ms-learn/wwl-azure__describe-cost-management-azure__7a-describe-cost-optimization-options.txt",
+  "p": 3,
+  "covers": [
+   "1.6"
+  ]
+ },
+ {
+  "id": "az9-serverless-functions-type",
+  "deck": "concepts",
+  "q": "Azure Functions is called serverless. What don't you have to maintain when you use it?",
+  "a": "Virtual machines or containers.",
+  "key": [
+   "no VMs",
+   "no containers to maintain"
+  ],
+  "quote": "Azure Functions is an event-driven, serverless compute option that doesn’t require maintaining virtual machines or containers.",
+  "src": "source:ms-learn/wwl-azure__describe-azure-compute-networking-services__6-functions.txt",
+  "p": 1,
+  "covers": [
+   "1.7"
+  ]
+ },
+ {
+  "id": "az9-serverless-no-idle-resources",
+  "deck": "concepts",
+  "q": "An app is idle most of the day. How does Azure Functions differ here from running the app on VMs or containers?",
+  "a": "VMs or containers have to be running for the app to work. With Azure Functions an event wakes the function, so resources needn't stay provisioned when there are no events.",
+  "key": [
+   "VMs/containers must be running",
+   "an event wakes the function",
+   "nothing kept provisioned without events"
+  ],
+  "quote": "If you build an app using VMs or containers, those resources have to be “running” in order for your app to function. With Azure Functions, an event wakes the function, alleviating the need to keep resources provisioned when there are no events.",
+  "src": "source:ms-learn/wwl-azure__describe-azure-compute-networking-services__6-functions.txt",
+  "p": 2,
+  "covers": [
+   "1.7"
+  ]
+ },
+ {
+  "id": "az9-serverless-charging",
+  "deck": "concepts",
+  "q": "What does Azure charge you for when your code runs in the Azure Functions model?",
+  "a": "Only for the CPU time used while your function runs.",
+  "key": [
+   "CPU time",
+   "only while the function runs"
+  ],
+  "quote": "Azure Functions runs your code when it's triggered and automatically deallocates resources when the function finishes. In this model, Azure charges you only for the CPU time used while your function runs.",
+  "src": "source:ms-learn/wwl-azure__describe-azure-compute-networking-services__6-functions.txt",
+  "p": 1,
+  "covers": [
+   "1.7"
+  ]
+ },
+ {
+  "id": "az9-serverless-variable-demand",
+  "deck": "concepts",
+  "q": "Why may functions be a good choice when demand goes up and down a lot?",
+  "a": "Because they scale automatically based on demand.",
+  "key": [
+   "automatic scaling"
+  ],
+  "quote": "Functions scale automatically based on demand, so they may be a good choice when demand is variable.",
+  "src": "source:ms-learn/wwl-azure__describe-azure-compute-networking-services__6-functions.txt",
+  "p": 2,
+  "covers": [
+   "1.7"
+  ]
+ },
+ {
+  "id": "az9-serverless-not-locked-in",
+  "deck": "concepts",
+  "q": "You built a project on Azure Functions, but your needs change. Are you tied to a serverless environment?",
+  "a": "No. You can deploy the project in an environment that isn't serverless, which lets you manage scaling, run on virtual networks and even completely isolate the functions.",
+  "key": [
+   "can move to a non-serverless environment",
+   "manage scaling",
+   "virtual networks, isolation"
+  ],
+  "quote": "Functions are a key component of serverless computing. They're also a general compute platform for running any type of code. If the needs of your app change, you can deploy the project in an environment that isn't serverless. This flexibility lets you manage scaling, run on virtual networks, and even completely isolate the functions.",
+  "src": "source:ms-learn/wwl-azure__describe-azure-compute-networking-services__6-functions.txt",
+  "p": 3,
+  "covers": [
+   "1.7"
+  ]
+ },
+ {
+  "id": "az9-ha-focus",
+  "deck": "concepts",
+  "q": "What is the aim of high availability?",
+  "a": "Ensuring maximum availability, regardless of disruptions or events that may occur.",
+  "key": [
+   "maximum availability",
+   "despite disruptions"
+  ],
+  "quote": "High availability focuses on ensuring maximum availability, regardless of disruptions or events that may occur.",
+  "src": "source:ms-learn/wwl-azure__describe-benefits-use-cloud-services__2-high-availability-scalability-cloud.txt",
+  "p": 1,
+  "covers": [
+   "1.8"
+  ]
+ },
+ {
+  "id": "az9-ha-sla-guarantees",
+  "deck": "concepts",
+  "q": "Where are Azure's uptime guarantees set out, and are they the same for every service?",
+  "a": "They are part of the service-level agreements (SLAs), and they depend on the service.",
+  "key": [
+   "SLAs",
+   "depend on the service"
+  ],
+  "quote": "Azure is a highly available cloud environment with uptime guarantees depending on the service. These guarantees are part of the service-level agreements (SLAs).",
+  "src": "source:ms-learn/wwl-azure__describe-benefits-use-cloud-services__2-high-availability-scalability-cloud.txt",
+  "p": 1,
+  "covers": [
+   "1.8"
+  ]
+ },
+ {
+  "id": "az9-scalability-meaning",
+  "deck": "concepts",
+  "q": "What does scalability mean?",
+  "a": "The ability to adjust resources to meet demand.",
+  "key": [
+   "adjust resources",
+   "meet demand"
+  ],
+  "quote": "Scalability refers to the ability to adjust resources to meet demand.",
+  "src": "source:ms-learn/wwl-azure__describe-benefits-use-cloud-services__2-high-availability-scalability-cloud.txt",
+  "p": 1,
+  "covers": [
+   "1.8"
+  ]
+ },
+ {
+  "id": "az9-scalability-cost-benefit",
+  "deck": "concepts",
+  "q": "Besides coping with peak traffic, how does scalability save money in the cloud?",
+  "a": "You only pay for what you use, so when demand drops you can reduce your resources and thereby your costs.",
+  "key": [
+   "pay only for use",
+   "fewer resources, lower costs"
+  ],
+  "quote": "The other benefit of scalability is that you aren't overpaying for services. Because the cloud is a consumption-based model, you only pay for what you use. If demand drops off, you can reduce your resources and thereby reduce your costs.",
+  "src": "source:ms-learn/wwl-azure__describe-benefits-use-cloud-services__2-high-availability-scalability-cloud.txt",
+  "p": 2,
+  "covers": [
+   "1.8"
+  ]
+ },
+ {
+  "id": "az9-vertical-vs-horizontal",
+  "deck": "concepts",
+  "q": "What is the difference between vertical and horizontal scaling?",
+  "a": "Vertical scaling increases or decreases the capabilities of resources. Horizontal scaling adds or subtracts the number of resources.",
+  "key": [
+   "vertical: capabilities",
+   "horizontal: number"
+  ],
+  "quote": "Vertical scaling is focused on increasing or decreasing the capabilities of resources. Horizontal scaling is adding or subtracting the number of resources.",
+  "src": "source:ms-learn/wwl-azure__describe-benefits-use-cloud-services__2-high-availability-scalability-cloud.txt",
+  "p": 1,
+  "covers": [
+   "1.8"
+  ]
+ },
+ {
+  "id": "az9-scale-up-more-cpu",
+  "deck": "concepts",
+  "q": "Your app needs more processing power and you give its virtual machine more CPUs. Which kind of scaling is this?",
+  "a": "Vertical scaling; you scale up.",
+  "key": [
+   "vertical scaling",
+   "scale up"
+  ],
+  "quote": "With vertical scaling, if you were developing an app and you needed more processing power, you could vertically scale up to add more CPUs or RAM to the virtual machine.",
+  "src": "source:ms-learn/wwl-azure__describe-benefits-use-cloud-services__2-high-availability-scalability-cloud.txt",
+  "p": 2,
+  "covers": [
+   "1.8"
+  ]
+ },
+ {
+  "id": "az9-scale-in-meaning",
+  "deck": "concepts",
+  "q": "Demand falls sharply and you remove some deployed resources. What is this called in horizontal scaling, and must it be done by hand?",
+  "a": "Scaling in. It can be done either automatically or manually.",
+  "key": [
+   "scale in",
+   "automatic or manual"
+  ],
+  "quote": "With horizontal scaling, if you suddenly experienced a steep jump in demand, your deployed resources could be scaled out (either automatically or manually). […] In the same manner, if there was a significant drop in demand, deployed resources could be scaled in (either automatically or manually).",
+  "src": "source:ms-learn/wwl-azure__describe-benefits-use-cloud-services__2-high-availability-scalability-cloud.txt",
+  "p": 3,
+  "covers": [
+   "1.8"
+  ]
+ },
+ {
+  "id": "az9-elasticity-vs-scalability",
+  "deck": "concepts",
+  "q": "Elasticity means more than growing. Which second step belongs to it?",
+  "a": "Scaling down or in again to the original state, so that only necessary resources are used.",
+  "key": [
+   "scale back down or in",
+   "only necessary resources"
+  ],
+  "quote": "Elasticity, which refers to the ability of a system to scale up or out to meet its workload purpose, and then scale down or in to original state to only use resources necessary",
+  "src": "source:ms-learn/wwl-azure__describe-cloud-business-case-analysis__4-explain-non-financial-operational-benefits.txt",
+  "p": 3,
+  "covers": [
+   "1.8"
+  ]
+ },
+ {
+  "id": "az9-reliability-meaning",
+  "deck": "concepts",
+  "q": "A system breaks, recovers and keeps working. Which cloud benefit does this describe?",
+  "a": "Reliability: the ability of a system to recover from failures and continue to function.",
+  "key": [
+   "reliability",
+   "recover from failures",
+   "continue to function"
+  ],
+  "quote": "Reliability is the ability of a system to recover from failures and continue to function.",
+  "src": "source:ms-learn/wwl-azure__describe-benefits-use-cloud-services__3-reliability-predictability-cloud.txt",
+  "p": 1,
+  "covers": [
+   "1.9"
+  ]
+ },
+ {
+  "id": "az9-reliability-decentralized",
+  "deck": "concepts",
+  "q": "Why does the cloud's decentralized design help if one region suffers a catastrophic event?",
+  "a": "Because resources can be deployed in regions around the world, so other regions are still up and running.",
+  "key": [
+   "resources in regions worldwide",
+   "other regions keep running"
+  ],
+  "quote": "With a decentralized design, the cloud enables you to have resources deployed in regions around the world. With this global scale, even if one region has a catastrophic event other regions are still up and running.",
+  "src": "source:ms-learn/wwl-azure__describe-benefits-use-cloud-services__3-reliability-predictability-cloud.txt",
+  "p": 2,
+  "covers": [
+   "1.9"
+  ]
+ },
+ {
+  "id": "az9-reliability-automatic-shift",
+  "deck": "concepts",
+  "q": "Do you always have to act yourself to move to another region in a failure?",
+  "a": "No. In some cases your cloud environment itself will automatically shift to a different region, with no action needed on your part.",
+  "key": [
+   "in some cases automatic",
+   "no action on your part"
+  ],
+  "quote": "With this global scale, even if one region has a catastrophic event other regions are still up and running. […] In some cases, your cloud environment itself will automatically shift to a different region for you, with no action needed on your part.",
+  "src": "source:ms-learn/wwl-azure__describe-benefits-use-cloud-services__3-reliability-predictability-cloud.txt",
+  "p": 3,
+  "covers": [
+   "1.9"
+  ]
+ },
+ {
+  "id": "az9-predictability-performance",
+  "deck": "concepts",
+  "q": "What does performance predictability try to predict, and which cloud concepts support it?",
+  "a": "The resources needed for a positive customer experience. Autoscaling, load balancing and high availability support it.",
+  "key": [
+   "resources for a positive experience",
+   "autoscaling",
+   "load balancing",
+   "high availability"
+  ],
+  "quote": "Performance predictability focuses on predicting the resources needed to deliver a positive experience for your customers. Autoscaling, load balancing, and high availability are just some of the cloud concepts that support performance predictability.",
+  "src": "source:ms-learn/wwl-azure__describe-benefits-use-cloud-services__3-reliability-predictability-cloud.txt",
+  "p": 2,
+  "covers": [
+   "1.9"
+  ]
+ },
+ {
+  "id": "az9-predictability-load-balancing",
+  "deck": "concepts",
+  "q": "Autoscaling adds resources when more are needed. What does load balancing do when traffic is heavily focused on one area?",
+  "a": "It helps redirect some of the overload to less stressed areas.",
+  "key": [
+   "redirects overload",
+   "to less stressed areas"
+  ],
+  "quote": "If you suddenly need more resources, autoscaling can deploy additional resources to meet the demand, and then scale back when the demand drops. Or if the traffic is heavily focused on one area, load balancing will help redirect some of the overload to less stressed areas.",
+  "src": "source:ms-learn/wwl-azure__describe-benefits-use-cloud-services__3-reliability-predictability-cloud.txt",
+  "p": 2,
+  "covers": [
+   "1.9"
+  ]
+ },
+ {
+  "id": "az9-predictability-cost-means",
+  "deck": "concepts",
+  "q": "Which three activities in the cloud help you predict your spending and plan resource deployments better?",
+  "a": "Tracking resource use in real time, monitoring resources for efficient use, and applying data analytics to find patterns and trends.",
+  "key": [
+   "real-time tracking",
+   "monitoring for efficiency",
+   "data analytics"
+  ],
+  "quote": "Cost predictability is focused on predicting or forecasting the cost of the cloud spend. With the cloud, you can track your resource use in real time, monitor resources to ensure that you’re using them in the most efficient way, and apply data analytics to find patterns and trends that help better plan resource deployments.",
+  "src": "source:ms-learn/wwl-azure__describe-benefits-use-cloud-services__3-reliability-predictability-cloud.txt",
+  "p": 3,
+  "covers": [
+   "1.9"
+  ]
+ },
+ {
+  "id": "az9-governance-templates",
+  "deck": "concepts",
+  "q": "How do templates help with governance in the cloud?",
+  "a": "They help ensure that deployed resources meet your technical standards and regulatory requirements.",
+  "key": [
+   "technical standards",
+   "regulatory requirements"
+  ],
+  "quote": "Tools such as templates help ensure that deployed resources meet your technical standards and regulatory requirements.",
+  "src": "source:ms-learn/wwl-azure__describe-benefits-use-cloud-services__4-security-governance-cloud.txt",
+  "p": 1,
+  "covers": [
+   "1.10"
+  ]
+ },
+ {
+  "id": "az9-governance-auditing",
+  "deck": "concepts",
+  "q": "What does cloud-based auditing do for resources that drift from your baseline?",
+  "a": "It helps flag resources that are out of compliance with the baseline and provides mitigation strategies.",
+  "key": [
+   "flags noncompliant resources",
+   "mitigation strategies"
+  ],
+  "quote": "Cloud-based auditing helps flag resources that are out of compliance with your baseline and provides mitigation strategies.",
+  "src": "source:ms-learn/wwl-azure__describe-benefits-use-cloud-services__4-security-governance-cloud.txt",
+  "p": 2,
+  "covers": [
+   "1.10"
+  ]
+ },
+ {
+  "id": "az9-security-max-control",
+  "deck": "concepts",
+  "q": "You want maximum control of security in the cloud. Which service type suits this, and what do you manage yourself?",
+  "a": "Infrastructure as a service. You manage the operating systems and installed software, including patches and maintenance.",
+  "key": [
+   "IaaS",
+   "operating systems and software",
+   "patches and maintenance"
+  ],
+  "quote": "If you want maximum control of security, infrastructure as a service provides you with physical resources but lets you manage the operating systems and installed software, including patches and maintenance.",
+  "src": "source:ms-learn/wwl-azure__describe-benefits-use-cloud-services__4-security-governance-cloud.txt",
+  "p": 1,
+  "covers": [
+   "1.10"
+  ]
+ },
+ {
+  "id": "az9-security-automatic-patching",
+  "deck": "concepts",
+  "q": "You would rather have patches and maintenance taken care of automatically. Which service types may be the best choice?",
+  "a": "Platform as a service or software as a service.",
+  "key": [
+   "PaaS",
+   "SaaS"
+  ],
+  "quote": "If you want patches and maintenance taken care of automatically, platform as a service or software as a service deployments may be the best cloud strategies for you.",
+  "src": "source:ms-learn/wwl-azure__describe-benefits-use-cloud-services__4-security-governance-cloud.txt",
+  "p": 2,
+  "covers": [
+   "1.10"
+  ]
+ },
+ {
+  "id": "az9-security-ddos",
+  "deck": "concepts",
+  "q": "Name a type of attack that cloud providers are typically well suited to handle.",
+  "a": "Distributed denial of service (DDoS) attacks.",
+  "key": [
+   "DDoS"
+  ],
+  "quote": "Cloud providers are typically well suited to handle things like distributed denial of service (DDoS) attacks, making your network more robust and secure.",
+  "src": "source:ms-learn/wwl-azure__describe-benefits-use-cloud-services__4-security-governance-cloud.txt",
+  "p": 2,
+  "covers": [
+   "1.10"
+  ]
+ },
+ {
+  "id": "az9-governance-eu-data",
+  "deck": "concepts",
+  "q": "A company does business in the EU. How can Azure's global reach help with the rules on customer data?",
+  "a": "It can arrange to have European customers' cloud data stored at a datacenter in Europe, while other customers' data can be stored elsewhere.",
+  "key": [
+   "European data in a European datacenter",
+   "other data elsewhere"
+  ],
+  "quote": "Another benefit of Azure’s global reach is that Azure can be configured to meet regulatory requirements across the globe. Whether you have local, regional, or national regulatory requirements, Azure can likely be configured to meet those requirements. For example, if you do business in the European Union (EU), then you can arrange to have European customers’ cloud data stored at a datacenter in Europe. Your other customers’ data can be stored elsewhere, compliant with other regulations as needed.",
+  "src": "source:ms-learn/wwl-azure__describe-business-benefits-azure__5-operate-effectively-across-globe.txt",
+  "p": 2,
+  "covers": [
+   "1.10"
+  ]
+ },
+ {
+  "id": "az9-manage-of-vs-in",
+  "deck": "concepts",
+  "q": "Manageability has two sides: management of the cloud and management in the cloud. What is the difference?",
+  "a": "Management of the cloud is about managing your cloud resources, for example scaling them automatically based on need. Management in the cloud is about how you're able to manage them, for example through a web portal or a command line interface.",
+  "key": [
+   "of the cloud: managing resources, e.g. automatic scaling",
+   "in the cloud: the ways to manage, e.g. web portal"
+  ],
+  "quote": "Management of the cloud speaks to managing your cloud resources. In the cloud, you can:\n- Automatically scale resource deployment based on need. […] Management in the cloud speaks to how you're able to manage your cloud environment and resources. You can manage these:\n- Through a web portal.\n- Using a command line interface.",
+  "src": "source:ms-learn/wwl-azure__describe-benefits-use-cloud-services__5-manageability-cloud.txt",
+  "p": 2,
+  "covers": [
+   "1.11"
+  ]
+ },
+ {
+  "id": "az9-manage-in-ways",
+  "deck": "concepts",
+  "q": "Through which four ways can you manage your cloud environment and resources?",
+  "a": "A web portal, a command line interface, APIs and PowerShell.",
+  "key": [
+   "web portal",
+   "command line",
+   "APIs",
+   "PowerShell"
+  ],
+  "quote": "Management in the cloud speaks to how you're able to manage your cloud environment and resources. You can manage these:\n- Through a web portal.\n- Using a command line interface.\n- Using APIs.\n- Using PowerShell.",
+  "src": "source:ms-learn/wwl-azure__describe-benefits-use-cloud-services__5-manageability-cloud.txt",
+  "p": 1,
+  "covers": [
+   "1.11"
+  ]
+ },
+ {
+  "id": "az9-manage-template-advantage",
+  "deck": "concepts",
+  "q": "What does deploying resources from a preconfigured template save you?",
+  "a": "Manual configuration.",
+  "key": [
+   "no manual configuration"
+  ],
+  "quote": "In the cloud, you can: […] Deploy resources based on a preconfigured template, removing the need for manual configuration.",
+  "src": "source:ms-learn/wwl-azure__describe-benefits-use-cloud-services__5-manageability-cloud.txt",
+  "p": 2,
+  "covers": [
+   "1.11"
+  ]
+ },
+ {
+  "id": "az9-manage-of-abilities",
+  "deck": "concepts",
+  "q": "Which three things can happen automatically when you manage cloud resources?",
+  "a": "Scaling resource deployment based on need, replacing failing resources, and receiving alerts based on configured metrics.",
+  "key": [
+   "scale on need",
+   "replace failing resources",
+   "metric-based alerts"
+  ],
+  "quote": "In the cloud, you can:\n- Automatically scale resource deployment based on need.\n- Deploy resources based on a preconfigured template, removing the need for manual configuration.\n- Monitor the health of resources and automatically replace failing resources.\n- Receive automatic alerts based on configured metrics, so you're aware of performance in real time.",
+  "src": "source:ms-learn/wwl-azure__describe-benefits-use-cloud-services__5-manageability-cloud.txt",
+  "p": 2,
+  "covers": [
+   "1.11"
+  ]
+ },
+ {
+  "id": "az9-iaas-flexibility",
+  "deck": "concepts",
+  "q": "Which category of cloud services is the most flexible and gives you the most control over your resources?",
+  "a": "Infrastructure as a service (IaaS).",
+  "key": [
+   "IaaS"
+  ],
+  "quote": "Infrastructure as a service (IaaS) is the most flexible category of cloud services. It provides the maximum amount of control for your cloud resources.",
+  "src": "source:ms-learn/wwl-azure__describe-cloud-service-types__2-describe-infrastructure-service.txt",
+  "p": 1,
+  "covers": [
+   "1.12"
+  ]
+ },
+ {
+  "id": "az9-iaas-provider-part",
+  "deck": "concepts",
+  "q": "In an IaaS model, what is the cloud provider responsible for maintaining?",
+  "a": "The hardware, network connectivity to the internet, and physical security.",
+  "key": [
+   "hardware",
+   "internet connectivity",
+   "physical security"
+  ],
+  "quote": "In an IaaS model, the cloud provider is responsible for maintaining the hardware, network connectivity to the internet, and physical security.",
+  "src": "source:ms-learn/wwl-azure__describe-cloud-service-types__2-describe-infrastructure-service.txt",
+  "p": 1,
+  "covers": [
+   "1.12"
+  ]
+ },
+ {
+  "id": "az9-iaas-customer-part",
+  "deck": "concepts",
+  "q": "You rent infrastructure as a service. Name configuration work that stays with you.",
+  "a": "Operating system installation, configuration and maintenance; network configuration; and database and storage configuration.",
+  "key": [
+   "operating system",
+   "network configuration",
+   "database and storage configuration"
+  ],
+  "quote": "In an IaaS model, the cloud provider is responsible for maintaining the hardware, network connectivity to the internet, and physical security. You're responsible for everything else, including:\n- Operating system installation, configuration, and maintenance\n- Network configuration\n- Database and storage configuration",
+  "src": "source:ms-learn/wwl-azure__describe-cloud-service-types__2-describe-infrastructure-service.txt",
+  "p": 1,
+  "covers": [
+   "1.12"
+  ]
+ },
+ {
+  "id": "az9-iaas-price-of-flexibility",
+  "deck": "concepts",
+  "q": "IaaS gives maximum flexibility. What is the downside for your team?",
+  "a": "It also brings the largest operational responsibility: you manage most of the workload stack, including operating systems, patching and configuration.",
+  "key": [
+   "largest operational responsibility",
+   "you manage most of the stack"
+  ],
+  "quote": "In IaaS, the cloud provider is responsible for the physical infrastructure and internet connectivity. You manage most of the workload stack, including operating systems, patching, configuration, and many security controls. This model gives you maximum flexibility and the largest operational responsibility.",
+  "src": "source:ms-learn/wwl-azure__describe-cloud-service-types__2-describe-infrastructure-service.txt",
+  "p": 2,
+  "covers": [
+   "1.12"
+  ]
+ },
+ {
+  "id": "az9-paas-middle-ground",
+  "deck": "concepts",
+  "q": "PaaS is described as a middle ground. Between which two things?",
+  "a": "Between renting space in a datacenter (IaaS) and paying for a complete and deployed solution (SaaS).",
+  "key": [
+   "renting datacenter space (IaaS)",
+   "complete solution (SaaS)"
+  ],
+  "quote": "Platform as a service (PaaS) is a middle ground between renting space in a datacenter (infrastructure as a service) and paying for a complete and deployed solution (software as a service).",
+  "src": "source:ms-learn/wwl-azure__describe-cloud-service-types__3-describe-platform-service.txt",
+  "p": 1,
+  "covers": [
+   "1.13"
+  ]
+ },
+ {
+  "id": "az9-paas-provider-extra",
+  "deck": "concepts",
+  "q": "In PaaS the provider maintains the physical infrastructure, physical security and internet connection. What else does it maintain?",
+  "a": "The operating systems, middleware, development tools and analytics services that make up a cloud solution.",
+  "key": [
+   "operating systems",
+   "middleware",
+   "development tools",
+   "analytics services"
+  ],
+  "quote": "In a PaaS environment, the cloud provider maintains the physical infrastructure, physical security, and connection to the internet. They also maintain the operating systems, middleware, development tools, and analytics services that make up a cloud solution.",
+  "src": "source:ms-learn/wwl-azure__describe-cloud-service-types__3-describe-platform-service.txt",
+  "p": 1,
+  "covers": [
+   "1.13"
+  ]
+ },
+ {
+  "id": "az9-paas-no-patching",
+  "deck": "concepts",
+  "q": "Which chore around operating systems and databases disappears in a PaaS scenario?",
+  "a": "Worrying about their licensing or patching.",
+  "key": [
+   "licensing",
+   "patching"
+  ],
+  "quote": "In a PaaS scenario, you don't have to worry about the licensing or patching for operating systems and databases.",
+  "src": "source:ms-learn/wwl-azure__describe-cloud-service-types__3-describe-platform-service.txt",
+  "p": 2,
+  "covers": [
+   "1.13"
+  ]
+ },
+ {
+  "id": "az9-paas-your-focus",
+  "deck": "concepts",
+  "q": "Your team moves an application to PaaS. What does it still concentrate on itself?",
+  "a": "Its application code, data and access controls.",
+  "key": [
+   "application code",
+   "data",
+   "access controls"
+  ],
+  "quote": "In PaaS, the cloud provider manages the physical infrastructure and platform components such as operating systems, middleware, and managed runtimes. You focus on your application code, data, and access controls.",
+  "src": "source:ms-learn/wwl-azure__describe-cloud-service-types__3-describe-platform-service.txt",
+  "p": 2,
+  "covers": [
+   "1.13"
+  ]
+ },
+ {
+  "id": "az9-saas-what-you-rent",
+  "deck": "concepts",
+  "q": "What are you essentially renting or using with software as a service?",
+  "a": "A fully developed application.",
+  "key": [
+   "fully developed application"
+  ],
+  "quote": "With SaaS, you're essentially renting or using a fully developed application.",
+  "src": "source:ms-learn/wwl-azure__describe-cloud-service-types__4-describe-software-service.txt",
+  "p": 2,
+  "covers": [
+   "1.14"
+  ]
+ },
+ {
+  "id": "az9-saas-flexibility-tradeoff",
+  "deck": "concepts",
+  "q": "SaaS may be the least flexible model. What does it offer in return?",
+  "a": "It is the easiest to get up and running and requires the least technical knowledge or expertise to fully employ.",
+  "key": [
+   "easiest to get running",
+   "least technical knowledge"
+  ],
+  "quote": "While the SaaS model may be the least flexible, it's also the easiest to get up and running. It requires the least amount of technical knowledge or expertise to fully employ.",
+  "src": "source:ms-learn/wwl-azure__describe-cloud-service-types__4-describe-software-service.txt",
+  "p": 1,
+  "covers": [
+   "1.14"
+  ]
+ },
+ {
+  "id": "az9-saas-customer-tasks",
+  "deck": "concepts",
+  "q": "The provider manages almost the whole application stack in SaaS. What do you primarily manage?",
+  "a": "Your data, identity and access settings, and device access posture.",
+  "key": [
+   "data",
+   "identity and access settings",
+   "device access posture"
+  ],
+  "quote": "In SaaS, the cloud provider manages almost all of the application stack, including infrastructure, platform, and application maintenance. You primarily manage your data, identity and access settings, and device access posture.",
+  "src": "source:ms-learn/wwl-azure__describe-cloud-service-types__4-describe-software-service.txt",
+  "p": 1,
+  "covers": [
+   "1.14"
+  ]
+ },
+ {
+  "id": "az9-saas-collab-example",
+  "deck": "concepts",
+  "q": "A team uses a SaaS collaboration platform. Which jobs does the provider handle?",
+  "a": "Infrastructure patching, application updates and availability.",
+  "key": [
+   "infrastructure patching",
+   "application updates",
+   "availability"
+  ],
+  "quote": "For example, a team using a SaaS collaboration platform can focus on user onboarding, access controls, and data governance while the provider handles infrastructure patching, application updates, and availability.",
+  "src": "source:ms-learn/wwl-azure__describe-cloud-service-types__4-describe-software-service.txt",
+  "p": 3,
+  "covers": [
+   "1.14"
+  ]
+ },
+ {
+  "id": "az9-usecase-lift-and-shift",
+  "deck": "concepts",
+  "q": "You want to move workloads to cloud resources set up much like your on-premises datacenter. What is this migration called, and which service type fits?",
+  "a": "Lift-and-shift migration; IaaS might make sense for it.",
+  "key": [
+   "lift-and-shift",
+   "IaaS"
+  ],
+  "quote": "Common scenarios where IaaS might make sense include:\n- Lift-and-shift migration: You set up cloud resources similar to your on-premises datacenter, and then move your workloads to the IaaS infrastructure.",
+  "src": "source:ms-learn/wwl-azure__describe-cloud-service-types__2-describe-infrastructure-service.txt",
+  "p": 1,
+  "covers": [
+   "1.15"
+  ]
+ },
+ {
+  "id": "az9-usecase-test-environments",
+  "deck": "concepts",
+  "q": "A team must quickly replicate established configurations for test environments and keep complete control. Which service type suits this, and why?",
+  "a": "IaaS, because you can start up or shut down environments rapidly while maintaining complete control.",
+  "key": [
+   "IaaS",
+   "start and stop environments rapidly",
+   "complete control"
+  ],
+  "quote": "Testing and development: You need to rapidly replicate established configurations for development and test environments. You can start up or shut down different environments rapidly with an IaaS structure while maintaining complete control.",
+  "src": "source:ms-learn/wwl-azure__describe-cloud-service-types__2-describe-infrastructure-service.txt",
+  "p": 2,
+  "covers": [
+   "1.15"
+  ]
+ },
+ {
+  "id": "az9-usecase-dev-framework",
+  "deck": "concepts",
+  "q": "Developers want to build cloud applications from ready-made components and write less code. Which service type fits, and which cloud features come included?",
+  "a": "PaaS. Scalability, high availability and multitenant capability are included.",
+  "key": [
+   "PaaS",
+   "scalability",
+   "high availability",
+   "multitenant capability"
+  ],
+  "quote": "Development framework: PaaS provides a framework that developers can build upon to develop or customize cloud-based applications. Developers can create applications using built-in software components. Cloud features such as scalability, high availability, and multitenant capability are included, reducing the amount of coding that developers must do.",
+  "src": "source:ms-learn/wwl-azure__describe-cloud-service-types__3-describe-platform-service.txt",
+  "p": 1,
+  "covers": [
+   "1.15"
+  ]
+ },
+ {
+  "id": "az9-usecase-analytics",
+  "deck": "concepts",
+  "q": "A team wants to analyze and mine its data and predict outcomes with tools provided as a service. Which cloud service type allows this?",
+  "a": "PaaS.",
+  "key": [
+   "PaaS"
+  ],
+  "quote": "Analytics or business intelligence: Tools provided as a service with PaaS allow teams to analyze and mine their data, find insights and patterns, and predict outcomes to improve planning and operational decisions.",
+  "src": "source:ms-learn/wwl-azure__describe-cloud-service-types__3-describe-platform-service.txt",
+  "p": 2,
+  "covers": [
+   "1.15"
+  ]
+ },
+ {
+  "id": "az9-usecase-saas-scenarios",
+  "deck": "concepts",
+  "q": "Name three common scenarios for software as a service.",
+  "a": "Email and messaging, productivity applications, and finance and expense tracking.",
+  "key": [
+   "email and messaging",
+   "productivity applications",
+   "finance and expense tracking"
+  ],
+  "quote": "Common scenarios for SaaS include:\n- Email and messaging.\n- Productivity applications.\n- Finance and expense tracking.",
+  "src": "source:ms-learn/wwl-azure__describe-cloud-service-types__4-describe-software-service.txt",
+  "p": 1,
+  "covers": [
+   "1.15"
+  ]
+ }
+]

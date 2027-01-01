@@ -1,0 +1,1258 @@
+[
+ {
+  "id": "az9-cost-three-resource-settings",
+  "deck": "governance",
+  "q": "You provision one Azure resource. Which three things about it influence its cost?",
+  "a": "The type of resource, the settings for the resource, and the Azure region.",
+  "key": [
+   "type",
+   "settings",
+   "region"
+  ],
+  "quote": "A number of factors influence the cost of Azure resources. The type of resources, the settings for the resource, and the Azure region will all have an impact on how much a resource costs.",
+  "src": "source:ms-learn/wwl-azure__describe-cost-management-azure__2-describe-factors-affect-costs-azure.txt",
+  "p": 1,
+  "covers": [
+   "3.1"
+  ]
+ },
+ {
+  "id": "az9-cost-differs-by-region",
+  "deck": "governance",
+  "q": "Why can the same Azure resource cost more in one region than in another?",
+  "a": "Because the cost of power, labor, taxes, and fees varies by location.",
+  "key": [
+   "power",
+   "labor",
+   "taxes",
+   "fees"
+  ],
+  "quote": "The cost of power, labor, taxes, and fees vary depending on the location. Due to these variations, Azure resources can differ in costs to deploy depending on the region.",
+  "src": "source:ms-learn/wwl-azure__describe-cost-management-azure__2-describe-factors-affect-costs-azure.txt",
+  "p": 1,
+  "covers": [
+   "3.1"
+  ]
+ },
+ {
+  "id": "az9-data-transfer-in-and-out",
+  "deck": "governance",
+  "q": "How does pricing differ between data going into Azure datacenters and data leaving them?",
+  "a": "Some inbound data transfers are free. For outbound data transfers, pricing is based on zones.",
+  "key": [
+   "some inbound free",
+   "outbound priced by zone"
+  ],
+  "quote": "Some inbound data transfers (data going into Azure datacenters) are free. For outbound data transfers (data leaving Azure datacenters), data transfer pricing is based on zones.",
+  "src": "source:ms-learn/wwl-azure__describe-cost-management-azure__2-describe-factors-affect-costs-azure.txt",
+  "p": 1,
+  "covers": [
+   "3.1"
+  ]
+ },
+ {
+  "id": "az9-billing-zone-not-availability-zone",
+  "deck": "governance",
+  "q": "A colleague confuses billing zones with availability zones. What is a billing zone?",
+  "a": "A geographical grouping of Azure regions used specifically for data-transfer pricing.",
+  "key": [
+   "grouping of regions",
+   "data-transfer pricing"
+  ],
+  "quote": "Billing zones are different from availability zones; a billing zone is a geographical grouping of Azure regions used specifically for data-transfer pricing.",
+  "src": "source:ms-learn/wwl-azure__describe-cost-management-azure__2-describe-factors-affect-costs-azure.txt",
+  "p": 3,
+  "covers": [
+   "3.1"
+  ]
+ },
+ {
+  "id": "az9-marketplace-extra-cost",
+  "deck": "governance",
+  "q": "You buy a solution in Azure Marketplace. What may you pay for in addition to the Azure services, and who sets the billing structure?",
+  "a": "The services or expertise of the third-party vendor. The vendor sets the billing structure.",
+  "key": [
+   "vendor's services or expertise",
+   "vendor sets billing"
+  ],
+  "quote": "When you purchase products through Azure Marketplace, you may pay for not only the Azure services that you’re using, but also the services or expertise of the third-party vendor. Billing structures are set by the vendor.",
+  "src": "source:ms-learn/wwl-azure__describe-cost-management-azure__2-describe-factors-affect-costs-azure.txt",
+  "p": 2,
+  "covers": [
+   "3.1"
+  ]
+ },
+ {
+  "id": "az9-traffic-distance-price",
+  "deck": "governance",
+  "q": "Two companies move the same kind of information: one within Europe, the other from Europe to Asia. Who pays less?",
+  "a": "The one that moves it within Europe. Network traffic costs are affected by geography.",
+  "key": [
+   "within Europe is cheaper",
+   "geography matters"
+  ],
+  "quote": "Network traffic is also impacted based on geography. For example, it’s less expensive to move information within Europe than to move information from Europe to Asia or South America.",
+  "src": "source:ms-learn/wwl-azure__describe-cost-management-azure__2-describe-factors-affect-costs-azure.txt",
+  "p": 2,
+  "covers": [
+   "3.1"
+  ]
+ },
+ {
+  "id": "az9-pricing-calculator-purpose",
+  "deck": "governance",
+  "q": "Which tool gives you an estimated cost before you provision anything in Azure, and what can you base the estimate on?",
+  "a": "The pricing calculator. You can estimate individual resources, build out a solution, or use an example scenario.",
+  "key": [
+   "pricing calculator",
+   "resources, solution, or example scenario"
+  ],
+  "quote": "The pricing calculator is designed to give you an estimated cost for provisioning resources in Azure. You can get an estimate for individual resources, build out a solution, or use an example scenario to see an estimate of the Azure spend.",
+  "src": "source:ms-learn/wwl-azure__describe-cost-management-azure__3-compare-pricing-total-cost-of-ownership-calculators.txt",
+  "p": 1,
+  "covers": [
+   "3.2"
+  ]
+ },
+ {
+  "id": "az9-pricing-calculator-no-charge",
+  "deck": "governance",
+  "q": "You add ten virtual machines to the pricing calculator. What is provisioned, and what will you be charged?",
+  "a": "Nothing is provisioned, and you won't be charged for the services you select.",
+  "key": [
+   "nothing provisioned",
+   "no charge"
+  ],
+  "quote": "Nothing is provisioned when you add resources to the pricing calculator, and you won't be charged for any services you select.",
+  "src": "source:ms-learn/wwl-azure__describe-cost-management-azure__3-compare-pricing-total-cost-of-ownership-calculators.txt",
+  "p": 1,
+  "covers": [
+   "3.2"
+  ]
+ },
+ {
+  "id": "az9-pricing-calculator-storage-options",
+  "deck": "governance",
+  "q": "Which storage options can you account for in the pricing calculator?",
+  "a": "Options like storage type, access tier, and redundancy.",
+  "key": [
+   "storage type",
+   "access tier",
+   "redundancy"
+  ],
+  "quote": "With the pricing calculator, you can estimate the cost of any provisioned resources, including compute, storage, and associated network costs. You can also account for different storage options like storage type, access tier, and redundancy.",
+  "src": "source:ms-learn/wwl-azure__describe-cost-management-azure__3-compare-pricing-total-cost-of-ownership-calculators.txt",
+  "p": 3,
+  "covers": [
+   "3.2"
+  ]
+ },
+ {
+  "id": "az9-pricing-calculator-compare-before-deploy",
+  "deck": "governance",
+  "q": "You plan a new web application. Along which dimensions can you compare monthly estimates in the pricing calculator before deployment?",
+  "a": "Across regions, service tiers, and redundancy options.",
+  "key": [
+   "regions",
+   "service tiers",
+   "redundancy options"
+  ],
+  "quote": "If you're planning a new web application, you can model one App Service plan, a managed database, and required storage options in the pricing calculator. You can then compare monthly estimates across regions, service tiers, and redundancy options before deployment.",
+  "src": "source:ms-learn/wwl-azure__describe-cost-management-azure__3-compare-pricing-total-cost-of-ownership-calculators.txt",
+  "p": 2,
+  "covers": [
+   "3.2"
+  ]
+ },
+ {
+  "id": "az9-tco-calculator-retired",
+  "deck": "governance",
+  "q": "Older material mentions a Total Cost of Ownership (TCO) calculator next to the pricing calculator. What is its status?",
+  "a": "The TCO calculator has been retired.",
+  "key": [
+   "retired"
+  ],
+  "quote": "The Total Cost of Ownership (TCO) calculator has been retired.",
+  "src": "source:ms-learn/wwl-azure__describe-cost-management-azure__3-compare-pricing-total-cost-of-ownership-calculators.txt",
+  "p": 3,
+  "covers": [
+   "3.2"
+  ]
+ },
+ {
+  "id": "az9-cost-management-functions",
+  "deck": "governance",
+  "q": "What can you do with Cost Management? Name three things.",
+  "a": "Quickly check Azure resource costs, create alerts based on resource spend, and create budgets that can be used to automate management of resources.",
+  "key": [
+   "check costs",
+   "alerts",
+   "budgets"
+  ],
+  "quote": "Cost Management provides the ability to quickly check Azure resource costs, create alerts based on resource spend, and create budgets that can be used to automate management of resources.",
+  "src": "source:ms-learn/wwl-azure__describe-cost-management-azure__6-describe-azure-tool.txt",
+  "p": 1,
+  "covers": [
+   "3.3"
+  ]
+ },
+ {
+  "id": "az9-cost-analysis-views",
+  "deck": "governance",
+  "q": "Your manager asks where Azure costs accrue. Which feature of Cost Management helps, and by what can you aggregate the costs?",
+  "a": "Cost analysis. You can view aggregated costs by subscription, resource group, or service.",
+  "key": [
+   "cost analysis",
+   "subscription, resource group, or service"
+  ],
+  "quote": "Cost analysis is a feature within Cost Management that provides a quick visual for your Azure costs. […] You can view aggregated costs by subscription, resource group, or service to understand where costs accrue and identify spending trends.",
+  "src": "source:ms-learn/wwl-azure__describe-cost-management-azure__6-describe-azure-tool.txt",
+  "p": 1,
+  "covers": [
+   "3.3"
+  ]
+ },
+ {
+  "id": "az9-three-cost-alert-types",
+  "deck": "governance",
+  "q": "Which three types of alerts may show up in the Cost Management service?",
+  "a": "Budget alerts, credit alerts, and department spending quota alerts.",
+  "key": [
+   "budget",
+   "credit",
+   "department spending quota"
+  ],
+  "quote": "Cost alerts provide a single location to quickly check on all of the different alert types that may show up in the Cost Management service. The three types of alerts that may show up are: - Budget alerts - Credit alerts - Department spending quota alerts.",
+  "src": "source:ms-learn/wwl-azure__describe-cost-management-azure__6-describe-azure-tool.txt",
+  "p": 2,
+  "covers": [
+   "3.3"
+  ]
+ },
+ {
+  "id": "az9-budget-alert-trigger",
+  "deck": "governance",
+  "q": "When does a budget alert notify you?",
+  "a": "When spending reaches or exceeds a threshold you define.",
+  "key": [
+   "threshold you define"
+  ],
+  "quote": "Budget alerts notify you when spending reaches or exceeds a threshold you define.",
+  "src": "source:ms-learn/wwl-azure__describe-cost-management-azure__6-describe-azure-tool.txt",
+  "p": 1,
+  "covers": [
+   "3.3"
+  ]
+ },
+ {
+  "id": "az9-credit-alert-levels",
+  "deck": "governance",
+  "q": "At which levels are credit alerts generated, what do they refer to, and for which organizations is that?",
+  "a": "At 90% and at 100% of your Azure credit balance. They notify you when your Azure Prepayment is consumed, which is for organizations with Enterprise Agreements.",
+  "key": [
+   "90% and 100%",
+   "Azure Prepayment",
+   "Enterprise Agreements"
+  ],
+  "quote": "Credit alerts notify you when your Azure Prepayment (previously called monetary commitment) is consumed. Azure Prepayment is for organizations with Enterprise Agreements (EAs). Credit alerts are generated automatically at 90% and at 100% of your Azure credit balance.",
+  "src": "source:ms-learn/wwl-azure__describe-cost-management-azure__6-describe-azure-tool.txt",
+  "p": 3,
+  "covers": [
+   "3.3"
+  ]
+ },
+ {
+  "id": "az9-budget-automation",
+  "deck": "governance",
+  "q": "Can a budget do more than send a message when a spending threshold is reached?",
+  "a": "Yes. You can configure budgets to trigger automation that suspends or modifies resources, for instance an automated shutdown of nonproduction resources.",
+  "key": [
+   "trigger automation",
+   "suspend or modify resources"
+  ],
+  "quote": "You can also configure budgets to trigger automation that suspends or modifies resources when a spending threshold is reached. For instance, you can automate shutdown of nonproduction resources when a budget threshold is reached.",
+  "src": "source:ms-learn/wwl-azure__describe-cost-management-azure__6-describe-azure-tool.txt",
+  "p": 2,
+  "covers": [
+   "3.3"
+  ]
+ },
+ {
+  "id": "az9-tag-name-and-value",
+  "deck": "governance",
+  "q": "What are the two parts of a resource tag, and can one resource have more than one tag?",
+  "a": "A name and a value. Yes, you can assign one or more tags to each Azure resource.",
+  "key": [
+   "name and value",
+   "one or more per resource"
+  ],
+  "quote": "A resource tag consists of a name and a value. You can assign one or more tags to each Azure resource.",
+  "src": "source:ms-learn/wwl-azure__describe-cost-management-azure__7-describe-purpose-of-tags.txt",
+  "p": 1,
+  "covers": [
+   "3.4"
+  ]
+ },
+ {
+  "id": "az9-tags-not-inherited",
+  "deck": "governance",
+  "q": "You put a tag on a resource group. Do the resources in it get the tag automatically?",
+  "a": "No. Resources don't inherit tags from subscriptions and resource groups.",
+  "key": [
+   "no inheritance"
+  ],
+  "quote": "Resources don't inherit tags from subscriptions and resource groups, meaning that you can apply tags at one level and not have those tags automatically show up at a different level, allowing you to create custom tagging schemas that change depending on the level (resource, resource group, subscription, and so on).",
+  "src": "source:ms-learn/wwl-azure__describe-cost-management-azure__7-describe-purpose-of-tags.txt",
+  "p": 1,
+  "covers": [
+   "3.4"
+  ]
+ },
+ {
+  "id": "az9-tags-enforced-by-policy",
+  "deck": "governance",
+  "q": "People keep forgetting to tag new resources. Which service can enforce tagging rules, and what can it do about removed tags?",
+  "a": "Azure Policy. You can require certain tags on new resources and define rules that reapply tags that have been removed.",
+  "key": [
+   "Azure Policy",
+   "require tags",
+   "reapply removed tags"
+  ],
+  "quote": "You can use Azure Policy to enforce tagging rules and conventions. For example, you can require that certain tags be added to new resources as they're provisioned. You can also define rules that reapply tags that have been removed.",
+  "src": "source:ms-learn/wwl-azure__describe-cost-management-azure__7-describe-purpose-of-tags.txt",
+  "p": 1,
+  "covers": [
+   "3.4"
+  ]
+ },
+ {
+  "id": "az9-tags-for-cost-reports",
+  "deck": "governance",
+  "q": "How do tags help with cost management?",
+  "a": "They let you group resources so that you can report on costs, allocate internal cost centers, track budgets, and forecast estimated cost.",
+  "key": [
+   "report costs",
+   "cost centers",
+   "budgets",
+   "forecast"
+  ],
+  "quote": "Cost management and optimization Tags enable you to group resources so that you can report on costs, allocate internal cost centers, track budgets, and forecast estimated cost.",
+  "src": "source:ms-learn/wwl-azure__describe-cost-management-azure__7-describe-purpose-of-tags.txt",
+  "p": 2,
+  "covers": [
+   "3.4"
+  ]
+ },
+ {
+  "id": "az9-tags-security-classification",
+  "deck": "governance",
+  "q": "Which use do tags have for security?",
+  "a": "They enable you to classify data by its security level, such as public or confidential.",
+  "key": [
+   "classify by security level"
+  ],
+  "quote": "Security Tags enable you to classify data by its security level, such as public or confidential.",
+  "src": "source:ms-learn/wwl-azure__describe-cost-management-azure__7-describe-purpose-of-tags.txt",
+  "p": 3,
+  "covers": [
+   "3.4"
+  ]
+ },
+ {
+  "id": "az9-purview-single-view",
+  "deck": "governance",
+  "q": "A company's data is spread over its own datacenter, several clouds, and SaaS apps. What does Microsoft Purview offer here?",
+  "a": "A single, unified view into the data. Purview is a family of data security, data governance, and data compliance solutions; the data governance capabilities are retiring.",
+  "key": [
+   "single, unified view",
+   "on-premises, multicloud, SaaS"
+  ],
+  "quote": "Microsoft Purview is a family of data security, data governance, and data compliance solutions that helps you get a single, unified view into your data. Microsoft Purview brings insights about your on-premises, multicloud, and software-as-a-service data together. […] Microsoft Purview data governance capabilities are retiring.",
+  "src": "source:ms-learn/wwl-azure__describe-features-tools-azure-for-governance-compliance__2-describe-purpose-microsoft-purview.txt",
+  "p": 1,
+  "covers": [
+   "3.5"
+  ]
+ },
+ {
+  "id": "az9-purview-data-landscape-features",
+  "deck": "governance",
+  "q": "Thanks to which three capabilities can you stay up to date on your data landscape with Microsoft Purview?",
+  "a": "Automated data discovery, sensitive data classification, and end-to-end data lineage.",
+  "key": [
+   "data discovery",
+   "classification",
+   "lineage"
+  ],
+  "quote": "With Microsoft Purview, you can stay up-to-date on your data landscape thanks to: - Automated data discovery - Sensitive data classification - End-to-end data lineage",
+  "src": "source:ms-learn/wwl-azure__describe-features-tools-azure-for-governance-compliance__2-describe-purpose-microsoft-purview.txt",
+  "p": 2,
+  "covers": [
+   "3.5"
+  ]
+ },
+ {
+  "id": "az9-purview-security-solutions",
+  "deck": "governance",
+  "q": "Which solutions belong to the data security area of Microsoft Purview?",
+  "a": "They include Microsoft Purview Information Protection, Data Loss Prevention, and Insider Risk Management.",
+  "key": [
+   "Information Protection",
+   "Data Loss Prevention",
+   "Insider Risk Management"
+  ],
+  "quote": "Microsoft Purview data security solutions help you protect sensitive data across clouds, apps, and devices. These solutions include Microsoft Purview Information Protection, Data Loss Prevention, and Insider Risk Management.",
+  "src": "source:ms-learn/wwl-azure__describe-features-tools-azure-for-governance-compliance__2-describe-purpose-microsoft-purview.txt",
+  "p": 2,
+  "covers": [
+   "3.5"
+  ]
+ },
+ {
+  "id": "az9-purview-compliance-purpose",
+  "deck": "governance",
+  "q": "What do the data compliance solutions of Microsoft Purview help you manage?",
+  "a": "Compliance risks and regulatory requirements.",
+  "key": [
+   "compliance risks",
+   "regulatory requirements"
+  ],
+  "quote": "Microsoft Purview data compliance solutions help you manage compliance risks and regulatory requirements.",
+  "src": "source:ms-learn/wwl-azure__describe-features-tools-azure-for-governance-compliance__2-describe-purpose-microsoft-purview.txt",
+  "p": 3,
+  "covers": [
+   "3.5"
+  ]
+ },
+ {
+  "id": "az9-purview-governance-retiring",
+  "deck": "governance",
+  "q": "What is the status of the data governance capabilities of Microsoft Purview, and can you still create new accounts for them?",
+  "a": "They are retiring. New data governance accounts can no longer be created, and existing capabilities remain in maintenance mode through November 12, 2027.",
+  "key": [
+   "data governance retiring",
+   "no new accounts"
+  ],
+  "quote": "Microsoft Purview data governance capabilities are retiring. New data governance accounts can no longer be created, and existing capabilities remain in maintenance mode through November 12, 2027.",
+  "src": "source:ms-learn/wwl-azure__describe-features-tools-azure-for-governance-compliance__2-describe-purpose-microsoft-purview.txt",
+  "p": 3,
+  "covers": [
+   "3.5"
+  ]
+ },
+ {
+  "id": "az9-policy-purpose",
+  "deck": "governance",
+  "q": "Resource configurations should stay in line with company standards. How does Azure Policy help?",
+  "a": "You create, assign, and manage policies that control or audit your resources. They enforce rules so that configurations stay compliant with your standards.",
+  "key": [
+   "control or audit resources",
+   "stay compliant"
+  ],
+  "quote": "Azure Policy is a service in Azure that enables you to create, assign, and manage policies that control or audit your resources. These policies enforce different rules across your resource configurations so that those configurations stay compliant with your standards.",
+  "src": "source:ms-learn/wwl-azure__describe-features-tools-azure-for-governance-compliance__3-describe-purpose-azure-policy.txt",
+  "p": 1,
+  "covers": [
+   "3.6"
+  ]
+ },
+ {
+  "id": "az9-policy-initiative",
+  "deck": "governance",
+  "q": "In Azure Policy, what is an initiative and why would you use one?",
+  "a": "A way of grouping related policies together. It helps track your compliance state for a larger goal.",
+  "key": [
+   "group of related policies",
+   "larger goal"
+  ],
+  "quote": "An Azure Policy initiative is a way of grouping related policies together. The initiative definition contains all of the policy definitions to help track your compliance state for a larger goal.",
+  "src": "source:ms-learn/wwl-azure__describe-features-tools-azure-for-governance-compliance__3-describe-purpose-azure-policy.txt",
+  "p": 1,
+  "covers": [
+   "3.6"
+  ]
+ },
+ {
+  "id": "az9-policy-inheritance",
+  "deck": "governance",
+  "q": "You set an Azure Policy on a resource group. What does this mean for resources created in it later?",
+  "a": "They automatically receive the same policy, because Azure Policies are inherited.",
+  "key": [
+   "inherited",
+   "applies to all created resources"
+  ],
+  "quote": "Additionally, Azure Policies are inherited, so if you set a policy at a high level, it will automatically be applied to all of the groupings that fall within the parent. For example, if you set an Azure Policy on a resource group, all resources created within that resource group will automatically receive the same policy.",
+  "src": "source:ms-learn/wwl-azure__describe-features-tools-azure-for-governance-compliance__3-describe-purpose-azure-policy.txt",
+  "p": 2,
+  "covers": [
+   "3.6"
+  ]
+ },
+ {
+  "id": "az9-policy-blocks-creation",
+  "deck": "governance",
+  "q": "Does Azure Policy only report noncompliant resources after the fact?",
+  "a": "No. It highlights resources that aren't compliant, and it can also prevent noncompliant resources from being created.",
+  "key": [
+   "highlights",
+   "can prevent creation"
+  ],
+  "quote": "Azure Policy evaluates your resources and highlights resources that aren't compliant with the policies you've created. Azure Policy can also prevent noncompliant resources from being created.",
+  "src": "source:ms-learn/wwl-azure__describe-features-tools-azure-for-governance-compliance__3-describe-purpose-azure-policy.txt",
+  "p": 2,
+  "covers": [
+   "3.6"
+  ]
+ },
+ {
+  "id": "az9-policy-older-vms",
+  "deck": "governance",
+  "q": "You define a new policy about allowed VM sizes. Are virtual machines that existed before the policy ignored?",
+  "a": "No. Azure Policy also evaluates and monitors all current VMs, including those created before the policy.",
+  "key": [
+   "existing VMs are evaluated too"
+  ],
+  "quote": "For example, if you define a policy that allows only a certain size for the virtual machines (VMs) to be used in your environment, that policy is invoked when you create a new VM and whenever you resize existing VMs. Azure Policy also evaluates and monitors all current VMs in your environment, including VMs that were created before the policy was created.",
+  "src": "source:ms-learn/wwl-azure__describe-features-tools-azure-for-governance-compliance__3-describe-purpose-azure-policy.txt",
+  "p": 2,
+  "covers": [
+   "3.6"
+  ]
+ },
+ {
+  "id": "az9-policy-remediation",
+  "deck": "governance",
+  "q": "A resource lacks a required AppName tag. Can Azure Policy do anything beyond flagging it?",
+  "a": "Yes. In some cases it can automatically remediate noncompliant resources, for example by adding the missing tag.",
+  "key": [
+   "automatic remediation in some cases"
+  ],
+  "quote": "In some cases, Azure Policy can automatically remediate noncompliant resources and configurations. For example, you can require an AppName tag and have Azure Policy add it when missing.",
+  "src": "source:ms-learn/wwl-azure__describe-features-tools-azure-for-governance-compliance__3-describe-purpose-azure-policy.txt",
+  "p": 2,
+  "covers": [
+   "3.6"
+  ]
+ },
+ {
+  "id": "az9-lock-types-compared",
+  "deck": "governance",
+  "q": "Azure has two types of resource locks. What can authorized users still do under each of them?",
+  "a": "With a Delete lock they can still read and modify the resource, but not delete it. With a ReadOnly lock they can read it, but not delete or update it.",
+  "key": [
+   "Delete: read and modify",
+   "ReadOnly: read only"
+  ],
+  "quote": "Delete means authorized users can still read and modify a resource, but they can't delete the resource. […] ReadOnly means authorized users can read a resource, but they can't delete or update the resource.",
+  "src": "source:ms-learn/wwl-azure__describe-features-tools-azure-for-governance-compliance__4-describe-purpose-resource-locks.txt",
+  "p": 1,
+  "covers": [
+   "3.7"
+  ]
+ },
+ {
+  "id": "az9-lock-versus-owner",
+  "deck": "governance",
+  "q": "You are the owner of a resource that has a Delete lock. Can you delete it right away?",
+  "a": "No. Resource locks apply regardless of RBAC permissions, so even an owner must first remove the lock.",
+  "key": [
+   "locks apply regardless of RBAC",
+   "remove the lock first"
+  ],
+  "quote": "A Delete lock permits modifications but blocks deletion. […] Resource locks apply regardless of RBAC permissions. Even if you're an owner of the resource, you must still remove the lock before you can perform the blocked activity.",
+  "src": "source:ms-learn/wwl-azure__describe-features-tools-azure-for-governance-compliance__4-describe-purpose-resource-locks.txt",
+  "p": 1,
+  "covers": [
+   "3.7"
+  ]
+ },
+ {
+  "id": "az9-lock-why-despite-rbac",
+  "deck": "governance",
+  "q": "Access is already controlled with Azure RBAC. Why are resource locks still useful?",
+  "a": "Because people with the right level of access could still delete critical cloud resources. Locks prevent deletion or updates, depending on the type.",
+  "key": [
+   "authorized people can still delete"
+  ],
+  "quote": "Even with Azure role-based access control (Azure RBAC) policies in place, there's still a risk that people with the right level of access could delete critical cloud resources. Resource locks prevent resources from being deleted or updated, depending on the type of lock.",
+  "src": "source:ms-learn/wwl-azure__describe-features-tools-azure-for-governance-compliance__4-describe-purpose-resource-locks.txt",
+  "p": 2,
+  "covers": [
+   "3.7"
+  ]
+ },
+ {
+  "id": "az9-lock-levels-and-inheritance",
+  "deck": "governance",
+  "q": "To what can you apply a resource lock, and what happens to the contents of a locked resource group?",
+  "a": "To individual resources, resource groups, or an entire subscription. Locks are inherited, so all resources within the resource group will also have the lock applied.",
+  "key": [
+   "resource, resource group, subscription",
+   "inherited"
+  ],
+  "quote": "Resource locks can be applied to individual resources, resource groups, or even an entire subscription. Resource locks are inherited, meaning that if you place a resource lock on a resource group, all of the resources within the resource group will also have the resource lock applied.",
+  "src": "source:ms-learn/wwl-azure__describe-features-tools-azure-for-governance-compliance__4-describe-purpose-resource-locks.txt",
+  "p": 2,
+  "covers": [
+   "3.7"
+  ]
+ },
+ {
+  "id": "az9-readonly-lock-like-reader",
+  "deck": "governance",
+  "q": "Which role's permissions does a ReadOnly lock resemble when applied to all authorized users?",
+  "a": "The Reader role.",
+  "key": [
+   "Reader role"
+  ],
+  "quote": "ReadOnly means authorized users can read a resource, but they can't delete or update the resource. Applying this lock is similar to restricting all authorized users to the permissions granted by the Reader role.",
+  "src": "source:ms-learn/wwl-azure__describe-features-tools-azure-for-governance-compliance__4-describe-purpose-resource-locks.txt",
+  "p": 3,
+  "covers": [
+   "3.7"
+  ]
+ },
+ {
+  "id": "az9-portal-what-it-is",
+  "deck": "governance",
+  "q": "A new administrator does not like typing commands. What does Azure offer instead for managing a subscription?",
+  "a": "The Azure portal, a web-based, unified console with a graphical user interface.",
+  "key": [
+   "Azure portal",
+   "web-based console",
+   "graphical interface"
+  ],
+  "quote": "The Azure portal is a web-based, unified console that provides an alternative to command-line tools. With the Azure portal, you can manage your Azure subscription by using a graphical user interface.",
+  "src": "source:ms-learn/wwl-azure__describe-features-tools-manage-deploy-azure-resources__2-describe-interacting-azure.txt",
+  "p": 1,
+  "covers": [
+   "3.8"
+  ]
+ },
+ {
+  "id": "az9-portal-datacenter-failure",
+  "deck": "governance",
+  "q": "Why does the failure of an individual datacenter not take down the Azure portal?",
+  "a": "Because the portal maintains a presence in every Azure datacenter.",
+  "key": [
+   "present in every datacenter"
+  ],
+  "quote": "The Azure portal is designed for resiliency and continuous availability. It maintains a presence in every Azure datacenter. This configuration makes the Azure portal resilient to individual datacenter failures and avoids network slowdowns by being close to users.",
+  "src": "source:ms-learn/wwl-azure__describe-features-tools-manage-deploy-azure-resources__2-describe-interacting-azure.txt",
+  "p": 2,
+  "covers": [
+   "3.8"
+  ]
+ },
+ {
+  "id": "az9-portal-no-maintenance-window",
+  "deck": "governance",
+  "q": "Do you have to plan around downtime when the Azure portal is updated?",
+  "a": "No. The portal updates continuously and requires no downtime for maintenance activities.",
+  "key": [
+   "continuous updates",
+   "no downtime"
+  ],
+  "quote": "The Azure portal updates continuously and requires no downtime for maintenance activities.",
+  "src": "source:ms-learn/wwl-azure__describe-features-tools-manage-deploy-azure-resources__2-describe-interacting-azure.txt",
+  "p": 3,
+  "covers": [
+   "3.8"
+  ]
+ },
+ {
+  "id": "az9-portal-custom-dashboards",
+  "deck": "governance",
+  "q": "You want an organized view of your resources in the Azure portal. What can you create?",
+  "a": "Custom dashboards.",
+  "key": [
+   "custom dashboards"
+  ],
+  "quote": "With the Azure portal, you can manage your Azure subscription by using a graphical user interface. You can: […] Create custom dashboards for an organized view of resources",
+  "src": "source:ms-learn/wwl-azure__describe-features-tools-manage-deploy-azure-resources__2-describe-interacting-azure.txt",
+  "p": 3,
+  "covers": [
+   "3.8"
+  ]
+ },
+ {
+  "id": "az9-cloud-shell-no-install",
+  "deck": "governance",
+  "q": "You sit at a borrowed computer and may not install anything. Why can you still use Azure Cloud Shell?",
+  "a": "It is a browser-based shell experience with no local installation or configuration required.",
+  "key": [
+   "browser-based",
+   "no installation"
+  ],
+  "quote": "Azure Cloud Shell has several features that make it a unique offering to support you in managing Azure. Some of those features are: - It is a browser-based shell experience, with no local installation or configuration required.",
+  "src": "source:ms-learn/wwl-azure__describe-features-tools-manage-deploy-azure-resources__2-describe-interacting-azure.txt",
+  "p": 1,
+  "covers": [
+   "3.9"
+  ]
+ },
+ {
+  "id": "az9-cloud-shell-knows-you",
+  "deck": "governance",
+  "q": "How does Azure Cloud Shell know which permissions you have?",
+  "a": "It is authenticated to your Azure credentials, so when you log in it knows who you are and what permissions you have.",
+  "key": [
+   "authenticated to your credentials"
+  ],
+  "quote": "Azure Cloud Shell has several features that make it a unique offering to support you in managing Azure. […] It is authenticated to your Azure credentials, so when you log in it inherently knows who you are and what permissions you have.",
+  "src": "source:ms-learn/wwl-azure__describe-features-tools-manage-deploy-azure-resources__2-describe-interacting-azure.txt",
+  "p": 2,
+  "covers": [
+   "3.9"
+  ]
+ },
+ {
+  "id": "az9-cli-versus-powershell",
+  "deck": "governance",
+  "q": "What is the main difference between the Azure CLI and Azure PowerShell?",
+  "a": "The syntax of commands. Azure PowerShell uses PowerShell commands, the Azure CLI uses Bash commands. Functionally they are equivalent.",
+  "key": [
+   "syntax",
+   "Bash versus PowerShell commands"
+  ],
+  "quote": "The Azure CLI is functionally equivalent to Azure PowerShell, with the primary difference being the syntax of commands. While Azure PowerShell uses PowerShell commands, the Azure CLI uses Bash commands.",
+  "src": "source:ms-learn/wwl-azure__describe-features-tools-manage-deploy-azure-resources__2-describe-interacting-azure.txt",
+  "p": 1,
+  "covers": [
+   "3.9"
+  ]
+ },
+ {
+  "id": "az9-powershell-cmdlets-rest",
+  "deck": "governance",
+  "q": "What are the commands in Azure PowerShell called, and what do they call to perform management tasks?",
+  "a": "They are called command-lets (cmdlets). They call the Azure REST API.",
+  "key": [
+   "cmdlets",
+   "Azure REST API"
+  ],
+  "quote": "Azure PowerShell is a shell with which developers, DevOps, and IT professionals can run commands called command-lets (cmdlets). These commands call the Azure REST API to perform management tasks in Azure.",
+  "src": "source:ms-learn/wwl-azure__describe-features-tools-manage-deploy-azure-resources__2-describe-interacting-azure.txt",
+  "p": 3,
+  "covers": [
+   "3.9"
+  ]
+ },
+ {
+  "id": "az9-choose-by-known-language",
+  "deck": "governance",
+  "q": "A team hesitates between Azure PowerShell and the Azure CLI. What mainly decides the choice?",
+  "a": "Which language you're most familiar with, because the two are similar in capabilities and access.",
+  "key": [
+   "language you know best"
+  ],
+  "quote": "Due to the similarities in capabilities and access between Azure PowerShell and the Bash based Azure CLI, it mainly comes down to which language you’re most familiar with.",
+  "src": "source:ms-learn/wwl-azure__describe-features-tools-manage-deploy-azure-resources__2-describe-interacting-azure.txt",
+  "p": 2,
+  "covers": [
+   "3.9"
+  ]
+ },
+ {
+  "id": "az9-shells-on-your-computer",
+  "deck": "governance",
+  "q": "You want to run Azure PowerShell locally instead of in Cloud Shell. On which platforms can you install it?",
+  "a": "On Windows, Linux, and Mac.",
+  "key": [
+   "Windows",
+   "Linux",
+   "Mac"
+  ],
+  "quote": "In addition to being available via Azure Cloud Shell, you can install and configure Azure PowerShell on Windows, Linux, and Mac platforms.",
+  "src": "source:ms-learn/wwl-azure__describe-features-tools-manage-deploy-azure-resources__2-describe-interacting-azure.txt",
+  "p": 3,
+  "covers": [
+   "3.9"
+  ]
+ },
+ {
+  "id": "az9-arc-purpose",
+  "deck": "governance",
+  "q": "A company has servers in its own datacenter and in another cloud besides Azure. What does Azure Arc extend to such environments?",
+  "a": "Your Azure compliance and monitoring. Arc works with Azure Resource Manager to extend them to hybrid and multicloud configurations.",
+  "key": [
+   "Azure compliance and monitoring",
+   "hybrid and multicloud"
+  ],
+  "quote": "Azure Arc works with Azure Resource Manager to extend your Azure compliance and monitoring to hybrid and multicloud configurations.",
+  "src": "source:ms-learn/wwl-azure__describe-features-tools-manage-deploy-azure-resources__3-describe-purpose-of-azure-arc.txt",
+  "p": 1,
+  "covers": [
+   "3.10"
+  ]
+ },
+ {
+  "id": "az9-arc-projects-resources",
+  "deck": "governance",
+  "q": "By what means does Azure Arc let you manage your entire environment together?",
+  "a": "By projecting your existing non-Azure resources into Azure Resource Manager.",
+  "key": [
+   "projects non-Azure resources",
+   "into Azure Resource Manager"
+  ],
+  "quote": "Azure Arc provides a centralized, unified way to: - Manage your entire environment together by projecting your existing non-Azure resources into Azure Resource Manager.",
+  "src": "source:ms-learn/wwl-azure__describe-features-tools-manage-deploy-azure-resources__3-describe-purpose-of-azure-arc.txt",
+  "p": 2,
+  "covers": [
+   "3.10"
+  ]
+ },
+ {
+  "id": "az9-arc-resource-types",
+  "deck": "governance",
+  "q": "Name three resource types outside of Azure that Azure Arc allows you to manage.",
+  "a": "For example servers, Kubernetes clusters, and SQL Server. The list also includes Azure data services and virtual machines (preview).",
+  "key": [
+   "servers",
+   "Kubernetes clusters",
+   "SQL Server"
+  ],
+  "quote": "Currently, Azure Arc allows you to manage the following resource types hosted outside of Azure: - Servers - Kubernetes clusters - Azure data services - SQL Server - Virtual machines (preview)",
+  "src": "source:ms-learn/wwl-azure__describe-features-tools-manage-deploy-azure-resources__3-describe-purpose-of-azure-arc.txt",
+  "p": 2,
+  "covers": [
+   "3.10"
+  ]
+ },
+ {
+  "id": "az9-arc-instead-of-separate-tools",
+  "deck": "governance",
+  "q": "Workloads run in Azure, on-premises, and in another public cloud. What can operations teams apply consistently across all of them with Azure Arc?",
+  "a": "Governance, policy, and inventory tracking, from Azure, instead of managing each environment with disconnected tools.",
+  "key": [
+   "governance",
+   "policy",
+   "inventory tracking"
+  ],
+  "quote": "Imagine your organization runs workloads in Azure, an on-premises datacenter, and another public cloud. With Azure Arc, operations teams can apply consistent governance, policy, and inventory tracking across these environments from Azure, instead of managing each environment with disconnected tools.",
+  "src": "source:ms-learn/wwl-azure__describe-features-tools-manage-deploy-azure-resources__3-describe-purpose-of-azure-arc.txt",
+  "p": 2,
+  "covers": [
+   "3.10"
+  ]
+ },
+ {
+  "id": "az9-iac-definition",
+  "deck": "governance",
+  "q": "What changes in the way you manage infrastructure when you adopt infrastructure as code?",
+  "a": "You manage it through code and templates instead of manual configuration.",
+  "key": [
+   "code and templates",
+   "no manual configuration"
+  ],
+  "quote": "Infrastructure as code (IaC) means managing infrastructure through code and templates instead of manual configuration.",
+  "src": "source:ms-learn/wwl-azure__describe-features-tools-manage-deploy-azure-resources__4-describe-azure-resource-manager-azure-arm-templates.txt",
+  "p": 1,
+  "covers": [
+   "3.11"
+  ]
+ },
+ {
+  "id": "az9-iac-maturity-path",
+  "deck": "governance",
+  "q": "With which tools can infrastructure as code start at a fundamentals level, and into what can it grow?",
+  "a": "It can start with Azure CLI or Azure PowerShell and grow into repeatable environment deployments with Azure Resource Manager templates and Bicep.",
+  "key": [
+   "start: CLI or PowerShell",
+   "grow: ARM templates and Bicep"
+  ],
+  "quote": "Infrastructure as code (IaC) means managing infrastructure through code and templates instead of manual configuration. At a fundamentals level, this can start with Azure CLI or Azure PowerShell and grow into repeatable environment deployments by using Azure Resource Manager templates and Bicep.",
+  "src": "source:ms-learn/wwl-azure__describe-features-tools-manage-deploy-azure-resources__4-describe-azure-resource-manager-azure-arm-templates.txt",
+  "p": 3,
+  "covers": [
+   "3.11"
+  ]
+ },
+ {
+  "id": "az9-bicep-versus-json",
+  "deck": "governance",
+  "q": "Why might a team write Bicep instead of JSON ARM templates?",
+  "a": "Bicep is generally simpler and more concise. It is a declarative language for deploying Azure resources through ARM.",
+  "key": [
+   "simpler",
+   "more concise"
+  ],
+  "quote": "Bicep is a declarative language for deploying Azure resources through ARM. Compared to JSON ARM templates, Bicep is generally simpler and more concise.",
+  "src": "source:ms-learn/wwl-azure__describe-features-tools-manage-deploy-azure-resources__4-describe-azure-resource-manager-azure-arm-templates.txt",
+  "p": 1,
+  "covers": [
+   "3.11"
+  ]
+ },
+ {
+  "id": "az9-declarative-syntax-meaning",
+  "deck": "governance",
+  "q": "What does it mean that Azure Resource Manager templates use declarative syntax?",
+  "a": "You define what to deploy instead of writing step-by-step deployment commands.",
+  "key": [
+   "define what, not the steps"
+  ],
+  "quote": "Azure Resource Manager templates provide several key benefits: - Declarative syntax: Define what to deploy instead of writing step-by-step deployment commands.",
+  "src": "source:ms-learn/wwl-azure__describe-features-tools-manage-deploy-azure-resources__4-describe-azure-resource-manager-azure-arm-templates.txt",
+  "p": 1,
+  "covers": [
+   "3.11"
+  ]
+ },
+ {
+  "id": "az9-template-repeatable-results",
+  "deck": "governance",
+  "q": "You need test and production environments that come out the same. Which benefit of Azure Resource Manager templates helps?",
+  "a": "Repeatable results: you reuse the same template across environments for consistent outcomes.",
+  "key": [
+   "reuse the same template",
+   "consistent outcomes"
+  ],
+  "quote": "Azure Resource Manager templates provide several key benefits: […] Repeatable results: Reuse the same template across environments for consistent outcomes.",
+  "src": "source:ms-learn/wwl-azure__describe-features-tools-manage-deploy-azure-resources__4-describe-azure-resource-manager-azure-arm-templates.txt",
+  "p": 2,
+  "covers": [
+   "3.11"
+  ]
+ },
+ {
+  "id": "az9-resource-manager-role",
+  "deck": "governance",
+  "q": "What is Azure Resource Manager, and when is it involved?",
+  "a": "It is the deployment and management service for Azure. It is involved anytime you do anything with your Azure resources.",
+  "key": [
+   "deployment and management service",
+   "always involved"
+  ],
+  "quote": "Azure Resource Manager is the deployment and management service for Azure. It provides a management layer that enables you to create, update, and delete resources in your Azure account. Anytime you do anything with your Azure resources, Azure Resource Manager is involved.",
+  "src": "source:ms-learn/wwl-azure__describe-features-tools-manage-deploy-azure-resources__4-describe-azure-resource-manager-azure-arm-templates.txt",
+  "p": 1,
+  "covers": [
+   "3.12"
+  ]
+ },
+ {
+  "id": "az9-resource-manager-request-path",
+  "deck": "governance",
+  "q": "What does Azure Resource Manager do with a request before it reaches the Azure service?",
+  "a": "It authenticates and authorizes the request, then sends it to the Azure service.",
+  "key": [
+   "authenticates",
+   "authorizes",
+   "forwards"
+  ],
+  "quote": "When a user sends a request from any of the Azure tools, APIs, or SDKs, Azure Resource Manager receives the request. Azure Resource Manager authenticates and authorizes the request. Then, Azure Resource Manager sends the request to the Azure service, which takes the requested action.",
+  "src": "source:ms-learn/wwl-azure__describe-features-tools-manage-deploy-azure-resources__4-describe-azure-resource-manager-azure-arm-templates.txt",
+  "p": 2,
+  "covers": [
+   "3.12"
+  ]
+ },
+ {
+  "id": "az9-same-result-in-every-tool",
+  "deck": "governance",
+  "q": "Why do you see consistent results whether you use one Azure tool or another?",
+  "a": "Because all requests are handled through the same API.",
+  "key": [
+   "same API"
+  ],
+  "quote": "When a user sends a request from any of the Azure tools, APIs, or SDKs, Azure Resource Manager receives the request. […] You see consistent results and capabilities in all the different tools because all requests are handled through the same API.",
+  "src": "source:ms-learn/wwl-azure__describe-features-tools-manage-deploy-azure-resources__4-describe-azure-resource-manager-azure-arm-templates.txt",
+  "p": 2,
+  "covers": [
+   "3.12"
+  ]
+ },
+ {
+  "id": "az9-arm-template-file",
+  "deck": "governance",
+  "q": "In what format is a Resource Manager template written, and what does it define?",
+  "a": "It is a JSON file that defines what you want to deploy to Azure.",
+  "key": [
+   "JSON file",
+   "what to deploy"
+  ],
+  "quote": "A Resource Manager template is a JSON file that defines what you want to deploy to Azure.",
+  "src": "source:ms-learn/wwl-azure__describe-features-tools-manage-deploy-azure-resources__4-describe-azure-resource-manager-azure-arm-templates.txt",
+  "p": 1,
+  "covers": [
+   "3.12"
+  ]
+ },
+ {
+  "id": "az9-arm-deploys-as-group",
+  "deck": "governance",
+  "q": "A solution consists of many resources. How can you handle them with Azure Resource Manager instead of one by one?",
+  "a": "You can deploy, manage, and monitor all the resources for the solution as a group.",
+  "key": [
+   "as a group"
+  ],
+  "quote": "With Azure Resource Manager, you can: […] Deploy, manage, and monitor all the resources for your solution as a group, rather than handling these resources individually.",
+  "src": "source:ms-learn/wwl-azure__describe-features-tools-manage-deploy-azure-resources__4-describe-azure-resource-manager-azure-arm-templates.txt",
+  "p": 2,
+  "covers": [
+   "3.12"
+  ]
+ },
+ {
+  "id": "az9-arm-template-deployment-run",
+  "deck": "governance",
+  "q": "What does Azure do with an Azure Resource Manager template before and during deployment?",
+  "a": "It validates the template before deployment. Then it orchestrates resource creation in the right order and in parallel when possible.",
+  "key": [
+   "validates first",
+   "right order",
+   "parallel when possible"
+  ],
+  "quote": "Azure Resource Manager templates describe desired Azure resources in declarative JSON. Azure validates the template before deployment, then orchestrates resource creation in the right order and in parallel when possible.",
+  "src": "source:ms-learn/wwl-azure__describe-features-tools-manage-deploy-azure-resources__4-describe-azure-resource-manager-azure-arm-templates.txt",
+  "p": 2,
+  "covers": [
+   "3.12"
+  ]
+ },
+ {
+  "id": "az9-advisor-purpose",
+  "deck": "governance",
+  "q": "What does Azure Advisor look at, and what does it give you?",
+  "a": "It evaluates your Azure resources and makes recommendations to improve reliability, security, performance, and cost efficiency.",
+  "key": [
+   "evaluates your resources",
+   "recommendations"
+  ],
+  "quote": "Azure Advisor evaluates your Azure resources and makes recommendations to help you improve reliability, security, performance, and cost efficiency.",
+  "src": "source:ms-learn/wwl-azure__describe-monitoring-tools-azure__2-describe-purpose-of-azure-advisor.txt",
+  "p": 1,
+  "covers": [
+   "3.13"
+  ]
+ },
+ {
+  "id": "az9-advisor-five-categories",
+  "deck": "governance",
+  "q": "Into which five categories do the recommendations on the Azure Advisor dashboard fall?",
+  "a": "Reliability, security, performance, operational excellence, and cost.",
+  "key": [
+   "reliability",
+   "security",
+   "performance",
+   "operational excellence and cost"
+  ],
+  "quote": "The Advisor dashboard displays recommendations for all your subscriptions, and you can filter by subscription, resource group, or service. Recommendations fall into five categories: - Reliability helps keep your applications running by flagging configuration risks. - Security detects threats and vulnerabilities that could lead to breaches. - Performance identifies changes that can speed up your applications. - Operational Excellence suggests workflow and deployment improvements. - Cost finds ways to reduce your Azure spending.",
+  "src": "source:ms-learn/wwl-azure__describe-monitoring-tools-azure__2-describe-purpose-of-azure-advisor.txt",
+  "p": 1,
+  "covers": [
+   "3.13"
+  ]
+ },
+ {
+  "id": "az9-advisor-suggested-action",
+  "deck": "governance",
+  "q": "An Azure Advisor recommendation does not fit your plans right now. Which choices do you have with its suggested action?",
+  "a": "You can take it right away, postpone it, or dismiss it.",
+  "key": [
+   "take",
+   "postpone",
+   "dismiss"
+  ],
+  "quote": "Azure Advisor evaluates your Azure resources and makes recommendations to help you improve reliability, security, performance, and cost efficiency. […] Each recommendation includes a suggested action you can take right away, postpone, or dismiss.",
+  "src": "source:ms-learn/wwl-azure__describe-monitoring-tools-azure__2-describe-purpose-of-azure-advisor.txt",
+  "p": 3,
+  "covers": [
+   "3.13"
+  ]
+ },
+ {
+  "id": "az9-advisor-notifications",
+  "deck": "governance",
+  "q": "Do you have to open Azure Advisor regularly to learn about new recommendations?",
+  "a": "No. You can set up notifications so Advisor alerts you when new recommendations appear.",
+  "key": [
+   "set up notifications"
+  ],
+  "quote": "You can also set up notifications so Advisor alerts you when new recommendations appear.",
+  "src": "source:ms-learn/wwl-azure__describe-monitoring-tools-azure__2-describe-purpose-of-azure-advisor.txt",
+  "p": 3,
+  "covers": [
+   "3.13"
+  ]
+ },
+ {
+  "id": "az9-azure-status-global",
+  "deck": "governance",
+  "q": "The news reports a widespread outage and you want to know whether Azure is affected at all. Which view do you check?",
+  "a": "Azure Status. It gives a global picture of Azure health across all services and regions.",
+  "key": [
+   "Azure Status",
+   "all services and regions"
+  ],
+  "quote": "Azure Status gives you a global picture of Azure health across all services and regions. Check this page when you hear about a widespread outage and want to know whether it affects Azure.",
+  "src": "source:ms-learn/wwl-azure__describe-monitoring-tools-azure__3-describe-azure-service-health.txt",
+  "p": 1,
+  "covers": [
+   "3.14"
+  ]
+ },
+ {
+  "id": "az9-service-health-relevant-events",
+  "deck": "governance",
+  "q": "Which events does the Service Health view show you, and for which part of Azure?",
+  "a": "Outages, planned maintenance, and health advisories, for the Azure services and regions you actually use.",
+  "key": [
+   "outages",
+   "planned maintenance",
+   "health advisories",
+   "services and regions you use"
+  ],
+  "quote": "Service Health focuses on the Azure services and regions you actually use. Because you're signed in, Service Health knows which services matter to you and shows outages, planned maintenance, and health advisories relevant to your environment.",
+  "src": "source:ms-learn/wwl-azure__describe-monitoring-tools-azure__3-describe-azure-service-health.txt",
+  "p": 1,
+  "covers": [
+   "3.14"
+  ]
+ },
+ {
+  "id": "az9-resource-health-one-vm",
+  "deck": "governance",
+  "q": "One virtual machine misbehaves. Which health view helps you find out whether the fault is on Azure's side or yours?",
+  "a": "Resource Health. It zooms in on individual resources, such as a specific virtual machine.",
+  "key": [
+   "Resource Health",
+   "individual resources"
+  ],
+  "quote": "Resource Health zooms in on individual resources, such as a specific virtual machine. It tells you whether a resource is running normally or experiencing a problem, and whether the issue is on Azure's side or yours.",
+  "src": "source:ms-learn/wwl-azure__describe-monitoring-tools-azure__3-describe-azure-service-health.txt",
+  "p": 1,
+  "covers": [
+   "3.14"
+  ]
+ },
+ {
+  "id": "az9-three-views-narrowing-scope",
+  "deck": "governance",
+  "q": "Azure Service Health combines three views. How do they differ in principle?",
+  "a": "They narrow in scope, from global down to individual resources.",
+  "key": [
+   "narrowing scope",
+   "global to individual resource"
+  ],
+  "quote": "Azure Service Health helps you stay informed about the health of Azure itself and the specific resources you run. It combines three views that narrow in scope from global down to individual resources.",
+  "src": "source:ms-learn/wwl-azure__describe-monitoring-tools-azure__3-describe-azure-service-health.txt",
+  "p": 3,
+  "covers": [
+   "3.14"
+  ]
+ },
+ {
+  "id": "az9-monitor-purpose",
+  "deck": "governance",
+  "q": "What is Azure Monitor for, and does it work only with Azure resources?",
+  "a": "It is a platform for collecting, analyzing, and acting on data from your Azure resources and applications. It also works with on-premises and multicloud environments.",
+  "key": [
+   "collect, analyze, act on data",
+   "also on-premises and multicloud"
+  ],
+  "quote": "Azure Monitor is a platform for collecting, analyzing, and acting on data from your Azure resources and applications. It works with Azure, on-premises, and multicloud environments.",
+  "src": "source:ms-learn/wwl-azure__describe-monitoring-tools-azure__4-describe-azure-monitor.txt",
+  "p": 1,
+  "covers": [
+   "3.15"
+  ]
+ },
+ {
+  "id": "az9-log-analytics-queries",
+  "deck": "governance",
+  "q": "You want to find all errors of the last hour in the data that Azure Monitor has collected. Which tool do you use?",
+  "a": "Log Analytics, the tool in the Azure portal where you write and run queries against that data.",
+  "key": [
+   "Log Analytics",
+   "write and run queries"
+  ],
+  "quote": "Log Analytics is the tool in the Azure portal where you write and run queries against the data Azure Monitor collects. You can do simple filtering, like finding all errors in the last hour, or run advanced analytics to visualize trends over time.",
+  "src": "source:ms-learn/wwl-azure__describe-monitoring-tools-azure__4-describe-azure-monitor.txt",
+  "p": 1,
+  "covers": [
+   "3.15"
+  ]
+ },
+ {
+  "id": "az9-alert-rule-and-action-group",
+  "deck": "governance",
+  "q": "An alert in Azure Monitor needs an alert rule and an action group. What is each responsible for?",
+  "a": "The alert rule specifies the condition. The action group controls who gets notified and what happens next.",
+  "key": [
+   "rule: condition",
+   "action group: who and what next"
+  ],
+  "quote": "Alerts notify you when Azure Monitor detects that a condition you defined has been met. You create an alert rule that specifies the condition, and an action group that controls who gets notified and what happens next.",
+  "src": "source:ms-learn/wwl-azure__describe-monitoring-tools-azure__4-describe-azure-monitor.txt",
+  "p": 1,
+  "covers": [
+   "3.15"
+  ]
+ },
+ {
+  "id": "az9-metric-alert-versus-log-alert",
+  "deck": "governance",
+  "q": "Azure Monitor alerts can be metric-based or log-based. Which one would watch for CPU above 80%, and which for an error pattern?",
+  "a": "A metric alert can react when a VM's CPU stays above 80%. A log alert can watch for a specific error pattern across multiple resources.",
+  "key": [
+   "metric: CPU",
+   "log: error pattern"
+  ],
+  "quote": "Alerts can be metric-based or log-based. For example, a metric alert can send you an email when a VM's CPU stays above 80%, while a log alert can watch for a specific error pattern across multiple resources.",
+  "src": "source:ms-learn/wwl-azure__describe-monitoring-tools-azure__4-describe-azure-monitor.txt",
+  "p": 2,
+  "covers": [
+   "3.15"
+  ]
+ },
+ {
+  "id": "az9-application-insights-purpose",
+  "deck": "governance",
+  "q": "Your web application runs in another cloud. Can Application Insights monitor it, and what does it monitor?",
+  "a": "Yes. It monitors the performance and usage of your web applications, whether they run in Azure, on-premises, or in another cloud.",
+  "key": [
+   "performance and usage",
+   "also outside Azure"
+  ],
+  "quote": "Application Insights is an Azure Monitor feature that monitors the performance and usage of your web applications, whether they run in Azure, on-premises, or in another cloud.",
+  "src": "source:ms-learn/wwl-azure__describe-monitoring-tools-azure__4-describe-azure-monitor.txt",
+  "p": 1,
+  "covers": [
+   "3.15"
+  ]
+ },
+ {
+  "id": "az9-application-insights-without-code",
+  "deck": "governance",
+  "q": "You may not change an application's code. Can you still set up Application Insights?",
+  "a": "Yes, by enabling the Application Insights agent. The other way is to add an SDK to the application code.",
+  "key": [
+   "agent without code changes",
+   "or SDK in the code"
+  ],
+  "quote": "You can set up Application Insights by adding an SDK to your application code or by enabling the Application Insights agent without code changes.",
+  "src": "source:ms-learn/wwl-azure__describe-monitoring-tools-azure__4-describe-azure-monitor.txt",
+  "p": 2,
+  "covers": [
+   "3.15"
+  ]
+ },
+ {
+  "id": "az9-availability-tests-synthetic",
+  "deck": "governance",
+  "q": "Hardly anyone uses your application at night. How can Application Insights still tell you that it's responding?",
+  "a": "With availability tests that send synthetic requests to your application.",
+  "key": [
+   "availability tests",
+   "synthetic requests"
+  ],
+  "quote": "Application Insights is an Azure Monitor feature that monitors the performance and usage of your web applications, whether they run in Azure, on-premises, or in another cloud. […] You can also set up availability tests that send synthetic requests to your application so you know it's responding, even during low-traffic periods.",
+  "src": "source:ms-learn/wwl-azure__describe-monitoring-tools-azure__4-describe-azure-monitor.txt",
+  "p": 3,
+  "covers": [
+   "3.15"
+  ]
+ }
+]

@@ -1,0 +1,12 @@
+2/1/21
+AC 107-2A
+8.9.1 Contents of a DOC. An applicant intending to promote a small unmanned aircraft as eligible for operations over people in accordance with Category 2 or Category 3 must submit a DOC to the FAA for acceptance. An applicant submits the DOC through the FAA’s website https://uasdoc.faa.gov. A completed DOC will include information the FAA requires for both determining that a small unmanned aircraft complies with the applicable safety requirements and a means of tracking those models of small unmanned aircraft that were declared compliant. In accordance with § 107.160, applicants will declare they have met the requirements of the rule through an FAA-accepted MOC and include the following information: 1. FAA-accepted MOC used. 2. Name of the applicant. 3. Physical address of the applicant. 4. Email address of the applicant (used for correspondence with the FAA). 5. Small unmanned aircraft make and model, and series, if applicable. 6. Serial number or range of serial numbers for the small unmanned aircraft subject to the DOC (open-ended are permitted). 7. Whether the DOC is an initial or an amended DOC, and if amended, the reason for the resubmittal. 8. Declaration that the applicant: •
+Has demonstrated the small unmanned aircraft meets the injury severity limits of Category 2, Category 3, or both, and the prohibition on exposed rotating parts that would cause lacerations;
+•
+Has verified the small unmanned aircraft does not have any safety defects;
+•
+Has satisfied the requirement to maintain a product support and notification process; and
+•
+Will, upon request, allow the Administrator to inspect its facilities and its technical data.
+9. Any other information as required by the Administrator. 8.9.2 Additionally, if an applicant resubmits an FAA-accepted DOC, the applicant must include the reason for the amendment. For example, the amendment could include additional serial numbers, document the correction of a safety defect, or correct the misspelling of the applicant’s name or an incorrect address. The FAA will maintain a list of FAA-accepted DOCs and make them publicly available on the FAA website. This allows the FAA and the public to determine which makes and models, and series, if applicable, of small unmanned aircraft are eligible to conduct Categories 2 and 3 operations over people. 8.9.3 After an applicant declares a specific small unmanned aircraft meets the requirements of a particular category, the applicant should ensure the small unmanned aircraft continues
+8-21

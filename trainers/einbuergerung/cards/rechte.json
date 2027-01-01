@@ -1,0 +1,1303 @@
+[
+ {
+  "id": "einb-grundrechte-artikel-1-bis-19",
+  "deck": "rechte",
+  "q": "In welchem Teil des Grundgesetzes stehen die Grundrechte?",
+  "a": "In den Artikeln 1 bis 19.",
+  "key": [
+   "Artikel 1 bis 19"
+  ],
+  "quote": "kennen den Aufbau des Grundgesetzes (GG) und wissen, dass die Grundrechte in den Artikeln 1 bis 19 verankert sind.",
+  "src": "source:gesetze/einbtestv__anlage-2.txt",
+  "p": 1,
+  "covers": [
+   "2.1"
+  ]
+ },
+ {
+  "id": "einb-grundrechte-binden-den-staat",
+  "deck": "rechte",
+  "q": "Sind die Grundrechte nur schöne Ziele, oder muss sich der Staat daran halten?",
+  "a": "Der Staat muss sich daran halten. Die Grundrechte binden Gesetzgebung, vollziehende Gewalt und Rechtsprechung als unmittelbar geltendes Recht.",
+  "key": [
+   "bindend",
+   "alle drei Gewalten",
+   "unmittelbar geltendes Recht"
+  ],
+  "quote": "Die nachfolgenden Grundrechte binden Gesetzgebung, vollziehende Gewalt und Rechtsprechung als unmittelbar geltendes Recht.",
+  "src": "source:gesetze/gg__art-1.txt",
+  "p": 1,
+  "covers": [
+   "2.1"
+  ]
+ },
+ {
+  "id": "einb-grundgesetz-aendern-mehrheit",
+  "deck": "rechte",
+  "q": "Ein Gesetz soll das Grundgesetz ändern. Welche Mehrheiten sind dafür nötig?",
+  "a": "Zwei Drittel der Mitglieder des Bundestages und zwei Drittel der Stimmen des Bundesrates müssen zustimmen.",
+  "key": [
+   "zwei Drittel im Bundestag",
+   "zwei Drittel im Bundesrat"
+  ],
+  "quote": "Das Grundgesetz kann nur durch ein Gesetz geändert werden, das den Wortlaut des Grundgesetzes ausdrücklich ändert oder ergänzt. […] Ein solches Gesetz bedarf der Zustimmung von zwei Dritteln der Mitglieder des Bundestages und zwei Dritteln der Stimmen des Bundesrates.",
+  "src": "source:gesetze/gg__art-79.txt",
+  "p": 1,
+  "covers": [
+   "2.1"
+  ]
+ },
+ {
+  "id": "einb-ewigkeitsklausel-artikel-1-und-20",
+  "deck": "rechte",
+  "q": "Im Bundestag und im Bundesrat wären mehr als zwei Drittel dafür, die Grundsätze der Artikel 1 und 20 zu ändern. Ginge das?",
+  "a": "Nein. Eine Änderung des Grundgesetzes, die diese Grundsätze berührt, ist unzulässig.",
+  "key": [
+   "nein",
+   "Grundsätze der Artikel 1 und 20 geschützt"
+  ],
+  "quote": "Eine Änderung dieses Grundgesetzes, durch welche die Gliederung des Bundes in Länder, die grundsätzliche Mitwirkung der Länder bei der Gesetzgebung oder die in den Artikeln 1 und 20 niedergelegten Grundsätze berührt werden, ist unzulässig.",
+  "src": "source:gesetze/gg__art-79.txt",
+  "p": 2,
+  "covers": [
+   "2.1"
+  ]
+ },
+ {
+  "id": "einb-wesensgehalt",
+  "deck": "rechte",
+  "q": "Ein Gesetz darf manche Grundrechte einschränken. Wo ist dabei auf jeden Fall Schluss?",
+  "a": "Beim Wesensgehalt, also beim Kern des Grundrechts. Er darf in keinem Fall angetastet werden.",
+  "key": [
+   "Wesensgehalt bleibt unberührt"
+  ],
+  "quote": "In keinem Falle darf ein Grundrecht in seinem Wesensgehalt angetastet werden.",
+  "src": "source:gesetze/gg__art-19.txt",
+  "p": 2,
+  "covers": [
+   "2.1"
+  ]
+ },
+ {
+  "id": "einb-grundrecht-gesetz-nicht-fuer-einzelfall",
+  "deck": "rechte",
+  "q": "Darf das Parlament ein Gesetz machen, das die Versammlungsfreiheit nur für eine einzige bestimmte Demonstration einschränkt?",
+  "a": "Nein. Ein Gesetz, das ein Grundrecht einschränkt, muss allgemein gelten und nicht nur für den Einzelfall.",
+  "key": [
+   "nein",
+   "Gesetz muss allgemein gelten"
+  ],
+  "quote": "Soweit nach diesem Grundgesetz ein Grundrecht durch Gesetz oder auf Grund eines Gesetzes eingeschränkt werden kann, muß das Gesetz allgemein und nicht nur für den Einzelfall gelten.",
+  "src": "source:gesetze/gg__art-19.txt",
+  "p": 2,
+  "covers": [
+   "2.1"
+  ]
+ },
+ {
+  "id": "einb-grundrechte-verwirken",
+  "deck": "rechte",
+  "q": "Jemand missbraucht die Pressefreiheit, um gegen die freiheitliche demokratische Grundordnung zu kämpfen. Was kann ihm passieren, und wer spricht es aus?",
+  "a": "Er kann dieses Grundrecht verlieren (es „verwirken“). Das spricht das Bundesverfassungsgericht aus.",
+  "key": [
+   "Grundrecht verwirkt",
+   "Bundesverfassungsgericht"
+  ],
+  "quote": "Wer die Freiheit der Meinungsäußerung, insbesondere die Pressefreiheit (Artikel 5 Abs. 1), die Lehrfreiheit (Artikel 5 Abs. 3), die Versammlungsfreiheit (Artikel 8), die Vereinigungsfreiheit (Artikel 9), das Brief-, Post- und Fernmeldegeheimnis (Artikel 10), das Eigentum (Artikel 14) oder das Asylrecht (Artikel 16a) zum Kampfe gegen die freiheitliche demokratische Grundordnung mißbraucht, verwirkt diese Grundrechte. Die Verwirkung und ihr Ausmaß werden durch das Bundesverfassungsgericht ausgesprochen.",
+  "src": "source:gesetze/gg__art-18.txt",
+  "p": 3,
+  "covers": [
+   "2.1"
+  ]
+ },
+ {
+  "id": "einb-menschenwuerde-polizei-und-amt",
+  "deck": "rechte",
+  "q": "Ein Beamter behandelt eine Frau ohne deutschen Pass wie ein Ding und nicht wie einen Menschen. Er sagt: „Die Menschenwürde gilt hier nur für Deutsche.“ Stimmt das?",
+  "a": "Nein. Das Grundgesetz schützt die Würde des Menschen, nicht nur die der Deutschen. Alle staatliche Gewalt muss sie achten.",
+  "key": [
+   "nein",
+   "Würde jedes Menschen",
+   "gilt für alle staatliche Gewalt"
+  ],
+  "quote": "Die Würde des Menschen ist unantastbar. Sie zu achten und zu schützen ist Verpflichtung aller staatlichen Gewalt.",
+  "src": "source:gesetze/gg__art-1.txt",
+  "p": 2,
+  "covers": [
+   "2.2"
+  ]
+ },
+ {
+  "id": "einb-menschenwuerde-leitprinzip",
+  "deck": "rechte",
+  "q": "Welche Rolle spielt die Menschenwürde für die ganze Verfassung?",
+  "a": "Sie ist ihr Leitprinzip. Sie steht in Artikel 1 des Grundgesetzes.",
+  "key": [
+   "Leitprinzip",
+   "Artikel 1"
+  ],
+  "quote": "Menschenwürde als Leitprinzip der Verfassung (Art. 1 GG)",
+  "src": "source:gesetze/einbtestv__anlage-2.txt",
+  "p": 2,
+  "covers": [
+   "2.2"
+  ]
+ },
+ {
+  "id": "einb-menschenrechte-grundlage",
+  "deck": "rechte",
+  "q": "Wofür sind die Menschenrechte nach dem Grundgesetz die Grundlage?",
+  "a": "Für jede menschliche Gemeinschaft, für den Frieden und für die Gerechtigkeit in der Welt.",
+  "key": [
+   "menschliche Gemeinschaft",
+   "Frieden",
+   "Gerechtigkeit"
+  ],
+  "quote": "Das Deutsche Volk bekennt sich darum zu unverletzlichen und unveräußerlichen Menschenrechten als Grundlage jeder menschlichen Gemeinschaft, des Friedens und der Gerechtigkeit in der Welt.",
+  "src": "source:gesetze/gg__art-1.txt",
+  "p": 3,
+  "covers": [
+   "2.2"
+  ]
+ },
+ {
+  "id": "einb-freie-entfaltung-grenzen",
+  "deck": "rechte",
+  "q": "Mira will so leben, wie es ihr gefällt. Welches Recht hat sie, und wo sind die Grenzen?",
+  "a": "Sie hat das Recht auf freie Entfaltung ihrer Persönlichkeit. Sie darf dabei nicht die Rechte anderer verletzen und nicht gegen die verfassungsmäßige Ordnung oder das Sittengesetz verstoßen.",
+  "key": [
+   "freie Entfaltung",
+   "Rechte anderer",
+   "verfassungsmäßige Ordnung",
+   "Sittengesetz"
+  ],
+  "quote": "Jeder hat das Recht auf die freie Entfaltung seiner Persönlichkeit, soweit er nicht die Rechte anderer verletzt und nicht gegen die verfassungsmäßige Ordnung oder das Sittengesetz verstößt.",
+  "src": "source:gesetze/gg__art-2.txt",
+  "p": 1,
+  "covers": [
+   "2.2"
+  ]
+ },
+ {
+  "id": "einb-koerperliche-unversehrtheit",
+  "deck": "rechte",
+  "q": "Welches Grundrecht schützt einen Menschen davor, geschlagen oder verletzt zu werden? Wer hat dieses Recht?",
+  "a": "Das Recht auf Leben und körperliche Unversehrtheit. Jeder hat es.",
+  "key": [
+   "Leben und körperliche Unversehrtheit",
+   "jeder"
+  ],
+  "quote": "Jeder hat das Recht auf Leben und körperliche Unversehrtheit.",
+  "src": "source:gesetze/gg__art-2.txt",
+  "p": 1,
+  "covers": [
+   "2.2"
+  ]
+ },
+ {
+  "id": "einb-eingriff-nur-auf-grund-eines-gesetzes",
+  "deck": "rechte",
+  "q": "Darf der Staat jemandem die Freiheit nehmen, nur weil ein Beamter das für richtig hält?",
+  "a": "Nein. Die Freiheit der Person ist unverletzlich. Der Staat darf nur auf Grund eines Gesetzes eingreifen.",
+  "key": [
+   "nein",
+   "nur auf Grund eines Gesetzes"
+  ],
+  "quote": "Jeder hat das Recht auf Leben und körperliche Unversehrtheit. Die Freiheit der Person ist unverletzlich. In diese Rechte darf nur auf Grund eines Gesetzes eingegriffen werden.",
+  "src": "source:gesetze/gg__art-2.txt",
+  "p": 2,
+  "covers": [
+   "2.2"
+  ]
+ },
+ {
+  "id": "einb-vor-dem-gesetz-gleich",
+  "deck": "rechte",
+  "q": "Ein reicher Unternehmer und eine Putzkraft stehen wegen der gleichen Sache vor Gericht. Zählt der Unternehmer vor dem Gesetz mehr?",
+  "a": "Nein. Alle Menschen sind vor dem Gesetz gleich.",
+  "key": [
+   "nein",
+   "alle sind gleich"
+  ],
+  "quote": "Alle Menschen sind vor dem Gesetz gleich.",
+  "src": "source:gesetze/gg__art-3.txt",
+  "p": 1,
+  "covers": [
+   "2.3"
+  ]
+ },
+ {
+  "id": "einb-maenner-und-frauen-gleichberechtigt",
+  "deck": "rechte",
+  "q": "Ein Mann sagt zu seiner Frau: „Ich bin der Mann, also habe ich mehr Rechte als du.“ Stimmt das nach dem Grundgesetz?",
+  "a": "Nein. Männer und Frauen sind gleichberechtigt.",
+  "key": [
+   "nein",
+   "gleichberechtigt"
+  ],
+  "quote": "Männer und Frauen sind gleichberechtigt.",
+  "src": "source:gesetze/gg__art-3.txt",
+  "p": 1,
+  "covers": [
+   "2.3"
+  ]
+ },
+ {
+  "id": "einb-staat-foerdert-gleichberechtigung",
+  "deck": "rechte",
+  "q": "Die Gleichberechtigung steht im Grundgesetz. Muss der Staat darüber hinaus etwas dafür tun?",
+  "a": "Ja. Er fördert, dass die Gleichberechtigung wirklich umgesetzt wird. Er wirkt auch darauf hin, dass bestehende Nachteile verschwinden.",
+  "key": [
+   "ja",
+   "Umsetzung fördern",
+   "Nachteile beseitigen"
+  ],
+  "quote": "Männer und Frauen sind gleichberechtigt. Der Staat fördert die tatsächliche Durchsetzung der Gleichberechtigung von Frauen und Männern und wirkt auf die Beseitigung bestehender Nachteile hin.",
+  "src": "source:gesetze/gg__art-3.txt",
+  "p": 2,
+  "covers": [
+   "2.3"
+  ]
+ },
+ {
+  "id": "einb-verbotene-gruende-der-benachteiligung",
+  "deck": "rechte",
+  "q": "Aus welchen Gründen darf niemand benachteiligt oder bevorzugt werden? Nenne mindestens vier.",
+  "a": "Zum Beispiel wegen des Geschlechts, der Sprache, der Herkunft, des Glaubens oder der politischen Anschauungen.",
+  "key": [
+   "Geschlecht",
+   "Sprache",
+   "Herkunft",
+   "Glaube oder politische Anschauung"
+  ],
+  "quote": "Niemand darf wegen seines Geschlechtes, seiner Abstammung, seiner Rasse, seiner Sprache, seiner Heimat und Herkunft, seines Glaubens, seiner religiösen oder politischen Anschauungen benachteiligt oder bevorzugt werden.",
+  "src": "source:gesetze/gg__art-3.txt",
+  "p": 1,
+  "covers": [
+   "2.3"
+  ]
+ },
+ {
+  "id": "einb-altes-recht-gegen-gleichberechtigung",
+  "deck": "rechte",
+  "q": "Als das Grundgesetz neu war, gab es noch Gesetze, die der Gleichberechtigung von Männern und Frauen (Artikel 3 Absatz 2) widersprachen. Bis wann durften sie höchstens weiter gelten?",
+  "a": "Höchstens bis zum 31. März 1953.",
+  "key": [
+   "31. März 1953"
+  ],
+  "quote": "Das dem Artikel 3 Abs. 2 entgegenstehende Recht bleibt bis zu seiner Anpassung an diese Bestimmung des Grundgesetzes in Kraft, jedoch nicht länger als bis zum 31. März 1953.",
+  "src": "source:gesetze/gg__art-117.txt",
+  "p": 3,
+  "covers": [
+   "2.3"
+  ]
+ },
+ {
+  "id": "einb-religion-ungestoert-ausueben",
+  "deck": "rechte",
+  "q": "Es geht nicht nur darum, im Stillen zu glauben. Was garantiert das Grundgesetz Menschen, die ihre Religion auch leben wollen?",
+  "a": "Es gewährleistet die ungestörte Religionsausübung.",
+  "key": [
+   "ungestörte Religionsausübung"
+  ],
+  "quote": "Die ungestörte Religionsausübung wird gewährleistet.",
+  "src": "source:gesetze/gg__art-4.txt",
+  "p": 1,
+  "covers": [
+   "2.4"
+  ]
+ },
+ {
+  "id": "einb-kriegsdienst-und-gewissen",
+  "deck": "rechte",
+  "q": "David kann es nicht mit seinem Gewissen vereinbaren, mit einer Waffe zu kämpfen. Darf man ihn zum Kriegsdienst mit der Waffe zwingen?",
+  "a": "Nein. Niemand darf gegen sein Gewissen dazu gezwungen werden.",
+  "key": [
+   "nein",
+   "nicht gegen das Gewissen"
+  ],
+  "quote": "Niemand darf gegen sein Gewissen zum Kriegsdienst mit der Waffe gezwungen werden.",
+  "src": "source:gesetze/gg__art-4.txt",
+  "p": 2,
+  "covers": [
+   "2.4"
+  ]
+ },
+ {
+  "id": "einb-informationsfreiheit",
+  "deck": "rechte",
+  "q": "Darf eine Behörde dir verbieten, allgemein zugängliche Nachrichten zu lesen, nur weil sie die Regierung kritisieren?",
+  "a": "Nein. Jeder darf sich aus allgemein zugänglichen Quellen ungehindert informieren.",
+  "key": [
+   "nein",
+   "allgemein zugängliche Quellen",
+   "ungehindert"
+  ],
+  "quote": "Jeder hat das Recht, seine Meinung in Wort, Schrift und Bild frei zu äußern und zu verbreiten und sich aus allgemein zugänglichen Quellen ungehindert zu unterrichten.",
+  "src": "source:gesetze/gg__art-5.txt",
+  "p": 2,
+  "covers": [
+   "2.4"
+  ]
+ },
+ {
+  "id": "einb-freiheit-auch-fuer-rundfunk",
+  "deck": "rechte",
+  "q": "Gilt die Freiheit der Medien nur für gedruckte Zeitungen?",
+  "a": "Nein. Auch die Berichterstattung durch Rundfunk und Film ist frei.",
+  "key": [
+   "nein",
+   "auch Rundfunk und Film"
+  ],
+  "quote": "Die Pressefreiheit und die Freiheit der Berichterstattung durch Rundfunk und Film werden gewährleistet.",
+  "src": "source:gesetze/gg__art-5.txt",
+  "p": 3,
+  "covers": [
+   "2.4"
+  ]
+ },
+ {
+  "id": "einb-kunst-und-wissenschaft-frei",
+  "deck": "rechte",
+  "q": "Ein Professor lehrt an einer Universität. Die Lehre ist frei. Wovon befreit ihn das trotzdem nicht?",
+  "a": "Von der Treue zur Verfassung.",
+  "key": [
+   "Treue zur Verfassung"
+  ],
+  "quote": "Kunst und Wissenschaft, Forschung und Lehre sind frei. Die Freiheit der Lehre entbindet nicht von der Treue zur Verfassung.",
+  "src": "source:gesetze/gg__art-5.txt",
+  "p": 2,
+  "covers": [
+   "2.4"
+  ]
+ },
+ {
+  "id": "einb-ehe-und-familie-geschuetzt",
+  "deck": "rechte",
+  "q": "Was stellt das Grundgesetz unter den besonderen Schutz des Staates: nur die Ehe, nur die Familie oder beides?",
+  "a": "Beides. Ehe und Familie stehen unter dem besonderen Schutz der staatlichen Ordnung.",
+  "key": [
+   "Ehe",
+   "Familie",
+   "besonderer Schutz"
+  ],
+  "quote": "Ehe und Familie stehen unter dem besonderen Schutze der staatlichen Ordnung.",
+  "src": "source:gesetze/gg__art-6.txt",
+  "p": 1,
+  "covers": [
+   "2.5"
+  ]
+ },
+ {
+  "id": "einb-religionsunterricht-ordentliches-lehrfach",
+  "deck": "rechte",
+  "q": "Ist Religion an öffentlichen Schulen nach dem Grundgesetz ein normales Schulfach?",
+  "a": "Ja, der Religionsunterricht ist dort ordentliches Lehrfach. Eine Ausnahme sind die bekenntnisfreien Schulen.",
+  "key": [
+   "ordentliches Lehrfach",
+   "Ausnahme: bekenntnisfreie Schulen"
+  ],
+  "quote": "Der Religionsunterricht ist in den öffentlichen Schulen mit Ausnahme der bekenntnisfreien Schulen ordentliches Lehrfach.",
+  "src": "source:gesetze/gg__art-7.txt",
+  "p": 2,
+  "covers": [
+   "2.5"
+  ]
+ },
+ {
+  "id": "einb-lehrer-nicht-zum-religionsunterricht-zwingen",
+  "deck": "rechte",
+  "q": "An einer Schule fehlt jemand für den Religionsunterricht. Die Schulleiterin will Herrn Kaya dazu zwingen, obwohl er nicht will. Geht das?",
+  "a": "Nein. Kein Lehrer darf gegen seinen Willen dazu verpflichtet werden.",
+  "key": [
+   "nein",
+   "nur freiwillig"
+  ],
+  "quote": "Kein Lehrer darf gegen seinen Willen verpflichtet werden, Religionsunterricht zu erteilen.",
+  "src": "source:gesetze/gg__art-7.txt",
+  "p": 3,
+  "covers": [
+   "2.5"
+  ]
+ },
+ {
+  "id": "einb-privatschule-gruenden",
+  "deck": "rechte",
+  "q": "Eltern wollen eine private Schule gründen, die eine öffentliche Schule ersetzt. Dürfen sie einfach anfangen?",
+  "a": "Nein. Das Recht, private Schulen zu errichten, ist zwar gewährleistet. Aber eine Schule als Ersatz für eine öffentliche braucht die Genehmigung des Staates.",
+  "key": [
+   "Recht auf private Schulen",
+   "Genehmigung des Staates nötig"
+  ],
+  "quote": "Das Recht zur Errichtung von privaten Schulen wird gewährleistet. Private Schulen als Ersatz für öffentliche Schulen bedürfen der Genehmigung des Staates und unterstehen den Landesgesetzen.",
+  "src": "source:gesetze/gg__art-7.txt",
+  "p": 2,
+  "covers": [
+   "2.5"
+  ]
+ },
+ {
+  "id": "einb-wer-ist-deutscher",
+  "deck": "rechte",
+  "q": "Einige Grundrechte gelten für „alle Deutschen“. Wer gehört nach dem Grundgesetz vor allem dazu?",
+  "a": "Wer die deutsche Staatsangehörigkeit besitzt. Dazu kommen bestimmte Flüchtlinge und Vertriebene deutscher Volkszugehörigkeit mit ihren Ehegatten und Nachkommen.",
+  "key": [
+   "deutsche Staatsangehörigkeit",
+   "bestimmte Flüchtlinge und Vertriebene"
+  ],
+  "quote": "Deutscher im Sinne dieses Grundgesetzes ist vorbehaltlich anderweitiger gesetzlicher Regelung, wer die deutsche Staatsangehörigkeit besitzt oder als Flüchtling oder Vertriebener deutscher Volkszugehörigkeit oder als dessen Ehegatte oder Abkömmling in dem Gebiete des Deutschen Reiches nach dem Stande vom 31. Dezember 1937 Aufnahme gefunden hat.",
+  "src": "source:gesetze/gg__art-116.txt",
+  "p": 2,
+  "covers": [
+   "2.6"
+  ]
+ },
+ {
+  "id": "einb-deutschenrechte-und-auslaender",
+  "deck": "rechte",
+  "q": "Manche Rechte sind an die deutsche Staatsangehörigkeit gebunden. Gehen Ausländer dann immer leer aus?",
+  "a": "Nein. Diese Rechte gelten zum Teil auch für Ausländer, und zwar über Artikel 2 des Grundgesetzes oder über andere Gesetze.",
+  "key": [
+   "nein",
+   "zum Teil auch für Ausländer",
+   "über Artikel 2 oder andere Gesetze"
+  ],
+  "quote": "wissen, dass es Rechte gibt, die an die deutsche Staatsangehörigkeit gebunden sind, die z. T. über Art. 2 GG oder andere Gesetze auch für Ausländer gelten.",
+  "src": "source:gesetze/einbtestv__anlage-2.txt",
+  "p": 2,
+  "covers": [
+   "2.6"
+  ]
+ },
+ {
+  "id": "einb-versammlungsfreiheit-bedingungen",
+  "deck": "rechte",
+  "q": "Einige Deutsche wollen sich versammeln. Brauchen sie dafür grundsätzlich eine Erlaubnis, und wie muss die Versammlung sein?",
+  "a": "Grundsätzlich brauchen sie keine Anmeldung oder Erlaubnis. Die Versammlung muss friedlich und ohne Waffen sein. Unter freiem Himmel kann ein Gesetz das Recht aber beschränken.",
+  "key": [
+   "grundsätzlich keine Erlaubnis",
+   "friedlich",
+   "ohne Waffen"
+  ],
+  "quote": "Alle Deutschen haben das Recht, sich ohne Anmeldung oder Erlaubnis friedlich und ohne Waffen zu versammeln. (2) Für Versammlungen unter freiem Himmel kann dieses Recht durch Gesetz oder auf Grund eines Gesetzes beschränkt werden.",
+  "src": "source:gesetze/gg__art-8.txt",
+  "p": 1,
+  "covers": [
+   "2.6"
+  ]
+ },
+ {
+  "id": "einb-verein-gruenden",
+  "deck": "rechte",
+  "q": "Einige deutsche Nachbarn wollen einen Kulturverein gründen. Welches Grundrecht haben sie dafür?",
+  "a": "Das Recht, Vereine und Gesellschaften zu bilden. Alle Deutschen haben es.",
+  "key": [
+   "Vereine und Gesellschaften bilden"
+  ],
+  "quote": "Alle Deutschen haben das Recht, Vereine und Gesellschaften zu bilden.",
+  "src": "source:gesetze/gg__art-9.txt",
+  "p": 1,
+  "covers": [
+   "2.6"
+  ]
+ },
+ {
+  "id": "einb-verbotene-vereinigungen",
+  "deck": "rechte",
+  "q": "Welche Vereinigungen sind verboten, obwohl man Vereine frei gründen darf?",
+  "a": "Vereinigungen, deren Zwecke oder Tätigkeit gegen die Strafgesetze verstoßen. Auch solche, die sich gegen die verfassungsmäßige Ordnung oder gegen die Völkerverständigung richten.",
+  "key": [
+   "gegen Strafgesetze",
+   "gegen die verfassungsmäßige Ordnung",
+   "gegen Völkerverständigung"
+  ],
+  "quote": "Vereinigungen, deren Zwecke oder deren Tätigkeit den Strafgesetzen zuwiderlaufen oder die sich gegen die verfassungsmäßige Ordnung oder gegen den Gedanken der Völkerverständigung richten, sind verboten.",
+  "src": "source:gesetze/gg__art-9.txt",
+  "p": 2,
+  "covers": [
+   "2.6"
+  ]
+ },
+ {
+  "id": "einb-vereinigung-fuer-arbeitsbedingungen",
+  "deck": "rechte",
+  "q": "Maria ist keine Deutsche und arbeitet in einer Fabrik. Sie will mit anderen eine Vereinigung bilden, um bessere Arbeitsbedingungen zu erreichen. Hat sie dieses Recht?",
+  "a": "Ja. Dieses Recht ist für jedermann und für alle Berufe gewährleistet.",
+  "key": [
+   "ja",
+   "jedermann",
+   "alle Berufe"
+  ],
+  "quote": "Das Recht, zur Wahrung und Förderung der Arbeits- und Wirtschaftsbedingungen Vereinigungen zu bilden, ist für jedermann und für alle Berufe gewährleistet.",
+  "src": "source:gesetze/gg__art-9.txt",
+  "p": 2,
+  "covers": [
+   "2.6"
+  ]
+ },
+ {
+  "id": "einb-beruf-frei-waehlen",
+  "deck": "rechte",
+  "q": "Was dürfen alle Deutschen rund um Arbeit und Ausbildung frei wählen? Was darf ein Gesetz regeln?",
+  "a": "Frei wählen dürfen sie Beruf, Arbeitsplatz und Ausbildungsstätte. Die Ausübung des Berufs kann durch Gesetz geregelt werden.",
+  "key": [
+   "Beruf",
+   "Arbeitsplatz",
+   "Ausbildungsstätte",
+   "Ausübung kann geregelt werden"
+  ],
+  "quote": "Alle Deutschen haben das Recht, Beruf, Arbeitsplatz und Ausbildungsstätte frei zu wählen. Die Berufsausübung kann durch Gesetz oder auf Grund eines Gesetzes geregelt werden.",
+  "src": "source:gesetze/gg__art-12.txt",
+  "p": 1,
+  "covers": [
+   "2.6"
+  ]
+ },
+ {
+  "id": "einb-zugang-zu-oeffentlichen-aemtern",
+  "deck": "rechte",
+  "q": "Zwei Deutsche bewerben sich für ein öffentliches Amt. Worauf kommt es an: auf Freunde im Amt oder auf etwas anderes?",
+  "a": "Auf Eignung, Befähigung und fachliche Leistung. Danach hat jeder Deutsche gleichen Zugang zu jedem öffentlichen Amt.",
+  "key": [
+   "Eignung",
+   "Befähigung",
+   "fachliche Leistung"
+  ],
+  "quote": "Jeder Deutsche hat nach seiner Eignung, Befähigung und fachlichen Leistung gleichen Zugang zu jedem öffentlichen Amte.",
+  "src": "source:gesetze/gg__art-33.txt",
+  "p": 2,
+  "covers": [
+   "2.6"
+  ]
+ },
+ {
+  "id": "einb-keine-auslieferung-deutscher",
+  "deck": "rechte",
+  "q": "Darf Deutschland einen eigenen Staatsbürger an ein fremdes Land ausliefern?",
+  "a": "Grundsätzlich nein. Ein Gesetz kann aber Ausnahmen erlauben: für EU-Staaten und für einen internationalen Gerichtshof, soweit rechtsstaatliche Grundsätze gewahrt sind.",
+  "key": [
+   "grundsätzlich nein",
+   "Ausnahmen: EU-Staaten, internationaler Gerichtshof"
+  ],
+  "quote": "Kein Deutscher darf an das Ausland ausgeliefert werden. Durch Gesetz kann eine abweichende Regelung für Auslieferungen an einen Mitgliedstaat der Europäischen Union oder an einen internationalen Gerichtshof getroffen werden, soweit rechtsstaatliche Grundsätze gewahrt sind.",
+  "src": "source:gesetze/gg__art-16.txt",
+  "p": 3,
+  "covers": [
+   "2.6"
+  ]
+ },
+ {
+  "id": "einb-wohnung-unverletzlich",
+  "deck": "rechte",
+  "q": "Zwei Polizisten haben eine Vermutung und wollen Ninas Wohnung durchsuchen. Es ist nicht eilig. Wer muss die Durchsuchung anordnen?",
+  "a": "Ein Richter. Die Wohnung ist unverletzlich. Nur bei Gefahr im Verzug, also wenn es sehr eilt, dürfen es auch andere gesetzlich vorgesehene Stellen anordnen.",
+  "key": [
+   "ein Richter",
+   "Wohnung ist unverletzlich",
+   "Ausnahme: Gefahr im Verzug"
+  ],
+  "quote": "Die Wohnung ist unverletzlich. (2) Durchsuchungen dürfen nur durch den Richter, bei Gefahr im Verzuge auch durch die in den Gesetzen vorgesehenen anderen Organe angeordnet und nur in der dort vorgeschriebenen Form durchgeführt werden.",
+  "src": "source:gesetze/gg__art-13.txt",
+  "p": 1,
+  "covers": [
+   "2.7"
+  ]
+ },
+ {
+  "id": "einb-eigentum-und-erbrecht",
+  "deck": "rechte",
+  "q": "Frau Demir gehört ein Haus. Sie will es später ihren Kindern vererben. Welche zwei Rechte schützen sie dabei?",
+  "a": "Das Eigentum und das Erbrecht. Beide werden gewährleistet. Was genau gilt und wo die Grenzen sind, bestimmen die Gesetze.",
+  "key": [
+   "Eigentum",
+   "Erbrecht",
+   "Grenzen durch Gesetze"
+  ],
+  "quote": "Das Eigentum und das Erbrecht werden gewährleistet. Inhalt und Schranken werden durch die Gesetze bestimmt.",
+  "src": "source:gesetze/gg__art-14.txt",
+  "p": 1,
+  "covers": [
+   "2.7"
+  ]
+ },
+ {
+  "id": "einb-enteignung-bedingungen",
+  "deck": "rechte",
+  "q": "Für eine neue Bahnstrecke soll ein Bauer sein Feld gegen seinen Willen abgeben. Wann ist eine solche Enteignung zulässig?",
+  "a": "Nur zum Wohl der Allgemeinheit. Außerdem muss ein Gesetz die Grundlage sein, das Art und Höhe der Entschädigung regelt.",
+  "key": [
+   "Wohl der Allgemeinheit",
+   "gesetzliche Grundlage",
+   "Entschädigung"
+  ],
+  "quote": "Eine Enteignung ist nur zum Wohle der Allgemeinheit zulässig. Sie darf nur durch Gesetz oder auf Grund eines Gesetzes erfolgen, das Art und Ausmaß der Entschädigung regelt.",
+  "src": "source:gesetze/gg__art-14.txt",
+  "p": 2,
+  "covers": [
+   "2.7"
+  ]
+ },
+ {
+  "id": "einb-enteignung-streit-um-geld",
+  "deck": "rechte",
+  "q": "Jemand wird enteignet und findet die Entschädigung zu niedrig. Was kann er tun?",
+  "a": "Er kann vor die ordentlichen Gerichte gehen und dort über die Höhe der Entschädigung streiten.",
+  "key": [
+   "vor die ordentlichen Gerichte gehen"
+  ],
+  "quote": "Die Entschädigung ist unter gerechter Abwägung der Interessen der Allgemeinheit und der Beteiligten zu bestimmen. Wegen der Höhe der Entschädigung steht im Streitfalle der Rechtsweg vor den ordentlichen Gerichten offen.",
+  "src": "source:gesetze/gg__art-14.txt",
+  "p": 3,
+  "covers": [
+   "2.7"
+  ]
+ },
+ {
+  "id": "einb-asylrecht-wer",
+  "deck": "rechte",
+  "q": "Wem gibt das Grundgesetz ein Recht auf Asyl? Wer kann sich wegen seines Reisewegs nicht darauf berufen?",
+  "a": "Politisch Verfolgte haben Asylrecht. Nicht darauf berufen kann sich, wer aus einem Mitgliedstaat der Europäischen Gemeinschaften einreist. Das gilt auch für andere Staaten, in denen die Regeln für Flüchtlinge und Menschenrechte sicher angewendet werden.",
+  "key": [
+   "politisch Verfolgte",
+   "nicht bei Einreise aus Mitgliedstaaten der Europäischen Gemeinschaften",
+   "nicht aus anderen sicheren Staaten"
+  ],
+  "quote": "Politisch Verfolgte genießen Asylrecht. (2) Auf Absatz 1 kann sich nicht berufen, wer aus einem Mitgliedstaat der Europäischen Gemeinschaften oder aus einem anderen Drittstaat einreist, in dem die Anwendung des Abkommens über die Rechtsstellung der Flüchtlinge und der Konvention zum Schutze der Menschenrechte und Grundfreiheiten sichergestellt ist.",
+  "src": "source:gesetze/gg__art-16a.txt",
+  "p": 1,
+  "covers": [
+   "2.7"
+  ]
+ },
+ {
+  "id": "einb-petitionsrecht",
+  "deck": "rechte",
+  "q": "Amir ist kein Deutscher. Er ärgert sich über eine Regelung und will sich beim Parlament beschweren. Darf er das, und in welcher Form?",
+  "a": "Ja. Jedermann darf sich mit Bitten oder Beschwerden an die zuständigen Stellen und an die Volksvertretung wenden. Das geht schriftlich.",
+  "key": [
+   "ja",
+   "jedermann",
+   "schriftlich"
+  ],
+  "quote": "Jedermann hat das Recht, sich einzeln oder in Gemeinschaft mit anderen schriftlich mit Bitten oder Beschwerden an die zuständigen Stellen und an die Volksvertretung zu wenden.",
+  "src": "source:gesetze/gg__art-17.txt",
+  "p": 1,
+  "covers": [
+   "2.7"
+  ]
+ },
+ {
+  "id": "einb-petitionsausschuss",
+  "deck": "rechte",
+  "q": "Eine Bürgerin schickt eine Beschwerde an den Bundestag. Wer behandelt sie dort?",
+  "a": "Der Petitionsausschuss des Bundestages.",
+  "key": [
+   "Petitionsausschuss"
+  ],
+  "quote": "Der Bundestag bestellt einen Petitionsausschuß, dem die Behandlung der nach Artikel 17 an den Bundestag gerichteten Bitten und Beschwerden obliegt.",
+  "src": "source:gesetze/gg__art-45c.txt",
+  "p": 2,
+  "covers": [
+   "2.7"
+  ]
+ },
+ {
+  "id": "einb-gleiche-rechte-und-pflichten-in-jedem-land",
+  "deck": "rechte",
+  "q": "Eine deutsche Familie zieht von Bayern nach Sachsen. Ändern sich dadurch ihre staatsbürgerlichen Rechte und Pflichten?",
+  "a": "Nein. Jeder Deutsche hat in jedem Land die gleichen staatsbürgerlichen Rechte und Pflichten.",
+  "key": [
+   "nein",
+   "in jedem Land gleich"
+  ],
+  "quote": "Jeder Deutsche hat in jedem Lande die gleichen staatsbürgerlichen Rechte und Pflichten.",
+  "src": "source:gesetze/gg__art-33.txt",
+  "p": 1,
+  "covers": [
+   "2.8"
+  ]
+ },
+ {
+  "id": "einb-eigentum-verpflichtet",
+  "deck": "rechte",
+  "q": "„Das gehört mir, also geht es die anderen nichts an.“ Was sagt das Grundgesetz dazu?",
+  "a": "Eigentum verpflichtet. Wem etwas gehört, der soll es so gebrauchen, dass es auch dem Wohl der Allgemeinheit dient.",
+  "key": [
+   "Eigentum verpflichtet",
+   "Wohl der Allgemeinheit"
+  ],
+  "quote": "Eigentum verpflichtet. Sein Gebrauch soll zugleich dem Wohle der Allgemeinheit dienen.",
+  "src": "source:gesetze/gg__art-14.txt",
+  "p": 1,
+  "covers": [
+   "2.8"
+  ]
+ },
+ {
+  "id": "einb-pflichten-wozu",
+  "deck": "rechte",
+  "q": "Warum hat man in einer Gemeinschaft auch Pflichten und nicht nur Rechte?",
+  "a": "Damit das Gemeinwohl gewahrt bleibt, also das Wohl aller.",
+  "key": [
+   "Gemeinwohl wahren"
+  ],
+  "quote": "wissen, dass an das Leben in einer Gemeinschaft zur Wahrung des Gemeinwohls Pflichten geknüpft sind.",
+  "src": "source:gesetze/einbtestv__anlage-2.txt",
+  "p": 2,
+  "covers": [
+   "2.8"
+  ]
+ },
+ {
+  "id": "einb-pflichten-beispiele",
+  "deck": "rechte",
+  "q": "Das Rahmencurriculum für den Einbürgerungskurs nennt Pflichten, deren Bedeutung man verstehen soll. Nenne drei davon.",
+  "a": "Zum Beispiel die Elternpflicht, die Schulpflicht und die Wehrpflicht.",
+  "key": [
+   "Elternpflicht",
+   "Schulpflicht",
+   "Wehrpflicht"
+  ],
+  "quote": "verstehen die Bedeutung von Elternpflicht, Schulpflicht, Wehrpflicht, Zivildienst und den Grundsatz „Eigentum verpflichtet“.",
+  "src": "source:gesetze/einbtestv__anlage-2.txt",
+  "p": 1,
+  "covers": [
+   "2.8"
+  ]
+ },
+ {
+  "id": "einb-wehrdienst-maenner-ab-18",
+  "deck": "rechte",
+  "q": "Wen kann der Staat nach dem Grundgesetz grundsätzlich zum Dienst in den Streitkräften verpflichten, und ab welchem Alter?",
+  "a": "Männer, ab dem vollendeten achtzehnten Lebensjahr, also ab 18 Jahren. Das Grundgesetz sagt „können“, nicht „müssen“.",
+  "key": [
+   "Männer",
+   "ab 18 Jahren",
+   "möglich, nicht zwingend"
+  ],
+  "quote": "Männer können vom vollendeten achtzehnten Lebensjahr an zum Dienst in den Streitkräften, im Bundesgrenzschutz oder in einem Zivilschutzverband verpflichtet werden.",
+  "src": "source:gesetze/gg__art-12a.txt",
+  "p": 2,
+  "covers": [
+   "2.8"
+  ]
+ },
+ {
+  "id": "einb-ersatzdienst-dauer",
+  "deck": "rechte",
+  "q": "Ein Mann verweigert aus Gewissensgründen den Kriegsdienst mit der Waffe. Wozu kann er stattdessen verpflichtet werden, und darf das länger dauern als der Wehrdienst?",
+  "a": "Er kann zu einem Ersatzdienst verpflichtet werden. Der Ersatzdienst darf nicht länger dauern als der Wehrdienst.",
+  "key": [
+   "Ersatzdienst",
+   "nicht länger als Wehrdienst"
+  ],
+  "quote": "Wer aus Gewissensgründen den Kriegsdienst mit der Waffe verweigert, kann zu einem Ersatzdienst verpflichtet werden. Die Dauer des Ersatzdienstes darf die Dauer des Wehrdienstes nicht übersteigen.",
+  "src": "source:gesetze/gg__art-12a.txt",
+  "p": 2,
+  "covers": [
+   "2.8"
+  ]
+ },
+ {
+  "id": "einb-keine-zwangsarbeit-ausnahme-dienstpflicht",
+  "deck": "rechte",
+  "q": "Artikel 12 Absatz 2 Grundgesetz verbietet es, jemanden zu einer bestimmten Arbeit zu zwingen. Welche Ausnahme nennt dieser Absatz?",
+  "a": "Eine herkömmliche, allgemeine öffentliche Dienstleistungspflicht, die für alle gleich ist.",
+  "key": [
+   "öffentliche Dienstleistungspflicht",
+   "herkömmlich",
+   "für alle gleich"
+  ],
+  "quote": "Niemand darf zu einer bestimmten Arbeit gezwungen werden, außer im Rahmen einer herkömmlichen allgemeinen, für alle gleichen öffentlichen Dienstleistungspflicht.",
+  "src": "source:gesetze/gg__art-12.txt",
+  "p": 3,
+  "covers": [
+   "2.8"
+  ]
+ },
+ {
+  "id": "einb-kv-familie-ohne-beitrag",
+  "deck": "rechte",
+  "q": "Ein Kind ist als Familienangehöriger in der gesetzlichen Krankenkasse versichert. Kostet das einen eigenen Beitrag?",
+  "a": "Nein. Für versicherte Familienangehörige werden keine Beiträge erhoben.",
+  "key": [
+   "kein eigener Beitrag"
+  ],
+  "quote": "Die Leistungen und sonstigen Ausgaben der Krankenkassen werden durch Beiträge finanziert. […] Für versicherte Familienangehörige werden Beiträge nicht erhoben.",
+  "src": "source:gesetze/sgb_5__par-3.txt",
+  "p": 2,
+  "covers": [
+   "2.9"
+  ]
+ },
+ {
+  "id": "einb-gesundheitskarte-beim-arzt",
+  "deck": "rechte",
+  "q": "Du bist gesetzlich versichert und gehst zum Arzt. Was legst du vor der Behandlung vor, und was gilt, wenn es dringend ist?",
+  "a": "Die elektronische Gesundheitskarte. Statt der Karte geht auch eine digitale Identität als Nachweis. In dringenden Fällen kannst du die Karte nachreichen.",
+  "key": [
+   "elektronische Gesundheitskarte",
+   "digitale Identität möglich",
+   "in dringenden Fällen nachreichen"
+  ],
+  "quote": "(2) Versicherte, die ärztliche, zahnärztliche oder psychotherapeutische Behandlung in Anspruch nehmen, haben dem Arzt, Zahnarzt oder Psychotherapeuten vor Beginn der Behandlung ihre elektronische Gesundheitskarte zum Nachweis der Berechtigung zur Inanspruchnahme von Leistungen auszuhändigen. Ab dem 1. Januar 2024 kann der Versicherte den Nachweis nach Satz 1 auch durch eine digitale Identität nach § 291 Absatz 8 erbringen. […] (5) In dringenden Fällen kann die elektronische Gesundheitskarte oder der Berechtigungsschein nachgereicht werden.",
+  "src": "source:gesetze/sgb_5__par-15.txt",
+  "p": 1,
+  "covers": [
+   "2.9"
+  ]
+ },
+ {
+  "id": "einb-freie-arztwahl",
+  "deck": "rechte",
+  "q": "Schreibt dir die gesetzliche Krankenkasse grundsätzlich vor, zu welcher Ärztin du gehst?",
+  "a": "Nein. Du kannst frei wählen unter den Ärzten, die für die Versorgung gesetzlich Versicherter zugelassen sind, und weiteren Stellen, die das Gesetz nennt. Andere Ärzte darfst du nur in Notfällen in Anspruch nehmen.",
+  "key": [
+   "freie Wahl unter zugelassenen Ärzten",
+   "andere nur im Notfall"
+  ],
+  "quote": "(1) Die Versicherten können unter den zur vertragsärztlichen Versorgung zugelassenen Ärzten, den medizinischen Versorgungszentren, den ermächtigten Ärzten, den ermächtigten oder nach § 116b an der ambulanten Versorgung teilnehmenden Einrichtungen, den Zahnkliniken der Krankenkassen, den Eigeneinrichtungen der Krankenkassen nach § 140 Abs. 2 Satz 2, den nach § 72a Abs. 3 vertraglich zur ärztlichen Behandlung verpflichteten Ärzten und Zahnärzten, den zum ambulanten Operieren zugelassenen Krankenhäusern sowie den Einrichtungen nach § 75 Abs. 9 frei wählen. Andere Ärzte dürfen nur in Notfällen in Anspruch genommen werden.",
+  "src": "source:gesetze/sgb_5__par-76.txt",
+  "p": 2,
+  "covers": [
+   "2.9"
+  ]
+ },
+ {
+  "id": "einb-kinder-frueherkennung",
+  "deck": "rechte",
+  "q": "Familie Osman fragt, ob ihre versicherten Kinder auch ohne Krankheit zur Untersuchung gehen können. Was steht ihnen zu, und bis zu welchem Alter?",
+  "a": "Sie haben bis zum 18. Geburtstag Anspruch auf Untersuchungen, die Krankheiten früh erkennen sollen. Gemeint sind Krankheiten, die die Entwicklung des Kindes nicht nur gering gefährden.",
+  "key": [
+   "Früherkennung",
+   "bis 18"
+  ],
+  "quote": "(1) Versicherte Kinder und Jugendliche haben bis zur Vollendung des 18. Lebensjahres Anspruch auf Untersuchungen zur Früherkennung von Krankheiten, die ihre körperliche, geistige oder psycho-soziale Entwicklung in nicht geringfügigem Maße gefährden.",
+  "src": "source:gesetze/sgb_5__par-26.txt",
+  "p": 2,
+  "covers": [
+   "2.9"
+  ]
+ },
+ {
+  "id": "einb-pflegeversicherung-automatisch",
+  "deck": "rechte",
+  "q": "Musst du dich extra um eine Pflegeversicherung kümmern, wenn du gesetzlich krankenversichert bist? Und wenn du privat krankenversichert bist?",
+  "a": "Gesetzlich Versicherte sind kraft Gesetzes in der sozialen Pflegeversicherung. Wer privat krankenversichert ist, muss eine private Pflegeversicherung abschließen.",
+  "key": [
+   "gesetzlich: automatisch dabei",
+   "privat: selbst abschließen"
+  ],
+  "quote": "(2) In den Schutz der sozialen Pflegeversicherung sind kraft Gesetzes alle einbezogen, die in der gesetzlichen Krankenversicherung versichert sind. Wer gegen Krankheit bei einem privaten Krankenversicherungsunternehmen versichert ist, muß eine private Pflegeversicherung abschließen.",
+  "src": "source:gesetze/sgb_11__par-1.txt",
+  "p": 1,
+  "covers": [
+   "2.9"
+  ]
+ },
+ {
+  "id": "einb-pflegegeld-statt-pflegedienst",
+  "deck": "rechte",
+  "q": "Herr Nowak hat Pflegegrad 3. Seine Tochter pflegt ihn zu Hause gut, einen Pflegedienst will er nicht. Welche Leistung kann er stattdessen beantragen?",
+  "a": "Pflegegeld. Das können Pflegebedürftige der Pflegegrade 2 bis 5 beantragen, wenn sie die nötige Pflege und die Hilfe im Haushalt damit selbst sicherstellen.",
+  "key": [
+   "Pflegegeld",
+   "Pflegegrade 2 bis 5",
+   "Pflege selbst sicherstellen"
+  ],
+  "quote": "(1) Pflegebedürftige der Pflegegrade 2 bis 5 können anstelle der häuslichen Pflegehilfe ein Pflegegeld beantragen. Der Anspruch setzt voraus, dass der Pflegebedürftige mit dem Pflegegeld dessen Umfang entsprechend die erforderlichen körperbezogenen Pflegemaßnahmen und pflegerischen Betreuungsmaßnahmen sowie Hilfen bei der Haushaltsführung in geeigneter Weise selbst sicherstellt.",
+  "src": "source:gesetze/sgb_11__par-37.txt",
+  "p": 2,
+  "covers": [
+   "2.9"
+  ]
+ },
+ {
+  "id": "einb-rente-mit-67",
+  "deck": "rechte",
+  "q": "Tina ist 1990 geboren und gesetzlich rentenversichert. Welche zwei Bedingungen muss sie für die normale Altersrente (Regelaltersrente) erfüllen?",
+  "a": "Sie muss die Regelaltersgrenze erreichen, also 67 Jahre alt sein. Außerdem muss sie die allgemeine Wartezeit erfüllen.",
+  "key": [
+   "67 Jahre",
+   "allgemeine Wartezeit erfüllt"
+  ],
+  "quote": "Versicherte haben Anspruch auf Regelaltersrente, wenn sie 1. die Regelaltersgrenze erreicht und 2. die allgemeine Wartezeit erfüllt haben. Die Regelaltersgrenze wird mit Vollendung des 67. Lebensjahres erreicht.",
+  "src": "source:gesetze/sgb_6__par-35.txt",
+  "p": 1,
+  "covers": [
+   "2.9"
+  ]
+ },
+ {
+  "id": "einb-rente-fuenf-jahre-wartezeit",
+  "deck": "rechte",
+  "q": "Ein Zuwanderer möchte später die Regelaltersrente bekommen. Wie lang ist die allgemeine Wartezeit dafür grundsätzlich?",
+  "a": "Fünf Jahre. Diese Wartezeit ist auch Voraussetzung für die Rente wegen verminderter Erwerbsfähigkeit und für die Rente wegen Todes.",
+  "key": [
+   "fünf Jahre"
+  ],
+  "quote": "(1) Die Erfüllung der allgemeinen Wartezeit von fünf Jahren ist Voraussetzung für einen Anspruch auf 1. Regelaltersrente, 2. Rente wegen verminderter Erwerbsfähigkeit und 3. Rente wegen Todes.",
+  "src": "source:gesetze/sgb_6__par-50.txt",
+  "p": 2,
+  "covers": [
+   "2.9"
+  ]
+ },
+ {
+  "id": "einb-rentenarten",
+  "deck": "rechte",
+  "q": "Aus welchen drei Gründen zahlt die gesetzliche Rentenversicherung Renten?",
+  "a": "Wegen Alters, wegen verminderter Erwerbsfähigkeit oder wegen Todes.",
+  "key": [
+   "Alter",
+   "verminderte Erwerbsfähigkeit",
+   "Tod"
+  ],
+  "quote": "(1) Renten werden geleistet wegen Alters, wegen verminderter Erwerbsfähigkeit oder wegen Todes.",
+  "src": "source:gesetze/sgb_6__par-33.txt",
+  "p": 2,
+  "covers": [
+   "2.9"
+  ]
+ },
+ {
+  "id": "einb-unfall-auf-dem-arbeitsweg",
+  "deck": "rechte",
+  "q": "Deniz ist Angestellter und gesetzlich unfallversichert. Er fährt direkt von zu Hause zur Arbeit und stürzt dabei mit dem Rad. Gehört dieser Weg zu den Tätigkeiten, die die gesetzliche Unfallversicherung schützt?",
+  "a": "Ja. Auch der unmittelbare Weg zur Arbeit und zurück ist eine versicherte Tätigkeit, wenn er mit der Arbeit zusammenhängt.",
+  "key": [
+   "ja",
+   "unmittelbarer Arbeitsweg ist versichert"
+  ],
+  "quote": "Arbeitsunfälle sind Unfälle von Versicherten infolge einer den Versicherungsschutz nach § 2, 3 oder 6 begründenden Tätigkeit (versicherte Tätigkeit). […] (2) Versicherte Tätigkeiten sind auch 1. das Zurücklegen des mit der versicherten Tätigkeit zusammenhängenden unmittelbaren Weges nach und von dem Ort der Tätigkeit,",
+  "src": "source:gesetze/sgb_7__par-8.txt",
+  "p": 1,
+  "covers": [
+   "2.9"
+  ]
+ },
+ {
+  "id": "einb-arbeitslosengeld-voraussetzungen",
+  "deck": "rechte",
+  "q": "Ivana hat ihre Stelle verloren. Reicht das allein schon für Arbeitslosengeld? Nenne die Voraussetzungen.",
+  "a": "Nein. Sie muss arbeitslos sein, sich bei der Agentur für Arbeit arbeitslos gemeldet haben und die Anwartschaftszeit erfüllt haben.",
+  "key": [
+   "arbeitslos",
+   "arbeitslos gemeldet",
+   "Anwartschaftszeit erfüllt"
+  ],
+  "quote": "(1) Anspruch auf Arbeitslosengeld bei Arbeitslosigkeit hat, wer 1. arbeitslos ist, 2. sich bei der Agentur für Arbeit arbeitslos gemeldet und 3. die Anwartschaftszeit erfüllt hat.",
+  "src": "source:gesetze/sgb_3__par-137.txt",
+  "p": 1,
+  "covers": [
+   "2.9"
+  ]
+ },
+ {
+  "id": "einb-arbeitsuchend-melden-frist",
+  "deck": "rechte",
+  "q": "Dein befristeter Arbeitsvertrag endet in fünf Monaten. Bis wann musst du dich bei der Agentur für Arbeit arbeitsuchend melden? Und wenn du erst später vom Ende erfährst?",
+  "a": "Spätestens drei Monate vor dem Ende. Erfährst du weniger als drei Monate vorher davon, musst du dich innerhalb von drei Tagen melden.",
+  "key": [
+   "drei Monate vorher",
+   "sonst innerhalb von drei Tagen"
+  ],
+  "quote": "(1) Personen, deren Ausbildungs- oder Arbeitsverhältnis endet, sind verpflichtet, sich spätestens drei Monate vor dessen Beendigung bei der Agentur für Arbeit unter Angabe der persönlichen Daten und des Beendigungszeitpunktes des Ausbildungs- oder Arbeitsverhältnisses arbeitsuchend zu melden. Liegen zwischen der Kenntnis des Beendigungszeitpunktes und der Beendigung des Ausbildungs- oder Arbeitsverhältnisses weniger als drei Monate, haben sie sich innerhalb von drei Tagen nach Kenntnis des Beendigungszeitpunktes zu melden.",
+  "src": "source:gesetze/sgb_3__par-38.txt",
+  "p": 1,
+  "covers": [
+   "2.9"
+  ]
+ },
+ {
+  "id": "einb-sperrzeit-eigene-kuendigung",
+  "deck": "rechte",
+  "q": "Ein Mann kündigt seine Stelle ohne wichtigen Grund. Er weiß, dass er dadurch arbeitslos wird, und nimmt das in Kauf. Was passiert mit seinem Anspruch auf Arbeitslosengeld?",
+  "a": "Der Anspruch ruht für die Dauer einer Sperrzeit. Mit einem wichtigen Grund wäre das anders.",
+  "key": [
+   "Sperrzeit",
+   "Anspruch ruht"
+  ],
+  "quote": "(1) Hat die Arbeitnehmerin oder der Arbeitnehmer sich versicherungswidrig verhalten, ohne dafür einen wichtigen Grund zu haben, ruht der Anspruch für die Dauer einer Sperrzeit. Versicherungswidriges Verhalten liegt vor, wenn 1. die oder der Arbeitslose das Beschäftigungsverhältnis gelöst oder durch ein arbeitsvertragswidriges Verhalten Anlass für die Lösung des Beschäftigungsverhältnisses gegeben und dadurch vorsätzlich oder grob fahrlässig die Arbeitslosigkeit herbeigeführt hat (Sperrzeit bei Arbeitsaufgabe),",
+  "src": "source:gesetze/sgb_3__par-159.txt",
+  "p": 2,
+  "covers": [
+   "2.9"
+  ]
+ },
+ {
+  "id": "einb-schoeffen-stimmrecht",
+  "deck": "rechte",
+  "q": "Zählt in der Hauptverhandlung am Amtsgericht die Stimme einer Schöffin weniger als die Stimme des Berufsrichters?",
+  "a": "Nein. Schöffen üben während der Hauptverhandlung das Richteramt in vollem Umfang und mit gleichem Stimmrecht aus. Das gilt, soweit das Gesetz keine Ausnahme bestimmt.",
+  "key": [
+   "gleiches Stimmrecht",
+   "volles Richteramt"
+  ],
+  "quote": "(1) Insoweit das Gesetz nicht Ausnahmen bestimmt, üben die Schöffen während der Hauptverhandlung das Richteramt in vollem Umfang und mit gleichem Stimmrecht wie die Richter beim Amtsgericht aus und nehmen auch an den im Laufe einer Hauptverhandlung zu erlassenden Entscheidungen teil, die in keiner Beziehung zu der Urteilsfällung stehen und die auch ohne mündliche Verhandlung erlassen werden können.",
+  "src": "source:gesetze/gvg__par-30.txt",
+  "p": 1,
+  "covers": [
+   "2.10"
+  ]
+ },
+ {
+  "id": "einb-schoeffen-alter",
+  "deck": "rechte",
+  "q": "Für das Schöffenamt gibt es Altersregeln. Wer soll wegen seines Alters nicht berufen werden?",
+  "a": "Wer zu Beginn der Amtsperiode noch keine 25 Jahre alt ist. Und wer schon 70 ist oder bis zum Beginn der Amtsperiode 70 wird.",
+  "key": [
+   "unter 25 nicht",
+   "ab 70 nicht"
+  ],
+  "quote": "Zu dem Amt eines Schöffen sollen nicht berufen werden: 1. Personen, die bei Beginn der Amtsperiode das fünfundzwanzigste Lebensjahr noch nicht vollendet haben würden; 2. Personen, die das siebzigste Lebensjahr vollendet haben oder es bis zum Beginn der Amtsperiode vollenden würden;",
+  "src": "source:gesetze/gvg__par-33.txt",
+  "p": 2,
+  "covers": [
+   "2.10"
+  ]
+ },
+ {
+  "id": "einb-schoeffen-vorschlagsliste",
+  "deck": "rechte",
+  "q": "Wer schlägt Menschen für das Schöffenamt vor, und worauf soll bei der Liste geachtet werden?",
+  "a": "Die Gemeinde stellt alle fünf Jahre eine Vorschlagsliste auf. Darin sollen alle Gruppen der Bevölkerung nach Geschlecht, Alter, Beruf und sozialer Stellung angemessen vorkommen.",
+  "key": [
+   "Gemeinde",
+   "alle fünf Jahre",
+   "alle Gruppen der Bevölkerung"
+  ],
+  "quote": "(1) Die Gemeinde stellt in jedem fünften Jahr eine Vorschlagsliste für Schöffen auf. […] (2) Die Vorschlagsliste soll alle Gruppen der Bevölkerung nach Geschlecht, Alter, Beruf und sozialer Stellung angemessen berücksichtigen.",
+  "src": "source:gesetze/gvg__par-36.txt",
+  "p": 3,
+  "covers": [
+   "2.10"
+  ]
+ },
+ {
+  "id": "einb-bfd-wofuer",
+  "deck": "rechte",
+  "q": "Jemand will sich im Bundesfreiwilligendienst engagieren. Welchem Ziel dient dieser Einsatz? Nenne auch drei Bereiche.",
+  "a": "Dem Allgemeinwohl. Bereiche sind zum Beispiel Soziales, Umwelt, Kultur, Sport, Integration sowie Zivil- und Katastrophenschutz.",
+  "key": [
+   "Allgemeinwohl",
+   "z. B. Soziales, Umwelt, Kultur"
+  ],
+  "quote": "Im Bundesfreiwilligendienst engagieren sich Personen für das Allgemeinwohl, insbesondere im sozialen, ökologischen und kulturellen Bereich sowie im Bereich des Sports, der Integration und des Zivil- und Katastrophenschutzes.",
+  "src": "source:gesetze/bfdg__par-1.txt",
+  "p": 2,
+  "covers": [
+   "2.10"
+  ]
+ },
+ {
+  "id": "einb-bfd-dauer",
+  "deck": "rechte",
+  "q": "Wie lange dauert ein Bundesfreiwilligendienst in der Regel, und wie kurz darf er sein?",
+  "a": "In der Regel zwölf zusammenhängende Monate, mindestens aber sechs Monate. Höchstens sind es 18 Monate, ausnahmsweise bis zu 24 Monate.",
+  "key": [
+   "in der Regel zwölf Monate",
+   "mindestens sechs Monate"
+  ],
+  "quote": "(2) Der Bundesfreiwilligendienst wird in der Regel für eine Dauer von zwölf zusammenhängenden Monaten geleistet. Der Dienst dauert mindestens sechs Monate und höchstens 18 Monate. Er kann ausnahmsweise bis zu einer Dauer von 24 Monaten verlängert werden, wenn dies im Rahmen eines besonderen pädagogischen Konzepts begründet ist.",
+  "src": "source:gesetze/bfdg__par-3.txt",
+  "p": 2,
+  "covers": [
+   "2.10"
+  ]
+ },
+ {
+  "id": "einb-bfd-taschengeld",
+  "deck": "rechte",
+  "q": "Yusuf fragt, ob er im Bundesfreiwilligendienst einen normalen Lohn bekommt. Was dürfen Freiwillige für ihren Dienst erhalten?",
+  "a": "Keinen normalen Lohn. Erlaubt sind nur ein angemessenes Taschengeld, kostenlose Unterkunft, Verpflegung und Arbeitskleidung (oder Geld dafür) und Zuschläge für die Mobilität.",
+  "key": [
+   "Taschengeld",
+   "Unterkunft, Essen, Arbeitskleidung",
+   "Mobilitätszuschlag"
+  ],
+  "quote": "Freiwillige im Sinne dieses Gesetzes sind Personen, die […] 4. für den Dienst nur folgende Geld- und Sachleistungen erhalten dürfen: a) ein angemessenes Taschengeld, b) unentgeltliche Unterkunft, Verpflegung und Arbeitskleidung oder entsprechende Geldersatzleistungen sowie c) Mobilitätszuschläge oder entsprechende Sachleistungen.",
+  "src": "source:gesetze/bfdg__par-2.txt",
+  "p": 2,
+  "covers": [
+   "2.10"
+  ]
+ },
+ {
+  "id": "einb-wann-grundgesetz-endet",
+  "deck": "rechte",
+  "q": "Das Grundgesetz ist die Verfassung Deutschlands. Könnte es eines Tages durch eine ganz neue Verfassung ersetzt werden? Wer müsste sie beschließen?",
+  "a": "Ja. Das Grundgesetz verliert seine Gültigkeit an dem Tag, an dem eine neue Verfassung in Kraft tritt. Diese muss das deutsche Volk in freier Entscheidung beschlossen haben.",
+  "key": [
+   "neue Verfassung ist möglich",
+   "vom deutschen Volk frei beschlossen"
+  ],
+  "quote": "Dieses Grundgesetz, das nach Vollendung der Einheit und Freiheit Deutschlands für das gesamte deutsche Volk gilt, verliert seine Gültigkeit an dem Tage, an dem eine Verfassung in Kraft tritt, die von dem deutschen Volke in freier Entscheidung beschlossen worden ist.",
+  "src": "source:gesetze/gg__art-146.txt",
+  "p": 3,
+  "covers": [
+   "2.1"
+  ]
+ },
+ {
+  "id": "einb-wuerde-in-der-pflege",
+  "deck": "rechte",
+  "q": "Die Würde des Menschen gilt auch im Alter. Frau Maier braucht jeden Tag Hilfe, möchte aber so viel wie möglich selbst bestimmen. Passt ihr Wunsch zum Ziel der Pflegeversicherung?",
+  "a": "Ja. Die Leistungen sollen Pflegebedürftigen helfen, trotz ihres Hilfebedarfs möglichst selbständig und selbstbestimmt zu leben. So ein Leben entspricht der Würde des Menschen.",
+  "key": [
+   "möglichst selbständig",
+   "möglichst selbstbestimmt",
+   "entspricht der Würde"
+  ],
+  "quote": "(1) Die Leistungen der Pflegeversicherung sollen den Pflegebedürftigen helfen, trotz ihres Unterstützungsbedarfs ein möglichst selbständiges und selbstbestimmtes Leben zu führen, das der Würde des Menschen entspricht.",
+  "src": "source:gesetze/sgb_11__par-3.txt",
+  "p": 1,
+  "covers": [
+   "2.2"
+  ]
+ },
+ {
+  "id": "einb-foerderung-trotz-gleichbehandlung",
+  "deck": "rechte",
+  "q": "Eine Firma fördert Menschen mit Behinderung gezielt, weil sie im Beruf bisher Nachteile hatten. Behinderung ist ein Grund aus § 1 AGG. Ein Kollege sagt: „Unterschiede sind immer verboten.“ Hat er recht?",
+  "a": "Nein. Eine unterschiedliche Behandlung ist auch erlaubt, wenn sie bestehende Nachteile verhindern oder ausgleichen soll. Die Maßnahme muss dafür geeignet und angemessen sein.",
+  "key": [
+   "Nachteile ausgleichen ist erlaubt",
+   "geeignet und angemessen"
+  ],
+  "quote": "Ungeachtet der in den §§ 8 bis 10 sowie in § 20 benannten Gründe ist eine unterschiedliche Behandlung auch zulässig, wenn durch geeignete und angemessene Maßnahmen bestehende Nachteile wegen eines in § 1 genannten Grundes verhindert oder ausgeglichen werden sollen.",
+  "src": "source:gesetze/agg__par-5.txt",
+  "p": 2,
+  "covers": [
+   "2.3"
+  ]
+ },
+ {
+  "id": "einb-agentur-fragt-nach-religion",
+  "deck": "rechte",
+  "q": "Die Agentur für Arbeit darf Arbeitsuchende nicht einfach nach ihrer Religionsgemeinschaft fragen. In welchem Fall darf sie es doch? Nenne ein Beispiel.",
+  "a": "Zum Beispiel, wenn sie jemanden auf eine Stelle bei einer Religionsgemeinschaft vermitteln will und die Person dazu bereit ist.",
+  "key": [
+   "Stelle bei einer Religionsgemeinschaft",
+   "Person ist dazu bereit"
+  ],
+  "quote": "Daten über die Zugehörigkeit zu einer Gewerkschaft, Partei, Religionsgemeinschaft oder vergleichbaren Vereinigung dürfen nur bei der oder dem Ausbildungsuchenden und der oder dem Arbeitsuchenden erhoben werden. Die Agentur für Arbeit darf diese Daten nur erheben, speichern und nutzen, wenn 1. eine Vermittlung auf eine Ausbildungs- oder Arbeitsstelle […] b) bei einer Religionsgemeinschaft oder in einer zu ihr gehörenden karitativen oder erzieherischen Einrichtung vorgesehen ist, 2. die oder der Ausbildungsuchende oder die oder der Arbeitsuchende bereit ist, auf eine solche Ausbildungs- oder Arbeitsstelle vermittelt zu werden, und",
+  "src": "source:gesetze/sgb_3__par-41.txt",
+  "p": 2,
+  "covers": [
+   "2.4"
+  ]
+ },
+ {
+  "id": "einb-schlechte-kritik-erlaubt",
+  "deck": "rechte",
+  "q": "Hakan schreibt über die Arbeit eines Handwerksbetriebs: „Das war leider sehr schlecht.“ Der Chef will ihn wegen Beleidigung anzeigen. Wann ist so eine Kritik an einer gewerblichen Leistung überhaupt strafbar?",
+  "a": "Nur wenn sich aus der Form oder den Umständen der Äußerung eine Beleidigung ergibt. Ein schlechtes Urteil über die Leistung allein genügt nicht.",
+  "key": [
+   "schlechtes Urteil allein genügt nicht",
+   "Form oder Umstände müssen beleidigend sein"
+  ],
+  "quote": "Tadelnde Urteile über wissenschaftliche, künstlerische oder gewerbliche Leistungen, desgleichen Äußerungen oder Tathandlungen nach § 192a, welche zur Ausführung oder Verteidigung von Rechten oder zur Wahrnehmung berechtigter Interessen vorgenommen werden, sowie Vorhaltungen und Rügen der Vorgesetzten gegen ihre Untergebenen, dienstliche Anzeigen oder Urteile von seiten eines Beamten und ähnliche Fälle sind nur insofern strafbar, als das Vorhandensein einer Beleidigung aus der Form der Äußerung oder aus den Umständen, unter welchen sie geschah, hervorgeht.",
+  "src": "source:gesetze/stgb__par-193.txt",
+  "p": 2,
+  "covers": [
+   "2.4"
+  ]
+ },
+ {
+  "id": "einb-diebstahl-behauptet-ohne-beweis",
+  "deck": "rechte",
+  "q": "Tom schreibt öffentlich im Internet über seine Nachbarin: „Sie hat im Laden gestohlen.“ Das macht sie bei anderen verächtlich. Beweisen lässt sich die Behauptung nicht. Was droht Tom?",
+  "a": "Er macht sich strafbar. Weil er die Behauptung öffentlich verbreitet, droht ihm eine Freiheitsstrafe bis zu zwei Jahren oder eine Geldstrafe.",
+  "key": [
+   "strafbar, weil nicht beweisbar",
+   "öffentlich: bis zu zwei Jahre oder Geldstrafe"
+  ],
+  "quote": "Wer in Beziehung auf einen anderen eine Tatsache behauptet oder verbreitet, welche denselben verächtlich zu machen oder in der öffentlichen Meinung herabzuwürdigen geeignet ist, wird, wenn nicht diese Tatsache erweislich wahr ist, mit Freiheitsstrafe bis zu einem Jahr oder mit Geldstrafe und, wenn die Tat öffentlich, in einer Versammlung oder durch Verbreiten eines Inhalts (§ 11 Absatz 3) begangen ist, mit Freiheitsstrafe bis zu zwei Jahren oder mit Geldstrafe bestraft.",
+  "src": "source:gesetze/stgb__par-186.txt",
+  "p": 1,
+  "covers": [
+   "2.4"
+  ]
+ },
+ {
+  "id": "einb-eltern-uneinig-religionsunterricht",
+  "deck": "rechte",
+  "q": "Nours Eltern müssen entscheiden, ob Nour am Religionsunterricht teilnimmt. Die Mutter ist dafür, der Vater dagegen, und sie können sich nicht einigen. Die Frage ist für Nour von erheblicher Bedeutung. Wie kann der Streit gelöst werden?",
+  "a": "Ein Elternteil kann einen Antrag beim Familiengericht stellen. Das Gericht kann dann die Entscheidung einem der beiden Eltern übertragen.",
+  "key": [
+   "Antrag beim Familiengericht",
+   "ein Elternteil darf dann entscheiden"
+  ],
+  "quote": "Können sich die Eltern in einer einzelnen Angelegenheit oder in einer bestimmten Art von Angelegenheiten der elterlichen Sorge, deren Regelung für das Kind von erheblicher Bedeutung ist, nicht einigen, so kann das Familiengericht auf Antrag eines Elternteils die Entscheidung einem Elternteil übertragen.",
+  "src": "source:gesetze/bgb__par-1628.txt",
+  "p": 1,
+  "covers": [
+   "2.5"
+  ]
+ },
+ {
+  "id": "einb-jugendliche-mitreden-lassen",
+  "deck": "rechte",
+  "q": "Eltern haben die Pflicht, ihre Kinder zu erziehen. Die Eltern der 16-jährigen Lena entscheiden alles über ihren Kopf hinweg, obwohl sie reif genug ist, um mitzureden. Was erwartet das Gesetz von den Eltern?",
+  "a": "Sie sollen berücksichtigen, dass Lena immer selbständiger handeln kann und will. Sie besprechen Fragen der Sorge mit ihr, soweit es zu ihrer Entwicklung passt, und suchen eine gemeinsame Lösung.",
+  "key": [
+   "wachsende Selbständigkeit beachten",
+   "mit dem Kind besprechen",
+   "Einigung anstreben"
+  ],
+  "quote": "(2) Bei der Pflege und Erziehung berücksichtigen die Eltern die wachsende Fähigkeit und das wachsende Bedürfnis des Kindes zu selbständigem verantwortungsbewusstem Handeln. Sie besprechen mit dem Kind, soweit es nach dessen Entwicklungsstand angezeigt ist, Fragen der elterlichen Sorge und streben Einvernehmen an.",
+  "src": "source:gesetze/bgb__par-1626.txt",
+  "p": 1,
+  "covers": [
+   "2.8"
+  ]
+ },
+ {
+  "id": "einb-rentenbeitrag-kindererziehung",
+  "deck": "rechte",
+  "q": "Pia bleibt nach der Geburt ihres Kindes zu Hause und verdient kein Geld. Für die Rente werden ihr Kindererziehungszeiten angerechnet. Muss sie die Beiträge dafür selbst zahlen?",
+  "a": "Nein. Die Beiträge für Kindererziehungszeiten zahlt der Bund.",
+  "key": [
+   "der Bund zahlt die Beiträge"
+  ],
+  "quote": "(1) Die Beiträge für Kindererziehungszeiten werden vom Bund gezahlt.",
+  "src": "source:gesetze/sgb_6__par-177.txt",
+  "p": 2,
+  "covers": [
+   "2.9"
+  ]
+ },
+ {
+  "id": "einb-krankenpfleger-als-schoeffe",
+  "deck": "rechte",
+  "q": "Das Schöffenamt ist ein Ehrenamt. Deniz ist Krankenpfleger und Mirja arbeitet als Hebamme. Beide sollen Schöffen werden, wollen aber nicht. Müssen sie das Amt annehmen?",
+  "a": "Nein. Krankenpfleger und Hebammen dürfen die Berufung ablehnen.",
+  "key": [
+   "dürfen ablehnen",
+   "Ausnahme wegen des Berufs"
+  ],
+  "quote": "Die Berufung zum Amt eines Schöffen dürfen ablehnen: […] 3. Ärzte, Zahnärzte, Krankenschwestern, Kinderkrankenschwestern, Krankenpfleger und Hebammen;",
+  "src": "source:gesetze/gvg__par-35.txt",
+  "p": 2,
+  "covers": [
+   "2.10"
+  ]
+ },
+ {
+  "id": "einb-wahlhelfer-bussgeld",
+  "deck": "rechte",
+  "q": "Wahlhelfer ist ein Ehrenamt, das man nur aus wichtigem Grund ablehnen darf. Samira hat keinen wichtigen Grund und sagt trotzdem ab. Welche Folge kann das haben?",
+  "a": "Sie handelt ordnungswidrig. Dafür kann sie eine Geldbuße bis zu 500 Euro bekommen.",
+  "key": [
+   "Ordnungswidrigkeit",
+   "Geldbuße bis zu 500 Euro"
+  ],
+  "quote": "(1) Ordnungswidrig handelt, wer 1. entgegen § 11 ohne wichtigen Grund ein Ehrenamt ablehnt oder sich ohne genügende Entschuldigung den Pflichten eines solchen entzieht oder […] (2) Die Ordnungswidrigkeit nach Absatz 1 Nr. 1 kann mit einer Geldbuße bis zu fünfhundert Euro, die Ordnungswidrigkeit nach Absatz 1 Nr. 2 mit einer Geldbuße bis zu fünfzigtausend Euro geahndet werden.",
+  "src": "source:gesetze/bwahlg__par-49a.txt",
+  "p": 2,
+  "covers": [
+   "2.10"
+  ]
+ }
+]

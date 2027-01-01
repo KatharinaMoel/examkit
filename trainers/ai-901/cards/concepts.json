@@ -1,0 +1,3021 @@
+[
+ {
+  "id": "ai9-fair-same-recommendation",
+  "deck": "concepts",
+  "q": "Two people ask an AI system for a loan, and their financial circumstances are similar. What does the fairness principle demand of the recommendation?",
+  "a": "Both should get the same recommendation: AI systems should treat everyone fairly and not affect similarly situated groups of people in different ways.",
+  "key": [
+   "same recommendation",
+   "similarly situated people"
+  ],
+  "quote": "AI systems should treat everyone fairly and avoid affecting similarly situated groups of people in different ways. For example, when AI systems provide guidance on medical treatment, loan applications, or employment, they should make the same recommendations to everyone with similar symptoms, financial circumstances, or professional qualifications.",
+  "src": "source:ms-learn/wwl-data-ai__embrace-responsible-ai-principles-practices__3-identify-guiding-principles-responsible-ai.txt",
+  "p": 1,
+  "covers": [
+   "1.1"
+  ]
+ },
+ {
+  "id": "ai9-fair-loan-model-bias",
+  "deck": "concepts",
+  "q": "Which influences must stay out of a model that supports loan approvals at a bank?",
+  "a": "Any bias based on gender, ethnicity or other factors that might unfairly advantage or disadvantage specific groups of applicants.",
+  "key": [
+   "no bias by gender or ethnicity",
+   "no unfair advantage or disadvantage"
+  ],
+  "quote": "For example, suppose you create a machine learning model to support a loan approval application for a bank. The model should make predictions of whether or not the loan should be approved without incorporating any bias based on gender, ethnicity, or other factors that might result in an unfair advantage or disadvantage to specific groups of applicants.",
+  "src": "source:ms-learn/wwl-data-ai__prepare-azure-ai-development__6-responsible-ai.txt",
+  "p": 1,
+  "covers": [
+   "1.1"
+  ]
+ },
+ {
+  "id": "ai9-fair-tools-not-enough",
+  "deck": "concepts",
+  "q": "A team runs a software tool that measures and reduces unfairness in its model and calls the fairness work finished. What is wrong with that?",
+  "a": "Tooling alone is not sufficient to ensure fairness. Fairness should be considered from the beginning of the development process.",
+  "key": [
+   "tooling alone is not sufficient",
+   "from the beginning"
+  ],
+  "quote": "However, tooling alone isn't sufficient to ensure fairness. Consider fairness from the beginning of the application development process; carefully reviewing training data to ensure it's representative of all potentially affected subjects, and evaluating predictive performance for subsections of your user population throughout the development lifecycle.",
+  "src": "source:ms-learn/wwl-data-ai__prepare-azure-ai-development__6-responsible-ai.txt",
+  "p": 1,
+  "covers": [
+   "1.1"
+  ]
+ },
+ {
+  "id": "ai9-fair-data-and-subgroups",
+  "deck": "concepts",
+  "q": "What should you check in the training data, and what in the model's performance, when you work on fairness?",
+  "a": "Review the training data to ensure it is representative of all potentially affected subjects, and evaluate predictive performance for subsections of the user population throughout the development lifecycle.",
+  "key": [
+   "representative training data",
+   "performance per user subsection"
+  ],
+  "quote": "Consider fairness from the beginning of the application development process; carefully reviewing training data to ensure it's representative of all potentially affected subjects, and evaluating predictive performance for subsections of your user population throughout the development lifecycle.",
+  "src": "source:ms-learn/wwl-data-ai__prepare-azure-ai-development__6-responsible-ai.txt",
+  "p": 1,
+  "covers": [
+   "1.1"
+  ]
+ },
+ {
+  "id": "ai9-fair-unconscious-bias",
+  "deck": "concepts",
+  "q": "Nobody in a project wanted to discriminate, and still the model's outputs are discriminatory. How can the training data explain this?",
+  "a": "Data is generally sourced and selected by humans. The selection criteria or the data itself may reflect unconscious bias, which may cause the model to produce discriminatory outputs.",
+  "key": [
+   "data selected by humans",
+   "unconscious bias"
+  ],
+  "quote": "AI models are trained using data, which is generally sourced and selected by humans. There's substantial risk that the data selection criteria, or the data itself reflects unconscious bias that may cause a model to produce discriminatory outputs.",
+  "src": "source:ms-learn/wwl-data-ai__get-started-ai-fundamentals__7-responsible-ai.txt",
+  "p": 1,
+  "covers": [
+   "1.1"
+  ]
+ },
+ {
+  "id": "ai9-fair-historical-lending",
+  "deck": "concepts",
+  "q": "Why is it risky to train a lending model simply on past lending decisions?",
+  "a": "AI can inadvertently reproduce historical biases present in data, so the model might favor one group over another.",
+  "key": [
+   "reproduces historical bias",
+   "may favor one group"
+  ],
+  "quote": "AI can inadvertently reproduce historical biases present in data. For example, a lending model trained on past decisions might favor one group over another.",
+  "src": "source:ms-learn/wwl-data-ai__embrace-responsible-ai-principles-practices__2-prepare-implications-responsible-ai.txt",
+  "p": 2,
+  "covers": [
+   "1.1"
+  ]
+ },
+ {
+  "id": "ai9-fair-bias-every-stage",
+  "deck": "concepts",
+  "q": "At which stages of creating an AI system can bias creep in?",
+  "a": "At every stage, from collection to modeling to operation.",
+  "key": [
+   "collection",
+   "modeling",
+   "operation"
+  ],
+  "quote": "Bias can be introduced at every stage in creation, from collection to modeling to operation.",
+  "src": "source:ms-learn/wwl-data-ai__embrace-responsible-ai-principles-practices__3-identify-guiding-principles-responsible-ai.txt",
+  "p": 2,
+  "covers": [
+   "1.1"
+  ]
+ },
+ {
+  "id": "ai9-fair-diverse-team",
+  "deck": "concepts",
+  "q": "How can the make-up of the design team support fairness in an AI system?",
+  "a": "Attract a diverse pool of talent, so that the team reflects the world we live in and includes people with different backgrounds, experiences, education and perspectives.",
+  "key": [
+   "diverse talent",
+   "different backgrounds and perspectives"
+  ],
+  "quote": "To ensure fairness in your AI system, you should: […] Attract a diverse pool of talent. Ensure the design team reflects the world in which we live by including team members that have different backgrounds, experiences, education, and perspectives.",
+  "src": "source:ms-learn/wwl-data-ai__embrace-responsible-ai-principles-practices__3-identify-guiding-principles-responsible-ai.txt",
+  "p": 2,
+  "covers": [
+   "1.1"
+  ]
+ },
+ {
+  "id": "ai9-fair-human-review",
+  "deck": "concepts",
+  "q": "An AI system helps make consequential decisions about people. What should its decisions always be paired with, and what should employees be trained in?",
+  "a": "With human review. Employees should be trained to understand the meaning and implications of AI results.",
+  "key": [
+   "human review",
+   "trained employees"
+  ],
+  "quote": "Use human review and domain expertise. Train employees to understand the meaning and implications of AI results, especially when AI is used to inform consequential decisions about people. Decisions that use AI should always be paired with human review.",
+  "src": "source:ms-learn/wwl-data-ai__embrace-responsible-ai-principles-practices__3-identify-guiding-principles-responsible-ai.txt",
+  "p": 1,
+  "covers": [
+   "1.1"
+  ]
+ },
+ {
+  "id": "ai9-fair-credit-expert",
+  "deck": "concepts",
+  "q": "Whom would you bring into the design of a credit scoring AI system, and at which points?",
+  "a": "A relevant subject matter expert, for example for consumer credit, both in the design process and in deployment decisions.",
+  "key": [
+   "subject matter expert",
+   "design and deployment decisions"
+  ],
+  "quote": "Include relevant subject matter experts in the design process and in deployment decisions. An example would be including a consumer credit subject matter expert for a credit scoring AI system.",
+  "src": "source:ms-learn/wwl-data-ai__embrace-responsible-ai-principles-practices__3-identify-guiding-principles-responsible-ai.txt",
+  "p": 3,
+  "covers": [
+   "1.1"
+  ]
+ },
+ {
+  "id": "ai9-fair-college-admissions",
+  "deck": "concepts",
+  "q": "What should be tested in an AI-powered college admissions system?",
+  "a": "That it evaluates all applications fairly: it takes relevant academic criteria into account but avoids unfounded discrimination based on irrelevant demographic factors.",
+  "key": [
+   "academic criteria count",
+   "no irrelevant demographic factors"
+  ],
+  "quote": "An AI-powered college admissions system should be tested to ensure it evaluates all applications fairly, taking into account relevant academic criteria but avoiding unfounded discrimination based on irrelevant demographic factors.",
+  "src": "source:ms-learn/wwl-data-ai__get-started-ai-fundamentals__7-responsible-ai.txt",
+  "p": 2,
+  "covers": [
+   "1.1"
+  ]
+ },
+ {
+  "id": "ai9-fair-checks-continuous",
+  "deck": "concepts",
+  "q": "A company tested its model for bias once before the launch. Why does this fall short?",
+  "a": "Bias checks should be treated as a continuous process, not as a one-time checkbox.",
+  "key": [
+   "continuous process"
+  ],
+  "quote": "Treat bias checks as a continuous process—not a one time checkbox.",
+  "src": "source:ms-learn/wwl-data-ai__embrace-responsible-ai-principles-practices__2-prepare-implications-responsible-ai.txt",
+  "p": 2,
+  "covers": [
+   "1.1"
+  ]
+ },
+ {
+  "id": "ai9-rel-unexpected-conditions",
+  "deck": "concepts",
+  "q": "Is it enough for a trustworthy AI system to work well under the conditions its makers expected?",
+  "a": "No. To build trust, it must operate reliably, safely and consistently in both expected and unexpected conditions.",
+  "key": [
+   "expected and unexpected conditions"
+  ],
+  "quote": "To build trust, AI systems must operate reliably, safely, and consistently in both expected and unexpected conditions.",
+  "src": "source:ms-learn/wwl-data-ai__embrace-responsible-ai-principles-practices__3-identify-guiding-principles-responsible-ai.txt",
+  "p": 1,
+  "covers": [
+   "1.2"
+  ]
+ },
+ {
+  "id": "ai9-rel-risk-to-life",
+  "deck": "concepts",
+  "q": "Why does unreliability weigh so heavily in an autonomous vehicle or a model that recommends prescriptions?",
+  "a": "Because unreliability in these kinds of systems can result in substantial risk to human life.",
+  "key": [
+   "risk to human life"
+  ],
+  "quote": "For example, consider an AI-based software system for an autonomous vehicle; or a machine learning model that diagnoses patient symptoms and recommends prescriptions. Unreliability in these kinds of system can result in substantial risk to human life.",
+  "src": "source:ms-learn/wwl-data-ai__prepare-azure-ai-development__6-responsible-ai.txt",
+  "p": 1,
+  "covers": [
+   "1.2"
+  ]
+ },
+ {
+  "id": "ai9-rel-thresholds",
+  "deck": "concepts",
+  "q": "Machine learning models are probabilistic. What should software engineers do with the confidence scores of predictions?",
+  "a": "Apply appropriate thresholds when evaluating them.",
+  "key": [
+   "appropriate thresholds",
+   "confidence scores"
+  ],
+  "quote": "Additionally, software engineers need to take into account the probabilistic nature of machine learning models, and apply appropriate thresholds when evaluating confidence scores for predictions.",
+  "src": "source:ms-learn/wwl-data-ai__prepare-azure-ai-development__6-responsible-ai.txt",
+  "p": 1,
+  "covers": [
+   "1.2"
+  ]
+ },
+ {
+  "id": "ai9-rel-robot-low-confidence",
+  "deck": "concepts",
+  "q": "A robot recognizes objects with computer vision. How can it avoid harm when it is unsure what is in front of it?",
+  "a": "It can determine the confidence of the identification from probability values before interacting with physical objects, and avoid any action if the confidence is below a specific threshold.",
+  "key": [
+   "confidence before acting",
+   "no action below threshold"
+  ],
+  "quote": "An AI-powered robotic solution that uses computer vision to detect objects should avoid unintentional harm or damage. One way to accomplish this goal is to use probability values to determine \"confidence\" in object identification before interacting with physical objects, and avoid any action if the confidence level is below a specific threshold.",
+  "src": "source:ms-learn/wwl-data-ai__get-started-ai-fundamentals__7-responsible-ai.txt",
+  "p": 1,
+  "covers": [
+   "1.2"
+  ]
+ },
+ {
+  "id": "ai9-rel-high-stakes-testing",
+  "deck": "concepts",
+  "q": "Where should AI systems be tested when they affect human safety or large populations?",
+  "a": "Both in the lab and in real-world scenarios.",
+  "key": [
+   "lab",
+   "real-world scenarios"
+  ],
+  "quote": "AI systems involved in high-stakes scenarios that affect human safety or large populations should be tested both in lab and real-world scenarios.",
+  "src": "source:ms-learn/wwl-data-ai__embrace-responsible-ai-principles-practices__3-identify-guiding-principles-responsible-ai.txt",
+  "p": 2,
+  "covers": [
+   "1.2"
+  ]
+ },
+ {
+  "id": "ai9-rel-unintended-circumstances",
+  "deck": "concepts",
+  "q": "Name unintended circumstances that the design of a reliable and safe AI system should allow for.",
+  "a": "Accidental system interactions, the introduction of malicious data, or cyberattacks.",
+  "key": [
+   "accidental interactions",
+   "malicious data",
+   "cyberattacks"
+  ],
+  "quote": "To ensure reliability and safety in your AI system, you should: […] Design for unintended circumstances such as accidental system interactions, the introduction of malicious data, or cyberattacks.",
+  "src": "source:ms-learn/wwl-data-ai__embrace-responsible-ai-principles-practices__3-identify-guiding-principles-responsible-ai.txt",
+  "p": 2,
+  "covers": [
+   "1.2"
+  ]
+ },
+ {
+  "id": "ai9-rel-hand-over-to-human",
+  "deck": "concepts",
+  "q": "An AI system meets a critical situation. What should its designers have thought through about the role of people?",
+  "a": "When and how the system should seek human input, and how it should transfer control to a human in a meaningful and intelligible manner.",
+  "key": [
+   "seek human input",
+   "transfer control intelligibly"
+  ],
+  "quote": "Evaluate when and how an AI system should seek human input for impactful decisions or during critical situations. Consider how an AI system should transfer control to a human in a manner that's meaningful and intelligible.",
+  "src": "source:ms-learn/wwl-data-ai__embrace-responsible-ai-principles-practices__3-identify-guiding-principles-responsible-ai.txt",
+  "p": 2,
+  "covers": [
+   "1.2"
+  ]
+ },
+ {
+  "id": "ai9-rel-auditing",
+  "deck": "concepts",
+  "q": "What should an auditing process for AI systems cover?",
+  "a": "Evaluate the quality and suitability of data and models, monitor ongoing performance, and verify that systems behave as intended based on established performance measures.",
+  "key": [
+   "data and model quality",
+   "ongoing performance",
+   "behaves as intended"
+  ],
+  "quote": "Develop processes for auditing AI systems to evaluate the quality and suitability of data and models, monitor ongoing performance, and verify that systems are behaving as intended based on established performance measures.",
+  "src": "source:ms-learn/wwl-data-ai__embrace-responsible-ai-principles-practices__3-identify-guiding-principles-responsible-ai.txt",
+  "p": 2,
+  "covers": [
+   "1.2"
+  ]
+ },
+ {
+  "id": "ai9-rel-not-infallible",
+  "deck": "concepts",
+  "q": "Why must an application be prepared for wrong results from AI?",
+  "a": "AI is based on probabilistic models and is not infallible. Applications need to take this into account and mitigate risks accordingly.",
+  "key": [
+   "probabilistic",
+   "not infallible"
+  ],
+  "quote": "AI is based on probabilistic models, it is not infallible. AI-powered applications need to take this into account and mitigate risks accordingly.",
+  "src": "source:ms-learn/wwl-data-ai__get-started-ai-fundamentals__7-responsible-ai.txt",
+  "p": 1,
+  "covers": [
+   "1.2"
+  ]
+ },
+ {
+  "id": "ai9-rel-four-mitigation-layers",
+  "deck": "concepts",
+  "q": "At which four layers can you mitigate potential harms in a generative AI solution?",
+  "a": "Model, safety system, system message and grounding, and user experience.",
+  "key": [
+   "model",
+   "safety system",
+   "system message and grounding",
+   "user experience"
+  ],
+  "quote": "Mitigation of potential harms in a generative AI solution involves a layered approach, in which mitigation techniques can be applied at each of four layers, as shown here: 1. Model 1. Safety System 1. System message and grounding 1. User experience",
+  "src": "source:ms-learn/wwl-data-ai__responsible-ai-studio__5-mitigate-harms.txt",
+  "p": 2,
+  "covers": [
+   "1.2"
+  ]
+ },
+ {
+  "id": "ai9-rel-red-team",
+  "deck": "concepts",
+  "q": "What does a red team do with a software solution?",
+  "a": "It deliberately probes the solution for weaknesses and attempts to produce harmful results.",
+  "key": [
+   "deliberately probes",
+   "tries to produce harm"
+  ],
+  "quote": "A common approach to testing for potential harms or vulnerabilities in a software solution is to use \"red team\" testing, in which a team of testers deliberately probes the solution for weaknesses and attempts to produce harmful results.",
+  "src": "source:ms-learn/wwl-data-ai__responsible-ai-studio__3-identify-harms.txt",
+  "p": 2,
+  "covers": [
+   "1.2"
+  ]
+ },
+ {
+  "id": "ai9-rel-phased-release",
+  "deck": "concepts",
+  "q": "Why release a generative AI solution to a restricted group of users first?",
+  "a": "A phased delivery enables you to gather feedback and identify problems before releasing to a wider audience.",
+  "key": [
+   "gather feedback",
+   "find problems early"
+  ],
+  "quote": "Devise a phased delivery plan that enables you to release the solution initially to restricted group of users. This approach enables you to gather feedback and identify problems before releasing to a wider audience.",
+  "src": "source:ms-learn/wwl-data-ai__responsible-ai-studio__6-operate-responsibly.txt",
+  "p": 3,
+  "covers": [
+   "1.2"
+  ]
+ },
+ {
+  "id": "ai9-priv-purpose-and-time",
+  "deck": "concepts",
+  "q": "What limits should be built into an AI system's use of personal data?",
+  "a": "It should only be able to use personal data during the time it is required and for defined customer purposes.",
+  "key": [
+   "only while required",
+   "defined purposes"
+  ],
+  "quote": "Design AI systems to maintain the integrity of personal data so that they can only use personal data during the time it’s required, and for defined customer purposes.",
+  "src": "source:ms-learn/wwl-data-ai__embrace-responsible-ai-principles-practices__3-identify-guiding-principles-responsible-ai.txt",
+  "p": 1,
+  "covers": [
+   "1.3"
+  ]
+ },
+ {
+  "id": "ai9-priv-delete-data",
+  "deck": "concepts",
+  "q": "Which personal data should be deleted from an AI system, according to the privacy and security guidance?",
+  "a": "Personal data that was collected inadvertently, and data that is no longer relevant to the defined purpose.",
+  "key": [
+   "inadvertently collected",
+   "no longer relevant to the purpose"
+  ],
+  "quote": "Delete inadvertently collected personal data or data that is no longer relevant to the defined purpose.",
+  "src": "source:ms-learn/wwl-data-ai__embrace-responsible-ai-principles-practices__3-identify-guiding-principles-responsible-ai.txt",
+  "p": 1,
+  "covers": [
+   "1.3"
+  ]
+ },
+ {
+  "id": "ai9-priv-after-training",
+  "deck": "concepts",
+  "q": "Training is over and the model is in production. Why is data protection still a topic?",
+  "a": "The models use new data to make predictions or take action, and this may raise privacy or security concerns. So appropriate safeguards for data and customer content must be implemented.",
+  "key": [
+   "new data in production",
+   "safeguards must be implemented"
+  ],
+  "quote": "Even after models are trained and the system is in production, they use new data to make predictions or take action that may be subject to privacy or security concerns; so appropriate safeguards to protect data and customer content must be implemented.",
+  "src": "source:ms-learn/wwl-data-ai__prepare-azure-ai-development__6-responsible-ai.txt",
+  "p": 1,
+  "covers": [
+   "1.3"
+  ]
+ },
+ {
+  "id": "ai9-priv-airport-images",
+  "deck": "concepts",
+  "q": "An airport uses facial identification for temporary access. How should it treat the personal images?",
+  "a": "Delete them as soon as they are no longer required, and use safeguards so that operators or users who have no need to view them cannot access them.",
+  "key": [
+   "delete when no longer required",
+   "no access without need"
+  ],
+  "quote": "A facial identification system used in an airport or other secure area should delete personal images that are used for temporary access as soon as they're no longer required. Additionally, safeguards should prevent the images being made accessible to operators or users who have no need to view them.",
+  "src": "source:ms-learn/wwl-data-ai__get-started-ai-fundamentals__7-responsible-ai.txt",
+  "p": 1,
+  "covers": [
+   "1.3"
+  ]
+ },
+ {
+  "id": "ai9-priv-model-leak",
+  "deck": "concepts",
+  "q": "Besides keeping the training data secure, what must AI developers ensure about the trained model itself?",
+  "a": "That it cannot be used to reveal private personal or organizational details.",
+  "key": [
+   "model must not reveal private details"
+  ],
+  "quote": "AI developers have a responsibility to ensure that the training data is kept secure, and that the trained models themselves can't be used to reveal private personal or organizational details.",
+  "src": "source:ms-learn/wwl-data-ai__get-started-ai-fundamentals__7-responsible-ai.txt",
+  "p": 1,
+  "covers": [
+   "1.3"
+  ]
+ },
+ {
+  "id": "ai9-priv-role-based-access",
+  "deck": "concepts",
+  "q": "Which measures protect an AI system from bad actors?",
+  "a": "Secure development and operations foundations, role-based access, and protection of personal and confidential data that is transferred to third parties.",
+  "key": [
+   "secure development and operations",
+   "role-based access",
+   "protected transfers"
+  ],
+  "quote": "Protect AI systems from bad actors by designing AI systems in accordance with secure development and operations foundations, using role-based access, and protecting personal and confidential data that is transferred to third parties.",
+  "src": "source:ms-learn/wwl-data-ai__embrace-responsible-ai-principles-practices__3-identify-guiding-principles-responsible-ai.txt",
+  "p": 2,
+  "covers": [
+   "1.3"
+  ]
+ },
+ {
+  "id": "ai9-priv-customer-choice",
+  "deck": "concepts",
+  "q": "What should the controls in an AI system let customers decide about their data?",
+  "a": "How and why their data is collected and used.",
+  "key": [
+   "how and why collected",
+   "how and why used"
+  ],
+  "quote": "Design AI systems with appropriate controls for customers to make choices about how and why their data is collected and used.",
+  "src": "source:ms-learn/wwl-data-ai__embrace-responsible-ai-principles-practices__3-identify-guiding-principles-responsible-ai.txt",
+  "p": 2,
+  "covers": [
+   "1.3"
+  ]
+ },
+ {
+  "id": "ai9-priv-review-scope",
+  "deck": "concepts",
+  "q": "For which AI systems should privacy and security reviews be conducted?",
+  "a": "For all of them.",
+  "key": [
+   "all AI systems"
+  ],
+  "quote": "Conduct privacy and security reviews for all AI systems.",
+  "src": "source:ms-learn/wwl-data-ai__embrace-responsible-ai-principles-practices__3-identify-guiding-principles-responsible-ai.txt",
+  "p": 2,
+  "covers": [
+   "1.3"
+  ]
+ },
+ {
+  "id": "ai9-priv-why-close-attention",
+  "deck": "concepts",
+  "q": "Why do privacy and data security need especially close attention with AI?",
+  "a": "Because access to data is essential for AI systems to make accurate and informed predictions and decisions about people.",
+  "key": [
+   "AI depends on access to data"
+  ],
+  "quote": "With AI, privacy and data security issues require especially close attention because access to data is essential for AI systems to make accurate and informed predictions and decisions about people.",
+  "src": "source:ms-learn/wwl-data-ai__embrace-responsible-ai-principles-practices__3-identify-guiding-principles-responsible-ai.txt",
+  "p": 2,
+  "covers": [
+   "1.3"
+  ]
+ },
+ {
+  "id": "ai9-priv-direct-indirect-attack",
+  "deck": "concepts",
+  "q": "Prompt shields recognize two types of prompt injection attack. How do they differ?",
+  "a": "Direct attacks (jailbreaks) are user prompts that try to bypass the model's safety features. Indirect attacks are malicious instructions hidden in documents or other external content the model processes.",
+  "key": [
+   "direct: user prompt",
+   "indirect: hidden in external content"
+  ],
+  "quote": "Prompt shields is a unified API to identify and block prompt injection attacks on LLMs. It detects two types of attack: - Direct attacks (jailbreaks): User prompts that attempt to bypass the model's in-built safety features. - Indirect attacks: Malicious instructions hidden within documents or other external content processed by the model, which could cause unintended actions or information disclosure.",
+  "src": "source:ms-learn/wwl-data-ai__responsible-content-safety__3-how-content-safety-works.txt",
+  "p": 1,
+  "covers": [
+   "1.3"
+  ]
+ },
+ {
+  "id": "ai9-priv-vendor-documentation",
+  "deck": "concepts",
+  "q": "You buy an AI solution from a vendor. On which points should you require documentation?",
+  "a": "On data usage, privacy, security and model evaluation.",
+  "key": [
+   "data usage",
+   "privacy and security",
+   "model evaluation"
+  ],
+  "quote": "If you’re adopting external AI solutions (buying or licensing tools and services): […] Require documentation on data usage, privacy, security, and model evaluation.",
+  "src": "source:ms-learn/wwl-data-ai__embrace-responsible-ai-principles-practices__5-apply-ai-governance.txt",
+  "p": 3,
+  "covers": [
+   "1.3"
+  ]
+ },
+ {
+  "id": "ai9-priv-telemetry",
+  "deck": "concepts",
+  "q": "You track telemetry of a generative AI solution to see how satisfied users are. What must the collected data comply with?",
+  "a": "It should comply with privacy laws and with your own organization's policies and commitments to user privacy.",
+  "key": [
+   "privacy laws",
+   "own policies and commitments"
+  ],
+  "quote": "Track telemetry data that enables you to determine user satisfaction and identify functional gaps or usability challenges. Telemetry collected should comply with privacy laws and your own organization's policies and commitments to user privacy.",
+  "src": "source:ms-learn/wwl-data-ai__responsible-ai-studio__6-operate-responsibly.txt",
+  "p": 3,
+  "covers": [
+   "1.3"
+  ]
+ },
+ {
+  "id": "ai9-incl-captions-for-speech-agent",
+  "deck": "concepts",
+  "q": "An AI agent talks with its users by voice. What should it also produce so that nobody is shut out?",
+  "a": "Text captions, so that the system does not become unusable for users with a hearing impairment.",
+  "key": [
+   "text captions",
+   "hearing impairment"
+  ],
+  "quote": "An AI agent that offers speech-based interaction should also generate text captions to avoid making the system unusable for users with a hearing impairment.",
+  "src": "source:ms-learn/wwl-data-ai__get-started-ai-fundamentals__7-responsible-ai.txt",
+  "p": 1,
+  "covers": [
+   "1.4"
+  ]
+ },
+ {
+  "id": "ai9-incl-benefit-for-all",
+  "deck": "concepts",
+  "q": "Who should benefit from AI according to the principle of inclusiveness?",
+  "a": "All parts of society, regardless of physical ability, gender, sexual orientation, ethnicity or other factors.",
+  "key": [
+   "all parts of society",
+   "regardless of personal factors"
+  ],
+  "quote": "AI systems should empower everyone and engage people. AI should bring benefits to all parts of society, regardless of physical ability, gender, sexual orientation, ethnicity, or other factors.",
+  "src": "source:ms-learn/wwl-data-ai__prepare-azure-ai-development__6-responsible-ai.txt",
+  "p": 1,
+  "covers": [
+   "1.4"
+  ]
+ },
+ {
+  "id": "ai9-incl-diverse-input",
+  "deck": "concepts",
+  "q": "In which phases of an application should you gather input from a diverse group of people to make it more inclusive?",
+  "a": "In design, development and testing, with input from as diverse a group of people as possible.",
+  "key": [
+   "design",
+   "development",
+   "testing"
+  ],
+  "quote": "One way to optimize for inclusiveness is to ensure that the design, development, and testing of your application includes input from as diverse a group of people as possible.",
+  "src": "source:ms-learn/wwl-data-ai__prepare-azure-ai-development__6-responsible-ai.txt",
+  "p": 1,
+  "covers": [
+   "1.4"
+  ]
+ },
+ {
+  "id": "ai9-incl-recognize-exclusion",
+  "deck": "concepts",
+  "q": "Microsoft's inclusive design principles include \"Recognize exclusion\". Which question does a team answer with it?",
+  "a": "Who might be left out, and why.",
+  "key": [
+   "who might be left out",
+   "why"
+  ],
+  "quote": "Microsoft inclusive design principles: […] Recognize exclusion: Understand who might be left out and why.",
+  "src": "source:ms-learn/wwl-data-ai__embrace-responsible-ai-principles-practices__3-identify-guiding-principles-responsible-ai.txt",
+  "p": 2,
+  "covers": [
+   "1.4"
+  ]
+ },
+ {
+  "id": "ai9-incl-solve-for-one",
+  "deck": "concepts",
+  "q": "What is the idea behind the inclusive design principle \"Solve for one, extend to many\"?",
+  "a": "You design for specific needs to create a broader impact.",
+  "key": [
+   "specific needs",
+   "broader impact"
+  ],
+  "quote": "Microsoft inclusive design principles: […] Solve for one, extend to many: Design for specific needs to create broader impact.",
+  "src": "source:ms-learn/wwl-data-ai__embrace-responsible-ai-principles-practices__3-identify-guiding-principles-responsible-ai.txt",
+  "p": 2,
+  "covers": [
+   "1.4"
+  ]
+ },
+ {
+  "id": "ai9-incl-learn-from-diversity",
+  "deck": "concepts",
+  "q": "How does a team put the inclusive design principle \"Learn from diversity\" into practice?",
+  "a": "By engaging with different perspectives to build better solutions.",
+  "key": [
+   "different perspectives"
+  ],
+  "quote": "Microsoft inclusive design principles: […] Learn from diversity: Engage with different perspectives to build better solutions.",
+  "src": "source:ms-learn/wwl-data-ai__embrace-responsible-ai-principles-practices__3-identify-guiding-principles-responsible-ai.txt",
+  "p": 3,
+  "covers": [
+   "1.4"
+  ]
+ },
+ {
+  "id": "ai9-incl-testers-with-disabilities",
+  "deck": "concepts",
+  "q": "Whom should you include in testing so that usability is validated for the widest audience?",
+  "a": "People with disabilities.",
+  "key": [
+   "people with disabilities"
+  ],
+  "quote": "How to make AI systems inclusive: […] Include people with disabilities in testing to validate usability for the widest audience.",
+  "src": "source:ms-learn/wwl-data-ai__embrace-responsible-ai-principles-practices__3-identify-guiding-principles-responsible-ai.txt",
+  "p": 1,
+  "covers": [
+   "1.4"
+  ]
+ },
+ {
+  "id": "ai9-incl-existing-solutions",
+  "deck": "concepts",
+  "q": "Name AI solutions that already help people with disabilities take part in work and life.",
+  "a": "Real-time captions, image recognition and predictive text.",
+  "key": [
+   "real-time captions",
+   "image recognition",
+   "predictive text"
+  ],
+  "quote": "Today, inclusive AI solutions like real-time captions, image recognition, and predictive text are already helping people with hearing, vision, and other disabilities participate more fully in work and life.",
+  "src": "source:ms-learn/wwl-data-ai__embrace-responsible-ai-principles-practices__3-identify-guiding-principles-responsible-ai.txt",
+  "p": 2,
+  "covers": [
+   "1.4"
+  ]
+ },
+ {
+  "id": "ai9-incl-laws-and-standards",
+  "deck": "concepts",
+  "q": "Which rules and norms should you follow so that an AI system is inclusive?",
+  "a": "Accessibility laws and procurement requirements, and recognized accessibility standards.",
+  "key": [
+   "accessibility laws",
+   "procurement requirements",
+   "accessibility standards"
+  ],
+  "quote": "How to make AI systems inclusive: […] Follow accessibility laws and procurement requirements to ensure compliance. […] Adopt recognized accessibility standards so your system works for everyone.",
+  "src": "source:ms-learn/wwl-data-ai__embrace-responsible-ai-principles-practices__3-identify-guiding-principles-responsible-ai.txt",
+  "p": 2,
+  "covers": [
+   "1.4"
+  ]
+ },
+ {
+  "id": "ai9-incl-not-speech-only",
+  "deck": "concepts",
+  "q": "Your app works well by voice. Why should you still offer another way to enter and receive information?",
+  "a": "Some users may prefer or require text-based interfaces even when speech is available, so alternative input and output methods should always be provided.",
+  "key": [
+   "alternative input and output",
+   "some users need text"
+  ],
+  "quote": "Always provide alternative input and output methods. Some users may prefer or require text-based interfaces even when speech is available.",
+  "src": "source:ms-learn/wwl-data-ai__introduction-ai-speech__2-speech-solutions.txt",
+  "p": 1,
+  "covers": [
+   "1.4"
+  ]
+ },
+ {
+  "id": "ai9-trans-what-users-should-know",
+  "deck": "concepts",
+  "q": "Which three things about an AI system should its users be made fully aware of?",
+  "a": "Its purpose, how it works, and what limitations may be expected.",
+  "key": [
+   "purpose",
+   "how it works",
+   "limitations"
+  ],
+  "quote": "AI systems should be understandable. Users should be made fully aware of the purpose of the system, how it works, and what limitations may be expected.",
+  "src": "source:ms-learn/wwl-data-ai__prepare-azure-ai-development__6-responsible-ai.txt",
+  "p": 1,
+  "covers": [
+   "1.5"
+  ]
+ },
+ {
+  "id": "ai9-trans-accuracy-factors",
+  "deck": "concepts",
+  "q": "Which factors behind the accuracy of a machine learning model should you generally tell users about? Give two examples.",
+  "a": "For example, the number of cases used to train the model, or the specific features that have the most influence over its predictions.",
+  "key": [
+   "number of training cases",
+   "most influential features"
+  ],
+  "quote": "For example, when an AI system is based on a machine learning model, you should generally make users aware of factors that may affect the accuracy of its predictions, such as the number of cases used to train the model, or the specific features that have the most influence over its predictions.",
+  "src": "source:ms-learn/wwl-data-ai__prepare-azure-ai-development__6-responsible-ai.txt",
+  "p": 1,
+  "covers": [
+   "1.5"
+  ]
+ },
+ {
+  "id": "ai9-trans-confidence-shared",
+  "deck": "concepts",
+  "q": "An app shows users a prediction from a machine learning model. Which further information about that prediction should you share?",
+  "a": "Information about the confidence score for predictions.",
+  "key": [
+   "confidence score"
+  ],
+  "quote": "For example, when an AI system is based on a machine learning model, you should generally make users aware of factors that may affect the accuracy of its predictions, such as the number of cases used to train the model, or the specific features that have the most influence over its predictions. You should also share information about the confidence score for predictions.",
+  "src": "source:ms-learn/wwl-data-ai__prepare-azure-ai-development__6-responsible-ai.txt",
+  "p": 2,
+  "covers": [
+   "1.5"
+  ]
+ },
+ {
+  "id": "ai9-trans-facial-data",
+  "deck": "concepts",
+  "q": "A facial recognition system takes images of people. What should you make clear to them about their data?",
+  "a": "How their data is used and retained, and who has access to it.",
+  "key": [
+   "use",
+   "retention",
+   "who has access"
+  ],
+  "quote": "When an AI application relies on personal data, such as a facial recognition system that takes images of people to recognize them; you should make it clear to the user how their data is used and retained, and who has access to it.",
+  "src": "source:ms-learn/wwl-data-ai__prepare-azure-ai-development__6-responsible-ai.txt",
+  "p": 1,
+  "covers": [
+   "1.5"
+  ]
+ },
+ {
+  "id": "ai9-trans-bank-disclosure",
+  "deck": "concepts",
+  "q": "A bank uses AI to approve loans. What should it tell people, and what may it keep back?",
+  "a": "It should disclose the use of AI and describe features of the training data. It should not reveal confidential information.",
+  "key": [
+   "disclose use of AI",
+   "describe training data",
+   "no confidential information"
+  ],
+  "quote": "A bank that uses an AI-based loan-approval application should disclose the use of AI, and describe features of the data on which it was trained (without revealing confidential information).",
+  "src": "source:ms-learn/wwl-data-ai__get-started-ai-fundamentals__7-responsible-ai.txt",
+  "p": 1,
+  "covers": [
+   "1.5"
+  ]
+ },
+ {
+  "id": "ai9-trans-intelligibility",
+  "deck": "concepts",
+  "q": "What does intelligibility mean as a part of transparency?",
+  "a": "The useful explanation of the behavior of AI systems and their components.",
+  "key": [
+   "useful explanation",
+   "behavior of systems and components"
+  ],
+  "quote": "An important part of transparency is what we refer to as intelligibility, or the useful explanation of the behavior of AI systems and their components.",
+  "src": "source:ms-learn/wwl-data-ai__embrace-responsible-ai-principles-practices__3-identify-guiding-principles-responsible-ai.txt",
+  "p": 2,
+  "covers": [
+   "1.5"
+  ]
+ },
+ {
+  "id": "ai9-trans-intelligibility-benefit",
+  "deck": "concepts",
+  "q": "What can stakeholders identify once they comprehend how and why AI systems function?",
+  "a": "Potential performance issues, safety and privacy concerns, biases, exclusionary practices or unintended outcomes.",
+  "key": [
+   "performance issues",
+   "safety and privacy concerns",
+   "biases and exclusion",
+   "unintended outcomes"
+  ],
+  "quote": "An important part of transparency is what we refer to as intelligibility, or the useful explanation of the behavior of AI systems and their components. Improving intelligibility requires that stakeholders comprehend how and why they function. This is so they can identify potential performance issues, safety and privacy concerns, biases, exclusionary practices, or unintended outcomes.",
+  "src": "source:ms-learn/wwl-data-ai__embrace-responsible-ai-principles-practices__3-identify-guiding-principles-responsible-ai.txt",
+  "p": 2,
+  "covers": [
+   "1.5"
+  ]
+ },
+ {
+  "id": "ai9-trans-honest-deployment",
+  "deck": "concepts",
+  "q": "Transparency also concerns the people who use AI systems. What should they be open about?",
+  "a": "About when, why and how they choose to deploy the systems.",
+  "key": [
+   "when",
+   "why",
+   "how"
+  ],
+  "quote": "We also believe that people who use AI systems should be honest and forthcoming about when, why, and how they choose to deploy them.",
+  "src": "source:ms-learn/wwl-data-ai__embrace-responsible-ai-principles-practices__3-identify-guiding-principles-responsible-ai.txt",
+  "p": 2,
+  "covers": [
+   "1.5"
+  ]
+ },
+ {
+  "id": "ai9-trans-dataset-characteristics",
+  "deck": "concepts",
+  "q": "Why should you share the key characteristics of a dataset with developers?",
+  "a": "It helps them understand whether the dataset is appropriate for their use case.",
+  "key": [
+   "appropriate for the use case"
+  ],
+  "quote": "To ensure transparency in your AI system, you should: […] Share key characteristics of datasets to help developers understand if a specific dataset is appropriate for their use case.",
+  "src": "source:ms-learn/wwl-data-ai__embrace-responsible-ai-principles-practices__3-identify-guiding-principles-responsible-ai.txt",
+  "p": 2,
+  "covers": [
+   "1.5"
+  ]
+ },
+ {
+  "id": "ai9-trans-simpler-models",
+  "deck": "concepts",
+  "q": "A model is hard to understand. What two steps improve its intelligibility?",
+  "a": "Apply simpler models, and generate intelligible explanations of the model's behavior.",
+  "key": [
+   "simpler models",
+   "explanations of behavior"
+  ],
+  "quote": "Improve model intelligibility by applying simpler models and generating intelligible explanations of the model’s behavior.",
+  "src": "source:ms-learn/wwl-data-ai__embrace-responsible-ai-principles-practices__3-identify-guiding-principles-responsible-ai.txt",
+  "p": 3,
+  "covers": [
+   "1.5"
+  ]
+ },
+ {
+  "id": "ai9-trans-solution-documentation",
+  "deck": "concepts",
+  "q": "What should the documentation of a generative AI solution be open about?",
+  "a": "The capabilities and limitations of the system, the models it is based on, and potential harms that the mitigation measures may not always address.",
+  "key": [
+   "capabilities and limitations",
+   "underlying models",
+   "remaining potential harms"
+  ],
+  "quote": "Documentation and other descriptions of a generative AI solution should be appropriately transparent about the capabilities and limitations of the system, the models on which it's based, and any potential harms that may not always be addressed by the mitigation measures you have put in place.",
+  "src": "source:ms-learn/wwl-data-ai__responsible-ai-studio__5-mitigate-harms.txt",
+  "p": 2,
+  "covers": [
+   "1.5"
+  ]
+ },
+ {
+  "id": "ai9-acc-who-is-accountable",
+  "deck": "concepts",
+  "q": "Who is ultimately accountable for what an AI solution does?",
+  "a": "The people and organizations that develop and distribute it.",
+  "key": [
+   "developers",
+   "distributors"
+  ],
+  "quote": "Ultimately, the people and organizations that develop and distribute AI solutions are accountable for their actions.",
+  "src": "source:ms-learn/wwl-data-ai__get-started-ai-fundamentals__7-responsible-ai.txt",
+  "p": 1,
+  "covers": [
+   "1.6"
+  ]
+ },
+ {
+  "id": "ai9-acc-seems-autonomous",
+  "deck": "concepts",
+  "q": "\"The system decided on its own, so we are not responsible.\" Why does this excuse of a development team fail?",
+  "a": "Many AI systems only seem to operate autonomously. It is ultimately the responsibility of the developers who trained and validated the models and defined the decision logic to ensure that the system meets responsibility requirements.",
+  "key": [
+   "only seems autonomous",
+   "responsibility of the developers"
+  ],
+  "quote": "Although many AI systems seem to operate autonomously, ultimately it's the responsibility of the developers who trained and validated the models they use, and defined the logic that bases decisions on model predictions to ensure that the overall system meets responsibility requirements.",
+  "src": "source:ms-learn/wwl-data-ai__prepare-azure-ai-development__6-responsible-ai.txt",
+  "p": 1,
+  "covers": [
+   "1.6"
+  ]
+ },
+ {
+  "id": "ai9-acc-not-final-authority",
+  "deck": "concepts",
+  "q": "What can accountability norms ensure when decisions impact people's lives?",
+  "a": "That AI systems are not the final authority on such decisions, and that humans maintain meaningful control over otherwise highly autonomous AI systems.",
+  "key": [
+   "AI not the final authority",
+   "meaningful human control"
+  ],
+  "quote": "Organizations should draw upon industry standards to develop accountability norms. These norms can ensure that AI systems aren't the final authority on any decision that impacts people's lives and that humans maintain meaningful control over otherwise highly autonomous AI systems.",
+  "src": "source:ms-learn/wwl-data-ai__embrace-responsible-ai-principles-practices__3-identify-guiding-principles-responsible-ai.txt",
+  "p": 1,
+  "covers": [
+   "1.6"
+  ]
+ },
+ {
+  "id": "ai9-acc-review-boards",
+  "deck": "concepts",
+  "q": "What is the job of an internal review board for AI?",
+  "a": "To provide oversight and guidance on the responsible development and deployment of AI systems.",
+  "key": [
+   "oversight",
+   "guidance"
+  ],
+  "quote": "Set up internal review boards to provide oversight and guidance on the responsible development and deployment of AI systems.",
+  "src": "source:ms-learn/wwl-data-ai__embrace-responsible-ai-principles-practices__3-identify-guiding-principles-responsible-ai.txt",
+  "p": 1,
+  "covers": [
+   "1.6"
+  ]
+ },
+ {
+  "id": "ai9-acc-experts-in-loop",
+  "deck": "concepts",
+  "q": "Decisions have to be automated. What must the human experts in the loop still be able to do?",
+  "a": "Inspect, identify and resolve challenges with the model's output and execution.",
+  "key": [
+   "inspect",
+   "identify",
+   "resolve"
+  ],
+  "quote": "Keep humans with requisite expertise in the loop by reporting to them and involving them in decisions about model execution. When automation of decisions is required, ensure they're able to inspect, identify, and resolve challenges with model output and execution.",
+  "src": "source:ms-learn/wwl-data-ai__embrace-responsible-ai-principles-practices__3-identify-guiding-principles-responsible-ai.txt",
+  "p": 2,
+  "covers": [
+   "1.6"
+  ]
+ },
+ {
+  "id": "ai9-acc-remediation",
+  "deck": "concepts",
+  "q": "A model is seen to behave unfairly. What should an organization already have in place?",
+  "a": "A clear system of accountability and governance to conduct remediation or correction activities.",
+  "key": [
+   "accountability and governance system",
+   "remediation or correction"
+  ],
+  "quote": "Put in place a clear system of accountability and governance to conduct remediation or correction activities if models are seen as behaving in an unfair or potentially harmful manner.",
+  "src": "source:ms-learn/wwl-data-ai__embrace-responsible-ai-principles-practices__3-identify-guiding-principles-responsible-ai.txt",
+  "p": 2,
+  "covers": [
+   "1.6"
+  ]
+ },
+ {
+  "id": "ai9-acc-governance-framework",
+  "deck": "concepts",
+  "q": "Why should an organization that develops AI define and apply a framework of governance?",
+  "a": "It helps to ensure that the organization applies responsible AI principles to its work.",
+  "key": [
+   "applies responsible AI principles"
+  ],
+  "quote": "It's important for organizations developing AI models and applications to define and apply a framework of governance to help ensure that they apply responsible AI principles to their work.",
+  "src": "source:ms-learn/wwl-data-ai__get-started-ai-fundamentals__7-responsible-ai.txt",
+  "p": 1,
+  "covers": [
+   "1.6"
+  ]
+ },
+ {
+  "id": "ai9-acc-sensitive-use-categories",
+  "deck": "concepts",
+  "q": "Which three categories of use case does an employee report for review in Microsoft's process for sensitive uses of AI?",
+  "a": "Denial of consequential services, risk of harm, and infringement of human rights.",
+  "key": [
+   "denial of consequential services",
+   "risk of harm",
+   "infringement of human rights"
+  ],
+  "quote": "Microsoft sensitive use case review process […] If an employee identifies that a use case falls into one of the three categories (denial of consequential services, risk of harm, or infringement of human rights), they report it.",
+  "src": "source:ms-learn/wwl-data-ai__embrace-responsible-ai-principles-practices__7-put-responsible-ai-frameworks.txt",
+  "p": 2,
+  "covers": [
+   "1.6"
+  ]
+ },
+ {
+  "id": "ai9-acc-champs-role",
+  "deck": "concepts",
+  "q": "What is the role of the Responsible AI Champs at Microsoft?",
+  "a": "They serve as responsible AI advisors, in addition to their full-time roles, and focus on informing decision-makers instead of policing.",
+  "key": [
+   "advisors",
+   "inform decision-makers"
+  ],
+  "quote": "Our network includes Responsible AI Champs, employees nominated by their leadership teams from within key engineering and field teams. They serve as responsible AI advisors (in addition to their full-time roles), focusing on informing decision-makers, instead of policing.",
+  "src": "source:ms-learn/wwl-data-ai__embrace-responsible-ai-principles-practices__6-discuss-practices-responsible-ai-microsoft.txt",
+  "p": 3,
+  "covers": [
+   "1.6"
+  ]
+ },
+ {
+  "id": "ai9-acc-ethics-officer-alone",
+  "deck": "concepts",
+  "q": "A company appoints a Chief Ethics Officer but no supporting team. What difficulty is likely?",
+  "a": "The officer might struggle to implement measures across the organization without the support of an ethics office.",
+  "key": [
+   "hard to implement across the organization",
+   "needs an ethics office"
+  ],
+  "quote": "However, a Chief Ethics Officer alone might struggle to implement measures across the organization without the support of an ethics office—hence the value of adding a dedicated team to operationalize policy and training.",
+  "src": "source:ms-learn/wwl-data-ai__embrace-responsible-ai-principles-practices__4-design-system-ai-governance.txt",
+  "p": 3,
+  "covers": [
+   "1.6"
+  ]
+ },
+ {
+  "id": "ai9-acc-hybrid-governance",
+  "deck": "concepts",
+  "q": "How does a hybrid approach to AI governance divide the work?",
+  "a": "A central office or leader sets policy and standards, and local teams put them into operation in business units and product groups.",
+  "key": [
+   "central: policy and standards",
+   "local: put into operation"
+  ],
+  "quote": "A hybrid approach—combining centralized authority with decentralized execution—often works best. That means a central office or leader to set policy and standards, plus local teams to operationalize them in business units and product groups.",
+  "src": "source:ms-learn/wwl-data-ai__embrace-responsible-ai-principles-practices__4-design-system-ai-governance.txt",
+  "p": 2,
+  "covers": [
+   "1.6"
+  ]
+ },
+ {
+  "id": "ai9-acc-ai-inventory",
+  "deck": "concepts",
+  "q": "What does a company gain from a list of all AI models and systems it operates?",
+  "a": "It can prioritize efforts and optimize resources, and the list makes audits and compliance tests easier.",
+  "key": [
+   "prioritize and optimize",
+   "easier audits"
+  ],
+  "quote": "Having a list of all the AI models and systems operating in your organization is key to prioritize efforts and optimize resources. Besides, it's also helpful to make audits and compliance tests easier.",
+  "src": "source:ms-learn/wwl-data-ai__embrace-responsible-ai-principles-practices__5-apply-ai-governance.txt",
+  "p": 2,
+  "covers": [
+   "1.6"
+  ]
+ },
+ {
+  "id": "ai9-gen-token-kinds",
+  "deck": "concepts",
+  "q": "A large language model does not simply split text into words. What can its tokens be?",
+  "a": "Words, but also sub-words (like \"un\" in \"unlikely\"), punctuation and other commonly used sequences of characters.",
+  "key": [
+   "words",
+   "sub-words",
+   "punctuation"
+  ],
+  "quote": "While we tend to think of language in terms of words, LLMs break down their vocabulary into tokens. Tokens include words, but also sub-words (like the \"un\" in \"unbelievable\" and \"unlikely\"), punctuation, and other commonly used sequences of characters.",
+  "src": "source:ms-learn/wwl-data-ai__fundamentals-generative-ai__3-language-models.txt",
+  "p": 1,
+  "covers": [
+   "1.7"
+  ]
+ },
+ {
+  "id": "ai9-gen-tokenize-first",
+  "deck": "concepts",
+  "q": "What happens to the training text in the first step of training a large language model?",
+  "a": "It is broken down into its distinct tokens, and each token is assigned a unique integer identifier.",
+  "key": [
+   "distinct tokens",
+   "unique integer IDs"
+  ],
+  "quote": "The first step in training a large language model therefore is to break down the training text into its distinct tokens, and assign a unique integer identifier to each one, like this:",
+  "src": "source:ms-learn/wwl-data-ai__fundamentals-generative-ai__3-language-models.txt",
+  "p": 2,
+  "covers": [
+   "1.7"
+  ]
+ },
+ {
+  "id": "ai9-gen-embeddings-name",
+  "deck": "concepts",
+  "q": "When does a token's vector deserve the name \"embedding\"?",
+  "a": "When semantic values are embedded in it, based on the contexts in which the token appears in the training data.",
+  "key": [
+   "vector with semantic values",
+   "based on context"
+  ],
+  "quote": "We need to transform the initial vector representations of the tokens into new vectors with linguistic and semantic characteristics embedded in them, based on the contexts in which they appear in the training data. Because the new vectors have semantic values embedded in them, we call them embeddings.",
+  "src": "source:ms-learn/wwl-data-ai__fundamentals-generative-ai__3-language-models.txt",
+  "p": 1,
+  "covers": [
+   "1.7"
+  ]
+ },
+ {
+  "id": "ai9-gen-attention-weights",
+  "deck": "concepts",
+  "q": "How does an attention layer treat the tokens around the current token?",
+  "a": "It weights them to reflect their influence and uses the weights to calculate the element values of the current token's embedding vector.",
+  "key": [
+   "weighted by influence",
+   "used for the embedding"
+  ],
+  "quote": "An attention layer considers each token in turn, within the context of the sequence of tokens in which it appears. The tokens around the current one are weighted to reflect their influence and the weights are used to calculate the element values for the current token's embedding vector.",
+  "src": "source:ms-learn/wwl-data-ai__fundamentals-generative-ai__3-language-models.txt",
+  "p": 1,
+  "covers": [
+   "1.7"
+  ]
+ },
+ {
+  "id": "ai9-gen-attention-bark-example",
+  "deck": "concepts",
+  "q": "In \"I heard a dog bark\", why do \"heard\" and \"dog\" get more attention weight than \"I\" or \"a\" when the model considers \"bark\"?",
+  "a": "Because they are stronger indicators for \"bark\".",
+  "key": [
+   "stronger indicators"
+  ],
+  "quote": "For example, when considering the token \"bark\" in the context of \"I heard a dog bark\", the tokens for \"heard\" and \"dog\" will be assigned more weight than \"I\" or \"a\", since they're stronger indicators for \"bark\".",
+  "src": "source:ms-learn/wwl-data-ai__fundamentals-generative-ai__3-language-models.txt",
+  "p": 2,
+  "covers": [
+   "1.7"
+  ]
+ },
+ {
+  "id": "ai9-gen-encoder-decoder",
+  "deck": "concepts",
+  "q": "The original Transformer has an encoder and a decoder. Who does what?",
+  "a": "The encoder processes the input sequence and creates a representation that captures the context of each token. The decoder generates the output sequence by predicting the next token.",
+  "key": [
+   "encoder: context representation",
+   "decoder: next token"
+  ],
+  "quote": "There are two main components in the original Transformer architecture: […] The encoder: Responsible for processing the input sequence and creating a representation that captures the context of each token. […] The decoder: Generates the output sequence by attending to the encoder's representation and predicting the next token in the sequence.",
+  "src": "source:ms-learn/wwl-data-ai__explore-foundation-models-in-model-catalog__4-transformers.txt",
+  "p": 1,
+  "covers": [
+   "1.7"
+  ]
+ },
+ {
+  "id": "ai9-gen-positional-encoding",
+  "deck": "concepts",
+  "q": "Why does a transformer receive a positional encoding along with the token vectors?",
+  "a": "It indicates where each token appears in the sequence. This is needed because the order of the tokens is relevant to how they relate to one another.",
+  "key": [
+   "position in the sequence",
+   "order matters"
+  ],
+  "quote": "The token vectors are fed into the transformer along with a positional encoding that indicates where the token appears in the sequence of training text (we need to do this because the order in which tokens appear in the sequence is relevant to how they relate to one another).",
+  "src": "source:ms-learn/wwl-data-ai__fundamentals-generative-ai__3-language-models.txt",
+  "p": 2,
+  "covers": [
+   "1.7"
+  ]
+ },
+ {
+  "id": "ai9-gen-next-token-loop",
+  "deck": "concepts",
+  "q": "How does a model get from one predicted token to a complete answer?",
+  "a": "The predicted value is added to the sequence and the process repeats for the next token, until the decoder predicts that the sequence has ended.",
+  "key": [
+   "add prediction to sequence",
+   "repeat",
+   "until end is predicted"
+  ],
+  "quote": "When predicting a new completion, for which the next tokens are unknown, the attention layers calculate possible vectors for the next token and the feed-forward network is used to help determine the most probable candidate. The predicted value is then added to the sequence, and the whole process repeats to predict the next token; and so on, until the decoder predicts that the sequence has ended.",
+  "src": "source:ms-learn/wwl-data-ai__fundamentals-generative-ai__3-language-models.txt",
+  "p": 1,
+  "covers": [
+   "1.7"
+  ]
+ },
+ {
+  "id": "ai9-gen-similar-vectors",
+  "deck": "concepts",
+  "q": "What do the vectors of two tokens look like if the tokens are used in similar contexts?",
+  "a": "They have similar directions. \"Dog\" and \"puppy\", for example, point in more or less the same direction.",
+  "key": [
+   "similar direction"
+  ],
+  "quote": "Because the dimensions are calculated based on how the tokens relate linguistically to one another, tokens that are used in similar contexts (and therefore have similar meanings) result in vectors with similar directions. For example, the embeddings for \"dog\" and \"puppy\" point in more or less the same direction, which isn't too different from the embedding for \"cat\"; but very different from the embedding for \"skateboard\" or \"car\".",
+  "src": "source:ms-learn/wwl-data-ai__fundamentals-generative-ai__3-language-models.txt",
+  "p": 2,
+  "covers": [
+   "1.7"
+  ]
+ },
+ {
+  "id": "ai9-gen-masked-attention",
+  "deck": "concepts",
+  "q": "What does masked attention hide while the decoder model is being trained?",
+  "a": "The tokens after the current token; they are ignored.",
+  "key": [
+   "later tokens ignored"
+  ],
+  "quote": "The decoder model is trained, using data for which we already have the full sequence, by applying a technique called masked attention; in which the tokens after the current token are ignored.",
+  "src": "source:ms-learn/wwl-data-ai__fundamentals-generative-ai__3-language-models.txt",
+  "p": 3,
+  "covers": [
+   "1.7"
+  ]
+ },
+ {
+  "id": "ai9-gen-parallel-vs-rnn",
+  "deck": "concepts",
+  "q": "How do Transformers and recurrent neural networks (RNNs) differ in the way they process words?",
+  "a": "RNNs process words sequentially, which is compute-intensive. Transformers process each word independently in parallel by using attention.",
+  "key": [
+   "RNN: sequential",
+   "Transformer: parallel with attention"
+  ],
+  "quote": "Whereas RNNs are compute-intensive since they process words sequentially, Transformers don't process the words sequentially, but instead process each word independently in parallel by using attention.",
+  "src": "source:ms-learn/wwl-data-ai__explore-foundation-models-in-model-catalog__4-transformers.txt",
+  "p": 2,
+  "covers": [
+   "1.7"
+  ]
+ },
+ {
+  "id": "ai9-gen-completions",
+  "deck": "concepts",
+  "q": "What are large language models fundamentally trained to do?",
+  "a": "To generate completions based on prompts.",
+  "key": [
+   "completions from prompts"
+  ],
+  "quote": "Fundamentally, LLMs are trained to generate completions based on prompts.",
+  "src": "source:ms-learn/wwl-data-ai__fundamentals-generative-ai__3-language-models.txt",
+  "p": 1,
+  "covers": [
+   "1.7"
+  ]
+ },
+ {
+  "id": "ai9-gen-foundation-fine-tune",
+  "deck": "concepts",
+  "q": "How can you adapt a foundation model to a specific task without huge amounts of new data?",
+  "a": "By fine-tuning it. Foundation models are pretrained on large texts and can be fine-tuned with a relatively small dataset.",
+  "key": [
+   "pretrained on large texts",
+   "fine-tune with small dataset"
+  ],
+  "quote": "Foundation models are pretrained on large texts and can be fine-tuned for specific tasks with a relatively small dataset.",
+  "src": "source:ms-learn/wwl-data-ai__explore-foundation-models-in-model-catalog__5-explore-foundation-models.txt",
+  "p": 2,
+  "covers": [
+   "1.7"
+  ]
+ },
+ {
+  "id": "ai9-gen-rag-unchanged-model",
+  "deck": "concepts",
+  "q": "Does retrieval-augmented generation (RAG) change what the language model has learned?",
+  "a": "No. RAG does not change the learned parameters; it supplies relevant knowledge at run time, when the user makes a request.",
+  "key": [
+   "parameters unchanged",
+   "knowledge at run time"
+  ],
+  "quote": "RAG doesn't change the language model's learned parameters. Instead, it supplies relevant knowledge at run time, when the user makes a request.",
+  "src": "source:ms-learn/wwl-data-ai__rag-fundamentals__2-understand-rag.txt",
+  "p": 2,
+  "covers": [
+   "1.7"
+  ]
+ },
+ {
+  "id": "ai9-gen-model-knowledge-limits",
+  "deck": "concepts",
+  "q": "A plain language model is asked about a company's internal policies. Which two limits of its knowledge can spoil the answer?",
+  "a": "It does not automatically know private information such as an organization's policies, and what it learned during training can become outdated.",
+  "key": [
+   "private information unknown",
+   "training knowledge can be outdated"
+  ],
+  "quote": "A language model generates responses from patterns learned during training and the context supplied in its prompt. The model's training gives it broad language and reasoning capabilities, but it has some important limitations: […] Knowledge boundaries: The model doesn't automatically know private information, such as an organization's product catalog, support articles, or policies. […] Knowledge freshness: Information learned during training can become outdated.",
+  "src": "source:ms-learn/wwl-data-ai__rag-fundamentals__2-understand-rag.txt",
+  "p": 1,
+  "covers": [
+   "1.7"
+  ]
+ },
+ {
+  "id": "ai9-gen-confident-but-unsupported",
+  "deck": "concepts",
+  "q": "A model answers in a very confident tone. Does that mean the answer rests on a reliable source?",
+  "a": "No. A model can generate a confident response that is not supported by a reliable source.",
+  "key": [
+   "confident but unsupported"
+  ],
+  "quote": "Verifiability: A model can generate a confident response that isn't supported by a reliable source.",
+  "src": "source:ms-learn/wwl-data-ai__rag-fundamentals__2-understand-rag.txt",
+  "p": 1,
+  "covers": [
+   "1.7"
+  ]
+ },
+ {
+  "id": "ai9-model-llm-or-slm",
+  "deck": "concepts",
+  "q": "When is a small language model (SLM) the better choice than a large one (LLM), and what is the price of an LLM's deep reasoning?",
+  "a": "An SLM is ideal when speed and cost matter more than handling the most complex reasoning tasks. LLMs are designed for deep reasoning but require more computational resources.",
+  "key": [
+   "speed and cost matter more",
+   "LLM: deep reasoning, more resources"
+  ],
+  "quote": "Large Language Models (LLMs) like GPT-5, Mistral Large, and Llama 3 70B that are designed for tasks requiring deep reasoning, complex content generation, and extensive context understanding. These models excel at sophisticated applications but require more computational resources. […] Small Language Models (SLMs) like Phi-4, Mistral OSS models, and Llama 3 8B that offer efficiency and cost-effectiveness while handling common natural language processing tasks. They're ideal for scenarios where speed and cost matter more than handling the most complex reasoning tasks.",
+  "src": "source:ms-learn/wwl-data-ai__model-catalog-evaluate__2-explore-model-catalog.txt",
+  "p": 1,
+  "covers": [
+   "1.8"
+  ]
+ },
+ {
+  "id": "ai9-model-edge-device",
+  "deck": "concepts",
+  "q": "Your app has to run its language model on an edge device. Which type of model can do this?",
+  "a": "A small language model (SLM): it can run on lower-end hardware or edge devices.",
+  "key": [
+   "small language model",
+   "lower-end hardware"
+  ],
+  "quote": "Small Language Models (SLMs) like Phi-4, Mistral OSS models, and Llama 3 8B that offer efficiency and cost-effectiveness while handling common natural language processing tasks. They're ideal for scenarios where speed and cost matter more than handling the most complex reasoning tasks. SLMs can run on lower-end hardware or edge devices.",
+  "src": "source:ms-learn/wwl-data-ai__model-catalog-evaluate__2-explore-model-catalog.txt",
+  "p": 1,
+  "covers": [
+   "1.8"
+  ]
+ },
+ {
+  "id": "ai9-model-reasoning",
+  "deck": "concepts",
+  "q": "For which kinds of tasks would you look for a reasoning model?",
+  "a": "For complex tasks like mathematics, coding, science, strategy and logistics that require higher performance.",
+  "key": [
+   "complex tasks",
+   "math, coding, science"
+  ],
+  "quote": "For scenarios requiring higher performance in complex tasks like mathematics, coding, science, strategy, and logistics, reasoning models like Claude Opus 4.6 provide enhanced problem-solving capabilities. These models can break down complex problems and show their reasoning process.",
+  "src": "source:ms-learn/wwl-data-ai__model-catalog-evaluate__2-explore-model-catalog.txt",
+  "p": 1,
+  "covers": [
+   "1.8"
+  ]
+ },
+ {
+  "id": "ai9-model-embedding",
+  "deck": "concepts",
+  "q": "Users search for a topic in their own words and still should find texts that say the same differently. Which type of model enables this, and how?",
+  "a": "An embedding model. It converts text into numerical representations, so you can find information based on meaning rather than exact keyword matches.",
+  "key": [
+   "embedding model",
+   "meaning, not keywords"
+  ],
+  "quote": "Embedding models like text-embedding-3-large, text-embedding-3-small, and Cohere's embedding models convert text into numerical representations. These models enable semantic search, recommendation systems, and Retrieval Augmented Generation (RAG) scenarios where you need to find relevant information based on meaning rather than exact keyword matches.",
+  "src": "source:ms-learn/wwl-data-ai__model-catalog-evaluate__2-explore-model-catalog.txt",
+  "p": 1,
+  "covers": [
+   "1.8"
+  ]
+ },
+ {
+  "id": "ai9-model-capabilities-filter",
+  "deck": "concepts",
+  "q": "In the model catalog you filter by \"Capabilities\". Which one do you pick for a model that has to call APIs, and which one for a model that handles images and audio?",
+  "a": "Tool calling for APIs and function integration; multimodal processing for images and audio.",
+  "key": [
+   "tool calling",
+   "multimodal processing"
+  ],
+  "quote": "Capabilities: Specific model abilities, including reasoning (complex problem-solving), tool calling (API and function integration), or multimodal processing (text, images, audio).",
+  "src": "source:ms-learn/wwl-data-ai__model-catalog-evaluate__2-explore-model-catalog.txt",
+  "p": 2,
+  "covers": [
+   "1.8"
+  ]
+ },
+ {
+  "id": "ai9-model-industry-trained",
+  "deck": "concepts",
+  "q": "Why might you choose a model trained on industry-specific datasets over a general-purpose one?",
+  "a": "These specialized models often outperform general-purpose models in their respective domains.",
+  "key": [
+   "often better in their domain"
+  ],
+  "quote": "Industry: Models trained on industry-specific datasets. These specialized models often outperform general-purpose models in their respective domains.",
+  "src": "source:ms-learn/wwl-data-ai__model-catalog-evaluate__2-explore-model-catalog.txt",
+  "p": 2,
+  "covers": [
+   "1.8"
+  ]
+ },
+ {
+  "id": "ai9-model-scenario-leaderboard",
+  "deck": "concepts",
+  "q": "Your application is mainly about coding. Which ranking should you start with when you compare models?",
+  "a": "The relevant scenario leaderboard, rather than relying solely on the overall quality index.",
+  "key": [
+   "scenario leaderboard",
+   "not only quality index"
+  ],
+  "quote": "Scenario leaderboards help you find models optimized for specific use cases like reasoning, coding, math, question answering, or groundedness. If your application maps to a particular scenario, start with the relevant scenario leaderboard rather than relying solely on overall quality index.",
+  "src": "source:ms-learn/wwl-data-ai__model-catalog-evaluate__3-select-models-benchmarks.txt",
+  "p": 2,
+  "covers": [
+   "1.8"
+  ]
+ },
+ {
+  "id": "ai9-model-good-enough",
+  "deck": "concepts",
+  "q": "Is the most accurate model always the best choice?",
+  "a": "No. A model that is slightly less accurate but significantly faster or cheaper might better serve your needs.",
+  "key": [
+   "faster or cheaper can fit better"
+  ],
+  "quote": "A model that's slightly less accurate but significantly faster or cheaper might better serve your needs.",
+  "src": "source:ms-learn/wwl-data-ai__model-catalog-evaluate__3-select-models-benchmarks.txt",
+  "p": 1,
+  "covers": [
+   "1.8"
+  ]
+ },
+ {
+  "id": "ai9-model-trade-off-chart",
+  "deck": "concepts",
+  "q": "In a trade-off chart of two metrics such as quality and cost, where do you find the models that perform well on both?",
+  "a": "Closer to the top-right corner of the chart.",
+  "key": [
+   "top-right corner"
+  ],
+  "quote": "Trade-off charts display two metrics simultaneously, such as quality versus cost or quality versus throughput. These visualizations help you find the optimal balance for your requirements. Use the dropdown to compare quality against cost, throughput, or safety. Models closer to the top-right corner of the chart perform well on both metrics.",
+  "src": "source:ms-learn/wwl-data-ai__model-catalog-evaluate__3-select-models-benchmarks.txt",
+  "p": 3,
+  "covers": [
+   "1.8"
+  ]
+ },
+ {
+  "id": "ai9-model-attack-success-rate",
+  "deck": "concepts",
+  "q": "You compare the Attack Success Rate (ASR) of two models. Which value would you prefer, and why?",
+  "a": "The lower one: lower values indicate safer, more robust models.",
+  "key": [
+   "lower is safer"
+  ],
+  "quote": "Harmful behavior detection uses the HarmBench benchmark to measure how well models resist generating unsafe content. The evaluation calculates Attack Success Rate (ASR), where lower values indicate safer, more robust models.",
+  "src": "source:ms-learn/wwl-data-ai__model-catalog-evaluate__3-select-models-benchmarks.txt",
+  "p": 2,
+  "covers": [
+   "1.8"
+  ]
+ },
+ {
+  "id": "ai9-model-speed-metrics",
+  "deck": "concepts",
+  "q": "Which two averages does the model leaderboard use to summarize performance, and in which direction is each better?",
+  "a": "Mean time to first token, where lower is better, and mean generated tokens per second, where higher is better.",
+  "key": [
+   "time to first token: lower",
+   "tokens per second: higher"
+  ],
+  "quote": "The leaderboard summarizes performance using mean time to first token (lower is better) and mean generated tokens per second (higher is better).",
+  "src": "source:ms-learn/wwl-data-ai__model-catalog-evaluate__3-select-models-benchmarks.txt",
+  "p": 2,
+  "covers": [
+   "1.8"
+  ]
+ },
+ {
+  "id": "ai9-model-estimated-cost",
+  "deck": "concepts",
+  "q": "How does the estimated cost benchmark combine input and output costs into one number?",
+  "a": "It uses a typical 3:1 ratio: three input tokens for every output token.",
+  "key": [
+   "3:1 ratio",
+   "input to output tokens"
+  ],
+  "quote": "Estimated cost combines input and output costs using a typical 3:1 ratio (three input tokens for every output token), giving you a single number for comparison. Lower values indicate more cost-effective models.",
+  "src": "source:ms-learn/wwl-data-ai__model-catalog-evaluate__3-select-models-benchmarks.txt",
+  "p": 3,
+  "covers": [
+   "1.8"
+  ]
+ },
+ {
+  "id": "ai9-model-simpler-lower-risk",
+  "deck": "concepts",
+  "q": "A solution only has to classify small, specific text inputs. What speaks for a simpler model instead of a very powerful one?",
+  "a": "It might provide the required functionality with a lower risk of harmful content generation.",
+  "key": [
+   "enough functionality",
+   "lower risk of harmful content"
+  ],
+  "quote": "Selecting a model that's appropriate for the intended solution use. For example, while GPT-4 may be a powerful and versatile model, in a solution that is required only to classify small, specific text inputs, a simpler model might provide the required functionality with lower risk of harmful content generation.",
+  "src": "source:ms-learn/wwl-data-ai__responsible-ai-studio__5-mitigate-harms.txt",
+  "p": 2,
+  "covers": [
+   "1.8"
+  ]
+ },
+ {
+  "id": "ai9-deploy-temperature",
+  "deck": "concepts",
+  "q": "You want consistent, focused outputs from a model. How do you set the temperature, and what would the opposite setting do?",
+  "a": "Set it low (0.1-0.3). Higher values (0.7-1.0) generate more creative, varied responses.",
+  "key": [
+   "low: consistent",
+   "high: creative and varied"
+  ],
+  "quote": "Temperature - Controls response creativity and randomness. Lower values (0.1-0.3) produce consistent, focused outputs. Higher values (0.7-1.0) generate more creative, varied responses.",
+  "src": "source:ms-learn/wwl-data-ai__develop-ai-agents-azure-vs-code__6-configure-manage-agents.txt",
+  "p": 1,
+  "covers": [
+   "1.9"
+  ]
+ },
+ {
+  "id": "ai9-deploy-top-p",
+  "deck": "concepts",
+  "q": "What does the parameter Top P limit, and what happens when you lower it?",
+  "a": "It limits vocabulary choices during generation. Lowering it gives more constrained, predictable outputs.",
+  "key": [
+   "limits vocabulary choices",
+   "lower: more predictable"
+  ],
+  "quote": "Top P - Controls diversity by limiting vocabulary choices during generation. Most scenarios work well with the default value of 1.0, but you can lower it for more constrained, predictable outputs.",
+  "src": "source:ms-learn/wwl-data-ai__develop-ai-agents-azure-vs-code__6-configure-manage-agents.txt",
+  "p": 2,
+  "covers": [
+   "1.9"
+  ]
+ },
+ {
+  "id": "ai9-deploy-max-output-tokens",
+  "deck": "concepts",
+  "q": "Which parameter stops a model from writing very long answers, and what else does it affect?",
+  "a": "Max output tokens. It caps the response length and also affects token consumption and throttling behavior.",
+  "key": [
+   "caps response length",
+   "affects token consumption and throttling"
+  ],
+  "quote": "Max output tokens – caps response length; affects token consumption and throttling behavior.",
+  "src": "source:ms-learn/wwl-data-ai__get-started-with-generative-ai-and-agents__3-using-generative-ai-models.txt",
+  "p": 1,
+  "covers": [
+   "1.9"
+  ]
+ },
+ {
+  "id": "ai9-deploy-global-standard",
+  "deck": "concepts",
+  "q": "Which deployment type is best for general workloads, and what are its billing and quota like?",
+  "a": "Global Standard. It can use any Azure region, is billed per token and provides the highest quota.",
+  "key": [
+   "Global Standard",
+   "pay-per-token",
+   "highest quota"
+  ],
+  "quote": "Global Standard model deployments can use any Azure region on a pay-per-token basis. They're best for general workloads, and provide the highest quota.",
+  "src": "source:ms-learn/wwl-data-ai__model-catalog-evaluate__4-deploy-models.txt",
+  "p": 1,
+  "covers": [
+   "1.9"
+  ]
+ },
+ {
+  "id": "ai9-deploy-regional-standard",
+  "deck": "concepts",
+  "q": "For which needs is a Regional Standard deployment a good fit, and where does it run?",
+  "a": "For regional data residency compliance or low-volume scenarios. It runs within a single region on a pay-per-token basis.",
+  "key": [
+   "regional data residency",
+   "low volume",
+   "single region"
+  ],
+  "quote": "Regional Standard deployments are deployed within a single region on a pay-per-token basis. They're great when you need regional data residency compliance or for low-volume scenarios.",
+  "src": "source:ms-learn/wwl-data-ai__model-catalog-evaluate__4-deploy-models.txt",
+  "p": 2,
+  "covers": [
+   "1.9"
+  ]
+ },
+ {
+  "id": "ai9-deploy-provisioned-units",
+  "deck": "concepts",
+  "q": "What do you reserve with a Global Provisioned deployment, and what do you gain?",
+  "a": "You reserve provisioned throughput units (PTU) and get predictable high throughput.",
+  "key": [
+   "reserved PTUs",
+   "predictable high throughput"
+  ],
+  "quote": "Global Provisioned deployments can use any Azure region, and their use is based on a reserved provision throughput units(PTU) basis to provide predictable high-throughput.",
+  "src": "source:ms-learn/wwl-data-ai__model-catalog-evaluate__4-deploy-models.txt",
+  "p": 2,
+  "covers": [
+   "1.9"
+  ]
+ },
+ {
+  "id": "ai9-deploy-developer-type",
+  "deck": "concepts",
+  "q": "What is the only purpose of the Developer deployment type?",
+  "a": "The evaluation of fine-tuned models.",
+  "key": [
+   "fine-tuned model evaluation"
+  ],
+  "quote": "Developer Developer deployments use any Azure region on a pay-per-token basis and are for fine-tuned model evaluation only.",
+  "src": "source:ms-learn/wwl-data-ai__model-catalog-evaluate__4-deploy-models.txt",
+  "p": 3,
+  "covers": [
+   "1.9"
+  ]
+ },
+ {
+  "id": "ai9-deploy-throttling-purpose",
+  "deck": "concepts",
+  "q": "What is throttling good for when a system is close to its processing limits?",
+  "a": "It temporarily restricts resource usage so that the system can remain stable and responsive.",
+  "key": [
+   "temporary restriction",
+   "stable and responsive"
+  ],
+  "quote": "Throttling, in a compute context, means intentionally slowing down or limiting how much compute work can happen at one time. It's a protective mechanism used when a system is close to hitting its processing limits. Throttling temporarily restricts resource usage so the system can remain stable and responsive.",
+  "src": "source:ms-learn/wwl-data-ai__get-started-with-generative-ai-and-agents__2-generative-ai-models.txt",
+  "p": 3,
+  "covers": [
+   "1.9"
+  ]
+ },
+ {
+  "id": "ai9-deploy-type-decides",
+  "deck": "concepts",
+  "q": "What does the choice of a deployment type determine?",
+  "a": "Where and how inference is processed in Foundry. Deployment types are tied to throughput and data-processing requirements.",
+  "key": [
+   "where and how inference runs",
+   "throughput and data processing"
+  ],
+  "quote": "Deployment type: such as standard, global batch, and regional provisioned throughput, determine where and how inference is processed in Foundry. Deployment types are tied to throughput and data‑processing requirements.",
+  "src": "source:ms-learn/wwl-data-ai__get-started-with-generative-ai-and-agents__2-generative-ai-models.txt",
+  "p": 1,
+  "covers": [
+   "1.9"
+  ]
+ },
+ {
+  "id": "ai9-deploy-what-happens",
+  "deck": "concepts",
+  "q": "When you deploy a model in Foundry, what is created for calling the model, and what becomes active to watch over it?",
+  "a": "An API endpoint is created, and monitoring and logging become active, so usage metrics, performance, latency, errors and costs are tracked.",
+  "key": [
+   "API endpoint",
+   "monitoring and logging"
+  ],
+  "quote": "When you deploy a model in Foundry, several things occur: […] An API endpoint is created: You're able to securely invoke the model through the OpenAI Responses API, validated through management API checks. […] Monitoring and logging become active: usage metrics, performance, latency, errors, and costs are tracked",
+  "src": "source:ms-learn/wwl-data-ai__get-started-with-generative-ai-and-agents__2-generative-ai-models.txt",
+  "p": 2,
+  "covers": [
+   "1.9"
+  ]
+ },
+ {
+  "id": "ai9-deploy-large-prompts-quota",
+  "deck": "concepts",
+  "q": "Why can long prompts and a high max output token setting cause rate-limit errors?",
+  "a": "They consume more tokens per minute (TPM), and exceeding this leads to rate-limit errors.",
+  "key": [
+   "consume more TPM",
+   "errors when exceeded"
+  ],
+  "quote": "Larger prompts and higher max output token settings consume more TPM, leading to rate-limit errors if exceeded (covered in throttling description search results).",
+  "src": "source:ms-learn/wwl-data-ai__get-started-with-generative-ai-and-agents__2-generative-ai-models.txt",
+  "p": 2,
+  "covers": [
+   "1.9"
+  ]
+ },
+ {
+  "id": "ai9-deploy-instance-count",
+  "deck": "concepts",
+  "q": "For a managed compute deployment you set an instance count. What do several instances give you?",
+  "a": "Load distribution and redundancy.",
+  "key": [
+   "load distribution",
+   "redundancy"
+  ],
+  "quote": "For managed compute deployments, you also configure: […] Instance count: Specify how many instances to deploy for load distribution and redundancy.",
+  "src": "source:ms-learn/wwl-data-ai__model-catalog-evaluate__4-deploy-models.txt",
+  "p": 3,
+  "covers": [
+   "1.9"
+  ]
+ },
+ {
+  "id": "ai9-deploy-data-zone-provisioned",
+  "deck": "concepts",
+  "q": "You need predictable throughput from capacity reserved within one data zone. Which deployment type combines both?",
+  "a": "Data Zone Provisioned, which is based on reserved PTUs within a data zone.",
+  "key": [
+   "Data Zone Provisioned",
+   "reserved PTUs"
+  ],
+  "quote": "Data Zone Provisioned deployments provide predictable throughput based on reserved PTUs within a data zone.",
+  "src": "source:ms-learn/wwl-data-ai__model-catalog-evaluate__4-deploy-models.txt",
+  "p": 3,
+  "covers": [
+   "1.9"
+  ]
+ },
+ {
+  "id": "ai9-deploy-no-extra-training",
+  "deck": "concepts",
+  "q": "Do you have to train a foundation model before you can deploy it to an endpoint?",
+  "a": "No. It is already pretrained and can be deployed without any extra training. Fine-tuning is an option if you want it to be specialized or better on domain-specific knowledge.",
+  "key": [
+   "no extra training needed",
+   "fine-tuning is optional"
+  ],
+  "quote": "A foundation model is already pretrained and you can deploy a foundation model to an endpoint without any extra training. If you want the model to be specialized in a task, or perform better on domain-specific knowledge, you can also choose to fine-tune a foundation model.",
+  "src": "source:ms-learn/wwl-data-ai__explore-foundation-models-in-model-catalog__5-explore-foundation-models.txt",
+  "p": 2,
+  "covers": [
+   "1.9"
+  ]
+ },
+ {
+  "id": "ai9-work-generative-ai-output",
+  "deck": "concepts",
+  "q": "Which kind of AI creates something new, and in which formats can the result come?",
+  "a": "Generative AI. It generates new content, often natural language dialogs, but also images, video, code and other formats.",
+  "key": [
+   "generative AI",
+   "text, images, video, code"
+  ],
+  "quote": "Generative AI is a branch of AI that enables software applications to generate new content; often natural language dialogs, but also images, video, code, and other formats.",
+  "src": "source:ms-learn/wwl-data-ai__get-started-ai-fundamentals__2-generative-ai.txt",
+  "p": 1,
+  "covers": [
+   "1.10"
+  ]
+ },
+ {
+  "id": "ai9-work-agent-vs-generation",
+  "deck": "concepts",
+  "q": "What can an agent do beyond generating natural language?",
+  "a": "It can automate tasks by using tools and respond to contextual conditions to take appropriate action.",
+  "key": [
+   "automates tasks with tools",
+   "takes action in context"
+  ],
+  "quote": "Agents are software applications built on generative AI that can reason over and generate natural language, automate tasks by using tools, and respond to contextual conditions to take appropriate action.",
+  "src": "source:ms-learn/wwl-data-ai__get-started-ai-fundamentals__2-generative-ai.txt",
+  "p": 1,
+  "covers": [
+   "1.10"
+  ]
+ },
+ {
+  "id": "ai9-work-smart-checkout",
+  "deck": "concepts",
+  "q": "A grocery checkout should see which products lie in the basket without barcodes. Which AI capability is this?",
+  "a": "Computer vision.",
+  "key": [
+   "computer vision"
+  ],
+  "quote": "Computer vision refers to the ability of AI applications and agents to accept, interpret, and process visual input from images, videos, and live camera streams. For example, an automated checkout in a grocery store might use computer vision to identify which products a customer has in their shopping basket, eliminating the need to scan a barcode or manually enter the product and quantity.",
+  "src": "source:ms-learn/wwl-data-ai__prepare-azure-ai-development__2-what-is-ai.txt",
+  "p": 1,
+  "covers": [
+   "1.10"
+  ]
+ },
+ {
+  "id": "ai9-work-expense-claims",
+  "deck": "concepts",
+  "q": "An app should pull purchase dates, line items and total costs out of scanned receipts. Which AI capability is this?",
+  "a": "Information extraction. It enables solutions that extract key information from documents, forms, images, recordings and other content.",
+  "key": [
+   "information extraction"
+  ],
+  "quote": "| Information extraction | The ability to combine generative AI models for language reasoning, natural language techniques for document understanding, and computer vision and speech for media analysis enables the development of AI solutions that can extract key information from documents, forms, images, recordings, and other kinds of content. For example, an automated expense claims processing application might extract purchase dates, individual line item details, and total costs from a scanned receipt. |",
+  "src": "source:ms-learn/wwl-data-ai__prepare-azure-ai-development__2-what-is-ai.txt",
+  "p": 1,
+  "covers": [
+   "1.10"
+  ]
+ },
+ {
+  "id": "ai9-work-computer-speech",
+  "deck": "concepts",
+  "q": "Which AI capability do you need to read texts aloud and to transcribe live speech?",
+  "a": "Computer speech: the ability to recognize and synthesize speech.",
+  "key": [
+   "computer speech",
+   "recognize and synthesize"
+  ],
+  "quote": "| Computer Speech | The ability to recognize and synthesize speech enables AI apps and agents to engage more naturally with users through voice input and spoken responses. […] Beyond interactive conversational solutions, computer speech is an integral component of AI solutions for transcription and analysis of live or recorded speech, and the synthesis of speech from text for simultaneous translation or \"read aloud\" interfaces.",
+  "src": "source:ms-learn/wwl-data-ai__prepare-azure-ai-development__2-what-is-ai.txt",
+  "p": 1,
+  "covers": [
+   "1.10"
+  ]
+ },
+ {
+  "id": "ai9-work-nlp-purpose",
+  "deck": "concepts",
+  "q": "What is natural language processing (NLP) used for?",
+  "a": "To make sense of language in documents, emails, social media messages and other sources of text, with the help of statistical and semantic models.",
+  "key": [
+   "make sense of language",
+   "statistical and semantic models"
+  ],
+  "quote": "NLP makes use of statistical and semantic models to make sense of language in documents, emails, social media messages, and other sources of text.",
+  "src": "source:ms-learn/wwl-data-ai__prepare-azure-ai-development__2-what-is-ai.txt",
+  "p": 2,
+  "covers": [
+   "1.10"
+  ]
+ },
+ {
+  "id": "ai9-work-specialist-nlp",
+  "deck": "concepts",
+  "q": "Generative AI can handle many language tasks. Why are specialist NLP tools still used for common text analysis?",
+  "a": "To produce predictable results or apply custom rules.",
+  "key": [
+   "predictable results",
+   "custom rules"
+  ],
+  "quote": "While many natural language processing scenarios are handled by generative AI models today, there are common text analysis use cases where specialist NLP tools are used to produce predictable results or apply custom rules.",
+  "src": "source:ms-learn/wwl-data-ai__get-started-ai-fundamentals__5-natural-language-processing.txt",
+  "p": 2,
+  "covers": [
+   "1.10"
+  ]
+ },
+ {
+  "id": "ai9-work-simple-faq-bot",
+  "deck": "concepts",
+  "q": "A chatbot only has to answer frequently asked questions in predictable dialogs. Does it need generative AI?",
+  "a": "No. NLP technologies for text analysis are commonly used for such chatbots; they do not require the complexity of generative AI.",
+  "key": [
+   "no generative AI needed",
+   "NLP technologies"
+  ],
+  "quote": "Common uses of NLP technologies for text analysis include: […] Implementing chatbots that can answer frequently asked questions or orchestrate predictable conversational dialogs that don't require the complexity of generative AI.",
+  "src": "source:ms-learn/wwl-data-ai__get-started-ai-fundamentals__5-natural-language-processing.txt",
+  "p": 2,
+  "covers": [
+   "1.10"
+  ]
+ },
+ {
+  "id": "ai9-work-generative-uses",
+  "deck": "concepts",
+  "q": "Name some common uses of generative AI and agents.",
+  "a": "For example, creating new documents, automated translation between languages, summarizing or explaining complex documents, and assistants that automate tasks.",
+  "key": [
+   "create documents",
+   "translate",
+   "summarize",
+   "automate tasks"
+  ],
+  "quote": "Common uses of generative AI and agents include: - Creating chat bots that answer user questions or engage in conversation. - Implementing AI assistants that assist human users by automating tasks. - Creating new documents or other content (often as a starting point for further iterative development) - Automated translation of text between languages. - Summarizing or explaining complex documents.",
+  "src": "source:ms-learn/wwl-data-ai__get-started-ai-fundamentals__2-generative-ai.txt",
+  "p": 2,
+  "covers": [
+   "1.10"
+  ]
+ },
+ {
+  "id": "ai9-work-vision-uses",
+  "deck": "concepts",
+  "q": "Name some common uses of computer vision outside of a shop.",
+  "a": "For example, auto-captioning of photographs, security video monitoring, authentication through facial recognition, and self-driving vehicles.",
+  "key": [
+   "photo captions",
+   "video monitoring",
+   "facial recognition",
+   "self-driving vehicles"
+  ],
+  "quote": "Common uses of computer vision include: - AI agents that can interpret visual input. - Auto-captioning or tag-generation for photographs. - Visual search. - Monitoring stock levels or identifying items for checkout in retail scenarios. - Security video monitoring. - Authentication through facial recognition. - Robotics and self-driving vehicles.",
+  "src": "source:ms-learn/wwl-data-ai__get-started-ai-fundamentals__3-computer-vision.txt",
+  "p": 3,
+  "covers": [
+   "1.10"
+  ]
+ },
+ {
+  "id": "ai9-work-multimodal-output",
+  "deck": "concepts",
+  "q": "Modern generative models are often multimodal. What does this allow them to do with visual content?",
+  "a": "They can process visual input and also generate visual output in the form of images and videos.",
+  "key": [
+   "process visual input",
+   "generate images and videos"
+  ],
+  "quote": "Increasingly, generative AI models are multimodal, and can not only process visual input, but also generate visual output in the form of images and videos.",
+  "src": "source:ms-learn/wwl-data-ai__prepare-azure-ai-development__2-what-is-ai.txt",
+  "p": 3,
+  "covers": [
+   "1.10"
+  ]
+ },
+ {
+  "id": "ai9-work-rag-company-policy",
+  "deck": "concepts",
+  "q": "Employees ask an assistant \"How much can I claim for a taxi ride?\" How can a RAG application give the company's own answer?",
+  "a": "It searches the organization's expense policy, retrieves the section about limits for taxi and rideshare expenses, and includes it in the prompt. The model can then answer using this information.",
+  "key": [
+   "search the policy",
+   "add the section to the prompt"
+  ],
+  "quote": "To answer the question \"How much can I claim for a taxi ride?\", A RAG application can search the organization's expense policy documentation, retrieve the section about limits for taxi and rideshare expenses, and include that section in the prompt. The model can then answer using the organization's information rather than relying only on its training.",
+  "src": "source:ms-learn/wwl-data-ai__rag-fundamentals__2-understand-rag.txt",
+  "p": 2,
+  "covers": [
+   "1.10"
+  ]
+ },
+ {
+  "id": "ai9-work-nlp-business-examples",
+  "deck": "concepts",
+  "q": "A law firm drowns in long case files and agreements. How can text analysis help it?",
+  "a": "It can summarize complex legal texts, highlight important clauses and classify documents by topic.",
+  "key": [
+   "summarize",
+   "highlight clauses",
+   "classify by topic"
+  ],
+  "quote": "Legal Document Summarization: Law firms manage lengthy case files, court rulings, and agreements. Text analysis techniques can help summarize complex legal texts, highlight important clauses, and classify documents by topic, enabling attorneys to work more efficiently and make informed decisions faster.",
+  "src": "source:ms-learn/wwl-data-ai__get-started-text-analysis-azure__1-introduction.txt",
+  "p": 2,
+  "covers": [
+   "1.10"
+  ]
+ },
+ {
+  "id": "ai9-work-healthcare-text",
+  "deck": "concepts",
+  "q": "What can text analysis pull out of unstructured medical documents?",
+  "a": "It can help identify symptoms, medications and diagnoses.",
+  "key": [
+   "symptoms",
+   "medications",
+   "diagnoses"
+  ],
+  "quote": "Healthcare Text Analysis: Healthcare systems need to extract clinical information from unstructured medical documents. Text analysis techniques can help identify symptoms, medications, and diagnoses, supporting faster and more accurate decision-making.",
+  "src": "source:ms-learn/wwl-data-ai__get-started-text-analysis-azure__1-introduction.txt",
+  "p": 3,
+  "covers": [
+   "1.10"
+  ]
+ },
+ {
+  "id": "ai9-text-key-phrase",
+  "deck": "concepts",
+  "q": "You want to index many documents by their main points so that they are easier to find. Which text analysis task helps?",
+  "a": "Key phrase extraction. It identifies the main points from text, which helps with indexing and searching for relevant documents.",
+  "key": [
+   "key phrase extraction",
+   "indexing and search"
+  ],
+  "quote": "You can use a language model to extract the keywords and phrases used in some text, which can be helpful in processes like indexing and searching for relevant documents. Key phrase extraction identifies the main points from text.",
+  "src": "source:ms-learn/wwl-data-ai__get-started-text-analysis-azure__2-azure-language.txt",
+  "p": 1,
+  "covers": [
+   "1.11"
+  ]
+ },
+ {
+  "id": "ai9-text-sentiment-classes",
+  "deck": "concepts",
+  "q": "Into which classes does sentiment analysis sort a document, and where is this useful?",
+  "a": "Positive, negative or neutral. It is useful for social media, customer reviews, discussion forums and more.",
+  "key": [
+   "positive, negative, neutral",
+   "reviews and social media"
+  ],
+  "quote": "You can also use sentiment analysis to classify a document as positive, negative, or neutral. This is useful for detecting sentiment in social media, customer reviews, discussion forums, and more.",
+  "src": "source:ms-learn/wwl-data-ai__get-started-text-analysis-azure__2-azure-language.txt",
+  "p": 1,
+  "covers": [
+   "1.11"
+  ]
+ },
+ {
+  "id": "ai9-text-entity-recognition",
+  "deck": "concepts",
+  "q": "A tool reads a text and lists John Smith as a person and New York as a location. Which technique is at work?",
+  "a": "Named entity recognition. It finds people, places, dates and other specific entities mentioned in the text.",
+  "key": [
+   "named entity recognition",
+   "people, places, dates"
+  ],
+  "quote": "You can also use named entity recognition to find people, places, dates, and other specific entities mentioned in the text. […] | Person | — | John Smith | […] | Location | — | New York |",
+  "src": "source:ms-learn/wwl-data-ai__get-started-text-analysis-azure__2-azure-language.txt",
+  "p": 1,
+  "covers": [
+   "1.11"
+  ]
+ },
+ {
+  "id": "ai9-text-entity-linking",
+  "deck": "concepts",
+  "q": "What does entity linking add to the entities it identifies?",
+  "a": "A link to Wikipedia for each known entity.",
+  "key": [
+   "link to Wikipedia"
+  ],
+  "quote": "Entity linking identifies known entities together with a link to Wikipedia.",
+  "src": "source:ms-learn/wwl-data-ai__get-started-text-analysis-azure__2-azure-language.txt",
+  "p": 2,
+  "covers": [
+   "1.11"
+  ]
+ },
+ {
+  "id": "ai9-text-extractive-abstractive",
+  "deck": "concepts",
+  "q": "What is the difference between extractive and abstractive summarization?",
+  "a": "An extractive summary is a subset of the original text, with no new text generated. An abstractive summary generates new language that summarizes the key themes.",
+  "key": [
+   "extractive: original sentences",
+   "abstractive: new language"
+  ],
+  "quote": "Generating a document summary by selecting the most relevant sentences is a form of extractive summarization. In this approach, no new text is generated - the summary consists of a subset of the original text. More recent developments in semantic modeling also enable abstractive summarization, in which new language that summarizes the key themes of the source document is generated.",
+  "src": "source:ms-learn/wwl-data-ai__introduction-language__3-statistical-techniques.txt",
+  "p": 1,
+  "covers": [
+   "1.11"
+  ]
+ },
+ {
+  "id": "ai9-text-tf-idf",
+  "deck": "concepts",
+  "q": "A word gets a high TF-IDF score in a document. What does this tell you?",
+  "a": "The word appears often in this document but rarely in others.",
+  "key": [
+   "often here",
+   "rarely elsewhere"
+  ],
+  "quote": "A high TF-IDF score indicates that a word appears often in one document but rarely in others. A low score indicates that word is common in many documents.",
+  "src": "source:ms-learn/wwl-data-ai__introduction-language__3-statistical-techniques.txt",
+  "p": 2,
+  "covers": [
+   "1.11"
+  ]
+ },
+ {
+  "id": "ai9-text-stop-words",
+  "deck": "concepts",
+  "q": "Why should stop words like \"the\", \"a\" or \"it\" be excluded from a text analysis?",
+  "a": "They add little semantic meaning. Without them, the solution might be better able to identify the important words.",
+  "key": [
+   "little semantic meaning",
+   "important words stand out"
+  ],
+  "quote": "Stop words are words that should be excluded from the analysis. For example, \"the\", \"a\", or \"it\" make text easier for people to read but add little semantic meaning. By excluding these words, a text analysis solution might be better able to identify the important words.",
+  "src": "source:ms-learn/wwl-data-ai__introduction-language__2-how-it-works.txt",
+  "p": 2,
+  "covers": [
+   "1.11"
+  ]
+ },
+ {
+  "id": "ai9-text-stemming-lemmatization",
+  "deck": "concepts",
+  "q": "How does lemmatization differ from stemming?",
+  "a": "Stemming simply chops off word endings. Lemmatization uses linguistic rules and vocabulary to ensure that the resulting form is a valid word.",
+  "key": [
+   "stemming: cut endings",
+   "lemmatization: valid word"
+  ],
+  "quote": "Unlike stemming, which simply chops off word endings, lemmatization uses linguistic rules and vocabulary to ensure the resulting form is a valid word (for example, \"running\": → \"run\", \"global\" → \"globe\").",
+  "src": "source:ms-learn/wwl-data-ai__introduction-language__2-how-it-works.txt",
+  "p": 2,
+  "covers": [
+   "1.11"
+  ]
+ },
+ {
+  "id": "ai9-text-n-grams",
+  "deck": "concepts",
+  "q": "Why does a text analysis treat \"artificial intelligence\" as one unit instead of two words?",
+  "a": "It is a multi-term phrase (a bigram). By considering frequent word sequences as groups, an algorithm can often make better sense of the text.",
+  "key": [
+   "multi-term phrase",
+   "bigram"
+  ],
+  "quote": "Finding multi-term phrases such as \"artificial intelligence\" or \"natural language processing\". A single word phrase is a unigram, a two-word phrase is a bigram, a three-word phrase is a trigram, and so on. In many cases, by considering frequently appearing sequences of words as groups, a text analysis algorithm can make better sense of the text.",
+  "src": "source:ms-learn/wwl-data-ai__introduction-language__2-how-it-works.txt",
+  "p": 3,
+  "covers": [
+   "1.11"
+  ]
+ },
+ {
+  "id": "ai9-text-language-detection-first",
+  "deck": "concepts",
+  "q": "Documents arrive in many languages. Why is language detection often the first step?",
+  "a": "So that each text can be routed to the most appropriate model or process.",
+  "key": [
+   "routing to the right model"
+  ],
+  "quote": "In a multi-language workflow, the first step is often to identify the language a document is written in, so the text can be routed to the most appropriate model or process.",
+  "src": "source:ms-learn/wwl-data-ai__get-started-text-analysis-azure__2-azure-language.txt",
+  "p": 1,
+  "covers": [
+   "1.11"
+  ]
+ },
+ {
+  "id": "ai9-text-pii-detection",
+  "deck": "concepts",
+  "q": "Customer messages must be stored without names and phone numbers. Which text analysis function helps, and what can it optionally do?",
+  "a": "Detection of personally identifiable information (PII). It identifies personal details and can optionally redact them.",
+  "key": [
+   "PII detection",
+   "optional redaction"
+  ],
+  "quote": "Personally identifiable information (PII) detection identifies personal details in text—such as names, phone numbers, email addresses, and street addresses—and can optionally redact them.",
+  "src": "source:ms-learn/wwl-data-ai__get-started-text-analysis-azure__2-azure-language.txt",
+  "p": 1,
+  "covers": [
+   "1.11"
+  ]
+ },
+ {
+  "id": "ai9-text-bag-of-words",
+  "deck": "concepts",
+  "q": "What does the bag-of-words technique keep from a text, and what does it ignore?",
+  "a": "It keeps the frequencies or occurrences of the words and ignores grammar and word order.",
+  "key": [
+   "word frequencies",
+   "ignores grammar and order"
+  ],
+  "quote": "Bag-of-words is the name given to a feature extraction technique that represents text tokens as a vector of word frequencies or occurrences, ignoring grammar and word order.",
+  "src": "source:ms-learn/wwl-data-ai__introduction-language__3-statistical-techniques.txt",
+  "p": 3,
+  "covers": [
+   "1.11"
+  ]
+ },
+ {
+  "id": "ai9-text-frequency-analysis",
+  "deck": "concepts",
+  "q": "How can simply counting words help to find out what a document is about?",
+  "a": "The assumption is that terms used more frequently can help identify the subjects or themes discussed.",
+  "key": [
+   "frequent terms",
+   "hint at the subject"
+  ],
+  "quote": "Perhaps the most obvious way to ascertain the topics discussed in a document is to simply count the number of times each normalized token appears. The assumption is that terms that are used more frequently in the document can help identify the subjects or themes discussed.",
+  "src": "source:ms-learn/wwl-data-ai__introduction-language__3-statistical-techniques.txt",
+  "p": 2,
+  "covers": [
+   "1.11"
+  ]
+ },
+ {
+  "id": "ai9-speech-recognition-vs-synthesis",
+  "deck": "concepts",
+  "q": "Speech recognition and speech synthesis work in opposite directions. Which is which?",
+  "a": "Speech recognition converts spoken words into text. Speech synthesis generates natural-sounding audio from text.",
+  "key": [
+   "recognition: speech to text",
+   "synthesis: text to audio"
+  ],
+  "quote": "Speech recognition converts spoken words into text, while speech synthesis generates natural-sounding audio from text.",
+  "src": "source:ms-learn/wwl-data-ai__introduction-ai-speech__2-speech-solutions.txt",
+  "p": 1,
+  "covers": [
+   "1.12"
+  ]
+ },
+ {
+  "id": "ai9-speech-acoustic-language-model",
+  "deck": "concepts",
+  "q": "Speech-to-text software typically uses an acoustic model and a language model. What does each one do?",
+  "a": "The acoustic model converts the audio into phonemes, which represent specific sounds. The language model maps phonemes to words.",
+  "key": [
+   "acoustic: audio to phonemes",
+   "language: phonemes to words"
+  ],
+  "quote": "Speech-to-text software typically uses multiple models, including: - An acoustic model that converts the audio into phonemes (representations of specific sounds). - A language model that maps phonemes to words.",
+  "src": "source:ms-learn/wwl-data-ai__get-started-speech-azure__2-speech-recognition.txt",
+  "p": 1,
+  "covers": [
+   "1.12"
+  ]
+ },
+ {
+  "id": "ai9-speech-their-there",
+  "deck": "concepts",
+  "q": "\"Their\" and \"there\" share the same phonemes. How can speech recognition still choose the right one?",
+  "a": "Language models resolve the ambiguity by applying knowledge of vocabulary, grammar and common word patterns.",
+  "key": [
+   "language model",
+   "grammar and word patterns"
+  ],
+  "quote": "The acoustic model might confuse \"their\" and \"there\" because they share identical phonemes. Language models resolve ambiguity by applying knowledge of vocabulary, grammar, and common word patterns.",
+  "src": "source:ms-learn/wwl-data-ai__introduction-ai-speech__3-speech-recognition.txt",
+  "p": 2,
+  "covers": [
+   "1.12"
+  ]
+ },
+ {
+  "id": "ai9-speech-audio-quality-factors",
+  "deck": "concepts",
+  "q": "Speech recognition works well in the lab but poorly on site. Which factors around the audio should you check?",
+  "a": "Background noise, microphone quality and network bandwidth, since they affect recognition accuracy.",
+  "key": [
+   "background noise",
+   "microphone quality",
+   "network bandwidth"
+  ],
+  "quote": "Audio quality requirements: Background noise, microphone quality, and network bandwidth affect speech recognition accuracy.",
+  "src": "source:ms-learn/wwl-data-ai__introduction-ai-speech__2-speech-solutions.txt",
+  "p": 2,
+  "covers": [
+   "1.12"
+  ]
+ },
+ {
+  "id": "ai9-speech-low-confidence-words",
+  "deck": "concepts",
+  "q": "How can confidence scoring be used in a critical application like medical transcription?",
+  "a": "To flag low-confidence words for human review.",
+  "key": [
+   "flag low-confidence words",
+   "human review"
+  ],
+  "quote": "Confidence scoring: Flag low-confidence words for human review in critical applications like medical transcription.",
+  "src": "source:ms-learn/wwl-data-ai__introduction-ai-speech__3-speech-recognition.txt",
+  "p": 2,
+  "covers": [
+   "1.12"
+  ]
+ },
+ {
+  "id": "ai9-speech-tts-inputs",
+  "deck": "concepts",
+  "q": "Which two pieces of information does a text-to-speech solution typically need?",
+  "a": "The text to be spoken and the voice to be used.",
+  "key": [
+   "text",
+   "voice"
+  ],
+  "quote": "A text-to-speech solution typically requires the following information: - The text to be spoken - The voice to be used to vocalize the speech",
+  "src": "source:ms-learn/wwl-data-ai__get-started-speech-azure__3-speech-synthesis.txt",
+  "p": 1,
+  "covers": [
+   "1.12"
+  ]
+ },
+ {
+  "id": "ai9-speech-text-normalization",
+  "deck": "concepts",
+  "q": "A text contains \"Dr.\" and \"$25.50\". What must happen before a synthesis system can pronounce it well, and why?",
+  "a": "Text normalization expands abbreviations, numbers and symbols into spoken forms. This keeps the system from attempting to pronounce raw symbols or digits, which would sound unnatural or incomprehensible.",
+  "key": [
+   "text normalization",
+   "expand into spoken forms"
+  ],
+  "quote": "Text normalization prepares raw text for pronunciation by expanding abbreviations, numbers, and symbols into spoken forms. […] Text normalization prevents the system from attempting to pronounce raw symbols or digits, which would produce unnatural or incomprehensible output.",
+  "src": "source:ms-learn/wwl-data-ai__introduction-ai-speech__4-speech-synthesis.txt",
+  "p": 2,
+  "covers": [
+   "1.12"
+  ]
+ },
+ {
+  "id": "ai9-speech-robotic-sound",
+  "deck": "concepts",
+  "q": "A synthetic voice pronounces every sound correctly but still seems robotic. What is often the reason?",
+  "a": "Flat, monotone prosody, not imperfect phoneme pronunciation.",
+  "key": [
+   "flat prosody"
+  ],
+  "quote": "Robotic-sounding speech often results from flat, monotone prosody—not from imperfect phoneme pronunciation.",
+  "src": "source:ms-learn/wwl-data-ai__introduction-ai-speech__4-speech-synthesis.txt",
+  "p": 2,
+  "covers": [
+   "1.12"
+  ]
+ },
+ {
+  "id": "ai9-speech-prosody-meaning",
+  "deck": "concepts",
+  "q": "What does prosody refer to in speech synthesis?",
+  "a": "The rhythm, stress and intonation patterns that make speech sound natural.",
+  "key": [
+   "rhythm",
+   "stress",
+   "intonation"
+  ],
+  "quote": "Prosody refers to the rhythm, stress, and intonation patterns that make speech sound natural.",
+  "src": "source:ms-learn/wwl-data-ai__introduction-ai-speech__4-speech-synthesis.txt",
+  "p": 1,
+  "covers": [
+   "1.12"
+  ]
+ },
+ {
+  "id": "ai9-speech-neural-voices",
+  "deck": "concepts",
+  "q": "What advantage do neural voices have in speech synthesis?",
+  "a": "They can overcome common limitations such as issues with intonation, which results in a more natural sounding voice.",
+  "key": [
+   "better intonation",
+   "more natural"
+  ],
+  "quote": "Neural voices can overcome common limitations in speech synthesis such as issues with intonation, resulting in a more natural sounding voice.",
+  "src": "source:ms-learn/wwl-data-ai__get-started-speech-azure__3-speech-synthesis.txt",
+  "p": 2,
+  "covers": [
+   "1.12"
+  ]
+ },
+ {
+  "id": "ai9-speech-translation-output",
+  "deck": "concepts",
+  "q": "In which forms can a solution built with the Speech Translation API return a translation of spoken input?",
+  "a": "As text or as speech.",
+  "key": [
+   "text",
+   "speech"
+  ],
+  "quote": "The Speech Translation API enables you to build solutions that translate spoken input and return the translation as text or speech.",
+  "src": "source:ms-learn/wwl-data-ai__translate-text-speech__4-speech-translation.txt",
+  "p": 2,
+  "covers": [
+   "1.12"
+  ]
+ },
+ {
+  "id": "ai9-speech-word-errors-weight",
+  "deck": "concepts",
+  "q": "Why is the word error rate alone not enough to judge a transcription?",
+  "a": "A single error can be more consequential than several minor mistakes. You should also assess, for example, whether errors change the meaning of the transcript.",
+  "key": [
+   "one error can matter more",
+   "check changed meaning"
+  ],
+  "quote": "Word error rate measures insertions, deletions, and substitutions, but a single error can be more consequential than several minor mistakes. Also assess: - Whether errors change the meaning of the transcript.",
+  "src": "source:ms-learn/wwl-data-ai__microsoft-ai-in-foundry__05-mai-transcribe.txt",
+  "p": 3,
+  "covers": [
+   "1.12"
+  ]
+ },
+ {
+  "id": "ai9-speech-to-speech-benefit",
+  "deck": "concepts",
+  "q": "What does a speech-to-speech application take in and give out, and what does it spare the user?",
+  "a": "It takes spoken audio as input and produces spoken audio as output. The user does not have to read or type text.",
+  "key": [
+   "audio in, audio out",
+   "no reading or typing"
+  ],
+  "quote": "Speech‑to‑speech is a capability that lets an application take spoken audio as input and produce spoken audio as output, without requiring the user to read or type text.",
+  "src": "source:ms-learn/wwl-data-ai__get-started-speech-azure__4-voice-live.txt",
+  "p": 1,
+  "covers": [
+   "1.12"
+  ]
+ },
+ {
+  "id": "ai9-speech-phoneme",
+  "deck": "concepts",
+  "q": "What is a phoneme, and how many does the word \"cat\" have?",
+  "a": "Phonemes are the smallest units of sound that distinguish words. \"Cat\" comprises three.",
+  "key": [
+   "smallest unit of sound",
+   "three in \"cat\""
+  ],
+  "quote": "Acoustic models learn the relationship between audio features and phonemes—the smallest units of sound that distinguish words. English uses about 44 phonemes; for example, the word \"cat\" comprises three phonemes: /k/, /æ/, and /t/.",
+  "src": "source:ms-learn/wwl-data-ai__introduction-ai-speech__3-speech-recognition.txt",
+  "p": 2,
+  "covers": [
+   "1.12"
+  ]
+ },
+ {
+  "id": "ai9-speech-read-aloud-access",
+  "deck": "concepts",
+  "q": "Which people benefit when an application reads its content aloud?",
+  "a": "Users with visual impairments and users with reading disabilities like dyslexia.",
+  "key": [
+   "visual impairments",
+   "reading disabilities"
+  ],
+  "quote": "Applications generate audio to: […] Read web content, articles, and documents aloud for users with visual impairments. - Support users with reading disabilities like dyslexia.",
+  "src": "source:ms-learn/wwl-data-ai__introduction-ai-speech__2-speech-solutions.txt",
+  "p": 1,
+  "covers": [
+   "1.12"
+  ]
+ },
+ {
+  "id": "ai9-speech-call-center-uses",
+  "deck": "concepts",
+  "q": "What can a service center do with speech recognition on its calls?",
+  "a": "Transcribe calls in real time, route callers to the right department, analyze call sentiment, and generate searchable call records.",
+  "key": [
+   "transcribe",
+   "route callers",
+   "analyze sentiment",
+   "searchable records"
+  ],
+  "quote": "Service centers use speech recognition to: - Transcribe customer calls in real time for agent reference and quality assurance. - Route callers to the right department based on what they say. - Analyze call sentiment and identify common customer issues. - Generate searchable call records for compliance and training.",
+  "src": "source:ms-learn/wwl-data-ai__introduction-ai-speech__2-speech-solutions.txt",
+  "p": 2,
+  "covers": [
+   "1.12"
+  ]
+ },
+ {
+  "id": "ai9-text-classification",
+  "deck": "concepts",
+  "q": "What does text classification do with a document, and which well-known analysis is a form of it?",
+  "a": "It assigns the document to a specific category. Sentiment analysis is included in it.",
+  "key": [
+   "assign a category",
+   "sentiment analysis"
+  ],
+  "quote": "Text classification - assigning document to a specific category; including sentiment analysis to determine whether a body of text is positive, negative, or neutral.",
+  "src": "source:ms-learn/wwl-data-ai__get-started-ai-fundamentals__5-natural-language-processing.txt",
+  "p": 2,
+  "covers": [
+   "1.11"
+  ]
+ },
+ {
+  "id": "ai9-vision-image-classification",
+  "deck": "concepts",
+  "q": "A camera at the checkout should tell whether the single fruit on the scale is an apple or a banana. Which technique fits, and what does the model predict?",
+  "a": "Image classification. The model predicts a text label based on the contents of the image.",
+  "key": [
+   "image classification",
+   "one label for the image"
+  ],
+  "quote": "One of the oldest computer vision solutions is a technique called image classification, in which a model that has been trained with a large number of images is used to predict a text label based on an image's contents. For example, suppose a grocery store wants to implement smart checkout system that identifies produce automatically. For example, the customer could place fruits or vegetables on a scale at the checkout, and an AI application connected to a camera could automatically identify the types of produce (apple, orange, banana, and so on) and charge the appropriate amount based on its weight.",
+  "src": "source:ms-learn/wwl-data-ai__introduction-computer-vision__2-overview.txt",
+  "p": 1,
+  "covers": [
+   "1.13"
+  ]
+ },
+ {
+  "id": "ai9-vision-object-detection",
+  "deck": "concepts",
+  "q": "Several products lie on the checkout at once and each should be found. What does an object detection model return?",
+  "a": "Which objects were detected and the regions of the image in which they appear, given as coordinates of a rectangular bounding box.",
+  "key": [
+   "detected objects",
+   "bounding box coordinates"
+  ],
+  "quote": "Object detection models examine multiple regions in an image to find individual objects and their locations. The resulting prediction from the model includes which objects were detected, and the specific regions of the image in which they appear - indicated by the coordinates of the rectangular bounding box.",
+  "src": "source:ms-learn/wwl-data-ai__introduction-computer-vision__2-overview.txt",
+  "p": 1,
+  "covers": [
+   "1.13"
+  ]
+ },
+ {
+  "id": "ai9-vision-semantic-segmentation",
+  "deck": "concepts",
+  "q": "You need the location of objects in an image much more precisely than a box. Which technique provides this, and how?",
+  "a": "Semantic segmentation. The model classifies individual pixels based on the object to which they belong.",
+  "key": [
+   "semantic segmentation",
+   "classifies pixels"
+  ],
+  "quote": "Another, more sophisticated way to detect objects in an image, is called \"semantic segmentation\". In this approach, a model is trained to find objects, and classify individual pixels in the image based on the object to which they belong. The result of this process is a much more precise prediction of the location of objects in the image.",
+  "src": "source:ms-learn/wwl-data-ai__introduction-computer-vision__2-overview.txt",
+  "p": 1,
+  "covers": [
+   "1.13"
+  ]
+ },
+ {
+  "id": "ai9-vision-pixels-array",
+  "deck": "concepts",
+  "q": "What is an image to a computer, and what do the numbers mean in a grayscale picture?",
+  "a": "An array of numeric pixel values. Each pixel has a value between 0 (black) and 255 (white), with shades of gray in between.",
+  "key": [
+   "array of pixel values",
+   "0 black to 255 white"
+  ],
+  "quote": "To a computer, an image is an array of numeric pixel values. […] Each pixel has a value between 0 (black) and 255 (white); with values between these bounds representing shades of gray.",
+  "src": "source:ms-learn/wwl-data-ai__introduction-computer-vision__3-understand-image-processing.txt",
+  "p": 1,
+  "covers": [
+   "1.13"
+  ]
+ },
+ {
+  "id": "ai9-vision-rgb-channels",
+  "deck": "concepts",
+  "q": "How does the pixel data of most digital images differ from that of a grayscale image?",
+  "a": "A grayscale image has a single layer of pixel values. Most digital images have three layers (channels) for red, green and blue.",
+  "key": [
+   "one layer vs. three channels",
+   "red, green, blue"
+  ],
+  "quote": "A single layer of pixel values like this represents a grayscale image. In reality, most digital images are multidimensional and consist of three layers (known as channels) that represent red, green, and blue (RGB) color hues.",
+  "src": "source:ms-learn/wwl-data-ai__introduction-computer-vision__3-understand-image-processing.txt",
+  "p": 2,
+  "covers": [
+   "1.13"
+  ]
+ },
+ {
+  "id": "ai9-vision-cnn-filters",
+  "deck": "concepts",
+  "q": "What does a convolutional neural network (CNN) do with its filters?",
+  "a": "It uses them to extract numeric feature maps from images, which are then fed into a deep learning model to generate a label prediction.",
+  "key": [
+   "extract feature maps",
+   "then predict a label"
+  ],
+  "quote": "One of the most common machine learning model architectures for computer vision is a convolutional neural network (CNN), a type of deep learning architecture. CNNs use filters to extract numeric feature maps from images, and then feed the feature values into a deep learning model to generate a label prediction.",
+  "src": "source:ms-learn/wwl-data-ai__introduction-computer-vision__4-computer-vision-models.txt",
+  "p": 1,
+  "covers": [
+   "1.13"
+  ]
+ },
+ {
+  "id": "ai9-vision-cnn-training",
+  "deck": "concepts",
+  "q": "The filter weights of a CNN start as random values. How do they become useful during training?",
+  "a": "The model's predictions are evaluated against known label values, and the filter weights are adjusted to improve accuracy.",
+  "key": [
+   "compare with known labels",
+   "adjust the weights"
+  ],
+  "quote": "During the training process for a CNN, filter kernels are initially defined using randomly generated weight values. Then, as the training process progresses, the models predictions are evaluated against known label values, and the filter weights are adjusted to improve accuracy.",
+  "src": "source:ms-learn/wwl-data-ai__introduction-computer-vision__4-computer-vision-models.txt",
+  "p": 2,
+  "covers": [
+   "1.13"
+  ]
+ },
+ {
+  "id": "ai9-vision-edge-filter",
+  "deck": "concepts",
+  "q": "What does a Laplace filter do to an image?",
+  "a": "It highlights the edges on objects in the image.",
+  "key": [
+   "highlights edges"
+  ],
+  "quote": "The filter used in this example is a particular type of filter (called a Laplace filter) that highlights the edges on objects in an image.",
+  "src": "source:ms-learn/wwl-data-ai__introduction-computer-vision__3-understand-image-processing.txt",
+  "p": 3,
+  "covers": [
+   "1.13"
+  ]
+ },
+ {
+  "id": "ai9-vision-transformer-patches",
+  "deck": "concepts",
+  "q": "A vision transformer has no words to work on. What does it process instead of text tokens?",
+  "a": "Patches of pixel values from the image, from which it generates a linear vector.",
+  "key": [
+   "patches of pixel values",
+   "vector"
+  ],
+  "quote": "The result is the development of vision transformer (ViT) models, in which a model is trained using a large volume of images. Instead of encoding text-based tokens, the transformer extracts patches of pixel values from the image, and generates a linear vector from the pixel values.",
+  "src": "source:ms-learn/wwl-data-ai__introduction-computer-vision__5-modern-vision-models.txt",
+  "p": 2,
+  "covers": [
+   "1.13"
+  ]
+ },
+ {
+  "id": "ai9-vision-multimodal-training",
+  "deck": "concepts",
+  "q": "What kind of training data makes it possible to combine language and visual features in one multimodal model?",
+  "a": "Images with associated text descriptions. Then the encoders of a language transformer and a vision transformer can be combined.",
+  "key": [
+   "images with text descriptions",
+   "combined encoders"
+  ],
+  "quote": "A language transformer creates embeddings that define a linguistic vocabulary that encode semantic relationships between words. A vision transformer creates a visual vocabulary that does the same for visual features. When the training data includes images with associated text descriptions, we can combine the encoders from both of these transformers in a multimodal model; and use a technique called cross-model attention to define a unified spatial representation of the embeddings, like this.",
+  "src": "source:ms-learn/wwl-data-ai__introduction-computer-vision__5-modern-vision-models.txt",
+  "p": 2,
+  "covers": [
+   "1.13"
+  ]
+ },
+ {
+  "id": "ai9-vision-multimodal-definition",
+  "deck": "concepts",
+  "q": "What makes an AI model \"multimodal\"? Give an example of what it could do with a photo.",
+  "a": "It can understand and work with more than one type of data at the same time, such as text and images. It could, for instance, describe an image or answer a question about a photo.",
+  "key": [
+   "several types of data",
+   "describe or answer about a photo"
+  ],
+  "quote": "Multimodal models are AI models that can understand and work with more than one type of data at the same time, such as text, images, audio, or video. For instance, the multimodal model could describe an image in natural language or answer a question about a photo.",
+  "src": "source:ms-learn/wwl-data-ai__get-started-vision-azure__2-vision-enabled-models.txt",
+  "p": 1,
+  "covers": [
+   "1.13"
+  ]
+ },
+ {
+  "id": "ai9-vision-diffusion",
+  "deck": "concepts",
+  "q": "How does a diffusion model arrive at a picture that matches the prompt?",
+  "a": "It starts with a random set of pixel values and removes \"noise\" step by step to create structure. After each iteration it compares the image with the prompt.",
+  "key": [
+   "random pixels at the start",
+   "remove noise step by step",
+   "compare with the prompt"
+  ],
+  "quote": "Most modern image-generation models use a technique called diffusion, in which a prompt is used to identify a set of related visual features that can be combined to create an image. The image is then created iteratively, starting with a random set of pixel values and removing \"noise\" to create structure. After each iteration, the model evaluates the image so far to compare it to the prompt, until a final image that depicts the desired scene is produced.",
+  "src": "source:ms-learn/wwl-data-ai__introduction-computer-vision__5a-generate-images.txt",
+  "p": 1,
+  "covers": [
+   "1.13"
+  ]
+ },
+ {
+  "id": "ai9-vision-video-vs-image",
+  "deck": "concepts",
+  "q": "Video generation identifies visual features associated with language. Which further factors does it take into account?",
+  "a": "Factors like the physical behavior of objects in the real world and the temporal progression, so that the video depicts a logical sequence of activity.",
+  "key": [
+   "physical behavior",
+   "temporal progression"
+  ],
+  "quote": "The video generation process uses the same technique to identify visual features that are associated with language tokens, but also takes into account factors like the physical behavior of objects in the real world (such as ensuring that a dog walks with its feet on the ground) and the temporal progression (so that the video depicts a logical sequence of activity).",
+  "src": "source:ms-learn/wwl-data-ai__introduction-computer-vision__5a-generate-images.txt",
+  "p": 2,
+  "covers": [
+   "1.13"
+  ]
+ },
+ {
+  "id": "ai9-vision-image-synthesis-basis",
+  "deck": "concepts",
+  "q": "What enables an image synthesis model to turn a description into a picture?",
+  "a": "It identifies the visual features associated with language.",
+  "key": [
+   "visual features linked to language"
+  ],
+  "quote": "By identifying the visual features associated with language, an image synthesis model can take a description of a desired image or video and generate it.",
+  "src": "source:ms-learn/wwl-data-ai__introduction-computer-vision__5a-generate-images.txt",
+  "p": 2,
+  "covers": [
+   "1.13"
+  ]
+ },
+ {
+  "id": "ai9-vision-image-editing-uses",
+  "deck": "concepts",
+  "q": "Image generation models are not limited to creating new pictures from text. What else can GPT-Image-1.5 do?",
+  "a": "It also supports image-to-image and precise image editing.",
+  "key": [
+   "image-to-image",
+   "precise editing"
+  ],
+  "quote": "GPT‑Image‑1.5: GPT‑Image‑1.5 is the latest and most advanced image generation model available in Microsoft Foundry. It's designed for high‑fidelity, enterprise‑grade image creation and editing, with strong prompt alignment and improved consistency across iterations. The model supports text‑to‑image, image‑to‑image, and precise image editing, making it well suited for branding, marketing, and design workflows where visual accuracy matters.",
+  "src": "source:ms-learn/wwl-data-ai__get-started-vision-azure__3-image-generation.txt",
+  "p": 3,
+  "covers": [
+   "1.13"
+  ]
+ },
+ {
+  "id": "ai9-extract-ocr-purpose",
+  "deck": "concepts",
+  "q": "A scanned contract is only a picture of text. What does optical character recognition (OCR) turn it into?",
+  "a": "Into editable, searchable text data.",
+  "key": [
+   "editable text",
+   "searchable"
+  ],
+  "quote": "Optical Character Recognition (OCR) is a technology that automatically converts visual text in images - whether from scanned documents, photographs, or digital files—into editable, searchable text data.",
+  "src": "source:ms-learn/wwl-data-ai__introduction-information-extraction__3-vision-extraction.txt",
+  "p": 1,
+  "covers": [
+   "1.14"
+  ]
+ },
+ {
+  "id": "ai9-extract-field-vs-ocr",
+  "deck": "concepts",
+  "q": "OCR has already read all the text of a form. What does field extraction add?",
+  "a": "It tells you what the text means and where it belongs in your business systems, by mapping values to specific, labeled data fields.",
+  "key": [
+   "meaning of the text",
+   "mapped to labeled fields"
+  ],
+  "quote": "Field extraction is the process of taking text output from OCR and mapping individual text values it to specific, labeled data fields that correspond to meaningful business information. While OCR tells you what text exists in a document, field extraction tells you what that text means and where it belongs in your business systems.",
+  "src": "source:ms-learn/wwl-data-ai__introduction-information-extraction__4-form-extraction.txt",
+  "p": 1,
+  "covers": [
+   "1.14"
+  ]
+ },
+ {
+  "id": "ai9-extract-position-matters",
+  "deck": "concepts",
+  "q": "On a form there is just the number \"12345\". How can field extraction work out what it stands for?",
+  "a": "By its position in the document, which might help determine whether it is an invoice number, customer ID or phone number.",
+  "key": [
+   "position in the document"
+  ],
+  "quote": "Unlike simple text processing, field extraction heavily relies on where text appears in the document, not just what it says. The position of \"12345\" might help determine whether it's an invoice number, customer ID, or phone number.",
+  "src": "source:ms-learn/wwl-data-ai__introduction-information-extraction__4-form-extraction.txt",
+  "p": 2,
+  "covers": [
+   "1.14"
+  ]
+ },
+ {
+  "id": "ai9-extract-template-approach",
+  "deck": "concepts",
+  "q": "When is template-based field detection a strong choice, and when does it get difficult?",
+  "a": "It is accurate and fast for known document types. Layout variations or inconsistent field names make it complex, and templates must be created manually.",
+  "key": [
+   "strong for known types",
+   "weak with varying layouts",
+   "manual templates"
+  ],
+  "quote": "Advantages of a template-based approach include high accuracy for known document types, fast processing, and explainable results. Limitations of the approach include the requirement for manual template creation, and complexity caused by layout variations or field naming inconsistencies.",
+  "src": "source:ms-learn/wwl-data-ai__introduction-information-extraction__4-form-extraction.txt",
+  "p": 2,
+  "covers": [
+   "1.14"
+  ]
+ },
+ {
+  "id": "ai9-extract-generative-schema",
+  "deck": "concepts",
+  "q": "How can a large language model extract fields from a document?",
+  "a": "You provide the document text and a schema definition in the prompt, and the model matches the text to the fields in the schema.",
+  "key": [
+   "document text plus schema",
+   "model matches fields"
+  ],
+  "quote": "Prompt-based extraction in which you provide the LLM with document text and a schema definition, and it matches the text to the fields in the schema.",
+  "src": "source:ms-learn/wwl-data-ai__introduction-information-extraction__4-form-extraction.txt",
+  "p": 2,
+  "covers": [
+   "1.14"
+  ]
+ },
+ {
+  "id": "ai9-extract-cross-field-check",
+  "deck": "concepts",
+  "q": "How could you check the amounts extracted from an invoice without looking at the original?",
+  "a": "With cross-field validation: for example, verify that the line item subtotals sum to the overall invoice total.",
+  "key": [
+   "cross-field validation",
+   "subtotals match total"
+  ],
+  "quote": "Cross-field validation: Checking relationships between extracted fields (for example, verifying that line item subtotals sum to the overall invoice total).",
+  "src": "source:ms-learn/wwl-data-ai__introduction-information-extraction__4-form-extraction.txt",
+  "p": 2,
+  "covers": [
+   "1.14"
+  ]
+ },
+ {
+  "id": "ai9-extract-human-in-loop",
+  "deck": "concepts",
+  "q": "An extraction solution feeds a critical application. What might it need in addition to the AI?",
+  "a": "Human-in-the-loop validation.",
+  "key": [
+   "human validation"
+  ],
+  "quote": "Accuracy requirements: Critical applications might need human-in-the-loop validation.",
+  "src": "source:ms-learn/wwl-data-ai__introduction-information-extraction__2-overview.txt",
+  "p": 2,
+  "covers": [
+   "1.14"
+  ]
+ },
+ {
+  "id": "ai9-extract-skew-correction",
+  "deck": "concepts",
+  "q": "A page was scanned at an angle. Which correction step deals with this, and what does it do?",
+  "a": "Skew correction. It detects and corrects document rotation so that text lines are properly aligned horizontally.",
+  "key": [
+   "skew correction",
+   "aligned text lines"
+  ],
+  "quote": "Skew correction detects and corrects document rotation, ensuring text lines are properly aligned horizontally.",
+  "src": "source:ms-learn/wwl-data-ai__introduction-information-extraction__3-vision-extraction.txt",
+  "p": 3,
+  "covers": [
+   "1.14"
+  ]
+ },
+ {
+  "id": "ai9-extract-image-quality",
+  "deck": "concepts",
+  "q": "You want to extract text from images. Why should you take care to capture good ones?",
+  "a": "Image quality at the input stage significantly impacts the final accuracy of text extraction.",
+  "key": [
+   "input quality drives accuracy"
+  ],
+  "quote": "Stage 1: Image acquisition and input […] Image quality at this stage significantly impacts the final accuracy of text extraction.",
+  "src": "source:ms-learn/wwl-data-ai__introduction-information-extraction__3-vision-extraction.txt",
+  "p": 1,
+  "covers": [
+   "1.14"
+  ]
+ },
+ {
+  "id": "ai9-extract-content-types",
+  "deck": "concepts",
+  "q": "From which types of content can Azure Content Understanding extract structured data?",
+  "a": "From documents and images, audio, and video.",
+  "key": [
+   "documents and images",
+   "audio",
+   "video"
+  ],
+  "quote": "Azure Content Understanding extracts structured data from multiple content types including: - Documents & images: such as PDFs, forms, invoices, receipts, contracts - Audio: such as recordings or calls - Video: such as video of meetings or other media files",
+  "src": "source:ms-learn/wwl-data-ai__get-started-information-extraction__1-introduction.txt",
+  "p": 1,
+  "covers": [
+   "1.14"
+  ]
+ },
+ {
+  "id": "ai9-extract-schema-role",
+  "deck": "concepts",
+  "q": "What do you lay down in a schema when you want to extract information?",
+  "a": "What information you want to extract and how it should be structured.",
+  "key": [
+   "which information",
+   "which structure"
+  ],
+  "quote": "A schema describes what information you want to extract and how that information should be structured.",
+  "src": "source:ms-learn/wwl-data-ai__get-started-information-extraction__2-documents.txt",
+  "p": 1,
+  "covers": [
+   "1.14"
+  ]
+ },
+ {
+  "id": "ai9-extract-labels-differ",
+  "deck": "concepts",
+  "q": "One supplier writes \"Invoice No.\", another \"Invoice #\", a third gives no label. Can Azure Content Understanding still map the numbers to the same field?",
+  "a": "Yes, if the analyzer determines that they represent the same concept. Schemas are applied by meaning, so fields can be extracted even if labels differ or are missing.",
+  "key": [
+   "applied by meaning",
+   "labels may differ or be missing"
+  ],
+  "quote": "Azure Content Understanding extracts expected meaning, not just labels. Schemas are applied semantically, meaning: - Fields can be extracted even if labels differ - Fields can be extracted even if labels are missing For example, Invoice No., Invoice #, or an unlabeled number can all map to InvoiceNumber if the analyzer determines they represent the same concept.",
+  "src": "source:ms-learn/wwl-data-ai__get-started-information-extraction__2-documents.txt",
+  "p": 2,
+  "covers": [
+   "1.14"
+  ]
+ },
+ {
+  "id": "ai9-extract-voicemail",
+  "deck": "concepts",
+  "q": "You get many voice mails and want to see who called and what to do. What could a schema for these recordings contain?",
+  "a": "For example, the caller, a message summary, requested actions, and a callback number.",
+  "key": [
+   "caller",
+   "message summary",
+   "requested actions",
+   "callback number"
+  ],
+  "quote": "Suppose you want to have AI summarize your voice mail. You might define a schema of key insights to extract from each recorded call, like this: - Caller - Message summary - Requested actions - Callback number - Alternative contact details",
+  "src": "source:ms-learn/wwl-data-ai__get-started-information-extraction__3-audio-video.txt",
+  "p": 1,
+  "covers": [
+   "1.14"
+  ]
+ },
+ {
+  "id": "ai9-extract-meeting-video",
+  "deck": "concepts",
+  "q": "What could a schema extract from the video recording of a meeting?",
+  "a": "For example, attendance counts at various time intervals, who spoke and what they said, a summary of the discussion, and a list of assigned actions.",
+  "key": [
+   "attendance",
+   "speakers and statements",
+   "summary",
+   "assigned actions"
+  ],
+  "quote": "Consider what you might add to the schema for a video recording of the meeting. You could include attendance counts at various time intervals, details of who spoke during the call and what they said, a summary of the discussion, and a list of assigned actions from the meeting.",
+  "src": "source:ms-learn/wwl-data-ai__get-started-information-extraction__3-audio-video.txt",
+  "p": 2,
+  "covers": [
+   "1.14"
+  ]
+ },
+ {
+  "id": "ai9-extract-image-insights",
+  "deck": "concepts",
+  "q": "Which information can image analysis draw from pictures other than printed text?",
+  "a": "For example, insights from charts, physical defects in products, or the presence of specific objects or people.",
+  "key": [
+   "charts",
+   "product defects",
+   "objects or people"
+  ],
+  "quote": "You can analyze images to infer information from visuals such as charts, identify physical defects in products or other items, detect the presence of specific objects or people, or determine other information visually.",
+  "src": "source:ms-learn/wwl-data-ai__analyze-content-ai__02-content-understanding.txt",
+  "p": 1,
+  "covers": [
+   "1.14"
+  ]
+ },
+ {
+  "id": "ai9-extract-audio-uses",
+  "deck": "concepts",
+  "q": "Which tasks can be automated by analyzing audio recordings?",
+  "a": "Summarizing conference calls, determining the sentiment of recorded customer conversations, or extracting key data from telephone messages.",
+  "key": [
+   "summarize calls",
+   "determine sentiment",
+   "extract key data"
+  ],
+  "quote": "Analysis of audio enables you to automate tasks like summarizing conference calls, determining sentiment of recorded customer conversations, or extracting key data from telephone messages.",
+  "src": "source:ms-learn/wwl-data-ai__analyze-content-ai__02-content-understanding.txt",
+  "p": 2,
+  "covers": [
+   "1.14"
+  ]
+ },
+ {
+  "id": "ai9-extract-grounding-confidence",
+  "deck": "concepts",
+  "q": "Azure Content Understanding can return confidence scores and grounding with a value. What does each tell you?",
+  "a": "The confidence score, from 0 to 1, estimates how reliable the extracted value is. Grounding identifies the region in the content from which it was extracted.",
+  "key": [
+   "confidence: reliability 0 to 1",
+   "grounding: region of origin"
+  ],
+  "quote": "| Confidence scores | Provides reliability estimates from 0 to 1 for each extracted field value | | Grounding | Identifies specific regions in content where each value was extracted |",
+  "src": "source:ms-learn/wwl-data-ai__analyze-images-with-content-understanding__2-what-is-content-understanding.txt",
+  "p": 3,
+  "covers": [
+   "1.14"
+  ]
+ }
+]

@@ -1,0 +1,911 @@
+{
+ "github-docs/copilot__concepts__agent-capabilities__about-agents__about-github-copilot-agents.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/copilot/concepts/agent-capabilities/about-agents/about-github-copilot-agents.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "About GitHub Copilot agents",
+  "url": "https://docs.github.com/en/copilot/concepts/agent-capabilities/about-agents/about-github-copilot-agents"
+ },
+ "github-docs/copilot__concepts__agent-capabilities__agent-powered-workflows-and-operations__code-review.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/code-review.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Agentic code review",
+  "url": "https://docs.github.com/en/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/code-review"
+ },
+ "github-docs/copilot__concepts__agent-capabilities__agent-powered-workflows-and-operations__copilot-cli-in-github-actions.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/copilot-cli-in-github-actions.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Copilot CLI in GitHub Actions",
+  "url": "https://docs.github.com/en/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/copilot-cli-in-github-actions"
+ },
+ "github-docs/copilot__concepts__agent-capabilities__choosing-and-delegating-agent-work__delegating-and-parallelizing-work-with-agents.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/copilot/concepts/agent-capabilities/choosing-and-delegating-agent-work/delegating-and-parallelizing-work-with-agents.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Delegating and parallelizing work with agents",
+  "url": "https://docs.github.com/en/copilot/concepts/agent-capabilities/choosing-and-delegating-agent-work/delegating-and-parallelizing-work-with-agents"
+ },
+ "github-docs/copilot__concepts__copilot-surfaces__copilot-cli.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/copilot/concepts/copilot-surfaces/copilot-cli.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "GitHub Copilot CLI",
+  "url": "https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-cli"
+ },
+ "github-docs/copilot__concepts__copilot-surfaces__copilot-in-ides.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/copilot/concepts/copilot-surfaces/copilot-in-ides.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "GitHub Copilot in IDEs",
+  "url": "https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-in-ides"
+ },
+ "github-docs/copilot__concepts__customizations__mcp.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/copilot/concepts/customizations/mcp.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Model Context Protocol (MCP)",
+  "url": "https://docs.github.com/en/copilot/concepts/customizations/mcp"
+ },
+ "github-docs/copilot__concepts__enterprise__default-availability.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/copilot/concepts/enterprise/default-availability.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "About default availability of Copilot features and models",
+  "url": "https://docs.github.com/en/copilot/concepts/enterprise/default-availability"
+ },
+ "github-docs/copilot__concepts__enterprise__policies.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/copilot/concepts/enterprise/policies.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "GitHub Copilot policies for enterprises and organizations",
+  "url": "https://docs.github.com/en/copilot/concepts/enterprise/policies"
+ },
+ "github-docs/copilot__concepts__prompting-and-context__context-management.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/copilot/concepts/prompting-and-context/context-management.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Managing context for GitHub Copilot",
+  "url": "https://docs.github.com/en/copilot/concepts/prompting-and-context/context-management"
+ },
+ "github-docs/copilot__concepts__prompting-and-context__prompt-engineering.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/copilot/concepts/prompting-and-context/prompt-engineering.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Prompt engineering for GitHub Copilot",
+  "url": "https://docs.github.com/en/copilot/concepts/prompting-and-context/prompt-engineering"
+ },
+ "github-docs/copilot__concepts__prompting-and-context__prompt-files.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/copilot/concepts/prompting-and-context/prompt-files.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Prompt files for GitHub Copilot",
+  "url": "https://docs.github.com/en/copilot/concepts/prompting-and-context/prompt-files"
+ },
+ "github-docs/copilot__concepts__prompting-and-context__repository-indexing.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/copilot/concepts/prompting-and-context/repository-indexing.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Indexing repositories for GitHub Copilot",
+  "url": "https://docs.github.com/en/copilot/concepts/prompting-and-context/repository-indexing"
+ },
+ "github-docs/copilot__concepts__prompting-and-context__spaces.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/copilot/concepts/prompting-and-context/spaces.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "About GitHub Copilot Spaces",
+  "url": "https://docs.github.com/en/copilot/concepts/prompting-and-context/spaces"
+ },
+ "github-docs/copilot__concepts__security-governance-and-network-settings__content-exclusion.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/copilot/concepts/security-governance-and-network-settings/content-exclusion.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Content exclusion for GitHub Copilot",
+  "url": "https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/content-exclusion"
+ },
+ "github-docs/copilot__concepts__security-governance-and-network-settings__risks-and-mitigations.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/copilot/concepts/security-governance-and-network-settings/risks-and-mitigations.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Risks and mitigations for GitHub Copilot cloud agent",
+  "url": "https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/risks-and-mitigations"
+ },
+ "github-docs/copilot__concepts__security-governance-and-network-settings__session-data.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/copilot/concepts/security-governance-and-network-settings/session-data.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "About GitHub Copilot session data",
+  "url": "https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/session-data"
+ },
+ "github-docs/copilot__get-started__best-practices.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/copilot/get-started/best-practices.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Best practices for using GitHub Copilot",
+  "url": "https://docs.github.com/en/copilot/get-started/best-practices"
+ },
+ "github-docs/copilot__get-started__quickstart-for-using-github-copilot-in-your-ide.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/copilot/get-started/quickstart-for-using-github-copilot-in-your-ide.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Quickstart for using GitHub Copilot in your IDE",
+  "url": "https://docs.github.com/en/copilot/get-started/quickstart-for-using-github-copilot-in-your-ide"
+ },
+ "github-docs/copilot__get-started__where-to-use-github-copilot.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/copilot/get-started/where-to-use-github-copilot.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Where to use GitHub Copilot",
+  "url": "https://docs.github.com/en/copilot/get-started/where-to-use-github-copilot"
+ },
+ "github-docs/copilot__how-tos__administer-copilot__manage-for-enterprise__review-audit-logs.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/copilot/how-tos/administer-copilot/manage-for-enterprise/review-audit-logs.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Reviewing audit logs for GitHub Copilot",
+  "url": "https://docs.github.com/en/copilot/how-tos/administer-copilot/manage-for-enterprise/review-audit-logs"
+ },
+ "github-docs/copilot__how-tos__administer-copilot__manage-for-organization__manage-access__grant-access.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/copilot/how-tos/administer-copilot/manage-for-organization/manage-access/grant-access.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Granting access to GitHub Copilot for members of your organization",
+  "url": "https://docs.github.com/en/copilot/how-tos/administer-copilot/manage-for-organization/manage-access/grant-access"
+ },
+ "github-docs/copilot__how-tos__administer-copilot__manage-for-organization__manage-access__revoke-access.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/copilot/how-tos/administer-copilot/manage-for-organization/manage-access/revoke-access.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Revoking access to GitHub Copilot for members of your organization",
+  "url": "https://docs.github.com/en/copilot/how-tos/administer-copilot/manage-for-organization/manage-access/revoke-access"
+ },
+ "github-docs/copilot__how-tos__administer-copilot__manage-for-organization__manage-policies.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/copilot/how-tos/administer-copilot/manage-for-organization/manage-policies.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Managing policies and features for GitHub Copilot in your organization",
+  "url": "https://docs.github.com/en/copilot/how-tos/administer-copilot/manage-for-organization/manage-policies"
+ },
+ "github-docs/copilot__how-tos__administer-copilot__manage-for-organization__review-activity__review-user-activity-data.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/copilot/how-tos/administer-copilot/manage-for-organization/review-activity/review-user-activity-data.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Reviewing user activity data for GitHub Copilot in your organization",
+  "url": "https://docs.github.com/en/copilot/how-tos/administer-copilot/manage-for-organization/review-activity/review-user-activity-data"
+ },
+ "github-docs/copilot__how-tos__configure-content-exclusion__exclude-content-from-copilot.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/copilot/how-tos/configure-content-exclusion/exclude-content-from-copilot.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Excluding content from GitHub Copilot",
+  "url": "https://docs.github.com/en/copilot/how-tos/configure-content-exclusion/exclude-content-from-copilot"
+ },
+ "github-docs/copilot__how-tos__configure-content-exclusion__review-changes.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/copilot/how-tos/configure-content-exclusion/review-changes.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Reviewing changes to content exclusions for GitHub Copilot",
+  "url": "https://docs.github.com/en/copilot/how-tos/configure-content-exclusion/review-changes"
+ },
+ "github-docs/copilot__how-tos__copilot-cli__automate-copilot-cli__run-cli-programmatically.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/copilot/how-tos/copilot-cli/automate-copilot-cli/run-cli-programmatically.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Running GitHub Copilot CLI programmatically",
+  "url": "https://docs.github.com/en/copilot/how-tos/copilot-cli/automate-copilot-cli/run-cli-programmatically"
+ },
+ "github-docs/copilot__how-tos__copilot-cli__set-up-copilot-cli__install-copilot-cli.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/copilot/how-tos/copilot-cli/set-up-copilot-cli/install-copilot-cli.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Installing GitHub Copilot CLI",
+  "url": "https://docs.github.com/en/copilot/how-tos/copilot-cli/set-up-copilot-cli/install-copilot-cli"
+ },
+ "github-docs/copilot__how-tos__copilot-cli__use-copilot-cli__ask-a-side-question.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/copilot/how-tos/copilot-cli/use-copilot-cli/ask-a-side-question.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Asking a side question in GitHub Copilot CLI",
+  "url": "https://docs.github.com/en/copilot/how-tos/copilot-cli/use-copilot-cli/ask-a-side-question"
+ },
+ "github-docs/copilot__how-tos__copilot-cli__use-copilot-cli__chronicle.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/copilot/how-tos/copilot-cli/use-copilot-cli/chronicle.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Using GitHub Copilot CLI session data",
+  "url": "https://docs.github.com/en/copilot/how-tos/copilot-cli/use-copilot-cli/chronicle"
+ },
+ "github-docs/copilot__how-tos__copilot-cli__use-copilot-cli__delegate-tasks-to-cca.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/copilot/how-tos/copilot-cli/use-copilot-cli/delegate-tasks-to-cca.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Delegating tasks to Copilot",
+  "url": "https://docs.github.com/en/copilot/how-tos/copilot-cli/use-copilot-cli/delegate-tasks-to-cca"
+ },
+ "github-docs/copilot__how-tos__copilot-cli__use-copilot-cli__overview.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/copilot/how-tos/copilot-cli/use-copilot-cli/overview.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Using GitHub Copilot CLI",
+  "url": "https://docs.github.com/en/copilot/how-tos/copilot-cli/use-copilot-cli/overview"
+ },
+ "github-docs/copilot__how-tos__copilot-cli__use-copilot-cli__roll-back-changes.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/copilot/how-tos/copilot-cli/use-copilot-cli/roll-back-changes.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Canceling operations and rolling back changes in GitHub Copilot CLI",
+  "url": "https://docs.github.com/en/copilot/how-tos/copilot-cli/use-copilot-cli/roll-back-changes"
+ },
+ "github-docs/copilot__how-tos__copilot-cli__use-copilot-cli__steer-agents.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/copilot/how-tos/copilot-cli/use-copilot-cli/steer-agents.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Steering agents in GitHub Copilot CLI",
+  "url": "https://docs.github.com/en/copilot/how-tos/copilot-cli/use-copilot-cli/steer-agents"
+ },
+ "github-docs/copilot__how-tos__copilot-cli__use-copilot-cli__work-with-multiple-sessions.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/copilot/how-tos/copilot-cli/use-copilot-cli/work-with-multiple-sessions.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Working with multiple GitHub Copilot CLI sessions",
+  "url": "https://docs.github.com/en/copilot/how-tos/copilot-cli/use-copilot-cli/work-with-multiple-sessions"
+ },
+ "github-docs/copilot__how-tos__copilot-in-your-ide__chat-with-copilot__chat-in-ide.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/copilot/how-tos/copilot-in-your-ide/chat-with-copilot/chat-in-ide.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Asking GitHub Copilot questions in your IDE",
+  "url": "https://docs.github.com/en/copilot/how-tos/copilot-in-your-ide/chat-with-copilot/chat-in-ide"
+ },
+ "github-docs/copilot__how-tos__copilot-in-your-ide__copilot-for-common-tasks__find-matching-code.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/copilot/how-tos/copilot-in-your-ide/copilot-for-common-tasks/find-matching-code.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Finding public code that matches GitHub Copilot suggestions",
+  "url": "https://docs.github.com/en/copilot/how-tos/copilot-in-your-ide/copilot-for-common-tasks/find-matching-code"
+ },
+ "github-docs/copilot__how-tos__copilot-in-your-ide__copilot-for-common-tasks__get-ide-code-suggestions.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/copilot/how-tos/copilot-in-your-ide/copilot-for-common-tasks/get-ide-code-suggestions.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Getting code suggestions in your IDE with GitHub Copilot",
+  "url": "https://docs.github.com/en/copilot/how-tos/copilot-in-your-ide/copilot-for-common-tasks/get-ide-code-suggestions"
+ },
+ "github-docs/copilot__how-tos__copilot-in-your-ide__set-up-copilot__configure-in-ide.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/copilot/how-tos/copilot-in-your-ide/set-up-copilot/configure-in-ide.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Configuring GitHub Copilot in your environment",
+  "url": "https://docs.github.com/en/copilot/how-tos/copilot-in-your-ide/set-up-copilot/configure-in-ide"
+ },
+ "github-docs/copilot__how-tos__copilot-in-your-ide__set-up-copilot__install-copilot-extension.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/copilot/how-tos/copilot-in-your-ide/set-up-copilot/install-copilot-extension.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Installing the GitHub Copilot extension in your environment",
+  "url": "https://docs.github.com/en/copilot/how-tos/copilot-in-your-ide/set-up-copilot/install-copilot-extension"
+ },
+ "github-docs/copilot__how-tos__copilot-in-your-ide__use-copilot-agents__use-agent-mode.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/copilot/how-tos/copilot-in-your-ide/use-copilot-agents/use-agent-mode.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Using agent mode in your IDE",
+  "url": "https://docs.github.com/en/copilot/how-tos/copilot-in-your-ide/use-copilot-agents/use-agent-mode"
+ },
+ "github-docs/copilot__how-tos__copilot-in-your-ide__use-copilot-agents__use-subagents.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/copilot/how-tos/copilot-in-your-ide/use-copilot-agents/use-subagents.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Using subagents in your IDE",
+  "url": "https://docs.github.com/en/copilot/how-tos/copilot-in-your-ide/use-copilot-agents/use-subagents"
+ },
+ "github-docs/copilot__how-tos__copilot-on-github__copilot-for-github-tasks__create-a-pr-summary.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/copilot/how-tos/copilot-on-github/copilot-for-github-tasks/create-a-pr-summary.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Creating a pull request summary with GitHub Copilot",
+  "url": "https://docs.github.com/en/copilot/how-tos/copilot-on-github/copilot-for-github-tasks/create-a-pr-summary"
+ },
+ "github-docs/copilot__how-tos__copilot-on-github__customize-copilot__copilot-spaces__collaborate-with-others.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/copilot/how-tos/copilot-on-github/customize-copilot/copilot-spaces/collaborate-with-others.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Collaborating with others using GitHub Copilot Spaces",
+  "url": "https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/copilot-spaces/collaborate-with-others"
+ },
+ "github-docs/copilot__how-tos__copilot-on-github__customize-copilot__copilot-spaces__create-copilot-spaces.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/copilot/how-tos/copilot-on-github/customize-copilot/copilot-spaces/create-copilot-spaces.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Creating GitHub Copilot Spaces",
+  "url": "https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/copilot-spaces/create-copilot-spaces"
+ },
+ "github-docs/copilot__how-tos__copilot-on-github__set-up-copilot__enable-copilot__set-up-for-organization.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/copilot/how-tos/copilot-on-github/set-up-copilot/enable-copilot/set-up-for-organization.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Setting up GitHub Copilot for your organization",
+  "url": "https://docs.github.com/en/copilot/how-tos/copilot-on-github/set-up-copilot/enable-copilot/set-up-for-organization"
+ },
+ "github-docs/copilot__how-tos__copilot-on-github__use-copilot-agents__manage-and-track-agents.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/copilot/how-tos/copilot-on-github/use-copilot-agents/manage-and-track-agents.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Managing agent sessions",
+  "url": "https://docs.github.com/en/copilot/how-tos/copilot-on-github/use-copilot-agents/manage-and-track-agents"
+ },
+ "github-docs/copilot__how-tos__manage-your-account__manage-policies.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/copilot/how-tos/manage-your-account/manage-policies.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Managing GitHub Copilot policies as an individual subscriber",
+  "url": "https://docs.github.com/en/copilot/how-tos/manage-your-account/manage-policies"
+ },
+ "github-docs/copilot__how-tos__troubleshoot-copilot__troubleshoot-common-issues.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/copilot/how-tos/troubleshoot-copilot/troubleshoot-common-issues.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Troubleshooting common issues with GitHub Copilot",
+  "url": "https://docs.github.com/en/copilot/how-tos/troubleshoot-copilot/troubleshoot-common-issues"
+ },
+ "github-docs/copilot__how-tos__troubleshoot-copilot__view-logs.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/copilot/how-tos/troubleshoot-copilot/view-logs.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Viewing logs for GitHub Copilot in your environment",
+  "url": "https://docs.github.com/en/copilot/how-tos/troubleshoot-copilot/view-logs"
+ },
+ "github-docs/copilot__how-tos__use-copilot-agents__copilot-memory__manage-as-administrator.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/copilot/how-tos/use-copilot-agents/copilot-memory/manage-as-administrator.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Managing Copilot Memory for an enterprise, organization, or repository",
+  "url": "https://docs.github.com/en/copilot/how-tos/use-copilot-agents/copilot-memory/manage-as-administrator"
+ },
+ "github-docs/copilot__how-tos__use-copilot-agents__use-code-review.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/copilot/how-tos/use-copilot-agents/use-code-review.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Using GitHub Copilot code review",
+  "url": "https://docs.github.com/en/copilot/how-tos/use-copilot-agents/use-code-review"
+ },
+ "github-docs/copilot__reference__ai-models__model-hosting.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/copilot/reference/ai-models/model-hosting.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Hosting of models for GitHub Copilot",
+  "url": "https://docs.github.com/en/copilot/reference/ai-models/model-hosting"
+ },
+ "github-docs/copilot__reference__chat-cheat-sheet.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/copilot/reference/chat-cheat-sheet.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "GitHub Copilot Chat cheat sheet",
+  "url": "https://docs.github.com/en/copilot/reference/chat-cheat-sheet"
+ },
+ "github-docs/copilot__reference__copilot-cli-reference__cli-command-reference.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/copilot/reference/copilot-cli-reference/cli-command-reference.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "GitHub Copilot CLI command reference",
+  "url": "https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference"
+ },
+ "github-docs/copilot__reference__copilot-cli-reference__cli-programmatic-reference.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/copilot/reference/copilot-cli-reference/cli-programmatic-reference.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "GitHub Copilot CLI programmatic reference",
+  "url": "https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-programmatic-reference"
+ },
+ "github-docs/copilot__reference__copilot-usage-metrics__usage-metrics-coverage.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/copilot/reference/copilot-usage-metrics/usage-metrics-coverage.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Coverage and requirements for Copilot usage metrics",
+  "url": "https://docs.github.com/en/copilot/reference/copilot-usage-metrics/usage-metrics-coverage"
+ },
+ "github-docs/copilot__reference__enterprise-administrators__agentic-audit-log-events.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/copilot/reference/enterprise-administrators/agentic-audit-log-events.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Audit log events for agents",
+  "url": "https://docs.github.com/en/copilot/reference/enterprise-administrators/agentic-audit-log-events"
+ },
+ "github-docs/copilot__reference__enterprise-administrators__policy-conflicts.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/copilot/reference/enterprise-administrators/policy-conflicts.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Feature availability when GitHub Copilot policies conflict in organizations",
+  "url": "https://docs.github.com/en/copilot/reference/enterprise-administrators/policy-conflicts"
+ },
+ "github-docs/copilot__reference__metrics-data.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/copilot/reference/metrics-data.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Metrics data properties for GitHub Copilot",
+  "url": "https://docs.github.com/en/copilot/reference/metrics-data"
+ },
+ "github-docs/copilot__responsible-use__agents.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/copilot/responsible-use/agents.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Application card: GitHub Copilot Agents",
+  "url": "https://docs.github.com/en/copilot/responsible-use/agents"
+ },
+ "github-docs/copilot__responsible-use__chat.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/copilot/responsible-use/chat.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Application card: GitHub Copilot Chat",
+  "url": "https://docs.github.com/en/copilot/responsible-use/chat"
+ },
+ "github-docs/copilot__responsible-use__inline-suggestions.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/copilot/responsible-use/inline-suggestions.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Application card: GitHub Copilot inline suggestions",
+  "url": "https://docs.github.com/en/copilot/responsible-use/inline-suggestions"
+ },
+ "github-docs/copilot__tutorials__automate-workflows__modernize-legacy-code.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/copilot/tutorials/automate-workflows/modernize-legacy-code.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Rewrite a large app in a new language with AI",
+  "url": "https://docs.github.com/en/copilot/tutorials/automate-workflows/modernize-legacy-code"
+ },
+ "github-docs/copilot__tutorials__copilot-cookbook__analyze-security__find-vulnerabilities.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/copilot/tutorials/copilot-cookbook/analyze-security/find-vulnerabilities.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Finding existing vulnerabilities in code",
+  "url": "https://docs.github.com/en/copilot/tutorials/copilot-cookbook/analyze-security/find-vulnerabilities"
+ },
+ "github-docs/copilot__tutorials__copilot-cookbook__refactor-code__fix-database-deadlocks.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/copilot/tutorials/copilot-cookbook/refactor-code/fix-database-deadlocks.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Fixing database deadlocks or data integrity issues",
+  "url": "https://docs.github.com/en/copilot/tutorials/copilot-cookbook/refactor-code/fix-database-deadlocks"
+ },
+ "github-docs/copilot__tutorials__copilot-cookbook__refactor-code__improve-code-readability.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/copilot/tutorials/copilot-cookbook/refactor-code/improve-code-readability.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Improving code readability and maintainability",
+  "url": "https://docs.github.com/en/copilot/tutorials/copilot-cookbook/refactor-code/improve-code-readability"
+ },
+ "github-docs/copilot__tutorials__copilot-cookbook__refactor-code__refactor-data-access-layers.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/copilot/tutorials/copilot-cookbook/refactor-code/refactor-data-access-layers.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Refactoring data access layers",
+  "url": "https://docs.github.com/en/copilot/tutorials/copilot-cookbook/refactor-code/refactor-data-access-layers"
+ },
+ "github-docs/copilot__tutorials__copilot-cookbook__refactor-code__refactor-for-optimization.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/copilot/tutorials/copilot-cookbook/refactor-code/refactor-for-optimization.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Refactoring for performance optimization",
+  "url": "https://docs.github.com/en/copilot/tutorials/copilot-cookbook/refactor-code/refactor-for-optimization"
+ },
+ "github-docs/copilot__tutorials__copilot-cookbook__refactor-code__translate-code.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/copilot/tutorials/copilot-cookbook/refactor-code/translate-code.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Translating code to a different programming language",
+  "url": "https://docs.github.com/en/copilot/tutorials/copilot-cookbook/refactor-code/translate-code"
+ },
+ "github-docs/copilot__tutorials__copilot-cookbook__testing-code__create-end-to-end-tests.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/copilot/tutorials/copilot-cookbook/testing-code/create-end-to-end-tests.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Creating end-to-end tests for a webpage",
+  "url": "https://docs.github.com/en/copilot/tutorials/copilot-cookbook/testing-code/create-end-to-end-tests"
+ },
+ "github-docs/copilot__tutorials__copilot-cookbook__testing-code__create-mock-objects.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/copilot/tutorials/copilot-cookbook/testing-code/create-mock-objects.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Creating mock objects to abstract layers",
+  "url": "https://docs.github.com/en/copilot/tutorials/copilot-cookbook/testing-code/create-mock-objects"
+ },
+ "github-docs/copilot__tutorials__customize-code-review.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/copilot/tutorials/customize-code-review.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Using custom instructions to unlock the power of Copilot code review",
+  "url": "https://docs.github.com/en/copilot/tutorials/customize-code-review"
+ },
+ "github-docs/copilot__tutorials__explore-a-codebase.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/copilot/tutorials/explore-a-codebase.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Using GitHub Copilot to explore a codebase",
+  "url": "https://docs.github.com/en/copilot/tutorials/explore-a-codebase"
+ },
+ "github-docs/copilot__tutorials__optimize-ai-usage.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/copilot/tutorials/optimize-ai-usage.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Optimizing your AI usage to maximize efficiency and reduce cost",
+  "url": "https://docs.github.com/en/copilot/tutorials/optimize-ai-usage"
+ },
+ "github-docs/copilot__tutorials__optimize-chat-usage.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/copilot/tutorials/optimize-chat-usage.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Optimize GitHub Copilot Chat context to reduce AI credit usage",
+  "url": "https://docs.github.com/en/copilot/tutorials/optimize-chat-usage"
+ },
+ "github-docs/copilot__tutorials__reduce-technical-debt.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/copilot/tutorials/reduce-technical-debt.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Using GitHub Copilot to reduce technical debt",
+  "url": "https://docs.github.com/en/copilot/tutorials/reduce-technical-debt"
+ },
+ "github-docs/copilot__tutorials__review-ai-generated-code.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/copilot/tutorials/review-ai-generated-code.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Review AI-generated code",
+  "url": "https://docs.github.com/en/copilot/tutorials/review-ai-generated-code"
+ },
+ "github-docs/copilot__tutorials__roll-out-at-scale__assign-licenses__remind-inactive-users.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/copilot/tutorials/roll-out-at-scale/assign-licenses/remind-inactive-users.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Reminding inactive users to use their GitHub Copilot license",
+  "url": "https://docs.github.com/en/copilot/tutorials/roll-out-at-scale/assign-licenses/remind-inactive-users"
+ },
+ "github-docs/copilot__tutorials__roll-out-at-scale__assign-licenses__set-up-self-serve-licenses.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/copilot/tutorials/roll-out-at-scale/assign-licenses/set-up-self-serve-licenses.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Setting up a self-serve process for GitHub Copilot licenses",
+  "url": "https://docs.github.com/en/copilot/tutorials/roll-out-at-scale/assign-licenses/set-up-self-serve-licenses"
+ },
+ "github-docs/copilot__tutorials__roll-out-at-scale__drive-downstream-impact__increase-test-coverage.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/copilot/tutorials/roll-out-at-scale/drive-downstream-impact/increase-test-coverage.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Increasing test coverage in your company with GitHub Copilot",
+  "url": "https://docs.github.com/en/copilot/tutorials/roll-out-at-scale/drive-downstream-impact/increase-test-coverage"
+ },
+ "github-docs/copilot__tutorials__roll-out-at-scale__drive-downstream-impact__reduce-security-debt.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/copilot/tutorials/roll-out-at-scale/drive-downstream-impact/reduce-security-debt.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Reducing security debt in your company with GitHub Copilot",
+  "url": "https://docs.github.com/en/copilot/tutorials/roll-out-at-scale/drive-downstream-impact/reduce-security-debt"
+ },
+ "github-docs/copilot__tutorials__write-tests.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/copilot/tutorials/write-tests.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Writing tests with GitHub Copilot",
+  "url": "https://docs.github.com/en/copilot/tutorials/write-tests"
+ },
+ "ms-learn/github__advanced-github-copilot__4-applied-copilot-techniques.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/github/advanced-github-copilot/includes/4-applied-copilot-techniques.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "Applied GitHub Copilot techniques (module: Using advanced GitHub Copilot features)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/advanced-github-copilot/4-applied-copilot-techniques"
+ },
+ "ms-learn/github__control-copilot-costs-model-choice-governance__6-apply-responsible-ai-workflows.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/github/control-copilot-costs-model-choice-governance/includes/6-apply-responsible-ai-workflows.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "Apply responsible AI to workflows (module: Control Copilot costs, model choice, and governance)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/control-copilot-costs-model-choice-governance/6-apply-responsible-ai-workflows"
+ },
+ "ms-learn/github__developer-use-cases-for-ai-with-github-copilot__2-boost-developer-productivity.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/github/developer-use-cases-for-ai-with-github-copilot/includes/2-boost-developer-productivity.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "Boost developer productivity with AI (module: Developer use cases for AI with GitHub Copilot)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/developer-use-cases-for-ai-with-github-copilot/2-boost-developer-productivity"
+ },
+ "ms-learn/github__developer-use-cases-for-ai-with-github-copilot__3-align-with-developer-preferences.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/github/developer-use-cases-for-ai-with-github-copilot/includes/3-align-with-developer-preferences.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "Align with developer preferences (module: Developer use cases for AI with GitHub Copilot)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/developer-use-cases-for-ai-with-github-copilot/3-align-with-developer-preferences"
+ },
+ "ms-learn/github__developer-use-cases-for-ai-with-github-copilot__4-ai-software-development-lifecycle.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/github/developer-use-cases-for-ai-with-github-copilot/includes/4-ai-software-development-lifecycle.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "AI in the Software Development Lifecycle (SDLC) (module: Developer use cases for AI with GitHub Copilot)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/developer-use-cases-for-ai-with-github-copilot/4-ai-software-development-lifecycle"
+ },
+ "ms-learn/github__developer-use-cases-for-ai-with-github-copilot__5-understand-limitations-measure-impact.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/github/developer-use-cases-for-ai-with-github-copilot/includes/5-understand-limitations-measure-impact.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "Understand limitations and measure impact (module: Developer use cases for AI with GitHub Copilot)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/developer-use-cases-for-ai-with-github-copilot/5-understand-limitations-measure-impact"
+ },
+ "ms-learn/github__github-copilot-management-and-customizations__3-github-copilot-contractual-protections-disabling-matching-public-code.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/github/github-copilot-management-and-customizations/includes/3-github-copilot-contractual-protections-disabling-matching-public-code.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "Explore contractual protections in GitHub Copilot and disabling matching public code (module: Management and customization considerations with GitHub Copilot)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/github-copilot-management-and-customizations/3-github-copilot-contractual-protections-disabling-matching-public-code"
+ },
+ "ms-learn/github__github-copilot-management-and-customizations__4-manage-content-exclusions.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/github/github-copilot-management-and-customizations/includes/4-manage-content-exclusions.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "Manage content exclusions (module: Management and customization considerations with GitHub Copilot)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/github-copilot-management-and-customizations/4-manage-content-exclusions"
+ },
+ "ms-learn/github__github-copilot-management-and-customizations__5-troubleshoot-common-issues-with-github-copilot.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/github/github-copilot-management-and-customizations/includes/5-troubleshoot-common-issues-with-github-copilot.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "Troubleshoot common problems with GitHub Copilot (module: Management and customization considerations with GitHub Copilot)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/github-copilot-management-and-customizations/5-troubleshoot-common-issues-with-github-copilot"
+ },
+ "ms-learn/github__introduction-copilot-spaces__3-share-discover-govern.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/github/introduction-copilot-spaces/includes/3-share-discover-govern.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "Sharing, Discoverability, and Governance (module: Introduction to Copilot Spaces)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/introduction-copilot-spaces/3-share-discover-govern"
+ },
+ "ms-learn/github__introduction-prompt-engineering-with-github-copilot__2-prompt-engineering-foundations-best-practices.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/github/introduction-prompt-engineering-with-github-copilot/includes/2-prompt-engineering-foundations-best-practices.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "Prompt engineering foundations and best practices (module: Introduction to prompt engineering with GitHub Copilot)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/introduction-prompt-engineering-with-github-copilot/2-prompt-engineering-foundations-best-practices"
+ },
+ "ms-learn/github__introduction-prompt-engineering-with-github-copilot__3-github-copilot-user-prompt-process-flow.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/github/introduction-prompt-engineering-with-github-copilot/includes/3-github-copilot-user-prompt-process-flow.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "GitHub Copilot user prompt process flow (module: Introduction to prompt engineering with GitHub Copilot)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/introduction-prompt-engineering-with-github-copilot/3-github-copilot-user-prompt-process-flow"
+ },
+ "ms-learn/github__introduction-prompt-engineering-with-github-copilot__4-github-copilot-data.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/github/introduction-prompt-engineering-with-github-copilot/includes/4-github-copilot-data.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "GitHub Copilot data (module: Introduction to prompt engineering with GitHub Copilot)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/introduction-prompt-engineering-with-github-copilot/4-github-copilot-data"
+ },
+ "ms-learn/github__introduction-prompt-engineering-with-github-copilot__5-github-copilot-large-language-models.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/github/introduction-prompt-engineering-with-github-copilot/includes/5-github-copilot-large-language-models.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "GitHub Copilot Large Language Models (LLMs) (module: Introduction to prompt engineering with GitHub Copilot)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/introduction-prompt-engineering-with-github-copilot/5-github-copilot-large-language-models"
+ },
+ "ms-learn/github__introduction-to-github-copilot__3-interacting-with-copilot.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/github/introduction-to-github-copilot/includes/3-interacting-with-copilot.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "Interact with Copilot (module: Introduction to GitHub Copilot)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/introduction-to-github-copilot/3-interacting-with-copilot"
+ },
+ "ms-learn/github__responsible-ai-with-github-copilot__2-manage-ai-risks.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/github/responsible-ai-with-github-copilot/includes/2-manage-ai-risks.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "Mitigate AI risks (module: Responsible AI with GitHub Copilot)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/responsible-ai-with-github-copilot/2-manage-ai-risks"
+ },
+ "ms-learn/github__responsible-ai-with-github-copilot__3-six-principles-of-responsible-ai.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/github/responsible-ai-with-github-copilot/includes/3-six-principles-of-responsible-ai.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "Microsoft and GitHub's six principles of responsible AI (module: Responsible AI with GitHub Copilot)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/responsible-ai-with-github-copilot/3-six-principles-of-responsible-ai"
+ }
+}

@@ -1,0 +1,979 @@
+[
+ {
+  "id": "gha-enterprise-share-not-public",
+  "deck": "enterprise",
+  "q": "How can organizations of one enterprise share actions without publishing them publicly?",
+  "a": "By allowing workflows to access an internal or private repository that contains the action.",
+  "key": [
+   "internal or private repository",
+   "allow access for workflows"
+  ],
+  "quote": "If your organization is owned by an enterprise account, you can share actions and reusable workflows within your enterprise, without publishing them publicly, by allowing GitHub Actions workflows to access an internal or private repository that contains the action or reusable workflow.",
+  "src": "source:github-docs/actions__how-tos__reuse-automations__share-with-your-enterprise.txt",
+  "p": 1,
+  "covers": [
+   "4.2"
+  ]
+ },
+ {
+  "id": "gha-reusable-public-caller-limit",
+  "deck": "enterprise",
+  "q": "A public repository wants to call reusable workflows. In which repositories may these be stored, and what about a private caller?",
+  "a": "For a public caller only in public repositories. A private caller can use those in public repositories and in private ones whose access policy allows it.",
+  "key": [
+   "public caller: public",
+   "private caller: private and public",
+   "private host must allow access"
+  ],
+  "quote": "The following table shows the accessibility of reusable workflows to a caller workflow, depending on the visibility of the host repository. | Caller repository | Accessible workflows repositories | | private | private and public | | public | public | […] For private repositories, the Access policy on the Actions settings page of the called workflow's repository must be explicitly configured to allow access from repositories containing caller workflows - see Managing GitHub Actions settings for a repository.",
+  "src": "source:github-docs/actions__reference__workflows-and-actions__reusing-workflow-configurations.txt",
+  "p": 2,
+  "covers": [
+   "4.2"
+  ]
+ },
+ {
+  "id": "gha-enterprise-which-orgs",
+  "deck": "enterprise",
+  "q": "How finely can an enterprise decide which of its organizations may use GitHub Actions?",
+  "a": "It can enable Actions for all organizations or for specific ones, or disable it for all.",
+  "key": [
+   "all",
+   "specific",
+   "none"
+  ],
+  "quote": "In the \"Policies\" section, you can control which organizations within your enterprise can use GitHub Actions, with the following options: - Enable GitHub Actions for all organizations - Enable GitHub Actions for specific organizations - Disable GitHub Actions for all organizations",
+  "src": "source:github-docs/admin__enforcing-policies__enforcing-policies-for-your-enterprise__enforcing-policies-for-github-actions-in-your-enterprise.txt",
+  "p": 2,
+  "covers": [
+   "4.2"
+  ]
+ },
+ {
+  "id": "gha-actor-rule-write-without-run",
+  "deck": "enterprise",
+  "q": "A contributor should be able to push code but not start workflows. What is the default, and how do you change it?",
+  "a": "By default, every user with write access can trigger workflows. Actor rules let you grant write access without the ability to execute workflows.",
+  "key": [
+   "default: write access can trigger",
+   "actor rules"
+  ],
+  "quote": "By default, every user with write access to a repository can trigger workflows. Actor rules let you separate who contributes code from who runs your CI, so you can grant a contributor write access without granting them the ability to execute workflows.",
+  "src": "source:github-docs/actions__concepts__about-actions-policies.txt",
+  "p": 2,
+  "covers": [
+   "4.2"
+  ]
+ },
+ {
+  "id": "gha-org-only-own-actions-checkout",
+  "deck": "enterprise",
+  "q": "An organization allows only actions from within the organization. What happens to actions/checkout?",
+  "a": "It is not accessible, because the policy blocks all access to actions authored by GitHub.",
+  "key": [
+   "GitHub's own actions are blocked too"
+  ],
+  "quote": "When you allow actions and reusable workflows from only in your organization, the policy blocks all access to actions authored by GitHub. For example, the actions/checkout action would not be accessible.",
+  "src": "source:github-docs/organizations__managing-organization-settings__disabling-or-limiting-github-actions-for-your-organization.txt",
+  "p": 1,
+  "covers": [
+   "4.3"
+  ]
+ },
+ {
+  "id": "gha-org-fork-first-time-approval",
+  "deck": "enterprise",
+  "q": "Someone contributes to your public repository for the first time and opens a pull request from a fork. What happens to its pull request workflow by default, and who can release it?",
+  "a": "It requires approval. A user with write access to the repository must approve the workflow to be run.",
+  "key": [
+   "first-time contributors need approval",
+   "user with write access"
+  ],
+  "quote": "## Configuring required approval for workflows from public forks […] By default, all first-time contributors require approval to run workflows. […] If approval is required, a user with write access to the repository must approve the pull request workflow to be run.",
+  "src": "source:github-docs/organizations__managing-organization-settings__disabling-or-limiting-github-actions-for-your-organization.txt",
+  "p": 1,
+  "covers": [
+   "4.3"
+  ]
+ },
+ {
+  "id": "gha-org-repo-runners-disabled-effect",
+  "deck": "enterprise",
+  "q": "An organization forbids self-hosted runners at the repository level. Can its workflows still use self-hosted runners?",
+  "a": "Yes, those at the enterprise or organization level.",
+  "key": [
+   "enterprise or organization level still works"
+  ],
+  "quote": "When creation of repository-level self-hosted runners is disabled, workflows can still access self-hosted runners at the enterprise or organization level.",
+  "src": "source:github-docs/organizations__managing-organization-settings__disabling-or-limiting-github-actions-for-your-organization.txt",
+  "p": 2,
+  "covers": [
+   "4.3"
+  ]
+ },
+ {
+  "id": "gha-org-disable-standard-runners",
+  "deck": "enterprise",
+  "q": "What does an organization achieve by disabling standard GitHub-hosted runners?",
+  "a": "Workflows must target runners through runner groups, which helps enforce consistent access controls and governance.",
+  "key": [
+   "runner groups required",
+   "consistent governance"
+  ],
+  "quote": "You can disable standard GitHub-hosted runners at the organization level. This setting requires workflows to target runners through runner groups and helps enforce consistent access controls and governance.",
+  "src": "source:github-docs/organizations__managing-organization-settings__disabling-or-limiting-github-actions-for-your-organization.txt",
+  "p": 2,
+  "covers": [
+   "4.3"
+  ]
+ },
+ {
+  "id": "gha-org-private-fork-policy-inherit",
+  "deck": "enterprise",
+  "q": "An organization has disabled a policy for workflows from forks of private repositories. Can a repository enable it? And the other way round?",
+  "a": "No, a policy disabled for the organization cannot be enabled for repositories. If the organization enables it, individual repositories can disable it.",
+  "key": [
+   "disabled above: stays off",
+   "enabled above: can be switched off"
+  ],
+  "quote": "If you rely on using forks of your private repositories, you can configure policies that control how users can run workflows on pull_request events. […] If a policy is disabled for an organization, it cannot be enabled for repositories. If an organization enables a policy, the policy can be disabled for individual repositories.",
+  "src": "source:github-docs/organizations__managing-organization-settings__disabling-or-limiting-github-actions-for-your-organization.txt",
+  "p": 2,
+  "covers": [
+   "4.3"
+  ]
+ },
+ {
+  "id": "gha-enterprise-without-policies",
+  "deck": "enterprise",
+  "q": "What applies to GitHub Actions in the organizations of an enterprise that enforces no enterprise policies?",
+  "a": "Organization owners and users with the \"Manage organization Actions policies\" permission have full control for their organizations.",
+  "key": [
+   "full control at the organization"
+  ],
+  "quote": "If you don't enforce enterprise policies, organization owners and users with the \"Manage organization Actions policies\" permission have full control over GitHub Actions for their organizations.",
+  "src": "source:github-docs/admin__enforcing-policies__enforcing-policies-for-your-enterprise__enforcing-policies-for-github-actions-in-your-enterprise.txt",
+  "p": 2,
+  "covers": [
+   "4.3"
+  ]
+ },
+ {
+  "id": "gha-self-hosted-update-duty",
+  "deck": "enterprise",
+  "q": "Who takes care of updates on a self-hosted runner?",
+  "a": "You are responsible for the operating system and all other software. Only the runner application receives automatic updates.",
+  "key": [
+   "you: OS and software",
+   "automatic: runner application"
+  ],
+  "quote": "- Give you more control of hardware, operating system, and software tools than GitHub-hosted runners provide. Be aware that you are responsible for updating the operating system and all other software. […] - Receive automatic updates for the self-hosted runner application only, though you may disable automatic updates of the runner.",
+  "src": "source:github-docs/actions__concepts__runners__self-hosted-runners.txt",
+  "p": 1,
+  "covers": [
+   "4.4"
+  ]
+ },
+ {
+  "id": "gha-hosted-runner-new-vm",
+  "deck": "enterprise",
+  "q": "What kind of machine is a GitHub-hosted runner, and which runners are the exception?",
+  "a": "Each one is a new virtual machine hosted by GitHub. The exception is single-CPU runners: they are hosted in a container on a shared VM.",
+  "key": [
+   "new VM",
+   "single-CPU: container on a shared VM"
+  ],
+  "quote": "With the exception of single-CPU runners, each GitHub-hosted runner is a new virtual machine (VM) hosted by GitHub. Single-CPU runners are hosted in a container on a shared VM—see GitHub-hosted runners reference.",
+  "src": "source:github-docs/actions__concepts__runners__github-hosted-runners.txt",
+  "p": 1,
+  "covers": [
+   "4.4"
+  ]
+ },
+ {
+  "id": "gha-self-hosted-levels",
+  "deck": "enterprise",
+  "q": "At which level do you add a self-hosted runner if several repositories, or even several organizations, are to use it?",
+  "a": "For several repositories of an organization at the organization level, for several organizations at the enterprise level.",
+  "key": [
+   "organization level",
+   "enterprise level"
+  ],
+  "quote": "Repository-level runners are dedicated to a single repository, while organization-level runners can process jobs for multiple repositories in an organization. […] Finally, enterprise-level runners can be assigned to multiple organizations in an enterprise account.",
+  "src": "source:github-docs/actions__concepts__runners__self-hosted-runners.txt",
+  "p": 1,
+  "covers": [
+   "4.4"
+  ]
+ },
+ {
+  "id": "gha-self-hosted-status-meaning",
+  "deck": "enterprise",
+  "q": "In the runner list one runner is \"Idle\" and another \"Offline\". What does that tell you?",
+  "a": "Idle: connected to GitHub and ready to execute jobs. Offline: not connected to GitHub, for example because the machine is offline or the runner application is not running.",
+  "key": [
+   "Idle: ready",
+   "Offline: not connected"
+  ],
+  "quote": "The status can be one of the following: - Idle: The runner is connected to GitHub and is ready to execute jobs. - Active: The runner is currently executing a job. - Offline: The runner is not connected to GitHub. This could be because the machine is offline, the self-hosted runner application is not running on the machine, or the self-hosted runner application cannot communicate with GitHub.",
+  "src": "source:github-docs/actions__how-tos__manage-runners__self-hosted-runners__monitor-and-troubleshoot.txt",
+  "p": 1,
+  "covers": [
+   "4.4"
+  ]
+ },
+ {
+  "id": "gha-self-hosted-registration-token",
+  "deck": "enterprise",
+  "q": "What does the config script need to register a self-hosted runner, and what should you watch out for?",
+  "a": "The destination URL and an automatically generated token. The token expires after one hour.",
+  "key": [
+   "URL and token",
+   "valid for one hour"
+  ],
+  "quote": "- Running the config script to configure the self-hosted runner application and register it with GitHub Actions. The config script requires the destination URL and an automatically-generated time-limited token to authenticate the request. The token expires after one hour.",
+  "src": "source:github-docs/actions__how-tos__manage-runners__self-hosted-runners__add-runners.txt",
+  "p": 2,
+  "covers": [
+   "4.4"
+  ]
+ },
+ {
+  "id": "gha-autoscaling-ephemeral-why",
+  "deck": "enterprise",
+  "q": "Why does GitHub recommend ephemeral instead of persistent self-hosted runners for autoscaling?",
+  "a": "With persistent runners GitHub cannot guarantee in certain cases that no job is assigned while they are shut down. With ephemeral runners it can, because only one job is assigned to a runner.",
+  "key": [
+   "only one job per runner",
+   "guaranteed assignment"
+  ],
+  "quote": "GitHub recommends implementing autoscaling with ephemeral self-hosted runners; autoscaling with persistent self-hosted runners is not recommended. In certain cases, GitHub cannot guarantee that jobs are not assigned to persistent runners while they are shut down. With ephemeral runners, this can be guaranteed because GitHub only assigns one job to a runner.",
+  "src": "source:github-docs/actions__reference__runners__self-hosted-runners.txt",
+  "p": 2,
+  "covers": [
+   "4.4"
+  ]
+ },
+ {
+  "id": "gha-metrics-usage-vs-performance",
+  "deck": "enterprise",
+  "q": "Which GitHub Actions metrics show the consumption of minutes, and which the efficiency and reliability?",
+  "a": "Usage metrics track how many minutes workflows and jobs consume. Performance metrics focus on efficiency and reliability.",
+  "key": [
+   "usage: minutes",
+   "performance: efficiency and reliability"
+  ],
+  "quote": "- GitHub Actions usage metrics: Usage metrics help you track how many minutes your workflows and jobs consume. […] - GitHub Actions performance metrics: Performance metrics focus on the efficiency and reliability of your workflows and jobs.",
+  "src": "source:github-docs/actions__concepts__metrics.txt",
+  "p": 2,
+  "covers": [
+   "4.4"
+  ]
+ },
+ {
+  "id": "gha-hosted-ip-meta-endpoint",
+  "deck": "enterprise",
+  "q": "Where do you find the IP address ranges that GitHub-hosted runners may use?",
+  "a": "In the actions key of the response from the REST API endpoint GET /meta.",
+  "key": [
+   "GET /meta",
+   "actions key"
+  ],
+  "quote": "To get the full set of IP address ranges from which GitHub-hosted runners may be assigned an IP address, use the actions key in the response from the GET /meta REST API endpoint.",
+  "src": "source:github-docs/actions__reference__runners__github-hosted-runners.txt",
+  "p": 1,
+  "covers": [
+   "4.5"
+  ]
+ },
+ {
+  "id": "gha-hosted-ip-allowlist-advice",
+  "deck": "enterprise",
+  "q": "Why should you not put all published ranges of the GitHub-hosted runners on your allowlist, and what is recommended instead?",
+  "a": "This would also permit access from unrelated workloads within those ranges. Recommended are larger runners with a static IP address range, or self-hosted runners.",
+  "key": [
+   "unrelated workloads get in",
+   "static IP larger runners or self-hosted"
+  ],
+  "quote": "To get the full set of IP address ranges from which GitHub-hosted runners may be assigned an IP address, use the actions key in the response from the GET /meta REST API endpoint. […] If you use an allowlist to control access to your internal resources from GitHub-hosted runners, we do not recommend adding these ranges to it. Allowlisting the entire set permits network access from unrelated workloads within those ranges, not just your GitHub Actions runners. […] Instead, we recommend you use larger runners with a static IP address range, or self-hosted runners.",
+  "src": "source:github-docs/actions__reference__runners__github-hosted-runners.txt",
+  "p": 1,
+  "covers": [
+   "4.5"
+  ]
+ },
+ {
+  "id": "gha-self-hosted-port-443",
+  "deck": "enterprise",
+  "q": "Which network connection must the firewall allow for the host of a self-hosted runner?",
+  "a": "Outbound HTTPS connections over port 443.",
+  "key": [
+   "outbound HTTPS",
+   "port 443"
+  ],
+  "quote": "- The self-hosted runner application must be running on the host machine to accept and run GitHub Actions jobs. […] - The host machine must be able to make outbound HTTPS connections over port 443.",
+  "src": "source:github-docs/actions__reference__runners__self-hosted-runners.txt",
+  "p": 1,
+  "covers": [
+   "4.5"
+  ]
+ },
+ {
+  "id": "gha-org-ip-allow-list-runner",
+  "deck": "enterprise",
+  "q": "Your organization uses an IP address allow list. What do you have to do for a self-hosted runner?",
+  "a": "Add the runner's IP address to the allow list.",
+  "key": [
+   "add runner IP"
+  ],
+  "quote": "If you use an IP address allow list for your GitHub organization or enterprise account, you must add your self-hosted runner's IP address to the allow list.",
+  "src": "source:github-docs/actions__reference__runners__self-hosted-runners.txt",
+  "p": 1,
+  "covers": [
+   "4.5"
+  ]
+ },
+ {
+  "id": "gha-larger-runner-static-ip",
+  "deck": "enterprise",
+  "q": "How does the IP address of a larger runner behave by default, and who can change that?",
+  "a": "It is dynamic and changes for each job run. GitHub Enterprise Cloud customers can configure static IP addresses.",
+  "key": [
+   "default: dynamic",
+   "static for Enterprise Cloud"
+  ],
+  "quote": "By default, larger runners receive a dynamic IP address that changes for each job run. Optionally, GitHub Enterprise Cloud customers can configure their larger runners to receive static IP addresses from GitHub's IP address pool.",
+  "src": "source:github-docs/actions__reference__runners__larger-runners.txt",
+  "p": 2,
+  "covers": [
+   "4.5"
+  ]
+ },
+ {
+  "id": "gha-proxy-variables-before-start",
+  "deck": "enterprise",
+  "q": "You set the proxy variables after the runner application has started. Will it use them?",
+  "a": "No. They are read when the runner application starts, so set them before, or restart the application after a change.",
+  "key": [
+   "read at start",
+   "restart after changes"
+  ],
+  "quote": "The proxy environment variables are read when the runner application starts, so you must set the environment variables before configuring or starting the runner application. If your proxy configuration changes, you must restart the runner application.",
+  "src": "source:github-docs/actions__how-tos__manage-runners__use-proxy-servers.txt",
+  "p": 2,
+  "covers": [
+   "4.5"
+  ]
+ },
+ {
+  "id": "gha-hosted-private-network-overlay",
+  "deck": "enterprise",
+  "q": "How can a runner reach a service in your private network if you do not want to maintain an API gateway?",
+  "a": "Create an overlay network by running WireGuard on both the runner and in the private network.",
+  "key": [
+   "WireGuard in both places"
+  ],
+  "quote": "If you don't want to maintain separate infrastructure for an API Gateway, you can create an overlay network between your runner and a service in your private network, by running WireGuard in both places.",
+  "src": "source:github-docs/actions__concepts__runners__private-networking.txt",
+  "p": 3,
+  "covers": [
+   "4.5"
+  ]
+ },
+ {
+  "id": "gha-runner-group-purpose",
+  "deck": "enterprise",
+  "q": "What are runner groups for?",
+  "a": "They collect sets of runners, create a security boundary around them and help enforce consistent access policies.",
+  "key": [
+   "set of runners",
+   "security boundary"
+  ],
+  "quote": "Runner groups are used to collect sets of runners and create a security boundary around them. […] Runner groups help you enforce consistent access policies for runners across your infrastructure.",
+  "src": "source:github-docs/actions__concepts__runners__runner-groups.txt",
+  "p": 1,
+  "covers": [
+   "4.6"
+  ]
+ },
+ {
+  "id": "gha-runner-group-default-assignment",
+  "deck": "enterprise",
+  "q": "You register a runner without naming a group. Where does it end up, and can it be in a second group as well?",
+  "a": "In the default group. It can only be in one group at a time, but you can move it.",
+  "key": [
+   "default group",
+   "one group at a time"
+  ],
+  "quote": "When new runners are created, they are automatically assigned to the default group unless otherwise specified. Runners can only be in one group at a time. You can move runners from one runner group to another.",
+  "src": "source:github-docs/actions__concepts__runners__runner-groups.txt",
+  "p": 1,
+  "covers": [
+   "4.6"
+  ]
+ },
+ {
+  "id": "gha-runner-group-public-repos",
+  "deck": "enterprise",
+  "q": "A job of a public repository does not get a runner from a runner group. What is the likely reason?",
+  "a": "For security reasons, public repositories can't use runners in a runner group by default. You can override this in the group's settings.",
+  "key": [
+   "public blocked by default",
+   "can be overridden"
+  ],
+  "quote": "For security reasons, public repositories can't use runners in a runner group by default, but you can override this in the runner group's settings.",
+  "src": "source:github-docs/actions__how-tos__manage-runners__self-hosted-runners__add-runners.txt",
+  "p": 1,
+  "covers": [
+   "4.6"
+  ]
+ },
+ {
+  "id": "gha-runner-group-and-labels",
+  "deck": "enterprise",
+  "q": "A job names both a runner group and labels. Which runners are eligible?",
+  "a": "Only runners that meet both requirements.",
+  "key": [
+   "group and labels"
+  ],
+  "quote": "When you combine groups and labels, the runner must meet both requirements to be eligible to run the job.",
+  "src": "source:github-docs/actions__how-tos__write-workflows__choose-where-workflows-run__choose-the-runner-for-a-job.txt",
+  "p": 2,
+  "covers": [
+   "4.6"
+  ]
+ },
+ {
+  "id": "gha-runner-job-queued-24h",
+  "deck": "enterprise",
+  "q": "No matching self-hosted runner is online. What happens to the job?",
+  "a": "It remains queued until a runner comes online. After more than 24 hours in the queue it fails.",
+  "key": [
+   "queued",
+   "fails after 24 hours"
+  ],
+  "quote": "- If GitHub doesn't find an online and idle runner that matches the job's runs-on labels and groups, then the job will remain queued until a runner comes online. - If the job remains queued for more than 24 hours, the job will fail.",
+  "src": "source:github-docs/actions__reference__runners__self-hosted-runners.txt",
+  "p": 1,
+  "covers": [
+   "4.6"
+  ]
+ },
+ {
+  "id": "gha-runner-check-network",
+  "deck": "enterprise",
+  "q": "How can you test whether a self-hosted runner reaches all required GitHub services?",
+  "a": "Run its config script with the --check parameter, plus --url and --pat with a personal access token. It outputs PASS or FAIL for each service.",
+  "key": [
+   "config script --check",
+   "with --url and --pat",
+   "PASS or FAIL"
+  ],
+  "quote": "You can use the self-hosted runner application's config script with the --check parameter to check that a self-hosted runner can access all required network services on GitHub. […] In addition to --check, you must provide two arguments to the script: - --url with the URL to your GitHub repository, organization, or enterprise. For example, --url https://github.com/octo-org/octo-repo. - --pat with the value of a personal access token (classic), which must have the workflow scope, or a fine-grained personal access token with workflows read and write access. […] The script tests each service, and outputs either a PASS or FAIL for each one.",
+  "src": "source:github-docs/actions__how-tos__manage-runners__self-hosted-runners__monitor-and-troubleshoot.txt",
+  "p": 2,
+  "covers": [
+   "4.6"
+  ]
+ },
+ {
+  "id": "gha-runner-docker-socket-denied",
+  "deck": "enterprise",
+  "q": "A job fails with \"dial unix /var/run/docker.sock: connect: permission denied\". What do you check?",
+  "a": "Whether the service account of the self-hosted runner has permission to use the Docker service.",
+  "key": [
+   "service account",
+   "Docker permission"
+  ],
+  "quote": "If your job fails with the following error: dial unix /var/run/docker.sock: connect: permission denied […] Check that the self-hosted runner's service account has permission to use the Docker service.",
+  "src": "source:github-docs/actions__how-tos__manage-runners__self-hosted-runners__monitor-and-troubleshoot.txt",
+  "p": 2,
+  "covers": [
+   "4.6"
+  ]
+ },
+ {
+  "id": "gha-runner-removed-14-days",
+  "deck": "enterprise",
+  "q": "A self-hosted runner has disappeared from the list after a long downtime. Which rule is behind this?",
+  "a": "It is removed automatically after more than 14 days without a connection to GitHub Actions; an ephemeral one after more than 1 day.",
+  "key": [
+   "14 days",
+   "ephemeral: 1 day"
+  ],
+  "quote": "- A self-hosted runner is automatically removed from GitHub if it has not connected to GitHub Actions for more than 14 days. An ephemeral self-hosted runner is automatically removed from GitHub if it has not connected to GitHub Actions for more than 1 day.",
+  "src": "source:github-docs/actions__how-tos__manage-runners__self-hosted-runners__remove-runners.txt",
+  "p": 3,
+  "covers": [
+   "4.6"
+  ]
+ },
+ {
+  "id": "gha-runner-tools-in-log",
+  "deck": "enterprise",
+  "q": "How do you find out which tools were preinstalled on the exact runner of a past run?",
+  "a": "In the workflow log, expand Set up job and then Runner Image. The link after Included Software describes them.",
+  "key": [
+   "Set up job",
+   "Runner Image",
+   "Included Software"
+  ],
+  "quote": "Workflow logs include a link to the preinstalled tools on the exact runner. To find this information in the workflow log, expand the Set up job section. Under that section, expand the Runner Image section. The link following Included Software will describe the preinstalled tools on the runner that ran the workflow.",
+  "src": "source:github-docs/actions__concepts__runners__github-hosted-runners.txt",
+  "p": 1,
+  "covers": [
+   "4.7"
+  ]
+ },
+ {
+  "id": "gha-runner-extra-software",
+  "deck": "enterprise",
+  "q": "A GitHub-hosted runner lacks a package you need. What can you do?",
+  "a": "Create a job that installs the package as part of your workflow.",
+  "key": [
+   "install within the workflow"
+  ],
+  "quote": "If you require additional software packages on GitHub-hosted runners, you can create a job that installs the packages as part of your workflow.",
+  "src": "source:github-docs/actions__how-tos__manage-runners__github-hosted-runners__customize-runners.txt",
+  "p": 1,
+  "covers": [
+   "4.7"
+  ]
+ },
+ {
+  "id": "gha-runner-apt-update-first",
+  "deck": "enterprise",
+  "q": "Why should you run \"sudo apt-get update\" before installing a package on a runner?",
+  "a": "The apt index may be stale. The command re-indexes the available packages, which helps prevent installation failures.",
+  "key": [
+   "stale index",
+   "prevents failures"
+  ],
+  "quote": "Always run sudo apt-get update before installing a package. In case the apt index is stale, this command fetches and re-indexes any available packages, which helps prevent package installation failures.",
+  "src": "source:github-docs/actions__how-tos__manage-runners__github-hosted-runners__customize-runners.txt",
+  "p": 2,
+  "covers": [
+   "4.7"
+  ]
+ },
+ {
+  "id": "gha-runner-actions-for-tools",
+  "deck": "enterprise",
+  "q": "Why use an action to work with software that is already on the runner?",
+  "a": "Actions usually offer more flexibility such as version selection, and the tool versions in the workflow remain the same regardless of software updates.",
+  "key": [
+   "more flexible",
+   "stable versions"
+  ],
+  "quote": "We recommend using actions to interact with the software installed on runners. This approach has several benefits: - Usually, actions provide more flexible functionality like version selection, ability to pass arguments, and parameters - It ensures the tool versions used in your workflow will remain the same regardless of software updates",
+  "src": "source:github-docs/actions__concepts__runners__github-hosted-runners.txt",
+  "p": 2,
+  "covers": [
+   "4.7"
+  ]
+ },
+ {
+  "id": "gha-runner-custom-images",
+  "deck": "enterprise",
+  "q": "You want your tools built into the VM image. What does GitHub offer, and with which runners does it work?",
+  "a": "Custom images, which build on a GitHub-provided base image. They can only be used with larger runners.",
+  "key": [
+   "custom images",
+   "only larger runners"
+  ],
+  "quote": "Custom images let you start with a GitHub-provided base image and build your own VM image that’s customized to your workflow needs. […] Custom images can only be used with larger runners.",
+  "src": "source:github-docs/actions__concepts__runners__github-hosted-runners.txt",
+  "p": 3,
+  "covers": [
+   "4.7"
+  ]
+ },
+ {
+  "id": "gha-secret-level-precedence",
+  "deck": "enterprise",
+  "q": "A secret with the same name exists in the organization, the repository and the environment. Which one counts?",
+  "a": "The one of the environment, because the lowest level takes precedence.",
+  "key": [
+   "lowest level wins",
+   "environment first"
+  ],
+  "quote": "If a secret with the same name exists at multiple levels, the secret at the lowest level takes precedence. For example, if an organization-level secret has the same name as a repository-level secret, then the repository-level secret takes precedence. Similarly, if an organization, repository, and environment all have a secret with the same name, the environment-level secret takes precedence.",
+  "src": "source:github-docs/actions__reference__security__secrets.txt",
+  "p": 1,
+  "covers": [
+   "4.8"
+  ]
+ },
+ {
+  "id": "gha-variable-or-secret",
+  "deck": "enterprise",
+  "q": "When is a variable not enough, so that you need a secret?",
+  "a": "For sensitive information such as passwords, because variables render unmasked in build outputs by default. Variables are for non-sensitive configuration.",
+  "key": [
+   "variables: non-sensitive, unmasked",
+   "secrets: sensitive"
+  ],
+  "quote": "Variables provide a way to store and reuse non-sensitive configuration information. […] By default, variables render unmasked in your build outputs. If you need greater security for sensitive information, such as passwords, use secrets instead.",
+  "src": "source:github-docs/actions__concepts__workflows-and-actions__variables.txt",
+  "p": 1,
+  "covers": [
+   "4.8"
+  ]
+ },
+ {
+  "id": "gha-org-secret-why",
+  "deck": "enterprise",
+  "q": "Ten repositories need the same credential. What is the advantage of an organization secret?",
+  "a": "It is shared between repositories, so you need fewer duplicates, and an update in one location takes effect in all repository workflows that use it.",
+  "key": [
+   "no duplicates",
+   "one update for all"
+  ],
+  "quote": "Organization-level secrets let you share secrets between multiple repositories, which reduces the need for creating duplicate secrets. Updating an organization secret in one location also ensures that the change takes effect in all repository workflows that use that secret.",
+  "src": "source:github-docs/actions__concepts__security__secrets.txt",
+  "p": 1,
+  "covers": [
+   "4.8"
+  ]
+ },
+ {
+  "id": "gha-org-secret-access-policy",
+  "deck": "enterprise",
+  "q": "How can you prevent every repository from reading an organization secret?",
+  "a": "Use a policy to limit access by repository, for example to private repositories only or to a specified list.",
+  "key": [
+   "access policy",
+   "private only or list"
+  ],
+  "quote": "When creating a secret for an organization, you can use a policy to limit access by repository. For example, you can grant access to all repositories, or limit access to only private repositories or a specified list of repositories.",
+  "src": "source:github-docs/actions__concepts__security__secrets.txt",
+  "p": 2,
+  "covers": [
+   "4.8"
+  ]
+ },
+ {
+  "id": "gha-secret-create-permissions",
+  "deck": "enterprise",
+  "q": "Who can create secrets in an organization: for a repository, for an environment, and at the organization level?",
+  "a": "Repository: people with write access. Environment: people with admin access. Organization level: organization owners.",
+  "key": [
+   "write access",
+   "admin access",
+   "organization owners"
+  ],
+  "quote": "To create secrets or variables on GitHub for an organization repository, you must have write access. […] To create secrets or variables for an environment in an organization repository, you must have admin access. […] Organization owners can create secrets or variables at the organization level.",
+  "src": "source:github-docs/actions__how-tos__write-workflows__choose-what-workflows-do__use-secrets.txt",
+  "p": 2,
+  "covers": [
+   "4.8"
+  ]
+ },
+ {
+  "id": "gha-secret-name-rules",
+  "deck": "enterprise",
+  "q": "Why are the secret names \"MY KEY\", \"GITHUB_KEY\" and \"1KEY\" all rejected?",
+  "a": "Spaces are not allowed, the name must not start with GITHUB_, and it must not start with a number.",
+  "key": [
+   "no spaces",
+   "no GITHUB_ prefix",
+   "no leading number"
+  ],
+  "quote": "The following rules apply to secret names: - Can only contain alphanumeric characters ([a-z], [A-Z], [0-9]) or underscores (_). Spaces are not allowed. - Must not start with the GITHUB_ prefix. - Must not start with a number.",
+  "src": "source:github-docs/actions__reference__security__secrets.txt",
+  "p": 3,
+  "covers": [
+   "4.8"
+  ]
+ },
+ {
+  "id": "gha-secret-hand-to-action",
+  "deck": "enterprise",
+  "q": "How do you give a secret to an action?",
+  "a": "Set it as an input or environment variable in the workflow file.",
+  "key": [
+   "input or environment variable"
+  ],
+  "quote": "To make a secret available to an action, you must set the secret as an input or environment variable in your workflow file.",
+  "src": "source:github-docs/actions__concepts__security__secrets.txt",
+  "p": 1,
+  "covers": [
+   "4.9"
+  ]
+ },
+ {
+  "id": "gha-vars-context-use",
+  "deck": "enterprise",
+  "q": "How do workflows read configuration variables, and what comes back if one has not been set?",
+  "a": "Through the vars context, where they are automatically available. If it is not set, you get an empty string.",
+  "key": [
+   "vars context",
+   "empty string"
+  ],
+  "quote": "When you define configuration variables, they are automatically available in the vars context. […] If a configuration variable has not been set, the return value of a context referencing the variable will be an empty string.",
+  "src": "source:github-docs/actions__how-tos__write-workflows__choose-what-workflows-do__use-variables.txt",
+  "p": 1,
+  "covers": [
+   "4.9"
+  ]
+ },
+ {
+  "id": "gha-secrets-rest-api",
+  "deck": "enterprise",
+  "q": "What can you do with Actions secrets through the REST API?",
+  "a": "Create, update and delete them, and retrieve information about them.",
+  "key": [
+   "create",
+   "update",
+   "delete",
+   "retrieve information"
+  ],
+  "quote": "You can use the REST API to create, update, delete, and retrieve information about secrets that can be used in workflows in GitHub Actions.",
+  "src": "source:github-docs/rest__actions__secrets.txt",
+  "p": 2,
+  "covers": [
+   "4.9"
+  ]
+ },
+ {
+  "id": "gha-secret-cli-org",
+  "deck": "enterprise",
+  "q": "With which GitHub CLI command do you create a secret for a repository, and what do you add for an organization?",
+  "a": "gh secret set. For an organization, add the flag --org or -o followed by its name.",
+  "key": [
+   "gh secret set",
+   "--org"
+  ],
+  "quote": "To add a repository secret, use the gh secret set subcommand. […] To add a secret for an organization, use the gh secret set subcommand with the --org or -o flag followed by the organization name.",
+  "src": "source:github-docs/actions__how-tos__write-workflows__choose-what-workflows-do__use-secrets.txt",
+  "p": 3,
+  "covers": [
+   "4.9"
+  ]
+ },
+ {
+  "id": "gha-secret-not-command-line",
+  "deck": "enterprise",
+  "q": "Why should you avoid passing secrets to a process on the command line?",
+  "a": "Command-line processes may be visible to other users or captured by security audit events.",
+  "key": [
+   "visible with ps",
+   "audit events"
+  ],
+  "quote": "Avoid passing secrets between processes from the command line, whenever possible. Command-line processes may be visible to other users (using the ps command) or captured by security audit events. To help protect secrets, consider using environment variables, STDIN, or other mechanisms supported by the target process.",
+  "src": "source:github-docs/actions__how-tos__write-workflows__choose-what-workflows-do__use-secrets.txt",
+  "p": 2,
+  "covers": [
+   "4.9"
+  ]
+ },
+ {
+  "id": "gha-runner-custom-image-faster",
+  "deck": "enterprise",
+  "q": "Why can workflows finish sooner on a runner with a custom image?",
+  "a": "The image acts as a \"pre-warmed\" environment: packages and binaries are downloaded once during image creation instead of every time a workflow is run.",
+  "key": [
+   "pre-warmed",
+   "downloads only once"
+  ],
+  "quote": "When your runner uses a custom image, it acts as a “pre-warmed” environment, allowing workflows to complete quicker, by downloading packages and binaries once during image creation instead of every time a workflow is run.",
+  "src": "source:github-docs/actions__how-tos__manage-runners__larger-runners__use-custom-images.txt",
+  "p": 2,
+  "covers": [
+   "4.7"
+  ]
+ },
+ {
+  "id": "gha-reusable-environment-secret",
+  "deck": "enterprise",
+  "q": "A reusable workflow should use an environment secret. Where do you set the environment, and where does it not work?",
+  "a": "Set environment on the job in the reusable workflow. The job that calls the reusable workflow can't use the environment keyword.",
+  "key": [
+   "on the job in the reusable workflow",
+   "not on the calling job"
+  ],
+  "quote": "To use an environment secret in a reusable workflow, set environment on the job in the reusable workflow. The job that calls the reusable workflow can't use the environment keyword.",
+  "src": "source:github-docs/actions__how-tos__reuse-automations__reuse-workflows.txt",
+  "p": 2,
+  "covers": [
+   "4.9"
+  ]
+ },
+ {
+  "id": "gha-reusable-secret-not-passed",
+  "deck": "enterprise",
+  "q": "The caller forgets to pass an environment secret to a reusable workflow. What do you notice, and how do you make the run fail instead?",
+  "a": "The secret is an empty string and the workflow run shows no error. Set required: true for the secret in on.workflow_call.secrets to make the run fail.",
+  "key": [
+   "empty string, no error",
+   "required: true"
+  ],
+  "quote": "If the caller workflow doesn't pass an environment secret, the secret resolves to an empty string in the reusable workflow. The workflow run doesn't show an error. To make the workflow run fail instead, set required: true for the secret in on.workflow_call.secrets.",
+  "src": "source:github-docs/actions__how-tos__reuse-automations__reuse-workflows.txt",
+  "p": 3,
+  "covers": [
+   "4.9"
+  ]
+ },
+ {
+  "id": "gha-reusable-library-why",
+  "deck": "enterprise",
+  "q": "Twenty teams copy the same deployment workflow from each other. What do you gain by turning it into a reusable workflow?",
+  "a": "You avoid duplication, so workflows are easier to maintain. Teams use something well designed and already tested, and the organization can build a library that is centrally maintained.",
+  "key": [
+   "no duplication",
+   "tested workflows",
+   "central maintenance"
+  ],
+  "quote": "Reusing workflows avoids duplication. This makes workflows easier to maintain and allows you to create new workflows more quickly by building on the work of others, just as you do with actions. Workflow reuse also promotes best practice by helping you to use workflows that are well designed, have already been tested, and have been proven to be effective. Your organization can build up a library of reusable workflows that can be centrally maintained.",
+  "src": "source:github-docs/actions__concepts__workflows-and-actions__reusing-workflow-configurations.txt",
+  "p": 1,
+  "covers": [
+   "4.1"
+  ]
+ },
+ {
+  "id": "gha-reusable-sha-same-code",
+  "deck": "enterprise",
+  "q": "A reusable workflow is used across the organization. How do you make sure everyone always runs the same YAML code, and what applies to a tag or branch?",
+  "a": "Reference it by commit SHA. With a tag or branch, be sure that you can trust that version of the workflow.",
+  "key": [
+   "commit SHA",
+   "trust needed for tag or branch"
+  ],
+  "quote": "If you use a commit SHA when referencing the reusable workflow, you can ensure that everyone who reuses that workflow will always be using the same YAML code. However, if you reference a reusable workflow by a tag or branch, be sure that you can trust that version of the workflow.",
+  "src": "source:github-docs/actions__concepts__workflows-and-actions__reusing-workflow-configurations.txt",
+  "p": 1,
+  "covers": [
+   "4.1"
+  ]
+ },
+ {
+  "id": "gha-reusable-runner-billing",
+  "deck": "enterprise",
+  "q": "A central team offers a reusable workflow, and another repository calls it. Who is billed for the GitHub-hosted runners?",
+  "a": "The caller. The assignment of these runners is evaluated using only the caller's context as well, and the called repository's runners can't be used.",
+  "key": [
+   "caller pays",
+   "caller's context"
+  ],
+  "quote": "The assignment of GitHub-hosted runners is always evaluated using only the caller's context. Billing for GitHub-hosted runners is always associated with the caller. The caller workflow cannot use GitHub-hosted runners from the called repository.",
+  "src": "source:github-docs/actions__reference__workflows-and-actions__reusing-workflow-configurations.txt",
+  "p": 1,
+  "covers": [
+   "4.1"
+  ]
+ },
+ {
+  "id": "gha-reusable-self-hosted-runners",
+  "deck": "enterprise",
+  "q": "Caller and called workflow belong to the same organization. Which self-hosted runners can the called workflow use?",
+  "a": "Those in the caller repository, and those in its organization if they have been made available to the caller repository.",
+  "key": [
+   "caller repository",
+   "its organization if made available"
+  ],
+  "quote": "Called workflows that are owned by the same user or organization as the caller workflow can access self-hosted runners from the caller's context. This means that a called workflow can access self-hosted runners that are: - In the caller repository - In the caller repository's organization, provided that the runner has been made available to the caller repository",
+  "src": "source:github-docs/actions__reference__workflows-and-actions__reusing-workflow-configurations.txt",
+  "p": 2,
+  "covers": [
+   "4.1"
+  ]
+ },
+ {
+  "id": "gha-reusable-limits-levels-count",
+  "deck": "enterprise",
+  "q": "How deep can reusable workflows be chained, and how many different ones may a single workflow file call?",
+  "a": "Up to ten levels of workflows, and a maximum of 50 unique reusable workflows, including nested ones.",
+  "key": [
+   "ten levels",
+   "50 unique ones"
+  ],
+  "quote": "- You can connect up to ten levels of workflows. […] - You can call a maximum of 50 unique reusable workflows from a single workflow file. This limit includes any trees of nested reusable workflows that may be called starting from your top-level caller workflow file.",
+  "src": "source:github-docs/actions__reference__workflows-and-actions__reusing-workflow-configurations.txt",
+  "p": 3,
+  "covers": [
+   "4.1"
+  ]
+ },
+ {
+  "id": "gha-reusable-dependency-graph",
+  "deck": "enterprise",
+  "q": "Where can you see which reused workflows a repository depends on?",
+  "a": "In the dependency graph of the repository that contains your workflows. They are listed there as dependencies.",
+  "key": [
+   "dependency graph"
+  ],
+  "quote": "You can view the reused workflows referenced in your GitHub Actions workflows as dependencies in the dependency graph of the repository containing your workflows.",
+  "src": "source:github-docs/actions__concepts__workflows-and-actions__reusing-workflow-configurations.txt",
+  "p": 2,
+  "covers": [
+   "4.1"
+  ]
+ },
+ {
+  "id": "gha-template-metadata-required",
+  "deck": "enterprise",
+  "q": "Which two entries must the metadata file of a workflow template have, and where do users see them?",
+  "a": "name and description. Both are displayed in the list of available workflows.",
+  "key": [
+   "name",
+   "description",
+   "list of workflows"
+  ],
+  "quote": "Create a metadata file inside the workflow-templates directory. […] - name - Required. The name of the workflow. This is displayed in the list of available workflows. - description - Required. The description of the workflow. This is displayed in the list of available workflows.",
+  "src": "source:github-docs/actions__how-tos__reuse-automations__create-workflow-templates.txt",
+  "p": 2,
+  "covers": [
+   "4.1"
+  ]
+ },
+ {
+  "id": "gha-reusable-nested-inaccessible",
+  "deck": "enterprise",
+  "q": "A reusable workflow itself calls another one that the initial caller workflow cannot access. What happens?",
+  "a": "The workflow fails. Every nested workflow must be accessible to the initial caller workflow.",
+  "key": [
+   "workflow fails",
+   "access for the initial caller"
+  ],
+  "quote": "A workflow that contains nested reusable workflows will fail if any of the nested workflows is inaccessible to the initial caller workflow.",
+  "src": "source:github-docs/actions__reference__workflows-and-actions__reusing-workflow-configurations.txt",
+  "p": 2,
+  "covers": [
+   "4.2"
+  ]
+ },
+ {
+  "id": "gha-shared-action-download-token",
+  "deck": "enterprise",
+  "q": "How does a runner get hold of a shared action from a private repository, and how long does this access last?",
+  "a": "GitHub passes it a scoped installation token with read access to the repository. The token expires automatically after one hour.",
+  "key": [
+   "scoped installation token",
+   "read access",
+   "one hour"
+  ],
+  "quote": "- To allow runners to download these actions, GitHub passes a scoped installation token to the runner. This token has read access to the repository, and automatically expires after one hour.",
+  "src": "source:github-docs/actions__how-tos__reuse-automations__share-with-your-enterprise.txt",
+  "p": 3,
+  "covers": [
+   "4.2"
+  ]
+ },
+ {
+  "id": "gha-secret-unset-value",
+  "deck": "enterprise",
+  "q": "What do you get from an expression that refers to a secret that was never set?",
+  "a": "An empty string.",
+  "key": [
+   "empty string"
+  ],
+  "quote": "If a secret has not been set, the return value of an expression referencing the secret (such as ${{ secrets.SuperSecret }} in the example) will be an empty string.",
+  "src": "source:github-docs/actions__how-tos__write-workflows__choose-what-workflows-do__use-secrets.txt",
+  "p": 2,
+  "covers": [
+   "4.9"
+  ]
+ }
+]

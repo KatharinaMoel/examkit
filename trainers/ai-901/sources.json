@@ -1,0 +1,848 @@
+{
+ "ms-learn/wwl-data-ai__analyze-content-ai-api__02-prepare-content-understanding.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/wwl-data-ai/analyze-content-ai-api/includes/02-prepare-content-understanding.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "Prepare to use the AI Content Understanding API (module: Create an Azure Content Understanding client application)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/analyze-content-ai-api/02-prepare-content-understanding"
+ },
+ "ms-learn/wwl-data-ai__analyze-content-ai-api__04-analyze.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/wwl-data-ai/analyze-content-ai-api/includes/04-analyze.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "Analyze content (module: Create an Azure Content Understanding client application)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/analyze-content-ai-api/04-analyze"
+ },
+ "ms-learn/wwl-data-ai__analyze-content-ai__02-content-understanding.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/wwl-data-ai/analyze-content-ai/includes/02-content-understanding.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "What is Azure Content Understanding? (module: Create a multimodal analysis solution with Azure Content Understanding)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/analyze-content-ai/02-content-understanding"
+ },
+ "ms-learn/wwl-data-ai__analyze-content-ai__03-create-analyzer.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/wwl-data-ai/analyze-content-ai/includes/03-create-analyzer.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "Create a Content Understanding analyzer (module: Create a multimodal analysis solution with Azure Content Understanding)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/analyze-content-ai/03-create-analyzer"
+ },
+ "ms-learn/wwl-data-ai__analyze-images-with-content-understanding__2-what-is-content-understanding.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/wwl-data-ai/analyze-images-with-content-understanding/includes/2-what-is-content-understanding.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "What is Content Understanding? (module: Analyze images with Content Understanding)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/analyze-images-with-content-understanding/2-what-is-content-understanding"
+ },
+ "ms-learn/wwl-data-ai__analyze-images-with-content-understanding__3-analyze-images-with-content-understanding.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/wwl-data-ai/analyze-images-with-content-understanding/includes/3-analyze-images-with-content-understanding.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "Analyze images with Content Understanding (module: Analyze images with Content Understanding)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/analyze-images-with-content-understanding/3-analyze-images-with-content-understanding"
+ },
+ "ms-learn/wwl-data-ai__analyze-text-ai-language__2-provision-resource.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/wwl-data-ai/analyze-text-ai-language/includes/2-provision-resource.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "Azure Language in Microsoft Foundry Tools (module: Analyze text with Azure Language in Foundry Tools)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/analyze-text-ai-language/2-provision-resource"
+ },
+ "ms-learn/wwl-data-ai__analyze-text-ai-language__3-detect-language.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/wwl-data-ai/analyze-text-ai-language/includes/3-detect-language.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "Detect language (module: Analyze text with Azure Language in Foundry Tools)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/analyze-text-ai-language/3-detect-language"
+ },
+ "ms-learn/wwl-data-ai__analyze-text-ai-language__7-extract-personal-information.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/wwl-data-ai/analyze-text-ai-language/includes/7-extract-personal-information.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "Extract personally identifiable information (PII) (module: Analyze text with Azure Language in Foundry Tools)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/analyze-text-ai-language/7-extract-personal-information"
+ },
+ "ms-learn/wwl-data-ai__build-extend-ai-agents__3-choose-development-approach.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/wwl-data-ai/build-extend-ai-agents/includes/3-choose-development-approach.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "Choose a development approach (module: Build and extend AI agents with Microsoft Foundry)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/build-extend-ai-agents/3-choose-development-approach"
+ },
+ "ms-learn/wwl-data-ai__build-extend-ai-agents__4-extend-agents-with-tools.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/wwl-data-ai/build-extend-ai-agents/includes/4-extend-agents-with-tools.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "Extend an agent with custom tools (module: Build and extend AI agents with Microsoft Foundry)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/build-extend-ai-agents/4-extend-agents-with-tools"
+ },
+ "ms-learn/wwl-data-ai__create-speech-enabled-apps__2-create-speech-service.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/wwl-data-ai/create-speech-enabled-apps/includes/2-create-speech-service.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "Azure Speech in Foundry Tools (module: Create speech-enabled apps with Azure Speech in Microsoft Foundry Tools)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/create-speech-enabled-apps/2-create-speech-service"
+ },
+ "ms-learn/wwl-data-ai__create-speech-enabled-apps__3-speech-to-text.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/wwl-data-ai/create-speech-enabled-apps/includes/3-speech-to-text.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "Use the Speech to Text API (module: Create speech-enabled apps with Azure Speech in Microsoft Foundry Tools)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/create-speech-enabled-apps/3-speech-to-text"
+ },
+ "ms-learn/wwl-data-ai__create-speech-enabled-apps__4-text-to-speech.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/wwl-data-ai/create-speech-enabled-apps/includes/4-text-to-speech.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "Use the Text to Speech API (module: Create speech-enabled apps with Azure Speech in Microsoft Foundry Tools)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/create-speech-enabled-apps/4-text-to-speech"
+ },
+ "ms-learn/wwl-data-ai__create-speech-enabled-apps__6-speech-synthesis-markup.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/wwl-data-ai/create-speech-enabled-apps/includes/6-speech-synthesis-markup.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "Use Speech Synthesis Markup Language (module: Create speech-enabled apps with Azure Speech in Microsoft Foundry Tools)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/create-speech-enabled-apps/6-speech-synthesis-markup"
+ },
+ "ms-learn/wwl-data-ai__develop-ai-agents-azure-vs-code__4-build-agent-azure-portal.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/wwl-data-ai/develop-ai-agents-azure-vs-code/includes/4-build-agent-azure-portal.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "Build your first agent in Microsoft Foundry (module: Develop AI agents with Microsoft Foundry and Visual Studio Code)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/develop-ai-agents-azure-vs-code/4-build-agent-azure-portal"
+ },
+ "ms-learn/wwl-data-ai__develop-ai-agents-azure-vs-code__6-configure-manage-agents.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/wwl-data-ai/develop-ai-agents-azure-vs-code/includes/6-configure-manage-agents.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "Configure and manage agents in Visual Studio Code (module: Develop AI agents with Microsoft Foundry and Visual Studio Code)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/develop-ai-agents-azure-vs-code/6-configure-manage-agents"
+ },
+ "ms-learn/wwl-data-ai__develop-ai-agents-azure-vs-code__8-test-deploy-integrate.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/wwl-data-ai/develop-ai-agents-azure-vs-code/includes/8-test-deploy-integrate.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "Test, deploy, and integrate agents (module: Develop AI agents with Microsoft Foundry and Visual Studio Code)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/develop-ai-agents-azure-vs-code/8-test-deploy-integrate"
+ },
+ "ms-learn/wwl-data-ai__develop-first-agent__3b-foundry-agent.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/wwl-data-ai/develop-first-agent/includes/3b-foundry-agent.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "Create an AI agent in the Microsoft Foundry portal (module: Develop your first agent with Microsoft Foundry)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/develop-first-agent/3b-foundry-agent"
+ },
+ "ms-learn/wwl-data-ai__develop-first-agent__4b-agent-client.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/wwl-data-ai/develop-first-agent/includes/4b-agent-client.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "Develop a client app for an AI agent (module: Develop your first agent with Microsoft Foundry)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/develop-first-agent/4b-agent-client"
+ },
+ "ms-learn/wwl-data-ai__develop-generative-ai-audio-apps__3-develop-audio-chat-app.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/wwl-data-ai/develop-generative-ai-audio-apps/includes/3-develop-audio-chat-app.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "Transcribe speech (module: Develop a speech-capable generative AI application)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/develop-generative-ai-audio-apps/3-develop-audio-chat-app"
+ },
+ "ms-learn/wwl-data-ai__develop-generative-ai-audio-apps__3b-develop-speech-app.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/wwl-data-ai/develop-generative-ai-audio-apps/includes/3b-develop-speech-app.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "Synthesize speech (module: Develop a speech-capable generative AI application)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/develop-generative-ai-audio-apps/3b-develop-speech-app"
+ },
+ "ms-learn/wwl-data-ai__develop-generative-ai-vision-apps__2-deploy-multimodal-model.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/wwl-data-ai/develop-generative-ai-vision-apps/includes/2-deploy-multimodal-model.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "Use a vision-capable model in the Microsoft Foundry portal (module: Develop a vision-enabled generative AI application)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/develop-generative-ai-vision-apps/2-deploy-multimodal-model"
+ },
+ "ms-learn/wwl-data-ai__develop-generative-ai-vision-apps__3-develop-visual-chat-app.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/wwl-data-ai/develop-generative-ai-vision-apps/includes/3-develop-visual-chat-app.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "Develop a vision-based chat app (module: Develop a vision-enabled generative AI application)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/develop-generative-ai-vision-apps/3-develop-visual-chat-app"
+ },
+ "ms-learn/wwl-data-ai__develop-generative-ai-vision-apps__6-summary.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/wwl-data-ai/develop-generative-ai-vision-apps/includes/6-summary.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "Summary (module: Develop a vision-enabled generative AI application)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/develop-generative-ai-vision-apps/6-summary"
+ },
+ "ms-learn/wwl-data-ai__embrace-responsible-ai-principles-practices__2-prepare-implications-responsible-ai.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/wwl-data-ai/embrace-responsible-ai-principles-practices/includes/2-prepare-implications-responsible-ai.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "Prepare for responsible AI (module: Embrace responsible AI principles and practices)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/embrace-responsible-ai-principles-practices/2-prepare-implications-responsible-ai"
+ },
+ "ms-learn/wwl-data-ai__embrace-responsible-ai-principles-practices__3-identify-guiding-principles-responsible-ai.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/wwl-data-ai/embrace-responsible-ai-principles-practices/includes/3-identify-guiding-principles-responsible-ai.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "Identify guiding principles for responsible AI (module: Embrace responsible AI principles and practices)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/embrace-responsible-ai-principles-practices/3-identify-guiding-principles-responsible-ai"
+ },
+ "ms-learn/wwl-data-ai__embrace-responsible-ai-principles-practices__4-design-system-ai-governance.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/wwl-data-ai/embrace-responsible-ai-principles-practices/includes/4-design-system-ai-governance.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "Design a system for AI governance (module: Embrace responsible AI principles and practices)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/embrace-responsible-ai-principles-practices/4-design-system-ai-governance"
+ },
+ "ms-learn/wwl-data-ai__embrace-responsible-ai-principles-practices__5-apply-ai-governance.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/wwl-data-ai/embrace-responsible-ai-principles-practices/includes/5-apply-ai-governance.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "Apply systems for AI governance (module: Embrace responsible AI principles and practices)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/embrace-responsible-ai-principles-practices/5-apply-ai-governance"
+ },
+ "ms-learn/wwl-data-ai__embrace-responsible-ai-principles-practices__6-discuss-practices-responsible-ai-microsoft.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/wwl-data-ai/embrace-responsible-ai-principles-practices/includes/6-discuss-practices-responsible-ai-microsoft.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "Responsible AI at Microsoft (module: Embrace responsible AI principles and practices)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/embrace-responsible-ai-principles-practices/6-discuss-practices-responsible-ai-microsoft"
+ },
+ "ms-learn/wwl-data-ai__embrace-responsible-ai-principles-practices__7-put-responsible-ai-frameworks.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/wwl-data-ai/embrace-responsible-ai-principles-practices/includes/7-put-responsible-ai-frameworks.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "Put responsible AI frameworks in action (module: Embrace responsible AI principles and practices)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/embrace-responsible-ai-principles-practices/7-put-responsible-ai-frameworks"
+ },
+ "ms-learn/wwl-data-ai__explore-foundation-models-in-model-catalog__4-transformers.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/wwl-data-ai/explore-foundation-models-in-model-catalog/includes/4-transformers.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "Understand the transformer architecture used for natural language processing (NLP) (module: Understand the Transformer architecture and explore large language models in Azure Machine Learning)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/explore-foundation-models-in-model-catalog/4-transformers"
+ },
+ "ms-learn/wwl-data-ai__explore-foundation-models-in-model-catalog__5-explore-foundation-models.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/wwl-data-ai/explore-foundation-models-in-model-catalog/includes/5-explore-foundation-models.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "Explore foundation models in the model catalog (module: Understand the Transformer architecture and explore large language models in Azure Machine Learning)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/explore-foundation-models-in-model-catalog/5-explore-foundation-models"
+ },
+ "ms-learn/wwl-data-ai__foundry-sdk__02-chat-playground.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/wwl-data-ai/foundry-sdk/includes/02-chat-playground.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "Explore with the model playground (module: Develop a generative AI chat app with Microsoft Foundry)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/foundry-sdk/02-chat-playground"
+ },
+ "ms-learn/wwl-data-ai__foundry-sdk__03-microsoft-foundry-sdk.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/wwl-data-ai/foundry-sdk/includes/03-microsoft-foundry-sdk.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "Choose an endpoint and SDK (module: Develop a generative AI chat app with Microsoft Foundry)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/foundry-sdk/03-microsoft-foundry-sdk"
+ },
+ "ms-learn/wwl-data-ai__foundry-sdk__04-responses-api.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/wwl-data-ai/foundry-sdk/includes/04-responses-api.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "Generate responses with the Responses API (module: Develop a generative AI chat app with Microsoft Foundry)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/foundry-sdk/04-responses-api"
+ },
+ "ms-learn/wwl-data-ai__foundry-sdk__05-openai-api.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/wwl-data-ai/foundry-sdk/includes/05-openai-api.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "Generate responses with the ChatCompletions API (module: Develop a generative AI chat app with Microsoft Foundry)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/foundry-sdk/05-openai-api"
+ },
+ "ms-learn/wwl-data-ai__fundamentals-generative-ai__3-language-models.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/wwl-data-ai/fundamentals-generative-ai/includes/3-language-models.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "Large language models (LLMs) (module: Introduction to generative AI and agents)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/fundamentals-generative-ai/3-language-models"
+ },
+ "ms-learn/wwl-data-ai__fundamentals-generative-ai__6-writing-prompts.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/wwl-data-ai/fundamentals-generative-ai/includes/6-writing-prompts.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "Prompts (module: Introduction to generative AI and agents)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/fundamentals-generative-ai/6-writing-prompts"
+ },
+ "ms-learn/wwl-data-ai__generate-images-azure-openai__2-what-is-dall-e.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/wwl-data-ai/generate-images-azure-openai/includes/2-what-is-dall-e.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "What are image-generation models? (module: Generate images with AI)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/generate-images-azure-openai/2-what-is-dall-e"
+ },
+ "ms-learn/wwl-data-ai__generate-video-with-foundry__3-generate-video-from-prompt.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/wwl-data-ai/generate-video-with-foundry/includes/3-generate-video-from-prompt.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "Generate video from a prompt (module: Generate videos with Microsoft Foundry)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/generate-video-with-foundry/3-generate-video-from-prompt"
+ },
+ "ms-learn/wwl-data-ai__generate-video-with-foundry__4-generate-video-in-python.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/wwl-data-ai/generate-video-with-foundry/includes/4-generate-video-in-python.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "Generate video in Python (module: Generate videos with Microsoft Foundry)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/generate-video-with-foundry/4-generate-video-in-python"
+ },
+ "ms-learn/wwl-data-ai__get-started-ai-fundamentals__2-generative-ai.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/wwl-data-ai/get-started-ai-fundamentals/includes/2-generative-ai.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "Generative AI and agents (module: Introduction to AI concepts)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/get-started-ai-fundamentals/2-generative-ai"
+ },
+ "ms-learn/wwl-data-ai__get-started-ai-fundamentals__3-computer-vision.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/wwl-data-ai/get-started-ai-fundamentals/includes/3-computer-vision.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "Computer vision (module: Introduction to AI concepts)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/get-started-ai-fundamentals/3-computer-vision"
+ },
+ "ms-learn/wwl-data-ai__get-started-ai-fundamentals__5-natural-language-processing.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/wwl-data-ai/get-started-ai-fundamentals/includes/5-natural-language-processing.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "Text and natural language (module: Introduction to AI concepts)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/get-started-ai-fundamentals/5-natural-language-processing"
+ },
+ "ms-learn/wwl-data-ai__get-started-ai-fundamentals__7-responsible-ai.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/wwl-data-ai/get-started-ai-fundamentals/includes/7-responsible-ai.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "Responsible AI (module: Introduction to AI concepts)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/get-started-ai-fundamentals/7-responsible-ai"
+ },
+ "ms-learn/wwl-data-ai__get-started-foundry-voice-agents__2-explore-create-voice-agent.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/wwl-data-ai/get-started-foundry-voice-agents/includes/2-explore-create-voice-agent.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "Explore and create a voice agent (module: Get started with voice agents in Microsoft Foundry)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/get-started-foundry-voice-agents/2-explore-create-voice-agent"
+ },
+ "ms-learn/wwl-data-ai__get-started-foundry-voice-agents__3-configure-voice-agent.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/wwl-data-ai/get-started-foundry-voice-agents/includes/3-configure-voice-agent.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "Configure a voice agent for a scenario (module: Get started with voice agents in Microsoft Foundry)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/get-started-foundry-voice-agents/3-configure-voice-agent"
+ },
+ "ms-learn/wwl-data-ai__get-started-foundry-voice-agents__4-test-improve-voice-agent.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/wwl-data-ai/get-started-foundry-voice-agents/includes/4-test-improve-voice-agent.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "Test and improve a voice agent (module: Get started with voice agents in Microsoft Foundry)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/get-started-foundry-voice-agents/4-test-improve-voice-agent"
+ },
+ "ms-learn/wwl-data-ai__get-started-information-extraction__1-introduction.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/wwl-data-ai/get-started-information-extraction/includes/1-introduction.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "Introduction (module: Get started with AI-powered information extraction in Azure)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/get-started-information-extraction/1-introduction"
+ },
+ "ms-learn/wwl-data-ai__get-started-information-extraction__2-documents.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/wwl-data-ai/get-started-information-extraction/includes/2-documents.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "Extract information from documents (module: Get started with AI-powered information extraction in Azure)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/get-started-information-extraction/2-documents"
+ },
+ "ms-learn/wwl-data-ai__get-started-information-extraction__3-audio-video.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/wwl-data-ai/get-started-information-extraction/includes/3-audio-video.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "Extract information from audio and video (module: Get started with AI-powered information extraction in Azure)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/get-started-information-extraction/3-audio-video"
+ },
+ "ms-learn/wwl-data-ai__get-started-information-extraction__6-summary.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/wwl-data-ai/get-started-information-extraction/includes/6-summary.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "Summary (module: Get started with AI-powered information extraction in Azure)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/get-started-information-extraction/6-summary"
+ },
+ "ms-learn/wwl-data-ai__get-started-speech-azure__2-speech-recognition.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/wwl-data-ai/get-started-speech-azure/includes/2-speech-recognition.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "Speech recognition (module: Get started with speech in Azure)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/get-started-speech-azure/2-speech-recognition"
+ },
+ "ms-learn/wwl-data-ai__get-started-speech-azure__3-speech-synthesis.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/wwl-data-ai/get-started-speech-azure/includes/3-speech-synthesis.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "Speech synthesis (module: Get started with speech in Azure)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/get-started-speech-azure/3-speech-synthesis"
+ },
+ "ms-learn/wwl-data-ai__get-started-speech-azure__4-voice-live.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/wwl-data-ai/get-started-speech-azure/includes/4-voice-live.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "Creating a speech-capable agent (module: Get started with speech in Azure)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/get-started-speech-azure/4-voice-live"
+ },
+ "ms-learn/wwl-data-ai__get-started-text-analysis-azure__1-introduction.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/wwl-data-ai/get-started-text-analysis-azure/includes/1-introduction.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "Introduction (module: Get started with text analysis in Azure)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/get-started-text-analysis-azure/1-introduction"
+ },
+ "ms-learn/wwl-data-ai__get-started-text-analysis-azure__2-azure-language.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/wwl-data-ai/get-started-text-analysis-azure/includes/2-azure-language.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "Understand text analysis in Foundry (module: Get started with text analysis in Azure)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/get-started-text-analysis-azure/2-azure-language"
+ },
+ "ms-learn/wwl-data-ai__get-started-text-analysis-azure__3-language-sdk.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/wwl-data-ai/get-started-text-analysis-azure/includes/3-language-sdk.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "Create a client application that analyzes text (module: Get started with text analysis in Azure)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/get-started-text-analysis-azure/3-language-sdk"
+ },
+ "ms-learn/wwl-data-ai__get-started-text-analysis-azure__4-language-mcp.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/wwl-data-ai/get-started-text-analysis-azure/includes/4-language-mcp.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "Use Azure Language with an agent (module: Get started with text analysis in Azure)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/get-started-text-analysis-azure/4-language-mcp"
+ },
+ "ms-learn/wwl-data-ai__get-started-vision-azure__2-vision-enabled-models.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/wwl-data-ai/get-started-vision-azure/includes/2-vision-enabled-models.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "Multimodal models for image analysis (module: Get started with computer vision in Azure)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/get-started-vision-azure/2-vision-enabled-models"
+ },
+ "ms-learn/wwl-data-ai__get-started-vision-azure__3-image-generation.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/wwl-data-ai/get-started-vision-azure/includes/3-image-generation.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "Image generation models (module: Get started with computer vision in Azure)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/get-started-vision-azure/3-image-generation"
+ },
+ "ms-learn/wwl-data-ai__get-started-vision-azure__4-video-generation.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/wwl-data-ai/get-started-vision-azure/includes/4-video-generation.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "Video generation models (module: Get started with computer vision in Azure)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/get-started-vision-azure/4-video-generation"
+ },
+ "ms-learn/wwl-data-ai__get-started-with-ai-in-azure__4-microsoft-foundry.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/wwl-data-ai/get-started-with-ai-in-azure/includes/4-microsoft-foundry.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "Microsoft Foundry for AI (module: Get started with AI in Azure)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/get-started-with-ai-in-azure/4-microsoft-foundry"
+ },
+ "ms-learn/wwl-data-ai__get-started-with-generative-ai-and-agents__2-generative-ai-models.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/wwl-data-ai/get-started-with-generative-ai-and-agents/includes/2-generative-ai-models.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "Generative AI models (module: Get started with generative AI and agents in Azure)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/get-started-with-generative-ai-and-agents/2-generative-ai-models"
+ },
+ "ms-learn/wwl-data-ai__get-started-with-generative-ai-and-agents__3-using-generative-ai-models.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/wwl-data-ai/get-started-with-generative-ai-and-agents/includes/3-using-generative-ai-models.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "Using a generative AI model (module: Get started with generative AI and agents in Azure)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/get-started-with-generative-ai-and-agents/3-using-generative-ai-models"
+ },
+ "ms-learn/wwl-data-ai__get-started-with-generative-ai-and-agents__4-creating-an-agent.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/wwl-data-ai/get-started-with-generative-ai-and-agents/includes/4-creating-an-agent.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "Creating an agent (module: Get started with generative AI and agents in Azure)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/get-started-with-generative-ai-and-agents/4-creating-an-agent"
+ },
+ "ms-learn/wwl-data-ai__introduction-ai-speech__2-speech-solutions.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/wwl-data-ai/introduction-ai-speech/includes/2-speech-solutions.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "Speech-enabled solutions (module: Introduction to AI speech concepts)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/introduction-ai-speech/2-speech-solutions"
+ },
+ "ms-learn/wwl-data-ai__introduction-ai-speech__3-speech-recognition.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/wwl-data-ai/introduction-ai-speech/includes/3-speech-recognition.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "Speech recognition (module: Introduction to AI speech concepts)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/introduction-ai-speech/3-speech-recognition"
+ },
+ "ms-learn/wwl-data-ai__introduction-ai-speech__4-speech-synthesis.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/wwl-data-ai/introduction-ai-speech/includes/4-speech-synthesis.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "Speech synthesis (module: Introduction to AI speech concepts)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/introduction-ai-speech/4-speech-synthesis"
+ },
+ "ms-learn/wwl-data-ai__introduction-computer-vision__2-overview.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/wwl-data-ai/introduction-computer-vision/includes/2-overview.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "Computer vision tasks and techniques (module: Introduction to computer vision concepts)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/introduction-computer-vision/2-overview"
+ },
+ "ms-learn/wwl-data-ai__introduction-computer-vision__3-understand-image-processing.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/wwl-data-ai/introduction-computer-vision/includes/3-understand-image-processing.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "Images and image processing (module: Introduction to computer vision concepts)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/introduction-computer-vision/3-understand-image-processing"
+ },
+ "ms-learn/wwl-data-ai__introduction-computer-vision__4-computer-vision-models.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/wwl-data-ai/introduction-computer-vision/includes/4-computer-vision-models.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "Convolutional neural networks (module: Introduction to computer vision concepts)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/introduction-computer-vision/4-computer-vision-models"
+ },
+ "ms-learn/wwl-data-ai__introduction-computer-vision__5-modern-vision-models.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/wwl-data-ai/introduction-computer-vision/includes/5-modern-vision-models.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "Vision transformers and multimodal models (module: Introduction to computer vision concepts)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/introduction-computer-vision/5-modern-vision-models"
+ },
+ "ms-learn/wwl-data-ai__introduction-computer-vision__5a-generate-images.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/wwl-data-ai/introduction-computer-vision/includes/5a-generate-images.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "Image generation (module: Introduction to computer vision concepts)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/introduction-computer-vision/5a-generate-images"
+ },
+ "ms-learn/wwl-data-ai__introduction-information-extraction__2-overview.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/wwl-data-ai/introduction-information-extraction/includes/2-overview.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "Overview of information extraction (module: Introduction to AI-powered information extraction concepts)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/introduction-information-extraction/2-overview"
+ },
+ "ms-learn/wwl-data-ai__introduction-information-extraction__3-vision-extraction.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/wwl-data-ai/introduction-information-extraction/includes/3-vision-extraction.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "Optical character recognition (OCR) (module: Introduction to AI-powered information extraction concepts)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/introduction-information-extraction/3-vision-extraction"
+ },
+ "ms-learn/wwl-data-ai__introduction-information-extraction__4-form-extraction.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/wwl-data-ai/introduction-information-extraction/includes/4-form-extraction.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "Field extraction and mapping (module: Introduction to AI-powered information extraction concepts)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/introduction-information-extraction/4-form-extraction"
+ },
+ "ms-learn/wwl-data-ai__introduction-language__2-how-it-works.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/wwl-data-ai/introduction-language/includes/2-how-it-works.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "Tokenization (module: Introduction to natural language processing concepts)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/introduction-language/2-how-it-works"
+ },
+ "ms-learn/wwl-data-ai__introduction-language__3-statistical-techniques.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/wwl-data-ai/introduction-language/includes/3-statistical-techniques.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "Statistical text analysis. (module: Introduction to natural language processing concepts)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/introduction-language/3-statistical-techniques"
+ },
+ "ms-learn/wwl-data-ai__microsoft-ai-in-foundry__04-mai-image.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/wwl-data-ai/microsoft-ai-in-foundry/includes/04-mai-image.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "MAI-Image (module: Get started with Microsoft AI models in Foundry)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/microsoft-ai-in-foundry/04-mai-image"
+ },
+ "ms-learn/wwl-data-ai__microsoft-ai-in-foundry__05-mai-transcribe.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/wwl-data-ai/microsoft-ai-in-foundry/includes/05-mai-transcribe.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "MAI-Transcribe (module: Get started with Microsoft AI models in Foundry)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/microsoft-ai-in-foundry/05-mai-transcribe"
+ },
+ "ms-learn/wwl-data-ai__microsoft-ai-in-foundry__06-mai-voice.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/wwl-data-ai/microsoft-ai-in-foundry/includes/06-mai-voice.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "MAI-Voice (module: Get started with Microsoft AI models in Foundry)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/microsoft-ai-in-foundry/06-mai-voice"
+ },
+ "ms-learn/wwl-data-ai__model-catalog-evaluate__2-explore-model-catalog.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/wwl-data-ai/model-catalog-evaluate/includes/2-explore-model-catalog.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "Explore the model catalog (module: Select, deploy, and evaluate Microsoft Foundry models)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/model-catalog-evaluate/2-explore-model-catalog"
+ },
+ "ms-learn/wwl-data-ai__model-catalog-evaluate__3-select-models-benchmarks.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/wwl-data-ai/model-catalog-evaluate/includes/3-select-models-benchmarks.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "Select models using benchmarks (module: Select, deploy, and evaluate Microsoft Foundry models)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/model-catalog-evaluate/3-select-models-benchmarks"
+ },
+ "ms-learn/wwl-data-ai__model-catalog-evaluate__4-deploy-models.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/wwl-data-ai/model-catalog-evaluate/includes/4-deploy-models.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "Deploy models to endpoints (module: Select, deploy, and evaluate Microsoft Foundry models)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/model-catalog-evaluate/4-deploy-models"
+ },
+ "ms-learn/wwl-data-ai__prepare-azure-ai-development__2-what-is-ai.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/wwl-data-ai/prepare-azure-ai-development/includes/2-what-is-ai.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "What is AI? (module: Plan and prepare to develop AI solutions on Azure)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/prepare-azure-ai-development/2-what-is-ai"
+ },
+ "ms-learn/wwl-data-ai__prepare-azure-ai-development__6-responsible-ai.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/wwl-data-ai/prepare-azure-ai-development/includes/6-responsible-ai.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "Responsible AI (module: Plan and prepare to develop AI solutions on Azure)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/prepare-azure-ai-development/6-responsible-ai"
+ },
+ "ms-learn/wwl-data-ai__rag-fundamentals__2-understand-rag.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/wwl-data-ai/rag-fundamentals/includes/2-understand-rag.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "Understand retrieval-augmented generation (module: Introduction to retrieval-augmented generation concepts)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/rag-fundamentals/2-understand-rag"
+ },
+ "ms-learn/wwl-data-ai__responsible-ai-studio__3-identify-harms.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/wwl-data-ai/responsible-ai-studio/includes/3-identify-harms.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "Map potential harms (module: Implement a responsible generative AI solution in Microsoft Foundry)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/responsible-ai-studio/3-identify-harms"
+ },
+ "ms-learn/wwl-data-ai__responsible-ai-studio__5-mitigate-harms.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/wwl-data-ai/responsible-ai-studio/includes/5-mitigate-harms.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "Mitigate potential harms (module: Implement a responsible generative AI solution in Microsoft Foundry)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/responsible-ai-studio/5-mitigate-harms"
+ },
+ "ms-learn/wwl-data-ai__responsible-ai-studio__6-operate-responsibly.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/wwl-data-ai/responsible-ai-studio/includes/6-operate-responsibly.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "Manage a responsible generative AI solution (module: Implement a responsible generative AI solution in Microsoft Foundry)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/responsible-ai-studio/6-operate-responsibly"
+ },
+ "ms-learn/wwl-data-ai__responsible-content-safety__3-how-content-safety-works.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/wwl-data-ai/responsible-content-safety/includes/3-how-content-safety-works.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "How does Microsoft Foundry Content Safety work? (module: Use AI responsibly with Microsoft Foundry Content Safety)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/responsible-content-safety/3-how-content-safety-works"
+ },
+ "ms-learn/wwl-data-ai__translate-text-speech__4-speech-translation.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/wwl-data-ai/translate-text-speech/includes/4-speech-translation.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "Translate speech (module: Translate text and speech with Microsoft Foundry Tools)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/translate-text-speech/4-speech-translation"
+ }
+}

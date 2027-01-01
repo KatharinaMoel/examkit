@@ -97,6 +97,15 @@ The workflow uses checkout@v7, setup-python@v7, upload-pages-artifact@v5, deploy
 the GitHub release pages on 2026-10-07; keep the last two on matching majors). Enable Pages once with
 source "GitHub Actions". Whether `ubuntu-latest` has Chrome shows in the first run's `-rs` output.
 
+Public trainers (2027-01-01): ten trainers in `trainers/` (GitHub Foundations, Actions, Copilot; KCNA, KCSA; AZ-900, AI-901; FAA Part 107; `aevo-recht` = legal
+part of the Ausbildereignungsprüfung; `einbuergerung`), every card with a verbatim quote, link and licence, all official topics covered. Each card was read
+by someone who did not write it; the result of the independent sample is in `trainers/<id>/review.json` and on the overview page. The cards of `einbuergerung`
+were written without the official question catalogue (Anlage 1 EinbTestV); never add it as a source.
+After changing its cards, have someone who writes no cards compare them with the catalogue by meaning and drop matches (the first comparison found 41 of 401 that asked the same as a catalogue question). Trap in German law texts: the printed section stays unchanged after the
+Constitutional Court strikes it down; the ruling is only in the official footnote. `engine/snapshot.py` `gii_rulings` keeps it as "Amtliche Fußnote: …", so read it
+before quoting. gesetze-im-internet.de often resets the connection: retry slowly, or reuse one connection for many files. Known thin spots: KCSA 6.1/6.2 (no CIS, NIST, STRIDE text
+in the sources), KCNA 4.3, Copilot Spark; plans, prices, model and version names age, so re-snapshot before a release.
+
 Decisions worth knowing: coverage counts explicit markers only (card `covers`, note frontmatter
 `covers`), never text search; the storage protocol (storage key, localStorage suffixes, DB documents
 `fortschritt/*`, collection `feedback`, grading tokens `richtig|teilweise|falsch`) is frozen because

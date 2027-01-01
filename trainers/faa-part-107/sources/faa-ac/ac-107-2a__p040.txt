@@ -1,0 +1,13 @@
+2/1/21
+AC 107-2A Figure 6-1. Recurrent Training Cycle Examples
+Individual passes an initial aeronautical knowledge test on September 13, 2020.
+Then
+Recurrent training must be completed no later than September 30, 2022, which does not exceed 24 calendar-months.
+Then
+Individual may not exercise the privileges of the Remote Pilot Certificate between October 1, 2020, and October 5, 2020, when the training is completed. The next recurrent knowledge training must be completed no later than October 31, 2022, which does not exceed 24 calendar-months.
+Then
+The next recurrent training must be completed no later than July 31, 2022, which does not exceed 24 calendar-months.
+Individual does not pass recurrent training until October 5, 2020.
+Individual elects to take recurrent training on or prior to September 30, 2020. The recurrent training is completed on July 15, 2020.
+6.8 Aeronautical Knowledge Training. This paragraph is applicable to individuals who hold a part 61 airman certificate, other than a student pilot certificate, and meet the flight review requirements specified in § 61.56. 6.8.1 Training. As described in paragraph 6.7, an individual who holds a part 61 airman certificate, other than a student pilot certificate, and meets the flight review requirements specified in § 61.56 may complete training instead of the initial knowledge test. The training can be taken online at https://www.faasafety.gov. The FAA offers options for training completion in addition to those available on https://www.faasafety.gov. Other options include completion of special pilot proficiency programs, such as an FAA-provided WINGS course specific to small UAS operations. These programs will offer tools and resources to strengthen decision-making skills and enable the remote pilot to continue to ensure he or she operates safely within the bounds of part 107.
+6-6

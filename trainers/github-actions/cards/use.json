@@ -1,0 +1,1078 @@
+[
+ {
+  "id": "gha-read-config-sections",
+  "deck": "use",
+  "q": "You get an unfamiliar workflow file. Which sections tell you when it runs, what it does and where it runs?",
+  "a": "When: the on section. What: jobs and steps. Where: runs-on.",
+  "key": [
+   "on: when",
+   "jobs and steps: what",
+   "runs-on: where"
+  ],
+  "quote": "The workflow configuration file specifies the following information about the workflow: - When it runs (in the on section). - What it does (in jobs and steps). - Where it runs (the runs-on section).",
+  "src": "source:ms-learn/github__github-actions-ci__github-actions-manage-and-debug-workflows.txt",
+  "p": 1,
+  "covers": [
+   "2.1"
+  ]
+ },
+ {
+  "id": "gha-find-trigger-of-run",
+  "deck": "use",
+  "q": "A run is in front of you and you want to know which event started it. Where do you see it on the page, and which context value holds it?",
+  "a": "The event type appears at the top of the workflow run summary. In the run itself, github.event_name tells you the event.",
+  "key": [
+   "top of the run summary",
+   "github.event_name"
+  ],
+  "quote": "An event type, such as push, pull_request, or workflow_dispatch, appears at the top of the workflow run summary. […] GitHub exposes context data during a workflow run. The github.event_name variable tells you which event triggered the workflow.",
+  "src": "source:ms-learn/github__github-actions-ci__github-actions-manage-and-debug-workflows.txt",
+  "p": 1,
+  "covers": [
+   "2.1"
+  ]
+ },
+ {
+  "id": "gha-opened-and-labeled-runs",
+  "deck": "use",
+  "q": "A workflow listens for issues that are opened or labeled. Someone opens an issue that already has two labels. How many runs start?",
+  "a": "Three: one for the opened event and two for the two labeled events.",
+  "key": [
+   "three runs",
+   "one opened",
+   "two labeled"
+  ],
+  "quote": "For example, the following workflow triggers when an issue is opened or labeled. If an issue with two labels is opened, three workflow runs will start: one for the issue opened event and two for the two issue labeled events.",
+  "src": "source:github-docs/actions__reference__workflows-and-actions__workflow-syntax.txt",
+  "p": 2,
+  "covers": [
+   "2.1"
+  ]
+ },
+ {
+  "id": "gha-workflow-version-used",
+  "deck": "use",
+  "q": "Main and your branch contain different versions of the same workflow file. Which version does a run use?",
+  "a": "The version that is present in the commit SHA or Git ref associated with the event.",
+  "key": [
+   "version at the event's SHA or ref"
+  ],
+  "quote": "Each workflow run will use the version of the workflow that is present in the associated commit SHA or Git ref of the event.",
+  "src": "source:github-docs/actions__concepts__workflows-and-actions__workflows.txt",
+  "p": 2,
+  "covers": [
+   "2.1"
+  ]
+ },
+ {
+  "id": "gha-skip-ci-scope",
+  "deck": "use",
+  "q": "The commit message contains [skip ci], but one workflow still runs. Which trigger might explain this?",
+  "a": "pull_request_target, for example. Skip instructions only apply to the push and pull_request events.",
+  "key": [
+   "only push and pull_request",
+   "pull_request_target still runs"
+  ],
+  "quote": "Skip instructions only apply to the push and pull_request events. For example, adding [skip ci] to a commit message won't stop a workflow that's triggered on: pull_request_target from running.",
+  "src": "source:github-docs/actions__how-tos__manage-workflow-runs__skip-workflow-runs.txt",
+  "p": 1,
+  "covers": [
+   "2.1"
+  ]
+ },
+ {
+  "id": "gha-filtered-workflow-pending",
+  "deck": "use",
+  "q": "A pull request waits forever for a required check, and the workflow never started. Name the three kinds of skipping that leave a check in \"Pending\".",
+  "a": "Path filtering, branch filtering or a commit message. A pull request that requires such a check is blocked from merging.",
+  "key": [
+   "path filter",
+   "branch filter",
+   "commit message",
+   "merge blocked"
+  ],
+  "quote": "If a workflow is skipped due to path filtering, branch filtering or a commit message (see below), then checks associated with that workflow will remain in a \"Pending\" state. A pull request that requires those checks to be successful will be blocked from merging.",
+  "src": "source:github-docs/actions__how-tos__manage-workflow-runs__skip-workflow-runs.txt",
+  "p": 2,
+  "covers": [
+   "2.1"
+  ]
+ },
+ {
+  "id": "gha-locate-failed-step",
+  "deck": "use",
+  "q": "A run has failed. How do you proceed in the run summary to find the cause?",
+  "a": "Expand each job and step until you find the one that indicates failure. Select it to view its logs and look for error messages, stack traces and exit codes.",
+  "key": [
+   "expand jobs and steps",
+   "open logs",
+   "error messages, stack traces, exit codes"
+  ],
+  "quote": "In the run summary, expand each job and step until you find the one that indicates failure. 1. Select the job or step to view its logs. 1. Look for: - Error messages - Stack traces - Exit codes",
+  "src": "source:ms-learn/github__github-actions-ci__github-actions-manage-and-debug-workflows.txt",
+  "p": 1,
+  "covers": [
+   "2.2"
+  ]
+ },
+ {
+  "id": "gha-permission-denied-cause",
+  "deck": "use",
+  "q": "A step stops with \"Permission denied\". Which two likely causes does the Microsoft training name?",
+  "a": "Incorrect file permissions or missing secrets.",
+  "key": [
+   "file permissions",
+   "missing secrets"
+  ],
+  "quote": "| Symptom | Likely cause | […] | Permission denied appears. | Incorrect file permissions or missing secrets |",
+  "src": "source:ms-learn/github__github-actions-ci__github-actions-manage-and-debug-workflows.txt",
+  "p": 2,
+  "covers": [
+   "2.2"
+  ]
+ },
+ {
+  "id": "gha-runner-diagnostic-logging",
+  "deck": "use",
+  "q": "You suspect the runner itself, not your script. Which setting gives you extra log files about it, and where do you find them?",
+  "a": "ACTIONS_RUNNER_DEBUG set to true. The files are in the runner-diagnostic-logs folder of the run's log archive.",
+  "key": [
+   "ACTIONS_RUNNER_DEBUG",
+   "log archive",
+   "runner-diagnostic-logs"
+  ],
+  "quote": "To enable runner diagnostic logging, set the following secret or variable in the repository that contains the workflow: ACTIONS_RUNNER_DEBUG to true. […] To download runner diagnostic logs, download the log archive of the workflow run. The runner diagnostic logs are contained in the runner-diagnostic-logs folder.",
+  "src": "source:github-docs/actions__how-tos__monitor-workflows__enable-debug-logging.txt",
+  "p": 2,
+  "covers": [
+   "2.2"
+  ]
+ },
+ {
+  "id": "gha-job-condition-expanded",
+  "deck": "use",
+  "q": "A job was skipped although you expected it to run. Which line in the condition log makes the reason clear, and what does it show?",
+  "a": "The Expanded line. It shows the actual runtime values that were put into the if condition, so it is clear why it was true or false.",
+  "key": [
+   "Expanded line",
+   "actual runtime values"
+  ],
+  "quote": "If a job was skipped unexpectedly, or ran when you expected it to be skipped, you can view the expression evaluation to understand why: […] The Expanded line shows the actual runtime values that were substituted into your if condition, making it clear why the expression evaluated to true or false.",
+  "src": "source:github-docs/actions__how-tos__troubleshoot-workflows.txt",
+  "p": 1,
+  "covers": [
+   "2.2"
+  ]
+ },
+ {
+  "id": "gha-invalid-workflow-file",
+  "deck": "use",
+  "q": "Every new commit suddenly produces a failed run, no matter what changed. What could be wrong in .github/workflows?",
+  "a": "The folder contains an invalid workflow file. GitHub Actions then generates a failed run for every new commit.",
+  "key": [
+   "invalid workflow file"
+  ],
+  "quote": "Ensure that you only commit valid workflow files to your repository. If .github/workflows contains an invalid workflow file, GitHub Actions generates a failed workflow run for every new commit.",
+  "src": "source:github-docs/actions__how-tos__monitor-workflows__use-workflow-run-logs.txt",
+  "p": 2,
+  "covers": [
+   "2.2"
+  ]
+ },
+ {
+  "id": "gha-no-run-merge-conflict",
+  "deck": "use",
+  "q": "A pull request gets new commits, but its pull_request workflow does not run at all. Which state of the pull request can cause this?",
+  "a": "A merge conflict. Workflows will not run on pull_request activity then.",
+  "key": [
+   "merge conflict"
+  ],
+  "quote": "Workflows will not run on pull_request activity if the pull request has a merge conflict.",
+  "src": "source:github-docs/actions__how-tos__troubleshoot-workflows.txt",
+  "p": 1,
+  "covers": [
+   "2.2"
+  ]
+ },
+ {
+  "id": "gha-cancel-has-no-effect",
+  "deck": "use",
+  "q": "You cancel a run, but one job keeps going. Which condition is a common cause, and what can you use instead?",
+  "a": "always(), because it returns true even on cancellation. Use ${{ !cancelled() }} instead.",
+  "key": [
+   "always() true on cancellation",
+   "!cancelled()"
+  ],
+  "quote": "If standard cancellation through the UI or API does not process as expected, there may be a conditional statement configured for your running workflow job(s) that causes it to not cancel. […] A common cause can be using the always() status check function which returns true, even on cancellation. An alternative is to use the inverse of the cancelled() function, ${{ !cancelled() }}.",
+  "src": "source:github-docs/actions__how-tos__troubleshoot-workflows.txt",
+  "p": 2,
+  "covers": [
+   "2.2"
+  ]
+ },
+ {
+  "id": "gha-set-up-job-step",
+  "deck": "use",
+  "q": "In a job log you find the steps \"Set up job\" and \"Complete job\", which are not in your workflow file. Where do they come from?",
+  "a": "GitHub adds these two steps to each job, to set up and complete the job's execution.",
+  "key": [
+   "added by GitHub to each job",
+   "set up and complete the job"
+  ],
+  "quote": "In addition to the steps configured in the workflow file, GitHub adds two additional steps to each job to set up and complete the job's execution. These steps are logged in the workflow run with the names \"Set up job\" and \"Complete job\".",
+  "src": "source:github-docs/actions__how-tos__monitor-workflows__use-workflow-run-logs.txt",
+  "p": 3,
+  "covers": [
+   "2.2"
+  ]
+ },
+ {
+  "id": "gha-step-condition-logs",
+  "deck": "use",
+  "q": "You find the expression log for a job's if, but nothing for the if of a step. What do you do?",
+  "a": "Enable debug logging. Expression logs are only available for job-level conditions; with debug logging, step-level evaluation appears in the job logs.",
+  "key": [
+   "job-level only",
+   "debug logging for steps"
+  ],
+  "quote": "Expression logs are only available for job-level if conditions. For step-level conditions, you can enable debug logging to see expression evaluation in the job logs.",
+  "src": "source:github-docs/actions__how-tos__monitor-workflows__view-job-condition-logs.txt",
+  "p": 2,
+  "covers": [
+   "2.2"
+  ]
+ },
+ {
+  "id": "gha-debug-secret-over-variable",
+  "deck": "use",
+  "q": "ACTIONS_STEP_DEBUG exists as a variable with true and as a secret with false. Which value counts?",
+  "a": "The value of the secret. It takes precedence over the variable.",
+  "key": [
+   "secret before variable"
+  ],
+  "quote": "To enable step debug logging, set the following secret or variable in the repository that contains the workflow: ACTIONS_STEP_DEBUG to true. If both the secret and variable are set, the value of the secret takes precedence over the variable.",
+  "src": "source:github-docs/actions__how-tos__monitor-workflows__enable-debug-logging.txt",
+  "p": 3,
+  "covers": [
+   "2.2"
+  ]
+ },
+ {
+  "id": "gha-debug-for-rerun",
+  "deck": "use",
+  "q": "You cannot create secrets in a repository, but you may run its workflow. How can you still get debug logs for a failed run?",
+  "a": "Enable runner diagnostic logging and step debug logging when re-running it. Anyone who has access to run a workflow can do this.",
+  "key": [
+   "enable on re-run",
+   "run access is enough"
+  ],
+  "quote": "Additionally, anyone who has access to run a workflow can enable runner diagnostic logging and step debug logging for a workflow re-run.",
+  "src": "source:github-docs/actions__how-tos__monitor-workflows__enable-debug-logging.txt",
+  "p": 1,
+  "covers": [
+   "2.2"
+  ]
+ },
+ {
+  "id": "gha-alias-expanded-env",
+  "deck": "use",
+  "q": "Job1 has \"env: &env_vars\" with NODE_ENV: production. Job2 has only \"env: *env_vars\". What is NODE_ENV in job2?",
+  "a": "production. The alias is equivalent to writing the same variables again under env in job2.",
+  "key": [
+   "production",
+   "same as written out"
+  ],
+  "quote": "env: *env_vars # Reuse the environment variables […] This is equivalent to writing the following YAML without anchors and aliases: […] job2: env: NODE_ENV: production DATABASE_URL: ${{ secrets.DATABASE_URL }}",
+  "src": "source:github-docs/actions__reference__workflows-and-actions__reusing-workflow-configurations.txt",
+  "p": 1,
+  "covers": [
+   "2.3"
+  ]
+ },
+ {
+  "id": "gha-alias-trace-to-anchor",
+  "deck": "use",
+  "q": "You read \"alt-test: *base_job\" in a workflow. How do you find out what this job does?",
+  "a": "Look for the place marked &base_job. The alias repeats the content that this anchor identifies, here the entire job configuration.",
+  "key": [
+   "find &base_job",
+   "alias repeats its content",
+   "entire job"
+  ],
+  "quote": "An anchor (marked with &) identifies a piece of content that you want to reuse, while an alias (marked with *) repeats that content in another location. […] alt-test: *base_job # Reuse the entire job configuration",
+  "src": "source:github-docs/actions__reference__workflows-and-actions__reusing-workflow-configurations.txt",
+  "p": 1,
+  "covers": [
+   "2.3"
+  ]
+ },
+ {
+  "id": "gha-alias-job-timeout",
+  "deck": "use",
+  "q": "The job \"test: &base_job\" has runs-on ubuntu-latest and timeout-minutes 30. Which timeout applies to \"alt-test: *base_job\"?",
+  "a": "30 minutes. The alias reuses the entire job configuration, including the timeout.",
+  "key": [
+   "30 minutes",
+   "entire configuration reused"
+  ],
+  "quote": "You can also use anchors for more complex configurations, such as reusing an entire job configuration: […] test: &base_job # Define the anchor on first use runs-on: ubuntu-latest timeout-minutes: 30 […] alt-test: *base_job # Reuse the entire job configuration",
+  "src": "source:github-docs/actions__reference__workflows-and-actions__reusing-workflow-configurations.txt",
+  "p": 2,
+  "covers": [
+   "2.3"
+  ]
+ },
+ {
+  "id": "gha-anchor-own-job-unchanged",
+  "deck": "use",
+  "q": "Job1 defines its variables with \"env: &env_vars\". Does the anchor change which variables job1 itself gets?",
+  "a": "No. It is equivalent to an ordinary env block: job1 gets NODE_ENV and DATABASE_URL as listed.",
+  "key": [
+   "no change",
+   "same as a plain env block"
+  ],
+  "quote": "Here's an example that uses YAML anchors and aliases with environment variables: […] env: &env_vars # Define the anchor on first use […] This is equivalent to writing the following YAML without anchors and aliases: jobs: job1: env: NODE_ENV: production DATABASE_URL: ${{ secrets.DATABASE_URL }}",
+  "src": "source:github-docs/actions__reference__workflows-and-actions__reusing-workflow-configurations.txt",
+  "p": 2,
+  "covers": [
+   "2.3"
+  ]
+ },
+ {
+  "id": "gha-rerun-window-and-limit",
+  "deck": "use",
+  "q": "For how long after the initial run can you re-run a workflow run, and how often?",
+  "a": "Up to 30 days after the initial run, and at most 50 times. Re-runs of only some jobs count too.",
+  "key": [
+   "30 days",
+   "50 times",
+   "partial re-runs count"
+  ],
+  "quote": "You can re-run a workflow run, all failed jobs in a workflow run, or specific jobs in a workflow run up to 30 days after its initial run. […] A workflow run can be re-run a maximum of 50 times. This limit includes both full re-runs and re-runs of a subset of jobs.",
+  "src": "source:github-docs/actions__how-tos__manage-workflow-runs__re-run-workflows-and-jobs.txt",
+  "p": 1,
+  "covers": [
+   "2.4"
+  ]
+ },
+ {
+  "id": "gha-rerun-same-commit",
+  "deck": "use",
+  "q": "You push a fix and then re-run the old failed run. Does the re-run contain the fix?",
+  "a": "No. A re-run uses the same commit SHA and Git ref as the original event.",
+  "key": [
+   "same SHA",
+   "same ref"
+  ],
+  "quote": "Re-runs use the privileges of the actor who initially triggered the workflow, not the privileges of the actor who initiated the re-run. The workflow will also use the same GITHUB_SHA (commit SHA) and GITHUB_REF (git ref) of the original event that triggered the workflow run.",
+  "src": "source:github-docs/actions__how-tos__manage-workflow-runs__re-run-workflows-and-jobs.txt",
+  "p": 1,
+  "covers": [
+   "2.4"
+  ]
+ },
+ {
+  "id": "gha-rerun-privileges",
+  "deck": "use",
+  "q": "An administrator re-runs a workflow that a contributor started. Whose privileges apply?",
+  "a": "Those of the contributor, the actor who initially triggered the workflow.",
+  "key": [
+   "initial actor's privileges"
+  ],
+  "quote": "Re-runs use the privileges of the actor who initially triggered the workflow, not the privileges of the actor who initiated the re-run.",
+  "src": "source:github-docs/actions__how-tos__manage-workflow-runs__re-run-workflows-and-jobs.txt",
+  "p": 2,
+  "covers": [
+   "2.4"
+  ]
+ },
+ {
+  "id": "gha-rerun-dependent-jobs",
+  "deck": "use",
+  "q": "You re-run only the failed job \"test\". Which other jobs run again, and what happens to the outputs of the rest?",
+  "a": "The jobs that depend on it run again. Jobs that aren't included keep their outputs from the previous attempt.",
+  "key": [
+   "dependents re-run",
+   "others keep outputs"
+  ],
+  "quote": "When you re-run failed jobs or a specific job, GitHub also re-runs the jobs that depend on them. Jobs that aren't included keep their outputs from the previous attempt, which the newly run jobs can use.",
+  "src": "source:github-docs/actions__how-tos__manage-workflow-runs__re-run-workflows-and-jobs.txt",
+  "p": 1,
+  "covers": [
+   "2.4"
+  ]
+ },
+ {
+  "id": "gha-rerun-cli-flags",
+  "deck": "use",
+  "q": "Which flags of the GitHub CLI subcommand \"run rerun\" limit it to the failed jobs or to one specific job?",
+  "a": "--failed for the failed jobs, --job with the job's ID for a specific job.",
+  "key": [
+   "--failed",
+   "--job JOB_ID"
+  ],
+  "quote": "To re-run failed jobs in a workflow run, use the run rerun subcommand with the --failed flag. […] To re-run a specific job in a workflow run, use the run rerun subcommand with the --job flag. Replace JOB_ID with the ID of the job that you want to re-run.",
+  "src": "source:github-docs/actions__how-tos__manage-workflow-runs__re-run-workflows-and-jobs.txt",
+  "p": 2,
+  "covers": [
+   "2.4"
+  ]
+ },
+ {
+  "id": "gha-rerun-reusable-version",
+  "deck": "use",
+  "q": "A workflow calls a reusable workflow by branch name. Which version is used when you re-run all jobs, and which when you re-run only the failed ones?",
+  "a": "All jobs: the version from the specified reference. Failed jobs only: the version from the same commit SHA as the first attempt.",
+  "key": [
+   "all: specified reference",
+   "failed: SHA of first attempt"
+  ],
+  "quote": "When you re-run a workflow that uses a reusable workflow and the reference is not a SHA, there are some behaviors to be aware of: […] Re-running all jobs in a workflow will use the reusable workflow from the specified reference. […] Re-running failed jobs or a specific job in a workflow will use the reusable workflow from the same commit SHA of the first attempt.",
+  "src": "source:github-docs/actions__reference__workflows-and-actions__reusing-workflow-configurations.txt",
+  "p": 3,
+  "covers": [
+   "2.4"
+  ]
+ },
+ {
+  "id": "gha-matrix-experimental-failure",
+  "deck": "use",
+  "q": "Four matrix jobs combine fail-fast with continue-on-error, which is true for only one of them. How does the effect on the other jobs depend on which job fails?",
+  "a": "If a job with continue-on-error: false fails, all jobs in progress or queued are cancelled. If the job with continue-on-error: true fails, the others are not affected.",
+  "key": [
+   "false: others cancelled",
+   "true: others not affected"
+  ],
+  "quote": "You can use jobs.<job_id>.strategy.fail-fast and jobs.<job_id>.continue-on-error together. For example, the following workflow will start four jobs. […] If any of the jobs with continue-on-error: false fail, all jobs that are in progress or queued will be cancelled. If the job with continue-on-error: true fails, the other jobs will not be affected.",
+  "src": "source:github-docs/actions__reference__workflows-and-actions__workflow-syntax.txt",
+  "p": 2,
+  "covers": [
+   "2.4"
+  ]
+ },
+ {
+  "id": "gha-logs-via-ui",
+  "deck": "use",
+  "q": "You are on a repository's main page. Through which stations do you reach the log of a certain job?",
+  "a": "Actions tab, then the workflow in the left sidebar, then the run, then the job under Jobs or in the visualization graph.",
+  "key": [
+   "Actions",
+   "workflow",
+   "run",
+   "job"
+  ],
+  "quote": "Under your repository name, click play Actions. 1. In the left sidebar, click the workflow you want to see. 1. From the list of workflow runs, click the name of the run to see the workflow run summary. 1. Under Jobs or in the visualization graph, click the job you want to see.",
+  "src": "source:github-docs/actions__how-tos__monitor-workflows__use-workflow-run-logs.txt",
+  "p": 1,
+  "covers": [
+   "2.5"
+  ]
+ },
+ {
+  "id": "gha-logs-search-expanded",
+  "deck": "use",
+  "q": "You search a job log for an error text that is definitely there, and get no hit. What might be the reason?",
+  "a": "Only expanded steps are included in the search results. Expand the step first.",
+  "key": [
+   "only expanded steps"
+  ],
+  "quote": "You can search the build logs for a particular step. When you search logs, only expanded steps are included in the results.",
+  "src": "source:github-docs/actions__how-tos__monitor-workflows__use-workflow-run-logs.txt",
+  "p": 2,
+  "covers": [
+   "2.5"
+  ]
+ },
+ {
+  "id": "gha-logs-via-rest",
+  "deck": "use",
+  "q": "A script should fetch the log of a workflow run through the REST API. Which request does it send, and what is needed for a private repository?",
+  "a": "A GET request to /repos/{owner}/{repo}/actions/runs/{run_id}/logs. For a private repository it needs an access token with the repo scope.",
+  "key": [
+   "GET .../runs/{run_id}/logs",
+   "token with repo scope"
+  ],
+  "quote": "To view a workflow run's log by using the API, send a GET request to the logs endpoint. Keep in mind that anyone with read access to the repository can use this endpoint. If the repository is private, you must use an access token with the repo scope. For example, a GET request to view a specific workflow run log follows this path: GET /repos/{owner}/{repo}/actions/runs/{run_id}/logs",
+  "src": "source:ms-learn/github__github-actions-ci__cache-share-debug-workflows.txt",
+  "p": 1,
+  "covers": [
+   "2.5"
+  ]
+ },
+ {
+  "id": "gha-logs-failed-cli",
+  "deck": "use",
+  "q": "With the GitHub CLI you only want to see the log of the failed steps. Which flag do you use instead of --log?",
+  "a": "--log-failed.",
+  "key": [
+   "--log-failed"
+  ],
+  "quote": "To filter the logs for any failed steps, use --log-failed instead of --log.",
+  "src": "source:github-docs/actions__how-tos__monitor-workflows__use-workflow-run-logs.txt",
+  "p": 2,
+  "covers": [
+   "2.5"
+  ]
+ },
+ {
+  "id": "gha-logs-partial-rerun-archive",
+  "deck": "use",
+  "q": "You download the log archive after re-running only two jobs. Why are other jobs missing, and how do you get their logs?",
+  "a": "The archive only includes the jobs that were re-run. Download the archives of the previous run attempts that ran the other jobs.",
+  "key": [
+   "only re-run jobs",
+   "earlier attempts' archives"
+  ],
+  "quote": "When you download the log archive for a workflow that was partially re-run, the archive only includes the jobs that were re-run. To get a complete set of logs for jobs that were run from a workflow, you must download the log archives for the previous run attempts that ran the other jobs.",
+  "src": "source:github-docs/actions__how-tos__monitor-workflows__use-workflow-run-logs.txt",
+  "p": 3,
+  "covers": [
+   "2.5"
+  ]
+ },
+ {
+  "id": "gha-runs-status-filter",
+  "deck": "use",
+  "q": "A workflow has many runs. How do you display only the failed ones in the GitHub interface?",
+  "a": "Select the workflow, then set the Status filter to Failure.",
+  "key": [
+   "Status filter",
+   "Failure"
+  ],
+  "quote": "If you have several runs inside a workflow, you can select the Status filter after you select your workflow and set it to Failure to display only the failed runs in that workflow.",
+  "src": "source:ms-learn/github__github-actions-ci__cache-share-debug-workflows.txt",
+  "p": 2,
+  "covers": [
+   "2.5"
+  ]
+ },
+ {
+  "id": "gha-artifact-download-ui",
+  "deck": "use",
+  "q": "Where in the GitHub interface do you download an artifact, and which access do you need?",
+  "a": "In the \"Artifacts\" section of the workflow run summary. Read access to the repository is required.",
+  "key": [
+   "Artifacts section",
+   "run summary",
+   "read access"
+  ],
+  "quote": "Read access to the repository is required to perform these steps. […] From the list of workflow runs, click the name of the run to see the workflow run summary. 1. In the \"Artifacts\" section, click the artifact you want to download.",
+  "src": "source:github-docs/actions__how-tos__manage-workflow-runs__download-workflow-artifacts.txt",
+  "p": 1,
+  "covers": [
+   "2.6"
+  ]
+ },
+ {
+  "id": "gha-artifact-download-all",
+  "deck": "use",
+  "q": "The download-artifact step has no name. What does it download, and how are the files arranged?",
+  "a": "All artifacts of the workflow run. For each artifact a directory is created that carries its name.",
+  "key": [
+   "all artifacts",
+   "one directory each"
+  ],
+  "quote": "You can also download all artifacts in a workflow run by not specifying a name. […] If you download all workflow run's artifacts, a directory for each artifact is created using its name.",
+  "src": "source:github-docs/actions__tutorials__store-and-share-data.txt",
+  "p": 2,
+  "covers": [
+   "2.6"
+  ]
+ },
+ {
+  "id": "gha-artifact-from-other-run",
+  "deck": "use",
+  "q": "A workflow needs an artifact from a different workflow run. Which two pieces of information must you supply?",
+  "a": "A token and a run identifier.",
+  "key": [
+   "token",
+   "run identifier"
+  ],
+  "quote": "If you want to download artifacts from a different workflow or workflow run, you need to supply a token and run identifier.",
+  "src": "source:github-docs/actions__tutorials__store-and-share-data.txt",
+  "p": 2,
+  "covers": [
+   "2.6"
+  ]
+ },
+ {
+  "id": "gha-artifact-delete",
+  "deck": "use",
+  "q": "Your artifact storage is almost full. What can you do before the artifacts expire, which access do you need, and can it be undone?",
+  "a": "Delete artifacts to reclaim storage. This needs write access, and a deleted artifact cannot be restored.",
+  "key": [
+   "delete",
+   "write access",
+   "not restorable"
+  ],
+  "quote": "You can reclaim used GitHub Actions storage by deleting artifacts before they expire on GitHub. […] Once you delete an artifact, it cannot be restored. […] Write access to the repository is required to perform these steps.",
+  "src": "source:github-docs/actions__how-tos__manage-workflow-runs__remove-workflow-artifacts.txt",
+  "p": 1,
+  "covers": [
+   "2.6"
+  ]
+ },
+ {
+  "id": "gha-artifact-run-deleted",
+  "deck": "use",
+  "q": "You delete a workflow run. What happens to its artifacts?",
+  "a": "All artifacts associated with the run are deleted from storage too.",
+  "key": [
+   "artifacts deleted as well"
+  ],
+  "quote": "When a workflow run is deleted all artifacts associated with the run are also deleted from storage.",
+  "src": "source:github-docs/actions__concepts__workflows-and-actions__workflow-artifacts.txt",
+  "p": 2,
+  "covers": [
+   "2.6"
+  ]
+ },
+ {
+  "id": "gha-artifact-digest-mismatch",
+  "deck": "use",
+  "q": "How does download-artifact notice that an artifact is not identical to the upload, and what do you see then?",
+  "a": "It calculates the digest of the download and compares it with the output of the upload step. On a mismatch, the run shows a warning in the UI and in the job logs.",
+  "key": [
+   "digest compared",
+   "warning in UI and logs"
+  ],
+  "quote": "When the download-artifact action is then used to download that artifact, it automatically calculates the digest for that downloaded artifact and validates that it matches the output from the upload-artifact step. If the digest does not match, the run will display a warning in the UI and in the job logs.",
+  "src": "source:github-docs/actions__tutorials__store-and-share-data.txt",
+  "p": 3,
+  "covers": [
+   "2.6"
+  ]
+ },
+ {
+  "id": "gha-artifact-expiry-date",
+  "deck": "use",
+  "q": "Where do you find the exact date on which an artifact will be deleted?",
+  "a": "In the API: the expires_at value returned by the REST API.",
+  "key": [
+   "REST API",
+   "expires_at"
+  ],
+  "quote": "You can use the API to confirm the date that an artifact is scheduled to be deleted. For more information, see the expires_at value returned by the REST API.",
+  "src": "source:github-docs/actions__how-tos__manage-workflow-runs__remove-workflow-artifacts.txt",
+  "p": 3,
+  "covers": [
+   "2.6"
+  ]
+ },
+ {
+  "id": "gha-reusable-call-place",
+  "deck": "use",
+  "q": "At which level of a workflow do you call a reusable workflow, and how does this differ from using an action?",
+  "a": "Directly within a job with the uses keyword, not from within job steps, where actions are used.",
+  "key": [
+   "uses in the job",
+   "not in a step"
+  ],
+  "quote": "You call a reusable workflow by using the uses keyword. Unlike when you are using actions within a workflow, you call reusable workflows directly within a job, and not from within job steps.",
+  "src": "source:github-docs/actions__how-tos__reuse-automations__reuse-workflows.txt",
+  "p": 1,
+  "covers": [
+   "2.7"
+  ]
+ },
+ {
+  "id": "gha-reusable-requirements",
+  "deck": "use",
+  "q": "Which trigger makes a workflow reusable, and where must its file be stored?",
+  "a": "on must include workflow_call. The file lies in the .github/workflows directory; subdirectories are not supported.",
+  "key": [
+   "workflow_call",
+   ".github/workflows",
+   "no subdirectories"
+  ],
+  "quote": "As with other workflow files, you locate reusable workflows in the .github/workflows directory of a repository. Subdirectories of the workflows directory are not supported. For a workflow to be reusable, the values for on must include workflow_call:",
+  "src": "source:github-docs/actions__how-tos__reuse-automations__reuse-workflows.txt",
+  "p": 1,
+  "covers": [
+   "2.7"
+  ]
+ },
+ {
+  "id": "gha-reusable-ref-choice",
+  "deck": "use",
+  "q": "You call a reusable workflow in another repository. Which three kinds of ref can follow the @, and which is safest?",
+  "a": "A SHA, a release tag or a branch name. The commit SHA is the safest option for stability and security.",
+  "key": [
+   "SHA, tag, branch",
+   "SHA safest"
+  ],
+  "quote": "When you reference a reusable workflow with {owner}/{repo} and @{ref}, the {ref} can be a SHA, a release tag, or a branch name. If a release tag and a branch have the same name, the release tag takes precedence over the branch name. Using the commit SHA is the safest option for stability and security.",
+  "src": "source:github-docs/actions__how-tos__reuse-automations__reuse-workflows.txt",
+  "p": 1,
+  "covers": [
+   "2.7"
+  ]
+ },
+ {
+  "id": "gha-reusable-checkout-target",
+  "deck": "use",
+  "q": "A called workflow from another repository uses actions/checkout. Which repository's contents does it check out?",
+  "a": "Those of the repository that hosts the caller workflow. Actions in the called workflow run as if they were part of the caller.",
+  "key": [
+   "caller's repository"
+  ],
+  "quote": "If you reuse a workflow from a different repository, any actions in the called workflow run as if they were part of the caller workflow. For example, if the called workflow uses actions/checkout, the action checks out the contents of the repository that hosts the caller workflow, not the called workflow.",
+  "src": "source:github-docs/actions__concepts__workflows-and-actions__reusing-workflow-configurations.txt",
+  "p": 2,
+  "covers": [
+   "2.7"
+  ]
+ },
+ {
+  "id": "gha-reusable-token-downgrade",
+  "deck": "use",
+  "q": "The caller passes a GITHUB_TOKEN with read access. Can the called workflow raise it to write?",
+  "a": "No. The called workflow can only downgrade the permissions, not elevate them.",
+  "key": [
+   "downgrade only"
+  ],
+  "quote": "The GITHUB_TOKEN permissions passed from the caller workflow can be only downgraded (not elevated) by the called workflow.",
+  "src": "source:github-docs/actions__reference__workflows-and-actions__reusing-workflow-configurations.txt",
+  "p": 2,
+  "covers": [
+   "2.7"
+  ]
+ },
+ {
+  "id": "gha-private-share-organization",
+  "deck": "use",
+  "q": "Your organization wants to reuse a workflow from a private repository without making it public. Which Actions setting of that repository do you change?",
+  "a": "In the Access section, select \"Accessible from repositories in the 'ORGANIZATION-NAME' organization\".",
+  "key": [
+   "Access section",
+   "accessible from the organization"
+  ],
+  "quote": "To grant access to other private repositories in the organization, in the Access section at the bottom of the page, select Accessible from repositories in the 'ORGANIZATION-NAME' organization.",
+  "src": "source:github-docs/actions__how-tos__reuse-automations__share-with-your-organization.txt",
+  "p": 1,
+  "covers": [
+   "2.7"
+  ]
+ },
+ {
+  "id": "gha-template-visibility-rule",
+  "deck": "use",
+  "q": "Which general rule connects the visibility of the template repository with the repositories that may use its templates?",
+  "a": "The using repository must match the visibility of the template repository or be more restricted.",
+  "key": [
+   "same or more restricted visibility"
+  ],
+  "quote": "You can use templates in repositories that match or have more restricted visibility than the template repository.",
+  "src": "source:github-docs/actions__reference__workflows-and-actions__reusing-workflow-configurations.txt",
+  "p": 2,
+  "covers": [
+   "2.8"
+  ]
+ },
+ {
+  "id": "gha-template-read-access",
+  "deck": "use",
+  "q": "Colleagues cannot use the templates from your private .github repository, although their own repository is private too. Which access must you grant?",
+  "a": "Read access to the template repository for the users or teams who should use the templates.",
+  "key": [
+   "Read access",
+   "users or teams"
+  ],
+  "quote": "If you're using a private or internal .github repository, you need to grant Read access to users or teams who should be able to use the templates.",
+  "src": "source:github-docs/actions__reference__workflows-and-actions__reusing-workflow-configurations.txt",
+  "p": 1,
+  "covers": [
+   "2.8"
+  ]
+ },
+ {
+  "id": "gha-template-public-reach",
+  "deck": "use",
+  "q": "Your organization moves its templates from a private to a public .github repository. Which repositories can use them now?",
+  "a": "All repository types.",
+  "key": [
+   "all repository types"
+  ],
+  "quote": "Workflow templates in a public .github repository are available to all repository types.",
+  "src": "source:github-docs/actions__reference__workflows-and-actions__reusing-workflow-configurations.txt",
+  "p": 1,
+  "covers": [
+   "2.8"
+  ]
+ },
+ {
+  "id": "gha-template-find-in-ui",
+  "deck": "use",
+  "q": "You are in a repository of your organization. Where do you find the organization's own workflow templates?",
+  "a": "In the Actions tab under New workflow, in the section \"Workflows created by\" followed by the organization name.",
+  "key": [
+   "Actions tab",
+   "New workflow",
+   "Workflows created by ..."
+  ],
+  "quote": "You can find these workflows by navigating to the Actions tab of a repository within the organization, selecting New workflow, and then finding the organization's workflow template section titled \"Workflows created by organization name\".",
+  "src": "source:ms-learn/github__github-actions-automate-tasks__2c-configure-github-actions-workflow.txt",
+  "p": 1,
+  "covers": [
+   "2.8"
+  ]
+ },
+ {
+  "id": "gha-template-who-creates",
+  "deck": "use",
+  "q": "Which access do you need to create workflow templates for your organization?",
+  "a": "Write access to the organization's .github repository.",
+  "key": [
+   "write access",
+   ".github repository"
+  ],
+  "quote": "Both in Enterprise Cloud and Enterprise Server, users with write access to an organization's .github repository can create workflow templates that will be available for use to the other organization's members with the same write access.",
+  "src": "source:ms-learn/github__manage-github-actions-enterprise__manage-actions-workflows.txt",
+  "p": 2,
+  "covers": [
+   "2.8"
+  ]
+ },
+ {
+  "id": "gha-template-suggestions",
+  "deck": "use",
+  "q": "On what basis does GitHub recommend certain workflow templates when you set up workflows in a repository?",
+  "a": "It analyzes the code in the repository and recommends workflows based on its language and framework.",
+  "key": [
+   "analyzes code",
+   "language and framework"
+  ],
+  "quote": "When you set up workflows in your repository, GitHub analyzes the code in your repository and recommends workflows based on the language and framework in your repository.",
+  "src": "source:github-docs/actions__concepts__workflows-and-actions__reusing-workflow-configurations.txt",
+  "p": 1,
+  "covers": [
+   "2.9"
+  ]
+ },
+ {
+  "id": "gha-template-as-start",
+  "deck": "use",
+  "q": "Do you have to adapt one of GitHub's ready-to-use workflow templates before you can run it?",
+  "a": "No. You can use it as-is or as a starting place for your own custom workflow.",
+  "key": [
+   "as-is",
+   "or as a starting place"
+  ],
+  "quote": "GitHub provides ready-to-use workflow templates for the following high level categories: […] Use these workflows as a starting place to build your custom workflow or use them as-is.",
+  "src": "source:github-docs/actions__concepts__workflows-and-actions__reusing-workflow-configurations.txt",
+  "p": 2,
+  "covers": [
+   "2.9"
+  ]
+ },
+ {
+  "id": "gha-template-secret",
+  "deck": "use",
+  "q": "The template you chose contains ${{ secrets.npm_token }}. What do you have to do in your repository?",
+  "a": "Store the value described in the secret name as a secret in your repository.",
+  "key": [
+   "store the secret in the repository"
+  ],
+  "quote": "Some workflow templates use secrets. For example, ${{ secrets.npm_token }}. If the workflow template uses a secret, store the value described in the secret name as a secret in your repository.",
+  "src": "source:github-docs/actions__how-tos__write-workflows__use-workflow-templates.txt",
+  "p": 1,
+  "covers": [
+   "2.9"
+  ]
+ },
+ {
+  "id": "gha-template-default-branch-placeholder",
+  "deck": "use",
+  "q": "Repositories in your organization have different default branches. How can one template still trigger on the right branch?",
+  "a": "Use the $default-branch placeholder. When a workflow is created, it is replaced automatically with the name of the repository's default branch.",
+  "key": [
+   "$default-branch",
+   "replaced on creation"
+  ],
+  "quote": "If you need to refer to a repository's default branch, you can use the $default-branch placeholder in your workflow template. When a workflow is created the placeholder will be automatically replaced with the name of the repository's default branch.",
+  "src": "source:github-docs/actions__reference__workflows-and-actions__reusing-workflow-configurations.txt",
+  "p": 1,
+  "covers": [
+   "2.9"
+  ]
+ },
+ {
+  "id": "gha-template-file-patterns",
+  "deck": "use",
+  "q": "A template should only be offered to repositories with a fitting file in the root directory, for example package.json. Which metadata key does this?",
+  "a": "filePatterns. It holds a regular expression that a file in the root directory must match.",
+  "key": [
+   "filePatterns",
+   "regular expression",
+   "root directory"
+  ],
+  "quote": "filePatterns - Optional. Allows the workflow to be used if the user's repository has a file in its root directory that matches a defined regular expression.",
+  "src": "source:github-docs/actions__reference__workflows-and-actions__reusing-workflow-configurations.txt",
+  "p": 3,
+  "covers": [
+   "2.9"
+  ]
+ },
+ {
+  "id": "gha-template-adapt-trigger",
+  "deck": "use",
+  "q": "A template fits, but it should run at other moments. Which value do you change before you commit it?",
+  "a": "The value of on. Making additional changes to the template is optional.",
+  "key": [
+   "value of on"
+  ],
+  "quote": "Find the workflow template that you want to use, then click Configure. […] Optionally, make additional changes. For example, you might want to change the value of on when the workflow runs.",
+  "src": "source:github-docs/actions__how-tos__write-workflows__use-workflow-templates.txt",
+  "p": 2,
+  "covers": [
+   "2.9"
+  ]
+ },
+ {
+  "id": "gha-reusable-steps-after",
+  "deck": "use",
+  "q": "In the same job you want to run further steps after the shared part. Which form of reuse allows this?",
+  "a": "A composite action: you can have steps before and after it. You can't add steps to a job after calling a reusable workflow.",
+  "key": [
+   "composite: steps before and after",
+   "not with reusable"
+  ],
+  "quote": "Passing output to steps - A composite action is run as a step within a workflow job, and you can have multiple steps before or after the step that runs the composite action. […] You can't add steps to a job after calling a reusable workflow, but reusable workflows now support outputs that can be referenced in subsequent jobs in the caller workflow.",
+  "src": "source:github-docs/actions__concepts__workflows-and-actions__reusing-workflow-configurations.txt",
+  "p": 2,
+  "covers": [
+   "2.10"
+  ]
+ },
+ {
+  "id": "gha-template-or-reusable",
+  "deck": "use",
+  "q": "What does a workflow template do for its users, and how can it be combined with a reusable workflow?",
+  "a": "When they create a new workflow, some or all of the writing is done for them. A template can also reference reusable workflows, so people benefit from centrally managed code.",
+  "key": [
+   "template: help when creating",
+   "may reference reusable workflows"
+  ],
+  "quote": "When people create a new workflow, they can choose a workflow template and some or all of the work of writing the workflow will be done for them. Within a workflow template, you can also reference reusable workflows to make it easy for people to benefit from reusing centrally managed workflow code.",
+  "src": "source:github-docs/actions__concepts__workflows-and-actions__reusing-workflow-configurations.txt",
+  "p": 1,
+  "covers": [
+   "2.10"
+  ]
+ },
+ {
+  "id": "gha-marketplace-publishing",
+  "deck": "use",
+  "q": "Which of the two can be published to the Marketplace, a reusable workflow or a composite action?",
+  "a": "The composite action. Reusable workflows cannot be published there.",
+  "key": [
+   "composite: yes",
+   "reusable: no"
+  ],
+  "quote": "| Reusable workflows | Composite actions | […] | Cannot be published to the marketplace | Can be published to the marketplace |",
+  "src": "source:github-docs/actions__concepts__workflows-and-actions__reusing-workflow-configurations.txt",
+  "p": 3,
+  "covers": [
+   "2.10"
+  ]
+ },
+ {
+  "id": "gha-composite-or-reusable-storage",
+  "deck": "use",
+  "q": "How do the files of a reusable workflow and of a composite action differ in where they are stored?",
+  "a": "Reusable workflow: a single file in the .github/workflows directory. Composite action: a separate repository or a directory with an action.yml file and, optionally, other files.",
+  "key": [
+   "single file in .github/workflows",
+   "repository or directory with action.yml"
+  ],
+  "quote": "| Each reusable workflow is a single file in the .github/workflows directory of a repository | Each composite action is a separate repository, or a directory, containing an action.yml file and, optionally, other files |",
+  "src": "source:github-docs/actions__concepts__workflows-and-actions__reusing-workflow-configurations.txt",
+  "p": 2,
+  "covers": [
+   "2.10"
+  ]
+ },
+ {
+  "id": "gha-disable-keeps-file",
+  "deck": "use",
+  "q": "A workflow keeps sending wrong requests to an external service. Why is disabling better here than deleting the file?",
+  "a": "Disabling stops the workflow from being triggered without deleting the file from the repository. You can easily re-enable it later.",
+  "key": [
+   "no triggers",
+   "file stays",
+   "easy to re-enable"
+  ],
+  "quote": "Disabling a workflow allows you to stop a workflow from being triggered without having to delete the file from the repo. You can easily re-enable the workflow again on GitHub.",
+  "src": "source:github-docs/actions__how-tos__manage-workflow-runs__disable-and-enable-workflows.txt",
+  "p": 1,
+  "covers": [
+   "2.11"
+  ]
+ },
+ {
+  "id": "gha-disable-existing-runs",
+  "deck": "use",
+  "q": "You disable a workflow while one of its runs is in progress. Is the run cancelled, and can you re-run it afterwards?",
+  "a": "The existing run is not cancelled. You can't re-run it while the workflow is disabled; enable the workflow first.",
+  "key": [
+   "not cancelled",
+   "no re-run while disabled"
+  ],
+  "quote": "Disabling a workflow doesn't cancel its existing runs, but you can't re-run those runs or their jobs while the workflow is disabled. Enable the workflow first to re-run it.",
+  "src": "source:github-docs/actions__how-tos__manage-workflow-runs__disable-and-enable-workflows.txt",
+  "p": 1,
+  "covers": [
+   "2.11"
+  ]
+ },
+ {
+  "id": "gha-disable-ways",
+  "deck": "use",
+  "q": "In which three ways can you disable and re-enable a workflow?",
+  "a": "With the GitHub UI, the REST API or GitHub CLI.",
+  "key": [
+   "GitHub UI",
+   "REST API",
+   "GitHub CLI"
+  ],
+  "quote": "You can disable and re-enable a workflow using the GitHub UI, the REST API, or GitHub CLI.",
+  "src": "source:github-docs/actions__how-tos__manage-workflow-runs__disable-and-enable-workflows.txt",
+  "p": 2,
+  "covers": [
+   "2.11"
+  ]
+ },
+ {
+  "id": "gha-disabled-automatically",
+  "deck": "use",
+  "q": "Nobody disabled your scheduled workflow, yet it is off. Name two situations in which GitHub does this on its own.",
+  "a": "When a public repository is forked, scheduled workflows are disabled by default. In a public repository they are also disabled after 60 days without repository activity.",
+  "key": [
+   "fork of a public repository",
+   "60 days without activity"
+  ],
+  "quote": "When a public repository is forked, scheduled workflows are disabled by default. In a public repository, scheduled workflows are automatically disabled when no repository activity has occurred in 60 days.",
+  "src": "source:github-docs/actions__how-tos__manage-workflow-runs__disable-and-enable-workflows.txt",
+  "p": 1,
+  "covers": [
+   "2.11"
+  ]
+ },
+ {
+  "id": "gha-delete-run-conditions",
+  "deck": "use",
+  "q": "Which workflow runs can you delete, and which access do you need?",
+  "a": "Runs that have been completed or are more than two weeks old. You need write access to the repository.",
+  "key": [
+   "completed",
+   "or older than two weeks",
+   "write access"
+  ],
+  "quote": "You can delete a workflow run that has been completed, or is more than two weeks old. Write access to the repository is required to perform these steps.",
+  "src": "source:github-docs/actions__how-tos__manage-workflow-runs__delete-a-workflow-run.txt",
+  "p": 2,
+  "covers": [
+   "2.11"
+  ]
+ }
+]

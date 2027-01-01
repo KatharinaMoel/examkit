@@ -1,0 +1,14 @@
+2/1/21
+AC 107-2A Appendix C Condition
+Action
+4. Strong fuel smell
+Further inspect to determine source of the smell. Leakage exiting the aircraft may be present and/or accumulating within a sealed compartment. This condition may pose a risk of fire resulting in extreme heat negatively impacting aircraft structures, aircraft performance characteristics, and flight duration. Assess the need and extent of repairs that may be needed for continued safe flight operations.
+5. Smell of electrical burning or arcing
+Further inspect to determine source of the possible electrical malfunction. An electrical hazard may pose a risk of fire or extreme heat negatively impacting aircraft structures, aircraft performance characteristics, and flight duration. Assess the need and extent of repairs that may be needed for continued safe flight operations.
+6. Visual indications of electrical burning or arcing (black soot tracings, sparking)
+Further inspect to determine source of the possible electrical malfunction. An electrical hazard may pose a risk of fire or extreme heat negatively impacting aircraft structures, aircraft performance characteristics, and flight duration. Assess the need and extent of repairs that may be needed for continued safe flight operations.
+7. Noticeable sound (decibel) change during operation by the propulsion system
+Further inspect entire aircraft with emphasis on the propulsion system components (i.e., motors and propellers) for damage and/or diminished performance. Assess the need and extent of repairs that may be needed for continued safe flight operations.
+8. Control inputs not synchronized or delayed
+Discontinue flight and/or avoid further flight operations until further inspection and testing of the control link between the ground control unit and the aircraft. Ensure accurate control communications are established and reliable prior to further flight to circumvent possible loss of control resulting in the risk of a collision or flyaway. Assess the need and extent of repairs that may be needed for continued safe flight operations.
+C-2

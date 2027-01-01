@@ -1,0 +1,40 @@
+# Granting access to GitHub Copilot for members of your organization
+Grant access to GitHub Copilot for some or all of the members of your organization.
+## Configuring access to GitHub Copilot in your organization
+After setting up a Copilot Business plan, an organization owner can grant GitHub Copilot access to members of their organization.
+For these plans, seat billing starts when you grant an organization member access, irrespective of when they first use Copilot. If you grant an organization member access midway through a billing cycle, the cost is prorated for the remainder of the cycle. For more information, see GitHub Copilot licenses.
+Enterprise owners can also assign seats to users directly, without going through an organization. See Giving users GitHub Copilot in your enterprise.
+If your organization belongs to an enterprise, see Adopting GitHub Copilot in your enterprise to align access, policies, and feature rollout with its governance approach.
+## Granting access to GitHub Copilot for all current and future users in your organization
+1. In the upper-right corner of GitHub, click your profile picture, then click organization Organizations.
+1. Select an organization by clicking it.
+1. Under your organization name, click gear Settings. If you cannot see the "Settings" tab, select the More dropdown menu, then click Settings.
+1. In the sidebar, under "Code, planning, and automation", click copilot Copilot, and then click Access.
+1. If the Allow this organization to assign seats button is displayed, click this button.
+1. Click Start adding seats.
+1. To enable GitHub Copilot for all current and future users in your organization, select Purchase for all members.
+1. In the "Confirm seats purchase for all members" dialog, to confirm that you want to enable GitHub Copilot for all current and future users in your organization, click Purchase seats.
+## Granting access to GitHub Copilot for specific users in your organization
+1. In the upper-right corner of GitHub, click your profile picture, then click organization Organizations.
+1. Select an organization by clicking it.
+1. Under your organization name, click gear Settings. If you cannot see the "Settings" tab, select the More dropdown menu, then click Settings.
+1. In the sidebar, under "Code, planning, and automation", click copilot Copilot, and then click Access.
+1. If the Allow this organization to assign seats button is displayed, click this button.
+1. Click Start adding seats.
+1. To enable GitHub Copilot for selected teams or users in your organization, select Purchase for selected members.
+1. In the "Enable Copilot access for users and teams" dialog, click one of the two tabs.
+- Click Users and teams to search for and add individual users or teams.
+To search for a user, type their username or full name in the search bar. If you select a user who is neither a member nor an outside collaborator of your organization, they will be invited to join your organization when you click Continue to purchase followed by Purchase seats. When you assign a Copilot seat to a user listed under Outside collaborators on your organization's People page, they will receive the seat without being invited to join the organization.
+- Click Upload CSV to add users in bulk by uploading a CSV file.
+To add members in bulk, click Choose CSV to upload, and then upload a CSV file including either the username or email address for each member you want to add, separated by a comma. The file can contain a mixture of usernames and email addresses.
+When you upload a CSV file, unless you're using Enterprise Managed Users, GitHub Copilot will search all users on GitHub.com for matches. If the CSV includes users who are neither members nor outside collaborators of your organization, they will be invited to join your organization when you click Continue to purchase followed by Purchase seats. When you assign a Copilot seat to a user listed under Outside collaborators on your organization's People page, they will receive the seat without being invited to join the organization. This warning does not apply to accounts using Enterprise Managed Users.
+Review the list of users generated from your CSV file. Clear the selection of any users you do not want to add.
+1. Click Continue to purchase, then click Purchase seats.
+## Using the API to grant access to GitHub Copilot
+You can use GitHub's REST API to grant access to GitHub Copilot for teams, or specific users, in your organization. See Add teams to the Copilot subscription for an organization and Add users to the Copilot subscription for an organization.
+GitHub has found that many successful rollouts offer a fully self-service model where developers can claim a license without approval. To learn about options for setting up this process, see Setting up a self-serve process for GitHub Copilot licenses.
+## Further reading
+- GitHub Copilot Trust Center
+- Managing policies and features for GitHub Copilot in your organization
+- Reviewing user activity data for GitHub Copilot in your organization
+- Revoking access to GitHub Copilot for members of your organization

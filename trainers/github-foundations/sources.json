@@ -1,0 +1,1415 @@
+{
+ "github-docs/account-and-profile__concepts__account-management.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/account-and-profile/concepts/account-management.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Personal account management",
+  "url": "https://docs.github.com/en/account-and-profile/concepts/account-management"
+ },
+ "github-docs/account-and-profile__get-started__personal-dashboard-quickstart.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/account-and-profile/get-started/personal-dashboard-quickstart.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Quickstart for your personal dashboard",
+  "url": "https://docs.github.com/en/account-and-profile/get-started/personal-dashboard-quickstart"
+ },
+ "github-docs/actions__concepts__billing-and-usage.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/actions/concepts/billing-and-usage.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Billing and usage",
+  "url": "https://docs.github.com/en/actions/concepts/billing-and-usage"
+ },
+ "github-docs/actions__concepts__workflows-and-actions__workflows.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/actions/concepts/workflows-and-actions/workflows.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Workflows",
+  "url": "https://docs.github.com/en/actions/concepts/workflows-and-actions/workflows"
+ },
+ "github-docs/actions__get-started__actions-vs-apps.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/actions/get-started/actions-vs-apps.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "GitHub Actions vs GitHub Apps",
+  "url": "https://docs.github.com/en/actions/get-started/actions-vs-apps"
+ },
+ "github-docs/actions__get-started__continuous-integration.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/actions/get-started/continuous-integration.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Continuous integration",
+  "url": "https://docs.github.com/en/actions/get-started/continuous-integration"
+ },
+ "github-docs/actions__get-started__understand-github-actions.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/actions/get-started/understand-github-actions.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Understanding GitHub Actions",
+  "url": "https://docs.github.com/en/actions/get-started/understand-github-actions"
+ },
+ "github-docs/admin__concepts__enterprise-best-practices__use-innersource.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/admin/concepts/enterprise-best-practices/use-innersource.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Using innersource in your enterprise",
+  "url": "https://docs.github.com/en/enterprise-cloud@latest/admin/concepts/enterprise-best-practices/use-innersource"
+ },
+ "github-docs/admin__concepts__enterprise-fundamentals__enterprise-accounts.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/admin/concepts/enterprise-fundamentals/enterprise-accounts.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Enterprise accounts",
+  "url": "https://docs.github.com/en/enterprise-cloud@latest/admin/concepts/enterprise-fundamentals/enterprise-accounts"
+ },
+ "github-docs/admin__concepts__identity-and-access-management__enterprise-managed-users.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/admin/concepts/identity-and-access-management/enterprise-managed-users.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "About Enterprise Managed Users",
+  "url": "https://docs.github.com/en/enterprise-cloud@latest/admin/concepts/identity-and-access-management/enterprise-managed-users"
+ },
+ "github-docs/admin__concepts__identity-and-access-management__identity-and-access-management-fundamentals.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/admin/concepts/identity-and-access-management/identity-and-access-management-fundamentals.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Identity and access management fundamentals",
+  "url": "https://docs.github.com/en/enterprise-cloud@latest/admin/concepts/identity-and-access-management/identity-and-access-management-fundamentals"
+ },
+ "github-docs/admin__managing-iam__understanding-iam-for-enterprises__abilities-and-restrictions-of-managed-user-accounts.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/admin/managing-iam/understanding-iam-for-enterprises/abilities-and-restrictions-of-managed-user-accounts.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Abilities and restrictions of managed user accounts",
+  "url": "https://docs.github.com/en/enterprise-cloud@latest/admin/managing-iam/understanding-iam-for-enterprises/abilities-and-restrictions-of-managed-user-accounts"
+ },
+ "github-docs/apps__github-marketplace__github-marketplace-overview__about-github-marketplace-for-apps.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/apps/github-marketplace/github-marketplace-overview/about-github-marketplace-for-apps.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "About GitHub Marketplace for apps",
+  "url": "https://docs.github.com/en/apps/github-marketplace/github-marketplace-overview/about-github-marketplace-for-apps"
+ },
+ "github-docs/apps__github-marketplace__github-marketplace-overview__about-marketplace-badges.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/apps/github-marketplace/github-marketplace-overview/about-marketplace-badges.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "About marketplace badges",
+  "url": "https://docs.github.com/en/apps/github-marketplace/github-marketplace-overview/about-marketplace-badges"
+ },
+ "github-docs/authentication__authenticating-with-a-passkey__about-passkeys.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/authentication/authenticating-with-a-passkey/about-passkeys.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "About passkeys",
+  "url": "https://docs.github.com/en/authentication/authenticating-with-a-passkey/about-passkeys"
+ },
+ "github-docs/authentication__securing-your-account-with-two-factor-authentication-2fa__about-mandatory-two-factor-authentication.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/authentication/securing-your-account-with-two-factor-authentication-2fa/about-mandatory-two-factor-authentication.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "About mandatory two-factor authentication",
+  "url": "https://docs.github.com/en/authentication/securing-your-account-with-two-factor-authentication-2fa/about-mandatory-two-factor-authentication"
+ },
+ "github-docs/authentication__securing-your-account-with-two-factor-authentication-2fa__about-two-factor-authentication.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/authentication/securing-your-account-with-two-factor-authentication-2fa/about-two-factor-authentication.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "About two-factor authentication",
+  "url": "https://docs.github.com/en/authentication/securing-your-account-with-two-factor-authentication-2fa/about-two-factor-authentication"
+ },
+ "github-docs/code-security__concepts__supply-chain-security__dependency-graph.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/code-security/concepts/supply-chain-security/dependency-graph.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Dependency graph",
+  "url": "https://docs.github.com/en/code-security/concepts/supply-chain-security/dependency-graph"
+ },
+ "github-docs/codespaces__about-codespaces__codespaces-features.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/codespaces/about-codespaces/codespaces-features.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "GitHub Codespaces features",
+  "url": "https://docs.github.com/en/codespaces/about-codespaces/codespaces-features"
+ },
+ "github-docs/codespaces__about-codespaces__understanding-the-codespace-lifecycle.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/codespaces/about-codespaces/understanding-the-codespace-lifecycle.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Understanding the codespace lifecycle",
+  "url": "https://docs.github.com/en/codespaces/about-codespaces/understanding-the-codespace-lifecycle"
+ },
+ "github-docs/codespaces__about-codespaces__what-are-codespaces.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/codespaces/about-codespaces/what-are-codespaces.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "What are GitHub Codespaces?",
+  "url": "https://docs.github.com/en/codespaces/about-codespaces/what-are-codespaces"
+ },
+ "github-docs/codespaces__prebuilding-your-codespaces__about-github-codespaces-prebuilds.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/codespaces/prebuilding-your-codespaces/about-github-codespaces-prebuilds.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "About GitHub Codespaces prebuilds",
+  "url": "https://docs.github.com/en/codespaces/prebuilding-your-codespaces/about-github-codespaces-prebuilds"
+ },
+ "github-docs/codespaces__setting-up-your-project-for-codespaces__adding-a-dev-container-configuration__introduction-to-dev-containers.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/codespaces/setting-up-your-project-for-codespaces/adding-a-dev-container-configuration/introduction-to-dev-containers.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Introduction to dev containers",
+  "url": "https://docs.github.com/en/codespaces/setting-up-your-project-for-codespaces/adding-a-dev-container-configuration/introduction-to-dev-containers"
+ },
+ "github-docs/codespaces__the-githubdev-web-based-editor.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/codespaces/the-githubdev-web-based-editor.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Using VS Code for the Web from GitHub",
+  "url": "https://docs.github.com/en/codespaces/the-githubdev-web-based-editor"
+ },
+ "github-docs/communities__documenting-your-project-with-wikis__about-wikis.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/communities/documenting-your-project-with-wikis/about-wikis.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "About wikis",
+  "url": "https://docs.github.com/en/communities/documenting-your-project-with-wikis/about-wikis"
+ },
+ "github-docs/communities__documenting-your-project-with-wikis__adding-or-editing-wiki-pages.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/communities/documenting-your-project-with-wikis/adding-or-editing-wiki-pages.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Adding or editing wiki pages",
+  "url": "https://docs.github.com/en/communities/documenting-your-project-with-wikis/adding-or-editing-wiki-pages"
+ },
+ "github-docs/communities__setting-up-your-project-for-healthy-contributions__about-community-management-and-moderation.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/communities/setting-up-your-project-for-healthy-contributions/about-community-management-and-moderation.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "About community management and moderation",
+  "url": "https://docs.github.com/en/communities/setting-up-your-project-for-healthy-contributions/about-community-management-and-moderation"
+ },
+ "github-docs/communities__setting-up-your-project-for-healthy-contributions__about-community-profiles-for-public-repositories.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/communities/setting-up-your-project-for-healthy-contributions/about-community-profiles-for-public-repositories.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "About community profiles for public repositories",
+  "url": "https://docs.github.com/en/communities/setting-up-your-project-for-healthy-contributions/about-community-profiles-for-public-repositories"
+ },
+ "github-docs/communities__setting-up-your-project-for-healthy-contributions__adding-a-license-to-a-repository.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/communities/setting-up-your-project-for-healthy-contributions/adding-a-license-to-a-repository.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Adding a license to a repository",
+  "url": "https://docs.github.com/en/communities/setting-up-your-project-for-healthy-contributions/adding-a-license-to-a-repository"
+ },
+ "github-docs/communities__setting-up-your-project-for-healthy-contributions__creating-a-default-community-health-file.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/communities/setting-up-your-project-for-healthy-contributions/creating-a-default-community-health-file.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Creating a default community health file",
+  "url": "https://docs.github.com/en/communities/setting-up-your-project-for-healthy-contributions/creating-a-default-community-health-file"
+ },
+ "github-docs/communities__setting-up-your-project-for-healthy-contributions__encouraging-helpful-contributions-to-your-project-with-labels.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/communities/setting-up-your-project-for-healthy-contributions/encouraging-helpful-contributions-to-your-project-with-labels.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Encouraging helpful contributions to your project with labels",
+  "url": "https://docs.github.com/en/communities/setting-up-your-project-for-healthy-contributions/encouraging-helpful-contributions-to-your-project-with-labels"
+ },
+ "github-docs/communities__setting-up-your-project-for-healthy-contributions__setting-guidelines-for-repository-contributors.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/communities/setting-up-your-project-for-healthy-contributions/setting-guidelines-for-repository-contributors.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Setting guidelines for repository contributors",
+  "url": "https://docs.github.com/en/communities/setting-up-your-project-for-healthy-contributions/setting-guidelines-for-repository-contributors"
+ },
+ "github-docs/communities__using-templates-to-encourage-useful-issues-and-pull-requests__about-issue-and-pull-request-templates.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/communities/using-templates-to-encourage-useful-issues-and-pull-requests/about-issue-and-pull-request-templates.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "About issue and pull request templates",
+  "url": "https://docs.github.com/en/communities/using-templates-to-encourage-useful-issues-and-pull-requests/about-issue-and-pull-request-templates"
+ },
+ "github-docs/copilot__concepts__agent-capabilities__about-agents__about-github-copilot-agents.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/copilot/concepts/agent-capabilities/about-agents/about-github-copilot-agents.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "About GitHub Copilot agents",
+  "url": "https://docs.github.com/en/copilot/concepts/agent-capabilities/about-agents/about-github-copilot-agents"
+ },
+ "github-docs/copilot__concepts__agent-capabilities__choosing-and-delegating-agent-work__ai-tools.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/copilot/concepts/agent-capabilities/choosing-and-delegating-agent-work/ai-tools.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Choosing the right AI tool for your task",
+  "url": "https://docs.github.com/en/copilot/concepts/agent-capabilities/choosing-and-delegating-agent-work/ai-tools"
+ },
+ "github-docs/copilot__concepts__billing-and-usage__individuals__billing.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/copilot/concepts/billing-and-usage/individuals/billing.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Usage-based billing for individuals",
+  "url": "https://docs.github.com/en/copilot/concepts/billing-and-usage/individuals/billing"
+ },
+ "github-docs/copilot__concepts__billing-and-usage__organizations-and-enterprises__seats-and-billing-cycles.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/copilot/concepts/billing-and-usage/organizations-and-enterprises/seats-and-billing-cycles.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "GitHub Copilot seats and billing cycles for organizations and enterprises",
+  "url": "https://docs.github.com/en/copilot/concepts/billing-and-usage/organizations-and-enterprises/seats-and-billing-cycles"
+ },
+ "github-docs/copilot__concepts__customizations__mcp.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/copilot/concepts/customizations/mcp.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Model Context Protocol (MCP)",
+  "url": "https://docs.github.com/en/copilot/concepts/customizations/mcp"
+ },
+ "github-docs/copilot__concepts__enterprise__default-availability.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/copilot/concepts/enterprise/default-availability.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "About default availability of Copilot features and models",
+  "url": "https://docs.github.com/en/copilot/concepts/enterprise/default-availability"
+ },
+ "github-docs/copilot__concepts__enterprise__policies.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/copilot/concepts/enterprise/policies.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "GitHub Copilot policies for enterprises and organizations",
+  "url": "https://docs.github.com/en/copilot/concepts/enterprise/policies"
+ },
+ "github-docs/copilot__concepts__models__overview.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/copilot/concepts/models/overview.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Models in GitHub Copilot",
+  "url": "https://docs.github.com/en/copilot/concepts/models/overview"
+ },
+ "github-docs/copilot__concepts__prompting-and-context__custom-instructions.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/copilot/concepts/prompting-and-context/custom-instructions.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Custom instructions for GitHub Copilot",
+  "url": "https://docs.github.com/en/copilot/concepts/prompting-and-context/custom-instructions"
+ },
+ "github-docs/copilot__concepts__security-governance-and-network-settings__content-exclusion.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/copilot/concepts/security-governance-and-network-settings/content-exclusion.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Content exclusion for GitHub Copilot",
+  "url": "https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/content-exclusion"
+ },
+ "github-docs/copilot__get-started__about-github-copilot.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/copilot/get-started/about-github-copilot.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "About GitHub Copilot",
+  "url": "https://docs.github.com/en/copilot/get-started/about-github-copilot"
+ },
+ "github-docs/copilot__get-started__best-practices.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/copilot/get-started/best-practices.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Best practices for using GitHub Copilot",
+  "url": "https://docs.github.com/en/copilot/get-started/best-practices"
+ },
+ "github-docs/copilot__get-started__plans.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/copilot/get-started/plans.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Plans for GitHub Copilot",
+  "url": "https://docs.github.com/en/copilot/get-started/plans"
+ },
+ "github-docs/desktop__adding-and-cloning-repositories__cloning-and-forking-repositories-from-github-desktop.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/desktop/adding-and-cloning-repositories/cloning-and-forking-repositories-from-github-desktop.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Cloning and forking repositories from GitHub Desktop",
+  "url": "https://docs.github.com/en/desktop/adding-and-cloning-repositories/cloning-and-forking-repositories-from-github-desktop"
+ },
+ "github-docs/desktop__making-changes-in-a-branch__stashing-changes-in-github-desktop.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/desktop/making-changes-in-a-branch/stashing-changes-in-github-desktop.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Stashing changes in GitHub Desktop",
+  "url": "https://docs.github.com/en/desktop/making-changes-in-a-branch/stashing-changes-in-github-desktop"
+ },
+ "github-docs/desktop__managing-commits__options-for-managing-commits-in-github-desktop.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/desktop/managing-commits/options-for-managing-commits-in-github-desktop.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Options for managing commits in GitHub Desktop",
+  "url": "https://docs.github.com/en/desktop/managing-commits/options-for-managing-commits-in-github-desktop"
+ },
+ "github-docs/desktop__overview__about-github-desktop.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/desktop/overview/about-github-desktop.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "About GitHub Desktop",
+  "url": "https://docs.github.com/en/desktop/overview/about-github-desktop"
+ },
+ "github-docs/discussions__collaborating-with-your-community-using-discussions__about-discussions.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/discussions/collaborating-with-your-community-using-discussions/about-discussions.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "About discussions",
+  "url": "https://docs.github.com/en/discussions/collaborating-with-your-community-using-discussions/about-discussions"
+ },
+ "github-docs/get-started__exploring-projects-on-github__discovering-projects-on-github.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/get-started/exploring-projects-on-github/discovering-projects-on-github.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Discovering projects on GitHub",
+  "url": "https://docs.github.com/en/get-started/exploring-projects-on-github/discovering-projects-on-github"
+ },
+ "github-docs/get-started__exploring-projects-on-github__finding-ways-to-contribute-to-open-source-on-github.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/get-started/exploring-projects-on-github/finding-ways-to-contribute-to-open-source-on-github.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Finding ways to contribute to open source on GitHub",
+  "url": "https://docs.github.com/en/get-started/exploring-projects-on-github/finding-ways-to-contribute-to-open-source-on-github"
+ },
+ "github-docs/get-started__exploring-projects-on-github__following-organizations.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/get-started/exploring-projects-on-github/following-organizations.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Following organizations",
+  "url": "https://docs.github.com/en/get-started/exploring-projects-on-github/following-organizations"
+ },
+ "github-docs/get-started__exploring-projects-on-github__following-people.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/get-started/exploring-projects-on-github/following-people.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Following people",
+  "url": "https://docs.github.com/en/get-started/exploring-projects-on-github/following-people"
+ },
+ "github-docs/get-started__exploring-projects-on-github__saving-repositories-with-stars.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/get-started/exploring-projects-on-github/saving-repositories-with-stars.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Saving repositories with stars",
+  "url": "https://docs.github.com/en/get-started/exploring-projects-on-github/saving-repositories-with-stars"
+ },
+ "github-docs/get-started__git-basics__about-remote-repositories.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/get-started/git-basics/about-remote-repositories.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "About remote repositories",
+  "url": "https://docs.github.com/en/get-started/git-basics/about-remote-repositories"
+ },
+ "github-docs/get-started__git-basics__ignoring-files.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/get-started/git-basics/ignoring-files.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Ignoring files",
+  "url": "https://docs.github.com/en/get-started/git-basics/ignoring-files"
+ },
+ "github-docs/get-started__learning-about-github__access-permissions-on-github.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/get-started/learning-about-github/access-permissions-on-github.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Access permissions on GitHub",
+  "url": "https://docs.github.com/en/get-started/learning-about-github/access-permissions-on-github"
+ },
+ "github-docs/get-started__learning-about-github__types-of-github-accounts.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/get-started/learning-about-github/types-of-github-accounts.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Types of GitHub accounts",
+  "url": "https://docs.github.com/en/get-started/learning-about-github/types-of-github-accounts"
+ },
+ "github-docs/get-started__learning-to-code__getting-started-with-git.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/get-started/learning-to-code/getting-started-with-git.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Getting started with Git",
+  "url": "https://docs.github.com/en/get-started/learning-to-code/getting-started-with-git"
+ },
+ "github-docs/get-started__onboarding__getting-started-with-your-github-account.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/get-started/onboarding/getting-started-with-your-github-account.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Getting started with your GitHub account",
+  "url": "https://docs.github.com/en/get-started/onboarding/getting-started-with-your-github-account"
+ },
+ "github-docs/get-started__start-your-journey__what-is-github.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/get-started/start-your-journey/what-is-github.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "What is GitHub?",
+  "url": "https://docs.github.com/en/get-started/start-your-journey/what-is-github"
+ },
+ "github-docs/get-started__using-git__about-git-rebase.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/get-started/using-git/about-git-rebase.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "About Git rebase",
+  "url": "https://docs.github.com/en/get-started/using-git/about-git-rebase"
+ },
+ "github-docs/get-started__using-git__about-git.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/get-started/using-git/about-git.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "About Git",
+  "url": "https://docs.github.com/en/get-started/using-git/about-git"
+ },
+ "github-docs/get-started__using-git__getting-changes-from-a-remote-repository.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/get-started/using-git/getting-changes-from-a-remote-repository.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Getting changes from a remote repository",
+  "url": "https://docs.github.com/en/get-started/using-git/getting-changes-from-a-remote-repository"
+ },
+ "github-docs/get-started__using-github__communicating-on-github.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/get-started/using-github/communicating-on-github.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Communicating on GitHub",
+  "url": "https://docs.github.com/en/get-started/using-github/communicating-on-github"
+ },
+ "github-docs/get-started__using-github__connecting-to-github.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/get-started/using-github/connecting-to-github.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Connecting to GitHub",
+  "url": "https://docs.github.com/en/get-started/using-github/connecting-to-github"
+ },
+ "github-docs/get-started__using-github__exploring-early-access-releases-with-feature-preview.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/get-started/using-github/exploring-early-access-releases-with-feature-preview.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Exploring early access releases with feature preview",
+  "url": "https://docs.github.com/en/get-started/using-github/exploring-early-access-releases-with-feature-preview"
+ },
+ "github-docs/get-started__using-github__github-flow.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/get-started/using-github/github-flow.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "GitHub flow",
+  "url": "https://docs.github.com/en/get-started/using-github/github-flow"
+ },
+ "github-docs/get-started__using-github__github-mobile.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/get-started/using-github/github-mobile.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "GitHub Mobile",
+  "url": "https://docs.github.com/en/get-started/using-github/github-mobile"
+ },
+ "github-docs/get-started__writing-on-github__editing-and-sharing-content-with-gists__creating-gists.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/get-started/writing-on-github/editing-and-sharing-content-with-gists/creating-gists.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Creating gists",
+  "url": "https://docs.github.com/en/get-started/writing-on-github/editing-and-sharing-content-with-gists/creating-gists"
+ },
+ "github-docs/get-started__writing-on-github__getting-started-with-writing-and-formatting-on-github__basic-writing-and-formatting-syntax.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Basic writing and formatting syntax",
+  "url": "https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax"
+ },
+ "github-docs/get-started__writing-on-github__working-with-advanced-formatting__about-tasklists.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/get-started/writing-on-github/working-with-advanced-formatting/about-tasklists.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "About tasklists",
+  "url": "https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/about-tasklists"
+ },
+ "github-docs/get-started__writing-on-github__working-with-advanced-formatting__autolinked-references-and-urls.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/get-started/writing-on-github/working-with-advanced-formatting/autolinked-references-and-urls.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Autolinked references and URLs",
+  "url": "https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/autolinked-references-and-urls"
+ },
+ "github-docs/get-started__writing-on-github__working-with-advanced-formatting__creating-and-highlighting-code-blocks.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/get-started/writing-on-github/working-with-advanced-formatting/creating-and-highlighting-code-blocks.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Creating and highlighting code blocks",
+  "url": "https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/creating-and-highlighting-code-blocks"
+ },
+ "github-docs/get-started__writing-on-github__working-with-advanced-formatting__organizing-information-with-collapsed-sections.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/get-started/writing-on-github/working-with-advanced-formatting/organizing-information-with-collapsed-sections.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Organizing information with collapsed sections",
+  "url": "https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/organizing-information-with-collapsed-sections"
+ },
+ "github-docs/get-started__writing-on-github__working-with-saved-replies__about-saved-replies.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/get-started/writing-on-github/working-with-saved-replies/about-saved-replies.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "About saved replies",
+  "url": "https://docs.github.com/en/get-started/writing-on-github/working-with-saved-replies/about-saved-replies"
+ },
+ "github-docs/get-started__writing-on-github__working-with-saved-replies__using-saved-replies.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/get-started/writing-on-github/working-with-saved-replies/using-saved-replies.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Using saved replies",
+  "url": "https://docs.github.com/en/get-started/writing-on-github/working-with-saved-replies/using-saved-replies"
+ },
+ "github-docs/integrations__concepts__about-integrations.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/integrations/concepts/about-integrations.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "About GitHub integrations",
+  "url": "https://docs.github.com/en/integrations/concepts/about-integrations"
+ },
+ "github-docs/issues__planning-and-tracking-with-projects__automating-your-project__adding-items-automatically.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/issues/planning-and-tracking-with-projects/automating-your-project/adding-items-automatically.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Adding items automatically",
+  "url": "https://docs.github.com/en/issues/planning-and-tracking-with-projects/automating-your-project/adding-items-automatically"
+ },
+ "github-docs/issues__planning-and-tracking-with-projects__automating-your-project__archiving-items-automatically.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/issues/planning-and-tracking-with-projects/automating-your-project/archiving-items-automatically.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Archiving items automatically",
+  "url": "https://docs.github.com/en/issues/planning-and-tracking-with-projects/automating-your-project/archiving-items-automatically"
+ },
+ "github-docs/issues__planning-and-tracking-with-projects__automating-your-project__using-the-built-in-automations.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/issues/planning-and-tracking-with-projects/automating-your-project/using-the-built-in-automations.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Using the built-in automations",
+  "url": "https://docs.github.com/en/issues/planning-and-tracking-with-projects/automating-your-project/using-the-built-in-automations"
+ },
+ "github-docs/issues__planning-and-tracking-with-projects__customizing-views-in-your-project__changing-the-layout-of-a-view.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/issues/planning-and-tracking-with-projects/customizing-views-in-your-project/changing-the-layout-of-a-view.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Changing the layout of a view",
+  "url": "https://docs.github.com/en/issues/planning-and-tracking-with-projects/customizing-views-in-your-project/changing-the-layout-of-a-view"
+ },
+ "github-docs/issues__planning-and-tracking-with-projects__customizing-views-in-your-project__customizing-the-board-layout.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/issues/planning-and-tracking-with-projects/customizing-views-in-your-project/customizing-the-board-layout.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Customizing the board layout",
+  "url": "https://docs.github.com/en/issues/planning-and-tracking-with-projects/customizing-views-in-your-project/customizing-the-board-layout"
+ },
+ "github-docs/issues__planning-and-tracking-with-projects__customizing-views-in-your-project__managing-your-views.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/issues/planning-and-tracking-with-projects/customizing-views-in-your-project/managing-your-views.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Managing your views",
+  "url": "https://docs.github.com/en/issues/planning-and-tracking-with-projects/customizing-views-in-your-project/managing-your-views"
+ },
+ "github-docs/issues__planning-and-tracking-with-projects__learning-about-projects__about-projects.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/issues/planning-and-tracking-with-projects/learning-about-projects/about-projects.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "About Projects",
+  "url": "https://docs.github.com/en/issues/planning-and-tracking-with-projects/learning-about-projects/about-projects"
+ },
+ "github-docs/issues__planning-and-tracking-with-projects__managing-your-project__managing-project-templates-in-your-organization.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/issues/planning-and-tracking-with-projects/managing-your-project/managing-project-templates-in-your-organization.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Managing project templates in your organization",
+  "url": "https://docs.github.com/en/issues/planning-and-tracking-with-projects/managing-your-project/managing-project-templates-in-your-organization"
+ },
+ "github-docs/issues__planning-and-tracking-with-projects__managing-your-project__managing-visibility-of-your-projects.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/issues/planning-and-tracking-with-projects/managing-your-project/managing-visibility-of-your-projects.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Managing visibility of your projects",
+  "url": "https://docs.github.com/en/issues/planning-and-tracking-with-projects/managing-your-project/managing-visibility-of-your-projects"
+ },
+ "github-docs/issues__planning-and-tracking-with-projects__understanding-fields__about-iteration-fields.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/issues/planning-and-tracking-with-projects/understanding-fields/about-iteration-fields.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "About iteration fields",
+  "url": "https://docs.github.com/en/issues/planning-and-tracking-with-projects/understanding-fields/about-iteration-fields"
+ },
+ "github-docs/issues__planning-and-tracking-with-projects__viewing-insights-from-your-project__about-insights-for-projects.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/issues/planning-and-tracking-with-projects/viewing-insights-from-your-project/about-insights-for-projects.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "About insights for Projects",
+  "url": "https://docs.github.com/en/issues/planning-and-tracking-with-projects/viewing-insights-from-your-project/about-insights-for-projects"
+ },
+ "github-docs/issues__planning-and-tracking-with-projects__viewing-insights-from-your-project__configuring-charts.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/issues/planning-and-tracking-with-projects/viewing-insights-from-your-project/configuring-charts.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Configuring charts",
+  "url": "https://docs.github.com/en/issues/planning-and-tracking-with-projects/viewing-insights-from-your-project/configuring-charts"
+ },
+ "github-docs/issues__tracking-your-work-with-issues__learning-about-issues__about-issues.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/issues/tracking-your-work-with-issues/learning-about-issues/about-issues.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "About issues",
+  "url": "https://docs.github.com/en/issues/tracking-your-work-with-issues/learning-about-issues/about-issues"
+ },
+ "github-docs/issues__tracking-your-work-with-issues__using-issues__assigning-issues-and-pull-requests-to-other-github-users.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/issues/tracking-your-work-with-issues/using-issues/assigning-issues-and-pull-requests-to-other-github-users.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Assigning issues and pull requests to other GitHub users",
+  "url": "https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/assigning-issues-and-pull-requests-to-other-github-users"
+ },
+ "github-docs/issues__tracking-your-work-with-issues__using-issues__filtering-and-searching-issues-and-pull-requests.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/issues/tracking-your-work-with-issues/using-issues/filtering-and-searching-issues-and-pull-requests.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Filtering and searching issues and pull requests",
+  "url": "https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/filtering-and-searching-issues-and-pull-requests"
+ },
+ "github-docs/issues__tracking-your-work-with-issues__using-issues__linking-a-pull-request-to-an-issue.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/issues/tracking-your-work-with-issues/using-issues/linking-a-pull-request-to-an-issue.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Linking a pull request to an issue",
+  "url": "https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/linking-a-pull-request-to-an-issue"
+ },
+ "github-docs/issues__using-labels-and-milestones-to-track-work__about-milestones.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/issues/using-labels-and-milestones-to-track-work/about-milestones.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "About milestones",
+  "url": "https://docs.github.com/en/issues/using-labels-and-milestones-to-track-work/about-milestones"
+ },
+ "github-docs/issues__using-labels-and-milestones-to-track-work__managing-labels.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/issues/using-labels-and-milestones-to-track-work/managing-labels.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Managing labels",
+  "url": "https://docs.github.com/en/issues/using-labels-and-milestones-to-track-work/managing-labels"
+ },
+ "github-docs/organizations__collaborating-with-groups-in-organizations__viewing-insights-for-dependencies-in-your-organization.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/organizations/collaborating-with-groups-in-organizations/viewing-insights-for-dependencies-in-your-organization.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Viewing insights for dependencies in your organization",
+  "url": "https://docs.github.com/en/enterprise-cloud@latest/organizations/collaborating-with-groups-in-organizations/viewing-insights-for-dependencies-in-your-organization"
+ },
+ "github-docs/organizations__keeping-your-organization-secure__managing-two-factor-authentication-for-your-organization__requiring-two-factor-authentication-in-your-organization.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/organizations/keeping-your-organization-secure/managing-two-factor-authentication-for-your-organization/requiring-two-factor-authentication-in-your-organization.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Requiring two-factor authentication in your organization",
+  "url": "https://docs.github.com/en/organizations/keeping-your-organization-secure/managing-two-factor-authentication-for-your-organization/requiring-two-factor-authentication-in-your-organization"
+ },
+ "github-docs/organizations__managing-organization-settings__managing-the-forking-policy-for-your-organization.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/organizations/managing-organization-settings/managing-the-forking-policy-for-your-organization.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Managing the forking policy for your organization",
+  "url": "https://docs.github.com/en/organizations/managing-organization-settings/managing-the-forking-policy-for-your-organization"
+ },
+ "github-docs/organizations__managing-organization-settings__restricting-repository-creation-in-your-organization.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/organizations/managing-organization-settings/restricting-repository-creation-in-your-organization.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Restricting repository creation in your organization",
+  "url": "https://docs.github.com/en/organizations/managing-organization-settings/restricting-repository-creation-in-your-organization"
+ },
+ "github-docs/organizations__managing-organization-settings__restricting-repository-visibility-changes-in-your-organization.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/organizations/managing-organization-settings/restricting-repository-visibility-changes-in-your-organization.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Restricting repository visibility changes in your organization",
+  "url": "https://docs.github.com/en/organizations/managing-organization-settings/restricting-repository-visibility-changes-in-your-organization"
+ },
+ "github-docs/organizations__managing-peoples-access-to-your-organization-with-roles__maintaining-ownership-continuity-for-your-organization.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/organizations/managing-peoples-access-to-your-organization-with-roles/maintaining-ownership-continuity-for-your-organization.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Maintaining ownership continuity for your organization",
+  "url": "https://docs.github.com/en/organizations/managing-peoples-access-to-your-organization-with-roles/maintaining-ownership-continuity-for-your-organization"
+ },
+ "github-docs/organizations__managing-peoples-access-to-your-organization-with-roles__roles-in-an-organization.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/organizations/managing-peoples-access-to-your-organization-with-roles/roles-in-an-organization.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Roles in an organization",
+  "url": "https://docs.github.com/en/organizations/managing-peoples-access-to-your-organization-with-roles/roles-in-an-organization"
+ },
+ "github-docs/organizations__managing-user-access-to-your-organizations-repositories__managing-repository-roles__repository-roles-for-an-organization.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/organizations/managing-user-access-to-your-organizations-repositories/managing-repository-roles/repository-roles-for-an-organization.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Repository roles for an organization",
+  "url": "https://docs.github.com/en/organizations/managing-user-access-to-your-organizations-repositories/managing-repository-roles/repository-roles-for-an-organization"
+ },
+ "github-docs/organizations__managing-user-access-to-your-organizations-repositories__managing-repository-roles__setting-base-permissions-for-an-organization.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/organizations/managing-user-access-to-your-organizations-repositories/managing-repository-roles/setting-base-permissions-for-an-organization.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Setting base permissions for an organization",
+  "url": "https://docs.github.com/en/organizations/managing-user-access-to-your-organizations-repositories/managing-repository-roles/setting-base-permissions-for-an-organization"
+ },
+ "github-docs/organizations__organizing-members-into-teams__about-teams.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/organizations/organizing-members-into-teams/about-teams.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "About organization teams",
+  "url": "https://docs.github.com/en/organizations/organizing-members-into-teams/about-teams"
+ },
+ "github-docs/organizations__organizing-members-into-teams__assigning-the-team-maintainer-role-to-a-team-member.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/organizations/organizing-members-into-teams/assigning-the-team-maintainer-role-to-a-team-member.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Assigning the team maintainer role to a team member",
+  "url": "https://docs.github.com/en/organizations/organizing-members-into-teams/assigning-the-team-maintainer-role-to-a-team-member"
+ },
+ "github-docs/pages__getting-started-with-github-pages__configuring-a-publishing-source-for-your-github-pages-site.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Configuring a publishing source for your GitHub Pages site",
+  "url": "https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site"
+ },
+ "github-docs/pages__getting-started-with-github-pages__creating-a-github-pages-site.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/pages/getting-started-with-github-pages/creating-a-github-pages-site.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Creating a GitHub Pages site",
+  "url": "https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site"
+ },
+ "github-docs/pages__getting-started-with-github-pages__what-is-github-pages.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/pages/getting-started-with-github-pages/what-is-github-pages.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "What is GitHub Pages?",
+  "url": "https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages"
+ },
+ "github-docs/pull-requests__get-started__about-forks.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/pull-requests/get-started/about-forks.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "About forks",
+  "url": "https://docs.github.com/en/pull-requests/get-started/about-forks"
+ },
+ "github-docs/pull-requests__get-started__about-pull-requests.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/pull-requests/get-started/about-pull-requests.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "About pull requests",
+  "url": "https://docs.github.com/en/pull-requests/get-started/about-pull-requests"
+ },
+ "github-docs/pull-requests__reference__branches.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/pull-requests/reference/branches.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Branches",
+  "url": "https://docs.github.com/en/pull-requests/reference/branches"
+ },
+ "github-docs/pull-requests__reference__forks.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/pull-requests/reference/forks.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Forks",
+  "url": "https://docs.github.com/en/pull-requests/reference/forks"
+ },
+ "github-docs/pull-requests__reference__pull-requests.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/pull-requests/reference/pull-requests.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Pull requests",
+  "url": "https://docs.github.com/en/pull-requests/reference/pull-requests"
+ },
+ "github-docs/repositories__archiving-a-github-repository__about-archiving-content-and-data-on-github.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/repositories/archiving-a-github-repository/about-archiving-content-and-data-on-github.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "About archiving content and data on GitHub",
+  "url": "https://docs.github.com/en/repositories/archiving-a-github-repository/about-archiving-content-and-data-on-github"
+ },
+ "github-docs/repositories__archiving-a-github-repository__archiving-repositories.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/repositories/archiving-a-github-repository/archiving-repositories.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Archiving repositories",
+  "url": "https://docs.github.com/en/repositories/archiving-a-github-repository/archiving-repositories"
+ },
+ "github-docs/repositories__configuring-branches-and-merges-in-your-repository__configuring-pull-request-merges__managing-the-automatic-deletion-of-branches.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/managing-the-automatic-deletion-of-branches.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Managing the automatic deletion of branches",
+  "url": "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/managing-the-automatic-deletion-of-branches"
+ },
+ "github-docs/repositories__configuring-branches-and-merges-in-your-repository__managing-branches-in-your-repository__changing-the-default-branch.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/repositories/configuring-branches-and-merges-in-your-repository/managing-branches-in-your-repository/changing-the-default-branch.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Changing the default branch",
+  "url": "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-branches-in-your-repository/changing-the-default-branch"
+ },
+ "github-docs/repositories__configuring-branches-and-merges-in-your-repository__managing-protected-branches__about-protected-branches.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "About protected branches",
+  "url": "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches"
+ },
+ "github-docs/repositories__configuring-branches-and-merges-in-your-repository__managing-rulesets__about-rulesets.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/about-rulesets.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "About rulesets",
+  "url": "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/about-rulesets"
+ },
+ "github-docs/repositories__creating-and-managing-repositories__about-repositories.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/repositories/creating-and-managing-repositories/about-repositories.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "About repositories",
+  "url": "https://docs.github.com/en/repositories/creating-and-managing-repositories/about-repositories"
+ },
+ "github-docs/repositories__creating-and-managing-repositories__best-practices-for-repositories.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/repositories/creating-and-managing-repositories/best-practices-for-repositories.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Best practices for repositories",
+  "url": "https://docs.github.com/en/repositories/creating-and-managing-repositories/best-practices-for-repositories"
+ },
+ "github-docs/repositories__creating-and-managing-repositories__creating-a-new-repository.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/repositories/creating-and-managing-repositories/creating-a-new-repository.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Creating a new repository",
+  "url": "https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-new-repository"
+ },
+ "github-docs/repositories__creating-and-managing-repositories__creating-a-repository-from-a-template.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/repositories/creating-and-managing-repositories/creating-a-repository-from-a-template.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Creating a repository from a template",
+  "url": "https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-repository-from-a-template"
+ },
+ "github-docs/repositories__creating-and-managing-repositories__renaming-a-repository.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/repositories/creating-and-managing-repositories/renaming-a-repository.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Renaming a repository",
+  "url": "https://docs.github.com/en/repositories/creating-and-managing-repositories/renaming-a-repository"
+ },
+ "github-docs/repositories__managing-your-repositorys-settings-and-features__customizing-your-repository__about-code-owners.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "About code owners",
+  "url": "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners"
+ },
+ "github-docs/repositories__managing-your-repositorys-settings-and-features__customizing-your-repository__about-readmes.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "About the repository README file",
+  "url": "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes"
+ },
+ "github-docs/repositories__managing-your-repositorys-settings-and-features__customizing-your-repository__classifying-your-repository-with-topics.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/classifying-your-repository-with-topics.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Classifying your repository with topics",
+  "url": "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/classifying-your-repository-with-topics"
+ },
+ "github-docs/repositories__managing-your-repositorys-settings-and-features__customizing-your-repository__displaying-a-sponsor-button-in-your-repository.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/displaying-a-sponsor-button-in-your-repository.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Displaying a sponsor button in your repository",
+  "url": "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/displaying-a-sponsor-button-in-your-repository"
+ },
+ "github-docs/repositories__managing-your-repositorys-settings-and-features__customizing-your-repository__licensing-a-repository.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/licensing-a-repository.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Licensing a repository",
+  "url": "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/licensing-a-repository"
+ },
+ "github-docs/repositories__managing-your-repositorys-settings-and-features__managing-repository-settings__setting-repository-visibility.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/repositories/managing-your-repositorys-settings-and-features/managing-repository-settings/setting-repository-visibility.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Setting repository visibility",
+  "url": "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/managing-repository-settings/setting-repository-visibility"
+ },
+ "github-docs/repositories__managing-your-repositorys-settings-and-features__repository-access-and-collaboration__permission-levels-for-a-personal-account-repository.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/repositories/managing-your-repositorys-settings-and-features/repository-access-and-collaboration/permission-levels-for-a-personal-account-repository.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Permission levels for a personal account repository",
+  "url": "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/repository-access-and-collaboration/permission-levels-for-a-personal-account-repository"
+ },
+ "github-docs/repositories__viewing-activity-and-data-for-your-repository__about-repository-graphs.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/repositories/viewing-activity-and-data-for-your-repository/about-repository-graphs.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "About repository graphs",
+  "url": "https://docs.github.com/en/repositories/viewing-activity-and-data-for-your-repository/about-repository-graphs"
+ },
+ "github-docs/repositories__viewing-activity-and-data-for-your-repository__using-pulse-to-view-a-summary-of-repository-activity.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/repositories/viewing-activity-and-data-for-your-repository/using-pulse-to-view-a-summary-of-repository-activity.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Using Pulse to view a summary of repository activity",
+  "url": "https://docs.github.com/en/repositories/viewing-activity-and-data-for-your-repository/using-pulse-to-view-a-summary-of-repository-activity"
+ },
+ "github-docs/repositories__viewing-activity-and-data-for-your-repository__using-the-activity-view-to-see-changes-to-a-repository.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/repositories/viewing-activity-and-data-for-your-repository/using-the-activity-view-to-see-changes-to-a-repository.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Using the activity view to see changes to a repository",
+  "url": "https://docs.github.com/en/repositories/viewing-activity-and-data-for-your-repository/using-the-activity-view-to-see-changes-to-a-repository"
+ },
+ "github-docs/repositories__viewing-activity-and-data-for-your-repository__viewing-a-projects-contributors.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/repositories/viewing-activity-and-data-for-your-repository/viewing-a-projects-contributors.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Viewing a project's contributors",
+  "url": "https://docs.github.com/en/repositories/viewing-activity-and-data-for-your-repository/viewing-a-projects-contributors"
+ },
+ "github-docs/repositories__viewing-activity-and-data-for-your-repository__viewing-traffic-to-a-repository.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/repositories/viewing-activity-and-data-for-your-repository/viewing-traffic-to-a-repository.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Viewing traffic to a repository",
+  "url": "https://docs.github.com/en/repositories/viewing-activity-and-data-for-your-repository/viewing-traffic-to-a-repository"
+ },
+ "github-docs/repositories__working-with-files__managing-files__adding-a-file-to-a-repository.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/repositories/working-with-files/managing-files/adding-a-file-to-a-repository.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Adding a file to a repository",
+  "url": "https://docs.github.com/en/repositories/working-with-files/managing-files/adding-a-file-to-a-repository"
+ },
+ "github-docs/repositories__working-with-files__managing-files__deleting-files-in-a-repository.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/repositories/working-with-files/managing-files/deleting-files-in-a-repository.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Deleting files in a repository",
+  "url": "https://docs.github.com/en/repositories/working-with-files/managing-files/deleting-files-in-a-repository"
+ },
+ "github-docs/repositories__working-with-files__managing-files__editing-files.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/repositories/working-with-files/managing-files/editing-files.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Editing files",
+  "url": "https://docs.github.com/en/repositories/working-with-files/managing-files/editing-files"
+ },
+ "github-docs/repositories__working-with-files__managing-large-files__about-git-large-file-storage.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/repositories/working-with-files/managing-large-files/about-git-large-file-storage.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "About Git Large File Storage",
+  "url": "https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-git-large-file-storage"
+ },
+ "github-docs/repositories__working-with-files__managing-large-files__about-large-files-on-github.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/repositories/working-with-files/managing-large-files/about-large-files-on-github.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "About large files on GitHub",
+  "url": "https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-large-files-on-github"
+ },
+ "github-docs/sponsors__getting-started-with-github-sponsors__about-github-sponsors.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/sponsors/getting-started-with-github-sponsors/about-github-sponsors.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "About GitHub Sponsors",
+  "url": "https://docs.github.com/en/sponsors/getting-started-with-github-sponsors/about-github-sponsors"
+ },
+ "github-docs/subscriptions-and-notifications__concepts__about-notifications.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/subscriptions-and-notifications/concepts/about-notifications.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "About notifications",
+  "url": "https://docs.github.com/en/subscriptions-and-notifications/concepts/about-notifications"
+ },
+ "github-docs/subscriptions-and-notifications__get-started__configuring-notifications.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/subscriptions-and-notifications/get-started/configuring-notifications.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Configuring notifications",
+  "url": "https://docs.github.com/en/subscriptions-and-notifications/get-started/configuring-notifications"
+ },
+ "github-docs/subscriptions-and-notifications__how-tos__managing-subscriptions-for-activity-on-github__managing-your-subscriptions.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/subscriptions-and-notifications/how-tos/managing-subscriptions-for-activity-on-github/managing-your-subscriptions.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Managing your subscriptions",
+  "url": "https://docs.github.com/en/subscriptions-and-notifications/how-tos/managing-subscriptions-for-activity-on-github/managing-your-subscriptions"
+ },
+ "github-docs/subscriptions-and-notifications__reference__inbox-filters.txt": {
+  "attribution": "GitHub Docs, GitHub, Inc.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/subscriptions-and-notifications/reference/inbox-filters.md",
+  "revision": "github/docs@42fad8b6b5dc",
+  "title": "Inbox filters",
+  "url": "https://docs.github.com/en/subscriptions-and-notifications/reference/inbox-filters"
+ },
+ "ms-learn/github__communicate-using-markdown__2-what-is-markdown.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/github/communicate-using-markdown/includes/2-what-is-markdown.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "What is Markdown? (module: Communicate effectively on GitHub using Markdown)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/communicate-using-markdown/2-what-is-markdown"
+ },
+ "ms-learn/github__contribute-open-source__2-identify.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/github/contribute-open-source/includes/2-identify.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "Identify where you can help (module: Contribute to an open-source project on GitHub)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/contribute-open-source/2-identify"
+ },
+ "ms-learn/github__github-introduction-products__3-mobile-versus-desktop.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/github/github-introduction-products/includes/3-mobile-versus-desktop.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "GitHub Mobile and GitHub Desktop (module: Introduction to GitHub's products)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/github-introduction-products/3-mobile-versus-desktop"
+ },
+ "ms-learn/github__introduction-to-github__2-what-is-github.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/github/introduction-to-github/includes/2-what-is-github.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "What is GitHub? (module: Introduction to GitHub)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/introduction-to-github/2-what-is-github"
+ },
+ "ms-learn/github__introduction-to-github__3-components-of-github-flow.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/github/introduction-to-github/includes/3-components-of-github-flow.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "Components of the GitHub flow (module: Introduction to GitHub)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/introduction-to-github/3-components-of-github-flow"
+ },
+ "ms-learn/github__introduction-to-github__4-collaborative-platform.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/github/introduction-to-github/includes/4-collaborative-platform.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "GitHub is a collaborative platform (module: Introduction to GitHub)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/introduction-to-github/4-collaborative-platform"
+ },
+ "ms-learn/github__manage-innersource-program-github__2-manage-innersource-program.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/github/manage-innersource-program-github/includes/2-manage-innersource-program.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "How to manage a successful InnerSource program (module: Manage an InnerSource program by using GitHub)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/manage-innersource-program-github/2-manage-innersource-program"
+ }
+}

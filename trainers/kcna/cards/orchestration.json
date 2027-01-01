@@ -1,0 +1,1445 @@
+[
+ {
+  "id": "kcna-net-pod-to-pod-direct",
+  "deck": "orchestration",
+  "q": "Barring intentional network segmentation, how does a Pod reach a Pod on another node in the Kubernetes network model?",
+  "a": "Directly. All Pods can communicate with all other Pods, on the same node or on different nodes, without proxies or address translation (NAT).",
+  "key": [
+   "directly",
+   "same or different node",
+   "no proxy, no NAT"
+  ],
+  "quote": "The pod network (also called a cluster network) handles communication between pods. It ensures that (barring intentional network segmentation): […] All pods can communicate with all other pods, whether they are on the same node or on different nodes. Pods can communicate with each other directly, without the use of proxies or address translation (NAT).",
+  "src": "source:kubernetes/docs__concepts__services-networking.txt",
+  "p": 1,
+  "covers": [
+   "2.1"
+  ]
+ },
+ {
+  "id": "kcna-net-pod-ip",
+  "deck": "orchestration",
+  "q": "Who gets an IP address of its own in the Kubernetes network model: each container or each Pod?",
+  "a": "Each Pod. It gets a unique cluster-wide IP address, and its containers share the Pod's network namespace.",
+  "key": [
+   "each Pod",
+   "unique cluster-wide",
+   "shared by its containers"
+  ],
+  "quote": "Each pod in a cluster gets its own unique cluster-wide IP address. […] A pod has its own private network namespace which is shared by all of the containers within the pod.",
+  "src": "source:kubernetes/docs__concepts__services-networking.txt",
+  "p": 1,
+  "covers": [
+   "2.1"
+  ]
+ },
+ {
+  "id": "kcna-svc-why-stable-address",
+  "deck": "orchestration",
+  "q": "The Pods behind an application are replaced all the time. What does the Service API offer so that clients still find the application?",
+  "a": "A stable (long lived) IP address or hostname for the application, even though the individual backend Pods can change over time.",
+  "key": [
+   "stable IP or hostname",
+   "backend Pods can change"
+  ],
+  "quote": "The Service API lets you provide a stable (long lived) IP address or hostname for a service implemented by one or more backend pods, where the individual pods making up the service can change over time.",
+  "src": "source:kubernetes/docs__concepts__services-networking.txt",
+  "p": 1,
+  "covers": [
+   "2.1"
+  ]
+ },
+ {
+  "id": "kcna-svc-selector-current-pods",
+  "deck": "orchestration",
+  "q": "You scale an application from three to six Pods. How does its Service usually know which Pods should now receive traffic?",
+  "a": "Usually through a selector: the set of Pods matching it changes as Pods are added or removed, and the Service makes sure traffic can be directed to the current set.",
+  "key": [
+   "selector",
+   "current set of matching Pods"
+  ],
+  "quote": "The set of Pods targeted by a Service is (usually) determined by a selector. If more Pods are added or removed, the set of Pods matching the selector will change. The Service makes sure that network traffic can be directed to the current set of Pods for the workload.",
+  "src": "source:kubernetes/docs__reference__glossary__service.txt",
+  "p": 1,
+  "covers": [
+   "2.1"
+  ]
+ },
+ {
+  "id": "kcna-svc-type-clusterip-default",
+  "deck": "orchestration",
+  "q": "You create a Service without naming a type. Which type do you get, and from where can it be reached?",
+  "a": "ClusterIP. The Service gets a cluster-internal IP and is only reachable from within the cluster.",
+  "key": [
+   "ClusterIP",
+   "only from within the cluster"
+  ],
+  "quote": "ClusterIP : Exposes the Service on a cluster-internal IP. Choosing this value makes the Service only reachable from within the cluster. This is the default that is used if you don't explicitly specify a type for a Service.",
+  "src": "source:kubernetes/docs__concepts__services-networking__service.txt",
+  "p": 1,
+  "covers": [
+   "2.1"
+  ]
+ },
+ {
+  "id": "kcna-svc-type-nodeport-access",
+  "deck": "orchestration",
+  "q": "How does a client outside the cluster reach a Service of type NodePort?",
+  "a": "It connects to any node with the appropriate protocol and the port assigned to the Service. Every node listens on that port and forwards to a ready endpoint of the Service.",
+  "key": [
+   "any node",
+   "assigned port",
+   "forwarded to a ready endpoint"
+  ],
+  "quote": "For a node port Service, Kubernetes additionally allocates a port (TCP, UDP or SCTP to match the protocol of the Service). Every node in the cluster configures itself to listen on that assigned port and to forward traffic to one of the ready endpoints associated with that Service. You'll be able to contact the type: NodePort Service, from outside the cluster, by connecting to any node using the appropriate protocol (for example: TCP), and the appropriate port (as assigned to that Service).",
+  "src": "source:kubernetes/docs__concepts__services-networking__service.txt",
+  "p": 1,
+  "covers": [
+   "2.1"
+  ]
+ },
+ {
+  "id": "kcna-svc-nodeport-range",
+  "deck": "orchestration",
+  "q": "From which default range does the control plane pick the port of a NodePort Service, and does the port differ from node to node?",
+  "a": "From 30000-32767 by default. It is the same port number on every node.",
+  "key": [
+   "30000-32767",
+   "same on every node"
+  ],
+  "quote": "If you set the type field to NodePort, the Kubernetes control plane allocates a port from a range specified by --service-node-port-range flag (default: 30000-32767). Each node proxies that port (the same port number on every Node) into your Service.",
+  "src": "source:kubernetes/docs__concepts__services-networking__service.txt",
+  "p": 2,
+  "covers": [
+   "2.1"
+  ]
+ },
+ {
+  "id": "kcna-svc-type-loadbalancer-provider",
+  "deck": "orchestration",
+  "q": "On your own hardware you create a Service of type LoadBalancer. What is missing if you have added nothing else?",
+  "a": "The load balancer itself. Kubernetes does not directly offer a load balancing component; you must provide one or integrate the cluster with a cloud provider.",
+  "key": [
+   "no built-in load balancer",
+   "provide one or use a cloud provider"
+  ],
+  "quote": "LoadBalancer : Exposes the Service externally using an external load balancer. Kubernetes does not directly offer a load balancing component; you must provide one, or you can integrate your Kubernetes cluster with a cloud provider.",
+  "src": "source:kubernetes/docs__concepts__services-networking__service.txt",
+  "p": 1,
+  "covers": [
+   "2.1"
+  ]
+ },
+ {
+  "id": "kcna-svc-type-externalname",
+  "deck": "orchestration",
+  "q": "How does an ExternalName Service lead clients to an external host, and is the traffic proxied?",
+  "a": "Through DNS: the cluster's DNS server returns a CNAME record with the external hostname. No proxying is set up.",
+  "key": [
+   "CNAME record",
+   "external hostname",
+   "no proxying"
+  ],
+  "quote": "ExternalName : Maps the Service to the contents of the externalName field (for example, to the hostname api.foo.bar.example). The mapping configures your cluster's DNS server to return a CNAME record with that external hostname value. No proxying of any kind is set up.",
+  "src": "source:kubernetes/docs__concepts__services-networking__service.txt",
+  "p": 2,
+  "covers": [
+   "2.1"
+  ]
+ },
+ {
+  "id": "kcna-svc-port-targetport",
+  "deck": "orchestration",
+  "q": "In a Service you set only \"port\" and leave out \"targetPort\". Which value does targetPort get, and what is it for?",
+  "a": "By default the same value as port. A Service can map its incoming port to a targetPort.",
+  "key": [
+   "same value by default",
+   "maps incoming port to a target port"
+  ],
+  "quote": "A Service can map any incoming port to a targetPort. By default and for convenience, the targetPort is set to the same value as the port field.",
+  "src": "source:kubernetes/docs__concepts__services-networking__service.txt",
+  "p": 2,
+  "covers": [
+   "2.1"
+  ]
+ },
+ {
+  "id": "kcna-svc-multi-port-names",
+  "deck": "orchestration",
+  "q": "One Service should expose two ports. Is that possible, and what must you add to the port definitions?",
+  "a": "Yes, a Service can have multiple port definitions. You must then give all ports names so that they are unambiguous.",
+  "key": [
+   "multiple port definitions",
+   "all ports need names"
+  ],
+  "quote": "For some Services, you need to expose more than one port. Kubernetes lets you configure multiple port definitions on a Service object. When using multiple ports for a Service, you must give all of your ports names so that these are unambiguous.",
+  "src": "source:kubernetes/docs__concepts__services-networking__service.txt",
+  "p": 2,
+  "covers": [
+   "2.1"
+  ]
+ },
+ {
+  "id": "kcna-svc-without-selector",
+  "deck": "orchestration",
+  "q": "You want cluster workloads to use a Service for a database that runs outside the cluster. How can a Service represent it?",
+  "a": "Define the Service without a selector and use it with a corresponding set of EndpointSlice objects. Then it can abstract backends outside the cluster.",
+  "key": [
+   "no selector",
+   "corresponding EndpointSlices"
+  ],
+  "quote": "Services most commonly abstract access to Kubernetes Pods thanks to the selector, but when used with a corresponding set of EndpointSlices objects and without a selector, the Service can abstract other kinds of backends, including ones that run outside the cluster.",
+  "src": "source:kubernetes/docs__concepts__services-networking__service.txt",
+  "p": 2,
+  "covers": [
+   "2.1"
+  ]
+ },
+ {
+  "id": "kcna-dns-service-other-namespace",
+  "deck": "orchestration",
+  "q": "A Pod in namespace \"test\" looks up the Service \"data\", which lives in \"prod\", and gets no result. What name should it query, and why did the first query fail?",
+  "a": "It should query \"data.prod\". The plain name \"data\" uses the Pod's own namespace \"test\".",
+  "key": [
+   "data.prod",
+   "plain name uses the Pod's namespace"
+  ],
+  "quote": "For example, consider a Pod in a test namespace. A data Service is in the prod namespace. […] A query for data returns no results, because it uses the Pod's test namespace. […] A query for data.prod returns the intended result, because it specifies the namespace.",
+  "src": "source:kubernetes/docs__concepts__services-networking__dns-pod-service.txt",
+  "p": 1,
+  "covers": [
+   "2.1"
+  ]
+ },
+ {
+  "id": "kcna-dns-headless-vs-normal",
+  "deck": "orchestration",
+  "q": "How does the DNS answer for a headless Service differ from the answer for a normal Service?",
+  "a": "A normal Service name resolves to the cluster IP of the Service. A headless Service name resolves to the set of IPs of all Pods the Service selects.",
+  "key": [
+   "normal: cluster IP",
+   "headless: IPs of the selected Pods"
+  ],
+  "quote": "\"Normal\" (not headless) Services are assigned DNS A and/or AAAA records, depending on the IP family or families of the Service, with a name of the form my-svc.my-namespace.svc.cluster-domain.example. This resolves to the cluster IP of the Service. […] Headless Services (without a cluster IP) are also assigned DNS A and/or AAAA records, with a name of the form my-svc.my-namespace.svc.cluster-domain.example. Unlike normal Services, this resolves to the set of IPs of all of the Pods selected by the Service.",
+  "src": "source:kubernetes/docs__concepts__services-networking__dns-pod-service.txt",
+  "p": 2,
+  "covers": [
+   "2.1"
+  ]
+ },
+ {
+  "id": "kcna-dns-policy-default-trap",
+  "deck": "orchestration",
+  "q": "Which DNS policy applies to a Pod that does not set dnsPolicy?",
+  "a": "\"ClusterFirst\", not the policy named \"Default\".",
+  "key": [
+   "ClusterFirst",
+   "not \"Default\""
+  ],
+  "quote": "\"Default\" is not the default DNS policy. If dnsPolicy is not explicitly specified, then \"ClusterFirst\" is used.",
+  "src": "source:kubernetes/docs__concepts__services-networking__dns-pod-service.txt",
+  "p": 3,
+  "covers": [
+   "2.1"
+  ]
+ },
+ {
+  "id": "kcna-dns-clusterfirst-upstream",
+  "deck": "orchestration",
+  "q": "A Pod with the DNS policy \"ClusterFirst\" looks up www.kubernetes.io, which is not part of the cluster domain. What happens to the query?",
+  "a": "The DNS server forwards the query to an upstream nameserver.",
+  "key": [
+   "forwarded upstream"
+  ],
+  "quote": "\"ClusterFirst\": Any DNS query that does not match the configured cluster domain suffix, such as \"www.kubernetes.io\", is forwarded to an upstream nameserver by the DNS server.",
+  "src": "source:kubernetes/docs__concepts__services-networking__dns-pod-service.txt",
+  "p": 3,
+  "covers": [
+   "2.1"
+  ]
+ },
+ {
+  "id": "kcna-endpointslice-purpose",
+  "deck": "orchestration",
+  "q": "Where does Kubernetes keep the IP addresses of the backends of a Service?",
+  "a": "In EndpointSlices. A Service's backing endpoints are represented by a set of EndpointSlices associated with that Service.",
+  "key": [
+   "EndpointSlices",
+   "associated with the Service"
+  ],
+  "quote": "EndpointSlices track the IP addresses of backend endpoints. EndpointSlices are normally associated with a Service and the backend endpoints typically represent Pods. […] Kubernetes represents the backing endpoints of a Service with a set of EndpointSlices that are associated with that Service.",
+  "src": "source:kubernetes/docs__reference__glossary__endpoint-slice.txt",
+  "p": 2,
+  "covers": [
+   "2.1"
+  ]
+ },
+ {
+  "id": "kcna-cni-purpose",
+  "deck": "orchestration",
+  "q": "What is the Container Networking Interface (CNI) used for on Linux nodes?",
+  "a": "Most container runtimes use it to interact with the pod network implementation, which manages the pod network. That is why these implementations are often called CNI plugins.",
+  "key": [
+   "runtime talks to the pod network",
+   "CNI plugins"
+  ],
+  "quote": "The pod network itself is managed by a pod network implementation. On Linux, most container runtimes use the Container Networking Interface (CNI) to interact with the pod network implementation, so these implementations are often called CNI plugins.",
+  "src": "source:kubernetes/docs__concepts__services-networking.txt",
+  "p": 1,
+  "covers": [
+   "2.1"
+  ]
+ },
+ {
+  "id": "kcna-ip-assignment-components",
+  "deck": "orchestration",
+  "q": "Pods, Services and Nodes each need IP addresses. Which component assigns them in each case?",
+  "a": "Pods: the network plugin. Services: the kube-apiserver. Nodes: the kubelet or the cloud-controller-manager.",
+  "key": [
+   "Pods: network plugin",
+   "Services: kube-apiserver",
+   "Nodes: kubelet or cloud-controller-manager"
+  ],
+  "quote": "The network plugin is configured to assign IP addresses to Pods. […] The kube-apiserver is configured to assign IP addresses to Services. […] The kubelet or the cloud-controller-manager is configured to assign IP addresses to Nodes.",
+  "src": "source:kubernetes/docs__concepts__cluster-administration__networking.txt",
+  "p": 2,
+  "covers": [
+   "2.1"
+  ]
+ },
+ {
+  "id": "kcna-ingress-needs-controller",
+  "deck": "orchestration",
+  "q": "You create an Ingress resource in a fresh cluster, but nothing happens. What is probably missing?",
+  "a": "An Ingress controller. Creating only the Ingress resource has no effect.",
+  "key": [
+   "Ingress controller",
+   "resource alone has no effect"
+  ],
+  "quote": "You must have an Ingress controller to satisfy an Ingress. Only creating an Ingress resource has no effect.",
+  "src": "source:kubernetes/docs__concepts__services-networking__ingress.txt",
+  "p": 1,
+  "covers": [
+   "2.2"
+  ]
+ },
+ {
+  "id": "kcna-ingress-http-only",
+  "deck": "orchestration",
+  "q": "Can you publish a database that speaks its own TCP protocol through an Ingress? If not, what is typically used?",
+  "a": "No, an Ingress does not expose arbitrary ports or protocols. Services other than HTTP and HTTPS typically use a Service of type NodePort or LoadBalancer.",
+  "key": [
+   "no arbitrary ports or protocols",
+   "NodePort or LoadBalancer"
+  ],
+  "quote": "An Ingress does not expose arbitrary ports or protocols. Exposing services other than HTTP and HTTPS to the internet typically uses a service of type Service.Type=NodePort or Service.Type=LoadBalancer.",
+  "src": "source:kubernetes/docs__concepts__services-networking__ingress.txt",
+  "p": 1,
+  "covers": [
+   "2.2"
+  ]
+ },
+ {
+  "id": "kcna-ingress-frozen-status",
+  "deck": "orchestration",
+  "q": "What is the state of the Ingress API, and what does the Kubernetes project recommend for new work?",
+  "a": "It is frozen: no longer developed or changed, but there are no plans to remove it. The project recommends using Gateway instead.",
+  "key": [
+   "frozen",
+   "no plans to remove it",
+   "Gateway recommended"
+  ],
+  "quote": "The Kubernetes project recommends using Gateway instead of Ingress. The Ingress API has been frozen. […] The Kubernetes project has no plans to remove Ingress from Kubernetes. […] The Ingress API is no longer being developed, and will have no further changes or updates made to it.",
+  "src": "source:kubernetes/docs__concepts__services-networking__ingress.txt",
+  "p": 1,
+  "covers": [
+   "2.2"
+  ]
+ },
+ {
+  "id": "kcna-ingress-fanout",
+  "deck": "orchestration",
+  "q": "One IP address should serve several Services, chosen by the requested URI. What is this Ingress configuration called, and what does it save?",
+  "a": "A fanout. An Ingress allows you to keep the number of load balancers to a minimum.",
+  "key": [
+   "fanout",
+   "few load balancers"
+  ],
+  "quote": "A fanout configuration routes traffic from a single IP address to more than one Service, based on the HTTP URI being requested. An Ingress allows you to keep the number of load balancers down to a minimum.",
+  "src": "source:kubernetes/docs__concepts__services-networking__ingress.txt",
+  "p": 2,
+  "covers": [
+   "2.2"
+  ]
+ },
+ {
+  "id": "kcna-ingress-name-based-hosting",
+  "deck": "orchestration",
+  "q": "Two websites with different host names share one IP address. By what does an Ingress with name-based virtual hosting tell them apart?",
+  "a": "By the Host header of the request.",
+  "key": [
+   "Host header"
+  ],
+  "quote": "Name-based virtual hosts support routing HTTP traffic to multiple host names at the same IP address. […] The following Ingress tells the backing load balancer to route requests based on the Host header.",
+  "src": "source:kubernetes/docs__concepts__services-networking__ingress.txt",
+  "p": 2,
+  "covers": [
+   "2.2"
+  ]
+ },
+ {
+  "id": "kcna-ingress-tls-termination",
+  "deck": "orchestration",
+  "q": "You secure an Ingress with TLS. Is the traffic still encrypted on its way to the Service and the Pods?",
+  "a": "No. TLS termination is assumed at the ingress point, so the traffic to the Service and its Pods is in plaintext.",
+  "key": [
+   "ends at the ingress point",
+   "plaintext to Service and Pods"
+  ],
+  "quote": "You can secure an Ingress by specifying a Secret that contains a TLS private key and certificate. The Ingress resource only supports a single TLS port, 443, and assumes TLS termination at the ingress point (traffic to the Service and its Pods is in plaintext).",
+  "src": "source:kubernetes/docs__concepts__services-networking__ingress.txt",
+  "p": 2,
+  "covers": [
+   "2.2"
+  ]
+ },
+ {
+  "id": "kcna-ingress-path-prefix",
+  "deck": "orchestration",
+  "q": "An Ingress path /foo/bar has the type Prefix. Does it match requests for /foo/bar/baz and /foo/barbaz?",
+  "a": "It matches /foo/bar/baz but not /foo/barbaz, because matching is done path element by path element.",
+  "key": [
+   "/foo/bar/baz: yes",
+   "/foo/barbaz: no",
+   "element by element"
+  ],
+  "quote": "Matches based on a URL path prefix split by /. Matching is case sensitive and done on a path element by element basis. […] If the last element of the path is a substring of the last element in request path, it is not a match (for example: /foo/bar matches /foo/bar/baz, but does not match /foo/barbaz).",
+  "src": "source:kubernetes/docs__concepts__services-networking__ingress.txt",
+  "p": 3,
+  "covers": [
+   "2.2"
+  ]
+ },
+ {
+  "id": "kcna-ingress-default-class",
+  "deck": "orchestration",
+  "q": "A team creates Ingresses without an ingressClassName. How can a cluster administrator make sure they still get a class?",
+  "a": "Mark one IngressClass as the default with the annotation ingressclass.kubernetes.io/is-default-class set to true. New Ingresses without the field are then assigned it.",
+  "key": [
+   "default IngressClass",
+   "annotation is-default-class"
+  ],
+  "quote": "You can mark a particular IngressClass as default for your cluster. Setting the ingressclass.kubernetes.io/is-default-class annotation to true on an IngressClass resource will ensure that new Ingresses without an ingressClassName field specified will be assigned this default IngressClass.",
+  "src": "source:kubernetes/docs__concepts__services-networking__ingress.txt",
+  "p": 3,
+  "covers": [
+   "2.2"
+  ]
+ },
+ {
+  "id": "kcna-gateway-three-kinds",
+  "deck": "orchestration",
+  "q": "What does each of the Gateway API kinds GatewayClass, Gateway and HTTPRoute define?",
+  "a": "GatewayClass: a set of gateways with common configuration, managed by a controller. Gateway: an instance of traffic handling infrastructure. HTTPRoute: HTTP rules that map traffic from a Gateway listener to backend network endpoints.",
+  "key": [
+   "GatewayClass: common configuration",
+   "Gateway: infrastructure instance",
+   "HTTPRoute: HTTP rules"
+  ],
+  "quote": "GatewayClass: Defines a set of gateways with common configuration and managed by a controller that implements the class. […] Gateway: Defines an instance of traffic handling infrastructure, such as cloud load balancer. […] HTTPRoute: Defines HTTP-specific rules for mapping traffic from a Gateway listener to a representation of backend network endpoints.",
+  "src": "source:kubernetes/docs__concepts__services-networking__gateway.txt",
+  "p": 1,
+  "covers": [
+   "2.2"
+  ]
+ },
+ {
+  "id": "kcna-gateway-roles",
+  "deck": "orchestration",
+  "q": "The Gateway API is called role-oriented. What does that mean, and how do a cluster operator and an application developer differ in their concerns?",
+  "a": "Its kinds are modeled after organizational roles. The cluster operator is typically concerned with policies, network access and application permissions, the developer with application-level configuration and Service composition.",
+  "key": [
+   "modeled after roles",
+   "operator: policies and access",
+   "developer: application configuration"
+  ],
+  "quote": "Role-oriented: Gateway API kinds are modeled after organizational roles that are responsible for managing Kubernetes service networking: […] Cluster Operator: Manages clusters and is typically concerned with policies, network access, application permissions, etc. […] Application Developer: Manages an application running in a cluster and is typically concerned with application-level configuration and Service composition.",
+  "src": "source:kubernetes/docs__concepts__services-networking__gateway.txt",
+  "p": 2,
+  "covers": [
+   "2.2"
+  ]
+ },
+ {
+  "id": "kcna-gateway-custom-resources",
+  "deck": "orchestration",
+  "q": "Is the Gateway API available in Kubernetes without installing anything?",
+  "a": "No. Kubernetes does not implement its resources natively; they are defined as Custom Resources. You install the Gateway API CRDs or follow the instructions of your chosen implementation.",
+  "key": [
+   "not native",
+   "Custom Resources",
+   "install CRDs or an implementation"
+  ],
+  "quote": "Instead of Gateway API resources being natively implemented by Kubernetes, the specifications are defined as Custom Resources supported by a wide range of implementations. Install the Gateway API CRDs or follow the installation instructions of your selected implementation.",
+  "src": "source:kubernetes/docs__concepts__services-networking__gateway.txt",
+  "p": 2,
+  "covers": [
+   "2.2"
+  ]
+ },
+ {
+  "id": "kcna-gateway-more-expressive",
+  "deck": "orchestration",
+  "q": "You need header-based matching or traffic weighting. Why does the Gateway API suit this better than Ingress?",
+  "a": "Its kinds support these routing use cases directly. In Ingress they were only possible with custom annotations.",
+  "key": [
+   "supported by the kinds",
+   "Ingress: custom annotations"
+  ],
+  "quote": "Expressive: Gateway API kinds support functionality for common traffic routing use cases such as header-based matching, traffic weighting, and others that were only possible in Ingress by using custom annotations.",
+  "src": "source:kubernetes/docs__concepts__services-networking__gateway.txt",
+  "p": 2,
+  "covers": [
+   "2.2"
+  ]
+ },
+ {
+  "id": "kcna-gateway-migration",
+  "deck": "orchestration",
+  "q": "A team wants to move from Ingress to the Gateway API. Can it keep using its Ingress resources there?",
+  "a": "No. The Gateway API is the successor but does not include the Ingress kind, so a one-time conversion of the existing resources is necessary.",
+  "key": [
+   "no Ingress kind",
+   "one-time conversion"
+  ],
+  "quote": "Gateway API is the successor to the Ingress API. However, it does not include the Ingress kind. As a result, a one-time conversion from your existing Ingress resources to Gateway API resources is necessary.",
+  "src": "source:kubernetes/docs__concepts__services-networking__gateway.txt",
+  "p": 3,
+  "covers": [
+   "2.2"
+  ]
+ },
+ {
+  "id": "kcna-gateway-cross-namespace",
+  "deck": "orchestration",
+  "q": "An HTTPRoute in namespace \"shop\" should attach to a Gateway in namespace \"infra\". Does that work by default?",
+  "a": "No. By default a Gateway only accepts Routes from its own namespace. Routes from other namespaces require configuring allowedRoutes.",
+  "key": [
+   "same namespace by default",
+   "allowedRoutes"
+  ],
+  "quote": "By default, a Gateway only accepts Routes from the same namespace. Cross-namespace Routes require configuring allowedRoutes.",
+  "src": "source:kubernetes/docs__concepts__services-networking__gateway.txt",
+  "p": 3,
+  "covers": [
+   "2.2"
+  ]
+ },
+ {
+  "id": "kcna-netpol-default-open",
+  "deck": "orchestration",
+  "q": "A namespace has no network policies. Which traffic to and from its Pods is allowed by default?",
+  "a": "All ingress and egress traffic.",
+  "key": [
+   "everything allowed"
+  ],
+  "quote": "By default, if no policies exist in a namespace, then all ingress and egress traffic is allowed to and from pods in that namespace.",
+  "src": "source:kubernetes/docs__concepts__services-networking__network-policies.txt",
+  "p": 1,
+  "covers": [
+   "2.2"
+  ]
+ },
+ {
+  "id": "kcna-netpol-needs-plugin",
+  "deck": "orchestration",
+  "q": "You created a NetworkPolicy, but all traffic still gets through. Which cluster component should you check, and why?",
+  "a": "The network plugin. It implements network policies; without a controller that implements it, a NetworkPolicy has no effect.",
+  "key": [
+   "network plugin",
+   "must support NetworkPolicy"
+  ],
+  "quote": "Network policies are implemented by the network plugin. To use network policies, you must be using a networking solution which supports NetworkPolicy. Creating a NetworkPolicy resource without a controller that implements it will have no effect.",
+  "src": "source:kubernetes/docs__concepts__services-networking__network-policies.txt",
+  "p": 1,
+  "covers": [
+   "2.2"
+  ]
+ },
+ {
+  "id": "kcna-netpol-ingress-isolated",
+  "deck": "orchestration",
+  "q": "A policy with \"Ingress\" in its policyTypes selects a Pod. Which incoming connections are then still allowed?",
+  "a": "Only those from the Pod's own node and those allowed by the ingress list of a NetworkPolicy that applies to the Pod for ingress.",
+  "key": [
+   "from the Pod's node",
+   "from ingress lists of applying policies"
+  ],
+  "quote": "A pod is isolated for ingress if there is any NetworkPolicy that both selects the pod and has \"Ingress\" in its policyTypes; we say that such a policy applies to the pod for ingress. When a pod is isolated for ingress, the only allowed connections into the pod are those from the pod's node and those allowed by the ingress list of some NetworkPolicy that applies to the pod for ingress.",
+  "src": "source:kubernetes/docs__concepts__services-networking__network-policies.txt",
+  "p": 1,
+  "covers": [
+   "2.2"
+  ]
+ },
+ {
+  "id": "kcna-netpol-additive",
+  "deck": "orchestration",
+  "q": "Two network policies for the same Pod and direction allow different sources. Which one wins?",
+  "a": "Neither. Policies are additive: the union of what they allow is allowed, and the order of evaluation does not matter.",
+  "key": [
+   "no conflict",
+   "union",
+   "order irrelevant"
+  ],
+  "quote": "Network policies do not conflict; they are additive. If any policy or policies apply to a given pod for a given direction, the connections allowed in that direction from that pod is the union of what the applicable policies allow. Thus, order of evaluation does not affect the policy result.",
+  "src": "source:kubernetes/docs__concepts__services-networking__network-policies.txt",
+  "p": 2,
+  "covers": [
+   "2.2"
+  ]
+ },
+ {
+  "id": "kcna-netpol-both-sides",
+  "deck": "orchestration",
+  "q": "The ingress policy of Pod B allows traffic from Pod A, but the egress policy of Pod A does not allow traffic to B. Does the connection work?",
+  "a": "No. Both the egress policy on the source and the ingress policy on the destination must allow it.",
+  "key": [
+   "both sides must allow it"
+  ],
+  "quote": "For a connection from a source pod to a destination pod to be allowed, both the egress policy on the source pod and the ingress policy on the destination pod need to allow the connection. If either side does not allow the connection, it will not happen.",
+  "src": "source:kubernetes/docs__concepts__services-networking__network-policies.txt",
+  "p": 2,
+  "covers": [
+   "2.2"
+  ]
+ },
+ {
+  "id": "kcna-netpol-deny-egress-dns",
+  "deck": "orchestration",
+  "q": "After a default deny-all egress policy, Pods can no longer resolve names. Why, and what do you do?",
+  "a": "The policy also blocks DNS traffic. Add a separate NetworkPolicy that allows egress to the cluster's DNS service.",
+  "key": [
+   "DNS is blocked too",
+   "allow egress to cluster DNS"
+  ],
+  "quote": "A default deny-all egress policy also blocks DNS traffic. If your workloads need DNS resolution, you must add a separate NetworkPolicy that allows egress to your cluster's DNS service.",
+  "src": "source:kubernetes/docs__concepts__services-networking__network-policies.txt",
+  "p": 2,
+  "covers": [
+   "2.2"
+  ]
+ },
+ {
+  "id": "kcna-netpol-empty-podselector",
+  "deck": "orchestration",
+  "q": "Which Pods does a NetworkPolicy apply to if its podSelector is empty?",
+  "a": "All Pods in the namespace.",
+  "key": [
+   "all Pods in the namespace"
+  ],
+  "quote": "podSelector: Each NetworkPolicy includes a podSelector which selects the grouping of pods to which the policy applies. […] An empty podSelector selects all pods in the namespace.",
+  "src": "source:kubernetes/docs__concepts__services-networking__network-policies.txt",
+  "p": 2,
+  "covers": [
+   "2.2"
+  ]
+ },
+ {
+  "id": "kcna-netpol-no-tls",
+  "deck": "orchestration",
+  "q": "You want to enforce a TLS rule between Pods with the NetworkPolicy API. Is that possible?",
+  "a": "No. Anything related to TLS cannot (yet) be done with the NetworkPolicy API; use a service mesh or an ingress controller for it.",
+  "key": [
+   "not possible",
+   "service mesh or ingress controller"
+  ],
+  "quote": "In case you are new to network security in Kubernetes, its worth noting that the following User Stories cannot (yet) be implemented using the NetworkPolicy API. […] Anything TLS related (use a service mesh or ingress controller for this).",
+  "src": "source:kubernetes/docs__concepts__services-networking__network-policies.txt",
+  "p": 3,
+  "covers": [
+   "2.2"
+  ]
+ },
+ {
+  "id": "kcna-sec-admission-vs-authz",
+  "deck": "orchestration",
+  "q": "What can admission control modules look at in an API request that authorization modules cannot?",
+  "a": "The contents of the object that is being created or modified. They get this in addition to the attributes available to authorization modules.",
+  "key": [
+   "the object's contents",
+   "in addition to the authorization attributes"
+  ],
+  "quote": "Admission Control modules are software modules that can modify or reject requests. In addition to the attributes available to Authorization modules, Admission Control modules can access the contents of the object that is being created or modified.",
+  "src": "source:kubernetes/docs__concepts__security__controlling-access.txt",
+  "p": 2,
+  "covers": [
+   "2.3"
+  ]
+ },
+ {
+  "id": "kcna-sec-rbac-wildcards",
+  "deck": "orchestration",
+  "q": "Why is a wildcard permission for all resources riskier than it looks at first?",
+  "a": "It gives rights not only to all object types that exist in the cluster now but also to those created in the future.",
+  "key": [
+   "existing object types",
+   "future object types too"
+  ],
+  "quote": "Avoid providing wildcard permissions when possible, especially to all resources. As Kubernetes is an extensible system, providing wildcard access gives rights not just to all object types that currently exist in the cluster, but also to all object types which are created in the future.",
+  "src": "source:kubernetes/docs__concepts__security__rbac-good-practices.txt",
+  "p": 2,
+  "covers": [
+   "2.3"
+  ]
+ },
+ {
+  "id": "kcna-sec-service-account-purpose",
+  "deck": "orchestration",
+  "q": "A Pod has to identify itself to the API server. Which kind of account is made for this, and how does it differ from a person's account?",
+  "a": "A service account (ServiceAccount). It is a non-human account that gives a distinct identity in the cluster; Pods and system components can use its credentials.",
+  "key": [
+   "ServiceAccount",
+   "non-human account",
+   "distinct identity"
+  ],
+  "quote": "A service account is a type of non-human account that, in Kubernetes, provides a distinct identity in a Kubernetes cluster. Application Pods, system components, and entities inside and outside the cluster can use a specific ServiceAccount's credentials to identify as that ServiceAccount.",
+  "src": "source:kubernetes/docs__concepts__security__service-accounts.txt",
+  "p": 1,
+  "covers": [
+   "2.3"
+  ]
+ },
+ {
+  "id": "kcna-sec-service-account-no-token",
+  "deck": "orchestration",
+  "q": "A Pod never calls the Kubernetes API. How do you stop Kubernetes from automatically injecting ServiceAccount credentials into it?",
+  "a": "Set the field automountServiceAccountToken to false in the Pod specification.",
+  "key": [
+   "automountServiceAccountToken: false"
+  ],
+  "quote": "To prevent Kubernetes from automatically injecting credentials for a specified ServiceAccount or the default ServiceAccount, set the automountServiceAccountToken field in your Pod specification to false.",
+  "src": "source:kubernetes/docs__concepts__security__service-accounts.txt",
+  "p": 3,
+  "covers": [
+   "2.3"
+  ]
+ },
+ {
+  "id": "kcna-sec-secret-pod-creation",
+  "deck": "orchestration",
+  "q": "A user has no right to read Secrets but may create Pods in a namespace. Why is this still a risk for the Secrets there?",
+  "a": "Anyone authorized to create a Pod in a namespace can use that access to read any Secret in the namespace, also indirectly, for example by creating a Deployment.",
+  "key": [
+   "Pod creation gives access to Secrets",
+   "also via a Deployment"
+  ],
+  "quote": "Additionally, anyone who is authorized to create a Pod in a namespace can use that access to read any Secret in that namespace; this includes indirect access such as the ability to create a Deployment.",
+  "src": "source:kubernetes/docs__concepts__configuration__secret.txt",
+  "p": 2,
+  "covers": [
+   "2.3"
+  ]
+ },
+ {
+  "id": "kcna-sec-pss-three-levels",
+  "deck": "orchestration",
+  "q": "Name the three Pod Security Standards from most to least permissive and say how strict each one is.",
+  "a": "Privileged: unrestricted. Baseline: minimally restrictive, prevents known privilege escalations. Restricted: heavily restricted, follows current Pod hardening best practices.",
+  "key": [
+   "Privileged: unrestricted",
+   "Baseline: minimally restrictive",
+   "Restricted: heavily restricted"
+  ],
+  "quote": "| Privileged | Unrestricted policy, providing the widest possible level of permissions. This policy allows for known privilege escalations. | […] | Baseline | Minimally restrictive policy which prevents known privilege escalations. Allows the default (minimally specified) Pod configuration. | […] | Restricted | Heavily restricted policy, following current Pod hardening best practices. |",
+  "src": "source:kubernetes/docs__concepts__security__pod-security-standards.txt",
+  "p": 1,
+  "covers": [
+   "2.3"
+  ]
+ },
+ {
+  "id": "kcna-sec-psa-modes",
+  "deck": "orchestration",
+  "q": "You want to see which Pods would violate a Pod Security Standard without blocking them yet. Which Pod Security admission modes suit this, and which one rejects Pods?",
+  "a": "\"audit\" and \"warn\" allow the Pods but add an audit annotation or a user-facing warning. \"enforce\" rejects them.",
+  "key": [
+   "audit: audit annotation",
+   "warn: user warning",
+   "enforce: rejects"
+  ],
+  "quote": "| enforce | Policy violations will cause the pod to be rejected. | […] | audit | Policy violations will trigger the addition of an audit annotation to the event recorded in the audit log, but are otherwise allowed. | […] | warn | Policy violations will trigger a user-facing warning, but are otherwise allowed. |",
+  "src": "source:kubernetes/docs__concepts__security__pod-security-admission.txt",
+  "p": 2,
+  "covers": [
+   "2.3"
+  ]
+ },
+ {
+  "id": "kcna-sec-psa-namespace-level",
+  "deck": "orchestration",
+  "q": "What does Kubernetes offer built in to enforce the Pod Security Standards, and at which level are the restrictions applied?",
+  "a": "The Pod Security admission controller. The restrictions are applied at the namespace level when Pods are created.",
+  "key": [
+   "Pod Security admission controller",
+   "namespace level",
+   "at Pod creation"
+  ],
+  "quote": "Kubernetes offers a built-in Pod Security admission controller to enforce the Pod Security Standards. Pod security restrictions are applied at the namespace level when pods are created.",
+  "src": "source:kubernetes/docs__concepts__security__pod-security-admission.txt",
+  "p": 2,
+  "covers": [
+   "2.3"
+  ]
+ },
+ {
+  "id": "kcna-sec-security-context-use",
+  "deck": "orchestration",
+  "q": "In which field of a Pod or container do you define the user that its processes run as, and what else belongs there?",
+  "a": "In securityContext. It also holds the group that processes run as, privilege settings, and security policies such as SELinux, AppArmor or seccomp.",
+  "key": [
+   "securityContext",
+   "user and group",
+   "privileges and security policies"
+  ],
+  "quote": "The securityContext field defines privilege and access control settings for a Pod or container. […] In a securityContext, you can define: the user that processes run as, the group that processes run as, and privilege settings. You can also configure security policies (for example: SELinux, AppArmor or seccomp).",
+  "src": "source:kubernetes/docs__reference__glossary__security-context.txt",
+  "p": 1,
+  "covers": [
+   "2.3"
+  ]
+ },
+ {
+  "id": "kcna-sec-capabilities-vs-root",
+  "deck": "orchestration",
+  "q": "A process needs one special privilege but should not get everything root can do. Which security context setting fits?",
+  "a": "Linux Capabilities. They give a process some privileges but not all the privileges of the root user.",
+  "key": [
+   "Linux Capabilities",
+   "some privileges, not all of root"
+  ],
+  "quote": "A security context defines privilege and access control settings for a Pod or Container. Security context settings include, but are not limited to: […] Linux Capabilities: Give a process some privileges, but not all the privileges of the root user.",
+  "src": "source:kubernetes/docs__tasks__configure-pod-container__security-context.txt",
+  "p": 3,
+  "covers": [
+   "2.3"
+  ]
+ },
+ {
+  "id": "kcna-sec-supply-chain-images",
+  "deck": "orchestration",
+  "q": "What can you do to keep container images and other artifacts trustworthy? Name three measures.",
+  "a": "Scan images and artifacts for known vulnerabilities, distribute software with encryption in transit and a chain of trust, and restrict access to artifacts, for example with a private registry.",
+  "key": [
+   "scan for vulnerabilities",
+   "encrypted distribution, chain of trust",
+   "restrict access"
+  ],
+  "quote": "Scan container images and other artifacts for known vulnerabilities. […] Ensure that software distribution uses encryption in transit, with a chain of trust for the software source. […] Restrict access to artifacts. Place container images in a private registry that only allows authorized clients to pull images.",
+  "src": "source:kubernetes/docs__concepts__security__cloud-native-security.txt",
+  "p": 2,
+  "covers": [
+   "2.3"
+  ]
+ },
+ {
+  "id": "kcna-sec-in-transit-tls",
+  "deck": "orchestration",
+  "q": "What does Kubernetes use to protect API traffic, and what should you take care of when deploying the cluster?",
+  "a": "TLS. Deploy the cluster using TLS, including for traffic between nodes and the control plane, and protect the encryption keys.",
+  "key": [
+   "TLS",
+   "nodes and control plane",
+   "protect the keys"
+  ],
+  "quote": "Kubernetes uses TLS to protect API traffic; make sure to deploy the cluster using TLS (including for traffic between nodes and the control plane) and protect the encryption keys.",
+  "src": "source:kubernetes/docs__concepts__security__cloud-native-security.txt",
+  "p": 2,
+  "covers": [
+   "2.3"
+  ]
+ },
+ {
+  "id": "kcna-sec-container-os",
+  "deck": "orchestration",
+  "q": "Why run nodes on an operating system that is built specifically for containers?",
+  "a": "It is typically a read-only system that provides only the services essential for running containers. It helps isolate system components and presents a reduced attack surface in case of a container escape.",
+  "key": [
+   "only essential services",
+   "reduced attack surface"
+  ],
+  "quote": "Run a specialized operating system on your nodes that is designed specifically for running containerized workloads. This is typically based on a read-only operating system (immutable image) that provides only the services essential for running containers. […] Container-specific operating systems help isolate system components and present a reduced attack surface in case of a container escape.",
+  "src": "source:kubernetes/docs__concepts__security__cloud-native-security.txt",
+  "p": 3,
+  "covers": [
+   "2.3"
+  ]
+ },
+ {
+  "id": "kcna-ts-first-check-nodes",
+  "deck": "orchestration",
+  "q": "Your whole cluster behaves strangely and the application is ruled out as the cause. What do you check first?",
+  "a": "Whether all nodes are registered correctly: all expected nodes are present and all are in the Ready state.",
+  "key": [
+   "nodes registered",
+   "all Ready"
+  ],
+  "quote": "The first thing to debug in your cluster is if your nodes are all registered correctly. […] And verify that all of the nodes you expect to see are present and that they are all in the Ready state.",
+  "src": "source:kubernetes/docs__tasks__debug__debug-cluster.txt",
+  "p": 1,
+  "covers": [
+   "2.4"
+  ]
+ },
+ {
+  "id": "kcna-ts-node-notready-eviction",
+  "deck": "orchestration",
+  "q": "A node is cut off from the network. What do its events show, and what happens to its Pods after a while?",
+  "a": "The events show that the node is NotReady. The Pods are evicted after five minutes of NotReady status.",
+  "key": [
+   "NotReady",
+   "evicted after five minutes"
+  ],
+  "quote": "For example, here's what you'll see if a node is down (disconnected from the network, or kubelet dies and won't restart, etc.). Notice the events that show the node is NotReady, and also notice that the pods are no longer running (they are evicted after five minutes of NotReady status).",
+  "src": "source:kubernetes/docs__tasks__debug__debug-cluster.txt",
+  "p": 2,
+  "covers": [
+   "2.4"
+  ]
+ },
+ {
+  "id": "kcna-ts-apiserver-down",
+  "deck": "orchestration",
+  "q": "The API server crashes. Do running applications stop at once? What no longer works?",
+  "a": "No. Existing Pods and Services should continue to work normally unless they depend on the Kubernetes API. But you cannot stop, update or start Pods and Services.",
+  "key": [
+   "running Pods should continue",
+   "no starting, stopping or updating"
+  ],
+  "quote": "API server VM shutdown or apiserver crashing […] unable to stop, update, or start new pods, services, replication controller […] existing pods and services should continue to work normally unless they depend on the Kubernetes API",
+  "src": "source:kubernetes/docs__tasks__debug__debug-cluster.txt",
+  "p": 1,
+  "covers": [
+   "2.4"
+  ]
+ },
+ {
+  "id": "kcna-ts-pod-pending",
+  "deck": "orchestration",
+  "q": "A Pod stays in Pending. What does this state tell you, what is generally the reason, and where do you find it?",
+  "a": "The Pod cannot be scheduled onto a node, generally because there are insufficient resources. The output of \"kubectl describe\" should contain messages from the scheduler.",
+  "key": [
+   "not schedulable",
+   "insufficient resources",
+   "kubectl describe"
+  ],
+  "quote": "If a Pod is stuck in Pending it means that it can not be scheduled onto a node. Generally this is because there are insufficient resources of one type or another that prevent scheduling. Look at the output of the kubectl describe ... command above. There should be messages from the scheduler about why it can not schedule your pod.",
+  "src": "source:kubernetes/docs__tasks__debug__debug-application__debug-pods.txt",
+  "p": 1,
+  "covers": [
+   "2.4"
+  ]
+ },
+ {
+  "id": "kcna-ts-pod-pending-fix",
+  "deck": "orchestration",
+  "q": "A Pod is Pending because the cluster has run out of CPU or memory. Which three ways out are there?",
+  "a": "Delete Pods, adjust resource requests, or add new nodes to the cluster.",
+  "key": [
+   "delete Pods",
+   "adjust requests",
+   "add nodes"
+  ],
+  "quote": "You don't have enough resources: You may have exhausted the supply of CPU or Memory in your cluster, in this case you need to delete Pods, adjust resource requests, or add new nodes to your cluster.",
+  "src": "source:kubernetes/docs__tasks__debug__debug-application__debug-pods.txt",
+  "p": 2,
+  "covers": [
+   "2.4"
+  ]
+ },
+ {
+  "id": "kcna-ts-service-no-endpoints",
+  "deck": "orchestration",
+  "q": "A Service exists, but its EndpointSlice lists no endpoints although the Pods are running. Where do you look for the mistake?",
+  "a": "Compare the Service's spec.selector with the labels on the Pods. A common mistake is a typo or a selector that does not match the labels.",
+  "key": [
+   "spec.selector",
+   "Pod labels",
+   "typo"
+  ],
+  "quote": "If the ENDPOINTS column is <none>, you should check that the spec.selector field of your Service actually selects for metadata.labels values on your Pods. A common mistake is to have a typo or other error, such as the Service selecting for app=hostnames, but the Deployment specifying run=hostnames, as in versions previous to 1.18, where the kubectl run command could have been also used to create a Deployment.",
+  "src": "source:kubernetes/docs__tasks__debug__debug-application__debug-service.txt",
+  "p": 1,
+  "covers": [
+   "2.4"
+  ]
+ },
+ {
+  "id": "kcna-ts-service-targetport",
+  "deck": "orchestration",
+  "q": "A Service is found, but requests to it fail. What should you check about its ports?",
+  "a": "Check that the Service matches the Pods' port, in particular whether targetPort is correct, since some Pods use a different port than the Service.",
+  "key": [
+   "targetPort",
+   "must match the Pods' port"
+  ],
+  "quote": "It might sound silly, but you should really double and triple check that your Service is correct and matches your Pod's port. Read back your Service and verify it: […] Is the targetPort correct for your Pods (some Pods use a different port than the Service)?",
+  "src": "source:kubernetes/docs__tasks__debug__debug-application__debug-service.txt",
+  "p": 2,
+  "covers": [
+   "2.4"
+  ]
+ },
+ {
+  "id": "kcna-ts-service-proxy-suspect",
+  "deck": "orchestration",
+  "q": "The Service is running, has EndpointSlices, and the Pods answer directly. What do you suspect next, and which program is that on most clusters?",
+  "a": "The Service proxy mechanism. On most clusters this is kube-proxy, which runs on every node.",
+  "key": [
+   "Service proxy",
+   "kube-proxy on most clusters"
+  ],
+  "quote": "If you get here, your Service is running, has EndpointSlices, and your Pods are actually serving. At this point, the whole Service proxy mechanism is suspect. […] The default implementation of Services, and the one used on most clusters, is kube-proxy. This is a program that runs on every node and configures one of a small set of mechanisms for providing the Service abstraction.",
+  "src": "source:kubernetes/docs__tasks__debug__debug-application__debug-service.txt",
+  "p": 3,
+  "covers": [
+   "2.4"
+  ]
+ },
+ {
+  "id": "kcna-ts-dns-coredns-pod",
+  "deck": "orchestration",
+  "q": "Name lookups inside Pods fail with \"can't resolve\". What do you check about the DNS add-on, and what if it is missing?",
+  "a": "Use \"kubectl get pods\" to verify that the DNS Pod is running. If no CoreDNS Pod is running, the add-on may not be deployed by default and you have to deploy it manually.",
+  "key": [
+   "is the DNS Pod running?",
+   "deploy CoreDNS manually"
+  ],
+  "quote": "Errors such as the following indicate a problem with the CoreDNS add-on or with associated Services: […] Use the kubectl get pods command to verify that the DNS pod is running. […] If you see that no CoreDNS Pod is running or that the Pod has failed/completed, the DNS add-on may not be deployed by default in your current environment and you will have to deploy it manually.",
+  "src": "source:kubernetes/docs__tasks__administer-cluster__dns-debugging-resolution.txt",
+  "p": 2,
+  "covers": [
+   "2.4"
+  ]
+ },
+ {
+  "id": "kcna-ts-kubectl-context",
+  "deck": "orchestration",
+  "q": "kubectl works but shows resources of a different cluster than you expected. What should you check?",
+  "a": "Whether you are using the correct context, since Kubernetes supports multiple clusters and contexts.",
+  "key": [
+   "correct context"
+  ],
+  "quote": "Kubernetes supports multiple clusters and contexts. Ensure that you are using the correct context to interact with your cluster.",
+  "src": "source:kubernetes/docs__tasks__debug__debug-cluster__troubleshoot-kubectl.txt",
+  "p": 3,
+  "covers": [
+   "2.4"
+  ]
+ },
+ {
+  "id": "kcna-ts-debug-node-without-ssh",
+  "deck": "orchestration",
+  "q": "You have to investigate a node but cannot reach it over SSH. Which kubectl command helps, and how does it work?",
+  "a": "\"kubectl debug node\". It deploys a Pod to the node, and this Pod opens an interactive shell there.",
+  "key": [
+   "kubectl debug node",
+   "Pod with interactive shell"
+  ],
+  "quote": "Use the kubectl debug node command to deploy a Pod to a Node that you want to troubleshoot. This command is helpful in scenarios where you can't access your Node by using an SSH connection. When the Pod is created, the Pod opens an interactive shell on the Node.",
+  "src": "source:kubernetes/docs__tasks__debug__debug-cluster__kubectl-node-debug.txt",
+  "p": 2,
+  "covers": [
+   "2.4"
+  ]
+ },
+ {
+  "id": "kcna-ts-debug-node-limit",
+  "deck": "orchestration",
+  "q": "When does \"kubectl debug node\" not help you with a faulty node?",
+  "a": "When the node is down, for example disconnected from the network or with a kubelet that died and does not restart.",
+  "key": [
+   "node is down"
+  ],
+  "quote": "The kubectl debug node command won't work if the Node is down (disconnected from the network, or kubelet dies and won't restart, etc.).",
+  "src": "source:kubernetes/docs__tasks__debug__debug-cluster__kubectl-node-debug.txt",
+  "p": 3,
+  "covers": [
+   "2.4"
+  ]
+ },
+ {
+  "id": "kcna-ts-crictl",
+  "deck": "orchestration",
+  "q": "You are logged in on a node and want to inspect containers directly at the container runtime. Which tool is meant for this?",
+  "a": "crictl, a command-line interface for CRI-compatible container runtimes. You can use it to inspect and debug runtimes and applications on a node.",
+  "key": [
+   "crictl",
+   "CRI-compatible runtimes"
+  ],
+  "quote": "crictl is a command-line interface for CRI-compatible container runtimes. You can use it to inspect and debug container runtimes and applications on a Kubernetes node. crictl and its source are hosted in the cri-tools repository.",
+  "src": "source:kubernetes/docs__tasks__debug__debug-cluster__crictl.txt",
+  "p": 2,
+  "covers": [
+   "2.4"
+  ]
+ },
+ {
+  "id": "kcna-ts-kubelet-logs-systemd",
+  "deck": "orchestration",
+  "q": "Where do you find the kubelet's logs on a Linux node with systemd, and where without systemd?",
+  "a": "With systemd they go to journald by default and you read them with journalctl. Without systemd the kubelet writes .log files in /var/log.",
+  "key": [
+   "systemd: journalctl",
+   "otherwise: /var/log"
+  ],
+  "quote": "On Linux nodes that use systemd, the kubelet and container runtime write to journald by default. You use journalctl to read the systemd journal; for example: journalctl -u kubelet. […] If systemd is not present, the kubelet and container runtime write to .log files in the /var/log directory.",
+  "src": "source:kubernetes/docs__concepts__cluster-administration__logging.txt",
+  "p": 2,
+  "covers": [
+   "2.4"
+  ]
+ },
+ {
+  "id": "kcna-ts-node-problem-detector",
+  "deck": "orchestration",
+  "q": "You want problems on nodes to be reported to the API server automatically. What can you run for this, and in which form?",
+  "a": "Node Problem Detector, as a DaemonSet or as a standalone daemon. It reports problems as Node Conditions or Events.",
+  "key": [
+   "Node Problem Detector",
+   "DaemonSet or daemon",
+   "Node Conditions or Events"
+  ],
+  "quote": "Node Problem Detector is a daemon for monitoring and reporting about a node's health. You can run Node Problem Detector as a DaemonSet or as a standalone daemon. Node Problem Detector collects information about node problems from various daemons and reports these conditions to the API server as Node Conditions or as Events.",
+  "src": "source:kubernetes/docs__tasks__debug__debug-cluster__monitor-node-health.txt",
+  "p": 3,
+  "covers": [
+   "2.4"
+  ]
+ },
+ {
+  "id": "kcna-sto-why-volumes",
+  "deck": "orchestration",
+  "q": "Which two problems of containers do Kubernetes volumes help to solve?",
+  "a": "Files in a container are ephemeral and are lost when it crashes or is stopped, and several containers in a Pod may need to share files.",
+  "key": [
+   "files are ephemeral",
+   "sharing files between containers"
+  ],
+  "quote": "On-disk files in a container are ephemeral, which presents some problems for non-trivial applications when running in containers. One problem occurs when a container crashes or is stopped; the container state is not saved, so all of the files that were created or modified during the lifetime of the container are lost. […] Another problem occurs when multiple containers are running in a Pod and need to share files. […] The Kubernetes volume abstraction can help you to solve both of these problems.",
+  "src": "source:kubernetes/docs__concepts__storage__volumes.txt",
+  "p": 1,
+  "covers": [
+   "2.5"
+  ]
+ },
+ {
+  "id": "kcna-sto-ephemeral-vs-persistent",
+  "deck": "orchestration",
+  "q": "A Pod is deleted. What happens to its ephemeral volumes and what to its persistent volumes?",
+  "a": "Kubernetes destroys the ephemeral volumes, but it does not destroy the persistent volumes; they exist beyond the lifetime of any individual Pod.",
+  "key": [
+   "ephemeral: destroyed",
+   "persistent: kept"
+  ],
+  "quote": "Ephemeral volume types have a lifetime linked to a specific Pod, but persistent volumes exist beyond the lifetime of any individual Pod. When a Pod ceases to exist, Kubernetes destroys ephemeral volumes; however, Kubernetes does not destroy persistent volumes.",
+  "src": "source:kubernetes/docs__concepts__storage__volumes.txt",
+  "p": 1,
+  "covers": [
+   "2.5"
+  ]
+ },
+ {
+  "id": "kcna-sto-container-restart",
+  "deck": "orchestration",
+  "q": "Only a container restarts, the Pod stays. Is the data in the Pod's volumes lost, for example in an ephemeral one?",
+  "a": "No. For any kind of volume in a Pod, data is preserved across container restarts.",
+  "key": [
+   "preserved",
+   "any kind of volume"
+  ],
+  "quote": "For any kind of volume in a given Pod, data is preserved across container restarts.",
+  "src": "source:kubernetes/docs__concepts__storage__volumes.txt",
+  "p": 2,
+  "covers": [
+   "2.5"
+  ]
+ },
+ {
+  "id": "kcna-sto-emptydir",
+  "deck": "orchestration",
+  "q": "A Pod needs scratch space that may vanish together with it. Which volume type fits, and when is it created and deleted?",
+  "a": "emptyDir. It is initialized empty when the Pod is assigned to a node and deleted when the Pod is removed from that node.",
+  "key": [
+   "emptyDir",
+   "created when assigned to the node",
+   "deleted with the Pod"
+  ],
+  "quote": "emptyDir: empty scratch space that is initialized when the Pod is assigned to a node, and is deleted when the Pod is removed from that node.",
+  "src": "source:kubernetes/docs__concepts__storage__volumes.txt",
+  "p": 1,
+  "covers": [
+   "2.5"
+  ]
+ },
+ {
+  "id": "kcna-sto-pv-vs-pvc",
+  "deck": "orchestration",
+  "q": "Which of the two is the storage and which is the request: PersistentVolume or PersistentVolumeClaim?",
+  "a": "The PersistentVolume is a piece of storage in the cluster, provisioned by an administrator or dynamically. The PersistentVolumeClaim is a user's request for storage.",
+  "key": [
+   "PV: piece of storage",
+   "PVC: request by a user"
+  ],
+  "quote": "A PersistentVolume (PV) is a piece of storage in the cluster that has been provisioned by an administrator or dynamically provisioned using Storage Classes. […] A PersistentVolumeClaim (PVC) is a request for storage by a user.",
+  "src": "source:kubernetes/docs__concepts__storage__persistent-volumes.txt",
+  "p": 1,
+  "covers": [
+   "2.5"
+  ]
+ },
+ {
+  "id": "kcna-sto-pod-uses-claim",
+  "deck": "orchestration",
+  "q": "A Pod should use a PersistentVolume. What does the Pod refer to, and how does the cluster find the right volume?",
+  "a": "The Pod uses the claim as a volume. The cluster inspects the claim to find the bound volume and mounts it for the Pod.",
+  "key": [
+   "Pod uses the claim",
+   "cluster finds the bound volume"
+  ],
+  "quote": "Pods use claims as volumes. The cluster inspects the claim to find the bound volume and mounts that volume for a Pod.",
+  "src": "source:kubernetes/docs__concepts__storage__persistent-volumes.txt",
+  "p": 2,
+  "covers": [
+   "2.5"
+  ]
+ },
+ {
+  "id": "kcna-sto-claim-unbound",
+  "deck": "orchestration",
+  "q": "The cluster has only 50Gi volumes, and a user claims 100Gi. What happens to the claim?",
+  "a": "It does not match and stays unbound until a matching volume becomes available.",
+  "key": [
+   "stays unbound",
+   "until a matching volume exists"
+  ],
+  "quote": "Claims will remain unbound indefinitely if a matching volume does not exist. Claims will be bound as matching volumes become available. For example, a cluster provisioned with many 50Gi PVs would not match a PVC requesting 100Gi.",
+  "src": "source:kubernetes/docs__concepts__storage__persistent-volumes.txt",
+  "p": 2,
+  "covers": [
+   "2.5"
+  ]
+ },
+ {
+  "id": "kcna-sto-dynamic-provisioning",
+  "deck": "orchestration",
+  "q": "What work does dynamic volume provisioning save cluster administrators, and what triggers it?",
+  "a": "They do not need to pre-provision storage. It is provisioned automatically when users create PersistentVolumeClaim objects.",
+  "key": [
+   "no pre-provisioning",
+   "triggered by a PVC"
+  ],
+  "quote": "Dynamic volume provisioning allows storage volumes to be created on-demand. Without dynamic provisioning, cluster administrators have to manually make calls to their cloud or storage provider to create new storage volumes, and then create PersistentVolume objects to represent them in Kubernetes. The dynamic provisioning feature eliminates the need for cluster administrators to pre-provision storage. Instead, it automatically provisions storage when users create PersistentVolumeClaim objects.",
+  "src": "source:kubernetes/docs__concepts__storage__dynamic-provisioning.txt",
+  "p": 1,
+  "covers": [
+   "2.5"
+  ]
+ },
+ {
+  "id": "kcna-sto-storageclass-purpose",
+  "deck": "orchestration",
+  "q": "What must an administrator create before users can get dynamically provisioned volumes, and what does this object define?",
+  "a": "One or more StorageClass objects. They define which provisioner is used and which parameters are passed to it.",
+  "key": [
+   "StorageClass",
+   "provisioner",
+   "parameters"
+  ],
+  "quote": "To enable dynamic provisioning, a cluster administrator needs to pre-create one or more StorageClass objects for users. StorageClass objects define which provisioner should be used and what parameters should be passed to that provisioner when dynamic provisioning is invoked.",
+  "src": "source:kubernetes/docs__concepts__storage__dynamic-provisioning.txt",
+  "p": 1,
+  "covers": [
+   "2.5"
+  ]
+ },
+ {
+  "id": "kcna-sto-default-storageclass",
+  "deck": "orchestration",
+  "q": "A default StorageClass exists and a user creates a claim without storageClassName. What happens to the claim?",
+  "a": "The DefaultStorageClass admission controller automatically adds the storageClassName field pointing to the default class.",
+  "key": [
+   "default class is added",
+   "admission controller"
+  ],
+  "quote": "When a default StorageClass exists in a cluster and a user creates a PersistentVolumeClaim with storageClassName unspecified, the DefaultStorageClass admission controller automatically adds the storageClassName field pointing to the default storage class.",
+  "src": "source:kubernetes/docs__concepts__storage__dynamic-provisioning.txt",
+  "p": 3,
+  "covers": [
+   "2.5"
+  ]
+ },
+ {
+  "id": "kcna-sto-rwo-same-node",
+  "deck": "orchestration",
+  "q": "Does the access mode ReadWriteOnce guarantee that only one Pod uses the volume?",
+  "a": "No. It means read-write by a single node; several Pods running on that node can still access the volume.",
+  "key": [
+   "single node",
+   "several Pods on that node possible"
+  ],
+  "quote": "ReadWriteOnce : the volume can be mounted as read-write by a single node. ReadWriteOnce access mode still can allow multiple pods to access (read from or write to) that volume when the pods are running on the same node.",
+  "src": "source:kubernetes/docs__concepts__storage__persistent-volumes.txt",
+  "p": 2,
+  "covers": [
+   "2.5"
+  ]
+ },
+ {
+  "id": "kcna-sto-rwx",
+  "deck": "orchestration",
+  "q": "Pods on many different nodes must write to the same volume. Which access mode do you need, and which one would only let them read?",
+  "a": "ReadWriteMany for read-write by many nodes. ReadOnlyMany only allows read-only mounts by many nodes.",
+  "key": [
+   "ReadWriteMany",
+   "ReadOnlyMany: read only"
+  ],
+  "quote": "ReadOnlyMany : the volume can be mounted as read-only by many nodes. […] ReadWriteMany : the volume can be mounted as read-write by many nodes.",
+  "src": "source:kubernetes/docs__concepts__storage__persistent-volumes.txt",
+  "p": 1,
+  "covers": [
+   "2.5"
+  ]
+ },
+ {
+  "id": "kcna-sto-rwop",
+  "deck": "orchestration",
+  "q": "How do you make sure that only one Pod in the whole cluster can read or write a claim?",
+  "a": "Use the access mode ReadWriteOncePod.",
+  "key": [
+   "ReadWriteOncePod"
+  ],
+  "quote": "ReadWriteOncePod : the volume can be mounted as read-write by a single Pod. Use ReadWriteOncePod access mode if you want to ensure that only one pod across the whole cluster can read that PVC or write to it.",
+  "src": "source:kubernetes/docs__concepts__storage__persistent-volumes.txt",
+  "p": 3,
+  "covers": [
+   "2.5"
+  ]
+ },
+ {
+  "id": "kcna-sto-reclaim-retain",
+  "deck": "orchestration",
+  "q": "A claim is deleted and its volume has the reclaim policy Retain. Can another claim use the volume right away?",
+  "a": "No. The PersistentVolume still exists and counts as \"released\", but the previous claimant's data remains on it. It allows manual reclamation.",
+  "key": [
+   "volume is \"released\"",
+   "old data remains",
+   "manual reclamation"
+  ],
+  "quote": "The Retain reclaim policy allows for manual reclamation of the resource. When the PersistentVolumeClaim is deleted, the PersistentVolume still exists and the volume is considered \"released\". But it is not yet available for another claim because the previous claimant's data remains on the volume.",
+  "src": "source:kubernetes/docs__concepts__storage__persistent-volumes.txt",
+  "p": 2,
+  "covers": [
+   "2.5"
+  ]
+ },
+ {
+  "id": "kcna-sto-reclaim-delete-default",
+  "deck": "orchestration",
+  "q": "Which reclaim policy do dynamically provisioned volumes get if the StorageClass sets nothing else, and what does it remove?",
+  "a": "Delete, inherited from the StorageClass. If the volume plugin supports it, both the PersistentVolume object and the storage asset in the external infrastructure are removed.",
+  "key": [
+   "Delete",
+   "PV object and external storage"
+  ],
+  "quote": "For volume plugins that support the Delete reclaim policy, deletion removes both the PersistentVolume object from Kubernetes, as well as the associated storage asset in the external infrastructure. Volumes that were dynamically provisioned inherit the reclaim policy of their StorageClass, which defaults to Delete.",
+  "src": "source:kubernetes/docs__concepts__storage__persistent-volumes.txt",
+  "p": 2,
+  "covers": [
+   "2.5"
+  ]
+ },
+ {
+  "id": "kcna-sto-pvc-in-use",
+  "deck": "orchestration",
+  "q": "A user deletes a PersistentVolumeClaim while a Pod is still using it. Is the claim gone immediately?",
+  "a": "No. Its removal is postponed until no Pod actively uses it any more.",
+  "key": [
+   "postponed",
+   "until no Pod uses it"
+  ],
+  "quote": "If a user deletes a PVC in active use by a Pod, the PVC is not removed immediately. PVC removal is postponed until the PVC is no longer actively used by any Pods.",
+  "src": "source:kubernetes/docs__concepts__storage__persistent-volumes.txt",
+  "p": 3,
+  "covers": [
+   "2.5"
+  ]
+ },
+ {
+  "id": "kcna-sto-wait-for-first-consumer",
+  "deck": "orchestration",
+  "q": "Volumes are sometimes created in a zone where the Pod cannot run. Which volume binding mode avoids this, and how?",
+  "a": "WaitForFirstConsumer. It delays binding and provisioning until a Pod using the claim is created, so that the volume conforms to the Pod's scheduling constraints.",
+  "key": [
+   "WaitForFirstConsumer",
+   "waits for the Pod",
+   "respects scheduling constraints"
+  ],
+  "quote": "A cluster administrator can address this issue by specifying the WaitForFirstConsumer mode which will delay the binding and provisioning of a PersistentVolume until a Pod using the PersistentVolumeClaim is created. PersistentVolumes will be selected or provisioned conforming to the topology that is specified by the Pod's scheduling constraints.",
+  "src": "source:kubernetes/docs__concepts__storage__storage-classes.txt",
+  "p": 3,
+  "covers": [
+   "2.5"
+  ]
+ },
+ {
+  "id": "kcna-sto-expand-pvc",
+  "deck": "orchestration",
+  "q": "A claimed volume is getting too small. How do you enlarge it, and what does the StorageClass need?",
+  "a": "Edit the PVC and specify a larger size; the existing volume is then resized. The StorageClass must have allowVolumeExpansion set to true.",
+  "key": [
+   "edit the PVC size",
+   "existing volume is resized",
+   "allowVolumeExpansion: true"
+  ],
+  "quote": "You can only expand a PVC if its storage class's allowVolumeExpansion field is set to true. […] To request a larger volume for a PVC, edit the PVC object and specify a larger size. This triggers expansion of the volume that backs the underlying PersistentVolume. A new PersistentVolume is never created to satisfy the claim. Instead, an existing volume is resized.",
+  "src": "source:kubernetes/docs__concepts__storage__persistent-volumes.txt",
+  "p": 2,
+  "covers": [
+   "2.5"
+  ]
+ },
+ {
+  "id": "kcna-sto-csi",
+  "deck": "orchestration",
+  "q": "What is the Container Storage Interface (CSI) good for from the point of view of a storage vendor?",
+  "a": "It is a standard interface to expose storage systems to containers. Vendors can create storage plugins without adding them to the Kubernetes repository.",
+  "key": [
+   "standard interface",
+   "plugins outside the Kubernetes repository"
+  ],
+  "quote": "The Container Storage Interface (CSI) defines a standard interface to expose storage systems to containers. […] CSI allows vendors to create custom storage plugins for Kubernetes without adding them to the Kubernetes repository (out-of-tree plugins). To use a CSI driver from a storage provider, you must first deploy it to your cluster. You will then be able to create a Storage Class that uses that CSI driver.",
+  "src": "source:kubernetes/docs__reference__glossary__csi.txt",
+  "p": 1,
+  "covers": [
+   "2.5"
+  ]
+ },
+ {
+  "id": "kcna-sto-snapshot-use",
+  "deck": "orchestration",
+  "q": "A database administrator wants a safety copy of a volume before deleting data. What does Kubernetes offer for this?",
+  "a": "Volume snapshots: a standardized way to copy a volume's contents at a particular point in time without creating an entirely new volume.",
+  "key": [
+   "volume snapshot",
+   "point in time",
+   "no entirely new volume"
+  ],
+  "quote": "Volume snapshots provide Kubernetes users with a standardized way to copy a volume's contents at a particular point in time without creating an entirely new volume. This functionality enables, for example, database administrators to backup databases before performing edit or delete modifications.",
+  "src": "source:kubernetes/docs__concepts__storage__volume-snapshots.txt",
+  "p": 3,
+  "covers": [
+   "2.5"
+  ]
+ }
+]

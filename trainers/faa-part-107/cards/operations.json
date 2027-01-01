@@ -1,0 +1,1729 @@
+[
+ {
+  "id": "p107-dehydration-causes-signs",
+  "deck": "operations",
+  "q": "What causes dehydration, and what is its first noticeable effect?",
+  "a": "Causes are hot temperatures, wind, humidity and diuretic drinks such as coffee, tea, alcohol and caffeinated soft drinks. The first noticeable effect is fatigue.",
+  "key": [
+   "Heat, wind, humidity",
+   "Diuretic drinks",
+   "First effect: fatigue"
+  ],
+  "quote": "Causes of dehydration are hot temperatures, wind, humidity, and diuretic drinks—coffee, tea, alcohol, and caffeinated soft drinks. Some common signs of dehydration are headache, fatigue, cramps, sleepiness, and dizziness. The first noticeable effect of dehydration is fatigue, which in turn makes top physical and mental performance difficult, if not impossible.",
+  "src": "source:faa-study-guide/study-guide__p055.txt",
+  "p": 1,
+  "covers": [
+   "V.E.K1"
+  ]
+ },
+ {
+  "id": "p107-heatstroke",
+  "deck": "operations",
+  "q": "What is heatstroke, and how is it recommended to prevent its symptoms?",
+  "a": "A condition caused by any inability of the body to control its temperature. Carry an ample supply of water and use it at frequent intervals, whether thirsty or not.",
+  "key": [
+   "Body cannot control its temperature",
+   "Drink often, even without thirst"
+  ],
+  "quote": "Heatstroke Heatstroke is a condition caused by any inability of the body to control its temperature. Onset of this condition may be recognized by the symptoms of dehydration, but also has been known to be recognized only upon complete collapse. To prevent these symptoms, it is recommended that an ample supply of water be carried and used at frequent intervals, whether thirsty or not.",
+  "src": "source:faa-study-guide/study-guide__p056.txt",
+  "p": 3,
+  "covers": [
+   "V.E.K1"
+  ]
+ },
+ {
+  "id": "p107-hangover-after-8-hours",
+  "deck": "operations",
+  "q": "You drank a moderate amount of alcohol 8 hours ago. Why may you still be unfit to fly, and what is the recommended rule?",
+  "a": "Alcohol is destroyed slowly, so a pilot may still be under its influence. An excellent rule is to allow at least 12 to 24 hours, depending on the amount.",
+  "key": [
+   "Slow destruction of alcohol",
+   "12 to 24 hours"
+  ],
+  "quote": "However, due to the slow destruction of alcohol, a pilot may still be under influence 8 hours after drinking a moderate amount of alcohol. Therefore, an excellent rule is to allow at least 12 to 24 hours between “bottle and throttle,” depending on the amount of alcoholic beverage consumed.",
+  "src": "source:faa-aim/aim_8-1.txt",
+  "p": 2,
+  "covers": [
+   "V.E.K2"
+  ]
+ },
+ {
+  "id": "p107-new-medication-48-hours",
+  "deck": "operations",
+  "q": "How long should you wait after the first dose of a new medication before flying, and why?",
+  "a": "At least 48 hours, to determine that you have no adverse side effects that would make it unsafe to operate an aircraft.",
+  "key": [
+   "48 hours",
+   "Check for side effects"
+  ],
+  "quote": "For any new medication, OTC or prescribed, you should wait at least 48 hours after the first dose before flying to determine you do not have any adverse side effects that would make it unsafe to operate an aircraft.",
+  "src": "source:faa-study-guide/study-guide__p057.txt",
+  "p": 2,
+  "covers": [
+   "V.E.K3"
+  ]
+ },
+ {
+  "id": "p107-alcohol-small-amount",
+  "deck": "operations",
+  "q": "Can a single drink matter for flying? What does the FAA say about small amounts?",
+  "a": "Yes. As little as one ounce of liquor, one bottle of beer or four ounces of wine can impair flying skills.",
+  "key": [
+   "One drink can impair"
+  ],
+  "quote": "As little as one ounce of liquor, one bottle of beer or four ounces of wine can impair flying skills, with the alcohol consumed in these drinks being detectable in the breath and blood for at least 3 hours.",
+  "src": "source:faa-aim/aim_8-1.txt",
+  "p": 1,
+  "covers": [
+   "V.E.K2"
+  ]
+ },
+ {
+  "id": "p107-medication-hidden-effects",
+  "deck": "operations",
+  "q": "Name medicines whose side effects may impair functions such as judgment, alertness and vision.",
+  "a": "For example antihistamines, blood pressure drugs, muscle relaxants, and agents to control diarrhea and motion sickness.",
+  "key": [
+   "Antihistamines",
+   "Blood pressure drugs",
+   "Muscle relaxants"
+  ],
+  "quote": "Many medications, such as tranquilizers, sedatives, strong pain relievers, and cough‐suppressant preparations, have primary effects that may impair judgment, memory, alertness, coordination, vision, and the ability to make calculations. Others, such as antihistamines, blood pressure drugs, muscle relaxants, and agents to control diarrhea and motion sickness, have side effects that may impair the same critical functions.",
+  "src": "source:faa-aim/aim_8-1.txt",
+  "p": 1,
+  "covers": [
+   "V.E.K3"
+  ]
+ },
+ {
+  "id": "p107-towered-radio-contact",
+  "deck": "operations",
+  "q": "Crewed aircraft operate at an airport where a control tower is controlling traffic. What radio duty do their pilots have?",
+  "a": "They must maintain two-way radio contact with the tower while within the Class B, C or D surface area, unless the tower authorizes otherwise.",
+  "key": [
+   "Two-way radio contact",
+   "Class B, C, D surface area"
+  ],
+  "quote": "When operating at an airport where traffic control is being exercised by a control tower, pilots are required to maintain two-way radio contact with the tower while operating within the Class B, Class C, and Class D surface area unless the tower authorizes otherwise.",
+  "src": "source:faa-aim/aim_4-3.txt",
+  "p": 2,
+  "covers": [
+   "V.A.K1"
+  ]
+ },
+ {
+  "id": "p107-nontowered-silent-aircraft",
+  "deck": "operations",
+  "q": "The radio is silent at an airport without an operating control tower. Why must you still look for aircraft?",
+  "a": "Other aircraft may not have communication capability, or their pilots may not communicate their presence or intentions.",
+  "key": [
+   "Some aircraft have no radio",
+   "Some pilots do not announce"
+  ],
+  "quote": "There is no substitute for alertness while in the vicinity of an airport. It is essential that pilots be alert and look for other traffic and exchange traffic information when approaching or departing an airport without an operating control tower. This is of particular importance since other aircraft may not have communication capability or, in some cases, pilots may not communicate their presence or intentions when operating into or out of such airports.",
+  "src": "source:faa-aim/aim_4-1.txt",
+  "p": 1,
+  "covers": [
+   "V.A.K1",
+   "V.A.K3"
+  ]
+ },
+ {
+  "id": "p107-nontowered-three-ways",
+  "deck": "operations",
+  "q": "In which three ways can pilots make their intentions known and get traffic information where there is no operating tower?",
+  "a": "By communicating with an FSS (airport advisories from an FSS are available only in Alaska), by communicating with a UNICOM operator, or by a self-announce broadcast.",
+  "key": [
+   "FSS (advisories only in Alaska)",
+   "UNICOM",
+   "Self-announce"
+  ],
+  "quote": "There are three ways for pilots to communicate their intention and obtain airport/traffic information when operating at an airport that does not have an operating tower: by communicating with an FSS, a UNICOM operator, or by making a self‐announce broadcast.\nNOTE−\nFSS airport advisories are available only in Alaska.",
+  "src": "source:faa-aim/aim_4-1.txt",
+  "p": 2,
+  "covers": [
+   "V.A.K1",
+   "V.A.K3",
+   "V.A.K4"
+  ]
+ },
+ {
+  "id": "p107-ctaf-definition",
+  "deck": "operations",
+  "q": "What does CTAF stand for, and what is the frequency for?",
+  "a": "Common Traffic Advisory Frequency. It is designated for airport advisory practices while operating to or from an airport without an operating control tower.",
+  "key": [
+   "Common Traffic Advisory Frequency",
+   "Airports without operating tower"
+  ],
+  "quote": "The acronym CTAF which stands for Common Traffic Advisory Frequency, is synonymous with this program. A CTAF is a frequency designated for the purpose of carrying out airport advisory practices while operating to or from an airport without an operating control tower.",
+  "src": "source:faa-aim/aim_4-1.txt",
+  "p": 1,
+  "covers": [
+   "V.A.K2"
+  ]
+ },
+ {
+  "id": "p107-ctaf-find-frequency",
+  "deck": "operations",
+  "q": "Where can you find the CTAF of an airport?",
+  "a": "For example in the Chart Supplement, or by contacting any FSS.",
+  "key": [
+   "Chart Supplement",
+   "Any FSS"
+  ],
+  "quote": "The CTAF frequency for a particular airport or area is contained in the Chart Supplement U.S., Chart Supplement Alaska, Alaska Terminal Publication, Instrument Approach Procedure Charts, and Instrument Departure Procedure (DP) Charts. Also, the CTAF frequency can be obtained by contacting any FSS.",
+  "src": "source:faa-aim/aim_4-1.txt",
+  "p": 1,
+  "covers": [
+   "V.A.K2",
+   "V.B.K6b"
+  ]
+ },
+ {
+  "id": "p107-ctaf-ten-miles",
+  "deck": "operations",
+  "q": "From what distance should inbound pilots monitor and use the CTAF, and until when should departing pilots?",
+  "a": "Inbound pilots from 10 miles to landing. Departing pilots from start-up, during taxi and until 10 miles from the airport, unless the CFRs or local procedures require otherwise.",
+  "key": [
+   "Inbound: 10 miles to landing",
+   "Outbound: start-up to 10 miles"
+  ],
+  "quote": "Pilots of inbound traffic should monitor and communicate as appropriate on the designated CTAF from 10 miles to landing. Pilots of departing aircraft should monitor/communicate on the appropriate frequency from start‐up, during taxi, and until 10 miles from the airport unless the CFRs or local procedures require otherwise.",
+  "src": "source:faa-aim/aim_4-1.txt",
+  "p": 3,
+  "covers": [
+   "V.A.K2",
+   "V.A.K3"
+  ]
+ },
+ {
+  "id": "p107-self-announce-definition",
+  "deck": "operations",
+  "q": "What is the self-announce procedure?",
+  "a": "Pilots broadcast their position or intended flight activity or ground operation on the designated CTAF.",
+  "key": [
+   "Broadcast position or intention",
+   "On the CTAF"
+  ],
+  "quote": "Self‐announce is a procedure whereby pilots broadcast their position or intended flight activity or ground operation on the designated CTAF.",
+  "src": "source:faa-aim/aim_4-1.txt",
+  "p": 1,
+  "covers": [
+   "V.A.K3"
+  ]
+ },
+ {
+  "id": "p107-self-announce-airport-twice",
+  "deck": "operations",
+  "q": "At an airport without a tower you hear a pilot say the airport name at the start and again at the end of the call. Why?",
+  "a": "So that others on the frequency can confirm where the aircraft is going.",
+  "key": [
+   "Others can confirm the destination"
+  ],
+  "quote": "The reason for stating the name twice is to allow others who are on the frequency to confirm where the aircraft is going.",
+  "src": "source:faa-study-guide/study-guide__p049.txt",
+  "p": 2,
+  "covers": [
+   "V.A.K3"
+  ]
+ },
+ {
+  "id": "p107-remote-pilot-listen-only",
+  "deck": "operations",
+  "q": "Should a remote pilot near an airport talk on an aviation frequency?",
+  "a": "It can be good practice to have a radio to monitor the appropriate frequencies. But the remote pilot should refrain from transmitting over an active aviation frequency unless there is an emergency.",
+  "key": [
+   "Monitor",
+   "Do not transmit except in an emergency"
+  ],
+  "quote": "Although 14 CFR part 107 only requires the remote pilot to receive authorization to operate in certain airport areas, it can be a good operating practice to have a radio that will allow the remote pilot to monitor the appropriate frequencies in the area. The remote pilot should refrain from transmitting over any active aviation frequency unless there is an emergency situation.",
+  "src": "source:faa-study-guide/study-guide__p049.txt",
+  "p": 1,
+  "covers": [
+   "V.A.K2",
+   "V.B.K2"
+  ]
+ },
+ {
+  "id": "p107-unicom-definition",
+  "deck": "operations",
+  "q": "What is UNICOM, and who runs it?",
+  "a": "A nongovernment air/ground radio communication station. It may provide airport information at public use airports where there is no tower or FSS.",
+  "key": [
+   "Nongovernment radio station",
+   "Airport information"
+  ],
+  "quote": "UNICOM is a nongovernment air/ground radio communication station which may provide airport information at public use airports where there is no tower or FSS.",
+  "src": "source:faa-aim/aim_4-1.txt",
+  "p": 2,
+  "covers": [
+   "V.A.K4"
+  ]
+ },
+ {
+  "id": "p107-unicom-information",
+  "deck": "operations",
+  "q": "What can a pilot learn from a UNICOM station on request?",
+  "a": "Weather information, wind direction, the recommended runway, or other necessary information.",
+  "key": [
+   "Weather",
+   "Wind",
+   "Recommended runway"
+  ],
+  "quote": "On pilot request, UNICOM stations may provide pilots with weather information, wind direction, the recommended runway, or other necessary information.",
+  "src": "source:faa-aim/aim_4-1.txt",
+  "p": 3,
+  "covers": [
+   "V.A.K4"
+  ]
+ },
+ {
+  "id": "p107-multicom-frequency",
+  "deck": "operations",
+  "q": "An airport has no tower, no FSS and no UNICOM. On which frequency do pilots announce themselves?",
+  "a": "On the MULTICOM frequency 122.9.",
+  "key": [
+   "MULTICOM 122.9"
+  ],
+  "quote": "No Tower, FSS, or UNICOM\nSelf‐announce on MULTICOM frequency 122.9.",
+  "src": "source:faa-aim/aim_4-1.txt",
+  "p": 2,
+  "covers": [
+   "V.A.K4",
+   "V.A.K2"
+  ]
+ },
+ {
+  "id": "p107-atis-definition",
+  "deck": "operations",
+  "q": "What is ATIS, and what is it good for?",
+  "a": "The continuous broadcast of recorded noncontrol information in selected high activity terminal areas. It is meant to improve controller effectiveness and relieve frequency congestion.",
+  "key": [
+   "Recorded continuous broadcast",
+   "Relieves frequencies"
+  ],
+  "quote": "ATIS is the continuous broadcast of recorded noncontrol information in selected high activity terminal areas. Its purpose is to improve controller effectiveness and to relieve frequency congestion by automating the repetitive transmission of essential but routine information.",
+  "src": "source:faa-aim/aim_4-1.txt",
+  "p": 2,
+  "covers": [
+   "V.A.K5"
+  ]
+ },
+ {
+  "id": "p107-atis-letter-code",
+  "deck": "operations",
+  "q": "A pilot tells the controller \"Information Sierra received\". What does this mean?",
+  "a": "The pilot has received the ATIS broadcast and repeats its alphabetical code word.",
+  "key": [
+   "ATIS received",
+   "Code word repeated"
+  ],
+  "quote": "Pilots should notify controllers on initial contact that they have received the ATIS broadcast by repeating the alphabetical code word appended to the broadcast.\nEXAMPLE−\n“Information Sierra received.”",
+  "src": "source:faa-aim/aim_4-1.txt",
+  "p": 2,
+  "covers": [
+   "V.A.K5",
+   "V.A.K7"
+  ]
+ },
+ {
+  "id": "p107-atis-update",
+  "deck": "operations",
+  "q": "When is a new ATIS recording made?",
+  "a": "Upon receipt of any official hourly and special weather, and when other pertinent data change, such as the runway or the instrument approach in use.",
+  "key": [
+   "New official weather",
+   "Runway or approach change"
+  ],
+  "quote": "ATIS broadcast must be updated upon the receipt of any official hourly and special weather. A new recording will also be made when there is a change in other pertinent data such as runway change, instrument approach in use, etc.",
+  "src": "source:faa-aim/aim_4-1.txt",
+  "p": 3,
+  "covers": [
+   "V.A.K5"
+  ]
+ },
+ {
+  "id": "p107-callsign-manufacturer-drop-n",
+  "deck": "operations",
+  "q": "On the radio a pilot calls \"Aztec Two Four Six Four Alpha\". What happened to the N of the registration number?",
+  "a": "The prefix N is dropped when the aircraft manufacturer's name or model is stated.",
+  "key": [
+   "N dropped after maker or model"
+  ],
+  "quote": "Civil aircraft pilots should state the aircraft type, model or manufacturer’s name, followed by the digits/letters of the registration number. When the aircraft manufacturer’s name or model is stated, the prefix “N” is dropped; e.g., Aztec Two Four Six Four Alpha.",
+  "src": "source:faa-aim/aim_4-2.txt",
+  "p": 1,
+  "covers": [
+   "V.A.K6"
+  ]
+ },
+ {
+  "id": "p107-callsign-not-abbreviated",
+  "deck": "operations",
+  "q": "When should aircraft call signs never be abbreviated?",
+  "a": "On an initial contact, or whenever other aircraft call signs have similar numbers or sounds or identical letters or numbers.",
+  "key": [
+   "Initial contact",
+   "Similar call signs"
+  ],
+  "quote": "Call signs should never be abbreviated on an initial contact or at any time when other aircraft call signs have similar numbers/sounds or identical letters/number;",
+  "src": "source:faa-aim/aim_4-2.txt",
+  "p": 3,
+  "covers": [
+   "V.A.K6"
+  ]
+ },
+ {
+  "id": "p107-phonetic-alphabet-use",
+  "deck": "operations",
+  "q": "When should pilots use the phonetic alphabet with air traffic control?",
+  "a": "When identifying their aircraft during initial contact, and for single letters or to spell out groups of letters or difficult words during adverse communications conditions.",
+  "key": [
+   "Initial contact",
+   "Spelling in poor conditions"
+  ],
+  "quote": "Pilots should use the phonetic alphabet when identifying their aircraft during initial contact with air traffic control facilities. Additionally, use the phonetic equivalents for single letters and to spell out groups of letters or difficult words during adverse communications conditions.",
+  "src": "source:faa-aim/aim_4-2.txt",
+  "p": 2,
+  "covers": [
+   "V.A.K7"
+  ]
+ },
+ {
+  "id": "p107-altitude-phraseology",
+  "deck": "operations",
+  "q": "How does a pilot say an altitude of 12,500 feet on the radio?",
+  "a": "\"One two thousand five hundred\": the separate digits of the thousands plus the hundreds.",
+  "key": [
+   "Separate digits of thousands",
+   "Plus hundreds"
+  ],
+  "quote": "Up to but not including 18,000 feet MSL, state the separate digits of the thousands plus the hundreds if appropriate.\nEXAMPLE−\n12,000 one two thousand\n12,500 one two thousand five hundred",
+  "src": "source:faa-aim/aim_4-2.txt",
+  "p": 1,
+  "covers": [
+   "V.A.K8"
+  ]
+ },
+ {
+  "id": "p107-direction-phraseology",
+  "deck": "operations",
+  "q": "Someone reports \"heading one zero zero\". Is this a magnetic or a true direction?",
+  "a": "Magnetic. The three digits of a heading should always be magnetic, and the word \"true\" must be added when it applies.",
+  "key": [
+   "Magnetic",
+   "\"True\" must be added"
+  ],
+  "quote": "The three digits of bearing, course, heading, or wind direction should always be magnetic. The word “true” must be added when it applies. […] (Magnetic heading) 100 heading one zero zero",
+  "src": "source:faa-aim/aim_4-2.txt",
+  "p": 3,
+  "covers": [
+   "V.A.K8"
+  ]
+ },
+ {
+  "id": "p107-speed-phraseology",
+  "deck": "operations",
+  "q": "How is a speed of 190 spoken on the radio?",
+  "a": "\"One niner zero knots\": the separate digits followed by the word knots.",
+  "key": [
+   "Separate digits",
+   "Knots"
+  ],
+  "quote": "The separate digits of the speed followed by the word “KNOTS.” […] (Speed) 190 one niner zero knots",
+  "src": "source:faa-aim/aim_4-2.txt",
+  "p": 2,
+  "covers": [
+   "V.A.K8"
+  ]
+ },
+ {
+  "id": "p107-utc-zulu-time",
+  "deck": "operations",
+  "q": "Which time does the FAA use for all operations, and what does \"Zulu\" denote?",
+  "a": "Coordinated Universal Time (UTC). \"Zulu\" may be used to denote UTC.",
+  "key": [
+   "UTC",
+   "Zulu means UTC"
+  ],
+  "quote": "FAA uses Coordinated Universal Time (UTC) for all operations. The word “local” or the time zone equivalent must be used to denote local when local time is given during radio and telephone communications. The term “Zulu” may be used to denote UTC.",
+  "src": "source:faa-aim/aim_4-2.txt",
+  "p": 2,
+  "covers": [
+   "V.A.K8"
+  ]
+ },
+ {
+  "id": "p107-airport-types-definition",
+  "deck": "operations",
+  "q": "Do a heliport and a seaplane base count as airports?",
+  "a": "Yes. An airport is any area of land or water used or intended for landing or takeoff of aircraft, and this includes seaplane bases and heliports.",
+  "key": [
+   "Any land or water area for takeoff or landing",
+   "Includes heliports and seaplane bases"
+  ],
+  "quote": "Chapter 11: Airport Operations Introduction The definition for airports refers to any area of land or water used or intended for landing or takeoff of aircraft. This includes, within the five categories of airports listed below, special types of facilities including seaplane bases, heliports, and facilities to accommodate tilt rotor aircraft.",
+  "src": "source:faa-study-guide/study-guide__p073.txt",
+  "p": 2,
+  "covers": [
+   "V.B.K1"
+  ]
+ },
+ {
+  "id": "p107-towered-nontowered",
+  "deck": "operations",
+  "q": "What distinguishes a towered from a non-towered airport, and who provides for a safe flow of traffic at the towered one?",
+  "a": "A towered airport has an operating control tower, a non-towered one does not. Air traffic control is responsible for the safe, orderly and expeditious flow.",
+  "key": [
+   "Operating control tower or not",
+   "ATC responsible"
+  ],
+  "quote": "Towered Airport A towered airport has an operating control tower. Air traffic control (ATC) is responsible for providing the safe, orderly, and expeditious flow of air traffic at airports where the type of operations and/or volume of traffic requires such a service. […] Non-towered Airport A non-towered airport does not have an operating control tower.",
+  "src": "source:faa-study-guide/study-guide__p073.txt",
+  "p": 2,
+  "covers": [
+   "V.B.K1",
+   "V.B.K2"
+  ]
+ },
+ {
+  "id": "p107-runway-number-meaning",
+  "deck": "operations",
+  "q": "What does the number painted on a runway tell you?",
+  "a": "The whole number nearest one-tenth of the magnetic azimuth of the runway's centerline, measured clockwise from magnetic north.",
+  "key": [
+   "One-tenth of the magnetic azimuth"
+  ],
+  "quote": "The runway number is the whole number nearest one‐tenth the magnetic azimuth of the centerline of the runway, measured clockwise from the magnetic north.",
+  "src": "source:faa-aim/aim_2-3.txt",
+  "p": 2,
+  "covers": [
+   "V.B.K3"
+  ]
+ },
+ {
+  "id": "p107-marking-colours",
+  "deck": "operations",
+  "q": "Which markings on an airport are white and which are yellow?",
+  "a": "Runway markings are white. Markings for taxiways, areas not intended for use by aircraft and holding positions are yellow.",
+  "key": [
+   "Runway: white",
+   "Taxiway, closed areas, holding: yellow"
+  ],
+  "quote": "Markings for runways are white. […] Markings for taxiways, areas not intended for use by aircraft (closed and hazardous areas), and holding positions (even if they are on a runway) are yellow.",
+  "src": "source:faa-aim/aim_2-3.txt",
+  "p": 1,
+  "covers": [
+   "V.B.K3"
+  ]
+ },
+ {
+  "id": "p107-hold-short-lines",
+  "deck": "operations",
+  "q": "What do four yellow lines, two solid and two dashed, across a taxiway mean, and on which side does an aircraft wait?",
+  "a": "They mark the runway holding position, where aircraft must stop when approaching a runway. The aircraft must hold on the side of the solid lines.",
+  "key": [
+   "Runway holding position",
+   "Hold on the solid side"
+  ],
+  "quote": "Runway Holding Position Markings. For runways, these markings indicate where aircraft MUST STOP when approaching a runway. They consist of four yellow lines, two solid and two dashed, spaced six or twelve inches apart, and extending across the width of the taxiway or runway. The solid lines are always on the side where the aircraft must hold.",
+  "src": "source:faa-aim/aim_2-3.txt",
+  "p": 3,
+  "covers": [
+   "V.B.K3"
+  ]
+ },
+ {
+  "id": "p107-mandatory-sign-red",
+  "deck": "operations",
+  "q": "An airport sign has white text on a red background. What does this kind of sign denote?",
+  "a": "A mandatory instruction sign: an entrance to a runway or critical area, or an area where an aircraft is prohibited from entering.",
+  "key": [
+   "Runway or critical area entrance",
+   "No entry for aircraft"
+  ],
+  "quote": "Mandatory Instruction Signs […] These signs have a red background with a white inscription and are used to denote:\nAn entrance to a runway or critical area; and\nAreas where an aircraft is prohibited from entering.",
+  "src": "source:faa-aim/aim_2-3.txt",
+  "p": 1,
+  "covers": [
+   "V.B.K3"
+  ]
+ },
+ {
+  "id": "p107-yellow-cross-runway",
+  "deck": "operations",
+  "q": "You see yellow crosses only at each end of a runway. What do they tell pilots?",
+  "a": "That the runway is temporarily closed.",
+  "key": [
+   "Temporarily closed"
+  ],
+  "quote": "To provide a visual indication to pilots that a runway is temporarily closed, crosses are placed on the runway only at each end of the runway. The crosses are yellow in color.",
+  "src": "source:faa-aim/aim_2-3.txt",
+  "p": 2,
+  "covers": [
+   "V.B.K3"
+  ]
+ },
+ {
+  "id": "p107-pattern-downwind-base-final",
+  "deck": "operations",
+  "q": "Name the legs a crewed aircraft flies from downwind to landing, with their direction relative to the runway.",
+  "a": "Downwind leg: parallel to the runway, opposite to the landing direction. Base leg: at right angles, off the approach end. Final approach: in the landing direction along the extended centerline.",
+  "key": [
+   "Downwind: parallel, opposite",
+   "Base: right angles",
+   "Final: landing direction"
+  ],
+  "quote": "Downwind leg. A flight path parallel to the landing runway in the opposite direction of landing.\nBase leg. A flight path at right angles to the landing runway off its approach end and extending from the downwind leg to the intersection of the extended runway centerline.\nFinal approach. A flight path in the direction of landing along the extended runway centerline from the base leg to the runway.",
+  "src": "source:faa-aim/aim_4-3.txt",
+  "p": 1,
+  "covers": [
+   "V.B.K4"
+  ]
+ },
+ {
+  "id": "p107-pattern-turn-direction",
+  "deck": "operations",
+  "q": "In which direction do airplanes turn in an airport traffic pattern?",
+  "a": "To the left, unless otherwise indicated.",
+  "key": [
+   "Left unless indicated"
+  ],
+  "quote": "Unless otherwise indicated, all turns in the traffic pattern must be made to the left, except for helicopters, as applicable.",
+  "src": "source:faa-aim/aim_4-3.txt",
+  "p": 1,
+  "covers": [
+   "V.B.K4"
+  ]
+ },
+ {
+  "id": "p107-pattern-altitude",
+  "deck": "operations",
+  "q": "At what height above an airport should you expect propeller airplanes and helicopters in the traffic pattern?",
+  "a": "Propeller-driven aircraft enter at 1,000 feet AGL. Helicopters may fly a similar pattern at a lower altitude (500 AGL) and closer to the runway. Another pattern altitude may be published in the Chart Supplement.",
+  "key": [
+   "Propeller: 1,000 ft AGL",
+   "Helicopter: 500 AGL",
+   "Chart Supplement may differ"
+  ],
+  "quote": "These altitudes should be maintained unless another traffic pattern altitude is published in the Chart Supplement or unless otherwise required by the applicable distance from cloud criteria (14 CFR section 91.155). […] Propeller-driven aircraft enter the traffic pattern at 1,000 feet above ground level (AGL). […] Helicopters operating in the traffic pattern may fly a pattern similar to the fixed-wing aircraft pattern, but at a lower altitude (500 AGL) and closer to the runway.",
+  "src": "source:faa-aim/aim_4-3.txt",
+  "p": 1,
+  "covers": [
+   "V.B.K4"
+  ]
+ },
+ {
+  "id": "p107-right-pattern-chart",
+  "deck": "operations",
+  "q": "The airport data block on a sectional chart says \"RP\" followed by a runway number. What does it mean?",
+  "a": "The runway has a right traffic pattern.",
+  "key": [
+   "Right Pattern"
+  ],
+  "quote": "On Sectional, Aeronautical, and VFR Terminal Area Charts, right traffic patterns are indicated at public-use and joint-use airports with the abbreviation “RP” (for Right Pattern), followed by the appropriate runway number(s) at the bottom of the airport data block.",
+  "src": "source:faa-aim/aim_4-3.txt",
+  "p": 2,
+  "covers": [
+   "V.B.K4",
+   "V.B.K6a"
+  ]
+ },
+ {
+  "id": "p107-sida-badge",
+  "deck": "operations",
+  "q": "What is a SIDA, and what do you need to move through it?",
+  "a": "A Security Identification Display Area, a limited access area. You need authorization, and proper identification must be displayed.",
+  "key": [
+   "Limited access area",
+   "Authorization and displayed ID"
+  ],
+  "quote": "Security Identification Display Areas (SIDA) are limited access areas that require a badge issued in accordance with procedures in 49 CFR part 1542. A SIDA can include the Air Operations Area (AOA), e.g., aircraft movement area or parking area, or a Secured Area, such as where commercial passengers enplane. The AOA may not be a SIDA, but a Secured Area is always a SIDA. Movement through or into a SIDA is prohibited without authorization and proper identification being displayed.",
+  "src": "source:faa-aim/aim_2-3.txt",
+  "p": 2,
+  "covers": [
+   "V.B.K5"
+  ]
+ },
+ {
+  "id": "p107-sectional-chart-content",
+  "deck": "operations",
+  "q": "Which aeronautical information does a sectional chart give you about a place where you want to fly?",
+  "a": "Airports, controlled airspace, special-use airspace, obstructions, and visual and radio aids to navigation, among others.",
+  "key": [
+   "Airports",
+   "Airspace",
+   "Obstructions",
+   "Navigation aids"
+  ],
+  "quote": "Sectional Aeronautical Charts. Sectional Charts are designed for visual navigation of slow to medium speed aircraft. The topographic information consists of contour lines, shaded relief, drainage patterns, and an extensive selection of visual checkpoints and landmarks used for flight under VFR. Cultural features include cities and towns, roads, railroads, and other distinct landmarks. The aeronautical information includes visual and radio aids to navigation, airports, controlled airspace, special-use airspace, obstructions, and related data.",
+  "src": "source:faa-aim/aim_9-1.txt",
+  "p": 2,
+  "covers": [
+   "V.B.K6a",
+   "V.B.K6"
+  ]
+ },
+ {
+  "id": "p107-tac-more-detail",
+  "deck": "operations",
+  "q": "Why would you choose a Terminal Area Chart (TAC) over a sectional chart near a Class B airport?",
+  "a": "A TAC depicts the Class B airspace and has more detail because its scale is larger.",
+  "key": [
+   "Class B airspace",
+   "Larger scale, more detail"
+  ],
+  "quote": "TACs depict the airspace designated as Class B airspace. While similar to sectional charts, TACs have more detail because the scale is larger.",
+  "src": "source:faa-aim/aim_9-1.txt",
+  "p": 3,
+  "covers": [
+   "V.B.K6a"
+  ]
+ },
+ {
+  "id": "p107-chart-supplement-content",
+  "deck": "operations",
+  "q": "What does the Chart Supplement U.S. offer that a chart cannot readily show?",
+  "a": "Data that cannot be readily depicted in graphic form, for example airport hours of operation, types of fuel available and lighting codes.",
+  "key": [
+   "Operating hours",
+   "Fuel types",
+   "Lighting codes"
+  ],
+  "quote": "The Chart Supplement U.S. shows data that cannot be readily depicted in graphic form; for example, airport hours of operations, types of fuel available, run widths, and lighting codes.",
+  "src": "source:faa-aim/aim_9-1.txt",
+  "p": 1,
+  "covers": [
+   "V.B.K6b",
+   "V.B.K6"
+  ]
+ },
+ {
+  "id": "p107-outdated-chart",
+  "deck": "operations",
+  "q": "Why should you not plan a flight with last year's sectional chart?",
+  "a": "Sectional charts are updated every 56 days. Superseded charts may contain obsolete or incomplete flight information.",
+  "key": [
+   "Updated every 56 days",
+   "Old data may be obsolete"
+  ],
+  "quote": "In the conterminous U.S., Sectional Charts are updated every 56 days, IFR En Route Charts every 56 days, and amendments to civil IFR Approach Charts are accomplished on a 56-day cycle with a change notice volume issued on the 28-day midcycle. Charts that have been superseded by those of a more recent date may contain obsolete or incomplete flight information.",
+  "src": "source:faa-aim/aim_5-1.txt",
+  "p": 2,
+  "covers": [
+   "V.B.K6a",
+   "V.B.K6"
+  ]
+ },
+ {
+  "id": "p107-bird-flock-climb",
+  "deck": "operations",
+  "q": "A flock of birds lies ahead. Why is climbing the recommended way to avoid it?",
+  "a": "Birds in flocks generally distribute themselves downward, with the lead birds at the highest altitude.",
+  "key": [
+   "Climb",
+   "Flock spreads downward"
+  ],
+  "quote": "When encountering birds en route, climb to avoid collision, because birds in flocks generally distribute themselves downward, with lead birds being at the highest altitude.",
+  "src": "source:faa-aim/aim_7-5.txt",
+  "p": 1,
+  "covers": [
+   "V.B.K7"
+  ]
+ },
+ {
+  "id": "p107-bird-strike-report",
+  "deck": "operations",
+  "q": "How can a pilot report a collision with a bird or other wildlife, and what are the data used for?",
+  "a": "With FAA Form 5200-7, Bird/Other Wildlife Strike Report. The data help develop standards to cope with the hazard and document necessary habitat control on airports.",
+  "key": [
+   "FAA Form 5200-7",
+   "Standards and habitat control"
+  ],
+  "quote": "Pilots are urged to report any bird or other wildlife strike using FAA Form 5200-7, Bird/Other Wildlife Strike Report (Appendix 1). Additional forms are available at any FSS; at any FAA Regional Office or at https://www.faa.gov/airports/airport_safety/wildlife/. The data derived from these reports are used to develop standards to cope with this potential hazard to aircraft and for documentation of necessary habitat control on airports.",
+  "src": "source:faa-aim/aim_7-5.txt",
+  "p": 2,
+  "covers": [
+   "V.B.K7"
+  ]
+ },
+ {
+  "id": "p107-bird-migration-months",
+  "deck": "operations",
+  "q": "In which months does bird migration increase the risk of bird strikes?",
+  "a": "March through April and August through November.",
+  "key": [
+   "March to April",
+   "August to November"
+  ],
+  "quote": "Bird strike risk increases because of bird migration during the months of March through April, and August through November.",
+  "src": "source:faa-aim/aim_7-5.txt",
+  "p": 2,
+  "covers": [
+   "V.B.K7"
+  ]
+ },
+ {
+  "id": "p107-light-gun-in-flight",
+  "deck": "operations",
+  "q": "The tower points a light gun at a crewed aircraft in flight. What do steady green and flashing red mean?",
+  "a": "Steady green: cleared to land. Flashing red: airport unsafe, do not land.",
+  "key": [
+   "Steady green: cleared to land",
+   "Flashing red: do not land"
+  ],
+  "quote": "Movement of Vehicles, Equipment and Personnel\nAircraft on the Ground\nAircraft in Flight\nSteady green\nCleared to cross, proceed or go\nCleared for takeoff\nCleared to land […] Flashing red\nClear the taxiway/runway\nTaxi clear of the runway in use\nAirport unsafe, do not land",
+  "src": "source:faa-aim/aim_4-3.txt",
+  "p": 3,
+  "covers": [
+   "V.B.K2"
+  ]
+ },
+ {
+  "id": "p107-beacon-colours",
+  "deck": "operations",
+  "q": "At night you see a rotating beacon. Which colors tell you that it is a land airport, a water airport or a heliport?",
+  "a": "White and green: lighted land airport. White and yellow: lighted water airport. Green, yellow and white: lighted heliport.",
+  "key": [
+   "White-green: land",
+   "White-yellow: water",
+   "Green-yellow-white: heliport"
+  ],
+  "quote": "The colors and color combinations of beacons are:\nWhite and Green- Lighted land airport. […] White and Yellow- Lighted water airport. […] Green, Yellow, and White- Lighted heliport.",
+  "src": "source:faa-aim/aim_2-1.txt",
+  "p": 2,
+  "covers": [
+   "V.B.K8"
+  ]
+ },
+ {
+  "id": "p107-runway-taxiway-edge-lights",
+  "deck": "operations",
+  "q": "How do you tell a runway from a taxiway by its edge lights at night?",
+  "a": "Runway edge lights are white, apart from yellow on the last part of instrument runways. Taxiway edge lights are blue.",
+  "key": [
+   "Runway: white",
+   "Taxiway: blue"
+  ],
+  "quote": "The runway edge lights are white, except on instrument runways yellow replaces white on the last 2,000 feet or half the runway length, whichever is less, to form a caution zone for landings. […] Taxiway Edge Lights. Taxiway edge lights are used to outline the edges of taxiways during periods of darkness or restricted visibility conditions. These fixtures emit blue light.",
+  "src": "source:faa-aim/aim_2-1.txt",
+  "p": 1,
+  "covers": [
+   "V.B.K8"
+  ]
+ },
+ {
+  "id": "p107-pilot-controlled-lights",
+  "deck": "operations",
+  "q": "The lights of a quiet airport with no active tower suddenly come on. How can a pilot have done this from the air?",
+  "a": "By keying the aircraft's microphone. This radio control of lighting is available at selected airports.",
+  "key": [
+   "Keying the microphone",
+   "Selected airports"
+  ],
+  "quote": "Radio control of lighting is available at selected airports to provide airborne control of lights by keying the aircraft’s microphone.",
+  "src": "source:faa-aim/aim_2-1.txt",
+  "p": 3,
+  "covers": [
+   "V.B.K8"
+  ]
+ },
+ {
+  "id": "p107-alternate-landing-area",
+  "deck": "operations",
+  "q": "Besides the planned takeoff and landing site, which landing areas should you verify as suitable before a flight?",
+  "a": "Emergency or alternate landing areas.",
+  "key": [
+   "Emergency or alternate landing areas"
+  ],
+  "quote": "7. Verify that the control station (CS) location, take-off and landing site(s), including emergency or alternate landing areas are suitable.",
+  "src": "source:faa-ac/ac-107-2a__p101.txt",
+  "p": 2,
+  "covers": [
+   "V.C.K1"
+  ]
+ },
+ {
+  "id": "p107-contingency-plan-written",
+  "deck": "operations",
+  "q": "What should a remote pilot's risk plan describe in case a hazard occurs in spite of all mitigation?",
+  "a": "The emergency and contingency procedures to carry out if the hazard occurs.",
+  "key": [
+   "Emergency procedures",
+   "Contingency procedures"
+  ],
+  "quote": "A.4.5 Emergency and Contingency Procedures. Describe any emergency and contingency procedures to accomplish if the hazard occurs, despite mitigation steps (emergency or contingency procedure column (4) in Figure A-2 above).",
+  "src": "source:faa-ac/ac-107-2a__p087.txt",
+  "p": 2,
+  "covers": [
+   "V.C.K1"
+  ]
+ },
+ {
+  "id": "p107-lithium-fire-causes",
+  "deck": "operations",
+  "q": "What can cause a lithium battery fire? Name at least four causes.",
+  "a": "A short circuit, improper charging, extreme heat, crash damage, mishandling or a defect.",
+  "key": [
+   "Short circuit",
+   "Improper charging",
+   "Heat",
+   "Damage, mishandling, defect"
+  ],
+  "quote": "Lithium battery fires can be caused when a battery short-circuits, is improperly charged, is heated to extreme temperatures, is damaged as a result of a crash, is mishandled, or is simply defective.",
+  "src": "source:faa-ac/ac-107-2a__p092.txt",
+  "p": 1,
+  "covers": [
+   "V.C.K2",
+   "V.C.K2d"
+  ]
+ },
+ {
+  "id": "p107-lithium-fire-in-flight",
+  "deck": "operations",
+  "q": "What can a battery fire in the air lead to?",
+  "a": "An in-flight emergency, because the fire could cause a loss of control (LOC) of the small unmanned aircraft.",
+  "key": [
+   "In-flight emergency",
+   "Loss of control"
+  ],
+  "quote": "A battery fire could cause an in-flight emergency by causing a LOC of the small unmanned aircraft.",
+  "src": "source:faa-ac/ac-107-2a__p092.txt",
+  "p": 2,
+  "covers": [
+   "V.C.K2d"
+  ]
+ },
+ {
+  "id": "p107-lithium-charging-handling",
+  "deck": "operations",
+  "q": "Why do charging and handling matter for the safety of lithium batteries, and whose advice should the remote pilot consider following?",
+  "a": "Lithium battery fires can be caused when a battery is improperly charged or mishandled. The remote pilot in command should consider following the manufacturer's recommendations, when available.",
+  "key": [
+   "Improper charging or handling can cause fire",
+   "Manufacturer's recommendations"
+  ],
+  "quote": "Lithium battery fires can be caused when a battery short-circuits, is improperly charged, is heated to extreme temperatures, is damaged as a result of a crash, is mishandled, or is simply defective. The remote PIC should consider following the manufacturer’s recommendations, when available, to help ensure safe battery handling and usage.",
+  "src": "source:faa-ac/ac-107-2a__p092.txt",
+  "p": 1,
+  "covers": [
+   "V.C.K2b",
+   "V.C.K2a",
+   "V.C.K2c"
+  ]
+ },
+ {
+  "id": "p107-bulging-battery",
+  "deck": "operations",
+  "q": "You unpack a battery and see that its casing is bulging. What may this indicate?",
+  "a": "Impending failure, resulting in abrupt power loss and/or explosion.",
+  "key": [
+   "Impending failure",
+   "Power loss or explosion"
+  ],
+  "quote": "9. Battery casing distorted (bulging) […] Distorted battery casings may indicate impending failure resulting in abrupt power loss and/or explosion.",
+  "src": "source:faa-ac/ac-107-2a__p095.txt",
+  "p": 1,
+  "covers": [
+   "V.C.K2a",
+   "V.F.K3"
+  ]
+ },
+ {
+  "id": "p107-delayed-control-inputs",
+  "deck": "operations",
+  "q": "In flight, the drone reacts to your control inputs with a delay. What should you do, and what is the danger?",
+  "a": "Discontinue the flight or avoid further flights until the control link has been inspected and tested. Otherwise a loss of control could result in a collision or flyaway.",
+  "key": [
+   "Stop flying",
+   "Inspect and test the link",
+   "Risk: collision or flyaway"
+  ],
+  "quote": "8. Control inputs not synchronized or delayed […] Discontinue flight and/or avoid further flight operations until further inspection and testing of the control link between the ground control unit and the aircraft. Ensure accurate control communications are established and reliable prior to further flight to circumvent possible loss of control resulting in the risk of a collision or flyaway.",
+  "src": "source:faa-ac/ac-107-2a__p094.txt",
+  "p": 1,
+  "covers": [
+   "V.C.K3",
+   "V.F.K3"
+  ]
+ },
+ {
+  "id": "p107-lost-link-procedure",
+  "deck": "operations",
+  "q": "In the FAA's example plan, what is done if the control link is lost?",
+  "a": "Try to reestablish the control link. If this fails, start the emergency or contingency procedures for loss of control link.",
+  "key": [
+   "Try to reconnect",
+   "Then start the lost link procedure"
+  ],
+  "quote": "Emergency or Contingency Procedures (4) Describe what will be done if the hazard occurs. Example: Try to reestablish control link connection with the small unmanned aircraft. If connection cannot be reestablished, start emergency or contingency procedures for loss of control link.",
+  "src": "source:faa-ac/ac-107-2a__p084.txt",
+  "p": 1,
+  "covers": [
+   "V.C.K3",
+   "V.C.K1"
+  ]
+ },
+ {
+  "id": "p107-automated-flight-lost-link",
+  "deck": "operations",
+  "q": "What does a drone on an automated flight do when the remote pilot loses the control link?",
+  "a": "It would continue to fly the programmed mission or return home to land.",
+  "key": [
+   "Continues the mission",
+   "Or returns home"
+  ],
+  "quote": "During automated flight, flight control inputs are made by components on board the aircraft, not from a CS. If the remote PIC loses the control link to the small unmanned aircraft, the aircraft would continue to fly the programmed mission/return home to land.",
+  "src": "source:faa-ac/ac-107-2a__p020.txt",
+  "p": 2,
+  "covers": [
+   "V.C.K3"
+  ]
+ },
+ {
+  "id": "p107-gps-notam-search",
+  "deck": "operations",
+  "q": "How can you find out before a flight whether GPS outages or GPS testing are expected?",
+  "a": "By specifically searching for GPS NOTAMs.",
+  "key": [
+   "Search for GPS NOTAMs"
+  ],
+  "quote": "GPS NOTAMs. The FAA issues information on the status of GPS through the NOTAM Service. Operators may find information on GPS satellite outages, GPS testing, and GPS anomalies by specifically searching for GPS NOTAMS prior to flight.",
+  "src": "source:faa-aim/aim_5-1.txt",
+  "p": 1,
+  "covers": [
+   "V.C.K4",
+   "II.B.K5"
+  ]
+ },
+ {
+  "id": "p107-gps-unreliable-term",
+  "deck": "operations",
+  "q": "A NOTAM describes GPS as UNRELIABLE. What does this mean, and what must the pilot then determine?",
+  "a": "The expected level of service of the GPS and/or WAAS may not be available. The pilot must determine whether the signal is adequate for the desired use.",
+  "key": [
+   "Service level may not be available",
+   "Pilot judges adequacy"
+  ],
+  "quote": "UNREL indicates the expected level of service of the GPS and/or WAAS may not be available. Pilots must then determine the adequacy of the signal for desired use.",
+  "src": "source:faa-aim/aim_5-1.txt",
+  "p": 3,
+  "covers": [
+   "V.C.K4"
+  ]
+ },
+ {
+  "id": "p107-gps-satellites-preflight",
+  "deck": "operations",
+  "q": "What should the preflight inspection show about the GPS of a small UAS?",
+  "a": "That it has acquired its GPS location from the minimum number of satellites specified by the manufacturer.",
+  "key": [
+   "GPS location acquired",
+   "Minimum number of satellites"
+  ],
+  "quote": "15. Verify adequate communication between CS and small unmanned aircraft exists; check to ensure the small UAS has acquired GPS location from the minimum number of satellites specified by the manufacturer;",
+  "src": "source:faa-ac/ac-107-2a__p043.txt",
+  "p": 2,
+  "covers": [
+   "V.C.K4",
+   "V.F.K2"
+  ]
+ },
+ {
+  "id": "p107-radio-bands-drones",
+  "deck": "operations",
+  "q": "Which two radio bands do most small UAS use for the link with the control station, and why can they cause trouble near housing and offices?",
+  "a": "2.4 GHz and 5.8 GHz. Computer wireless networks use them as well, and the interference can cause problems.",
+  "key": [
+   "2.4 and 5.8 GHz",
+   "Shared with wireless networks"
+  ],
+  "quote": "B.6.1 Frequency Spectrum (RF) Basics. The 2.4 GHz and 5.8 GHz systems are the unlicensed band RFs that most small UAS use for the connection between the CS and the small unmanned aircraft. Note the frequencies are also used for computer wireless networks and the interference can cause problems when operating a unmanned aircraft in an area (e.g., dense housing and office buildings) that has many wireless signals.",
+  "src": "source:faa-ac/ac-107-2a__p092.txt",
+  "p": 1,
+  "covers": [
+   "V.C.K5"
+  ]
+ },
+ {
+  "id": "p107-line-of-sight-radio",
+  "deck": "operations",
+  "q": "Why may you lose control when the drone flies behind a building, even if it is close?",
+  "a": "The 2.4 GHz and 5.8 GHz bands are considered line of sight. The control link does not work properly when barriers are between the control station and the aircraft.",
+  "key": [
+   "Line of sight bands",
+   "Barriers disturb the link"
+  ],
+  "quote": "It should be noted that both RF bands (2.4 GHz and 5.8 GHz) are considered line of sight and the command and control link between the CS and the small unmanned aircraft will not work properly when barriers are between the CS and the unmanned aircraft.",
+  "src": "source:faa-ac/ac-107-2a__p092.txt",
+  "p": 1,
+  "covers": [
+   "V.C.K5",
+   "V.C.K3"
+  ]
+ },
+ {
+  "id": "p107-fcc-license-bands",
+  "deck": "operations",
+  "q": "When does a civil drone operator need a user-specific FCC license for a radio frequency?",
+  "a": "For all frequencies other than the unlicensed ones, such as 900 MHz, 2.4 GHz and 5.8 GHz, which can be used freely.",
+  "key": [
+   "Unlicensed: 900 MHz, 2.4, 5.8 GHz",
+   "Others need a license"
+  ],
+  "quote": "Some operating frequencies are unlicensed and can be used freely (e.g., 900 MHz, 2.4 GHz, and 5.8 GHz) without FCC approval. All other frequencies require a user-specific license for all civil users, except Federal agencies, to be obtained from the FCC.",
+  "src": "source:faa-ac/ac-107-2a__p092.txt",
+  "p": 3,
+  "covers": [
+   "V.C.K5"
+  ]
+ },
+ {
+  "id": "p107-crew-watches-bystanders",
+  "deck": "operations",
+  "q": "How can additional crewmembers help during operations over people?",
+  "a": "They can provide timely information regarding the presence of people not directly participating in the operation.",
+  "key": [
+   "Timely information",
+   "People not participating"
+  ],
+  "quote": "If conducting operations over people or moving vehicles, crewmembers can also provide timely information regarding the presence of those not directly participating in the operation.",
+  "src": "source:faa-ac/ac-107-2a__p082.txt",
+  "p": 2,
+  "covers": [
+   "V.C.K6",
+   "V.D.K1a"
+  ]
+ },
+ {
+  "id": "p107-night-restrict-area",
+  "deck": "operations",
+  "q": "Why may you have to keep the drone in a smaller area at night than by day?",
+  "a": "Reduced lighting and contrast may make it difficult to visually discern the location, attitude, altitude and direction of flight of the aircraft.",
+  "key": [
+   "Less light and contrast",
+   "Harder to see the aircraft"
+  ],
+  "quote": "In almost all cases involving operations at night, the remote PIC may need to restrict the operational area of the small unmanned aircraft. Reduced lighting and contrast at night may make it difficult for remote pilots to fulfill the requirements of § 107.31(a), requiring remote pilots to maintain the capability of visually discerning the location, attitude, altitude, and direction of the flight of the aircraft.",
+  "src": "source:faa-ac/ac-107-2a__p025.txt",
+  "p": 1,
+  "covers": [
+   "V.C.K7"
+  ]
+ },
+ {
+  "id": "p107-night-hazards-identify",
+  "deck": "operations",
+  "q": "Name potential hazards to identify before a night operation.",
+  "a": "Night vision adaptation when unlit towers and buildings are in the area, and weather or terrain that may affect how well other aircraft can see the anti-collision light.",
+  "key": [
+   "Night vision adaptation, unlit towers",
+   "Visibility of the anti-collision light"
+  ],
+  "quote": "Such potential hazards include night vision adaptation when unlit towers and buildings are present in the area of operation. Other potential hazards include current and forecast weather conditions and terrain features that may affect the ability for other aircraft operating in the area to see the anti-collision light for at least 3 statute miles (sm).",
+  "src": "source:faa-ac/ac-107-2a__p085.txt",
+  "p": 2,
+  "covers": [
+   "V.C.K7",
+   "V.E.K8"
+  ]
+ },
+ {
+  "id": "p107-adm-definition",
+  "deck": "operations",
+  "q": "What is aeronautical decision-making (ADM)?",
+  "a": "A systematic approach to the mental process pilots use to consistently determine the best course of action in response to a given set of circumstances.",
+  "key": [
+   "Systematic approach",
+   "Best course of action"
+  ],
+  "quote": "Chapter 10: Aeronautical Decision-Making and Judgment Introduction Aeronautical decision-making (ADM) is decision-making in a unique environment—aviation. It is a systematic approach to the mental process used by pilots to consistently determine the best course of action in response to a given set of circumstances.",
+  "src": "source:faa-study-guide/study-guide__p059.txt",
+  "p": 1,
+  "covers": [
+   "V.D.K1"
+  ]
+ },
+ {
+  "id": "p107-crew-communication-method",
+  "deck": "operations",
+  "q": "By when must the crew have agreed on a method of communication, and what must it not do?",
+  "a": "It must be determined prior to operation, and it must not create a distraction.",
+  "key": [
+   "Before the operation",
+   "No distraction"
+  ],
+  "quote": "To make this communication possible, the remote PIC, person manipulating the controls, and VO must work out a method of effective communication that does not create a distraction. Such a means of communication entails the constant ability to understand one another. The communication method must be determined prior to operation.",
+  "src": "source:faa-ac/ac-107-2a__p025.txt",
+  "p": 1,
+  "covers": [
+   "V.D.K1a"
+  ]
+ },
+ {
+  "id": "p107-crew-overload",
+  "deck": "operations",
+  "q": "Why should the remote pilot in command use enough crewmembers?",
+  "a": "To ensure no one on the team becomes overloaded. Once a member is overworked, there is a greater possibility of an incident or accident.",
+  "key": [
+   "Nobody overloaded",
+   "Higher accident risk"
+  ],
+  "quote": "The remote PIC should utilize sufficient crewmembers to ensure no one on the team becomes overloaded. Once a member of the team becomes overworked, a greater possibility of an incident/accident exists.",
+  "src": "source:faa-ac/ac-107-2a__p082.txt",
+  "p": 1,
+  "covers": [
+   "V.D.K1b"
+  ]
+ },
+ {
+  "id": "p107-task-saturation",
+  "deck": "operations",
+  "q": "How does task saturation lead to wrong decisions, and what should a pilot do in a work overload situation?",
+  "a": "There is no awareness of input from various sources, so decisions may be based on incomplete information. The pilot needs to stop, think, slow down and prioritize.",
+  "key": [
+   "Incomplete information",
+   "Stop, think, slow down, prioritize"
+  ],
+  "quote": "When a pilot becomes task saturated, there is no awareness of input from various sources, so decisions may be made on incomplete information and the possibility of error increases. When a work overload situation exists, a pilot needs to stop, think, slow down, and prioritize.",
+  "src": "source:faa-study-guide/study-guide__p072.txt",
+  "p": 2,
+  "covers": [
+   "V.D.K1b",
+   "V.D.K3"
+  ]
+ },
+ {
+  "id": "p107-crm-definition",
+  "deck": "operations",
+  "q": "What is crew resource management (CRM) training focused on?",
+  "a": "The effective use of all available resources: human resources, hardware and information supporting ADM.",
+  "key": [
+   "All resources",
+   "People, hardware, information"
+  ],
+  "quote": "Crew resource management (CRM) training for flight crews is focused on the effective use of all available resources: human resources, hardware, and information supporting ADM to facilitate crew cooperation and improve decision-making.",
+  "src": "source:faa-study-guide/study-guide__p059.txt",
+  "p": 1,
+  "covers": [
+   "V.D.K2"
+  ]
+ },
+ {
+  "id": "p107-crm-open-communication",
+  "deck": "operations",
+  "q": "What kind of working climate characterizes CRM?",
+  "a": "An environment where open communication is encouraged and expected and the entire crew is involved to maximize team performance.",
+  "key": [
+   "Open communication",
+   "Entire crew involved"
+  ],
+  "quote": "A characteristic of CRM is creating an environment where open communication is encouraged and expected, and involves the entire crew to maximize team performance.",
+  "src": "source:faa-ac/ac-107-2a__p081.txt",
+  "p": 3,
+  "covers": [
+   "V.D.K2",
+   "V.D.K1a"
+  ]
+ },
+ {
+  "id": "p107-situational-awareness-definition",
+  "deck": "operations",
+  "q": "What is situational awareness?",
+  "a": "The accurate perception and understanding of all the factors and conditions within the five fundamental risk elements that affect safety before, during and after the flight.",
+  "key": [
+   "Accurate perception and understanding",
+   "Before, during, after the flight"
+  ],
+  "quote": "Situational Awareness Situational awareness is the accurate perception and understanding of all the factors and conditions within the five fundamental risk elements (flight, pilot, aircraft, environment, and type of operation that comprise any given aviation situation) that affect safety before, during, and after the flight.",
+  "src": "source:faa-study-guide/study-guide__p071.txt",
+  "p": 1,
+  "covers": [
+   "V.D.K3"
+  ]
+ },
+ {
+  "id": "p107-situational-awareness-obstacles",
+  "deck": "operations",
+  "q": "What can make a pilot lose the overall picture of a flight and fixate on one thing?",
+  "a": "Fatigue, stress and work overload.",
+  "key": [
+   "Fatigue",
+   "Stress",
+   "Overload"
+  ],
+  "quote": "Obstacles to Maintaining Situational Awareness Fatigue, stress, and work overload can cause a pilot to fixate on a single perceived important item and reduce an overall situational awareness of the flight.",
+  "src": "source:faa-study-guide/study-guide__p071.txt",
+  "p": 2,
+  "covers": [
+   "V.D.K3"
+  ]
+ },
+ {
+  "id": "p107-five-hazardous-attitudes",
+  "deck": "operations",
+  "q": "Name the five hazardous attitudes.",
+  "a": "Anti-authority, impulsivity, invulnerability, macho and resignation.",
+  "key": [
+   "Anti-authority",
+   "Impulsivity, invulnerability",
+   "Macho, resignation"
+  ],
+  "quote": "Studies have identified five hazardous attitudes that can interfere with the ability to make sound decisions and exercise authority properly: anti-authority, impulsivity, invulnerability, macho, and resignation.",
+  "src": "source:faa-study-guide/study-guide__p061.txt",
+  "p": 1,
+  "covers": [
+   "V.D.K4"
+  ]
+ },
+ {
+  "id": "p107-hazardous-thought-response",
+  "deck": "operations",
+  "q": "You have recognized one of your own thoughts as hazardous. What should you do with it next?",
+  "a": "Label the thought as hazardous, then state the corresponding antidote.",
+  "key": [
+   "Label as hazardous",
+   "State the antidote"
+  ],
+  "quote": "After recognizing a thought as hazardous, the pilot should label it as hazardous, then state the corresponding antidote.",
+  "src": "source:faa-study-guide/study-guide__p061.txt",
+  "p": 1,
+  "covers": [
+   "V.D.K4"
+  ]
+ },
+ {
+  "id": "p107-hazardous-attitude-effects",
+  "deck": "operations",
+  "q": "What can hazardous attitudes lead to in a drone operation if the pilot is not aware of them?",
+  "a": "For example: operating without adequate battery reserve, loss of situational awareness, or failing to complete flight planning, preflight inspections and checklists.",
+  "key": [
+   "Too little reserve",
+   "Lost awareness",
+   "Skipped checks"
+  ],
+  "quote": "Hazardous attitudes can affect unmanned operations if the remote PIC is not aware of the hazards, leading to such things as: getting behind the aircraft/situation, operating without adequate fuel/battery reserve, loss of positional or situational awareness, operating outside the envelope, and failure to complete all flight planning tasks, preflight inspections, and checklists.",
+  "src": "source:faa-ac/ac-107-2a__p081.txt",
+  "p": 2,
+  "covers": [
+   "V.D.K4"
+  ]
+ },
+ {
+  "id": "p107-hazard-versus-risk",
+  "deck": "operations",
+  "q": "What is the difference between a hazard and a risk?",
+  "a": "A hazard is a real or perceived condition, event or circumstance that a pilot encounters. A risk is an assessment of the single or cumulative hazard facing the pilot.",
+  "key": [
+   "Hazard: condition or event",
+   "Risk: assessment of the hazard"
+  ],
+  "quote": "Hazard is a real or perceived condition, event, or circumstance that a pilot encounters. […] Therefore, risk is an assessment of the single or cumulative hazard facing a pilot; however, different pilots see hazards differently.",
+  "src": "source:faa-study-guide/study-guide__p061.txt",
+  "p": 1,
+  "covers": [
+   "V.D.K5"
+  ]
+ },
+ {
+  "id": "p107-risk-likelihood-severity",
+  "deck": "operations",
+  "q": "From which two estimates do you derive the risk of a hazard?",
+  "a": "From the likelihood that it occurs and its severity if it occurs.",
+  "key": [
+   "Likelihood",
+   "Severity"
+  ],
+  "quote": "(3) Risk: Combination of Likelihood and Severity – Low, Medium, High, or Avoid (i.e., changes to operation are required for mitigation or the operation should not be conducted).",
+  "src": "source:faa-ac/ac-107-2a__p084.txt",
+  "p": 1,
+  "covers": [
+   "V.D.K5"
+  ]
+ },
+ {
+  "id": "p107-pave-external-pressure",
+  "deck": "operations",
+  "q": "Why is managing external pressure called the most important key to risk management?",
+  "a": "It is the one risk factor category that can cause a pilot to ignore all the other risk factors.",
+  "key": [
+   "Can make pilots ignore all other risks"
+  ],
+  "quote": "Managing External Pressures Management of external pressure is the single most important key to risk management because it is the one risk factor category that can cause a pilot to ignore all the other risk factors.",
+  "src": "source:faa-study-guide/study-guide__p064.txt",
+  "p": 2,
+  "covers": [
+   "V.D.K5",
+   "V.D.K1"
+  ]
+ },
+ {
+  "id": "p107-hyperventilation-definition",
+  "deck": "operations",
+  "q": "What is hyperventilation, and when can it occur in flight?",
+  "a": "An abnormal increase in the volume of air breathed in and out of the lungs. It can occur subconsciously in a stressful situation.",
+  "key": [
+   "Too much air breathed",
+   "Stress"
+  ],
+  "quote": "Hyperventilation, or an abnormal increase in the volume of air breathed in and out of the lungs, can occur subconsciously when a stressful situation is encountered in flight.",
+  "src": "source:faa-aim/aim_8-1.txt",
+  "p": 2,
+  "covers": [
+   "V.E.K4"
+  ]
+ },
+ {
+  "id": "p107-hyperventilation-remedy",
+  "deck": "operations",
+  "q": "How do the symptoms of hyperventilation subside?",
+  "a": "Within a few minutes after the rate and depth of breathing are consciously brought back under control.",
+  "key": [
+   "Control breathing rate and depth",
+   "Within minutes"
+  ],
+  "quote": "The symptoms of hyperventilation subside within a few minutes after the rate and depth of breathing are consciously brought back under control.",
+  "src": "source:faa-aim/aim_8-1.txt",
+  "p": 1,
+  "covers": [
+   "V.E.K4"
+  ]
+ },
+ {
+  "id": "p107-chronic-fatigue-recovery",
+  "deck": "operations",
+  "q": "What is the difference between preventing acute fatigue and recovering from chronic fatigue?",
+  "a": "Acute fatigue is prevented by adequate rest and sleep, regular exercise and proper nutrition. Recovery from chronic fatigue requires a prolonged period of rest.",
+  "key": [
+   "Acute: rest, exercise, nutrition",
+   "Chronic: prolonged rest"
+  ],
+  "quote": "Acute fatigue is prevented by adequate rest and sleep, as well as by regular exercise and proper nutrition. […] Recovery from chronic fatigue requires a prolonged period of rest.",
+  "src": "source:faa-aim/aim_8-1.txt",
+  "p": 3,
+  "covers": [
+   "V.E.K5"
+  ]
+ },
+ {
+  "id": "p107-fatigue-hard-to-notice",
+  "deck": "operations",
+  "q": "Why is fatigue called one of the most treacherous hazards to flight safety?",
+  "a": "It may not be apparent to a pilot until serious errors are made.",
+  "key": [
+   "Unnoticed until serious errors"
+  ],
+  "quote": "Fatigue continues to be one of the most treacherous hazards to flight safety, as it may not be apparent to a pilot until serious errors are made.",
+  "src": "source:faa-aim/aim_8-1.txt",
+  "p": 1,
+  "covers": [
+   "V.E.K5"
+  ]
+ },
+ {
+  "id": "p107-stress-delay-flight",
+  "deck": "operations",
+  "q": "You have more trouble at work than usual. What should you consider before a flight, and why?",
+  "a": "Delaying the flight until the difficulties are satisfactorily resolved. Most pilots do not leave stress \"on the ground\".",
+  "key": [
+   "Delay the flight",
+   "Stress comes along"
+  ],
+  "quote": "Most pilots do not leave stress “on the ground.” Therefore, when more than usual difficulties are being experienced, a pilot should consider delaying flight until these difficulties are satisfactorily resolved.",
+  "src": "source:faa-aim/aim_8-1.txt",
+  "p": 2,
+  "covers": [
+   "V.E.K5",
+   "V.E.K7"
+  ]
+ },
+ {
+  "id": "p107-scanning-ten-degrees",
+  "deck": "operations",
+  "q": "How should you move your eyes to spot other aircraft in the sky?",
+  "a": "In a series of short, regularly spaced eye movements. Each should not exceed 10 degrees, and each area should be observed for at least 1 second.",
+  "key": [
+   "Short, regular movements",
+   "Max. 10 degrees",
+   "At least 1 second"
+  ],
+  "quote": "Because the eyes can focus only on this narrow viewing area, effective scanning is accomplished with a series of short, regularly spaced eye movements that bring successive areas of the sky into the central visual field. Each movement should not exceed 10 degrees, and each area should be observed for at least 1 second to enable detection.",
+  "src": "source:faa-aim/aim_8-1.txt",
+  "p": 1,
+  "covers": [
+   "V.E.K6"
+  ]
+ },
+ {
+  "id": "p107-glare-effects",
+  "deck": "operations",
+  "q": "What can glare from water, snow or clouds do to your eyes?",
+  "a": "It can cause uncomfortable squinting, watering of the eyes and even temporary blindness.",
+  "key": [
+   "Squinting",
+   "Watering",
+   "Temporary blindness"
+  ],
+  "quote": "Excessive illumination, especially from light reflected off the canopy, surfaces inside the aircraft, clouds, water, snow, and desert terrain, can produce glare, with uncomfortable squinting, watering of the eyes, and even temporary blindness.",
+  "src": "source:faa-aim/aim_8-1.txt",
+  "p": 3,
+  "covers": [
+   "V.E.K6"
+  ]
+ },
+ {
+  "id": "p107-imsafe-checklist",
+  "deck": "operations",
+  "q": "What do the letters of the IMSAFE self-check stand for?",
+  "a": "Illness, Medication, Stress, Alcohol, Fatigue and Emotion.",
+  "key": [
+   "Illness, Medication",
+   "Stress, Alcohol",
+   "Fatigue, Emotion"
+  ],
+  "quote": "A great mnemonic is IMSAFE, which stands for Illness, Medication, Stress, Alcohol, Fatigue, and Emotion.",
+  "src": "source:faa-study-guide/study-guide__p057.txt",
+  "p": 1,
+  "covers": [
+   "V.E.K7"
+  ]
+ },
+ {
+  "id": "p107-illness-no-flight",
+  "deck": "operations",
+  "q": "You have a slight fever before a planned flight. What is the safest rule?",
+  "a": "Not to fly while suffering from any illness.",
+  "key": [
+   "Do not fly when ill"
+  ],
+  "quote": "The safest rule is not to fly while suffering from any illness.",
+  "src": "source:faa-aim/aim_8-1.txt",
+  "p": 2,
+  "covers": [
+   "V.E.K7"
+  ]
+ },
+ {
+  "id": "p107-dark-adaptation",
+  "deck": "operations",
+  "q": "How long does complete dark adaptation of the eyes take, and how quickly is it lost?",
+  "a": "It requires at least 30 minutes of total darkness. Any degree of it is lost within a few seconds of viewing a bright light.",
+  "key": [
+   "30 minutes",
+   "Lost within seconds"
+  ],
+  "quote": "Although exposure to total darkness for at least 30 minutes is required for complete dark adaptation, a pilot can achieve a moderate degree of dark adaptation within 20 minutes under dim red cockpit lighting. […] Since any degree of dark adaptation is lost within a few seconds of viewing a bright light, a pilot should close one eye when using a light to preserve some degree of night vision.",
+  "src": "source:faa-aim/aim_8-1.txt",
+  "p": 1,
+  "covers": [
+   "V.E.K8"
+  ]
+ },
+ {
+  "id": "p107-night-vision-one-eye",
+  "deck": "operations",
+  "q": "You have to switch on a flashlight during a night flight. How can you save part of your night vision?",
+  "a": "Close one eye when using the light.",
+  "key": [
+   "Close one eye"
+  ],
+  "quote": "Since any degree of dark adaptation is lost within a few seconds of viewing a bright light, a pilot should close one eye when using a light to preserve some degree of night vision.",
+  "src": "source:faa-aim/aim_8-1.txt",
+  "p": 2,
+  "covers": [
+   "V.E.K8"
+  ]
+ },
+ {
+  "id": "p107-autokinesis",
+  "deck": "operations",
+  "q": "In the dark, you stare at a single light and it seems to move. What is happening?",
+  "a": "This is autokinesis: a static light appears to move about when stared at for many seconds in the dark.",
+  "key": [
+   "Autokinesis",
+   "Static light seems to move"
+  ],
+  "quote": "Autokinesis. In the dark, a static light will appear to move about when stared at for many seconds.",
+  "src": "source:faa-aim/aim_8-1.txt",
+  "p": 1,
+  "covers": [
+   "V.E.K9"
+  ]
+ },
+ {
+  "id": "p107-false-horizon",
+  "deck": "operations",
+  "q": "Which night scene can create a false horizon?",
+  "a": "For example a dark scene spread with ground lights and stars, or certain geometric patterns of ground light.",
+  "key": [
+   "Ground lights and stars",
+   "Patterns of ground light"
+  ],
+  "quote": "False horizon. Sloping cloud formations, an obscured horizon, a dark scene spread with ground lights and stars, and certain geometric patterns of ground light can create illusions of not being aligned correctly with the actual horizon.",
+  "src": "source:faa-aim/aim_8-1.txt",
+  "p": 3,
+  "covers": [
+   "V.E.K9"
+  ]
+ },
+ {
+  "id": "p107-maintenance-includes",
+  "deck": "operations",
+  "q": "Does a software update count as maintenance of a small UAS?",
+  "a": "Yes. Maintenance includes system software upgrades as well as overhaul, repair, inspection, modification and replacement of the system and its components necessary for flight.",
+  "key": [
+   "Software upgrades count",
+   "Repair, inspection, replacement"
+  ],
+  "quote": "Small UAS maintenance includes scheduled and unscheduled overhaul, repair, inspection, modification, replacement, and system software upgrades of the small UAS and its components necessary for flight.",
+  "src": "source:faa-ac/ac-107-2a__p041.txt",
+  "p": 2,
+  "covers": [
+   "V.F.K1"
+  ]
+ },
+ {
+  "id": "p107-no-maintenance-schedule",
+  "deck": "operations",
+  "q": "The manufacturer gives no scheduled maintenance instructions. What should the operator do?",
+  "a": "Establish a scheduled maintenance protocol.",
+  "key": [
+   "Own maintenance protocol"
+  ],
+  "quote": "If the small UAS manufacturer or component manufacturer does not provide scheduled maintenance instructions, the operator should establish a scheduled maintenance protocol.",
+  "src": "source:faa-ac/ac-107-2a__p041.txt",
+  "p": 2,
+  "covers": [
+   "V.F.K1"
+  ]
+ },
+ {
+  "id": "p107-preflight-entire-system",
+  "deck": "operations",
+  "q": "Is it enough to inspect the aircraft itself before a flight?",
+  "a": "No. An appropriate preflight inspection should encompass the entire system, in order to determine a continued condition for safe operation.",
+  "key": [
+   "Entire system"
+  ],
+  "quote": "An appropriate preflight inspection should encompass the entire system in order to determine a continued condition for safe operation prior to flight.",
+  "src": "source:faa-ac/ac-107-2a__p042.txt",
+  "p": 1,
+  "covers": [
+   "V.F.K2"
+  ]
+ },
+ {
+  "id": "p107-shorter-flight-time",
+  "deck": "operations",
+  "q": "Your electric drone flies for a shorter time on each charge than it used to. What may this indicate?",
+  "a": "Diminishing battery capacity may indicate impending failure due to exhausted service life, internal or external damage.",
+  "key": [
+   "Impending battery failure",
+   "Worn out or damaged"
+  ],
+  "quote": "10. Diminishing flight time capability (electric powered propulsion systems) […] Diminishing battery capacity may indicate impending failure due to exhausted service life, internal, or external damage.",
+  "src": "source:faa-ac/ac-107-2a__p095.txt",
+  "p": 2,
+  "covers": [
+   "V.F.K3"
+  ]
+ },
+ {
+  "id": "p107-missing-screw",
+  "deck": "operations",
+  "q": "A screw on the drone's frame is loose and another one is missing. What should you do before you go on flying?",
+  "a": "Further inspect the structural integrity of the aircraft or the affected components. Secure the loose screw, or replace it if it cannot be secured. Replace the missing one.",
+  "key": [
+   "Inspect structural integrity",
+   "Secure or replace loose",
+   "Replace missing"
+  ],
+  "quote": "11. Loose or missing hardware/fasteners […] Further inspect to determine structural integrity of the aircraft and/or components with loose or missing hardware/fasteners. […] For continued safe flight operations, secure loose hardware/fasteners. Replace loose hardware/fasteners that cannot be secured. Replace missing hardware/fasteners.",
+  "src": "source:faa-ac/ac-107-2a__p095.txt",
+  "p": 2,
+  "covers": [
+   "V.F.K3"
+  ]
+ },
+ {
+  "id": "p107-recordkeeping-benefit",
+  "deck": "operations",
+  "q": "What does it bring a drone owner to record repairs and the time-in-service of components?",
+  "a": "The operator would be able to establish a reliable maintenance schedule for the small UAS and its components.",
+  "key": [
+   "Reliable maintenance schedule"
+  ],
+  "quote": "This may be done by documenting any repair, modification, overhaul, or replacement of a system component resulting from normal flight operations, and recording the time-in-service for that component at the time of the maintenance procedure. The operator would then be able to establish a reliable maintenance schedule for the small UAS and its components.",
+  "src": "source:faa-ac/ac-107-2a__p044.txt",
+  "p": 1,
+  "covers": [
+   "V.F.K4"
+  ]
+ },
+ {
+  "id": "p107-who-may-maintain",
+  "deck": "operations",
+  "q": "Who may have to carry out certain maintenance tasks on a small UAS?",
+  "a": "The manufacturer, or a person or facility the manufacturer specifies, if the small UAS or component manufacturer requires this.",
+  "key": [
+   "Manufacturer",
+   "Person or facility it specifies"
+  ],
+  "quote": "7.2.3 Performing Maintenance. In some instances, the small UAS or component manufacturer may require completion of certain maintenance tasks by the manufacturer or by a person or facility (personnel) the manufacturer specifies.",
+  "src": "source:faa-ac/ac-107-2a__p041.txt",
+  "p": 1,
+  "covers": [
+   "V.F.K5"
+  ]
+ },
+ {
+  "id": "p107-maintainer-expertise",
+  "deck": "operations",
+  "q": "You do not want to use the manufacturer for a repair. What should you consider?",
+  "a": "The expertise of maintenance personnel familiar with the specific small UAS and its components.",
+  "key": [
+   "Expertise",
+   "Familiar with the specific drone"
+  ],
+  "quote": "However, if the operator declines to use the manufacturer or personnel the manufacturer recommends are unable to perform the required maintenance, the operator should consider the expertise of maintenance personnel familiar with the specific small UAS and its components.",
+  "src": "source:faa-ac/ac-107-2a__p042.txt",
+  "p": 2,
+  "covers": [
+   "V.F.K5"
+  ]
+ },
+ {
+  "id": "p107-night-preflight-light",
+  "deck": "operations",
+  "q": "Which extra item belongs in the preflight inspection for twilight or night?",
+  "a": "Check that the anti-collision light is functioning and can be seen for at least 3 statute miles.",
+  "key": [
+   "Anti-collision light works",
+   "Visible 3 statute miles"
+  ],
+  "quote": "27. Check the anti-collision light is functioning and can be seen for at least 3 sm (for operations that will occur at civil twilight or night).",
+  "src": "source:faa-ac/ac-107-2a__p103.txt",
+  "p": 2,
+  "covers": [
+   "V.F.K6"
+  ]
+ },
+ {
+  "id": "p107-doc-serial-numbers",
+  "deck": "operations",
+  "q": "Which information in a declaration of compliance shows whether it covers your individual drone?",
+  "a": "The make and model, and series if applicable, and the serial number or range of serial numbers.",
+  "key": [
+   "Make and model",
+   "Serial number range"
+  ],
+  "quote": "In accordance with § 107.160, applicants will declare they have met the requirements of the rule through an FAA-accepted MOC and include the following information: 1. FAA-accepted MOC used. 2. Name of the applicant. 3. Physical address of the applicant. 4. Email address of the applicant (used for correspondence with the FAA). 5. Small unmanned aircraft make and model, and series, if applicable. 6. Serial number or range of serial numbers for the small unmanned aircraft subject to the DOC (open-ended are permitted).",
+  "src": "source:faa-ac/ac-107-2a__p065.txt",
+  "p": 2,
+  "covers": [
+   "V.F.K7"
+  ]
+ }
+]

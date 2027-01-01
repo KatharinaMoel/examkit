@@ -1,0 +1,1675 @@
+[
+ {
+  "id": "einb-erststimme-zweitstimme",
+  "deck": "staat",
+  "q": "Auf dem Stimmzettel zur Bundestagswahl machst du zwei Kreuze. Wem gilt die Erststimme und wem die Zweitstimme?",
+  "a": "Die Erststimme gilt einem Bewerber. Die Zweitstimme gilt einer Landesliste.",
+  "key": [
+   "Erststimme: Bewerber",
+   "Zweitstimme: Landesliste"
+  ],
+  "quote": "Der Wähler gibt 1. seine Erststimme in der Weise ab, daß er durch ein auf den Stimmzettel gesetztes Kreuz oder auf andere Weise eindeutig kenntlich macht, welchem Bewerber sie gelten soll, 2. seine Zweitstimme in der Weise ab, daß er durch ein auf den Stimmzettel gesetztes Kreuz oder auf andere Weise eindeutig kenntlich macht, welcher Landesliste sie gelten soll.",
+  "src": "source:gesetze/bwahlg__par-34.txt",
+  "p": 1,
+  "covers": [
+   "1.8"
+  ]
+ },
+ {
+  "id": "einb-landesliste-begriff",
+  "deck": "staat",
+  "q": "Mit der Zweitstimme wählst du eine Landesliste. Wer steht darauf, und wer hat diese Personen benannt?",
+  "a": "Darauf stehen Bewerber. Benannt hat sie eine Partei, die zur Wahl zugelassen ist.",
+  "key": [
+   "Bewerber",
+   "von einer zugelassenen Partei benannt"
+  ],
+  "quote": "Jeder Wähler hat zwei Stimmen, eine Erststimme für die Wahl nach Kreiswahlvorschlägen und eine Zweitstimme für die Wahl nach Landeswahlvorschlägen, auf denen die zur Wahl zugelassenen Parteien ihre Bewerber benennen (Landeslisten).",
+  "src": "source:gesetze/bwahlg__par-1.txt",
+  "p": 2,
+  "covers": [
+   "1.8"
+  ]
+ },
+ {
+  "id": "einb-fuenf-prozent-huerde",
+  "deck": "staat",
+  "q": "Eine Partei bekommt bei der Bundestagswahl weniger als 5 Prozent der gültigen Zweitstimmen. Wann wird sie bei der Sitzverteilung trotzdem berücksichtigt? (Regel des Bundesverfassungsgerichts von 2024, gültig bis zu einer Neuregelung)",
+  "a": "Wenn ihre Bewerber in mindestens drei Wahlkreisen die meisten Erststimmen bekommen haben. Bei weniger als drei Wahlkreisen wird sie nicht berücksichtigt.",
+  "key": [
+   "weniger als 5 Prozent der Zweitstimmen",
+   "mindestens drei Wahlkreise",
+   "gilt bis zu einer Neuregelung"
+  ],
+  "quote": "Bis zu einer Neuregelung gilt § 4 Abs. 2 Satz 2 Nr. 2 des Bundeswahlgesetzes mit der Maßgabe fort, dass bei der Sitzverteilung Parteien, die weniger als 5 Prozent der im Wahlgebiet abgegebenen gültigen Zweitstimmen erhalten haben, nur dann nicht berücksichtigt werden, wenn ihre Bewerber in weniger als drei Wahlkreisen die meisten Erststimmen auf sich vereinigt haben.",
+  "src": "source:gesetze/bwahlg__par-4.txt",
+  "p": 1,
+  "covers": [
+   "1.8"
+  ]
+ },
+ {
+  "id": "einb-wahlkreissieger-sitz",
+  "deck": "staat",
+  "q": "Die Bewerberin einer Partei bekommt in ihrem Wahlkreis die meisten Erststimmen. Ist sie damit sicher im Bundestag?",
+  "a": "Nein. Sie muss zusätzlich im Verfahren der Zweitstimmendeckung einen Sitz erhalten.",
+  "key": [
+   "nein",
+   "auch Sitz durch Zweitstimmendeckung nötig"
+  ],
+  "quote": "Ein Wahlkreisbewerber einer Partei (§ 20 Absatz 2) ist dann als Abgeordneter gewählt, wenn er die meisten Erststimmen auf sich vereinigt und im Verfahren der Zweitstimmendeckung (Satz 4) einen Sitz erhält.",
+  "src": "source:gesetze/bwahlg__par-6.txt",
+  "p": 2,
+  "covers": [
+   "1.8"
+  ]
+ },
+ {
+  "id": "einb-wahlrecht-deutsche-im-ausland",
+  "deck": "staat",
+  "q": "Anna ist Deutsche. Sie lebte von Geburt an bis zum 30. Geburtstag in Köln und wohnt seit 10 Jahren in Kanada. Die sonstigen Voraussetzungen erfüllt sie. Darf sie den Bundestag wählen?",
+  "a": "Ja. Sie lebte nach ihrem 14. Geburtstag mindestens drei Monate ohne Unterbrechung in Deutschland, und das liegt nicht länger als 25 Jahre zurück.",
+  "key": [
+   "ja",
+   "nach dem 14. Geburtstag drei Monate hier",
+   "höchstens 25 Jahre her"
+  ],
+  "quote": "Wahlberechtigt sind bei Vorliegen der sonstigen Voraussetzungen auch diejenigen Deutschen im Sinne des Artikels 116 Absatz 1 des Grundgesetzes, die am Wahltag außerhalb der Bundesrepublik Deutschland leben, sofern sie 1. nach Vollendung ihres vierzehnten Lebensjahres mindestens drei Monate ununterbrochen in der Bundesrepublik Deutschland eine Wohnung innegehabt oder sich sonst gewöhnlich aufgehalten haben und dieser Aufenthalt nicht länger als 25 Jahre zurückliegt oder",
+  "src": "source:gesetze/bwahlg__par-12.txt",
+  "p": 3,
+  "covers": [
+   "1.8"
+  ]
+ },
+ {
+  "id": "einb-waehlbar-in-den-bundestag",
+  "deck": "staat",
+  "q": "Jonas ist Deutscher und am Wahltag seit einer Woche 18 Jahre alt. Kann er schon selbst in den Bundestag gewählt werden?",
+  "a": "Ja. Wählbar ist, wer am Wahltag Deutscher und mindestens 18 Jahre alt ist. Er ist aber nicht wählbar, wenn er vom Wahlrecht ausgeschlossen ist oder ihm ein Gericht die Wählbarkeit oder die Fähigkeit zu öffentlichen Ämtern genommen hat.",
+  "key": [
+   "ja",
+   "Deutscher und 18 Jahre",
+   "Ausnahme: Ausschluss oder Richterspruch"
+  ],
+  "quote": "Wählbar ist, wer am Wahltage 1. Deutscher im Sinne des Artikels 116 Abs. 1 des Grundgesetzes ist und 2. das achtzehnte Lebensjahr vollendet hat. (2) Nicht wählbar ist, 1. wer nach § 13 vom Wahlrecht ausgeschlossen ist oder 2. wer infolge Richterspruchs die Wählbarkeit oder die Fähigkeit zur Bekleidung öffentlicher Ämter nicht besitzt.",
+  "src": "source:gesetze/bwahlg__par-15.txt",
+  "p": 2,
+  "covers": [
+   "1.8"
+  ]
+ },
+ {
+  "id": "einb-wahltag-bestimmen",
+  "deck": "staat",
+  "q": "Wer legt den Tag der Bundestagswahl fest, und welche Tage kommen dafür infrage?",
+  "a": "Der Bundespräsident bestimmt den Wahltag. Es muss ein Sonntag oder ein gesetzlicher Feiertag sein.",
+  "key": [
+   "Bundespräsident",
+   "Sonntag oder gesetzlicher Feiertag"
+  ],
+  "quote": "Der Bundespräsident bestimmt den Tag der Hauptwahl (Wahltag). Wahltag muß ein Sonntag oder gesetzlicher Feiertag sein.",
+  "src": "source:gesetze/bwahlg__par-16.txt",
+  "p": 2,
+  "covers": [
+   "1.8"
+  ]
+ },
+ {
+  "id": "einb-waehlen-nur-persoenlich",
+  "deck": "staat",
+  "q": "Deine Oma ist krank und gibt dir eine Vollmacht: Du sollst für sie bei der Bundestagswahl abstimmen. Ist das erlaubt?",
+  "a": "Nein. Jeder kann sein Wahlrecht nur persönlich ausüben. Ein Vertreter darf nicht an seiner Stelle wählen.",
+  "key": [
+   "nein",
+   "nur persönlich",
+   "kein Vertreter"
+  ],
+  "quote": "Jeder Wahlberechtigte kann sein Wahlrecht nur einmal und nur persönlich ausüben. Eine Ausübung des Wahlrechts durch einen Vertreter anstelle des Wahlberechtigten ist unzulässig.",
+  "src": "source:gesetze/bwahlg__par-14.txt",
+  "p": 1,
+  "covers": [
+   "1.8"
+  ]
+ },
+ {
+  "id": "einb-hilfe-beim-waehlen",
+  "deck": "staat",
+  "q": "Herr Kaya kann wegen einer Behinderung den Stimmzettel nicht selbst ausfüllen. Darf ihm jemand helfen, und wo ist die Grenze?",
+  "a": "Ja, er kann sich von einer anderen Person helfen lassen. Die Hilfe ist nur technisch: Herr Kaya trifft und äußert die Entscheidung selbst.",
+  "key": [
+   "Hilfe ist erlaubt",
+   "nur technische Hilfe",
+   "Entscheidung trifft er selbst"
+  ],
+  "quote": "Ein Wahlberechtigter, der des Lesens unkundig oder wegen einer Behinderung an der Abgabe seiner Stimme gehindert ist, kann sich hierzu der Hilfe einer anderen Person bedienen. Die Hilfeleistung ist auf technische Hilfe bei der Kundgabe einer vom Wahlberechtigten selbst getroffenen und geäußerten Wahlentscheidung beschränkt.",
+  "src": "source:gesetze/bwahlg__par-14.txt",
+  "p": 2,
+  "covers": [
+   "1.8"
+  ]
+ },
+ {
+  "id": "einb-briefwahl-frist",
+  "deck": "staat",
+  "q": "Du nimmst an der Briefwahl zum Bundestag teil. Bis wann muss dein Wahlbrief angekommen sein?",
+  "a": "Spätestens am Wahltag bis 18 Uhr.",
+  "key": [
+   "am Wahltag",
+   "bis 18 Uhr eingegangen"
+  ],
+  "quote": "Bei der Briefwahl hat der Wähler dem Kreiswahlleiter des Wahlkreises, in dem der Wahlschein ausgestellt worden ist, im verschlossenen Wahlbriefumschlag a) seinen Wahlschein, b) in einem besonderen verschlossenen Stimmzettelumschlag seinen Stimmzettel so rechtzeitig zu übersenden, daß der Wahlbrief spätestens am Wahltage bis 18 Uhr eingeht.",
+  "src": "source:gesetze/bwahlg__par-36.txt",
+  "p": 2,
+  "covers": [
+   "1.8"
+  ]
+ },
+ {
+  "id": "einb-wahlgeheimnis-schutz",
+  "deck": "staat",
+  "q": "Wie wird im Wahlraum geschützt, dass niemand sieht, was du gewählt hast? Nenne zwei Vorkehrungen.",
+  "a": "Du musst den Stimmzettel unbeobachtet ankreuzen und falten können. Und die Stimmzettel kommen in Wahlurnen, die das Wahlgeheimnis sicherstellen.",
+  "key": [
+   "unbeobachtet kennzeichnen und falten",
+   "Wahlurnen"
+  ],
+  "quote": "Es sind Vorkehrungen dafür zu treffen, dass der Wähler den Stimmzettel unbeobachtet kennzeichnen und falten kann. Für die Aufnahme der Stimmzettel sind Wahlurnen zu verwenden, die die Wahrung des Wahlgeheimnisses sicherstellen.",
+  "src": "source:gesetze/bwahlg__par-33.txt",
+  "p": 1,
+  "covers": [
+   "1.8"
+  ]
+ },
+ {
+  "id": "einb-werbung-vor-wahlraum",
+  "deck": "staat",
+  "q": "Während der Wahlzeit verteilt ein Parteimitglied direkt vor dem Eingang zum Gebäude mit dem Wahlraum Werbezettel. Ist das erlaubt?",
+  "a": "Nein. Unmittelbar vor dem Zugang zu diesem Gebäude ist während der Wahlzeit jede Beeinflussung der Wähler verboten, auch durch Schrift oder Bild.",
+  "key": [
+   "nein",
+   "Beeinflussung der Wähler verboten",
+   "auch vor dem Eingang"
+  ],
+  "quote": "Während der Wahlzeit sind in und an dem Gebäude, in dem sich der Wahlraum befindet, sowie unmittelbar vor dem Zugang zu dem Gebäude jede Beeinflussung der Wähler durch Wort, Ton, Schrift oder Bild sowie jede Unterschriftensammlung verboten.",
+  "src": "source:gesetze/bwahlg__par-32.txt",
+  "p": 2,
+  "covers": [
+   "1.8"
+  ]
+ },
+ {
+  "id": "einb-parteien-stellung",
+  "deck": "staat",
+  "q": "Welche Stellung haben Parteien in der freiheitlichen demokratischen Grundordnung, und woran wirken sie mit?",
+  "a": "Sie sind ein notwendiger Bestandteil dieser Ordnung. Sie wirken frei und dauernd an der politischen Willensbildung des Volkes mit.",
+  "key": [
+   "notwendiger Bestandteil",
+   "Mitwirkung an der politischen Willensbildung"
+  ],
+  "quote": "Die Parteien sind ein verfassungsrechtlich notwendiger Bestandteil der freiheitlichen demokratischen Grundordnung. Sie erfüllen mit ihrer freien, dauernden Mitwirkung an der politischen Willensbildung des Volkes eine ihnen nach dem Grundgesetz obliegende und von ihm verbürgte öffentliche Aufgabe.",
+  "src": "source:gesetze/partg__par-1.txt",
+  "p": 1,
+  "covers": [
+   "1.9"
+  ]
+ },
+ {
+  "id": "einb-parteien-interessen-buendeln",
+  "deck": "staat",
+  "q": "Viele Menschen haben ähnliche politische Wünsche. Was tun Parteien bei der politischen Willensbildung mit solchen Interessen?",
+  "a": "Sie bündeln die Interessen und sprechen sie aus.",
+  "key": [
+   "Interessen bündeln",
+   "Interessen artikulieren"
+  ],
+  "quote": "Aufgabe und Bedeutung der Parteien bei der politischen Willensbildung: Öffentlichkeitsarbeit, Bündelung und Artikulation von Interessen",
+  "src": "source:gesetze/einbtestv__anlage-2.txt",
+  "p": 1,
+  "covers": [
+   "1.9"
+  ]
+ },
+ {
+  "id": "einb-parteiensystem-grundsaetze",
+  "deck": "staat",
+  "q": "Welche zwei wichtigen Grundsätze des deutschen Parteiensystems nennt das Rahmencurriculum?",
+  "a": "Das Mehrparteienprinzip und die Verfassungstreue.",
+  "key": [
+   "Mehrparteienprinzip",
+   "Verfassungstreue"
+  ],
+  "quote": "Wichtige Grundsätze des deutschen Parteiensystems: Mehrparteienprinzip, Verfassungstreue",
+  "src": "source:gesetze/einbtestv__anlage-2.txt",
+  "p": 1,
+  "covers": [
+   "1.9"
+  ]
+ },
+ {
+  "id": "einb-parteiprogramm",
+  "deck": "staat",
+  "q": "Du willst vor der Wahl wissen, welche Ziele eine Partei hat. In welcher Art von Text hat sie ihre Ziele festgehalten?",
+  "a": "In ihrem politischen Programm.",
+  "key": [
+   "politisches Programm"
+  ],
+  "quote": "Die Parteien legen ihre Ziele in politischen Programmen nieder.",
+  "src": "source:gesetze/partg__par-1.txt",
+  "p": 1,
+  "covers": [
+   "1.9"
+  ]
+ },
+ {
+  "id": "einb-partei-oder-nur-verein",
+  "deck": "staat",
+  "q": "Eine Gruppe setzt sich nur für einen neuen Park in ihrer Stadt ein. Im Bundestag oder in einem Landtag will sie nicht mitwirken. Ist sie eine Partei im Sinne des Parteiengesetzes?",
+  "a": "Nein. Eine Partei will an der Vertretung des Volkes im Bundestag oder in einem Landtag mitwirken.",
+  "key": [
+   "nein",
+   "Wille zur Mitwirkung in Bundestag oder Landtag fehlt"
+  ],
+  "quote": "Parteien sind Vereinigungen von Bürgern, die dauernd oder für längere Zeit für den Bereich des Bundes oder eines Landes auf die politische Willensbildung Einfluß nehmen und an der Vertretung des Volkes im Deutschen Bundestag oder einem Landtag mitwirken wollen, wenn sie nach dem Gesamtbild der tatsächlichen Verhältnisse, insbesondere nach Umfang und Festigkeit ihrer Organisation, nach der Zahl ihrer Mitglieder und nach ihrem Hervortreten in der Öffentlichkeit eine ausreichende Gewähr für die Ernsthaftigkeit dieser Zielsetzung bieten.",
+  "src": "source:gesetze/partg__par-2.txt",
+  "p": 2,
+  "covers": [
+   "1.9"
+  ]
+ },
+ {
+  "id": "einb-partei-sechs-jahre-ohne-wahl",
+  "deck": "staat",
+  "q": "Eine Partei tritt sechs Jahre lang weder bei einer Bundestagswahl noch bei einer Landtagswahl mit eigenen Wahlvorschlägen an. Welche Folge hat das?",
+  "a": "Sie verliert ihre Rechtsstellung als Partei.",
+  "key": [
+   "Rechtsstellung als Partei geht verloren"
+  ],
+  "quote": "Eine Vereinigung verliert ihre Rechtsstellung als Partei, wenn sie sechs Jahre lang weder an einer Bundestagswahl noch an einer Landtagswahl mit eigenen Wahlvorschlägen teilgenommen hat.",
+  "src": "source:gesetze/partg__par-2.txt",
+  "p": 2,
+  "covers": [
+   "1.9"
+  ]
+ },
+ {
+  "id": "einb-partei-mehrheit-auslaender",
+  "deck": "staat",
+  "q": "In einer politischen Vereinigung sind die meisten Mitglieder Ausländer. Kann sie eine Partei im Sinne des Parteiengesetzes sein?",
+  "a": "Nein. Eine politische Vereinigung ist keine Partei, wenn ihre Mitglieder in der Mehrheit Ausländer sind.",
+  "key": [
+   "nein",
+   "Mehrheit der Mitglieder sind Ausländer"
+  ],
+  "quote": "Politische Vereinigungen sind nicht Parteien, wenn 1. ihre Mitglieder oder die Mitglieder ihres Vorstandes in der Mehrheit Ausländer sind oder",
+  "src": "source:gesetze/partg__par-2.txt",
+  "p": 3,
+  "covers": [
+   "1.9"
+  ]
+ },
+ {
+  "id": "einb-parteiausschluss",
+  "deck": "staat",
+  "q": "Ein Parteivorstand möchte ein unbequemes Mitglied loswerden. Unter welchen Bedingungen kann ein Mitglied aus der Partei ausgeschlossen werden?",
+  "a": "Nur wenn es vorsätzlich gegen die Satzung oder erheblich gegen Grundsätze oder Ordnung der Partei verstößt und der Partei damit schwer schadet.",
+  "key": [
+   "Verstoß gegen Satzung, Grundsätze oder Ordnung",
+   "vorsätzlich oder erheblich",
+   "schwerer Schaden"
+  ],
+  "quote": "Ein Mitglied kann nur dann aus der Partei ausgeschlossen werden, wenn es vorsätzlich gegen die Satzung oder erheblich gegen Grundsätze oder Ordnung der Partei verstößt und ihr damit schweren Schaden zufügt.",
+  "src": "source:gesetze/partg__par-10.txt",
+  "p": 2,
+  "covers": [
+   "1.9"
+  ]
+ },
+ {
+  "id": "einb-kandidaten-geheim-aufstellen",
+  "deck": "staat",
+  "q": "Eine Partei sucht aus, wer für sie zur Landtagswahl antritt. Darf sie darüber einfach per Handzeichen abstimmen?",
+  "a": "Nein. Bewerber für Wahlen zu Volksvertretungen müssen in geheimer Abstimmung aufgestellt werden.",
+  "key": [
+   "nein",
+   "geheime Abstimmung"
+  ],
+  "quote": "Die Aufstellung von Bewerbern für Wahlen zu Volksvertretungen muß in geheimer Abstimmung erfolgen.",
+  "src": "source:gesetze/partg__par-17.txt",
+  "p": 2,
+  "covers": [
+   "1.9"
+  ]
+ },
+ {
+  "id": "einb-parteien-staatliches-geld",
+  "deck": "staat",
+  "q": "Parteien bekommen Geld vom Staat. Welche drei Maßstäbe entscheiden über die Verteilung?",
+  "a": "Der Erfolg bei Europa-, Bundestags- und Landtagswahlen, die Summe der Mitglieds- und Mandatsträgerbeiträge und der Umfang der eingeworbenen Spenden.",
+  "key": [
+   "Wahlerfolg",
+   "Mitglieds- und Mandatsträgerbeiträge",
+   "Spenden"
+  ],
+  "quote": "Die Parteien erhalten Mittel als Teilfinanzierung der allgemein ihnen nach dem Grundgesetz obliegenden Tätigkeit. Maßstäbe für die Verteilung der staatlichen Mittel bilden der Erfolg, den eine Partei bei den Wählern bei Europa-, Bundestags- und Landtagswahlen erzielt, die Summe ihrer Mitglieds- und Mandatsträgerbeiträge sowie der Umfang der von ihr eingeworbenen Spenden.",
+  "src": "source:gesetze/partg__par-18.txt",
+  "p": 2,
+  "covers": [
+   "1.9"
+  ]
+ },
+ {
+  "id": "einb-parteien-rechenschaft",
+  "deck": "staat",
+  "q": "Worüber muss der Vorstand einer Partei öffentlich Rechenschaft ablegen?",
+  "a": "Über die Herkunft und die Verwendung der Mittel und über das Vermögen der Partei.",
+  "key": [
+   "Herkunft der Mittel",
+   "Verwendung der Mittel",
+   "Vermögen"
+  ],
+  "quote": "Der Vorstand der Partei hat über die Herkunft und die Verwendung der Mittel sowie über das Vermögen der Partei zum Ende des Kalenderjahres (Rechnungsjahr) in einem Rechenschaftsbericht wahrheitsgemäß und nach bestem Wissen und Gewissen öffentlich Rechenschaft zu geben.",
+  "src": "source:gesetze/partg__par-23.txt",
+  "p": 1,
+  "covers": [
+   "1.9"
+  ]
+ },
+ {
+  "id": "einb-spende-gegen-vorteil",
+  "deck": "staat",
+  "q": "Ein Unternehmer bietet einer Partei eine Spende an und verlangt dafür offen einen politischen Vorteil. Darf die Partei das Geld annehmen?",
+  "a": "Nein. Spenden, die erkennbar als Gegenleistung für einen bestimmten wirtschaftlichen oder politischen Vorteil gegeben werden, darf sie nicht annehmen.",
+  "key": [
+   "nein",
+   "keine Spende als Gegenleistung für Vorteile"
+  ],
+  "quote": "Von der Befugnis der Parteien, Spenden anzunehmen ausgeschlossen sind: […] Spenden, die der Partei erkennbar in Erwartung oder als Gegenleistung eines bestimmten wirtschaftlichen oder politischen Vorteils gewährt werden;",
+  "src": "source:gesetze/partg__par-25.txt",
+  "p": 2,
+  "covers": [
+   "1.9"
+  ]
+ },
+ {
+  "id": "einb-partei-gruenden",
+  "deck": "staat",
+  "q": "Mehrere Freunde wollen in Deutschland eine neue Partei gründen. Was sagt das Grundgesetz zur Gründung und zur inneren Ordnung von Parteien?",
+  "a": "Die Gründung ist frei. Die innere Ordnung der Partei muss aber demokratischen Grundsätzen entsprechen.",
+  "key": [
+   "Gründung ist frei",
+   "innere Ordnung demokratisch"
+  ],
+  "quote": "Die Parteien wirken bei der politischen Willensbildung des Volkes mit. Ihre Gründung ist frei. Ihre innere Ordnung muß demokratischen Grundsätzen entsprechen.",
+  "src": "source:gesetze/gg__art-21.txt",
+  "p": 2,
+  "covers": [
+   "1.9"
+  ]
+ },
+ {
+  "id": "einb-wahlvorstand-zusammensetzung",
+  "deck": "staat",
+  "q": "Wer bildet bei der Bundestagswahl den Wahlvorstand?",
+  "a": "Der Wahlvorsteher als Vorsitzender, sein Stellvertreter und drei bis sieben weitere Wahlberechtigte als Beisitzer.",
+  "key": [
+   "Wahlvorsteher",
+   "Stellvertreter",
+   "drei bis sieben Wahlberechtigte"
+  ],
+  "quote": "Die Wahlvorstände bestehen aus dem Wahlvorsteher als Vorsitzendem, seinem Stellvertreter und weiteren drei bis sieben vom Wahlvorsteher berufenen Wahlberechtigten als Beisitzern;",
+  "src": "source:gesetze/bwahlg__par-9.txt",
+  "p": 3,
+  "covers": [
+   "1.8"
+  ]
+ },
+ {
+  "id": "einb-volk-uebt-staatsgewalt-aus",
+  "deck": "staat",
+  "q": "Alle Staatsgewalt geht vom Volk aus. Auf welchen Wegen übt das Volk sie aus?",
+  "a": "In Wahlen und Abstimmungen. Außerdem durch besondere Organe: für die Gesetzgebung, die vollziehende Gewalt und die Rechtsprechung.",
+  "key": [
+   "Wahlen",
+   "Abstimmungen",
+   "besondere Organe"
+  ],
+  "quote": "Alle Staatsgewalt geht vom Volke aus. Sie wird vom Volke in Wahlen und Abstimmungen und durch besondere Organe der Gesetzgebung, der vollziehenden Gewalt und der Rechtsprechung ausgeübt.",
+  "src": "source:gesetze/gg__art-20.txt",
+  "p": 1,
+  "covers": [
+   "1.1"
+  ]
+ },
+ {
+  "id": "einb-parlamentarische-repraesentative-demokratie",
+  "deck": "staat",
+  "q": "Es gibt verschiedene Arten von Demokratie. Welche Art hat Deutschland?",
+  "a": "Deutschland ist eine parlamentarische, repräsentative Demokratie.",
+  "key": [
+   "parlamentarisch",
+   "repräsentativ"
+  ],
+  "quote": "wissen, dass Deutschland eine parlamentarische, repräsentative Demokratie ist.",
+  "src": "source:gesetze/einbtestv__anlage-2.txt",
+  "p": 2,
+  "covers": [
+   "1.1"
+  ]
+ },
+ {
+  "id": "einb-gesetzgebung-an-verfassung-gebunden",
+  "deck": "staat",
+  "q": "Kann der Gesetzgeber beschließen, was er will, oder gibt es für ihn eine Grenze?",
+  "a": "Es gibt eine Grenze: Die Gesetzgebung ist an die verfassungsmäßige Ordnung gebunden.",
+  "key": [
+   "nicht frei",
+   "verfassungsmäßige Ordnung"
+  ],
+  "quote": "Die Gesetzgebung ist an die verfassungsmäßige Ordnung, die vollziehende Gewalt und die Rechtsprechung sind an Gesetz und Recht gebunden.",
+  "src": "source:gesetze/gg__art-20.txt",
+  "p": 2,
+  "covers": [
+   "1.1"
+  ]
+ },
+ {
+  "id": "einb-gewaltenteilung-wofuer",
+  "deck": "staat",
+  "q": "Für welche Art von Staat ist die Gewaltenteilung notwendig, damit er funktioniert?",
+  "a": "Für den Rechtsstaat. Ohne Gewaltenteilung ist er nicht funktionsfähig.",
+  "key": [
+   "Rechtsstaat"
+  ],
+  "quote": "erkennen die Notwendigkeit der Gewaltenteilung für die Funktionsfähigkeit des Rechtsstaates.",
+  "src": "source:gesetze/einbtestv__anlage-2.txt",
+  "p": 2,
+  "covers": [
+   "1.1"
+  ]
+ },
+ {
+  "id": "einb-widerstandsrecht",
+  "deck": "staat",
+  "q": "Jemand will die demokratische Ordnung des Grundgesetzes beseitigen. Wer hat dann ein Recht zum Widerstand, und unter welcher Bedingung?",
+  "a": "Alle Deutschen haben dieses Recht, wenn andere Abhilfe nicht möglich ist.",
+  "key": [
+   "alle Deutschen",
+   "wenn andere Abhilfe nicht möglich ist"
+  ],
+  "quote": "Die Bundesrepublik Deutschland ist ein demokratischer und sozialer Bundesstaat. […] Gegen jeden, der es unternimmt, diese Ordnung zu beseitigen, haben alle Deutschen das Recht zum Widerstand, wenn andere Abhilfe nicht möglich ist.",
+  "src": "source:gesetze/gg__art-20.txt",
+  "p": 2,
+  "covers": [
+   "1.1"
+  ]
+ },
+ {
+  "id": "einb-umwelt-und-tiere-staatsziel",
+  "deck": "staat",
+  "q": "Der Staat denkt auch an die Menschen, die erst später leben werden. Was schützt er deshalb?",
+  "a": "Die natürlichen Lebensgrundlagen. Auch die Tiere stehen unter seinem Schutz.",
+  "key": [
+   "natürliche Lebensgrundlagen",
+   "Tiere"
+  ],
+  "quote": "Der Staat schützt auch in Verantwortung für die künftigen Generationen die natürlichen Lebensgrundlagen und die Tiere im Rahmen der verfassungsmäßigen Ordnung durch die Gesetzgebung und nach Maßgabe von Gesetz und Recht durch die vollziehende Gewalt und die Rechtsprechung.",
+  "src": "source:gesetze/gg__art-20a.txt",
+  "p": 3,
+  "covers": [
+   "1.1"
+  ]
+ },
+ {
+  "id": "einb-staatliche-aufgaben-laender",
+  "deck": "staat",
+  "q": "Das Grundgesetz sagt zu einer staatlichen Aufgabe nichts Besonderes. Wer ist dann zuständig: der Bund oder die Länder?",
+  "a": "Die Länder. Staatliche Aufgaben sind ihre Sache, soweit das Grundgesetz nichts anderes regelt oder zulässt.",
+  "key": [
+   "die Länder",
+   "außer das Grundgesetz regelt es anders"
+  ],
+  "quote": "Die Ausübung der staatlichen Befugnisse und die Erfüllung der staatlichen Aufgaben ist Sache der Länder, soweit dieses Grundgesetz keine andere Regelung trifft oder zuläßt.",
+  "src": "source:gesetze/gg__art-30.txt",
+  "p": 2,
+  "covers": [
+   "1.2"
+  ]
+ },
+ {
+  "id": "einb-bundesrecht-bricht-landesrecht",
+  "deck": "staat",
+  "q": "Ein gültiges Gesetz des Bundes und ein Gesetz eines Landes widersprechen sich. Welches Recht geht grundsätzlich vor?",
+  "a": "Das Recht des Bundes. Es heißt: Bundesrecht bricht Landesrecht.",
+  "key": [
+   "Bundesrecht geht vor"
+  ],
+  "quote": "Bundesrecht bricht Landesrecht.",
+  "src": "source:gesetze/gg__art-31.txt",
+  "p": 1,
+  "covers": [
+   "1.2"
+  ]
+ },
+ {
+  "id": "einb-konkurrierende-gesetzgebung",
+  "deck": "staat",
+  "q": "Was bedeutet „konkurrierende Gesetzgebung“ nach der Grundregel in Artikel 72 Absatz 1 Grundgesetz: Wann dürfen die Länder dort eigene Gesetze machen?",
+  "a": "Solange und soweit der Bund das Thema nicht selbst durch ein Gesetz geregelt hat.",
+  "key": [
+   "Länder dürfen",
+   "solange der Bund nichts geregelt hat"
+  ],
+  "quote": "Im Bereich der konkurrierenden Gesetzgebung haben die Länder die Befugnis zur Gesetzgebung, solange und soweit der Bund von seiner Gesetzgebungszuständigkeit nicht durch Gesetz Gebrauch gemacht hat.",
+  "src": "source:gesetze/gg__art-72.txt",
+  "p": 3,
+  "covers": [
+   "1.2"
+  ]
+ },
+ {
+  "id": "einb-bund-regelt-staatsangehoerigkeit-und-pass",
+  "deck": "staat",
+  "q": "Wer macht die Gesetze über die deutsche Staatsangehörigkeit und über Pässe: der Bund oder jedes Land für sich?",
+  "a": "Der Bund. Er hat dafür die ausschließliche Gesetzgebung.",
+  "key": [
+   "der Bund",
+   "ausschließliche Gesetzgebung"
+  ],
+  "quote": "Der Bund hat die ausschließliche Gesetzgebung über: […] 2. die Staatsangehörigkeit im Bunde; 3. die Freizügigkeit, das Paßwesen, das Melde- und Ausweiswesen, die Ein- und Auswanderung und die Auslieferung;",
+  "src": "source:gesetze/gg__art-73.txt",
+  "p": 2,
+  "covers": [
+   "1.2"
+  ]
+ },
+ {
+  "id": "einb-laender-fuehren-bundesgesetze-aus",
+  "deck": "staat",
+  "q": "Der Bundestag beschließt ein Gesetz für ganz Deutschland. Wer führt es in der Regel aus?",
+  "a": "Die Länder, und zwar als eigene Angelegenheit. Das gilt, soweit das Grundgesetz nichts anderes bestimmt oder zulässt.",
+  "key": [
+   "die Länder",
+   "Ausnahmen im Grundgesetz möglich"
+  ],
+  "quote": "Die Länder führen die Bundesgesetze als eigene Angelegenheit aus, soweit dieses Grundgesetz nichts anderes bestimmt oder zuläßt.",
+  "src": "source:gesetze/gg__art-83.txt",
+  "p": 2,
+  "covers": [
+   "1.2"
+  ]
+ },
+ {
+  "id": "einb-aussenpolitik-ist-bundessache",
+  "deck": "staat",
+  "q": "Wer pflegt grundsätzlich die Beziehungen Deutschlands zu anderen Staaten: der Bund oder die Länder?",
+  "a": "Der Bund. Die Pflege der Beziehungen zu auswärtigen Staaten ist seine Sache.",
+  "key": [
+   "der Bund"
+  ],
+  "quote": "Die Pflege der Beziehungen zu auswärtigen Staaten ist Sache des Bundes.",
+  "src": "source:gesetze/gg__art-32.txt",
+  "p": 2,
+  "covers": [
+   "1.2"
+  ]
+ },
+ {
+  "id": "einb-hochwasser-hilfe-fuer-ein-land",
+  "deck": "staat",
+  "q": "Ein Land hat ein schweres Hochwasser, eine Naturkatastrophe. Die eigenen Kräfte reichen nicht. Wen kann es zu Hilfe holen?",
+  "a": "Zum Beispiel die Polizei anderer Länder, Kräfte anderer Verwaltungen und die Streitkräfte.",
+  "key": [
+   "Polizei anderer Länder",
+   "andere Verwaltungen",
+   "Streitkräfte"
+  ],
+  "quote": "Zur Hilfe bei einer Naturkatastrophe oder bei einem besonders schweren Unglücksfall kann ein Land Polizeikräfte anderer Länder, Kräfte und Einrichtungen anderer Verwaltungen sowie des Bundesgrenzschutzes und der Streitkräfte anfordern.",
+  "src": "source:gesetze/gg__art-35.txt",
+  "p": 3,
+  "covers": [
+   "1.2"
+  ]
+ },
+ {
+  "id": "einb-gliederung-in-laender-geschuetzt",
+  "deck": "staat",
+  "q": "Jemand schlägt vor, alle Bundesländer abzuschaffen und das Grundgesetz dafür zu ändern. Wäre eine solche Änderung erlaubt?",
+  "a": "Nein. Eine Änderung, die die Gliederung des Bundes in Länder berührt, ist unzulässig.",
+  "key": [
+   "nein",
+   "Gliederung in Länder ist geschützt"
+  ],
+  "quote": "Eine Änderung dieses Grundgesetzes, durch welche die Gliederung des Bundes in Länder, die grundsätzliche Mitwirkung der Länder bei der Gesetzgebung oder die in den Artikeln 1 und 20 niedergelegten Grundsätze berührt werden, ist unzulässig.",
+  "src": "source:gesetze/gg__art-79.txt",
+  "p": 2,
+  "covers": [
+   "1.2"
+  ]
+ },
+ {
+  "id": "einb-abgeordnete-frei-und-gewissen",
+  "deck": "staat",
+  "q": "Ein Wähler schreibt seiner Bundestagsabgeordneten: „Ich befehle Ihnen, mit Nein zu stimmen!“ Muss sie das tun?",
+  "a": "Nein. Abgeordnete sind an Aufträge und Weisungen nicht gebunden. Sie sind nur ihrem Gewissen unterworfen.",
+  "key": [
+   "nein",
+   "keine Weisungen",
+   "nur dem Gewissen unterworfen"
+  ],
+  "quote": "Die Abgeordneten des Deutschen Bundestages werden in allgemeiner, unmittelbarer, freier, gleicher und geheimer Wahl gewählt. Sie sind Vertreter des ganzen Volkes, an Aufträge und Weisungen nicht gebunden und nur ihrem Gewissen unterworfen.",
+  "src": "source:gesetze/gg__art-38.txt",
+  "p": 1,
+  "covers": [
+   "1.3"
+  ]
+ },
+ {
+  "id": "einb-abgeordnete-vertreten-alle",
+  "deck": "staat",
+  "q": "Ein Abgeordneter des Bundestages kommt aus Köln. Wen vertritt er: die Menschen in Köln, seine Wähler oder alle?",
+  "a": "Alle. Die Abgeordneten des Bundestages sind Vertreter des ganzen Volkes.",
+  "key": [
+   "das ganze Volk"
+  ],
+  "quote": "Die Abgeordneten des Deutschen Bundestages werden in allgemeiner, unmittelbarer, freier, gleicher und geheimer Wahl gewählt. Sie sind Vertreter des ganzen Volkes, an Aufträge und Weisungen nicht gebunden und nur ihrem Gewissen unterworfen.",
+  "src": "source:gesetze/gg__art-38.txt",
+  "p": 2,
+  "covers": [
+   "1.3"
+  ]
+ },
+ {
+  "id": "einb-bundestag-630-abgeordnete",
+  "deck": "staat",
+  "q": "Wie viele Abgeordnete hat der Deutsche Bundestag nach dem Bundeswahlgesetz?",
+  "a": "630 Abgeordnete.",
+  "key": [
+   "630"
+  ],
+  "quote": "Der Deutsche Bundestag besteht aus 630 Abgeordneten.",
+  "src": "source:gesetze/bwahlg__par-1.txt",
+  "p": 3,
+  "covers": [
+   "1.3"
+  ]
+ },
+ {
+  "id": "einb-wer-bringt-gesetzesvorlagen-ein",
+  "deck": "staat",
+  "q": "Eine Idee soll ein Bundesgesetz werden. Wer kann dazu eine Gesetzesvorlage in den Bundestag einbringen?",
+  "a": "Die Bundesregierung, Abgeordnete aus der Mitte des Bundestages oder der Bundesrat.",
+  "key": [
+   "Bundesregierung",
+   "Mitte des Bundestages",
+   "Bundesrat"
+  ],
+  "quote": "Gesetzesvorlagen werden beim Bundestage durch die Bundesregierung, aus der Mitte des Bundestages oder durch den Bundesrat eingebracht.",
+  "src": "source:gesetze/gg__art-76.txt",
+  "p": 1,
+  "covers": [
+   "1.3"
+  ]
+ },
+ {
+  "id": "einb-bundestag-verhandelt-oeffentlich",
+  "deck": "staat",
+  "q": "Kann der Bundestag grundsätzlich im Geheimen beraten, ohne dass die Bürger etwas erfahren?",
+  "a": "Nein, er verhandelt öffentlich. Die Öffentlichkeit kann aber auf Antrag mit Zweidrittelmehrheit ausgeschlossen werden.",
+  "key": [
+   "öffentlich",
+   "Ausschluss mit Zweidrittelmehrheit möglich"
+  ],
+  "quote": "Der Bundestag verhandelt öffentlich. Auf Antrag eines Zehntels seiner Mitglieder oder auf Antrag der Bundesregierung kann mit Zweidrittelmehrheit die Öffentlichkeit ausgeschlossen werden.",
+  "src": "source:gesetze/gg__art-42.txt",
+  "p": 2,
+  "covers": [
+   "1.3"
+  ]
+ },
+ {
+  "id": "einb-mehrheit-der-abgegebenen-stimmen",
+  "deck": "staat",
+  "q": "Bei einem Beschluss des Bundestages stimmen 300 Abgeordnete mit Ja und 250 mit Nein. Weitere Stimmen gibt es nicht, und das Grundgesetz verlangt keine besondere Mehrheit. Ist der Beschluss angenommen?",
+  "a": "Ja. Es genügt die Mehrheit der abgegebenen Stimmen.",
+  "key": [
+   "ja",
+   "Mehrheit der abgegebenen Stimmen"
+  ],
+  "quote": "Zu einem Beschlusse des Bundestages ist die Mehrheit der abgegebenen Stimmen erforderlich, soweit dieses Grundgesetz nichts anderes bestimmt.",
+  "src": "source:gesetze/gg__art-42.txt",
+  "p": 2,
+  "covers": [
+   "1.3"
+  ]
+ },
+ {
+  "id": "einb-minister-muss-in-den-bundestag",
+  "deck": "staat",
+  "q": "Der Bundestag will eine Ministerin befragen. Kann er verlangen, dass sie kommt?",
+  "a": "Ja. Der Bundestag und seine Ausschüsse können die Anwesenheit jedes Mitglieds der Bundesregierung verlangen.",
+  "key": [
+   "ja",
+   "gilt für jedes Regierungsmitglied"
+  ],
+  "quote": "Der Bundestag und seine Ausschüsse können die Anwesenheit jedes Mitgliedes der Bundesregierung verlangen.",
+  "src": "source:gesetze/gg__art-43.txt",
+  "p": 2,
+  "covers": [
+   "1.3"
+  ]
+ },
+ {
+  "id": "einb-keine-kuendigung-wegen-mandat",
+  "deck": "staat",
+  "q": "Lena wird in den Bundestag gewählt. Ihr Chef kündigt ihr deshalb. Ist das erlaubt?",
+  "a": "Nein. Niemand darf gehindert werden, Abgeordneter zu werden und zu sein. Eine Kündigung aus diesem Grund ist unzulässig.",
+  "key": [
+   "nein",
+   "Kündigung wegen des Mandats unzulässig"
+  ],
+  "quote": "Niemand darf gehindert werden, das Amt eines Abgeordneten zu übernehmen und auszuüben. Eine Kündigung oder Entlassung aus diesem Grunde ist unzulässig.",
+  "src": "source:gesetze/gg__art-48.txt",
+  "p": 2,
+  "covers": [
+   "1.3"
+  ]
+ },
+ {
+  "id": "einb-gesetz-ohne-startdatum",
+  "deck": "staat",
+  "q": "In einem neuen Gesetz fehlt der Tag, ab dem es gilt. Wann tritt es in Kraft?",
+  "a": "Mit dem vierzehnten Tag nach Ablauf des Tages, an dem das Bundesgesetzblatt ausgegeben worden ist.",
+  "key": [
+   "am 14. Tag",
+   "nach Ausgabe des Bundesgesetzblatts"
+  ],
+  "quote": "Jedes Gesetz und jede Rechtsverordnung soll den Tag des Inkrafttretens bestimmen. Fehlt eine solche Bestimmung, so treten sie mit dem vierzehnten Tage nach Ablauf des Tages in Kraft, an dem das Bundesgesetzblatt ausgegeben worden ist.",
+  "src": "source:gesetze/gg__art-82.txt",
+  "p": 3,
+  "covers": [
+   "1.3"
+  ]
+ },
+ {
+  "id": "einb-stimmen-mindestens-und-hoechstens",
+  "deck": "staat",
+  "q": "Haben alle Länder im Bundesrat gleich viele Stimmen?",
+  "a": "Nein. Es kommt auf die Zahl der Einwohner an. Jedes Land hat mindestens drei Stimmen. Länder mit mehr als sieben Millionen Einwohnern haben sechs.",
+  "key": [
+   "nein",
+   "nach Einwohnerzahl",
+   "drei bis sechs Stimmen"
+  ],
+  "quote": "Jedes Land hat mindestens drei Stimmen, Länder mit mehr als zwei Millionen Einwohnern haben vier, Länder mit mehr als sechs Millionen Einwohnern fünf, Länder mit mehr als sieben Millionen Einwohnern sechs Stimmen.",
+  "src": "source:gesetze/gg__art-51.txt",
+  "p": 2,
+  "covers": [
+   "1.4"
+  ]
+ },
+ {
+  "id": "einb-land-mit-vier-millionen",
+  "deck": "staat",
+  "q": "Ein Land hat vier Millionen Einwohner. Wie viele Stimmen hat es im Bundesrat?",
+  "a": "Vier Stimmen. Es hat mehr als zwei Millionen, aber nicht mehr als sechs Millionen Einwohner.",
+  "key": [
+   "vier Stimmen"
+  ],
+  "quote": "Jedes Land hat mindestens drei Stimmen, Länder mit mehr als zwei Millionen Einwohnern haben vier, Länder mit mehr als sechs Millionen Einwohnern fünf, Länder mit mehr als sieben Millionen Einwohnern sechs Stimmen.",
+  "src": "source:gesetze/gg__art-51.txt",
+  "p": 3,
+  "covers": [
+   "1.4"
+  ]
+ },
+ {
+  "id": "einb-stimmen-nur-einheitlich",
+  "deck": "staat",
+  "q": "Ein Land hat vier Stimmen im Bundesrat. In seiner Regierung sind zwei Parteien uneinig. Kann das Land zweimal Ja und zweimal Nein abgeben?",
+  "a": "Nein. Die Stimmen eines Landes können nur einheitlich abgegeben werden.",
+  "key": [
+   "nein",
+   "nur einheitlich"
+  ],
+  "quote": "Die Stimmen eines Landes können nur einheitlich und nur durch anwesende Mitglieder oder deren Vertreter abgegeben werden.",
+  "src": "source:gesetze/gg__art-51.txt",
+  "p": 2,
+  "covers": [
+   "1.4"
+  ]
+ },
+ {
+  "id": "einb-vermittlungsausschuss-zusammensetzung",
+  "deck": "staat",
+  "q": "Der Bundesrat ist mit einem Gesetz des Bundestages nicht zufrieden. Er verlangt eine gemeinsame Beratung in einem Ausschuss. Wer sitzt darin?",
+  "a": "Mitglieder des Bundestages und des Bundesrates.",
+  "key": [
+   "Mitglieder des Bundestages",
+   "Mitglieder des Bundesrates"
+  ],
+  "quote": "Der Bundesrat kann binnen drei Wochen nach Eingang des Gesetzesbeschlusses verlangen, daß ein aus Mitgliedern des Bundestages und des Bundesrates für die gemeinsame Beratung von Vorlagen gebildeter Ausschuß einberufen wird.",
+  "src": "source:gesetze/gg__art-77.txt",
+  "p": 2,
+  "covers": [
+   "1.4"
+  ]
+ },
+ {
+  "id": "einb-einspruch-ueberstimmen",
+  "deck": "staat",
+  "q": "Der Bundesrat beschließt mit der Mehrheit seiner Stimmen, aber mit weniger als zwei Dritteln, einen Einspruch gegen ein Gesetz. Ist das Gesetz damit sicher gescheitert?",
+  "a": "Nein. Der Bundestag kann den Einspruch zurückweisen. Dafür braucht er die Mehrheit seiner Mitglieder.",
+  "key": [
+   "nein",
+   "Bundestag kann zurückweisen",
+   "Mehrheit der Mitglieder"
+  ],
+  "quote": "Wird der Einspruch mit der Mehrheit der Stimmen des Bundesrates beschlossen, so kann er durch Beschluß der Mehrheit der Mitglieder des Bundestages zurückgewiesen werden. Hat der Bundesrat den Einspruch mit einer Mehrheit von mindestens zwei Dritteln seiner Stimmen beschlossen, so bedarf die Zurückweisung durch den Bundestag einer Mehrheit von zwei Dritteln, mindestens der Mehrheit der Mitglieder des Bundestages.",
+  "src": "source:gesetze/gg__art-77.txt",
+  "p": 2,
+  "covers": [
+   "1.4"
+  ]
+ },
+ {
+  "id": "einb-regierungsvorlage-zuerst-bundesrat",
+  "deck": "staat",
+  "q": "Die Bundesregierung hat einen Gesetzentwurf fertig. Wohin muss sie ihn normalerweise zuerst schicken?",
+  "a": "Zuerst an den Bundesrat. Er darf zu der Vorlage Stellung nehmen.",
+  "key": [
+   "zuerst Bundesrat",
+   "Stellungnahme"
+  ],
+  "quote": "Vorlagen der Bundesregierung sind zunächst dem Bundesrat zuzuleiten. Der Bundesrat ist berechtigt, innerhalb von sechs Wochen zu diesen Vorlagen Stellung zu nehmen.",
+  "src": "source:gesetze/gg__art-76.txt",
+  "p": 3,
+  "covers": [
+   "1.4"
+  ]
+ },
+ {
+  "id": "einb-bundesratspraesident-ein-jahr",
+  "deck": "staat",
+  "q": "Wer wählt den Präsidenten des Bundesrates, und wie lange bleibt er im Amt?",
+  "a": "Der Bundesrat wählt ihn selbst, und zwar auf ein Jahr.",
+  "key": [
+   "der Bundesrat",
+   "ein Jahr"
+  ],
+  "quote": "Der Bundesrat wählt seinen Präsidenten auf ein Jahr.",
+  "src": "source:gesetze/gg__art-52.txt",
+  "p": 2,
+  "covers": [
+   "1.4"
+  ]
+ },
+ {
+  "id": "einb-bundesregierung-mitglieder",
+  "deck": "staat",
+  "q": "Eine Abgeordnete, der Bundeskanzler und eine Bundesministerin sitzen an einem Tisch. Wer von ihnen gehört durch sein Amt zur Bundesregierung?",
+  "a": "Der Bundeskanzler und die Bundesministerin. Die Bundesregierung besteht aus dem Bundeskanzler und den Bundesministern.",
+  "key": [
+   "Bundeskanzler",
+   "Bundesminister"
+  ],
+  "quote": "Die Bundesregierung besteht aus dem Bundeskanzler und aus den Bundesministern.",
+  "src": "source:gesetze/gg__art-62.txt",
+  "p": 1,
+  "covers": [
+   "1.5"
+  ]
+ },
+ {
+  "id": "einb-kanzlerwahl-mehrheit",
+  "deck": "staat",
+  "q": "Der Bundespräsident schlägt eine Person als Bundeskanzler vor. Welche Mehrheit im Bundestag braucht sie, und wer ernennt sie danach?",
+  "a": "Sie braucht die Stimmen der Mehrheit der Mitglieder des Bundestages. Dann muss der Bundespräsident sie ernennen.",
+  "key": [
+   "Mehrheit der Mitglieder",
+   "Ernennung durch den Bundespräsidenten"
+  ],
+  "quote": "Der Bundeskanzler wird auf Vorschlag des Bundespräsidenten vom Bundestage ohne Aussprache gewählt. (2) Gewählt ist, wer die Stimmen der Mehrheit der Mitglieder des Bundestages auf sich vereinigt. Der Gewählte ist vom Bundespräsidenten zu ernennen.",
+  "src": "source:gesetze/gg__art-63.txt",
+  "p": 2,
+  "covers": [
+   "1.5"
+  ]
+ },
+ {
+  "id": "einb-minister-leitet-seinen-bereich",
+  "deck": "staat",
+  "q": "Der Kanzler gibt die Richtlinien der Politik vor. Was kann ein Bundesminister trotzdem selbst entscheiden?",
+  "a": "Er leitet seinen Geschäftsbereich selbständig und unter eigener Verantwortung. Dabei muss er innerhalb der Richtlinien bleiben.",
+  "key": [
+   "leitet seinen Bereich selbständig",
+   "innerhalb der Richtlinien"
+  ],
+  "quote": "Der Bundeskanzler bestimmt die Richtlinien der Politik und trägt dafür die Verantwortung. Innerhalb dieser Richtlinien leitet jeder Bundesminister seinen Geschäftsbereich selbständig und unter eigener Verantwortung.",
+  "src": "source:gesetze/gg__art-65.txt",
+  "p": 2,
+  "covers": [
+   "1.5"
+  ]
+ },
+ {
+  "id": "einb-streit-zwischen-ministern",
+  "deck": "staat",
+  "q": "Zwei Bundesministerinnen haben verschiedene Meinungen und können sich nicht einigen. Wer entscheidet?",
+  "a": "Die Bundesregierung.",
+  "key": [
+   "die Bundesregierung"
+  ],
+  "quote": "Über Meinungsverschiedenheiten zwischen den Bundesministern entscheidet die Bundesregierung.",
+  "src": "source:gesetze/gg__art-65.txt",
+  "p": 3,
+  "covers": [
+   "1.5"
+  ]
+ },
+ {
+  "id": "einb-konstruktives-misstrauensvotum",
+  "deck": "staat",
+  "q": "Eine Mehrheit im Bundestag will den Kanzler während der Wahlperiode ablösen. Genügt es, ihn einfach abzuwählen?",
+  "a": "Nein. Der Bundestag muss zugleich mit der Mehrheit seiner Mitglieder einen Nachfolger wählen. Dann ersucht er den Bundespräsidenten, den Kanzler zu entlassen.",
+  "key": [
+   "nein",
+   "Nachfolger wählen",
+   "Mehrheit der Mitglieder"
+  ],
+  "quote": "Der Bundestag kann dem Bundeskanzler das Mißtrauen nur dadurch aussprechen, daß er mit der Mehrheit seiner Mitglieder einen Nachfolger wählt und den Bundespräsidenten ersucht, den Bundeskanzler zu entlassen.",
+  "src": "source:gesetze/gg__art-67.txt",
+  "p": 2,
+  "covers": [
+   "1.5"
+  ]
+ },
+ {
+  "id": "einb-vertrauensfrage-folge",
+  "deck": "staat",
+  "q": "Der Bundeskanzler bittet den Bundestag um das Vertrauen und bekommt keine Mehrheit der Mitglieder. Was kann dann mit dem Bundestag geschehen?",
+  "a": "Der Bundespräsident kann ihn auflösen. Der Bundeskanzler muss das vorschlagen, und es geht nur binnen 21 Tagen.",
+  "key": [
+   "Auflösung möglich",
+   "durch den Bundespräsidenten",
+   "auf Vorschlag des Kanzlers"
+  ],
+  "quote": "Findet ein Antrag des Bundeskanzlers, ihm das Vertrauen auszusprechen, nicht die Zustimmung der Mehrheit der Mitglieder des Bundestages, so kann der Bundespräsident auf Vorschlag des Bundeskanzlers binnen einundzwanzig Tagen den Bundestag auflösen.",
+  "src": "source:gesetze/gg__art-68.txt",
+  "p": 2,
+  "covers": [
+   "1.5"
+  ]
+ },
+ {
+  "id": "einb-stellvertreter-des-kanzlers",
+  "deck": "staat",
+  "q": "Wer wird Stellvertreter des Bundeskanzlers, und wer entscheidet das?",
+  "a": "Ein Bundesminister. Der Bundeskanzler ernennt ihn selbst zu seinem Stellvertreter.",
+  "key": [
+   "ein Bundesminister",
+   "vom Kanzler ernannt"
+  ],
+  "quote": "Der Bundeskanzler ernennt einen Bundesminister zu seinem Stellvertreter.",
+  "src": "source:gesetze/gg__art-69.txt",
+  "p": 3,
+  "covers": [
+   "1.5"
+  ]
+ },
+ {
+  "id": "einb-bundesversammlung-zusammensetzung",
+  "deck": "staat",
+  "q": "Aus welchen zwei Gruppen besteht die Bundesversammlung?",
+  "a": "Aus den Mitgliedern des Bundestages und aus gleich vielen Mitgliedern, die die Volksvertretungen der Länder wählen.",
+  "key": [
+   "Mitglieder des Bundestages",
+   "gleich viele von den Ländern gewählte Mitglieder"
+  ],
+  "quote": "Die Bundesversammlung besteht aus den Mitgliedern des Bundestages und einer gleichen Anzahl von Mitgliedern, die von den Volksvertretungen der Länder nach den Grundsätzen der Verhältniswahl gewählt werden.",
+  "src": "source:gesetze/gg__art-54.txt",
+  "p": 2,
+  "covers": [
+   "1.6"
+  ]
+ },
+ {
+  "id": "einb-bundespraesident-mindestalter",
+  "deck": "staat",
+  "q": "Samira ist Deutsche, darf den Bundestag wählen und ist 38 Jahre alt. Kann sie schon Bundespräsidentin werden?",
+  "a": "Nein. Dafür muss man das vierzigste Lebensjahr vollendet haben, also mindestens 40 Jahre alt sein.",
+  "key": [
+   "nein",
+   "mindestens 40 Jahre"
+  ],
+  "quote": "Der Bundespräsident wird ohne Aussprache von der Bundesversammlung gewählt. Wählbar ist jeder Deutsche, der das Wahlrecht zum Bundestage besitzt und das vierzigste Lebensjahr vollendet hat.",
+  "src": "source:gesetze/gg__art-54.txt",
+  "p": 2,
+  "covers": [
+   "1.6"
+  ]
+ },
+ {
+  "id": "einb-bundespraesident-amtszeit",
+  "deck": "staat",
+  "q": "Wie lange dauert das Amt des Bundespräsidenten? Darf er direkt danach wiedergewählt werden?",
+  "a": "Es dauert fünf Jahre. Eine anschließende Wiederwahl ist nur einmal erlaubt.",
+  "key": [
+   "fünf Jahre",
+   "einmal Wiederwahl"
+  ],
+  "quote": "Das Amt des Bundespräsidenten dauert fünf Jahre. Anschließende Wiederwahl ist nur einmal zulässig.",
+  "src": "source:gesetze/gg__art-54.txt",
+  "p": 1,
+  "covers": [
+   "1.6"
+  ]
+ },
+ {
+  "id": "einb-bundespraesident-vertritt-nach-aussen",
+  "deck": "staat",
+  "q": "Deutschland schließt einen Vertrag mit einem anderen Staat. Wer tut das im Namen des Bundes?",
+  "a": "Der Bundespräsident. Er vertritt den Bund völkerrechtlich und schließt in seinem Namen die Verträge mit auswärtigen Staaten.",
+  "key": [
+   "der Bundespräsident",
+   "vertritt den Bund völkerrechtlich"
+  ],
+  "quote": "Der Bundespräsident vertritt den Bund völkerrechtlich. Er schließt im Namen des Bundes die Verträge mit auswärtigen Staaten.",
+  "src": "source:gesetze/gg__art-59.txt",
+  "p": 1,
+  "covers": [
+   "1.6"
+  ]
+ },
+ {
+  "id": "einb-gesetze-ausfertigen",
+  "deck": "staat",
+  "q": "Ein Bundesgesetz ist richtig zustande gekommen. Was macht der Bundespräsident damit, und wo wird es bekannt gemacht?",
+  "a": "Er fertigt das Gesetz nach der Gegenzeichnung aus. Es wird im Bundesgesetzblatt verkündet.",
+  "key": [
+   "ausfertigen",
+   "Bundesgesetzblatt"
+  ],
+  "quote": "Die nach den Vorschriften dieses Grundgesetzes zustande gekommenen Gesetze werden vom Bundespräsidenten nach Gegenzeichnung ausgefertigt und im Bundesgesetzblatt verkündet.",
+  "src": "source:gesetze/gg__art-82.txt",
+  "p": 2,
+  "covers": [
+   "1.6"
+  ]
+ },
+ {
+  "id": "einb-bundespraesident-vertretung",
+  "deck": "staat",
+  "q": "Der Bundespräsident ist krank und kann sein Amt nicht ausüben. Wer übernimmt seine Befugnisse?",
+  "a": "Der Präsident des Bundesrates.",
+  "key": [
+   "Präsident des Bundesrates"
+  ],
+  "quote": "Die Befugnisse des Bundespräsidenten werden im Falle seiner Verhinderung oder bei vorzeitiger Erledigung des Amtes durch den Präsidenten des Bundesrates wahrgenommen.",
+  "src": "source:gesetze/gg__art-57.txt",
+  "p": 2,
+  "covers": [
+   "1.6"
+  ]
+ },
+ {
+  "id": "einb-bundespraesident-kein-zweites-amt",
+  "deck": "staat",
+  "q": "Kann der Bundespräsident gleichzeitig Mitglied des Bundestages oder Minister sein?",
+  "a": "Nein. Er darf weder der Regierung noch einer gesetzgebenden Körperschaft des Bundes oder eines Landes angehören.",
+  "key": [
+   "nein",
+   "keine Regierung",
+   "kein Parlament"
+  ],
+  "quote": "Der Bundespräsident darf weder der Regierung noch einer gesetzgebenden Körperschaft des Bundes oder eines Landes angehören.",
+  "src": "source:gesetze/gg__art-55.txt",
+  "p": 2,
+  "covers": [
+   "1.6"
+  ]
+ },
+ {
+  "id": "einb-bundespraesident-gnade",
+  "deck": "staat",
+  "q": "Wer kann auf Bundesebene im Einzelfall einen verurteilten Menschen begnadigen?",
+  "a": "Der Bundespräsident. Er übt für den Bund das Begnadigungsrecht aus. Er kann diese Befugnis auch auf andere Behörden übertragen.",
+  "key": [
+   "der Bundespräsident",
+   "im Einzelfall"
+  ],
+  "quote": "Der Bundespräsident ernennt und entläßt die Bundesrichter, die Bundesbeamten, die Offiziere und Unteroffiziere, soweit gesetzlich nichts anderes bestimmt ist. (2) Er übt im Einzelfalle für den Bund das Begnadigungsrecht aus. (3) Er kann diese Befugnisse auf andere Behörden übertragen.",
+  "src": "source:gesetze/gg__art-60.txt",
+  "p": 3,
+  "covers": [
+   "1.6"
+  ]
+ },
+ {
+  "id": "einb-bverfg-rolle",
+  "deck": "staat",
+  "q": "Was kontrolliert das Bundesverfassungsgericht, wenn die Regierung handelt?",
+  "a": "Es kontrolliert, ob das Handeln zur Verfassung passt und ob die Grundrechte eingehalten werden.",
+  "key": [
+   "Verfassung",
+   "Grundrechte"
+  ],
+  "quote": "Aufgabe und Funktion des Bundesverfassungsgerichts: kontrolliert das Regierungshandeln hinsichtlich der Verfassungskonformität/Einhaltung von Grundrechten",
+  "src": "source:gesetze/einbtestv__anlage-2.txt",
+  "p": 1,
+  "covers": [
+   "1.7"
+  ]
+ },
+ {
+  "id": "einb-verfassungsbeschwerde-jedermann",
+  "deck": "staat",
+  "q": "Leyla hat keinen deutschen Pass. Sie meint, eine Behörde hat ihr Grundrecht auf freie Meinung verletzt. Kann auch sie eine Verfassungsbeschwerde erheben?",
+  "a": "Ja. Verfassungsbeschwerden können von jedermann erhoben werden. Man muss behaupten, dass die öffentliche Gewalt eines der eigenen Grundrechte verletzt hat.",
+  "key": [
+   "ja",
+   "jedermann",
+   "Verletzung durch die öffentliche Gewalt"
+  ],
+  "quote": "Das Bundesverfassungsgericht entscheidet: […] 4a. über Verfassungsbeschwerden, die von jedermann mit der Behauptung erhoben werden können, durch die öffentliche Gewalt in einem seiner Grundrechte oder in einem seiner in Artikel 20 Absatz 4, 33, 38, 101, 103 und 104 enthaltenen Rechte verletzt zu sein;",
+  "src": "source:gesetze/gg__art-94.txt",
+  "p": 1,
+  "covers": [
+   "1.7"
+  ]
+ },
+ {
+  "id": "einb-verfassungsbeschwerde-rechtsweg",
+  "deck": "staat",
+  "q": "Was kann ein Bundesgesetz verlangen, bevor jemand mit einer Verfassungsbeschwerde zum Bundesverfassungsgericht geht?",
+  "a": "Dass er vorher den Rechtsweg ausschöpft, also zuerst die anderen Gerichte nutzt.",
+  "key": [
+   "vorher Rechtsweg ausschöpfen"
+  ],
+  "quote": "Ein Bundesgesetz regelt die Verfassung und das Verfahren des Bundesverfassungsgerichts. Es kann für Verfassungsbeschwerden die vorherige Erschöpfung des Rechtsweges zur Voraussetzung machen und ein besonderes Annahmeverfahren vorsehen.",
+  "src": "source:gesetze/gg__art-93.txt",
+  "p": 3,
+  "covers": [
+   "1.7"
+  ]
+ },
+ {
+  "id": "einb-bverfg-unabhaengig",
+  "deck": "staat",
+  "q": "Kann die Bundesregierung dem Bundesverfassungsgericht sagen, wie es entscheiden soll?",
+  "a": "Nein. Das Gericht ist gegenüber allen anderen Verfassungsorganen selbständig und unabhängig.",
+  "key": [
+   "nein",
+   "selbständig und unabhängig"
+  ],
+  "quote": "Das Bundesverfassungsgericht ist ein allen übrigen Verfassungsorganen gegenüber selbständiger und unabhängiger Gerichtshof des Bundes.",
+  "src": "source:gesetze/gg__art-93.txt",
+  "p": 1,
+  "covers": [
+   "1.7"
+  ]
+ },
+ {
+  "id": "einb-bverfg-richterwahl",
+  "deck": "staat",
+  "q": "Wer wählt grundsätzlich die Richter des Bundesverfassungsgerichts?",
+  "a": "Der Bundestag und der Bundesrat, jeweils die Hälfte der Richter eines Senats.",
+  "key": [
+   "Bundestag",
+   "Bundesrat",
+   "je zur Hälfte"
+  ],
+  "quote": "Das Bundesverfassungsgericht besteht aus Bundesrichtern und anderen Mitgliedern; es gliedert sich in zwei Senate. In jeden Senat werden je zur Hälfte vom Bundestag und vom Bundesrat acht Richter gewählt; sie dürfen weder dem Bundestag, dem Bundesrat, der Bundesregierung noch entsprechenden Organen eines Landes angehören.",
+  "src": "source:gesetze/gg__art-93.txt",
+  "p": 2,
+  "covers": [
+   "1.7"
+  ]
+ },
+ {
+  "id": "einb-bverfg-richter-kein-abgeordneter",
+  "deck": "staat",
+  "q": "Eine Richterin des Bundesverfassungsgerichts möchte gleichzeitig Abgeordnete im Bundestag sein. Geht das?",
+  "a": "Nein. Die Richter dürfen nicht dem Bundestag angehören, auch nicht dem Bundesrat oder der Bundesregierung.",
+  "key": [
+   "nein",
+   "nicht in Bundestag, Bundesrat oder Bundesregierung"
+  ],
+  "quote": "Das Bundesverfassungsgericht besteht aus Bundesrichtern und anderen Mitgliedern; es gliedert sich in zwei Senate. In jeden Senat werden je zur Hälfte vom Bundestag und vom Bundesrat acht Richter gewählt; sie dürfen weder dem Bundestag, dem Bundesrat, der Bundesregierung noch entsprechenden Organen eines Landes angehören.",
+  "src": "source:gesetze/gg__art-93.txt",
+  "p": 2,
+  "covers": [
+   "1.7"
+  ]
+ },
+ {
+  "id": "einb-bverfg-amtszeit",
+  "deck": "staat",
+  "q": "Wie lange dauert die Amtszeit eines Mitglieds des Bundesverfassungsgerichts? Kann man danach wiedergewählt werden?",
+  "a": "Die Amtszeit dauert zwölf Jahre, aber längstens bis zum Ende des Monats, in dem man 68 wird. Eine Wiederwahl ist ausgeschlossen.",
+  "key": [
+   "zwölf Jahre",
+   "Altersgrenze 68",
+   "keine Wiederwahl"
+  ],
+  "quote": "Die Amtszeit der Mitglieder des Bundesverfassungsgerichts dauert zwölf Jahre, längstens bis zum Ende des Monats, in dem das Mitglied das 68. Lebensjahr vollendet. Nach Ablauf der Amtszeit führen die Richter ihre Amtsgeschäfte bis zur Ernennung des Nachfolgers fort. Eine anschließende oder spätere Wiederwahl ist ausgeschlossen.",
+  "src": "source:gesetze/gg__art-93.txt",
+  "p": 3,
+  "covers": [
+   "1.7"
+  ]
+ },
+ {
+  "id": "einb-bverfg-entscheidung-bindet",
+  "deck": "staat",
+  "q": "Das Bundesverfassungsgericht hat entschieden. Ein Ministerium ist anderer Meinung. Darf es die Entscheidung ignorieren?",
+  "a": "Nein. Die Entscheidungen binden die Verfassungsorgane des Bundes und der Länder sowie alle Gerichte und Behörden.",
+  "key": [
+   "nein",
+   "bindet Verfassungsorgane, Gerichte und Behörden"
+  ],
+  "quote": "Die Entscheidungen des Bundesverfassungsgerichts binden die Verfassungsorgane des Bundes und der Länder sowie alle Gerichte und Behörden.",
+  "src": "source:gesetze/gg__art-94.txt",
+  "p": 1,
+  "covers": [
+   "1.7"
+  ]
+ },
+ {
+  "id": "einb-bverfg-streit-bund-laender",
+  "deck": "staat",
+  "q": "Der Bund und ein Land streiten darüber, welche Rechte und Pflichten jeder von ihnen hat. Welches Gericht entscheidet?",
+  "a": "Das Bundesverfassungsgericht.",
+  "key": [
+   "Bundesverfassungsgericht"
+  ],
+  "quote": "Das Bundesverfassungsgericht entscheidet: […] 3. bei Meinungsverschiedenheiten über Rechte und Pflichten des Bundes und der Länder, insbesondere bei der Ausführung von Bundesrecht durch die Länder und bei der Ausübung der Bundesaufsicht;",
+  "src": "source:gesetze/gg__art-94.txt",
+  "p": 2,
+  "covers": [
+   "1.7"
+  ]
+ },
+ {
+  "id": "einb-hauptstadt-berlin",
+  "deck": "staat",
+  "q": "Welche Stadt nennt das Grundgesetz als Hauptstadt, und wer hat die Aufgabe, dort den ganzen Staat zu repräsentieren?",
+  "a": "Berlin ist die Hauptstadt. Den Gesamtstaat dort zu repräsentieren ist Aufgabe des Bundes.",
+  "key": [
+   "Berlin",
+   "Aufgabe des Bundes"
+  ],
+  "quote": "Die Hauptstadt der Bundesrepublik Deutschland ist Berlin. Die Repräsentation des Gesamtstaates in der Hauptstadt ist Aufgabe des Bundes.",
+  "src": "source:gesetze/gg__art-22.txt",
+  "p": 1,
+  "covers": [
+   "1.10"
+  ]
+ },
+ {
+  "id": "einb-drei-symbole-des-staates",
+  "deck": "staat",
+  "q": "Welche drei Symbole des demokratischen Deutschlands nennt das Rahmencurriculum für den Einbürgerungskurs?",
+  "a": "Die Nationalhymne, die Bundesfarben und das Bundessiegel.",
+  "key": [
+   "Nationalhymne",
+   "Bundesfarben",
+   "Bundessiegel"
+  ],
+  "quote": "Symbole des demokratischen Deutschland: Nationalhymne, Bundesfarben, Bundessiegel",
+  "src": "source:gesetze/einbtestv__anlage-2.txt",
+  "p": 2,
+  "covers": [
+   "1.10"
+  ]
+ },
+ {
+  "id": "einb-europawahl-ab-16",
+  "deck": "staat",
+  "q": "Emma ist Deutsche, 16 Jahre alt und lebt seit ihrer Geburt in Leipzig. Vom Wahlrecht ist sie nicht ausgeschlossen. Darf sie bei der Europawahl wählen?",
+  "a": "Ja. Wahlberechtigt sind Deutsche ab 16 Jahren. Grundsätzlich müssen sie seit mindestens drei Monaten in Deutschland oder einem anderen EU-Staat wohnen und dürfen nicht vom Wahlrecht ausgeschlossen sein.",
+  "key": [
+   "ja, ab 16",
+   "drei Monate Wohnsitz in der EU"
+  ],
+  "quote": "(1) Wahlberechtigt sind alle Deutschen im Sinne des Artikels 116 Abs. 1 des Grundgesetzes, die am Wahltage 1. das sechzehnte Lebensjahr vollendet haben, 2. seit mindestens drei Monaten a) in der Bundesrepublik Deutschland oder b) in den übrigen Mitgliedstaaten der Europäischen Union eine Wohnung innehaben oder sich sonst gewöhnlich aufhalten, 3. nicht nach § 6a Abs. 1 vom Wahlrecht ausgeschlossen sind.",
+  "src": "source:gesetze/euwg__par-6.txt",
+  "p": 1,
+  "covers": [
+   "1.8"
+  ]
+ },
+ {
+  "id": "einb-europawahl-unionsbuerger",
+  "deck": "staat",
+  "q": "Marek ist Pole, 40 Jahre alt und wohnt seit einem Jahr in Köln. Vom Wahlrecht ist er nicht ausgeschlossen. Darf er in Deutschland das Europäische Parlament mitwählen?",
+  "a": "Ja. Auch Bürger anderer EU-Staaten sind wahlberechtigt, wenn sie in Deutschland wohnen, mindestens 16 sind und seit mindestens drei Monaten in der EU wohnen. Sie dürfen nicht vom Wahlrecht ausgeschlossen sein.",
+  "key": [
+   "ja, als Unionsbürger mit Wohnung in Deutschland"
+  ],
+  "quote": "(3) Wahlberechtigt sind auch alle Staatsangehörigen der übrigen Mitgliedstaaten der Europäischen Union (Unionsbürger), die in der Bundesrepublik Deutschland eine Wohnung innehaben oder sich sonst gewöhnlich aufhalten und die am Wahltage 1. das sechzehnte Lebensjahr vollendet haben, 2. seit mindestens drei Monaten a) in der Bundesrepublik Deutschland oder b) in den übrigen Mitgliedstaaten der Europäischen Union eine Wohnung innehaben oder sich sonst gewöhnlich aufhalten, 3. nicht nach § 6a Abs. 2 vom Wahlrecht ausgeschlossen sind.",
+  "src": "source:gesetze/euwg__par-6.txt",
+  "p": 1,
+  "covers": [
+   "1.8"
+  ]
+ },
+ {
+  "id": "einb-europawahl-eine-stimme",
+  "deck": "staat",
+  "q": "Wie viele Stimmen hast du bei der Europawahl, und nach welchem Grundsatz wird gewählt?",
+  "a": "Du hast eine Stimme. Gewählt wird nach den Grundsätzen der Verhältniswahl, mit Listen.",
+  "key": [
+   "eine Stimme",
+   "Verhältniswahl mit Listen"
+  ],
+  "quote": "(1) Die Wahl erfolgt nach den Grundsätzen der Verhältniswahl mit Listenwahlvorschlägen. Listenwahlvorschläge können für ein Land oder als gemeinsame Liste für alle Länder aufgestellt werden. Jeder Wähler hat eine Stimme.",
+  "src": "source:gesetze/euwg__par-2.txt",
+  "p": 2,
+  "covers": [
+   "1.8"
+  ]
+ },
+ {
+  "id": "einb-europawahl-nur-einmal",
+  "deck": "staat",
+  "q": "Giulia ist Italienerin und lebt in Hamburg. Sie könnte sowohl in Italien als auch in Deutschland das Europäische Parlament wählen. Darf sie zweimal abstimmen?",
+  "a": "Nein. Das Wahlrecht darf nur einmal und nur persönlich ausgeübt werden. Das gilt auch, wenn man in einem anderen EU-Staat ebenfalls wahlberechtigt ist.",
+  "key": [
+   "nur einmal",
+   "nur persönlich"
+  ],
+  "quote": "(4) Das Wahlrecht darf nur einmal und nur persönlich ausgeübt werden. Das gilt auch für Wahlberechtigte, die zugleich in einem anderen Mitgliedstaat der Europäischen Union zum Europäischen Parlament wahlberechtigt sind.",
+  "src": "source:gesetze/euwg__par-6.txt",
+  "p": 2,
+  "covers": [
+   "1.8"
+  ]
+ },
+ {
+  "id": "einb-europawahl-kandidieren-ab-18",
+  "deck": "staat",
+  "q": "Ben ist Deutscher, 17 Jahre alt und will bei der Europawahl selbst kandidieren. Am Wahltag ist er immer noch 17. Ist er wählbar?",
+  "a": "Nein. Wählbar ist ein Deutscher erst, wenn er am Wahltag 18 Jahre alt ist.",
+  "key": [
+   "nein",
+   "erst ab 18"
+  ],
+  "quote": "(1) Wählbar ist, wer am Wahltage 1. Deutscher im Sinne des Artikels 116 Abs. 1 des Grundgesetzes ist und 2. das achtzehnte Lebensjahr vollendet hat.",
+  "src": "source:gesetze/euwg__par-6b.txt",
+  "p": 3,
+  "covers": [
+   "1.8"
+  ]
+ },
+ {
+  "id": "einb-chef-erzwingt-stimme",
+  "deck": "staat",
+  "q": "Ein Chef droht seiner Angestellten: „Wählen Sie meine Partei, sonst kündige ich Ihnen.“ Aus Angst wählt sie so. Ist das nur schlechter Stil, oder droht dem Chef eine Strafe?",
+  "a": "Es ist strafbar. Niemand darf einen anderen durch eine solche Drohung oder durch Missbrauch der beruflichen Abhängigkeit zu einer bestimmten Wahl zwingen. Es droht Freiheitsstrafe bis zu fünf Jahren oder Geldstrafe, in besonders schweren Fällen mehr.",
+  "key": [
+   "strafbar",
+   "Druck im Beruf ist verboten",
+   "bis zu fünf Jahre Haft oder Geldstrafe"
+  ],
+  "quote": "(1) Wer rechtswidrig mit Gewalt, durch Drohung mit einem empfindlichen Übel, durch Mißbrauch eines beruflichen oder wirtschaftlichen Abhängigkeitsverhältnisses oder durch sonstigen wirtschaftlichen Druck einen anderen nötigt oder hindert, zu wählen oder sein Wahlrecht in einem bestimmten Sinne auszuüben, wird mit Freiheitsstrafe bis zu fünf Jahren oder mit Geldstrafe, in besonders schweren Fällen mit Freiheitsstrafe von einem Jahr bis zu zehn Jahren bestraft.",
+  "src": "source:gesetze/stgb__par-108.txt",
+  "p": 1,
+  "covers": [
+   "1.8"
+  ]
+ },
+ {
+  "id": "einb-mehr-wahlkreise-als-sitze",
+  "deck": "staat",
+  "q": "Bei der Bundestagswahl gewinnt eine Partei in einem Land zehn Wahlkreise. Nach den Zweitstimmen stehen ihrer Landesliste dort aber nur acht Sitze zu. Welche zwei Wahlkreissieger gehen leer aus?",
+  "a": "Die zwei mit dem kleinsten Anteil an Erststimmen. Die Wahlkreissieger der Partei werden nach ihrem Erststimmenanteil geordnet, der höchste zuerst. In dieser Reihenfolge werden die Sitze vergeben.",
+  "key": [
+   "Reihenfolge nach Erststimmenanteil",
+   "die beiden letzten bekommen keinen Sitz"
+  ],
+  "quote": "In jedem Land werden die Bewerber einer Partei, die in den Wahlkreisen die meisten Erststimmen erhalten haben, nach fallendem Erststimmenanteil gereiht. […] Die nach § 4 Absatz 3 für die Landesliste einer Partei ermittelten Sitze werden in der nach Satz 2 gebildeten Reihenfolge an die Wahlkreisbewerber vergeben (Verfahren der Zweitstimmendeckung).",
+  "src": "source:gesetze/bwahlg__par-6.txt",
+  "p": 2,
+  "covers": [
+   "1.8"
+  ]
+ },
+ {
+  "id": "einb-kanzleramt-endet-nach-wahl",
+  "deck": "staat",
+  "q": "Ein Bundeskanzler ist beliebt. Nach der Wahl tritt der neue Bundestag zusammen. Kann der Kanzler einfach ohne neue Wahl im Amt bleiben?",
+  "a": "Nein. Sein Amt endet in jedem Fall, wenn ein neuer Bundestag zusammentritt. Bittet ihn der Bundespräsident darum, muss er die Geschäfte aber weiterführen, bis sein Nachfolger ernannt ist.",
+  "key": [
+   "Amt endet mit dem neuen Bundestag",
+   "nur übergangsweise weiter"
+  ],
+  "quote": "(2) Das Amt des Bundeskanzlers oder eines Bundesministers endigt in jedem Falle mit dem Zusammentritt eines neuen Bundestages, das Amt eines Bundesministers auch mit jeder anderen Erledigung des Amtes des Bundeskanzlers. (3) Auf Ersuchen des Bundespräsidenten ist der Bundeskanzler, auf Ersuchen des Bundeskanzlers oder des Bundespräsidenten ein Bundesminister verpflichtet, die Geschäfte bis zur Ernennung seines Nachfolgers weiterzuführen.",
+  "src": "source:gesetze/gg__art-69.txt",
+  "p": 1,
+  "covers": [
+   "1.8"
+  ]
+ },
+ {
+  "id": "einb-parteiverbot-wer-stellt-antrag",
+  "deck": "staat",
+  "q": "Das Bundesverfassungsgericht kann prüfen, ob eine Partei verfassungswidrig ist. Dafür braucht es einen Antrag. Wer kann ihn gegen eine Partei stellen, die in ganz Deutschland aktiv ist? Und wann kann es auch eine Landesregierung?",
+  "a": "Der Bundestag, der Bundesrat oder die Bundesregierung. Eine Landesregierung kann es nur, wenn die Partei allein im Gebiet ihres Landes organisiert ist.",
+  "key": [
+   "Bundestag, Bundesrat oder Bundesregierung",
+   "Landesregierung nur bei Partei im eigenen Land"
+  ],
+  "quote": "(1) Der Antrag auf Entscheidung, ob eine Partei verfassungswidrig (Artikel 21 Absatz 2 des Grundgesetzes) oder von staatlicher Finanzierung ausgeschlossen ist (Artikel 21 Absatz 3 des Grundgesetzes), kann von dem Bundestag, dem Bundesrat oder von der Bundesregierung gestellt werden. […] (2) Eine Landesregierung kann den Antrag nur gegen eine Partei stellen, deren Organisation sich auf das Gebiet ihres Landes beschränkt.",
+  "src": "source:gesetze/bverfgg__par-43.txt",
+  "p": 2,
+  "covers": [
+   "1.9"
+  ]
+ },
+ {
+  "id": "einb-kein-koenig-in-einem-land",
+  "deck": "staat",
+  "q": "Ein Bundesland möchte sein gewähltes Parlament abschaffen. Stattdessen soll ein König allein regieren, und niemand wird mehr gewählt. Darf ein Land seine Ordnung so frei bestimmen?",
+  "a": "Nein. Auch in den Ländern muss das Volk eine Vertretung haben, die aus freien Wahlen hervorgegangen ist. Die Ordnung eines Landes muss den Grundsätzen des republikanischen, demokratischen und sozialen Rechtsstaates entsprechen.",
+  "key": [
+   "gewählte Volksvertretung ist Pflicht",
+   "Grundsätze gelten auch für die Länder"
+  ],
+  "quote": "(1) Die verfassungsmäßige Ordnung in den Ländern muß den Grundsätzen des republikanischen, demokratischen und sozialen Rechtsstaates im Sinne dieses Grundgesetzes entsprechen. In den Ländern, Kreisen und Gemeinden muß das Volk eine Vertretung haben, die aus allgemeinen, unmittelbaren, freien, gleichen und geheimen Wahlen hervorgegangen ist.",
+  "src": "source:gesetze/gg__art-28.txt",
+  "p": 1,
+  "covers": [
+   "1.1"
+  ]
+ },
+ {
+  "id": "einb-verordnung-braucht-gesetz",
+  "deck": "staat",
+  "q": "Eine Bundesministerin will eine Rechtsverordnung mit neuen Regeln für alle erlassen. Kann sie das einfach aus eigener Macht tun?",
+  "a": "Nein. Ein Gesetz muss sie dazu ermächtigen. Dieses Gesetz muss Inhalt, Zweck und Ausmaß der Ermächtigung bestimmen.",
+  "key": [
+   "Gesetz muss ermächtigen",
+   "Inhalt, Zweck und Ausmaß festgelegt"
+  ],
+  "quote": "(1) Durch Gesetz können die Bundesregierung, ein Bundesminister oder die Landesregierungen ermächtigt werden, Rechtsverordnungen zu erlassen. Dabei müssen Inhalt, Zweck und Ausmaß der erteilten Ermächtigung im Gesetze bestimmt werden.",
+  "src": "source:gesetze/gg__art-80.txt",
+  "p": 1,
+  "covers": [
+   "1.1"
+  ]
+ },
+ {
+  "id": "einb-berlin-brandenburg-zusammenlegen",
+  "deck": "staat",
+  "q": "Artikel 29 des Grundgesetzes regelt, wie Bundesländer neu geordnet werden können. Welchen besonderen Weg erlaubt das Grundgesetz für Berlin und Brandenburg?",
+  "a": "Die beiden Länder können die Neuordnung miteinander vereinbaren. Ihre Wahlberechtigten müssen dabei beteiligt werden. Das darf von den Regeln in Artikel 29 abweichen.",
+  "key": [
+   "Vereinbarung beider Länder",
+   "Wahlberechtigte beteiligen"
+  ],
+  "quote": "Die Neugliederung in dem die Länder Berlin und Brandenburg umfassenden Gebiet kann abweichend von den Vorschriften des Artikels 29 unter Beteiligung ihrer Wahlberechtigten durch Vereinbarung beider Länder erfolgen.",
+  "src": "source:gesetze/gg__art-118a.txt",
+  "p": 3,
+  "covers": [
+   "1.2"
+  ]
+ },
+ {
+  "id": "einb-land-erfuellt-pflichten-nicht",
+  "deck": "staat",
+  "q": "Jedes Land hat eine eigene Regierung. Eine Landesregierung weigert sich nun, Pflichten zu erfüllen, die das Land nach dem Grundgesetz gegenüber dem Bund hat. Ist die Bundesregierung machtlos?",
+  "a": "Nein. Sie kann die notwendigen Maßnahmen treffen, damit das Land seine Pflichten erfüllt. Das heißt Bundeszwang. Dafür braucht sie die Zustimmung des Bundesrates.",
+  "key": [
+   "Bundeszwang",
+   "nur mit Zustimmung des Bundesrates"
+  ],
+  "quote": "(1) Wenn ein Land die ihm nach dem Grundgesetze oder einem anderen Bundesgesetze obliegenden Bundespflichten nicht erfüllt, kann die Bundesregierung mit Zustimmung des Bundesrates die notwendigen Maßnahmen treffen, um das Land im Wege des Bundeszwanges zur Erfüllung seiner Pflichten anzuhalten.",
+  "src": "source:gesetze/gg__art-37.txt",
+  "p": 2,
+  "covers": [
+   "1.2"
+  ]
+ },
+ {
+  "id": "einb-neuwahl-nach-aufloesung",
+  "deck": "staat",
+  "q": "Normalerweise wird der Bundestag alle vier Jahre gewählt. Jetzt wird er vorzeitig aufgelöst. Wie viel Zeit bleibt bis zur Neuwahl?",
+  "a": "Höchstens 60 Tage. Innerhalb dieser Frist muss die Neuwahl stattfinden.",
+  "key": [
+   "innerhalb von 60 Tagen"
+  ],
+  "quote": "Im Falle einer Auflösung des Bundestages findet die Neuwahl innerhalb von sechzig Tagen statt.",
+  "src": "source:gesetze/gg__art-39.txt",
+  "p": 1,
+  "covers": [
+   "1.3"
+  ]
+ },
+ {
+  "id": "einb-vermittlung-aendert-gesetz",
+  "deck": "staat",
+  "q": "Der Bundestag hat ein Gesetz beschlossen, der Bundesrat ist unzufrieden. Ein gemeinsamer Ausschuss aus beiden schlägt eine Änderung am Gesetz vor. Gilt die geänderte Fassung damit schon?",
+  "a": "Nein. Der Ausschuss macht nur einen Vorschlag. Der Bundestag muss noch einmal über das Gesetz beschließen.",
+  "key": [
+   "nur ein Vorschlag",
+   "Bundestag beschließt erneut"
+  ],
+  "quote": "(2) Der Bundesrat kann binnen drei Wochen nach Eingang des Gesetzesbeschlusses verlangen, daß ein aus Mitgliedern des Bundestages und des Bundesrates für die gemeinsame Beratung von Vorlagen gebildeter Ausschuß einberufen wird. […] Schlägt der Ausschuß eine Änderung des Gesetzesbeschlusses vor, so hat der Bundestag erneut Beschluß zu fassen.",
+  "src": "source:gesetze/gg__art-77.txt",
+  "p": 2,
+  "covers": [
+   "1.3"
+  ]
+ },
+ {
+  "id": "einb-gesetz-ohne-zustimmungspflicht",
+  "deck": "staat",
+  "q": "Manche Bundesgesetze brauchen die Zustimmung des Bundesrates, andere nicht. Ein Gesetz braucht sie nicht, und die Beratung im Vermittlungsausschuss ist beendet. Was kann der Bundesrat jetzt noch tun, wenn er dagegen ist?",
+  "a": "Er kann binnen zwei Wochen Einspruch gegen das Gesetz einlegen.",
+  "key": [
+   "Einspruch",
+   "binnen zwei Wochen"
+  ],
+  "quote": "(3) Soweit zu einem Gesetze die Zustimmung des Bundesrates nicht erforderlich ist, kann der Bundesrat, wenn das Verfahren nach Absatz 2 beendigt ist, gegen ein vom Bundestage beschlossenes Gesetz binnen zwei Wochen Einspruch einlegen.",
+  "src": "source:gesetze/gg__art-77.txt",
+  "p": 2,
+  "covers": [
+   "1.4"
+  ]
+ },
+ {
+  "id": "einb-bundesratsmitglied-redet-im-bundestag",
+  "deck": "staat",
+  "q": "Eine Landesministerin ist Mitglied des Bundesrates, aber keine Abgeordnete. Im Bundestag geht es um ein Thema, das ihrem Land wichtig ist. Darf sie dort in die Sitzung kommen und reden?",
+  "a": "Ja. Mitglieder des Bundesrates haben Zutritt zu allen Sitzungen des Bundestages und seiner Ausschüsse. Sie müssen dort jederzeit gehört werden.",
+  "key": [
+   "Zutritt zu allen Sitzungen",
+   "müssen jederzeit gehört werden"
+  ],
+  "quote": "(2) Die Mitglieder des Bundesrates und der Bundesregierung sowie ihre Beauftragten haben zu allen Sitzungen des Bundestages und seiner Ausschüsse Zutritt. Sie müssen jederzeit gehört werden.",
+  "src": "source:gesetze/gg__art-43.txt",
+  "p": 2,
+  "covers": [
+   "1.4"
+  ]
+ },
+ {
+  "id": "einb-kanzlervorschlag-scheitert",
+  "deck": "staat",
+  "q": "Der Bundespräsident schlägt jemanden als Bundeskanzler vor. Die Person bekommt im Bundestag keine Mehrheit. Was kann der Bundestag in den nächsten 14 Tagen tun?",
+  "a": "Er kann in dieser Zeit selbst einen Bundeskanzler wählen. Dafür muss mehr als die Hälfte seiner Mitglieder für die Person stimmen.",
+  "key": [
+   "Bundestag kann selbst wählen",
+   "mehr als die Hälfte der Mitglieder"
+  ],
+  "quote": "(3) Wird der Vorgeschlagene nicht gewählt, so kann der Bundestag binnen vierzehn Tagen nach dem Wahlgange mit mehr als der Hälfte seiner Mitglieder einen Bundeskanzler wählen.",
+  "src": "source:gesetze/gg__art-63.txt",
+  "p": 2,
+  "covers": [
+   "1.5"
+  ]
+ },
+ {
+  "id": "einb-kanzler-geht-minister-auch",
+  "deck": "staat",
+  "q": "Ein Bundeskanzler tritt mitten in der Wahlperiode zurück. Sein Amt ist damit beendet. Was bedeutet das für die Ämter seiner Bundesminister?",
+  "a": "Auch ihre Ämter enden. Das Amt eines Bundesministers endet immer mit, wenn das Amt des Bundeskanzlers endet.",
+  "key": [
+   "Ministerämter enden mit"
+  ],
+  "quote": "(2) Das Amt des Bundeskanzlers oder eines Bundesministers endigt in jedem Falle mit dem Zusammentritt eines neuen Bundestages, das Amt eines Bundesministers auch mit jeder anderen Erledigung des Amtes des Bundeskanzlers.",
+  "src": "source:gesetze/gg__art-69.txt",
+  "p": 1,
+  "covers": [
+   "1.5"
+  ]
+ },
+ {
+  "id": "einb-dritter-wahlgang-bundespraesident",
+  "deck": "staat",
+  "q": "Die Bundesversammlung wählt den Bundespräsidenten. In zwei Wahlgängen bekommt niemand die Stimmen der Mehrheit ihrer Mitglieder. Wird jetzt so lange gewählt, bis jemand diese Mehrheit hat?",
+  "a": "Nein. Im nächsten Wahlgang gewinnt, wer die meisten Stimmen bekommt. Die Mehrheit aller Mitglieder ist dann nicht mehr nötig.",
+  "key": [
+   "dann reichen die meisten Stimmen"
+  ],
+  "quote": "(6) Gewählt ist, wer die Stimmen der Mehrheit der Mitglieder der Bundesversammlung erhält. Wird diese Mehrheit in zwei Wahlgängen von keinem Bewerber erreicht, so ist gewählt, wer in einem weiteren Wahlgang die meisten Stimmen auf sich vereinigt.",
+  "src": "source:gesetze/gg__art-54.txt",
+  "p": 2,
+  "covers": [
+   "1.6"
+  ]
+ },
+ {
+  "id": "einb-gegenzeichnung",
+  "deck": "staat",
+  "q": "Der Bundespräsident ist das Staatsoberhaupt. Kann er allein eine gültige Anordnung treffen, von der die Regierung nichts wissen will?",
+  "a": "In der Regel nicht. Seine Anordnungen sind nur gültig, wenn der Bundeskanzler oder der zuständige Bundesminister mit unterschreibt (Gegenzeichnung). Es gibt wenige Ausnahmen, zum Beispiel die Ernennung des Bundeskanzlers.",
+  "key": [
+   "Gegenzeichnung nötig",
+   "durch Kanzler oder zuständigen Minister",
+   "wenige Ausnahmen"
+  ],
+  "quote": "Anordnungen und Verfügungen des Bundespräsidenten bedürfen zu ihrer Gültigkeit der Gegenzeichnung durch den Bundeskanzler oder durch den zuständigen Bundesminister. Dies gilt nicht für die Ernennung und Entlassung des Bundeskanzlers, die Auflösung des Bundestages gemäß Artikel 63 und das Ersuchen gemäß Artikel 69 Abs. 3.",
+  "src": "source:gesetze/gg__art-58.txt",
+  "p": 1,
+  "covers": [
+   "1.6"
+  ]
+ },
+ {
+  "id": "einb-flagge-zerstoert",
+  "deck": "staat",
+  "q": "Vor einem Rathaus hängt öffentlich die schwarz-rot-goldene Bundesflagge. Ein Mann reißt sie absichtlich herunter und zerstört sie. Was droht ihm dafür?",
+  "a": "Er macht sich strafbar. Wer eine öffentlich gezeigte Flagge der Bundesrepublik entfernt oder zerstört, wird grundsätzlich mit Freiheitsstrafe bis zu drei Jahren oder mit Geldstrafe bestraft.",
+  "key": [
+   "strafbar",
+   "bis zu drei Jahre Haft oder Geldstrafe"
+  ],
+  "quote": "(1) Wer öffentlich, in einer Versammlung oder durch Verbreiten eines Inhalts (§ 11 Absatz 3) […] 2. die Farben, die Flagge, das Wappen oder die Hymne der Bundesrepublik Deutschland oder eines ihrer Länder verunglimpft, wird mit Freiheitsstrafe bis zu drei Jahren oder mit Geldstrafe bestraft. (2) Ebenso wird bestraft, wer eine öffentlich gezeigte Flagge der Bundesrepublik Deutschland oder eines ihrer Länder oder ein von einer Behörde öffentlich angebrachtes Hoheitszeichen der Bundesrepublik Deutschland oder eines ihrer Länder entfernt, zerstört, beschädigt, unbrauchbar oder unkenntlich macht oder beschimpfenden Unfug daran verübt.",
+  "src": "source:gesetze/stgb__par-90a.txt",
+  "p": 1,
+  "covers": [
+   "1.10"
+  ]
+ }
+]

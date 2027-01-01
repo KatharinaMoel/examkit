@@ -1,0 +1,30 @@
+{
+  "id": "ai-901",
+  "title": "Azure AI Fundamentals",
+  "exam_code": "AI-901",
+  "description": "AI concepts and solutions with Microsoft Foundry.",
+  "description_de": "AI-901: Grundlagen der KI und Lösungen mit Microsoft Foundry.",
+  "guide": {
+    "url": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ai-901",
+    "fetched": "2027-01-01",
+    "version": "Skills outline of 15 April 2026"
+  },
+  "languages": [
+    "en"
+  ],
+  "ui_language": "en",
+  "decks": {
+    "concepts": "AI concepts and capabilities",
+    "foundry": "AI solutions with Microsoft Foundry"
+  },
+  "priorities": {
+    "1": "Core",
+    "2": "Depth",
+    "3": "Background"
+  },
+  "notes_dir": "notes",
+  "storage_key": "examkit-ai-901-v1",
+  "grading_prompt": "You grade an answer to a flashcard for the exam {exam_code} ({title}).",
+  "quotes": "required",
+  "notice": "Unofficial study aid, not affiliated with, endorsed or sponsored by Microsoft. All questions are our own, none comes from an exam. Product and exam names only say what the cards are about."
+}

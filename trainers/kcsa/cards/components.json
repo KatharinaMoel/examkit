@@ -1,0 +1,1740 @@
+[
+ {
+  "id": "kcsa-api-any-authorizer-allows",
+  "deck": "components",
+  "q": "RBAC and a webhook are both configured as authorization modules. RBAC does not allow a request, but the webhook authorizes it. What happens?",
+  "a": "The request can proceed, because it is enough if any one module authorizes it.",
+  "key": [
+   "any module is enough"
+  ],
+  "quote": "If more than one authorization modules are configured, Kubernetes checks each module, and if any module authorizes the request, then the request can proceed.",
+  "src": "source:kubernetes/docs__concepts__security__controlling-access.txt",
+  "p": 2,
+  "covers": [
+   "2.1"
+  ]
+ },
+ {
+  "id": "kcsa-api-admission-single-reject",
+  "deck": "components",
+  "q": "One of several admission controllers rejects a request. What is the result, and how does this differ from authentication and authorization modules?",
+  "a": "The request is immediately rejected. Unlike with authentication and authorization modules, a single rejection is decisive.",
+  "key": [
+   "one rejection is enough",
+   "immediate"
+  ],
+  "quote": "Unlike Authentication and Authorization modules, if any admission controller module rejects, then the request is immediately rejected.",
+  "src": "source:kubernetes/docs__concepts__security__controlling-access.txt",
+  "p": 1,
+  "covers": [
+   "2.1"
+  ]
+ },
+ {
+  "id": "kcsa-api-admission-reads",
+  "deck": "components",
+  "q": "Can an admission controller stop a user from merely reading an object?",
+  "a": "No. Admission controllers do not act on requests that merely read objects. They act on requests that create, modify, delete, or connect to an object.",
+  "key": [
+   "not on reads",
+   "create, modify, delete, connect"
+  ],
+  "quote": "Admission controllers act on requests that create, modify, delete, or connect to (proxy) an object. Admission controllers do not act on requests that merely read objects.",
+  "src": "source:kubernetes/docs__concepts__security__controlling-access.txt",
+  "p": 2,
+  "covers": [
+   "2.1"
+  ]
+ },
+ {
+  "id": "kcsa-api-admission-vs-authz",
+  "deck": "components",
+  "q": "What can an admission control module look at that is not available to authorization modules?",
+  "a": "The contents of the object that is being created or modified.",
+  "key": [
+   "contents of the object"
+  ],
+  "quote": "In addition to the attributes available to Authorization modules, Admission Control modules can access the contents of the object that is being created or modified.",
+  "src": "source:kubernetes/docs__concepts__security__controlling-access.txt",
+  "p": 2,
+  "covers": [
+   "2.1"
+  ]
+ },
+ {
+  "id": "kcsa-api-default-port-tls",
+  "deck": "components",
+  "q": "On which port does the API server listen by default, and how is that connection protected?",
+  "a": "On port 6443, protected by TLS.",
+  "key": [
+   "6443",
+   "TLS"
+  ],
+  "quote": "By default, the Kubernetes API server listens on port 6443 on the first non-localhost network interface, protected by TLS.",
+  "src": "source:kubernetes/docs__concepts__security__controlling-access.txt",
+  "p": 3,
+  "covers": [
+   "2.1"
+  ]
+ },
+ {
+  "id": "kcsa-api-authz-default",
+  "deck": "components",
+  "q": "The kube-apiserver is started with neither --authorization-mode nor --authorization-config. Which authorization mode applies?",
+  "a": "AlwaysAllow is the default.",
+  "key": [
+   "AlwaysAllow"
+  ],
+  "quote": "kube-apiserver […] --authorization-mode strings Ordered list of plug-ins to do authorization on secure port. Defaults to AlwaysAllow if --authorization-config is not used.",
+  "src": "source:kubernetes/docs__reference__command-line-tools-reference__kube-apiserver.txt",
+  "p": 1,
+  "covers": [
+   "2.1"
+  ]
+ },
+ {
+  "id": "kcsa-api-hub-and-spoke",
+  "deck": "components",
+  "q": "What does the \"hub-and-spoke\" API pattern mean for nodes and the pods they run?",
+  "a": "All of their API usage terminates at the API server. None of the other control plane components are designed to expose remote services.",
+  "key": [
+   "everything ends at the API server",
+   "others expose no remote services"
+  ],
+  "quote": "Kubernetes has a \"hub-and-spoke\" API pattern. All API usage from nodes (or the pods they run) terminates at the API server. None of the other control plane components are designed to expose remote services.",
+  "src": "source:kubernetes/docs__concepts__architecture__control-plane-node-communication.txt",
+  "p": 1,
+  "covers": [
+   "2.1"
+  ]
+ },
+ {
+  "id": "kcsa-api-kubelet-cert-unverified",
+  "deck": "components",
+  "q": "Why is the connection from the API server to the kubelet vulnerable to man-in-the-middle attacks by default?",
+  "a": "Because the API server does not verify the kubelet's serving certificate by default.",
+  "key": [
+   "serving certificate not verified"
+  ],
+  "quote": "By default, the API server does not verify the kubelet's serving certificate, which makes the connection subject to man-in-the-middle attacks and unsafe to run over untrusted and/or public networks.",
+  "src": "source:kubernetes/docs__concepts__architecture__control-plane-node-communication.txt",
+  "p": 1,
+  "covers": [
+   "2.1"
+  ]
+ },
+ {
+  "id": "kcsa-api-kubelet-ca-flag",
+  "deck": "components",
+  "q": "What must you give the API server so that it verifies the kubelet's serving certificate?",
+  "a": "A root certificate bundle through the --kubelet-certificate-authority flag.",
+  "key": [
+   "--kubelet-certificate-authority",
+   "root certificate bundle"
+  ],
+  "quote": "To verify this connection, use the --kubelet-certificate-authority flag to provide the API server with a root certificate bundle to use to verify the kubelet's serving certificate.",
+  "src": "source:kubernetes/docs__concepts__architecture__control-plane-node-communication.txt",
+  "p": 2,
+  "covers": [
+   "2.1"
+  ]
+ },
+ {
+  "id": "kcsa-api-proxy-plain-http",
+  "deck": "components",
+  "q": "How are connections from the API server to a node, pod, or service protected by default?",
+  "a": "Not at all: they default to plain HTTP and are neither authenticated nor encrypted.",
+  "key": [
+   "plain HTTP",
+   "not authenticated",
+   "not encrypted"
+  ],
+  "quote": "The connections from the API server to a node, pod, or service default to plain HTTP connections and are therefore neither authenticated nor encrypted.",
+  "src": "source:kubernetes/docs__concepts__architecture__control-plane-node-communication.txt",
+  "p": 2,
+  "covers": [
+   "2.1"
+  ]
+ },
+ {
+  "id": "kcsa-api-node-rbac-noderestriction",
+  "deck": "components",
+  "q": "Which authorizers are recommended to be used together, and with which admission plugin?",
+  "a": "The Node and RBAC authorizers, in combination with the NodeRestriction admission plugin.",
+  "key": [
+   "Node",
+   "RBAC",
+   "NodeRestriction"
+  ],
+  "quote": "It is recommended that you use the Node and RBAC authorizers together, in combination with the NodeRestriction admission plugin.",
+  "src": "source:kubernetes/docs__tasks__administer-cluster__securing-a-cluster.txt",
+  "p": 2,
+  "covers": [
+   "2.1"
+  ]
+ },
+ {
+  "id": "kcsa-cm-what-it-runs",
+  "deck": "components",
+  "q": "Which part of the control plane runs the core control loops shipped with Kubernetes?",
+  "a": "The Kubernetes controller manager, a daemon that embeds them.",
+  "key": [
+   "controller manager"
+  ],
+  "quote": "The Kubernetes controller manager is a daemon that embeds the core control loops shipped with Kubernetes.",
+  "src": "source:kubernetes/docs__reference__command-line-tools-reference__kube-controller-manager.txt",
+  "p": 2,
+  "covers": [
+   "2.2"
+  ]
+ },
+ {
+  "id": "kcsa-cm-controller-goal",
+  "deck": "components",
+  "q": "What does a Kubernetes controller do with the shared state of the cluster that it watches?",
+  "a": "It makes changes that attempt to move the current state towards the desired state.",
+  "key": [
+   "current state",
+   "towards desired state"
+  ],
+  "quote": "In Kubernetes, a controller is a control loop that watches the shared state of the cluster through the apiserver and makes changes attempting to move the current state towards the desired state.",
+  "src": "source:kubernetes/docs__reference__command-line-tools-reference__kube-controller-manager.txt",
+  "p": 1,
+  "covers": [
+   "2.2"
+  ]
+ },
+ {
+  "id": "kcsa-cm-separate-credentials",
+  "deck": "components",
+  "q": "What does the option --use-service-account-credentials change for the controllers in kube-controller-manager?",
+  "a": "Each controller is started using a separate service account.",
+  "key": [
+   "separate service account per controller"
+  ],
+  "quote": "When invoked with --use-service-account-credentials, kube-controller-manager starts each controller using a separate service account.",
+  "src": "source:kubernetes/docs__reference__access-authn-authz__rbac.txt",
+  "p": 1,
+  "covers": [
+   "2.2"
+  ]
+ },
+ {
+  "id": "kcsa-cm-shared-credential-risk",
+  "deck": "components",
+  "q": "kube-controller-manager runs without --use-service-account-credentials. Which permissions must its own credential have?",
+  "a": "All the relevant roles, because all control loops run using this one credential.",
+  "key": [
+   "one credential",
+   "all relevant roles"
+  ],
+  "quote": "If the controller manager is not started with --use-service-account-credentials, it runs all control loops using its own credential, which must be granted all the relevant roles.",
+  "src": "source:kubernetes/docs__reference__access-authn-authz__rbac.txt",
+  "p": 2,
+  "covers": [
+   "2.2"
+  ]
+ },
+ {
+  "id": "kcsa-cm-not-system-masters",
+  "deck": "components",
+  "q": "Should kube-controller-manager run as system:masters?",
+  "a": "No, running all of it as system:masters should be avoided. That group should only be used as a break-glass mechanism.",
+  "key": [
+   "avoid",
+   "break-glass only"
+  ],
+  "quote": "Similarly, running all of kube-controller-manager as system:masters should be avoided. In fact, system:masters should only be used as a break-glass mechanism, as opposed to an admin user.",
+  "src": "source:kubernetes/docs__concepts__security__security-checklist.txt",
+  "p": 1,
+  "covers": [
+   "2.2"
+  ]
+ },
+ {
+  "id": "kcsa-cm-issues-certificates",
+  "deck": "components",
+  "q": "The API server receives a kubelet's certificate request and authenticates it. Which component issues the actual signed certificate?",
+  "a": "The controller-manager.",
+  "key": [
+   "controller-manager"
+  ],
+  "quote": "While the apiserver receives the requests for certificates from the kubelet and authenticates those requests, the controller-manager is responsible for issuing actual signed certificates.",
+  "src": "source:kubernetes/docs__reference__access-authn-authz__kubelet-tls-bootstrapping.txt",
+  "p": 2,
+  "covers": [
+   "2.2"
+  ]
+ },
+ {
+  "id": "kcsa-cm-signing-key",
+  "deck": "components",
+  "q": "What do --cluster-signing-cert-file and --cluster-signing-key-file point to in the controller manager?",
+  "a": "To a file with the X509 CA certificate used to issue cluster-scoped certificates and to a file with the private key used to sign them.",
+  "key": [
+   "CA certificate",
+   "private key for signing"
+  ],
+  "quote": "kube-controller-manager […] --cluster-signing-cert-file string Filename containing a PEM-encoded X509 CA certificate used to issue cluster-scoped certificates. […] --cluster-signing-key-file string Filename containing a PEM-encoded RSA, ECDSA or ML-DSA private key used to sign cluster-scoped certificates.",
+  "src": "source:kubernetes/docs__reference__command-line-tools-reference__kube-controller-manager.txt",
+  "p": 2,
+  "covers": [
+   "2.2"
+  ]
+ },
+ {
+  "id": "kcsa-cm-port",
+  "deck": "components",
+  "q": "On which port does the controller manager serve HTTPS by default, and what protects it?",
+  "a": "On port 10257, with authentication and authorization.",
+  "key": [
+   "10257",
+   "authentication and authorization"
+  ],
+  "quote": "kube-controller-manager […] --secure-port int Default: 10257 The port on which to serve HTTPS with authentication and authorization.",
+  "src": "source:kubernetes/docs__reference__command-line-tools-reference__kube-controller-manager.txt",
+  "p": 3,
+  "covers": [
+   "2.2"
+  ]
+ },
+ {
+  "id": "kcsa-cm-leader-election",
+  "deck": "components",
+  "q": "Several replicas of the controller manager run for high availability. What must a replica gain before it executes the main loop?",
+  "a": "Leadership, through leader election, which is enabled by default.",
+  "key": [
+   "leadership",
+   "leader election"
+  ],
+  "quote": "kube-controller-manager […] --leader-elect Default: true Start a leader election client and gain leadership before executing the main loop. Enable this when running replicated components for high availability.",
+  "src": "source:kubernetes/docs__reference__command-line-tools-reference__kube-controller-manager.txt",
+  "p": 3,
+  "covers": [
+   "2.2"
+  ]
+ },
+ {
+  "id": "kcsa-sched-role",
+  "deck": "components",
+  "q": "What does the scheduler decide, and on what basis?",
+  "a": "It determines which Nodes are valid placements for each Pod, according to constraints and available resources, and binds the Pod to a suitable Node.",
+  "key": [
+   "valid nodes",
+   "constraints and resources",
+   "binds the Pod"
+  ],
+  "quote": "The Kubernetes scheduler is a control plane process which assigns Pods to Nodes. The scheduler determines which Nodes are valid placements for each Pod in the scheduling queue according to constraints and available resources. The scheduler then ranks each valid Node and binds the Pod to a suitable Node.",
+  "src": "source:kubernetes/docs__reference__command-line-tools-reference__kube-scheduler.txt",
+  "p": 1,
+  "covers": [
+   "2.3"
+  ]
+ },
+ {
+  "id": "kcsa-sched-misconfigured",
+  "deck": "components",
+  "q": "What can go wrong security-wise when a scheduler is misconfigured?",
+  "a": "It can target specific nodes and evict the workloads or applications that share the node and its resources. This can aid an attacker.",
+  "key": [
+   "targets specific nodes",
+   "evicts workloads"
+  ],
+  "quote": "A misconfigured scheduler can have security implications. Such a scheduler can target specific nodes and evict the workloads or applications that are sharing the node and its resources. This can aid an attacker with a Yo-Yo attack: an attack on a vulnerable autoscaler.",
+  "src": "source:kubernetes/docs__concepts__security__hardening-guide__scheduler.txt",
+  "p": 1,
+  "covers": [
+   "2.3"
+  ]
+ },
+ {
+  "id": "kcsa-sched-bind-localhost",
+  "deck": "components",
+  "q": "To which address should kube-scheduler be bound, and why is that usually possible?",
+  "a": "To localhost. In most cases, kube-scheduler does not need to be externally accessible.",
+  "key": [
+   "localhost",
+   "no external access needed"
+  ],
+  "quote": "In most cases, the kube-scheduler does not need to be externally accessible. Setting the bind address to localhost is a secure practice.",
+  "src": "source:kubernetes/docs__concepts__security__hardening-guide__scheduler.txt",
+  "p": 1,
+  "covers": [
+   "2.3"
+  ]
+ },
+ {
+  "id": "kcsa-sched-profiling-off",
+  "deck": "components",
+  "q": "Why should profiling be disabled for the scheduler on production clusters?",
+  "a": "The profiling endpoints provide debugging information and present a risk of denial of service or information leakage.",
+  "key": [
+   "denial of service",
+   "information leakage"
+  ],
+  "quote": "kube-scheduler configuration […] profiling: Set to false to disable the profiling endpoints which are provide debugging information but which should not be enabled on production clusters as they present a risk of denial of service or information leakage.",
+  "src": "source:kubernetes/docs__concepts__security__hardening-guide__scheduler.txt",
+  "p": 1,
+  "covers": [
+   "2.3"
+  ]
+ },
+ {
+  "id": "kcsa-sched-kubeconfig-permissions",
+  "deck": "components",
+  "q": "How should the kubeconfig file that the scheduler uses to retrieve authentication configuration be protected?",
+  "a": "With strict file permissions.",
+  "key": [
+   "strict file permissions"
+  ],
+  "quote": "authentication-kubeconfig: Make sure to provide a proper kubeconfig so that the scheduler can retrieve authentication configuration options from the API Server. This kubeconfig file should be protected with strict file permissions.",
+  "src": "source:kubernetes/docs__concepts__security__hardening-guide__scheduler.txt",
+  "p": 2,
+  "covers": [
+   "2.3"
+  ]
+ },
+ {
+  "id": "kcsa-sched-tolerate-lookup",
+  "deck": "components",
+  "q": "A lookup of missing authentication configuration may fail for the scheduler without being fatal. What can the consequence be?",
+  "a": "Authentication that treats all requests as anonymous.",
+  "key": [
+   "all requests anonymous"
+  ],
+  "quote": "kube-scheduler […] --authentication-tolerate-lookup-failure Default: true If true, failures to look up missing authentication configuration from the cluster are not considered fatal. Note that this can result in authentication that treats all requests as anonymous.",
+  "src": "source:kubernetes/docs__reference__command-line-tools-reference__kube-scheduler.txt",
+  "p": 2,
+  "covers": [
+   "2.3"
+  ]
+ },
+ {
+  "id": "kcsa-sched-node-labels",
+  "deck": "components",
+  "q": "Why should cluster users not be able to label nodes?",
+  "a": "A malicious actor can use nodeSelector to schedule workloads on nodes where those workloads should not be present.",
+  "key": [
+   "nodeSelector abuse",
+   "wrong nodes"
+  ],
+  "quote": "A cluster administrator should ensure that cluster users cannot label the nodes. A malicious actor can use nodeSelector to schedule workloads on nodes where those workloads should not be present.",
+  "src": "source:kubernetes/docs__concepts__security__hardening-guide__scheduler.txt",
+  "p": 2,
+  "covers": [
+   "2.3"
+  ]
+ },
+ {
+  "id": "kcsa-sched-filter-plugin-risk",
+  "deck": "components",
+  "q": "What damage can a custom scheduler plugin at the prefilter or filter extension point cause?",
+  "a": "It can potentially mark all nodes as unschedulable, which can bring scheduling of new pods to a halt.",
+  "key": [
+   "all nodes unschedulable",
+   "no new pods scheduled"
+  ],
+  "quote": "When using custom schedulers based on the Kubernetes scheduling code, cluster administrators need to be careful with plugins that use the queueSort, prefilter, filter, or permit extension points. […] Plugins that implement the prefilter or filter extension point can potentially mark all nodes as unschedulable. This can bring scheduling of new pods to a halt.",
+  "src": "source:kubernetes/docs__concepts__security__hardening-guide__scheduler.txt",
+  "p": 3,
+  "covers": [
+   "2.3"
+  ]
+ },
+ {
+  "id": "kcsa-sched-separate-instances",
+  "deck": "components",
+  "q": "Several separate kube-scheduler instances run in one cluster. Which problem can arise, and how do you prevent it?",
+  "a": "They do not coordinate and might make conflicting decisions, such as overcommitting a node's resources. Each instance must target a disjoint set of nodes using node affinity.",
+  "key": [
+   "conflicting decisions",
+   "disjoint node sets"
+  ],
+  "quote": "If you run several separate kube-scheduler processes (deployments), they do not coordinate with each other and might make conflicting scheduling decisions (such as overcommitting a node's resources). To prevent this, each scheduler instance must target a disjoint set of nodes using node affinity.",
+  "src": "source:kubernetes/docs__concepts__scheduling-eviction__running-multiple-schedulers.txt",
+  "p": 3,
+  "covers": [
+   "2.3"
+  ]
+ },
+ {
+  "id": "kcsa-kubelet-anonymous-default",
+  "deck": "components",
+  "q": "How does a kubelet by default treat a request to its HTTPS endpoint that no other authentication method rejects?",
+  "a": "As an anonymous request, with the username system:anonymous and the group system:unauthenticated.",
+  "key": [
+   "anonymous request"
+  ],
+  "quote": "By default, requests to the kubelet's HTTPS endpoint that are not rejected by other configured authentication methods are treated as anonymous requests, and given a username of system:anonymous and a group of system:unauthenticated.",
+  "src": "source:kubernetes/docs__reference__access-authn-authz__kubelet-authn-authz.txt",
+  "p": 1,
+  "covers": [
+   "2.4"
+  ]
+ },
+ {
+  "id": "kcsa-kubelet-authz-default",
+  "deck": "components",
+  "q": "Which authorization mode does the kubelet use by default, and what does it do with an anonymous request?",
+  "a": "AlwaysAllow, which allows all requests, including an anonymous one.",
+  "key": [
+   "AlwaysAllow",
+   "allows all"
+  ],
+  "quote": "Kubelet authorization […] Any request that is successfully authenticated (including an anonymous request) is then authorized. The default authorization mode is AlwaysAllow, which allows all requests.",
+  "src": "source:kubernetes/docs__reference__access-authn-authz__kubelet-authn-authz.txt",
+  "p": 1,
+  "covers": [
+   "2.4"
+  ]
+ },
+ {
+  "id": "kcsa-kubelet-disable-anonymous",
+  "deck": "components",
+  "q": "Unauthenticated requests to the kubelet should be answered with 401 Unauthorized. What do you configure?",
+  "a": "Start the kubelet with the --anonymous-auth=false flag, which disables anonymous access.",
+  "key": [
+   "--anonymous-auth=false"
+  ],
+  "quote": "Kubelet authentication […] To disable anonymous access and send 401 Unauthorized responses to unauthenticated requests: - start the kubelet with the --anonymous-auth=false flag",
+  "src": "source:kubernetes/docs__reference__access-authn-authz__kubelet-authn-authz.txt",
+  "p": 1,
+  "covers": [
+   "2.4"
+  ]
+ },
+ {
+  "id": "kcsa-kubelet-webhook-authz",
+  "deck": "components",
+  "q": "How does a kubelet in Webhook authorization mode find out whether a request is allowed?",
+  "a": "It calls the SubjectAccessReview API on the configured API server for each request.",
+  "key": [
+   "SubjectAccessReview API",
+   "asks the API server"
+  ],
+  "quote": "start the kubelet with the --authorization-mode=Webhook and the --kubeconfig flags - the kubelet calls the SubjectAccessReview API on the configured API server to determine whether each request is authorized",
+  "src": "source:kubernetes/docs__reference__access-authn-authz__kubelet-authn-authz.txt",
+  "p": 2,
+  "covers": [
+   "2.4"
+  ]
+ },
+ {
+  "id": "kcsa-kubelet-port-exposure",
+  "deck": "components",
+  "q": "What can someone with direct access to the kubelet API do on that node?",
+  "a": "Learn about the pods running there, read those pods' logs, and execute commands in every container running on the node.",
+  "key": [
+   "pod information",
+   "logs",
+   "run commands"
+  ],
+  "quote": "The kubelet provides an HTTP API that is typically exposed on TCP port 10250 on cluster worker nodes. The API might also be exposed on control plane nodes depending on the Kubernetes distribution in use. Direct access to the API allows for disclosure of information about the pods running on a node, the logs from those pods, and execution of commands in every container running on the node.",
+  "src": "source:kubernetes/docs__concepts__security__api-server-bypass-risks.txt",
+  "p": 1,
+  "covers": [
+   "2.4"
+  ]
+ },
+ {
+  "id": "kcsa-kubelet-api-no-audit",
+  "deck": "components",
+  "q": "Which two control plane security controls does direct access to the kubelet API escape?",
+  "a": "Admission control and Kubernetes audit logging.",
+  "key": [
+   "admission control",
+   "audit logging"
+  ],
+  "quote": "Direct access to the kubelet API is not subject to admission control and is not logged by Kubernetes audit logging. An attacker with direct access to this API may be able to bypass controls that detect or prevent certain actions.",
+  "src": "source:kubernetes/docs__concepts__security__api-server-bypass-risks.txt",
+  "p": 1,
+  "covers": [
+   "2.4"
+  ]
+ },
+ {
+  "id": "kcsa-kubelet-nodes-proxy-get",
+  "deck": "components",
+  "q": "Somebody grants only the verb \"get\" on nodes/proxy to a monitoring tool. Why is this not harmless read-only access?",
+  "a": "Some kubelet endpoints support Websocket protocols via HTTP GET requests. So get on nodes/proxy also authorizes executing commands in any container running on the node.",
+  "key": [
+   "Websocket via GET",
+   "command execution"
+  ],
+  "quote": "nodes/proxy permission grants access to all other kubelet APIs. […] Some of these endpoints support Websocket protocols via HTTP GET requests, which are authorized with the get verb. This means that get permission on nodes/proxy is not a read-only permission, and authorizes executing commands in any container running on the node.",
+  "src": "source:kubernetes/docs__reference__access-authn-authz__kubelet-authn-authz.txt",
+  "p": 2,
+  "covers": [
+   "2.4"
+  ]
+ },
+ {
+  "id": "kcsa-kubelet-readonly-port",
+  "deck": "components",
+  "q": "What is risky about the kubelet's \"read-only\" port?",
+  "a": "It is unauthenticated. You should ensure that it is not enabled on the cluster.",
+  "key": [
+   "unauthenticated",
+   "do not enable"
+  ],
+  "quote": "Ensure that the unauthenticated \"read-only\" Kubelet port is not enabled on the cluster.",
+  "src": "source:kubernetes/docs__concepts__security__api-server-bypass-risks.txt",
+  "p": 2,
+  "covers": [
+   "2.4"
+  ]
+ },
+ {
+  "id": "kcsa-kubelet-noderestriction",
+  "deck": "components",
+  "q": "Which Node and Pod objects can a kubelet modify once the NodeRestriction admission plugin is enabled?",
+  "a": "Its own node and the pods bound to itself.",
+  "key": [
+   "own node",
+   "own pods"
+  ],
+  "quote": "nodes and node status (enable the NodeRestriction admission plugin to limit a kubelet to modify its own node) - pods and pod status (enable the NodeRestriction admission plugin to limit a kubelet to modify pods bound to itself)",
+  "src": "source:kubernetes/docs__reference__access-authn-authz__node.txt",
+  "p": 1,
+  "covers": [
+   "2.4"
+  ]
+ },
+ {
+  "id": "kcsa-kubelet-node-identity",
+  "deck": "components",
+  "q": "Which group and which username must a kubelet's credential carry so that the Node authorizer authorizes it?",
+  "a": "The group system:nodes and a username of the form system:node:<nodeName>.",
+  "key": [
+   "system:nodes",
+   "system:node:<nodeName>"
+  ],
+  "quote": "In order to be authorized by the Node authorizer, kubelets must use a credential that identifies them as being in the system:nodes group, with a username of system:node:<nodeName>.",
+  "src": "source:kubernetes/docs__reference__access-authn-authz__node.txt",
+  "p": 2,
+  "covers": [
+   "2.4"
+  ]
+ },
+ {
+  "id": "kcsa-kubelet-rotate-certs",
+  "deck": "components",
+  "q": "What does a kubelet with client certificate rotation do as its existing credentials expire?",
+  "a": "It creates new certificate signing requests (CSRs) to rotate its client certificates.",
+  "key": [
+   "new CSRs"
+  ],
+  "quote": "You can configure the kubelet to rotate its client certificates by creating new CSRs as its existing credentials expire.",
+  "src": "source:kubernetes/docs__reference__access-authn-authz__kubelet-tls-bootstrapping.txt",
+  "p": 3,
+  "covers": [
+   "2.4"
+  ]
+ },
+ {
+  "id": "kcsa-kubelet-serving-cert-approval",
+  "deck": "components",
+  "q": "Kubelets should rotate their serving certificates. Why does this need extra work by the operators?",
+  "a": "The CSR approving controllers in core Kubernetes do not approve node serving certificates, for security reasons. Operators need a custom approving controller or must approve the requests manually.",
+  "key": [
+   "no automatic approval",
+   "custom controller or manual"
+  ],
+  "quote": "The CSR approving controllers implemented in core Kubernetes do not approve node serving certificates for security reasons. To use RotateKubeletServerCertificate operators need to run a custom approving controller, or manually approve the serving certificate requests.",
+  "src": "source:kubernetes/docs__reference__access-authn-authz__kubelet-tls-bootstrapping.txt",
+  "p": 3,
+  "covers": [
+   "2.4"
+  ]
+ },
+ {
+  "id": "kcsa-runtime-socket-attack",
+  "deck": "components",
+  "q": "What can an attacker do who gets access to the container runtime's Unix socket on a node?",
+  "a": "Launch new containers or interact with running containers.",
+  "key": [
+   "launch containers",
+   "interact with running ones"
+  ],
+  "quote": "Typically, the container runtime exposes a Unix socket that the kubelet can access. An attacker with access to this socket can launch new containers or interact with running containers.",
+  "src": "source:kubernetes/docs__concepts__security__api-server-bypass-risks.txt",
+  "p": 1,
+  "covers": [
+   "2.5"
+  ]
+ },
+ {
+  "id": "kcsa-runtime-socket-permission",
+  "deck": "components",
+  "q": "Who should have filesystem access to the container runtime socket?",
+  "a": "Access should be tightly controlled and, when possible, restricted to the root user.",
+  "key": [
+   "tightly controlled",
+   "root only if possible"
+  ],
+  "quote": "Ensure that you tightly control filesystem access to container runtime sockets. When possible, restrict this access to the root user.",
+  "src": "source:kubernetes/docs__concepts__security__api-server-bypass-risks.txt",
+  "p": 1,
+  "covers": [
+   "2.5"
+  ]
+ },
+ {
+  "id": "kcsa-runtime-socket-hostpath",
+  "deck": "components",
+  "q": "Why is it not enough to forbid only hostPath mounts that name the container runtime socket directly?",
+  "a": "The socket can also be included by mounting a parent directory. Such mounts should be restricted or forbidden as well.",
+  "key": [
+   "parent directory mount"
+  ],
+  "quote": "Ensure that you restrict or forbid the use of hostPath mounts that include the container runtime socket, either directly or by mounting a parent directory.",
+  "src": "source:kubernetes/docs__concepts__security__api-server-bypass-risks.txt",
+  "p": 2,
+  "covers": [
+   "2.5"
+  ]
+ },
+ {
+  "id": "kcsa-runtime-choice",
+  "deck": "components",
+  "q": "Which container runtime does the Kubernetes project recommend for high security needs?",
+  "a": "None in particular. You should make sure yourself that the runtime you choose meets your information security needs.",
+  "key": [
+   "no recommendation",
+   "check your own needs"
+  ],
+  "quote": "The Kubernetes project does not recommend a specific container runtime, and you should make sure that the runtime(s) you choose meet your information security needs.",
+  "src": "source:kubernetes/docs__concepts__security__cloud-native-security.txt",
+  "p": 2,
+  "covers": [
+   "2.5"
+  ]
+ },
+ {
+  "id": "kcsa-runtime-cri",
+  "deck": "components",
+  "q": "What does the Container Runtime Interface (CRI) define?",
+  "a": "The main gRPC protocol for the communication between the kubelet and the container runtime.",
+  "key": [
+   "gRPC protocol",
+   "kubelet and runtime"
+  ],
+  "quote": "The Kubernetes Container Runtime Interface (CRI) defines the main gRPC protocol for the communication between the node components kubelet and container runtime.",
+  "src": "source:kubernetes/docs__concepts__containers__cri.txt",
+  "p": 2,
+  "covers": [
+   "2.5"
+  ]
+ },
+ {
+  "id": "kcsa-runtime-cri-benefit",
+  "deck": "components",
+  "q": "You want to switch to another container runtime. Why do you not have to recompile the cluster components?",
+  "a": "The kubelet talks to runtimes through the CRI, a plugin interface that enables it to use a wide variety of container runtimes without recompiling.",
+  "key": [
+   "CRI plugin interface"
+  ],
+  "quote": "The CRI is a plugin interface which enables the kubelet to use a wide variety of container runtimes, without having a need to recompile the cluster components.",
+  "src": "source:kubernetes/docs__concepts__containers__cri.txt",
+  "p": 3,
+  "covers": [
+   "2.5"
+  ]
+ },
+ {
+  "id": "kcsa-runtime-default-seccomp",
+  "deck": "components",
+  "q": "Which seccomp profile is recommended, and what should you consider if you need a more isolated environment?",
+  "a": "The default profile bundled with your container runtime. For more isolation, consider a sandbox such as gVisor.",
+  "key": [
+   "runtime default profile",
+   "sandbox, e.g. gVisor"
+  ],
+  "quote": "Recommendation: Use the default seccomp profile that's bundled with your container runtime. If you need a more isolated environment, consider using a sandbox, such as gVisor.",
+  "src": "source:kubernetes/docs__concepts__security__linux-kernel-security-constraints.txt",
+  "p": 1,
+  "covers": [
+   "2.5"
+  ]
+ },
+ {
+  "id": "kcsa-runtime-capabilities-default",
+  "deck": "components",
+  "q": "Does a container by default get every Linux capability from its runtime?",
+  "a": "No. Each runtime allows only a subset of Linux capabilities by default.",
+  "key": [
+   "only a subset"
+  ],
+  "quote": "In Kubernetes, you use a container runtime on each node to run your containers. Example runtimes include CRI-O, Docker, or containerd. Each runtime allows only a subset of Linux capabilities by default.",
+  "src": "source:kubernetes/docs__concepts__security__linux-kernel-security-constraints.txt",
+  "p": 2,
+  "covers": [
+   "2.5"
+  ]
+ },
+ {
+  "id": "kcsa-runtimeclass-write-access",
+  "deck": "components",
+  "q": "Who should be allowed to create or change RuntimeClass objects?",
+  "a": "It is recommended to restrict these write operations to the cluster administrator.",
+  "key": [
+   "cluster administrator only"
+  ],
+  "quote": "It is recommended that RuntimeClass write operations (create/update/patch/delete) be restricted to the cluster administrator.",
+  "src": "source:kubernetes/docs__concepts__containers__runtime-class.txt",
+  "p": 3,
+  "covers": [
+   "2.5"
+  ]
+ },
+ {
+  "id": "kcsa-proxy-role",
+  "deck": "components",
+  "q": "What does kube-proxy maintain on each node, and what does this make possible?",
+  "a": "Network rules. They allow network communication to your Pods from network sessions inside or outside of the cluster.",
+  "key": [
+   "network rules",
+   "communication to Pods"
+  ],
+  "quote": "kube-proxy is a network proxy that runs on each node in your cluster, implementing part of the Kubernetes Service concept. kube-proxy maintains network rules on nodes. These network rules allow network communication to your Pods from network sessions inside or outside of your cluster.",
+  "src": "source:kubernetes/docs__concepts__architecture.txt",
+  "p": 1,
+  "covers": [
+   "2.6"
+  ]
+ },
+ {
+  "id": "kcsa-proxy-packet-filter",
+  "deck": "components",
+  "q": "How does kube-proxy get traffic forwarded, with and without a packet filtering layer in the operating system?",
+  "a": "It uses the operating system's packet filtering layer if there is one and it's available. Otherwise, it forwards the traffic itself.",
+  "key": [
+   "OS packet filtering",
+   "otherwise itself"
+  ],
+  "quote": "kube-proxy uses the operating system packet filtering layer if there is one and it's available. Otherwise, kube-proxy forwards the traffic itself.",
+  "src": "source:kubernetes/docs__concepts__architecture.txt",
+  "p": 2,
+  "covers": [
+   "2.6"
+  ]
+ },
+ {
+  "id": "kcsa-proxy-optional",
+  "deck": "components",
+  "q": "When can a cluster do without kube-proxy?",
+  "a": "When the network plugin implements packet forwarding for Services by itself and behaves equivalently to kube-proxy.",
+  "key": [
+   "plugin forwards Service traffic"
+  ],
+  "quote": "If you use a network plugin that implements packet forwarding for Services by itself, and providing equivalent behavior to kube-proxy, then you do not need to run kube-proxy on the nodes in your cluster.",
+  "src": "source:kubernetes/docs__concepts__architecture.txt",
+  "p": 2,
+  "covers": [
+   "2.6"
+  ]
+ },
+ {
+  "id": "kcsa-proxy-privileged-service",
+  "deck": "components",
+  "q": "Why should only an administrator who understands the consequences run kube-proxy?",
+  "a": "It is a low level, privileged network proxying service, and running it may modify kernel level rules that in some cases are not cleaned up until you reboot.",
+  "key": [
+   "privileged service",
+   "changes kernel rules"
+  ],
+  "quote": "Overall, you should note that, when running kube-proxy, kernel level rules may be modified (for example, iptables rules might get created), which won't get cleaned up, in some cases until you reboot. Thus, running kube-proxy is something that should only be done by an administrator who understands the consequences of having a low level, privileged network proxying service on a computer.",
+  "src": "source:kubernetes/docs__reference__networking__virtual-ips.txt",
+  "p": 1,
+  "covers": [
+   "2.6"
+  ]
+ },
+ {
+  "id": "kcsa-proxy-metrics-exposed",
+  "deck": "components",
+  "q": "Someone sets kube-proxy's --metrics-bind-address to 0.0.0.0:10249. What does that change?",
+  "a": "The metrics server then binds on all interfaces instead of only on 127.0.0.1, which is the default. The flag is ignored if a config file is specified by --config.",
+  "key": [
+   "all interfaces"
+  ],
+  "quote": "The Kubernetes network proxy runs on each node. […] --metrics-bind-address ipport Default: 127.0.0.1:10249 The IP address and port for the metrics server to serve on, defaulting to \"127.0.0.1:10249\". (Set to \"0.0.0.0:10249\" / \"[::]:10249\" to bind on all interfaces.) This parameter is ignored if a config file is specified by --config.",
+  "src": "source:kubernetes/docs__reference__command-line-tools-reference__kube-proxy.txt",
+  "p": 2,
+  "covers": [
+   "2.6"
+  ]
+ },
+ {
+  "id": "kcsa-proxy-nodeport-addresses",
+  "deck": "components",
+  "q": "NodePort Services should be reachable only on certain node IPs. Which kube-proxy flag limits this?",
+  "a": "--nodeport-addresses: NodePort services are only accessible on node IPs covered by its list.",
+  "key": [
+   "--nodeport-addresses"
+  ],
+  "quote": "The Kubernetes network proxy runs on each node. […] --nodeport-addresses strings A list of CIDR ranges and/or keywords that expand to CIDR ranges. NodePort services are only accessible on node IPs covered by the list.",
+  "src": "source:kubernetes/docs__reference__command-line-tools-reference__kube-proxy.txt",
+  "p": 2,
+  "covers": [
+   "2.6"
+  ]
+ },
+ {
+  "id": "kcsa-proxy-nodeport-default-iptables",
+  "deck": "components",
+  "q": "On which node IPs are NodePort Services available by default when kube-proxy runs in iptables mode, and on which in nftables mode?",
+  "a": "In iptables mode on all node IPs, in nftables mode only on the node's primary IP (or dual-stack primary IPs).",
+  "key": [
+   "iptables: all node IPs",
+   "nftables: primary IP"
+  ],
+  "quote": "When using kube-proxy in iptables mode, NodePort Services are available on all node IPs by default. When using nftables mode, they are only available only on the node's primary IP (or dual-stack primary IPs) by default.",
+  "src": "source:kubernetes/docs__concepts__services-networking__service.txt",
+  "p": 3,
+  "covers": [
+   "2.6"
+  ]
+ },
+ {
+  "id": "kcsa-proxy-no-http",
+  "deck": "components",
+  "q": "Could kube-proxy filter requests by HTTP path?",
+  "a": "No. It proxies UDP, TCP, and SCTP and does not understand HTTP.",
+  "key": [
+   "UDP, TCP, SCTP",
+   "no HTTP"
+  ],
+  "quote": "The kube proxy: - runs on each node - proxies UDP, TCP and SCTP - does not understand HTTP",
+  "src": "source:kubernetes/docs__concepts__cluster-administration__proxies.txt",
+  "p": 2,
+  "covers": [
+   "2.6"
+  ]
+ },
+ {
+  "id": "kcsa-proxy-modes-linux",
+  "deck": "components",
+  "q": "Which proxy modes does kube-proxy offer on Linux, which one is the default in Kubernetes 1.38, and which one is deprecated?",
+  "a": "iptables, ipvs, and nftables. In Kubernetes 1.38 the default is iptables, and ipvs is deprecated.",
+  "key": [
+   "iptables (default in 1.38)",
+   "ipvs (deprecated)",
+   "nftables"
+  ],
+  "quote": "On Linux nodes, the available modes for kube-proxy are: iptables : A mode where the kube-proxy configures packet forwarding rules using iptables. ipvs : a mode where the kube-proxy configures packet forwarding rules using ipvs. nftables : a mode where the kube-proxy configures packet forwarding rules using nftables. If you do not choose a mode explicitly (via the --proxy-mode command-line option, or the mode field in a config file) when starting kube-proxy, then it will use the recommended default version. In Kubernetes 1.38, this is iptables, but a future version of Kubernetes will change the default to nftables. […] The ipvs proxy mode is deprecated.",
+  "src": "source:kubernetes/docs__reference__networking__virtual-ips.txt",
+  "p": 3,
+  "covers": [
+   "2.6"
+  ]
+ },
+ {
+  "id": "kcsa-pod-security-context-field",
+  "deck": "components",
+  "q": "Which field of the Pod specification sets security constraints, and what does it control?",
+  "a": "The securityContext field. It gives granular control over what a Pod or individual containers can do.",
+  "key": [
+   "securityContext",
+   "Pod or single container"
+  ],
+  "quote": "To set security constraints on Pods and containers, you use the securityContext field in the Pod specification. This field gives you granular control over what a Pod or individual containers can do.",
+  "src": "source:kubernetes/docs__concepts__workloads__pods.txt",
+  "p": 1,
+  "covers": [
+   "2.7"
+  ]
+ },
+ {
+  "id": "kcsa-pod-basic-configuration",
+  "deck": "components",
+  "q": "What is the recommended basic security configuration for Pods?",
+  "a": "Meet the Baseline Pod security standard and run the containers as non-root.",
+  "key": [
+   "Baseline standard",
+   "non-root"
+  ],
+  "quote": "For basic security configuration, you should meet the Baseline Pod security standard and run containers as non-root.",
+  "src": "source:kubernetes/docs__concepts__workloads__pods.txt",
+  "p": 2,
+  "covers": [
+   "2.7"
+  ]
+ },
+ {
+  "id": "kcsa-pod-shared-network-namespace",
+  "deck": "components",
+  "q": "Two containers run in the same Pod. What do they share on the network level?",
+  "a": "The network namespace, including the IP address and the network ports.",
+  "key": [
+   "network namespace",
+   "IP address",
+   "ports"
+  ],
+  "quote": "Every container in a Pod shares the network namespace, including the IP address and network ports.",
+  "src": "source:kubernetes/docs__concepts__workloads__pods.txt",
+  "p": 3,
+  "covers": [
+   "2.7"
+  ]
+ },
+ {
+  "id": "kcsa-pod-privileged-overrides",
+  "deck": "components",
+  "q": "A privileged container has a strict seccomp profile in its manifest. Does the profile take effect?",
+  "a": "No. Privileged containers run as the Unconfined seccomp profile, which overrides any seccomp profile specified in the manifest.",
+  "key": [
+   "Unconfined",
+   "profile is overridden"
+  ],
+  "quote": "seccomp: Privileged containers run as the Unconfined seccomp profile, overriding any seccomp profile that you specified in your manifest.",
+  "src": "source:kubernetes/docs__concepts__security__linux-kernel-security-constraints.txt",
+  "p": 1,
+  "covers": [
+   "2.7"
+  ]
+ },
+ {
+  "id": "kcsa-pod-privileged-alternative",
+  "deck": "components",
+  "q": "A container needs one special capability. What should you do instead of making it privileged?",
+  "a": "In most cases, grant the specific capabilities it requires with the capabilities field in the securityContext.",
+  "key": [
+   "grant specific capabilities"
+  ],
+  "quote": "In most cases, you should avoid using privileged containers, and instead grant the specific capabilities required by your container using the capabilities field in the securityContext field.",
+  "src": "source:kubernetes/docs__concepts__security__linux-kernel-security-constraints.txt",
+  "p": 1,
+  "covers": [
+   "2.7"
+  ]
+ },
+ {
+  "id": "kcsa-pod-manifest-user-precedence",
+  "deck": "components",
+  "q": "You run an image that you do not own and that starts as root. Why can you still set another user?",
+  "a": "User and group values in the securityContext of the Pod manifest take precedence over similar values in the container image.",
+  "key": [
+   "Pod manifest takes precedence"
+  ],
+  "quote": "You can use the Pod securityContext to define the specific Linux user and group for the processes in the Pod, and explicitly restrict containers from running as root users. Setting these values in the Pod manifest takes precedence over similar values in the container image, which is especially useful if you're running images that you don't own.",
+  "src": "source:kubernetes/docs__concepts__security__linux-kernel-security-constraints.txt",
+  "p": 2,
+  "covers": [
+   "2.7"
+  ]
+ },
+ {
+  "id": "kcsa-pod-user-namespace-root",
+  "deck": "components",
+  "q": "What does it mean for the host when a process runs as root in a container with a user namespace?",
+  "a": "It can run as a different, non-root user in the host. It has full privileges only inside the user namespace and is unprivileged outside.",
+  "key": [
+   "non-root on the host",
+   "privileges only inside the namespace"
+  ],
+  "quote": "A process running as root in a container can run as a different (non-root) user in the host; in other words, the process has full privileges for operations inside the user namespace, but is unprivileged for operations outside the namespace.",
+  "src": "source:kubernetes/docs__concepts__workloads__pods__user-namespaces.txt",
+  "p": 1,
+  "covers": [
+   "2.7"
+  ]
+ },
+ {
+  "id": "kcsa-pod-breakout-without-userns",
+  "deck": "components",
+  "q": "A container runs as root without a user namespace and an attacker breaks out. Which privileges does the attacker have on the node?",
+  "a": "Root privileges. Capabilities granted to the container are valid on the host too.",
+  "key": [
+   "root on the node",
+   "capabilities valid on host"
+  ],
+  "quote": "Without using a user namespace a container running as root, in the case of a container breakout, has root privileges on the node. And if some capability were granted to the container, the capabilities are valid on the host too.",
+  "src": "source:kubernetes/docs__concepts__workloads__pods__user-namespaces.txt",
+  "p": 3,
+  "covers": [
+   "2.7"
+  ]
+ },
+ {
+  "id": "kcsa-pod-static-no-api-server",
+  "deck": "components",
+  "q": "Who manages static Pods, and who does not?",
+  "a": "The kubelet on the node loads and directly manages them. The API server doesn't manage them.",
+  "key": [
+   "kubelet manages",
+   "API server does not"
+  ],
+  "quote": "The kubelet on each node loads and directly manages any manifests that are stored in a named directory or fetched from a specific URL as static Pods in your cluster. The API server doesn't manage these static Pods.",
+  "src": "source:kubernetes/docs__concepts__security__api-server-bypass-risks.txt",
+  "p": 1,
+  "covers": [
+   "2.7"
+  ]
+ },
+ {
+  "id": "kcsa-pod-static-admission-fail",
+  "deck": "components",
+  "q": "A static Pod fails admission control. Does it still run?",
+  "a": "Yes. The kubelet won't register it with the API server, but the Pod still runs on the node.",
+  "key": [
+   "not registered",
+   "still runs"
+  ],
+  "quote": "If a static Pod fails admission control, the kubelet won't register the Pod with the API server. However, the Pod still runs on the node.",
+  "src": "source:kubernetes/docs__concepts__security__api-server-bypass-risks.txt",
+  "p": 2,
+  "covers": [
+   "2.7"
+  ]
+ },
+ {
+  "id": "kcsa-pod-static-hidden",
+  "deck": "components",
+  "q": "How can an attacker with access to the static Pod location hide such a Pod from the Kubernetes API?",
+  "a": "By using an invalid namespace name when creating it. It can then only be discovered by tooling with access to the affected host.",
+  "key": [
+   "invalid namespace name",
+   "visible only on the host"
+  ],
+  "quote": "By default, the kubelet creates a mirror pod so that the static Pods are visible in the Kubernetes API. However, if the attacker uses an invalid namespace name when creating the Pod, it will not be visible in the Kubernetes API and can only be discovered by tooling that has access to the affected host(s).",
+  "src": "source:kubernetes/docs__concepts__security__api-server-bypass-risks.txt",
+  "p": 3,
+  "covers": [
+   "2.7"
+  ]
+ },
+ {
+  "id": "kcsa-pod-create-rights-implicit",
+  "deck": "components",
+  "q": "A user may create Pods in a namespace but has no right to read Secrets. Why can the user still reach them?",
+  "a": "Permission to create workloads implicitly grants access to other resources in that namespace, such as Secrets, that can be mounted in Pods.",
+  "key": [
+   "Pods can mount Secrets",
+   "implicit access"
+  ],
+  "quote": "Permission to create workloads (either Pods, or workload resources that manage Pods) in a namespace implicitly grants access to many other resources in that namespace, such as Secrets, ConfigMaps, and PersistentVolumes that can be mounted in Pods.",
+  "src": "source:kubernetes/docs__concepts__security__rbac-good-practices.txt",
+  "p": 1,
+  "covers": [
+   "2.7"
+  ]
+ },
+ {
+  "id": "kcsa-pod-ephemeral-container-rights",
+  "deck": "components",
+  "q": "Why is adding an ephemeral container to a running Pod a separate subresource in the API?",
+  "a": "So that cluster administrators can make an explicit decision about who may add containers to already-running Pods. Some admission plugins and security policies don't recognize ephemeral containers.",
+  "key": [
+   "explicit decision by admins",
+   "some policies miss them"
+  ],
+  "quote": "Adding an ephemeral container to a running Pod uses the Pod's ephemeralcontainers subresource rather than being writable via pod.spec. This is a deliberate design choice. Some admission plugins and security policies don't recognize ephemeral containers, and treating ephemeral container creation as a distinct API surface lets cluster administrators make an explicit decision about who may add containers to already-running Pods.",
+  "src": "source:kubernetes/docs__concepts__workloads__pods__ephemeral-containers.txt",
+  "p": 3,
+  "covers": [
+   "2.7"
+  ]
+ },
+ {
+  "id": "kcsa-etcd-write-is-root",
+  "deck": "components",
+  "q": "What is write access to etcd equivalent to, and is read access harmless?",
+  "a": "Write access is equivalent to gaining root on the entire cluster. Read access is not harmless: it can be used to escalate fairly quickly.",
+  "key": [
+   "write: root on the cluster",
+   "read: fast escalation"
+  ],
+  "quote": "Write access to the etcd backend for the API is equivalent to gaining root on the entire cluster, and read access can be used to escalate fairly quickly.",
+  "src": "source:kubernetes/docs__tasks__administer-cluster__securing-a-cluster.txt",
+  "p": 1,
+  "covers": [
+   "2.8"
+  ]
+ },
+ {
+  "id": "kcsa-etcd-who-needs-access",
+  "deck": "components",
+  "q": "Which clients really need access to the etcd service of a cluster?",
+  "a": "Only the Kubernetes API server and any backup tooling that you use.",
+  "key": [
+   "API server",
+   "backup tooling"
+  ],
+  "quote": "Kubernetes clusters use etcd as a datastore. The etcd service listens on TCP port 2379. The only clients that need access are the Kubernetes API server and any backup tooling that you use.",
+  "src": "source:kubernetes/docs__concepts__security__api-server-bypass-risks.txt",
+  "p": 2,
+  "covers": [
+   "2.8"
+  ]
+ },
+ {
+  "id": "kcsa-etcd-firewall-mtls",
+  "deck": "components",
+  "q": "How should the path between API servers and etcd be secured? Name two measures.",
+  "a": "Use strong credentials, such as mutual auth via TLS client certificates, and, as is often recommended, isolate the etcd servers behind a firewall that only the API servers may access.",
+  "key": [
+   "mutual TLS",
+   "firewall"
+  ],
+  "quote": "Administrators should always use strong credentials from the API servers to their etcd server, such as mutual auth via TLS client certificates, and it is often recommended to isolate the etcd servers behind a firewall that only the API servers may access.",
+  "src": "source:kubernetes/docs__tasks__administer-cluster__securing-a-cluster.txt",
+  "p": 1,
+  "covers": [
+   "2.8"
+  ]
+ },
+ {
+  "id": "kcsa-etcd-no-authorization",
+  "deck": "components",
+  "q": "A client certificate for etcd is meant only for health checks. Why is its theft still critical?",
+  "a": "Typically such certificates can also grant full read and write access, since there is no authorization model: any certificate with client access can be used to gain full access to etcd.",
+  "key": [
+   "no authorization model",
+   "full access"
+  ],
+  "quote": "Since there is no authorization model, any certificate with client access to etcd can be used to gain full access to etcd. Typically, etcd client certificates that are only used for health checking can also grant full read and write access.",
+  "src": "source:kubernetes/docs__concepts__security__api-server-bypass-risks.txt",
+  "p": 1,
+  "covers": [
+   "2.8"
+  ]
+ },
+ {
+  "id": "kcsa-etcd-dedicated-ca",
+  "deck": "components",
+  "q": "Why should the certificate authority that etcd trusts be used only for etcd?",
+  "a": "Any certificate issued by a certificate authority that etcd trusts allows full access to the data stored inside etcd.",
+  "key": [
+   "every trusted certificate has full access"
+  ],
+  "quote": "Any certificate issued by a certificate authority that etcd trusts allows full access to the data stored inside etcd. […] Ensure that the certificate authority trusted by etcd is used only for the purposes of authentication to that service.",
+  "src": "source:kubernetes/docs__concepts__security__api-server-bypass-risks.txt",
+  "p": 1,
+  "covers": [
+   "2.8"
+  ]
+ },
+ {
+  "id": "kcsa-etcd-bypasses-controls",
+  "deck": "components",
+  "q": "An attacker changes data directly in etcd. Will the Kubernetes audit log show it?",
+  "a": "No. Direct access to etcd is not logged by Kubernetes audit logging and is not subject to Kubernetes admission control.",
+  "key": [
+   "no audit log",
+   "no admission control"
+  ],
+  "quote": "Direct access to etcd is not subject to Kubernetes admission control and is not logged by Kubernetes audit logging.",
+  "src": "source:kubernetes/docs__concepts__security__api-server-bypass-risks.txt",
+  "p": 2,
+  "covers": [
+   "2.8"
+  ]
+ },
+ {
+  "id": "kcsa-etcd-encryption-config-flag",
+  "deck": "components",
+  "q": "How can you tell from the command line of kube-apiserver that encryption at rest is certainly not enabled?",
+  "a": "The --encryption-provider-config argument is missing.",
+  "key": [
+   "--encryption-provider-config missing"
+  ],
+  "quote": "If you are running the kube-apiserver without the --encryption-provider-config command line argument, you do not have encryption at rest enabled.",
+  "src": "source:kubernetes/docs__tasks__administer-cluster__encrypt-data.txt",
+  "p": 3,
+  "covers": [
+   "2.8"
+  ]
+ },
+ {
+  "id": "kcsa-etcd-snapshot-encrypt",
+  "deck": "components",
+  "q": "Why should etcd snapshot files be encrypted?",
+  "a": "They contain all the Kubernetes state and critical information.",
+  "key": [
+   "all Kubernetes state"
+  ],
+  "quote": "The snapshot file contains all the Kubernetes state and critical information. In order to keep the sensitive Kubernetes data safe, encrypt the snapshot files.",
+  "src": "source:kubernetes/docs__tasks__administer-cluster__configure-upgrade-etcd.txt",
+  "p": 1,
+  "covers": [
+   "2.8"
+  ]
+ },
+ {
+  "id": "kcsa-etcd-client-cert-auth",
+  "deck": "components",
+  "q": "Which two etcd flags make it verify client certificates against a CA that you choose?",
+  "a": "--client-cert-auth, used along with TLS, and --trusted-ca-file, which passes in the CA.",
+  "key": [
+   "--client-cert-auth",
+   "--trusted-ca-file"
+  ],
+  "quote": "When etcd is configured with --client-cert-auth along with TLS, it verifies the certificates from clients by using system CAs or the CA passed in by --trusted-ca-file flag.",
+  "src": "source:kubernetes/docs__tasks__administer-cluster__configure-upgrade-etcd.txt",
+  "p": 3,
+  "covers": [
+   "2.8"
+  ]
+ },
+ {
+  "id": "kcsa-net-default-open",
+  "deck": "components",
+  "q": "How do pods in a cluster communicate by default if nobody has configured anything?",
+  "a": "All pods are allowed to communicate with each other, and all network traffic is unencrypted.",
+  "key": [
+   "all pods reach each other",
+   "unencrypted"
+  ],
+  "quote": "By default, all pods in a Kubernetes cluster are allowed to communicate with each other, and all network traffic is unencrypted.",
+  "src": "source:kubernetes/docs__concepts__security__multi-tenancy.txt",
+  "p": 1,
+  "covers": [
+   "2.9"
+  ]
+ },
+ {
+  "id": "kcsa-net-policy-layer",
+  "deck": "components",
+  "q": "At which level does a NetworkPolicy control traffic, and for which protocols?",
+  "a": "At the IP address or port level, for TCP, UDP, and SCTP.",
+  "key": [
+   "IP address or port",
+   "TCP, UDP, SCTP"
+  ],
+  "quote": "If you want to control traffic flow at the IP address or port level for TCP, UDP, and SCTP protocols, then you might consider using Kubernetes NetworkPolicies for particular applications in your cluster.",
+  "src": "source:kubernetes/docs__concepts__services-networking__network-policies.txt",
+  "p": 3,
+  "covers": [
+   "2.9"
+  ]
+ },
+ {
+  "id": "kcsa-net-cni-encryption-gap",
+  "deck": "components",
+  "q": "Your CNI plugin does not encrypt traffic in transit. What is an alternative?",
+  "a": "A service mesh that provides this functionality.",
+  "key": [
+   "service mesh"
+  ],
+  "quote": "Not all CNI plugins provide encryption in transit. If the chosen plugin lacks this feature, an alternative solution could be to use a service mesh to provide that functionality.",
+  "src": "source:kubernetes/docs__concepts__security__security-checklist.txt",
+  "p": 1,
+  "covers": [
+   "2.9"
+  ]
+ },
+ {
+  "id": "kcsa-net-cni-role",
+  "deck": "components",
+  "q": "What are network plugins responsible for in a cluster?",
+  "a": "For allocating IP addresses to pods and enabling them to communicate with each other within the cluster.",
+  "key": [
+   "IP addresses for pods",
+   "communication between pods"
+  ],
+  "quote": "Network plugins are software components that implement the container network interface (CNI) specification. They are responsible for allocating IP addresses to pods and enabling them to communicate with each other within the cluster.",
+  "src": "source:kubernetes/docs__concepts__architecture.txt",
+  "p": 2,
+  "covers": [
+   "2.9"
+  ]
+ },
+ {
+  "id": "kcsa-net-runtime-loads-cni",
+  "deck": "components",
+  "q": "Which component must be configured to load the CNI plugins on a node?",
+  "a": "The container runtime.",
+  "key": [
+   "container runtime"
+  ],
+  "quote": "In particular, the Container Runtime must be configured to load the CNI plugins required to implement the Kubernetes network model.",
+  "src": "source:kubernetes/docs__concepts__extend-kubernetes__compute-storage-net__network-plugins.txt",
+  "p": 3,
+  "covers": [
+   "2.9"
+  ]
+ },
+ {
+  "id": "kcsa-net-ip-assignment",
+  "deck": "components",
+  "q": "Which component assigns IP addresses to Pods, and which to Services?",
+  "a": "The network plugin assigns them to Pods, the kube-apiserver to Services.",
+  "key": [
+   "Pods: network plugin",
+   "Services: kube-apiserver"
+  ],
+  "quote": "The network plugin is configured to assign IP addresses to Pods. - The kube-apiserver is configured to assign IP addresses to Services.",
+  "src": "source:kubernetes/docs__concepts__cluster-administration__networking.txt",
+  "p": 3,
+  "covers": [
+   "2.9"
+  ]
+ },
+ {
+  "id": "kcsa-net-vpn-overlay-encryption",
+  "deck": "components",
+  "q": "How can some network plugins protect traffic in the cluster network from being read?",
+  "a": "They provide encryption for the cluster network, using technologies such as a virtual private network (VPN) overlay.",
+  "key": [
+   "encryption",
+   "e.g. VPN overlay"
+  ],
+  "quote": "Some network plugins for Kubernetes provide encryption for your cluster network using technologies such as a virtual private network (VPN) overlay.",
+  "src": "source:kubernetes/docs__concepts__security__cloud-native-security.txt",
+  "p": 2,
+  "covers": [
+   "2.9"
+  ]
+ },
+ {
+  "id": "kcsa-net-policy-late-handling",
+  "deck": "components",
+  "q": "A pod is created shortly after a NetworkPolicy that affects it. Why might the pod start unprotected?",
+  "a": "It may take some time for the network plugin to handle a new NetworkPolicy. Until that handling is completed, the isolation rules are not yet applied.",
+  "key": [
+   "plugin needs time",
+   "rules applied after handling"
+  ],
+  "quote": "When a new NetworkPolicy object is created, it may take some time for a network plugin to handle the new object. If a pod that is affected by a NetworkPolicy is created before the network plugin has completed NetworkPolicy handling, that pod may be started unprotected, and isolation rules will be applied when the NetworkPolicy handling is completed.",
+  "src": "source:kubernetes/docs__concepts__services-networking__network-policies.txt",
+  "p": 2,
+  "covers": [
+   "2.9"
+  ]
+ },
+ {
+  "id": "kcsa-net-hostnetwork-pods",
+  "deck": "components",
+  "q": "Why may a NetworkPolicy fail to match a pod that runs with hostNetwork?",
+  "a": "In the most common implementation the network plugin cannot properly distinguish hostNetwork pod traffic and ignores such pods when matching selectors. Their traffic is treated like all other traffic of the node IP.",
+  "key": [
+   "traffic not distinguishable",
+   "treated as node IP traffic"
+  ],
+  "quote": "The network plugin cannot properly distinguish hostNetwork pod traffic, and so it ignores hostNetwork pods when matching podSelector and namespaceSelector. Traffic to/from hostNetwork pods is treated the same as all other traffic to/from the node IP. (This is the most common implementation.)",
+  "src": "source:kubernetes/docs__concepts__services-networking__network-policies.txt",
+  "p": 3,
+  "covers": [
+   "2.9"
+  ]
+ },
+ {
+  "id": "kcsa-net-policy-existing-connections",
+  "deck": "components",
+  "q": "A new NetworkPolicy should cut a connection that is already open. Can you rely on that?",
+  "a": "No. It is implementation defined whether the change takes effect for an existing connection.",
+  "key": [
+   "implementation defined"
+  ],
+  "quote": "When the set of NetworkPolicies that applies to an existing connection changes - this could happen either due to a change in NetworkPolicies or if the relevant labels of the namespaces/pods selected by the policy (both subject and peers) are changed in the middle of an existing connection - it is implementation defined as to whether the change will take effect for that existing connection or not.",
+  "src": "source:kubernetes/docs__concepts__services-networking__network-policies.txt",
+  "p": 3,
+  "covers": [
+   "2.9"
+  ]
+ },
+ {
+  "id": "kcsa-client-untrusted-kubeconfig",
+  "deck": "components",
+  "q": "A stranger sends you a kubeconfig file. Why should you not simply use it?",
+  "a": "A specially-crafted kubeconfig file could result in malicious code execution or file exposure.",
+  "key": [
+   "malicious code execution",
+   "file exposure"
+  ],
+  "quote": "Only use kubeconfig files from trusted sources. Using a specially-crafted kubeconfig file could result in malicious code execution or file exposure.",
+  "src": "source:kubernetes/docs__concepts__configuration__organize-cluster-access-kubeconfig.txt",
+  "p": 1,
+  "covers": [
+   "2.10"
+  ]
+ },
+ {
+  "id": "kcsa-client-inspect-kubeconfig",
+  "deck": "components",
+  "q": "You have no choice but to use a kubeconfig file from an untrusted source. What do you do first?",
+  "a": "Inspect it carefully, much as you would a shell script.",
+  "key": [
+   "inspect like a shell script"
+  ],
+  "quote": "If you must use an untrusted kubeconfig file, inspect it carefully first, much as you would a shell script.",
+  "src": "source:kubernetes/docs__concepts__configuration__organize-cluster-access-kubeconfig.txt",
+  "p": 3,
+  "covers": [
+   "2.10"
+  ]
+ },
+ {
+  "id": "kcsa-client-kubeconfig-content",
+  "deck": "components",
+  "q": "What does kubectl find in a kubeconfig file?",
+  "a": "Information about clusters, users, namespaces, and authentication mechanisms, which it needs to choose a cluster and communicate with its API server.",
+  "key": [
+   "clusters",
+   "users",
+   "namespaces",
+   "authentication"
+  ],
+  "quote": "Use kubeconfig files to organize information about clusters, users, namespaces, and authentication mechanisms. The kubectl command-line tool uses kubeconfig files to find the information it needs to choose a cluster and communicate with the API server of a cluster.",
+  "src": "source:kubernetes/docs__concepts__configuration__organize-cluster-access-kubeconfig.txt",
+  "p": 1,
+  "covers": [
+   "2.10"
+  ]
+ },
+ {
+  "id": "kcsa-client-private-ca",
+  "deck": "components",
+  "q": "A cluster uses a private certificate authority. What does the client need, and what does it gain from that?",
+  "a": "A copy of the CA certificate in its ~/.kube/config. It can then trust the connection and be confident that it was not intercepted.",
+  "key": [
+   "copy of the CA certificate",
+   "trust the connection"
+  ],
+  "quote": "If your cluster uses a private certificate authority, you need a copy of that CA certificate configured into your ~/.kube/config on the client, so that you can trust the connection and be confident it was not intercepted.",
+  "src": "source:kubernetes/docs__concepts__security__controlling-access.txt",
+  "p": 2,
+  "covers": [
+   "2.10"
+  ]
+ },
+ {
+  "id": "kcsa-client-insecure-flag",
+  "deck": "components",
+  "q": "A script calls the Kubernetes API with the --insecure flag. What is the danger?",
+  "a": "It leaves the access subject to MITM attacks.",
+  "key": [
+   "MITM attacks"
+  ],
+  "quote": "The above examples use the --insecure flag. This leaves it subject to MITM attacks. When kubectl accesses the cluster it uses a stored root certificate and client certificates to access the server.",
+  "src": "source:kubernetes/docs__tasks__access-application-cluster__access-cluster.txt",
+  "p": 1,
+  "covers": [
+   "2.10"
+  ]
+ },
+ {
+  "id": "kcsa-client-kubectl-proxy",
+  "deck": "components",
+  "q": "You want to reach the REST API with a browser. Why is kubectl in proxy mode recommended?",
+  "a": "It uses the stored API server location and verifies the identity of the API server, so no man-in-the-middle attack is possible using this method.",
+  "key": [
+   "verifies API server identity",
+   "no MITM"
+  ],
+  "quote": "If you want to directly access the REST API with an http client like curl or wget, or a browser, there are multiple ways you can locate and authenticate against the API server: […] Run kubectl in proxy mode (recommended). This method is recommended, since it uses the stored API server location and verifies the identity of the API server using a self-signed certificate. No man-in-the-middle (MITM) attack is possible using this method.",
+  "src": "source:kubernetes/docs__tasks__administer-cluster__access-cluster-api.txt",
+  "p": 2,
+  "covers": [
+   "2.10"
+  ]
+ },
+ {
+  "id": "kcsa-client-kubectl-proxy-hop",
+  "deck": "components",
+  "q": "On which part of the path does traffic through kubectl proxy use HTTP, and on which HTTPS?",
+  "a": "HTTP from the client to the proxy, HTTPS from the proxy to the apiserver.",
+  "key": [
+   "client to proxy: HTTP",
+   "proxy to apiserver: HTTPS"
+  ],
+  "quote": "The kubectl proxy: - runs on a user's desktop or in a pod - proxies from a localhost address to the Kubernetes apiserver - client to proxy uses HTTP - proxy to apiserver uses HTTPS",
+  "src": "source:kubernetes/docs__concepts__cluster-administration__proxies.txt",
+  "p": 3,
+  "covers": [
+   "2.10"
+  ]
+ },
+ {
+  "id": "kcsa-client-key-no-password",
+  "deck": "components",
+  "q": "Why must the file with the private key for client certificate authentication be protected well?",
+  "a": "These keys cannot be password-protected, and anyone who can read the file can use the key.",
+  "key": [
+   "no password protection",
+   "readable means usable"
+  ],
+  "quote": "Private keys used for client certificate authentication cannot be password-protected. Anyone who can read the file containing the key will be able to make use of it.",
+  "src": "source:kubernetes/docs__concepts__security__hardening-guide__authentication-mechanisms.txt",
+  "p": 2,
+  "covers": [
+   "2.10"
+  ]
+ },
+ {
+  "id": "kcsa-client-group-in-cert",
+  "deck": "components",
+  "q": "A user authenticates with a client certificate and changes teams. Why can the group membership not simply be updated?",
+  "a": "It is embedded in the O value of the client certificate and cannot be changed for the lifetime of the certificate.",
+  "key": [
+   "O value",
+   "fixed for the certificate lifetime"
+  ],
+  "quote": "Group data is embedded in the O value of the client certificate, which means the user's group memberships cannot be changed for the lifetime of the certificate.",
+  "src": "source:kubernetes/docs__concepts__security__hardening-guide__authentication-mechanisms.txt",
+  "p": 3,
+  "covers": [
+   "2.10"
+  ]
+ },
+ {
+  "id": "kcsa-storage-hostpath-pv-risk",
+  "deck": "components",
+  "q": "Why is it a security risk to let users create arbitrary PersistentVolumes?",
+  "a": "This includes creating hostPath volumes, which give a Pod access to the underlying host filesystem on the node.",
+  "key": [
+   "hostPath volumes",
+   "access to host filesystem"
+  ],
+  "quote": "If someone - or some application - is allowed to create arbitrary PersistentVolumes, that access includes the creation of hostPath volumes, which then means that a Pod would get access to the underlying host filesystem(s) on the associated node. Granting that ability is a security risk.",
+  "src": "source:kubernetes/docs__concepts__security__rbac-good-practices.txt",
+  "p": 1,
+  "covers": [
+   "2.11"
+  ]
+ },
+ {
+  "id": "kcsa-storage-pv-pvc-roles",
+  "deck": "components",
+  "q": "Who should create PersistentVolumes, and how should constrained users get their storage?",
+  "a": "Trusted administrators should create PersistentVolumes. Constrained users should use PersistentVolumeClaims to access that storage.",
+  "key": [
+   "admins: PersistentVolumes",
+   "users: PersistentVolumeClaims"
+  ],
+  "quote": "Where access to persistent storage is required trusted administrators should create PersistentVolumes, and constrained users should use PersistentVolumeClaims to access that storage.",
+  "src": "source:kubernetes/docs__concepts__security__rbac-good-practices.txt",
+  "p": 1,
+  "covers": [
+   "2.11"
+  ]
+ },
+ {
+  "id": "kcsa-storage-readonly-mount-scope",
+  "deck": "components",
+  "q": "One container mounts a volume with readOnly set to true. Is the volume now protected from writes by every container of the Pod?",
+  "a": "No. Only that container cannot write to it. Other containers in the Pod may mount the same volume as read-write.",
+  "key": [
+   "only this container",
+   "others may write"
+  ],
+  "quote": "A mount can be made read-only by setting the .spec.containers[*].volumeMounts[*].readOnly field to true. This does not make the volume itself read-only, but that specific container will not be able to write to it. Other containers in the Pod may mount the same volume as read-write.",
+  "src": "source:kubernetes/docs__concepts__storage__volumes.txt",
+  "p": 1,
+  "covers": [
+   "2.11"
+  ]
+ },
+ {
+  "id": "kcsa-storage-readonly-recursive",
+  "deck": "components",
+  "q": "A hostPath volume is mounted read-only on Linux. Why may a container still be able to write below the mount path?",
+  "a": "Read-only mounts are not recursively read-only by default. Another filesystem mounted read-write on a subdirectory stays writeable.",
+  "key": [
+   "not recursive by default",
+   "submount stays writeable"
+  ],
+  "quote": "On Linux, read-only mounts are not recursively read-only by default. For example, consider a Pod that mounts the hosts /mnt as a hostPath volume. If there is another filesystem mounted read-write on /mnt/<SUBMOUNT> (such as tmpfs, NFS, or USB storage), the volume mounted into the container(s) will also have a writeable /mnt/<SUBMOUNT>, even if the mount itself was specified as read-only.",
+  "src": "source:kubernetes/docs__concepts__storage__volumes.txt",
+  "p": 2,
+  "covers": [
+   "2.11"
+  ]
+ },
+ {
+  "id": "kcsa-storage-emptydir-no-limit",
+  "deck": "components",
+  "q": "A memory-backed emptyDir volume has no sizeLimit, and its Pod has no memory limit. What can happen on the node?",
+  "a": "The Pod has no upper bound on memory consumption and can consume all available memory on the node.",
+  "key": [
+   "no upper bound",
+   "all available memory on the node"
+  ],
+  "quote": "Considerations for memory backed emptyDir volumes […] If you do not specify a sizeLimit for an emptyDir volume, that volume may consume up to that pod's memory limit (Pod.spec.resources.limits.memory or Pod.spec.containers[].resources.limits.memory). If you do not set a memory limit, the pod has no upper bound on memory consumption, and can consume all available memory on the node.",
+  "src": "source:kubernetes/docs__concepts__configuration__manage-resources-containers.txt",
+  "p": 3,
+  "covers": [
+   "2.11"
+  ]
+ },
+ {
+  "id": "kcsa-storage-bind-noexec",
+  "deck": "components",
+  "q": "Binaries on a mounted volume should not be executable. Which bind mount option do you set, and what must be enabled on the API server and the kubelet?",
+  "a": "noexec, in the bindMountOptions field of the volume mount. The VolumeBindMountOptions feature gate must be enabled on both.",
+  "key": [
+   "noexec",
+   "VolumeBindMountOptions feature gate"
+  ],
+  "quote": "You need to have the VolumeBindMountOptions feature gate enabled on the API server and the kubelet. […] The .spec.containers[*].volumeMounts[*].bindMountOptions field accepts a list of bind mount flags. […] For example, to mount an emptyDir volume at /tmp with noexec and nosuid so that binaries cannot be executed and set-user-ID bits are ignored:",
+  "src": "source:kubernetes/docs__tasks__configure-pod-container__configure-bind-mount-options.txt",
+  "p": 3,
+  "covers": [
+   "2.11"
+  ]
+ },
+ {
+  "id": "kcsa-storage-retain-data-left",
+  "deck": "components",
+  "q": "A PersistentVolumeClaim is deleted and the PersistentVolume has the Retain policy. Why can no other claim use the volume yet?",
+  "a": "The previous claimant's data remains on the volume.",
+  "key": [
+   "old data remains"
+  ],
+  "quote": "When the PersistentVolumeClaim is deleted, the PersistentVolume still exists and the volume is considered \"released\". But it is not yet available for another claim because the previous claimant's data remains on the volume.",
+  "src": "source:kubernetes/docs__concepts__storage__persistent-volumes.txt",
+  "p": 2,
+  "covers": [
+   "2.11"
+  ]
+ },
+ {
+  "id": "kcsa-storage-access-mode-no-write-protection",
+  "deck": "components",
+  "q": "A PersistentVolume is created as ReadOnlyMany. Can you rely on nobody writing to it?",
+  "a": "No. Access modes do not enforce write protection once the storage has been mounted, and ReadOnlyMany is no guarantee that the volume will be read-only.",
+  "key": [
+   "no write protection",
+   "no guarantee"
+  ],
+  "quote": "Volume access modes do not enforce write protection once the storage has been mounted. Even if the access modes are specified as ReadWriteOnce, ReadOnlyMany, or ReadWriteMany, they don't set any constraints on the volume. For example, even if a PersistentVolume is created as ReadOnlyMany, it is no guarantee that it will be read-only.",
+  "src": "source:kubernetes/docs__concepts__storage__persistent-volumes.txt",
+  "p": 1,
+  "covers": [
+   "2.11"
+  ]
+ },
+ {
+  "id": "kcsa-storage-rwop",
+  "deck": "components",
+  "q": "Only one pod in the whole cluster may read or write a claim. Why is ReadWriteOnce not enough, and which access mode is?",
+  "a": "ReadWriteOnce still can allow multiple pods on the same node to access the volume. ReadWriteOncePod restricts it to a single pod.",
+  "key": [
+   "ReadWriteOnce: same node",
+   "ReadWriteOncePod"
+  ],
+  "quote": "ReadWriteOnce access mode still can allow multiple pods to access (read from or write to) that volume when the pods are running on the same node. […] Use ReadWriteOncePod access mode if you want to ensure that only one pod across the whole cluster can read that PVC or write to it.",
+  "src": "source:kubernetes/docs__concepts__storage__persistent-volumes.txt",
+  "p": 2,
+  "covers": [
+   "2.11"
+  ]
+ },
+ {
+  "id": "kcsa-storage-volume-encryption-options",
+  "deck": "components",
+  "q": "Encryption at rest in the Kubernetes API does not cover filesystems mounted into containers. Which two options do you have for that data?",
+  "a": "Use a storage integration that provides encrypted volumes, or encrypt the data within your own application.",
+  "key": [
+   "encrypted volumes",
+   "encrypt in the application"
+  ],
+  "quote": "This task covers encryption for resource data stored using the Kubernetes API. […] If you want to encrypt data in filesystems that are mounted into containers, you instead need to either: - use a storage integration that provides encrypted volumes - encrypt the data within your own application",
+  "src": "source:kubernetes/docs__tasks__administer-cluster__encrypt-data.txt",
+  "p": 2,
+  "covers": [
+   "2.11"
+  ]
+ }
+]

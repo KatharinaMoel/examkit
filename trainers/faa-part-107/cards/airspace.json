@@ -1,0 +1,994 @@
+[
+ {
+  "id": "p107-controlled-airspace-classes",
+  "deck": "airspace",
+  "q": "Which airspace classes does the term \"controlled airspace\" cover, and what is provided in them?",
+  "a": "It covers Class A, B, C, D and E. Within their defined dimensions, air traffic control service is provided to IFR and VFR flights according to the class.",
+  "key": [
+   "Classes A, B, C, D, E",
+   "ATC service according to the class"
+  ],
+  "quote": "Controlled Airspace. A generic term that covers the different classification of airspace (Class A, Class B, Class C, Class D, and Class E airspace) and defined dimensions within which air traffic control service is provided to IFR flights and to VFR flights in accordance with the airspace classification.",
+  "src": "source:faa-aim/aim_3-2.txt",
+  "p": 1,
+  "covers": [
+   "II.A.K1"
+  ]
+ },
+ {
+  "id": "p107-four-airspace-types",
+  "deck": "airspace",
+  "q": "The AIM divides airspace into two categories. Which four types of airspace are there within them?",
+  "a": "Controlled, uncontrolled, special use and other airspace.",
+  "key": [
+   "Controlled",
+   "Uncontrolled",
+   "Special use",
+   "Other"
+  ],
+  "quote": "There are two categories of airspace or airspace areas: […] Within these two categories, there are four types:\nControlled,\nUncontrolled,\nSpecial use, and\nOther airspace.",
+  "src": "source:faa-aim/aim_3-1.txt",
+  "p": 2,
+  "covers": [
+   "II.A.K1"
+  ]
+ },
+ {
+  "id": "p107-overlapping-airspace-stricter-rule",
+  "deck": "airspace",
+  "q": "Two airspace designations overlap at the same spot. Whose operating rules apply?",
+  "a": "The rules of the more restrictive airspace designation apply.",
+  "key": [
+   "More restrictive designation wins"
+  ],
+  "quote": "When overlapping airspace designations apply to the same airspace, the operating rules associated with the more restrictive airspace designation apply.",
+  "src": "source:faa-aim/aim_3-1.txt",
+  "p": 1,
+  "covers": [
+   "II.A.K1"
+  ]
+ },
+ {
+  "id": "p107-class-b-shape",
+  "deck": "airspace",
+  "q": "What does Class B airspace generally look like, and where is it found?",
+  "a": "It generally reaches from the surface to 10,000 feet MSL around the nation's busiest airports. It has a surface area and two or more layers, and some areas resemble upside-down wedding cakes.",
+  "key": [
+   "Surface to 10,000 ft MSL",
+   "Busiest airports",
+   "Surface area plus two or more layers"
+  ],
+  "quote": "Definition. Generally, that airspace from the surface to 10,000 feet MSL surrounding the nation’s busiest airports in terms of IFR operations or passenger enplanements. The configuration of each Class B airspace area is individually tailored and consists of a surface area and two or more layers (some Class B airspace areas resemble upside‐down wedding cakes), and is designed to contain all published instrument procedures once an aircraft enters the airspace.",
+  "src": "source:faa-aim/aim_3-2.txt",
+  "p": 1,
+  "covers": [
+   "II.A.K1a"
+  ]
+ },
+ {
+  "id": "p107-class-b-clearance-weather",
+  "deck": "airspace",
+  "q": "Does good weather free the pilot of a crewed aircraft from needing an ATC clearance in Class B airspace?",
+  "a": "No. An ATC clearance is required before operating there regardless of weather conditions.",
+  "key": [
+   "Clearance required",
+   "Regardless of weather"
+  ],
+  "quote": "Regardless of weather conditions, an ATC clearance is required prior to operating within Class B airspace.",
+  "src": "source:faa-aim/aim_3-2.txt",
+  "p": 1,
+  "covers": [
+   "II.A.K1a"
+  ]
+ },
+ {
+  "id": "p107-class-c-core-shelf",
+  "deck": "airspace",
+  "q": "Describe the usual two-part layout of Class C airspace.",
+  "a": "A core surface area with a 5 NM radius, from the surface to 4,000 feet above the airport elevation, and a shelf area with a 10 NM radius that starts no lower than 1,200 feet and also ends at 4,000 feet above the airport elevation.",
+  "key": [
+   "Core: 5 NM, surface to 4,000 ft",
+   "Shelf: 10 NM, 1,200 to 4,000 ft"
+  ],
+  "quote": "Although the configuration of each Class C airspace area is individually tailored, the airspace usually consists of a 5 NM radius core surface area that extends from the surface up to 4,000 feet above the airport elevation, and a 10 NM radius shelf area that extends no lower than 1,200 feet up to 4,000 feet above the airport elevation.",
+  "src": "source:faa-aim/aim_3-2.txt",
+  "p": 1,
+  "covers": [
+   "II.A.K1b"
+  ]
+ },
+ {
+  "id": "p107-class-c-standby-callsign",
+  "deck": "airspace",
+  "q": "A crewed aircraft calls before entering Class C airspace. Why does it matter whether the controller says \"standby\" with or without the aircraft's callsign?",
+  "a": "With the callsign, radio communications are established and the pilot can enter. If the reply leaves out the aircraft identification, they are not established and the pilot may not enter.",
+  "key": [
+   "Callsign used: contact established",
+   "No callsign: may not enter"
+  ],
+  "quote": "If the controller responds to a radio call with, “(aircraft callsign) standby,” radio communications have been established and the pilot can enter the Class C airspace. […] It is important to understand that if the controller responds to the initial radio call without using the aircraft identification, radio communications have not been established and the pilot may not enter the Class C airspace.",
+  "src": "source:faa-aim/aim_3-2.txt",
+  "p": 3,
+  "covers": [
+   "II.A.K1b",
+   "II.A.K4"
+  ]
+ },
+ {
+  "id": "p107-class-d-limits",
+  "deck": "airspace",
+  "q": "How high does Class D airspace generally reach, and around which airports is it found?",
+  "a": "It generally reaches from the surface to 2,500 feet above the airport elevation, around airports with an operational control tower.",
+  "key": [
+   "Surface to 2,500 ft above airport",
+   "Airports with operational tower"
+  ],
+  "quote": "Definition. Generally, Class D airspace extends upward from the surface to 2,500 feet above the airport elevation (charted in MSL) surrounding those airports that have an operational control tower.",
+  "src": "source:faa-aim/aim_3-2.txt",
+  "p": 1,
+  "covers": [
+   "II.A.K1c"
+  ]
+ },
+ {
+  "id": "p107-class-d-part-time",
+  "deck": "airspace",
+  "q": "A Class D surface area is only part-time. What may the airspace become outside its effective times, and where are those times published?",
+  "a": "It may revert to a Class E surface area or to Class G airspace. The effective times are published in the Chart Supplement.",
+  "key": [
+   "Reverts to Class E surface area or Class G",
+   "Times in Chart Supplement"
+  ],
+  "quote": "Class D surface areas may be designated as full-time (24 hour tower operations) or part-time. Part-time Class D effective times are published in the Chart Supplement. […] Where a Class D surface area is part-time, the airspace may revert to either a Class E surface area (see paragraph 3−2−6e1) or Class G airspace.",
+  "src": "source:faa-aim/aim_3-2.txt",
+  "p": 3,
+  "covers": [
+   "II.A.K1c",
+   "II.A.K1d",
+   "II.A.K1e"
+  ]
+ },
+ {
+  "id": "p107-class-d-chart-symbol",
+  "deck": "airspace",
+  "q": "How do you recognise Class D airspace on a Sectional or Terminal chart?",
+  "a": "By blue segmented lines.",
+  "key": [
+   "Blue segmented lines"
+  ],
+  "quote": "Class D airspace areas are depicted on Sectional and Terminal charts with blue segmented lines, and on IFR En Route Lows with a boxed [D].",
+  "src": "source:faa-aim/aim_3-2.txt",
+  "p": 1,
+  "covers": [
+   "II.A.K1c"
+  ]
+ },
+ {
+  "id": "p107-class-e-purpose",
+  "deck": "airspace",
+  "q": "Is Class E airspace controlled or uncontrolled, and what is it for?",
+  "a": "It is controlled airspace, designated to serve a variety of terminal or en route purposes.",
+  "key": [
+   "Controlled",
+   "Terminal or en route purposes"
+  ],
+  "quote": "Definition. Class E airspace is controlled airspace that is designated to serve a variety of terminal or en route purposes as described in this paragraph.",
+  "src": "source:faa-aim/aim_3-2.txt",
+  "p": 2,
+  "covers": [
+   "II.A.K1d"
+  ]
+ },
+ {
+  "id": "p107-class-e-700-1200-vignette",
+  "deck": "airspace",
+  "q": "What do a magenta and a blue vignette on a sectional chart tell you about the floor of a Class E transition area?",
+  "a": "A magenta vignette means it starts at 700 feet AGL, a blue one means 1,200 feet AGL.",
+  "key": [
+   "Magenta: 700 ft AGL",
+   "Blue: 1,200 ft AGL"
+  ],
+  "quote": "Class E transition areas extend upward from either 700 feet AGL (shown as magenta vignette on sectional charts) or 1,200 feet AGL (blue vignette) and are designated for airports with an approved instrument procedure.",
+  "src": "source:faa-aim/aim_3-2.txt",
+  "p": 1,
+  "covers": [
+   "II.A.K1d"
+  ]
+ },
+ {
+  "id": "p107-class-e-surface-area",
+  "deck": "airspace",
+  "q": "Can Class E airspace start at the ground? Explain.",
+  "a": "Yes. A Class E surface area, designated for an airport where a control tower is not in operation, extends upward from the surface to a designated altitude or to the adjacent or overlying controlled airspace.",
+  "key": [
+   "Yes, surface areas",
+   "Airport without operating tower"
+  ],
+  "quote": "Surface area designated for an airport where a control tower is not in operation. Class E surface areas extend upward from the surface to a designated altitude, or to the adjacent or overlying controlled airspace.",
+  "src": "source:faa-aim/aim_3-2.txt",
+  "p": 2,
+  "covers": [
+   "II.A.K1d"
+  ]
+ },
+ {
+  "id": "p107-class-g-definition",
+  "deck": "airspace",
+  "q": "Which airspace is Class G?",
+  "a": "The uncontrolled airspace: the portion that has not been designated as Class A, B, C, D or E.",
+  "key": [
+   "Uncontrolled",
+   "Not designated A to E"
+  ],
+  "quote": "Class G airspace (uncontrolled) is that portion of airspace that has not been designated as Class A, Class B, Class C, Class D, or Class E airspace.",
+  "src": "source:faa-aim/aim_3-3.txt",
+  "p": 1,
+  "covers": [
+   "II.A.K1e"
+  ]
+ },
+ {
+  "id": "p107-sua-definition",
+  "deck": "airspace",
+  "q": "What makes an area \"special use airspace\"?",
+  "a": "Activities there must be confined because of their nature, or limitations are imposed on aircraft operations that are not part of those activities, or both.",
+  "key": [
+   "Activities confined",
+   "Limits on other aircraft"
+  ],
+  "quote": "Special use airspace (SUA) consists of that airspace wherein activities must be confined because of their nature, or wherein limitations are imposed upon aircraft operations that are not a part of those activities, or both.",
+  "src": "source:faa-aim/aim_3-4.txt",
+  "p": 2,
+  "covers": [
+   "II.A.K2"
+  ]
+ },
+ {
+  "id": "p107-prohibited-area",
+  "deck": "airspace",
+  "q": "What is a prohibited area, and why are such areas set up?",
+  "a": "Airspace of defined dimensions within which the flight of aircraft is prohibited. They are established for security or other reasons associated with the national welfare.",
+  "key": [
+   "Flight prohibited",
+   "Security or national welfare"
+  ],
+  "quote": "Prohibited areas contain airspace of defined dimensions identified by an area on the surface of the earth within which the flight of aircraft is prohibited. Such areas are established for security or other reasons associated with the national welfare.",
+  "src": "source:faa-aim/aim_3-4.txt",
+  "p": 1,
+  "covers": [
+   "II.A.K2"
+  ]
+ },
+ {
+  "id": "p107-restricted-area-hazards",
+  "deck": "airspace",
+  "q": "What does a restricted area on the chart warn you about?",
+  "a": "Unusual, often invisible, hazards to aircraft, such as artillery firing, aerial gunnery or guided missiles.",
+  "key": [
+   "Unusual, often invisible hazards",
+   "Artillery, gunnery, missiles"
+  ],
+  "quote": "Restricted areas denote the existence of unusual, often invisible, hazards to aircraft such as artillery firing, aerial gunnery, or guided missiles.",
+  "src": "source:faa-aim/aim_3-4.txt",
+  "p": 1,
+  "covers": [
+   "II.A.K2"
+  ]
+ },
+ {
+  "id": "p107-warning-area",
+  "deck": "airspace",
+  "q": "Where do warning areas begin, and what is their purpose?",
+  "a": "They extend from three nautical miles outward from the U.S. coast. Their purpose is to warn nonparticipating pilots of the potential danger.",
+  "key": [
+   "3 NM outward from the coast",
+   "Warn nonparticipating pilots"
+  ],
+  "quote": "A warning area is airspace of defined dimensions, extending from three nautical miles outward from the coast of the U.S., that contains activity that may be hazardous to nonparticipating aircraft. The purpose of such warning areas is to warn nonparticipating pilots of the potential danger.",
+  "src": "source:faa-aim/aim_3-4.txt",
+  "p": 2,
+  "covers": [
+   "II.A.K2"
+  ]
+ },
+ {
+  "id": "p107-moa-purpose",
+  "deck": "airspace",
+  "q": "What is a military operations area (MOA) for?",
+  "a": "To separate certain military training activities from IFR traffic.",
+  "key": [
+   "Military training",
+   "Separated from IFR traffic"
+  ],
+  "quote": "MOAs consist of airspace of defined vertical and lateral limits established for the purpose of separating certain military training activities from IFR traffic.",
+  "src": "source:faa-aim/aim_3-4.txt",
+  "p": 2,
+  "covers": [
+   "II.A.K2"
+  ]
+ },
+ {
+  "id": "p107-moa-check-hours",
+  "deck": "airspace",
+  "q": "How can a pilot find out whether a MOA is in use right now, and why is the chart not enough?",
+  "a": "By contacting any FSS within 100 miles of the area for real-time information on the hours of operation. The activity status of a MOA may change frequently.",
+  "key": [
+   "FSS within 100 miles",
+   "Status changes frequently"
+  ],
+  "quote": "The activity status (active/inactive) of MOAs may change frequently. Therefore, pilots should contact any FSS within 100 miles of the area to obtain accurate real‐time information concerning the MOA hours of operation.",
+  "src": "source:faa-aim/aim_3-4.txt",
+  "p": 2,
+  "covers": [
+   "II.A.K2"
+  ]
+ },
+ {
+  "id": "p107-alert-area",
+  "deck": "airspace",
+  "q": "What should you expect inside an alert area?",
+  "a": "A possibly high volume of pilot training or an unusual type of aerial activity.",
+  "key": [
+   "High volume of pilot training",
+   "Unusual aerial activity"
+  ],
+  "quote": "Alert areas are depicted on aeronautical charts to inform nonparticipating pilots of areas that may contain a high volume of pilot training or an unusual type of aerial activity.",
+  "src": "source:faa-aim/aim_3-4.txt",
+  "p": 2,
+  "covers": [
+   "II.A.K2"
+  ]
+ },
+ {
+  "id": "p107-controlled-firing-area",
+  "deck": "airspace",
+  "q": "Why is there no need to chart controlled firing areas (CFA)?",
+  "a": "They do not cause a nonparticipating aircraft to change its flight path: activities are suspended immediately when spotter aircraft, radar or ground lookouts indicate an aircraft might be approaching.",
+  "key": [
+   "Activities stop immediately",
+   "No change of flight path needed"
+  ],
+  "quote": "The distinguishing feature of the CFA, as compared to other special use airspace, is that its activities are suspended immediately when spotter aircraft, radar, or ground lookout positions indicate an aircraft might be approaching the area. There is no need to chart CFAs since they do not cause a nonparticipating aircraft to change its flight path.",
+  "src": "source:faa-aim/aim_3-4.txt",
+  "p": 3,
+  "covers": [
+   "II.A.K2"
+  ]
+ },
+ {
+  "id": "p107-national-security-area",
+  "deck": "airspace",
+  "q": "May you fly through a national security area (NSA)?",
+  "a": "Pilots are requested to avoid it voluntarily. When more security is necessary, flight there may be temporarily prohibited by regulation.",
+  "key": [
+   "Voluntary avoidance requested",
+   "Can be temporarily prohibited"
+  ],
+  "quote": "NSAs consist of airspace of defined vertical and lateral dimensions established at locations where there is a requirement for increased security and safety of ground facilities. Pilots are requested to voluntarily avoid flying through the depicted NSA. When it is necessary to provide a greater level of security and safety, flight in NSAs may be temporarily prohibited by regulation under the provisions of 14 CFR section 99.7.",
+  "src": "source:faa-aim/aim_3-4.txt",
+  "p": 2,
+  "covers": [
+   "II.A.K3"
+  ]
+ },
+ {
+  "id": "p107-mtr-purpose",
+  "deck": "airspace",
+  "q": "What kind of flying takes place on military training routes (MTRs)?",
+  "a": "Low-altitude, high-speed military training.",
+  "key": [
+   "Military",
+   "Low altitude, high speed"
+  ],
+  "quote": "MTRs are mutually developed for use by the military for the purpose of conducting low‐altitude, high‐speed training.",
+  "src": "source:faa-aim/aim_3-5.txt",
+  "p": 2,
+  "covers": [
+   "II.A.K3"
+  ]
+ },
+ {
+  "id": "p107-mtr-number-digits",
+  "deck": "airspace",
+  "q": "What does a four-number military training route such as VR1207 tell you compared with a three-number one such as VR207?",
+  "a": "Four numbers: no segment of the route is above 1,500 feet AGL. Three numbers: one or more segments are above 1,500 feet AGL.",
+  "key": [
+   "Four: none above 1,500 ft AGL",
+   "Three: segments above 1,500 ft AGL"
+  ],
+  "quote": "MTRs with no segment above 1,500 feet AGL must be identified by four number characters; e.g., IR1206, VR1207. […] MTRs that include one or more segments above 1,500 feet AGL must be identified by three number characters; e.g., IR206, VR207.",
+  "src": "source:faa-aim/aim_3-5.txt",
+  "p": 2,
+  "covers": [
+   "II.A.K3"
+  ]
+ },
+ {
+  "id": "p107-tfr-reasons",
+  "deck": "airspace",
+  "q": "Name three purposes for which a temporary flight restrictions area can be established.",
+  "a": "For example: to give disaster relief aircraft a safe environment, to prevent unsafe congestion of sightseeing aircraft above an incident or event, and to protect the President, Vice President or other public figures.",
+  "key": [
+   "Disaster relief aircraft",
+   "Sightseeing congestion",
+   "President and public figures"
+  ],
+  "quote": "The purpose for establishing a temporary flight restrictions area is to: […] Provide a safe environment for the operation of disaster relief aircraft (14 CFR section 91.137(a)(2)); or\nPrevent an unsafe congestion of sightseeing aircraft above an incident or event which may generate a high degree of public interest (14 CFR section 91.137(a)(3)). […] Protect the President, Vice President, or other public figures (14 CFR section 91.141).",
+  "src": "source:faa-aim/aim_3-5.txt",
+  "p": 1,
+  "covers": [
+   "II.A.K3"
+  ]
+ },
+ {
+  "id": "p107-parachute-areas-lookup",
+  "deck": "airspace",
+  "q": "Where can you look up parachute jump areas in the U.S.?",
+  "a": "In the Chart Supplement, which contains tabulations of them.",
+  "key": [
+   "Chart Supplement"
+  ],
+  "quote": "Procedures relating to parachute jump areas are contained in 14 CFR part 105. Tabulations of parachute jump areas in the U.S. are contained in the Chart Supplement.",
+  "src": "source:faa-aim/aim_3-5.txt",
+  "p": 2,
+  "covers": [
+   "II.A.K3",
+   "V.B.K6b"
+  ]
+ },
+ {
+  "id": "p107-trsa-participation",
+  "deck": "airspace",
+  "q": "Must VFR pilots take part in the radar service of a Terminal Radar Service Area (TRSA)?",
+  "a": "No. They are encouraged to contact the radar approach control and use the service, but participation is voluntary.",
+  "key": [
+   "Encouraged",
+   "Voluntary"
+  ],
+  "quote": "Participation. Pilots operating under VFR are encouraged to contact the radar approach control and avail themselves of the TRSA Services. However, participation is voluntary on the part of the pilot.",
+  "src": "source:faa-aim/aim_3-5.txt",
+  "p": 3,
+  "covers": [
+   "II.A.K3"
+  ]
+ },
+ {
+  "id": "p107-vfr-flyway",
+  "deck": "airspace",
+  "q": "What is a VFR flyway for, and does flying it need an ATC clearance?",
+  "a": "It is a general flight path that helps pilots plan flights into, out of, through or near complex terminal airspace to avoid Class B airspace. No ATC clearance is required.",
+  "key": [
+   "Avoid Class B airspace",
+   "No clearance required"
+  ],
+  "quote": "A VFR Flyway is defined as a general flight path not defined as a specific course, for use by pilots in planning flights into, out of, through or near complex terminal airspace to avoid Class B airspace. An ATC clearance is NOT required to fly these routes.",
+  "src": "source:faa-aim/aim_3-5.txt",
+  "p": 3,
+  "covers": [
+   "II.A.K3"
+  ]
+ },
+ {
+  "id": "p107-local-airport-advisory",
+  "deck": "airspace",
+  "q": "Where is Local Airport Advisory service available, and under what airport conditions?",
+  "a": "Only in Alaska, within 10 statute miles of an airport where a control tower is not operating but an FSS is located on the airport.",
+  "key": [
+   "Only Alaska",
+   "No operating tower, FSS on airport"
+  ],
+  "quote": "Local Airport Advisory (LAA) service is available only in Alaska and is operated within 10 statute miles of an airport where a control tower is not operating but where a FSS is located on the airport.",
+  "src": "source:faa-aim/aim_3-5.txt",
+  "p": 3,
+  "covers": [
+   "II.A.K3"
+  ]
+ },
+ {
+  "id": "p107-atc-primary-purpose",
+  "deck": "airspace",
+  "q": "What is the primary purpose of the air traffic control system?",
+  "a": "To prevent a collision between aircraft operating in the system and to organize and expedite the flow of traffic.",
+  "key": [
+   "Prevent collisions",
+   "Organize and expedite traffic"
+  ],
+  "quote": "Air Traffic Control and the National Airspace System The primary purpose of the ATC system is to prevent a collision between aircraft operating in the system and to organize and expedite the flow of traffic.",
+  "src": "source:faa-study-guide/study-guide__p020.txt",
+  "p": 1,
+  "covers": [
+   "II.A.K4"
+  ]
+ },
+ {
+  "id": "p107-authorization-not-by-equipment",
+  "deck": "airspace",
+  "q": "Your drone has geo-fencing that goes beyond part 107. Will that help an authorization request for controlled airspace, and what is the other way?",
+  "a": "No. Requests are not approved or denied on the basis of equipage exceeding part 107. To rely on mitigations through equipage, you may apply for a CoW instead.",
+  "key": [
+   "Extra equipage does not count",
+   "Apply for a CoW instead"
+  ],
+  "quote": "When receiving requests for authorization to operate in controlled airspace, ATO does not approve or deny small unmanned aircraft operations on the basis of equipage that exceeds the part 107 requirements. […] Instead of seeking an authorization, a remote pilot who wishes to operate in controlled airspace because the remote pilot can demonstrate mitigations through equipage may do so by applying for a CoW (see paragraph 5.20).",
+  "src": "source:faa-ac/ac-107-2a__p026.txt",
+  "p": 3,
+  "covers": [
+   "II.B.K2"
+  ]
+ },
+ {
+  "id": "p107-authorization-factors",
+  "deck": "airspace",
+  "q": "On what grounds can the FAA approve or deny a small UAS operation in controlled airspace?",
+  "a": "Traffic density, controller workload, communication issues, or any other type of operation that could potentially impact the safe and expeditious flow of air traffic.",
+  "key": [
+   "Traffic density",
+   "Controller workload",
+   "Communication issues"
+  ],
+  "quote": "The FAA has the authority to approve or deny aircraft operations based on traffic density, controller workload, communication issues, or any other type of operation that could potentially impact the safe and expeditious flow of air traffic in that airspace.",
+  "src": "source:faa-ac/ac-107-2a__p025.txt",
+  "p": 2,
+  "covers": [
+   "II.B.K2"
+  ]
+ },
+ {
+  "id": "p107-tfr-usual-size",
+  "deck": "airspace",
+  "q": "How large is a temporary flight restrictions area normally when it has to protect persons and property or rescue and relief aircraft?",
+  "a": "It is normally limited to within 2,000 feet above the surface and a 3-nautical-mile radius.",
+  "key": [
+   "2,000 ft above the surface",
+   "3 NM radius"
+  ],
+  "quote": "The amount of airspace needed to protect persons and property or provide a safe environment for rescue/relief aircraft operations is normally limited to within 2,000 feet above the surface and within a 3-nautical-mile radius. Incidents occurring within Class B, Class C, or Class D airspace will normally be handled through existing procedures and should not require the issuance of a temporary flight restrictions NOTAM.",
+  "src": "source:faa-aim/aim_3-5.txt",
+  "p": 3,
+  "covers": [
+   "II.A.K3"
+  ]
+ },
+ {
+  "id": "p107-causal-good-weather",
+  "deck": "airspace",
+  "q": "Why is good weather no reason to relax your lookout for other aircraft?",
+  "a": "Air collisions almost invariably have occurred under ideal weather conditions. Unlimited visibility appears to encourage a sense of security that is not justified.",
+  "key": [
+   "Collisions happen in ideal weather",
+   "False sense of security"
+  ],
+  "quote": "Be alert at all times, especially when the weather is good. Most pilots pay attention to business when they are operating in full IFR weather conditions, but strangely, air collisions almost invariably have occurred under ideal weather conditions. Unlimited visibility appears to encourage a sense of security which is not at all justified.",
+  "src": "source:faa-aim/aim_7-6.txt",
+  "p": 1,
+  "covers": [
+   "II.B.K4a"
+  ]
+ },
+ {
+  "id": "p107-balloon-stay-clear",
+  "deck": "airspace",
+  "q": "Why should you never fly beneath an unmanned free balloon?",
+  "a": "Most have a suspension device with a payload, a trailing wire antenna, or both, hanging below. These parts may be invisible to the pilot until the aircraft is close.",
+  "key": [
+   "Hanging payload or wire antenna",
+   "May be invisible until close"
+  ],
+  "quote": "The majority of unmanned free balloons currently being operated have, extending below them, either a suspension device to which the payload or instrument package is attached, or a trailing wire antenna, or both. In many instances these balloon subsystems may be invisible to the pilot until the aircraft is close to the balloon, thereby creating a potentially dangerous situation. Therefore, good judgment on the part of the pilot dictates that aircraft should remain well clear of all unmanned free balloons and flight below them should be avoided at all times.",
+  "src": "source:faa-aim/aim_7-6.txt",
+  "p": 1,
+  "covers": [
+   "II.B.K4b"
+  ]
+ },
+ {
+  "id": "p107-airborne-inspection-risk",
+  "deck": "airspace",
+  "q": "Why can helping another aircraft in the air by inspecting it up close be hazardous?",
+  "a": "It may involve flying very close with little time to plan and the stress of a perceived emergency. Most pilots receive little, if any, formal training in it.",
+  "key": [
+   "Close proximity",
+   "Little time to plan, stress",
+   "Little formal training"
+  ],
+  "quote": "Providing airborne assistance to another aircraft may involve flying in very close proximity to that aircraft. Most pilots receive little, if any, formal training or instruction in this type of flying activity. Close proximity flying without sufficient time to plan (i.e., in an emergency situation), coupled with the stress involved in a perceived emergency can be hazardous.",
+  "src": "source:faa-aim/aim_7-6.txt",
+  "p": 2,
+  "covers": [
+   "II.B.K4c"
+  ]
+ },
+ {
+  "id": "p107-pstatic-cause",
+  "deck": "airspace",
+  "q": "How does precipitation static build up on an aircraft?",
+  "a": "The aircraft strikes uncharged particles such as rain, snow, fog, hail or dust. Negative particles adhere to its skin, so a substantial negative charge develops in a very short time.",
+  "key": [
+   "Contact with uncharged particles",
+   "Negative charge on the skin"
+  ],
+  "quote": "Precipitation static is caused by aircraft in flight coming in contact with uncharged particles. These particles can be rain, snow, fog, sleet, hail, volcanic ash, dust; any solid or liquid particles. When the aircraft strikes these neutral particles the positive element of the particle is reflected away from the aircraft and the negative particle adheres to the skin of the aircraft. […] In a very short period of time a substantial negative charge will develop on the skin of the aircraft.",
+  "src": "source:faa-aim/aim_7-6.txt",
+  "p": 2,
+  "covers": [
+   "II.B.K4d"
+  ]
+ },
+ {
+  "id": "p107-pstatic-effects",
+  "deck": "airspace",
+  "q": "Which problems can precipitation static cause with radio and compass?",
+  "a": "Complete loss of VHF communications and erroneous magnetic compass readings.",
+  "key": [
+   "VHF loss",
+   "Wrong compass readings"
+  ],
+  "quote": "A review of pilot reports often shows different symptoms with each problem that is encountered. The following list of problems is a summary of many pilot reports from many different aircraft. Each problem was caused by P-static:\nComplete loss of VHF communications.\nErroneous magnetic compass readings (30 percent in error).",
+  "src": "source:faa-aim/aim_7-6.txt",
+  "p": 2,
+  "covers": [
+   "II.B.K4d"
+  ]
+ },
+ {
+  "id": "p107-laser-eye-effects",
+  "deck": "airspace",
+  "q": "What can laser illumination do to a pilot's eyes?",
+  "a": "It can create temporary vision impairment miles from the actual location, and it can produce permanent eye damage.",
+  "key": [
+   "Temporary impairment, even miles away",
+   "Permanent eye damage"
+  ],
+  "quote": "Pilots should be aware that illumination from these laser operations are able to create temporary vision impairment miles from the actual location. In addition, these operations can produce permanent eye damage.",
+  "src": "source:faa-aim/aim_7-6.txt",
+  "p": 1,
+  "covers": [
+   "II.B.K4e"
+  ]
+ },
+ {
+  "id": "p107-laser-report",
+  "deck": "airspace",
+  "q": "Someone on the ground points a laser at an aircraft. To whom should the pilot report it, and when?",
+  "a": "To the controlling Air Traffic Control facilities, Federal Contract Towers or Flight Service Stations, as soon as possible after the event.",
+  "key": [
+   "ATC, contract tower or FSS",
+   "As soon as possible"
+  ],
+  "quote": "Pilots should report laser illumination activity to the controlling Air Traffic Control facilities, Federal Contract Towers or Flight Service Stations as soon as possible after the event.",
+  "src": "source:faa-aim/aim_7-6.txt",
+  "p": 1,
+  "covers": [
+   "II.B.K4e"
+  ]
+ },
+ {
+  "id": "p107-laser-warning-broadcast",
+  "deck": "airspace",
+  "q": "What does an air traffic facility broadcast after a laser event has been reported?",
+  "a": "A general caution warning on all appropriate frequencies every five minutes for 20 minutes, and on the ATIS for one hour following the report.",
+  "key": [
+   "Every 5 minutes for 20 minutes",
+   "ATIS for one hour"
+  ],
+  "quote": "When a laser event is reported to an air traffic facility, a general caution warning will be broadcasted on all appropriate frequencies every five minutes for 20 minutes and broadcasted on the ATIS for one hour following the report.",
+  "src": "source:faa-aim/aim_7-6.txt",
+  "p": 3,
+  "covers": [
+   "II.B.K4e"
+  ]
+ },
+ {
+  "id": "p107-plume-hazards",
+  "deck": "airspace",
+  "q": "Why should you keep away from the air above smokestacks and cooling towers even if you see no smoke?",
+  "a": "Exhaust plumes can be invisible, and hot ones can cause significant air disturbances such as turbulence and vertical shear.",
+  "key": [
+   "Plumes may be invisible",
+   "Turbulence and vertical shear"
+  ],
+  "quote": "Exhaust plumes are defined as visible or invisible emissions from power plants, industrial production facilities, or other industrial systems that release large amounts of vertically directed unstable gases (effluent). High temperature exhaust plumes can cause significant air disturbances such as turbulence and vertical shear.",
+  "src": "source:faa-aim/aim_7-6.txt",
+  "p": 1,
+  "covers": [
+   "II.B.K4f"
+  ]
+ },
+ {
+  "id": "p107-plume-upwind",
+  "deck": "airspace",
+  "q": "On which side should a pilot pass a smokestack or cooling tower?",
+  "a": "On the upwind side, when able, to steer clear of the exhaust plume.",
+  "key": [
+   "Upwind side"
+  ],
+  "quote": "When able, a pilot should steer clear of exhaust plumes by flying on the upwind side of smokestacks or cooling towers.",
+  "src": "source:faa-aim/aim_7-6.txt",
+  "p": 2,
+  "covers": [
+   "II.B.K4f"
+  ]
+ },
+ {
+  "id": "p107-guy-wires",
+  "deck": "airspace",
+  "q": "Why should you keep at least 2,000 feet of horizontal distance from an antenna tower held by guy wires?",
+  "a": "The wires can extend about 1,500 feet horizontally from the structure. They are very hard to see in good weather and can be invisible at dusk or in reduced visibility.",
+  "key": [
+   "Wires reach about 1,500 ft",
+   "Very hard to see"
+  ],
+  "quote": "Most skeletal structures are supported by guy wires which are very difficult to see in good weather and can be invisible at dusk or during periods of reduced visibility. These wires can extend about 1,500 feet horizontally from a structure; therefore, all skeletal structures should be avoided horizontally by at least 2,000 feet.",
+  "src": "source:faa-aim/aim_7-6.txt",
+  "p": 1,
+  "covers": [
+   "II.B.K4g",
+   "II.B.K7"
+  ]
+ },
+ {
+  "id": "p107-overhead-wires-places",
+  "deck": "airspace",
+  "q": "Where should you expect overhead transmission and utility lines in a flying area?",
+  "a": "They often span approaches to runways and natural flyways such as lakes, rivers, gorges and canyons, and cross landmarks such as highways and railroad tracks.",
+  "key": [
+   "Runway approaches",
+   "Lakes, rivers, canyons",
+   "Highways, railroads"
+  ],
+  "quote": "Overhead transmission and utility lines often span approaches to runways, natural flyways such as lakes, rivers, gorges, and canyons, and cross other landmarks pilots frequently follow such as highways, railroad tracks, etc.",
+  "src": "source:faa-aim/aim_7-6.txt",
+  "p": 1,
+  "covers": [
+   "II.B.K4g"
+  ]
+ },
+ {
+  "id": "p107-unlit-obstacles-below-200",
+  "deck": "airspace",
+  "q": "Can you rely on lights and charts to show every obstacle at drone heights? What applies at and below 200 feet AGL?",
+  "a": "No. Numerous power lines, antenna towers and the like are not marked and lighted and/or charted as obstructions there, so they may not be seen in time to avoid a collision.",
+  "key": [
+   "Many obstacles unlit or uncharted",
+   "May be seen too late"
+  ],
+  "quote": "At and below 200 feet AGL there are numerous power lines, antenna towers, etc., that are not marked and lighted and/or charted as obstructions and, therefore, may not be seen in time to avoid a collision.",
+  "src": "source:faa-aim/aim_7-6.txt",
+  "p": 1,
+  "covers": [
+   "II.B.K8",
+   "II.B.K4g"
+  ]
+ },
+ {
+  "id": "p107-met-towers-unseen",
+  "deck": "airspace",
+  "q": "Why are meteorological towers a hidden danger in rural areas?",
+  "a": "Some are less than 200 feet AGL, can be erected in hours, have guyed wires, and their galvanized material often makes them difficult to see. Not all are marked according to the guidelines.",
+  "key": [
+   "Under 200 ft, up in hours",
+   "Guyed, galvanized, hard to see",
+   "Not all marked"
+  ],
+  "quote": "Some of these towers are less than 200 feet AGL. These structures are portable, erected in a matter of hours, installed with guyed wires, and constructed from a galvanized material often making them difficult to see in certain atmospheric conditions. Markings for these towers include alternating bands of aviation orange and white paint, and high-visibility sleeves installed on the outer guy wires. However, not all Meteorological towers follow these guidelines, and pilots should be vigilant when flying at low altitude in remote or rural areas.",
+  "src": "source:faa-aim/aim_7-6.txt",
+  "p": 2,
+  "covers": [
+   "II.B.K8"
+  ]
+ },
+ {
+  "id": "p107-wind-turbine-lights",
+  "deck": "airspace",
+  "q": "Flying near a wind farm at night, can you conclude that there is a turbine only where you see a light?",
+  "a": "No. Not all turbines within a farm need to be lighted. Sometimes only the perimeter and an arrangement of interior turbines are lit.",
+  "key": [
+   "Not all turbines lit",
+   "Sometimes only perimeter and some interior"
+  ],
+  "quote": "They are typically lit with medium-intensity, flashing red lights, placed as high as possible on the turbine nacelle (not the blade tips), that should be synchronized to flash together; however, not all wind turbine units within a farm need to be lighted, depending on their location and height. Sometimes, only the perimeter of the wind turbine farm and an arrangement of interior wind turbines are lit.",
+  "src": "source:faa-aim/aim_7-6.txt",
+  "p": 3,
+  "covers": [
+   "II.B.K7",
+   "II.B.K8"
+  ]
+ },
+ {
+  "id": "p107-obstruction-lights-red",
+  "deck": "airspace",
+  "q": "How are obstructions with aviation red lighting marked at night and by day?",
+  "a": "At night with flashing aviation red beacons and steady burning aviation red lights, by day with aviation orange and white paint.",
+  "key": [
+   "Night: flashing and steady red",
+   "Day: orange and white paint"
+  ],
+  "quote": "Aviation Red Obstruction Lights. Flashing aviation red beacons (20 to 40 flashes per minute) and steady burning aviation red lights during nighttime operation. Aviation orange and white paint is used for daytime marking.",
+  "src": "source:faa-aim/aim_2-2.txt",
+  "p": 3,
+  "covers": [
+   "II.B.K7"
+  ]
+ },
+ {
+  "id": "p107-notam-purpose",
+  "deck": "airspace",
+  "q": "What kind of information does a NOTAM give a pilot?",
+  "a": "Time-critical aeronautical information that is temporary, or that is still to be published on charts or in another operational publication.",
+  "key": [
+   "Time critical",
+   "Temporary or not yet published"
+  ],
+  "quote": "The NOTAM system provides pilots with time critical aeronautical information that is temporary, or information to be published on aeronautical charts at a later date, or information from another operational publication.",
+  "src": "source:faa-aim/aim_5-1.txt",
+  "p": 1,
+  "covers": [
+   "II.B.K5"
+  ]
+ },
+ {
+  "id": "p107-flight-service-remote-pilot",
+  "deck": "airspace",
+  "q": "As a remote pilot, should you use the website or the telephone service of Flight Service for weather before a flight?",
+  "a": "The website www.1800wxbrief.com, with a free account for the briefing service. The telephone-based service is intended for manned aircraft pilots only.",
+  "key": [
+   "1800wxbrief.com",
+   "Free account",
+   "Phone only for manned aircraft pilots"
+  ],
+  "quote": "Remote PICs are encouraged to obtain weather information prior to flight from Flight Service by using the website https://www.1800wxbrief.com. Remote PICs can create a free account in order to use the briefing service. While Flight Service does offer a telephone-based service, it is intended for manned aircraft pilots only.",
+  "src": "source:faa-ac/ac-107-2a__p091.txt",
+  "p": 2,
+  "covers": [
+   "II.B.K5",
+   "III.A.K1"
+  ]
+ },
+ {
+  "id": "p107-fdc-notam",
+  "deck": "airspace",
+  "q": "When is an FDC NOTAM issued, and how does that relate to a TFR?",
+  "a": "When it is necessary to disseminate regulatory information. Temporary Flight Restrictions are among the things FDC NOTAMs include.",
+  "key": [
+   "Regulatory information",
+   "Includes TFRs"
+  ],
+  "quote": "FDC NOTAMs are issued when it is necessary to disseminate regulatory information. FDC NOTAMs include: […] Temporary Flight Restrictions (TFR) restrict entrance to a certain airspace at a certain time, however, some TFRs provide relief if ATC permission is given to enter the area when requested. Online preflight resources for TFRs provide graphics and plain language interpretations.",
+  "src": "source:faa-aim/aim_5-1.txt",
+  "p": 3,
+  "covers": [
+   "II.B.K5"
+  ]
+ },
+ {
+  "id": "p107-manned-position-lights",
+  "deck": "airspace",
+  "q": "When must aircraft position lights be on, and when must an anti-collision light system be operated if the aircraft has one?",
+  "a": "Position lights from sunset to sunrise, on the surface and in flight. The anti-collision light system during all types of operations, day and night. In adverse meteorological conditions, the pilot in command may decide to turn it off if its light would be a hazard to safety.",
+  "key": [
+   "Position lights: sunset to sunrise",
+   "Anti-collision lights: day and night",
+   "Off only if a hazard in adverse weather"
+  ],
+  "quote": "Aircraft position lights are required to be lighted on aircraft operated on the surface and in flight from sunset to sunrise. In addition, aircraft equipped with an anti-collision light system are required to operate that light system during all types of operations (day and night). However, during any adverse meteorological conditions, the pilot-in-command may determine that the anti-collision lights should be turned off when their light output would constitute a hazard to safety (14 CFR section 91.209).",
+  "src": "source:faa-aim/aim_4-3.txt",
+  "p": 1,
+  "covers": [
+   "II.B.K9"
+  ]
+ },
+ {
+  "id": "p107-manned-anticollision-colours",
+  "deck": "airspace",
+  "q": "What can the anti-collision light of a crewed aircraft look like?",
+  "a": "One or more rotating beacons and/or strobe lights, coloured either red or white.",
+  "key": [
+   "Rotating beacon or strobe",
+   "Red or white"
+  ],
+  "quote": "An aircraft anti-collision light system can use one or more rotating beacons and/or strobe lights, be colored either red or white, and have different (higher than minimum) intensities when compared to other aircraft. Many aircraft have both a rotating beacon and a strobe light system.",
+  "src": "source:faa-aim/aim_4-3.txt",
+  "p": 2,
+  "covers": [
+   "II.B.K9"
+  ]
+ },
+ {
+  "id": "p107-beside-cloud-scenario",
+  "deck": "airspace",
+  "q": "Your drone flies level with a cloud, 1,500 feet to the side of it. Does this meet the cloud clearance of part 107?",
+  "a": "No. The distance must be no less than 2,000 feet horizontally from the cloud.",
+  "key": [
+   "No",
+   "At least 2,000 ft horizontally"
+  ],
+  "quote": "(d) The minimum distance of the small unmanned aircraft from clouds must be no less than:\n(1) 500 feet below the cloud; and\n(2) 2,000 feet horizontally from the cloud.",
+  "src": "source:cfr/cfr14-107-51.txt",
+  "p": 1,
+  "covers": [
+   "II.B.K1"
+  ]
+ },
+ {
+  "id": "p107-surface-aircraft-right-of-way",
+  "deck": "airspace",
+  "q": "An airplane is only taxiing on the airport. Does your drone have to yield to it as well?",
+  "a": "Yes. The remote pilot in command must yield the right-of-way to all other aircraft, including aircraft operating on the surface of the airport.",
+  "key": [
+   "Yes",
+   "Also on the surface"
+  ],
+  "quote": "The remote PIC must yield right-of-way to all other aircraft, including aircraft operating on the surface of the airport (§ 107.43).",
+  "src": "source:faa-ac/ac-107-2a__p026.txt",
+  "p": 1,
+  "covers": [
+   "II.B.K3",
+   "II.B.K4"
+  ]
+ },
+ {
+  "id": "p107-airport-manned-pilot-not-alter",
+  "deck": "airspace",
+  "q": "You have to work at an airport in uncontrolled airspace. How should you fly so that crewed aircraft in the traffic pattern are not disturbed?",
+  "a": "In such a way that the crewed aircraft's pilot does not need to alter the flightpath in the traffic pattern or on a published instrument approach to avoid a potential collision.",
+  "key": [
+   "Other pilot need not change path",
+   "Pattern and published approach"
+  ],
+  "quote": "When operational necessity requires the remote PIC to operate at an airport in uncontrolled airspace, the remote PIC should operate the small unmanned aircraft in such a way that the manned aircraft pilot does not need to alter his or her flightpath in the traffic pattern or on a published instrument approach in order to avoid a potential collision.",
+  "src": "source:faa-ac/ac-107-2a__p026.txt",
+  "p": 2,
+  "covers": [
+   "II.B.K3"
+  ]
+ },
+ {
+  "id": "p107-night-light-maker-statement",
+  "deck": "airspace",
+  "q": "The maker says your drone's anti-collision light is visible for 3 statute miles. May you rely on this, and what remains your job?",
+  "a": "You may rely on the statement. But you remain responsible for verifying that the light is operational, visible for 3 statute miles and has a flash rate sufficient to avoid a collision at the operating location.",
+  "key": [
+   "Reliance allowed",
+   "Pilot verifies light and flash rate"
+  ],
+  "quote": "The remote pilot may rely upon manufacturer statements indicating the anti-collision lighting is visible for 3 sm. However, the remote pilot ultimately remains responsible for verifying that anti-collision lighting is operational, visible for 3 sm, and has a flash rate sufficient to avoid a collision at the operating location.",
+  "src": "source:faa-ac/ac-107-2a__p022.txt",
+  "p": 1,
+  "covers": [
+   "II.B.K6",
+   "II.B.K10"
+  ]
+ },
+ {
+  "id": "p107-bright-strobe-risk",
+  "deck": "airspace",
+  "q": "Why can a bright strobe on your own drone be a problem for you at close range?",
+  "a": "It could make you lose the ability to observe the drone's location, speed, attitude or altitude with accuracy.",
+  "key": [
+   "Hard to judge location, speed, attitude, altitude"
+  ],
+  "quote": "For example, a bright light or a bright strobe light on the small unmanned aircraft in very close proximity to the remote pilot could cause the remote pilot to lose the ability to observe the small unmanned aircraft’s location, speed, attitude, or altitude with accuracy.",
+  "src": "source:faa-ac/ac-107-2a__p023.txt",
+  "p": 3,
+  "covers": [
+   "II.B.K10"
+  ]
+ },
+ {
+  "id": "p107-light-drains-power",
+  "deck": "airspace",
+  "q": "Why may a night flight have to be shorter than the same flight by day?",
+  "a": "The anti-collision light could reduce the power available. There must be sufficient power to keep the light on and for the aircraft to proceed to a normal landing.",
+  "key": [
+   "Light uses power",
+   "Reserve for a normal landing"
+  ],
+  "quote": "The remote PIC must also consider, during his or her preflight check, whether the anti-collision light(s) could reduce the amount of power available to the small unmanned aircraft. The remote PIC may need to reduce the planned duration of the small unmanned aircraft operation to ensure sufficient power exists to maintain the illuminated anti-collision light(s) and to ensure sufficient power exists for the small unmanned aircraft to proceed to a normal landing.",
+  "src": "source:faa-ac/ac-107-2a__p028.txt",
+  "p": 2,
+  "covers": [
+   "II.B.K6",
+   "V.F.K6"
+  ]
+ }
+]

@@ -1,0 +1,255 @@
+{
+ "exam_code": "GH-200",
+ "source": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/gh-200",
+ "fetched": "2027-01-01",
+ "note": "Topics in our own short words after the official description.",
+ "domains": [
+  {
+   "id": "1",
+   "title": "Author and manage workflows",
+   "weight": "20–25",
+   "tasks": [
+    {
+     "id": "1.1",
+     "title": "Triggers: schedule, manual, webhook and repository events"
+    },
+    {
+     "id": "1.2",
+     "title": "Scope, permissions and events for a workflow"
+    },
+    {
+     "id": "1.3",
+     "title": "Inputs for workflow_dispatch and workflow_call, passing inputs and secrets"
+    },
+    {
+     "id": "1.4",
+     "title": "Jobs, steps and conditions"
+    },
+    {
+     "id": "1.5",
+     "title": "Dependencies between jobs"
+    },
+    {
+     "id": "1.6",
+     "title": "Workflow commands and environment variables"
+    },
+    {
+     "id": "1.7",
+     "title": "Service containers: ports, health checks, options"
+    },
+    {
+     "id": "1.8",
+     "title": "Matrix jobs: include, exclude, fail-fast, max-parallel, runner images"
+    },
+    {
+     "id": "1.9",
+     "title": "YAML anchors and aliases"
+    },
+    {
+     "id": "1.10",
+     "title": "Contexts and what they hold"
+    },
+    {
+     "id": "1.11",
+     "title": "Expressions, when they are evaluated, and keeping secrets out of logs"
+    },
+    {
+     "id": "1.12",
+     "title": "Editor support for writing workflows"
+    },
+    {
+     "id": "1.13",
+     "title": "Caches, artifacts and retention"
+    },
+    {
+     "id": "1.14",
+     "title": "Passing data between steps, jobs and workflows"
+    },
+    {
+     "id": "1.15",
+     "title": "Job summaries"
+    },
+    {
+     "id": "1.16",
+     "title": "Status badges and environment protection"
+    }
+   ]
+  },
+  {
+   "id": "2",
+   "title": "Use and troubleshoot workflows",
+   "weight": "15–20",
+   "tasks": [
+    {
+     "id": "2.1",
+     "title": "Reading triggers and effects from configuration and logs"
+    },
+    {
+     "id": "2.2",
+     "title": "Finding the cause of a failed run"
+    },
+    {
+     "id": "2.3",
+     "title": "Reading anchors, aliases and merged mappings"
+    },
+    {
+     "id": "2.4",
+     "title": "Reading matrix runs and re-running single jobs"
+    },
+    {
+     "id": "2.5",
+     "title": "Finding workflows, logs and artifacts in the UI and through the API"
+    },
+    {
+     "id": "2.6",
+     "title": "Downloading and managing artifacts"
+    },
+    {
+     "id": "2.7",
+     "title": "Using organization-level and reusable workflows"
+    },
+    {
+     "id": "2.8",
+     "title": "Non-public organization workflow templates"
+    },
+    {
+     "id": "2.9",
+     "title": "Workflow templates and how to adapt them"
+    },
+    {
+     "id": "2.10",
+     "title": "Workflow templates versus reusable workflows versus composite actions"
+    },
+    {
+     "id": "2.11",
+     "title": "Disabling versus deleting a workflow"
+    }
+   ]
+  },
+  {
+   "id": "3",
+   "title": "Write and maintain actions",
+   "weight": "15–20",
+   "tasks": [
+    {
+     "id": "3.1",
+     "title": "Action types: JavaScript, Docker, composite; immutable actions"
+    },
+    {
+     "id": "3.2",
+     "title": "Troubleshooting an action"
+    },
+    {
+     "id": "3.3",
+     "title": "Required files, folders and metadata of an action"
+    },
+    {
+     "id": "3.4",
+     "title": "Workflow commands inside actions"
+    },
+    {
+     "id": "3.5",
+     "title": "Distribution: public, private, Marketplace"
+    },
+    {
+     "id": "3.6",
+     "title": "Publishing to the Marketplace"
+    },
+    {
+     "id": "3.7",
+     "title": "Versions and releases of an action"
+    }
+   ]
+  },
+  {
+   "id": "4",
+   "title": "Actions in the enterprise",
+   "weight": "20–25",
+   "tasks": [
+    {
+     "id": "4.1",
+     "title": "Reusable components and templates"
+    },
+    {
+     "id": "4.2",
+     "title": "Access to actions and workflows within the enterprise"
+    },
+    {
+     "id": "4.3",
+     "title": "Organization policies for the use of actions"
+    },
+    {
+     "id": "4.4",
+     "title": "GitHub-hosted and self-hosted runners: set-up and monitoring"
+    },
+    {
+     "id": "4.5",
+     "title": "IP allow lists and networking"
+    },
+    {
+     "id": "4.6",
+     "title": "Runner groups and runner problems"
+    },
+    {
+     "id": "4.7",
+     "title": "Preinstalled software on runners and adding more"
+    },
+    {
+     "id": "4.8",
+     "title": "Secrets and variables at organization, repository and environment level"
+    },
+    {
+     "id": "4.9",
+     "title": "Using secrets and variables in workflows and through the API"
+    }
+   ]
+  },
+  {
+   "id": "5",
+   "title": "Secure and optimize",
+   "weight": "10–15",
+   "tasks": [
+    {
+     "id": "5.1",
+     "title": "Environment protection and approvals"
+    },
+    {
+     "id": "5.2",
+     "title": "Judging actions from the Marketplace"
+    },
+    {
+     "id": "5.3",
+     "title": "Script injection and how to prevent it"
+    },
+    {
+     "id": "5.4",
+     "title": "GITHUB_TOKEN: lifetime, permissions, compared with a personal access token"
+    },
+    {
+     "id": "5.5",
+     "title": "OpenID Connect instead of long-lived cloud secrets"
+    },
+    {
+     "id": "5.6",
+     "title": "Pinning actions to a full commit SHA"
+    },
+    {
+     "id": "5.7",
+     "title": "Policies that allow or block actions"
+    },
+    {
+     "id": "5.8",
+     "title": "Artifact attestations and provenance"
+    },
+    {
+     "id": "5.9",
+     "title": "Caching and retention for speed and cost"
+    },
+    {
+     "id": "5.10",
+     "title": "Scaling and optimizing workflows"
+    }
+   ]
+  }
+ ]
+}

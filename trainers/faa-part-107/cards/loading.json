@@ -1,0 +1,183 @@
+[
+ {
+  "id": "p107-verify-weight-balance",
+  "deck": "loading",
+  "q": "What should the remote pilot in command verify about loading before any flight, and whose limits count?",
+  "a": "That the aircraft is correctly loaded, by determining its weight and balance condition. The restrictions set by the manufacturer or the builder should be closely followed.",
+  "key": [
+   "Determine weight and balance",
+   "Follow manufacturer's limits"
+  ],
+  "quote": "Before any flight, the remote PIC should verify the aircraft is correctly loaded by determining the W&B condition of the aircraft. An aircraft’s W&B restrictions established by the manufacturer or the builder should be closely followed.",
+  "src": "source:faa-ac/ac-107-2a__p090.txt",
+  "p": 1,
+  "covers": [
+   "IV.A.K1"
+  ]
+ },
+ {
+  "id": "p107-max-weight-not-always-safe",
+  "deck": "loading",
+  "q": "Your drone is below its maximum gross takeoff weight. Why might it still be too heavy today?",
+  "a": "The aircraft may not always safely take off with this load under all conditions. High elevations, high air temperatures and high humidity may require a reduction in weight.",
+  "key": [
+   "Not safe under all conditions",
+   "High elevation, heat, humidity"
+  ],
+  "quote": "Although a maximum gross takeoff weight may be specified, the aircraft may not always safely take off with this load under all conditions. Conditions that affect takeoff and climb performance, such as high elevations, high air temperatures, and high humidity (high density altitudes) may require a reduction in weight before flight is attempted.",
+  "src": "source:faa-ac/ac-107-2a__p090.txt",
+  "p": 1,
+  "covers": [
+   "IV.A.K1",
+   "III.B.K1a"
+  ]
+ },
+ {
+  "id": "p107-overload-effects",
+  "deck": "loading",
+  "q": "Name performance losses you must expect with an overloaded aircraft.",
+  "a": "For example: reduced rate and angle of climb, lower maximum altitude, shorter range, reduced maneuverability and a higher stalling speed.",
+  "key": [
+   "Weaker climb",
+   "Lower altitude, shorter range",
+   "Less maneuverable",
+   "Higher stalling speed"
+  ],
+  "quote": "For example, the most important performance deficiencies of an overloaded aircraft are: • Higher takeoff speed • Longer takeoff run • Reduced rate and angle of climb • Lower maximum altitude • Shorter range • Reduced cruising speed • Reduced maneuverability • Higher stalling speed • Higher approach and landing speed • Longer landing roll The pilot must be knowledgeable about the effect of weight on the performance of the particular aircraft being flown.",
+  "src": "source:faa-study-guide/study-guide__p041.txt",
+  "p": 2,
+  "covers": [
+   "IV.A.K1"
+  ]
+ },
+ {
+  "id": "p107-load-drop-in-flight",
+  "deck": "loading",
+  "q": "A drone drops a package during flight. What kind of change does that cause, and what does it affect?",
+  "a": "A weight change during flight, as occurs when expendable items such as a jettisonable load are used. It has a direct effect on aircraft performance.",
+  "key": [
+   "Weight change in flight",
+   "Direct effect on performance"
+  ],
+  "quote": "Weight changes during flight also have a direct effect on aircraft performance. […] In UAS operations, weight change during flight may occur when expendable items are used on board (e.g., a jettisonable load).",
+  "src": "source:faa-ac/ac-107-2a__p090.txt",
+  "p": 1,
+  "covers": [
+   "IV.A.K1a"
+  ]
+ },
+ {
+  "id": "p107-fuel-burn-balance",
+  "deck": "loading",
+  "q": "Burning fuel makes an aircraft lighter and improves its performance. What is the possible downside?",
+  "a": "It could have a negative effect on balance.",
+  "key": [
+   "Balance can suffer"
+  ],
+  "quote": "As fuel is used, the aircraft becomes lighter and performance is improved, but this could have a negative effect on balance.",
+  "src": "source:faa-ac/ac-107-2a__p090.txt",
+  "p": 2,
+  "covers": [
+   "IV.A.K1a",
+   "IV.A.K1b"
+  ]
+ },
+ {
+  "id": "p107-load-shift-cg",
+  "deck": "loading",
+  "q": "What may happen to the center of gravity when a variable load is moved or used up, and what should the remote pilot in command do about it?",
+  "a": "Its location may shift. The remote pilot in command should determine how it will shift and the resultant effects on the aircraft.",
+  "key": [
+   "CG may shift",
+   "Determine shift and effects"
+  ],
+  "quote": "As variable load items are shifted or expended, there may be a resultant shift in CG location. The remote PIC should determine how the CG will shift and the resultant effects on the aircraft.",
+  "src": "source:faa-ac/ac-107-2a__p090.txt",
+  "p": 1,
+  "covers": [
+   "IV.A.K1a",
+   "IV.A.K1b"
+  ]
+ },
+ {
+  "id": "p107-cg-not-fixed",
+  "deck": "loading",
+  "q": "Why can you not mark the center of gravity once and for all on an aircraft?",
+  "a": "It is not a fixed point. Its location depends on the distribution of aircraft weight.",
+  "key": [
+   "Depends on weight distribution"
+  ],
+  "quote": "The CG is not a fixed point marked on the aircraft; its location depends on the distribution of aircraft weight.",
+  "src": "source:faa-ac/ac-107-2a__p090.txt",
+  "p": 1,
+  "covers": [
+   "IV.A.K1b"
+  ]
+ },
+ {
+  "id": "p107-stability-definition",
+  "deck": "loading",
+  "q": "What does stability mean for an aircraft?",
+  "a": "Its inherent quality to correct for conditions that disturb its equilibrium and to return to, or continue on, the original flight path.",
+  "key": [
+   "Corrects disturbances",
+   "Returns to the original path"
+  ],
+  "quote": "Stability Stability is the inherent quality of an aircraft to correct for conditions that may disturb its equilibrium and to return to or to continue on the original flight path.",
+  "src": "source:faa-study-guide/study-guide__p038.txt",
+  "p": 3,
+  "covers": [
+   "IV.A.K1b"
+  ]
+ },
+ {
+  "id": "p107-load-factor-stall",
+  "deck": "loading",
+  "q": "Why are load factors important to a pilot? Give two reasons.",
+  "a": "A pilot can impose a dangerous overload on the aircraft structure. And an increased load factor raises the stalling speed, so stalls are possible at seemingly safe flight speeds.",
+  "key": [
+   "Structural overload",
+   "Higher stalling speed"
+  ],
+  "quote": "Load factors are important for two reasons: 1. It is possible for a pilot to impose a dangerous overload on the aircraft structures. 2. An increased load factor increases the stalling speed and makes stalls possible at seemingly safe flight speeds.",
+  "src": "source:faa-study-guide/study-guide__p038.txt",
+  "p": 2,
+  "covers": [
+   "IV.A.K1"
+  ]
+ },
+ {
+  "id": "p107-performance-data-content",
+  "deck": "loading",
+  "q": "What can the manufacturer's performance data tell you about a small unmanned aircraft?",
+  "a": "Data on takeoff, climb, range, endurance, descent and landing, as far as the manufacturer provides them.",
+  "key": [
+   "Takeoff, climb",
+   "Range, endurance",
+   "Descent, landing"
+  ],
+  "quote": "B.1 Determining Operational Performance. The manufacturer may provide operational and performance information that contains the operational performance data for the aircraft such as data pertaining to takeoff, climb, range, endurance, descent, and landing.",
+  "src": "source:faa-ac/ac-107-2a__p090.txt",
+  "p": 2,
+  "covers": [
+   "IV.A.K2"
+  ]
+ },
+ {
+  "id": "p107-no-performance-data",
+  "deck": "loading",
+  "q": "The manufacturer of your drone has published no performance data. What does the FAA advise?",
+  "a": "Seek out performance data already determined and published by other users of the same manufacturer model, and use it as a starting point.",
+  "key": [
+   "Data from other users",
+   "Same model",
+   "Only a starting point"
+  ],
+  "quote": "If manufacturer-published performance data is unavailable, it is advisable to seek out performance data that may have already been determined and published by other users of the same small UAS manufacturer model and use that data as a starting point.",
+  "src": "source:faa-ac/ac-107-2a__p090.txt",
+  "p": 2,
+  "covers": [
+   "IV.A.K2"
+  ]
+ }
+]

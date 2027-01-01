@@ -1,0 +1,16 @@
+# § 34 Einrichten, Führen
+(1) Die zuständige Stelle hat zur Regelung, Überwachung, Förderung und zum Nachweis der Berufsausbildung für anerkannte Ausbildungsberufe ein Verzeichnis der in ihrem Zuständigkeitsbereich bestehenden Berufsausbildungsverhältnisse einzurichten und zu führen, in das der Berufsausbildungsvertrag einzutragen ist. Die Eintragung ist für Auszubildende gebührenfrei.
+(2) Die Eintragung umfasst für jedes Berufsausbildungsverhältnis
+1. Name, Vorname, Geburtsdatum, Anschrift, elektronische Kontaktdaten der Auszubildenden,
+2. Geschlecht, Staatsangehörigkeit, allgemeinbildender Schulabschluss, vorausgegangene Teilnahme an berufsvorbereitender Qualifizierung oder beruflicher Grundbildung, vorherige Berufsausbildung sowie vorheriges Studium, Anschlussvertrag bei Anrechnung einer zuvor absolvierten dualen Berufsausbildung nach diesem Gesetz oder nach der Handwerksordnung einschließlich Ausbildungsberuf,
+3. Name, Vorname, Anschrift und elektronische Kontaktdaten der gesetzlichen Vertreter und Vertreterinnen,
+4. Ausbildungsberuf einschließlich Fachrichtung,
+5. Berufsausbildung im Rahmen eines ausbildungsintegrierenden dualen Studiums,
+6. Tag, Monat und Jahr des Abschlusses des Ausbildungsvertrages, Ausbildungsdauer, Dauer der Probezeit, Verkürzung der Ausbildungsdauer, Teilzeitberufsausbildung,
+7. die bei Abschluss des Berufsausbildungsvertrages vereinbarte Vergütung für jedes Ausbildungsjahr,
+8. Tag, Monat und Jahr des vertraglich vereinbarten Beginns und Endes der Berufsausbildung sowie Tag, Monat und Jahr einer vorzeitigen Auflösung des Ausbildungsverhältnisses,
+9. Art der Förderung bei überwiegend öffentlich, insbesondere auf Grund des Dritten Buches Sozialgesetzbuch geförderten Berufsausbildungsverhältnis,
+10. Name, Anschrift, elektronische Kontaktdaten der Ausbildenden, Anschrift und amtlicher Gemeindeschlüssel der Ausbildungsstätte, Wirtschaftszweig, Betriebsnummer der Ausbildungsstätte nach § 18i Absatz 1 oder § 18k Absatz 1 des Vierten Buches Sozialgesetzbuch, Zugehörigkeit zum öffentlichen Dienst,
+11. Name, Vorname, elektronische Kontaktdaten, Geschlecht und Art der fachlichen Eignung der Ausbilder und Ausbilderinnen.
+(3) Die Eintragungen sind am Ende des Kalenderjahres, in dem das Berufsausbildungsverhältnis beendet wird, in dem Verzeichnis der Berufsausbildungsverhältnisse zu löschen.
+(4) Die nach Absatz 3 gelöschten Daten sind in einem gesonderten Dateisystem zu speichern, so lange und soweit dies für den Nachweis der Berufsausbildung erforderlich ist, höchstens jedoch für 60 Jahre.

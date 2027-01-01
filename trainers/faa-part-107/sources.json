@@ -1,0 +1,1226 @@
+{
+ "cfr/cfr14-107-1.txt": {
+  "attribution": "Electronic Code of Federal Regulations (eCFR)",
+  "license": "US government work, public domain (17 U.S.C. § 105)",
+  "license_url": "https://www.govinfo.gov/link/uscode/17/105",
+  "revision": "eCFR as of 2026-12-28",
+  "title": "14 CFR § 107.1 Applicability.",
+  "url": "https://www.ecfr.gov/current/title-14/section-107.1"
+ },
+ "cfr/cfr14-107-110.txt": {
+  "attribution": "Electronic Code of Federal Regulations (eCFR)",
+  "license": "US government work, public domain (17 U.S.C. § 105)",
+  "license_url": "https://www.govinfo.gov/link/uscode/17/105",
+  "revision": "eCFR as of 2026-12-28",
+  "title": "14 CFR § 107.110 Category 1 operations.",
+  "url": "https://www.ecfr.gov/current/title-14/section-107.110"
+ },
+ "cfr/cfr14-107-115.txt": {
+  "attribution": "Electronic Code of Federal Regulations (eCFR)",
+  "license": "US government work, public domain (17 U.S.C. § 105)",
+  "license_url": "https://www.govinfo.gov/link/uscode/17/105",
+  "revision": "eCFR as of 2026-12-28",
+  "title": "14 CFR § 107.115 Category 2 operations: Operating requirements.",
+  "url": "https://www.ecfr.gov/current/title-14/section-107.115"
+ },
+ "cfr/cfr14-107-12.txt": {
+  "attribution": "Electronic Code of Federal Regulations (eCFR)",
+  "license": "US government work, public domain (17 U.S.C. § 105)",
+  "license_url": "https://www.govinfo.gov/link/uscode/17/105",
+  "revision": "eCFR as of 2026-12-28",
+  "title": "14 CFR § 107.12 Requirement for a remote pilot certificate with a small UAS rating.",
+  "url": "https://www.ecfr.gov/current/title-14/section-107.12"
+ },
+ "cfr/cfr14-107-120.txt": {
+  "attribution": "Electronic Code of Federal Regulations (eCFR)",
+  "license": "US government work, public domain (17 U.S.C. § 105)",
+  "license_url": "https://www.govinfo.gov/link/uscode/17/105",
+  "revision": "eCFR as of 2026-12-28",
+  "title": "14 CFR § 107.120 Category 2 operations: Eligibility of small unmanned aircraft and other applicant requirements.",
+  "url": "https://www.ecfr.gov/current/title-14/section-107.120"
+ },
+ "cfr/cfr14-107-130.txt": {
+  "attribution": "Electronic Code of Federal Regulations (eCFR)",
+  "license": "US government work, public domain (17 U.S.C. § 105)",
+  "license_url": "https://www.govinfo.gov/link/uscode/17/105",
+  "revision": "eCFR as of 2026-12-28",
+  "title": "14 CFR § 107.130 Category 3 operations: Eligibility of small unmanned aircraft and other applicant requirements.",
+  "url": "https://www.ecfr.gov/current/title-14/section-107.130"
+ },
+ "cfr/cfr14-107-135.txt": {
+  "attribution": "Electronic Code of Federal Regulations (eCFR)",
+  "license": "US government work, public domain (17 U.S.C. § 105)",
+  "license_url": "https://www.govinfo.gov/link/uscode/17/105",
+  "revision": "eCFR as of 2026-12-28",
+  "title": "14 CFR § 107.135 Labeling by remote pilot in command for Category 2 and 3 operations.",
+  "url": "https://www.ecfr.gov/current/title-14/section-107.135"
+ },
+ "cfr/cfr14-107-140.txt": {
+  "attribution": "Electronic Code of Federal Regulations (eCFR)",
+  "license": "US government work, public domain (17 U.S.C. § 105)",
+  "license_url": "https://www.govinfo.gov/link/uscode/17/105",
+  "revision": "eCFR as of 2026-12-28",
+  "title": "14 CFR § 107.140 Category 4 operations.",
+  "url": "https://www.ecfr.gov/current/title-14/section-107.140"
+ },
+ "cfr/cfr14-107-145.txt": {
+  "attribution": "Electronic Code of Federal Regulations (eCFR)",
+  "license": "US government work, public domain (17 U.S.C. § 105)",
+  "license_url": "https://www.govinfo.gov/link/uscode/17/105",
+  "revision": "eCFR as of 2026-12-28",
+  "title": "14 CFR § 107.145 Operations over moving vehicles.",
+  "url": "https://www.ecfr.gov/current/title-14/section-107.145"
+ },
+ "cfr/cfr14-107-15.txt": {
+  "attribution": "Electronic Code of Federal Regulations (eCFR)",
+  "license": "US government work, public domain (17 U.S.C. § 105)",
+  "license_url": "https://www.govinfo.gov/link/uscode/17/105",
+  "revision": "eCFR as of 2026-12-28",
+  "title": "14 CFR § 107.15 Condition for safe operation.",
+  "url": "https://www.ecfr.gov/current/title-14/section-107.15"
+ },
+ "cfr/cfr14-107-150.txt": {
+  "attribution": "Electronic Code of Federal Regulations (eCFR)",
+  "license": "US government work, public domain (17 U.S.C. § 105)",
+  "license_url": "https://www.govinfo.gov/link/uscode/17/105",
+  "revision": "eCFR as of 2026-12-28",
+  "title": "14 CFR § 107.150 Variable mode and variable configuration of small unmanned aircraft systems.",
+  "url": "https://www.ecfr.gov/current/title-14/section-107.150"
+ },
+ "cfr/cfr14-107-155.txt": {
+  "attribution": "Electronic Code of Federal Regulations (eCFR)",
+  "license": "US government work, public domain (17 U.S.C. § 105)",
+  "license_url": "https://www.govinfo.gov/link/uscode/17/105",
+  "revision": "eCFR as of 2026-12-28",
+  "title": "14 CFR § 107.155 Means of compliance.",
+  "url": "https://www.ecfr.gov/current/title-14/section-107.155"
+ },
+ "cfr/cfr14-107-160.txt": {
+  "attribution": "Electronic Code of Federal Regulations (eCFR)",
+  "license": "US government work, public domain (17 U.S.C. § 105)",
+  "license_url": "https://www.govinfo.gov/link/uscode/17/105",
+  "revision": "eCFR as of 2026-12-28",
+  "title": "14 CFR § 107.160 Declaration of compliance.",
+  "url": "https://www.ecfr.gov/current/title-14/section-107.160"
+ },
+ "cfr/cfr14-107-165.txt": {
+  "attribution": "Electronic Code of Federal Regulations (eCFR)",
+  "license": "US government work, public domain (17 U.S.C. § 105)",
+  "license_url": "https://www.govinfo.gov/link/uscode/17/105",
+  "revision": "eCFR as of 2026-12-28",
+  "title": "14 CFR § 107.165 Record retention.",
+  "url": "https://www.ecfr.gov/current/title-14/section-107.165"
+ },
+ "cfr/cfr14-107-17.txt": {
+  "attribution": "Electronic Code of Federal Regulations (eCFR)",
+  "license": "US government work, public domain (17 U.S.C. § 105)",
+  "license_url": "https://www.govinfo.gov/link/uscode/17/105",
+  "revision": "eCFR as of 2026-12-28",
+  "title": "14 CFR § 107.17 Medical condition.",
+  "url": "https://www.ecfr.gov/current/title-14/section-107.17"
+ },
+ "cfr/cfr14-107-19.txt": {
+  "attribution": "Electronic Code of Federal Regulations (eCFR)",
+  "license": "US government work, public domain (17 U.S.C. § 105)",
+  "license_url": "https://www.govinfo.gov/link/uscode/17/105",
+  "revision": "eCFR as of 2026-12-28",
+  "title": "14 CFR § 107.19 Remote pilot in command.",
+  "url": "https://www.ecfr.gov/current/title-14/section-107.19"
+ },
+ "cfr/cfr14-107-2.txt": {
+  "attribution": "Electronic Code of Federal Regulations (eCFR)",
+  "license": "US government work, public domain (17 U.S.C. § 105)",
+  "license_url": "https://www.govinfo.gov/link/uscode/17/105",
+  "revision": "eCFR as of 2026-12-28",
+  "title": "14 CFR § 107.2 Applicability of certification procedures for products and articles.",
+  "url": "https://www.ecfr.gov/current/title-14/section-107.2"
+ },
+ "cfr/cfr14-107-200.txt": {
+  "attribution": "Electronic Code of Federal Regulations (eCFR)",
+  "license": "US government work, public domain (17 U.S.C. § 105)",
+  "license_url": "https://www.govinfo.gov/link/uscode/17/105",
+  "revision": "eCFR as of 2026-12-28",
+  "title": "14 CFR § 107.200 Waiver policy and requirements.",
+  "url": "https://www.ecfr.gov/current/title-14/section-107.200"
+ },
+ "cfr/cfr14-107-205.txt": {
+  "attribution": "Electronic Code of Federal Regulations (eCFR)",
+  "license": "US government work, public domain (17 U.S.C. § 105)",
+  "license_url": "https://www.govinfo.gov/link/uscode/17/105",
+  "revision": "eCFR as of 2026-12-28",
+  "title": "14 CFR § 107.205 List of regulations subject to waiver.",
+  "url": "https://www.ecfr.gov/current/title-14/section-107.205"
+ },
+ "cfr/cfr14-107-21.txt": {
+  "attribution": "Electronic Code of Federal Regulations (eCFR)",
+  "license": "US government work, public domain (17 U.S.C. § 105)",
+  "license_url": "https://www.govinfo.gov/link/uscode/17/105",
+  "revision": "eCFR as of 2026-12-28",
+  "title": "14 CFR § 107.21 In-flight emergency.",
+  "url": "https://www.ecfr.gov/current/title-14/section-107.21"
+ },
+ "cfr/cfr14-107-23.txt": {
+  "attribution": "Electronic Code of Federal Regulations (eCFR)",
+  "license": "US government work, public domain (17 U.S.C. § 105)",
+  "license_url": "https://www.govinfo.gov/link/uscode/17/105",
+  "revision": "eCFR as of 2026-12-28",
+  "title": "14 CFR § 107.23 Hazardous operation.",
+  "url": "https://www.ecfr.gov/current/title-14/section-107.23"
+ },
+ "cfr/cfr14-107-25.txt": {
+  "attribution": "Electronic Code of Federal Regulations (eCFR)",
+  "license": "US government work, public domain (17 U.S.C. § 105)",
+  "license_url": "https://www.govinfo.gov/link/uscode/17/105",
+  "revision": "eCFR as of 2026-12-28",
+  "title": "14 CFR § 107.25 Operation from a moving vehicle or aircraft.",
+  "url": "https://www.ecfr.gov/current/title-14/section-107.25"
+ },
+ "cfr/cfr14-107-29.txt": {
+  "attribution": "Electronic Code of Federal Regulations (eCFR)",
+  "license": "US government work, public domain (17 U.S.C. § 105)",
+  "license_url": "https://www.govinfo.gov/link/uscode/17/105",
+  "revision": "eCFR as of 2026-12-28",
+  "title": "14 CFR § 107.29 Operation at night.",
+  "url": "https://www.ecfr.gov/current/title-14/section-107.29"
+ },
+ "cfr/cfr14-107-3.txt": {
+  "attribution": "Electronic Code of Federal Regulations (eCFR)",
+  "license": "US government work, public domain (17 U.S.C. § 105)",
+  "license_url": "https://www.govinfo.gov/link/uscode/17/105",
+  "revision": "eCFR as of 2026-12-28",
+  "title": "14 CFR § 107.3 Definitions.",
+  "url": "https://www.ecfr.gov/current/title-14/section-107.3"
+ },
+ "cfr/cfr14-107-31.txt": {
+  "attribution": "Electronic Code of Federal Regulations (eCFR)",
+  "license": "US government work, public domain (17 U.S.C. § 105)",
+  "license_url": "https://www.govinfo.gov/link/uscode/17/105",
+  "revision": "eCFR as of 2026-12-28",
+  "title": "14 CFR § 107.31 Visual line of sight aircraft operation.",
+  "url": "https://www.ecfr.gov/current/title-14/section-107.31"
+ },
+ "cfr/cfr14-107-33.txt": {
+  "attribution": "Electronic Code of Federal Regulations (eCFR)",
+  "license": "US government work, public domain (17 U.S.C. § 105)",
+  "license_url": "https://www.govinfo.gov/link/uscode/17/105",
+  "revision": "eCFR as of 2026-12-28",
+  "title": "14 CFR § 107.33 Visual observer.",
+  "url": "https://www.ecfr.gov/current/title-14/section-107.33"
+ },
+ "cfr/cfr14-107-35.txt": {
+  "attribution": "Electronic Code of Federal Regulations (eCFR)",
+  "license": "US government work, public domain (17 U.S.C. § 105)",
+  "license_url": "https://www.govinfo.gov/link/uscode/17/105",
+  "revision": "eCFR as of 2026-12-28",
+  "title": "14 CFR § 107.35 Operation of multiple small unmanned aircraft.",
+  "url": "https://www.ecfr.gov/current/title-14/section-107.35"
+ },
+ "cfr/cfr14-107-36.txt": {
+  "attribution": "Electronic Code of Federal Regulations (eCFR)",
+  "license": "US government work, public domain (17 U.S.C. § 105)",
+  "license_url": "https://www.govinfo.gov/link/uscode/17/105",
+  "revision": "eCFR as of 2026-12-28",
+  "title": "14 CFR § 107.36 Carriage of hazardous material.",
+  "url": "https://www.ecfr.gov/current/title-14/section-107.36"
+ },
+ "cfr/cfr14-107-37.txt": {
+  "attribution": "Electronic Code of Federal Regulations (eCFR)",
+  "license": "US government work, public domain (17 U.S.C. § 105)",
+  "license_url": "https://www.govinfo.gov/link/uscode/17/105",
+  "revision": "eCFR as of 2026-12-28",
+  "title": "14 CFR § 107.37 Operation near aircraft; right-of-way rules.",
+  "url": "https://www.ecfr.gov/current/title-14/section-107.37"
+ },
+ "cfr/cfr14-107-39.txt": {
+  "attribution": "Electronic Code of Federal Regulations (eCFR)",
+  "license": "US government work, public domain (17 U.S.C. § 105)",
+  "license_url": "https://www.govinfo.gov/link/uscode/17/105",
+  "revision": "eCFR as of 2026-12-28",
+  "title": "14 CFR § 107.39 Operation over human beings.",
+  "url": "https://www.ecfr.gov/current/title-14/section-107.39"
+ },
+ "cfr/cfr14-107-41.txt": {
+  "attribution": "Electronic Code of Federal Regulations (eCFR)",
+  "license": "US government work, public domain (17 U.S.C. § 105)",
+  "license_url": "https://www.govinfo.gov/link/uscode/17/105",
+  "revision": "eCFR as of 2026-12-28",
+  "title": "14 CFR § 107.41 Operation in certain airspace.",
+  "url": "https://www.ecfr.gov/current/title-14/section-107.41"
+ },
+ "cfr/cfr14-107-43.txt": {
+  "attribution": "Electronic Code of Federal Regulations (eCFR)",
+  "license": "US government work, public domain (17 U.S.C. § 105)",
+  "license_url": "https://www.govinfo.gov/link/uscode/17/105",
+  "revision": "eCFR as of 2026-12-28",
+  "title": "14 CFR § 107.43 Operation in the vicinity of airports.",
+  "url": "https://www.ecfr.gov/current/title-14/section-107.43"
+ },
+ "cfr/cfr14-107-45.txt": {
+  "attribution": "Electronic Code of Federal Regulations (eCFR)",
+  "license": "US government work, public domain (17 U.S.C. § 105)",
+  "license_url": "https://www.govinfo.gov/link/uscode/17/105",
+  "revision": "eCFR as of 2026-12-28",
+  "title": "14 CFR § 107.45 Operation in prohibited or restricted areas.",
+  "url": "https://www.ecfr.gov/current/title-14/section-107.45"
+ },
+ "cfr/cfr14-107-47.txt": {
+  "attribution": "Electronic Code of Federal Regulations (eCFR)",
+  "license": "US government work, public domain (17 U.S.C. § 105)",
+  "license_url": "https://www.govinfo.gov/link/uscode/17/105",
+  "revision": "eCFR as of 2026-12-28",
+  "title": "14 CFR § 107.47 Flight restrictions in the proximity of certain areas designated by notice to airmen.",
+  "url": "https://www.ecfr.gov/current/title-14/section-107.47"
+ },
+ "cfr/cfr14-107-49.txt": {
+  "attribution": "Electronic Code of Federal Regulations (eCFR)",
+  "license": "US government work, public domain (17 U.S.C. § 105)",
+  "license_url": "https://www.govinfo.gov/link/uscode/17/105",
+  "revision": "eCFR as of 2026-12-28",
+  "title": "14 CFR § 107.49 Preflight familiarization, inspection, and actions for aircraft operation.",
+  "url": "https://www.ecfr.gov/current/title-14/section-107.49"
+ },
+ "cfr/cfr14-107-51.txt": {
+  "attribution": "Electronic Code of Federal Regulations (eCFR)",
+  "license": "US government work, public domain (17 U.S.C. § 105)",
+  "license_url": "https://www.govinfo.gov/link/uscode/17/105",
+  "revision": "eCFR as of 2026-12-28",
+  "title": "14 CFR § 107.51 Operating limitations for small unmanned aircraft.",
+  "url": "https://www.ecfr.gov/current/title-14/section-107.51"
+ },
+ "cfr/cfr14-107-52.txt": {
+  "attribution": "Electronic Code of Federal Regulations (eCFR)",
+  "license": "US government work, public domain (17 U.S.C. § 105)",
+  "license_url": "https://www.govinfo.gov/link/uscode/17/105",
+  "revision": "eCFR as of 2026-12-28",
+  "title": "14 CFR § 107.52 ATC transponder equipment prohibition.",
+  "url": "https://www.ecfr.gov/current/title-14/section-107.52"
+ },
+ "cfr/cfr14-107-53.txt": {
+  "attribution": "Electronic Code of Federal Regulations (eCFR)",
+  "license": "US government work, public domain (17 U.S.C. § 105)",
+  "license_url": "https://www.govinfo.gov/link/uscode/17/105",
+  "revision": "eCFR as of 2026-12-28",
+  "title": "14 CFR § 107.53 Automatic Dependent Surveillance-Broadcast (ADS-B) Out prohibition.",
+  "url": "https://www.ecfr.gov/current/title-14/section-107.53"
+ },
+ "cfr/cfr14-107-57.txt": {
+  "attribution": "Electronic Code of Federal Regulations (eCFR)",
+  "license": "US government work, public domain (17 U.S.C. § 105)",
+  "license_url": "https://www.govinfo.gov/link/uscode/17/105",
+  "revision": "eCFR as of 2026-12-28",
+  "title": "14 CFR § 107.57 Offenses involving alcohol or drugs.",
+  "url": "https://www.ecfr.gov/current/title-14/section-107.57"
+ },
+ "cfr/cfr14-107-59.txt": {
+  "attribution": "Electronic Code of Federal Regulations (eCFR)",
+  "license": "US government work, public domain (17 U.S.C. § 105)",
+  "license_url": "https://www.govinfo.gov/link/uscode/17/105",
+  "revision": "eCFR as of 2026-12-28",
+  "title": "14 CFR § 107.59 Refusal to submit to an alcohol test or to furnish test results.",
+  "url": "https://www.ecfr.gov/current/title-14/section-107.59"
+ },
+ "cfr/cfr14-107-61.txt": {
+  "attribution": "Electronic Code of Federal Regulations (eCFR)",
+  "license": "US government work, public domain (17 U.S.C. § 105)",
+  "license_url": "https://www.govinfo.gov/link/uscode/17/105",
+  "revision": "eCFR as of 2026-12-28",
+  "title": "14 CFR § 107.61 Eligibility.",
+  "url": "https://www.ecfr.gov/current/title-14/section-107.61"
+ },
+ "cfr/cfr14-107-64.txt": {
+  "attribution": "Electronic Code of Federal Regulations (eCFR)",
+  "license": "US government work, public domain (17 U.S.C. § 105)",
+  "license_url": "https://www.govinfo.gov/link/uscode/17/105",
+  "revision": "eCFR as of 2026-12-28",
+  "title": "14 CFR § 107.64 Temporary certificate.",
+  "url": "https://www.ecfr.gov/current/title-14/section-107.64"
+ },
+ "cfr/cfr14-107-65.txt": {
+  "attribution": "Electronic Code of Federal Regulations (eCFR)",
+  "license": "US government work, public domain (17 U.S.C. § 105)",
+  "license_url": "https://www.govinfo.gov/link/uscode/17/105",
+  "revision": "eCFR as of 2026-12-28",
+  "title": "14 CFR § 107.65 Aeronautical knowledge recency.",
+  "url": "https://www.ecfr.gov/current/title-14/section-107.65"
+ },
+ "cfr/cfr14-107-69.txt": {
+  "attribution": "Electronic Code of Federal Regulations (eCFR)",
+  "license": "US government work, public domain (17 U.S.C. § 105)",
+  "license_url": "https://www.govinfo.gov/link/uscode/17/105",
+  "revision": "eCFR as of 2026-12-28",
+  "title": "14 CFR § 107.69 Knowledge tests: Cheating or other unauthorized conduct.",
+  "url": "https://www.ecfr.gov/current/title-14/section-107.69"
+ },
+ "cfr/cfr14-107-7.txt": {
+  "attribution": "Electronic Code of Federal Regulations (eCFR)",
+  "license": "US government work, public domain (17 U.S.C. § 105)",
+  "license_url": "https://www.govinfo.gov/link/uscode/17/105",
+  "revision": "eCFR as of 2026-12-28",
+  "title": "14 CFR § 107.7 Inspection, testing, and demonstration of compliance.",
+  "url": "https://www.ecfr.gov/current/title-14/section-107.7"
+ },
+ "cfr/cfr14-107-71.txt": {
+  "attribution": "Electronic Code of Federal Regulations (eCFR)",
+  "license": "US government work, public domain (17 U.S.C. § 105)",
+  "license_url": "https://www.govinfo.gov/link/uscode/17/105",
+  "revision": "eCFR as of 2026-12-28",
+  "title": "14 CFR § 107.71 Retesting after failure.",
+  "url": "https://www.ecfr.gov/current/title-14/section-107.71"
+ },
+ "cfr/cfr14-107-77.txt": {
+  "attribution": "Electronic Code of Federal Regulations (eCFR)",
+  "license": "US government work, public domain (17 U.S.C. § 105)",
+  "license_url": "https://www.govinfo.gov/link/uscode/17/105",
+  "revision": "eCFR as of 2026-12-28",
+  "title": "14 CFR § 107.77 Change of name or address.",
+  "url": "https://www.ecfr.gov/current/title-14/section-107.77"
+ },
+ "cfr/cfr14-107-9.txt": {
+  "attribution": "Electronic Code of Federal Regulations (eCFR)",
+  "license": "US government work, public domain (17 U.S.C. § 105)",
+  "license_url": "https://www.govinfo.gov/link/uscode/17/105",
+  "revision": "eCFR as of 2026-12-28",
+  "title": "14 CFR § 107.9 Safety event reporting.",
+  "url": "https://www.ecfr.gov/current/title-14/section-107.9"
+ },
+ "cfr/cfr14-3-403.txt": {
+  "attribution": "Electronic Code of Federal Regulations (eCFR)",
+  "license": "US government work, public domain (17 U.S.C. § 105)",
+  "license_url": "https://www.govinfo.gov/link/uscode/17/105",
+  "revision": "eCFR as of 2026-12-28",
+  "title": "14 CFR § 3.403 Falsification, reproduction, alteration, or omission.",
+  "url": "https://www.ecfr.gov/current/title-14/section-3.403"
+ },
+ "cfr/cfr14-48-100.txt": {
+  "attribution": "Electronic Code of Federal Regulations (eCFR)",
+  "license": "US government work, public domain (17 U.S.C. § 105)",
+  "license_url": "https://www.govinfo.gov/link/uscode/17/105",
+  "revision": "eCFR as of 2026-12-28",
+  "title": "14 CFR § 48.100 Registration: Small unmanned aircraft operated for any purpose other than exclusively limited recreational operations.",
+  "url": "https://www.ecfr.gov/current/title-14/section-48.100"
+ },
+ "cfr/cfr14-48-115.txt": {
+  "attribution": "Electronic Code of Federal Regulations (eCFR)",
+  "license": "US government work, public domain (17 U.S.C. § 105)",
+  "license_url": "https://www.govinfo.gov/link/uscode/17/105",
+  "revision": "eCFR as of 2026-12-28",
+  "title": "14 CFR § 48.115 Requirement to maintain current information.",
+  "url": "https://www.ecfr.gov/current/title-14/section-48.115"
+ },
+ "cfr/cfr14-48-15.txt": {
+  "attribution": "Electronic Code of Federal Regulations (eCFR)",
+  "license": "US government work, public domain (17 U.S.C. § 105)",
+  "license_url": "https://www.govinfo.gov/link/uscode/17/105",
+  "revision": "eCFR as of 2026-12-28",
+  "title": "14 CFR § 48.15 Requirement to register.",
+  "url": "https://www.ecfr.gov/current/title-14/section-48.15"
+ },
+ "cfr/cfr14-48-200.txt": {
+  "attribution": "Electronic Code of Federal Regulations (eCFR)",
+  "license": "US government work, public domain (17 U.S.C. § 105)",
+  "license_url": "https://www.govinfo.gov/link/uscode/17/105",
+  "revision": "eCFR as of 2026-12-28",
+  "title": "14 CFR § 48.200 General.",
+  "url": "https://www.ecfr.gov/current/title-14/section-48.200"
+ },
+ "cfr/cfr14-48-205.txt": {
+  "attribution": "Electronic Code of Federal Regulations (eCFR)",
+  "license": "US government work, public domain (17 U.S.C. § 105)",
+  "license_url": "https://www.govinfo.gov/link/uscode/17/105",
+  "revision": "eCFR as of 2026-12-28",
+  "title": "14 CFR § 48.205 Display and location of unique identifier.",
+  "url": "https://www.ecfr.gov/current/title-14/section-48.205"
+ },
+ "cfr/cfr14-48-25.txt": {
+  "attribution": "Electronic Code of Federal Regulations (eCFR)",
+  "license": "US government work, public domain (17 U.S.C. § 105)",
+  "license_url": "https://www.govinfo.gov/link/uscode/17/105",
+  "revision": "eCFR as of 2026-12-28",
+  "title": "14 CFR § 48.25 Applicants.",
+  "url": "https://www.ecfr.gov/current/title-14/section-48.25"
+ },
+ "cfr/cfr14-89-105.txt": {
+  "attribution": "Electronic Code of Federal Regulations (eCFR)",
+  "license": "US government work, public domain (17 U.S.C. § 105)",
+  "license_url": "https://www.govinfo.gov/link/uscode/17/105",
+  "revision": "eCFR as of 2026-12-28",
+  "title": "14 CFR § 89.105 Remote identification requirement.",
+  "url": "https://www.ecfr.gov/current/title-14/section-89.105"
+ },
+ "cfr/cfr14-89-110.txt": {
+  "attribution": "Electronic Code of Federal Regulations (eCFR)",
+  "license": "US government work, public domain (17 U.S.C. § 105)",
+  "license_url": "https://www.govinfo.gov/link/uscode/17/105",
+  "revision": "eCFR as of 2026-12-28",
+  "title": "14 CFR § 89.110 Operation of standard remote identification unmanned aircraft.",
+  "url": "https://www.ecfr.gov/current/title-14/section-89.110"
+ },
+ "cfr/cfr14-89-115.txt": {
+  "attribution": "Electronic Code of Federal Regulations (eCFR)",
+  "license": "US government work, public domain (17 U.S.C. § 105)",
+  "license_url": "https://www.govinfo.gov/link/uscode/17/105",
+  "revision": "eCFR as of 2026-12-28",
+  "title": "14 CFR § 89.115 Alternative remote identification.",
+  "url": "https://www.ecfr.gov/current/title-14/section-89.115"
+ },
+ "cfr/cfr14-89-120.txt": {
+  "attribution": "Electronic Code of Federal Regulations (eCFR)",
+  "license": "US government work, public domain (17 U.S.C. § 105)",
+  "license_url": "https://www.govinfo.gov/link/uscode/17/105",
+  "revision": "eCFR as of 2026-12-28",
+  "title": "14 CFR § 89.120 Operations for aeronautical research or to show compliance with regulations.",
+  "url": "https://www.ecfr.gov/current/title-14/section-89.120"
+ },
+ "cfr/cfr14-89-125.txt": {
+  "attribution": "Electronic Code of Federal Regulations (eCFR)",
+  "license": "US government work, public domain (17 U.S.C. § 105)",
+  "license_url": "https://www.govinfo.gov/link/uscode/17/105",
+  "revision": "eCFR as of 2026-12-28",
+  "title": "14 CFR § 89.125 Automatic Dependent Surveillance-Broadcast (ADS-B) Out prohibition.",
+  "url": "https://www.ecfr.gov/current/title-14/section-89.125"
+ },
+ "cfr/cfr14-89-130.txt": {
+  "attribution": "Electronic Code of Federal Regulations (eCFR)",
+  "license": "US government work, public domain (17 U.S.C. § 105)",
+  "license_url": "https://www.govinfo.gov/link/uscode/17/105",
+  "revision": "eCFR as of 2026-12-28",
+  "title": "14 CFR § 89.130 Confirmation of identification.",
+  "url": "https://www.ecfr.gov/current/title-14/section-89.130"
+ },
+ "cfr/cfr14-89-205.txt": {
+  "attribution": "Electronic Code of Federal Regulations (eCFR)",
+  "license": "US government work, public domain (17 U.S.C. § 105)",
+  "license_url": "https://www.govinfo.gov/link/uscode/17/105",
+  "revision": "eCFR as of 2026-12-28",
+  "title": "14 CFR § 89.205 Eligibility.",
+  "url": "https://www.ecfr.gov/current/title-14/section-89.205"
+ },
+ "cfr/cfr14-89-305.txt": {
+  "attribution": "Electronic Code of Federal Regulations (eCFR)",
+  "license": "US government work, public domain (17 U.S.C. § 105)",
+  "license_url": "https://www.govinfo.gov/link/uscode/17/105",
+  "revision": "eCFR as of 2026-12-28",
+  "title": "14 CFR § 89.305 Minimum message elements broadcast by standard remote identification unmanned aircraft.",
+  "url": "https://www.ecfr.gov/current/title-14/section-89.305"
+ },
+ "cfr/cfr14-89-315.txt": {
+  "attribution": "Electronic Code of Federal Regulations (eCFR)",
+  "license": "US government work, public domain (17 U.S.C. § 105)",
+  "license_url": "https://www.govinfo.gov/link/uscode/17/105",
+  "revision": "eCFR as of 2026-12-28",
+  "title": "14 CFR § 89.315 Minimum message elements broadcast by remote identification broadcast modules.",
+  "url": "https://www.ecfr.gov/current/title-14/section-89.315"
+ },
+ "cfr/cfr14-89-525.txt": {
+  "attribution": "Electronic Code of Federal Regulations (eCFR)",
+  "license": "US government work, public domain (17 U.S.C. § 105)",
+  "license_url": "https://www.govinfo.gov/link/uscode/17/105",
+  "revision": "eCFR as of 2026-12-28",
+  "title": "14 CFR § 89.525 Labeling.",
+  "url": "https://www.ecfr.gov/current/title-14/section-89.525"
+ },
+ "cfr/cfr49-830-10.txt": {
+  "attribution": "Electronic Code of Federal Regulations (eCFR)",
+  "license": "US government work, public domain (17 U.S.C. § 105)",
+  "license_url": "https://www.govinfo.gov/link/uscode/17/105",
+  "revision": "eCFR as of 2026-12-28",
+  "title": "49 CFR § 830.10 Preservation of aircraft wreckage, mail, cargo, and records.",
+  "url": "https://www.ecfr.gov/current/title-49/section-830.10"
+ },
+ "cfr/cfr49-830-15.txt": {
+  "attribution": "Electronic Code of Federal Regulations (eCFR)",
+  "license": "US government work, public domain (17 U.S.C. § 105)",
+  "license_url": "https://www.govinfo.gov/link/uscode/17/105",
+  "revision": "eCFR as of 2026-12-28",
+  "title": "49 CFR § 830.15 Reports and statements to be filed.",
+  "url": "https://www.ecfr.gov/current/title-49/section-830.15"
+ },
+ "cfr/cfr49-830-2.txt": {
+  "attribution": "Electronic Code of Federal Regulations (eCFR)",
+  "license": "US government work, public domain (17 U.S.C. § 105)",
+  "license_url": "https://www.govinfo.gov/link/uscode/17/105",
+  "revision": "eCFR as of 2026-12-28",
+  "title": "49 CFR § 830.2 Definitions.",
+  "url": "https://www.ecfr.gov/current/title-49/section-830.2"
+ },
+ "cfr/cfr49-830-5.txt": {
+  "attribution": "Electronic Code of Federal Regulations (eCFR)",
+  "license": "US government work, public domain (17 U.S.C. § 105)",
+  "license_url": "https://www.govinfo.gov/link/uscode/17/105",
+  "revision": "eCFR as of 2026-12-28",
+  "title": "49 CFR § 830.5 Immediate notification.",
+  "url": "https://www.ecfr.gov/current/title-49/section-830.5"
+ },
+ "faa-ac/ac-107-2a__p016.txt": {
+  "attribution": "Federal Aviation Administration",
+  "license": "US government work, public domain (17 U.S.C. § 105)",
+  "license_url": "https://www.govinfo.gov/link/uscode/17/105",
+  "revision": "retrieved 2027-01-01",
+  "title": "Advisory Circular AC 107-2A, Small Unmanned Aircraft System, PDF page 16",
+  "url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_107-2A.pdf#page=16"
+ },
+ "faa-ac/ac-107-2a__p019.txt": {
+  "attribution": "Federal Aviation Administration",
+  "license": "US government work, public domain (17 U.S.C. § 105)",
+  "license_url": "https://www.govinfo.gov/link/uscode/17/105",
+  "revision": "retrieved 2027-01-01",
+  "title": "Advisory Circular AC 107-2A, Small Unmanned Aircraft System, PDF page 19",
+  "url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_107-2A.pdf#page=19"
+ },
+ "faa-ac/ac-107-2a__p020.txt": {
+  "attribution": "Federal Aviation Administration",
+  "license": "US government work, public domain (17 U.S.C. § 105)",
+  "license_url": "https://www.govinfo.gov/link/uscode/17/105",
+  "revision": "retrieved 2027-01-01",
+  "title": "Advisory Circular AC 107-2A, Small Unmanned Aircraft System, PDF page 20",
+  "url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_107-2A.pdf#page=20"
+ },
+ "faa-ac/ac-107-2a__p022.txt": {
+  "attribution": "Federal Aviation Administration",
+  "license": "US government work, public domain (17 U.S.C. § 105)",
+  "license_url": "https://www.govinfo.gov/link/uscode/17/105",
+  "revision": "retrieved 2027-01-01",
+  "title": "Advisory Circular AC 107-2A, Small Unmanned Aircraft System, PDF page 22",
+  "url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_107-2A.pdf#page=22"
+ },
+ "faa-ac/ac-107-2a__p023.txt": {
+  "attribution": "Federal Aviation Administration",
+  "license": "US government work, public domain (17 U.S.C. § 105)",
+  "license_url": "https://www.govinfo.gov/link/uscode/17/105",
+  "revision": "retrieved 2027-01-01",
+  "title": "Advisory Circular AC 107-2A, Small Unmanned Aircraft System, PDF page 23",
+  "url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_107-2A.pdf#page=23"
+ },
+ "faa-ac/ac-107-2a__p024.txt": {
+  "attribution": "Federal Aviation Administration",
+  "license": "US government work, public domain (17 U.S.C. § 105)",
+  "license_url": "https://www.govinfo.gov/link/uscode/17/105",
+  "revision": "retrieved 2027-01-01",
+  "title": "Advisory Circular AC 107-2A, Small Unmanned Aircraft System, PDF page 24",
+  "url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_107-2A.pdf#page=24"
+ },
+ "faa-ac/ac-107-2a__p025.txt": {
+  "attribution": "Federal Aviation Administration",
+  "license": "US government work, public domain (17 U.S.C. § 105)",
+  "license_url": "https://www.govinfo.gov/link/uscode/17/105",
+  "revision": "retrieved 2027-01-01",
+  "title": "Advisory Circular AC 107-2A, Small Unmanned Aircraft System, PDF page 25",
+  "url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_107-2A.pdf#page=25"
+ },
+ "faa-ac/ac-107-2a__p026.txt": {
+  "attribution": "Federal Aviation Administration",
+  "license": "US government work, public domain (17 U.S.C. § 105)",
+  "license_url": "https://www.govinfo.gov/link/uscode/17/105",
+  "revision": "retrieved 2027-01-01",
+  "title": "Advisory Circular AC 107-2A, Small Unmanned Aircraft System, PDF page 26",
+  "url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_107-2A.pdf#page=26"
+ },
+ "faa-ac/ac-107-2a__p028.txt": {
+  "attribution": "Federal Aviation Administration",
+  "license": "US government work, public domain (17 U.S.C. § 105)",
+  "license_url": "https://www.govinfo.gov/link/uscode/17/105",
+  "revision": "retrieved 2027-01-01",
+  "title": "Advisory Circular AC 107-2A, Small Unmanned Aircraft System, PDF page 28",
+  "url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_107-2A.pdf#page=28"
+ },
+ "faa-ac/ac-107-2a__p030.txt": {
+  "attribution": "Federal Aviation Administration",
+  "license": "US government work, public domain (17 U.S.C. § 105)",
+  "license_url": "https://www.govinfo.gov/link/uscode/17/105",
+  "revision": "retrieved 2027-01-01",
+  "title": "Advisory Circular AC 107-2A, Small Unmanned Aircraft System, PDF page 30",
+  "url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_107-2A.pdf#page=30"
+ },
+ "faa-ac/ac-107-2a__p031.txt": {
+  "attribution": "Federal Aviation Administration",
+  "license": "US government work, public domain (17 U.S.C. § 105)",
+  "license_url": "https://www.govinfo.gov/link/uscode/17/105",
+  "revision": "retrieved 2027-01-01",
+  "title": "Advisory Circular AC 107-2A, Small Unmanned Aircraft System, PDF page 31",
+  "url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_107-2A.pdf#page=31"
+ },
+ "faa-ac/ac-107-2a__p032.txt": {
+  "attribution": "Federal Aviation Administration",
+  "license": "US government work, public domain (17 U.S.C. § 105)",
+  "license_url": "https://www.govinfo.gov/link/uscode/17/105",
+  "revision": "retrieved 2027-01-01",
+  "title": "Advisory Circular AC 107-2A, Small Unmanned Aircraft System, PDF page 32",
+  "url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_107-2A.pdf#page=32"
+ },
+ "faa-ac/ac-107-2a__p034.txt": {
+  "attribution": "Federal Aviation Administration",
+  "license": "US government work, public domain (17 U.S.C. § 105)",
+  "license_url": "https://www.govinfo.gov/link/uscode/17/105",
+  "revision": "retrieved 2027-01-01",
+  "title": "Advisory Circular AC 107-2A, Small Unmanned Aircraft System, PDF page 34",
+  "url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_107-2A.pdf#page=34"
+ },
+ "faa-ac/ac-107-2a__p040.txt": {
+  "attribution": "Federal Aviation Administration",
+  "license": "US government work, public domain (17 U.S.C. § 105)",
+  "license_url": "https://www.govinfo.gov/link/uscode/17/105",
+  "revision": "retrieved 2027-01-01",
+  "title": "Advisory Circular AC 107-2A, Small Unmanned Aircraft System, PDF page 40",
+  "url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_107-2A.pdf#page=40"
+ },
+ "faa-ac/ac-107-2a__p041.txt": {
+  "attribution": "Federal Aviation Administration",
+  "license": "US government work, public domain (17 U.S.C. § 105)",
+  "license_url": "https://www.govinfo.gov/link/uscode/17/105",
+  "revision": "retrieved 2027-01-01",
+  "title": "Advisory Circular AC 107-2A, Small Unmanned Aircraft System, PDF page 41",
+  "url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_107-2A.pdf#page=41"
+ },
+ "faa-ac/ac-107-2a__p042.txt": {
+  "attribution": "Federal Aviation Administration",
+  "license": "US government work, public domain (17 U.S.C. § 105)",
+  "license_url": "https://www.govinfo.gov/link/uscode/17/105",
+  "revision": "retrieved 2027-01-01",
+  "title": "Advisory Circular AC 107-2A, Small Unmanned Aircraft System, PDF page 42",
+  "url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_107-2A.pdf#page=42"
+ },
+ "faa-ac/ac-107-2a__p043.txt": {
+  "attribution": "Federal Aviation Administration",
+  "license": "US government work, public domain (17 U.S.C. § 105)",
+  "license_url": "https://www.govinfo.gov/link/uscode/17/105",
+  "revision": "retrieved 2027-01-01",
+  "title": "Advisory Circular AC 107-2A, Small Unmanned Aircraft System, PDF page 43",
+  "url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_107-2A.pdf#page=43"
+ },
+ "faa-ac/ac-107-2a__p044.txt": {
+  "attribution": "Federal Aviation Administration",
+  "license": "US government work, public domain (17 U.S.C. § 105)",
+  "license_url": "https://www.govinfo.gov/link/uscode/17/105",
+  "revision": "retrieved 2027-01-01",
+  "title": "Advisory Circular AC 107-2A, Small Unmanned Aircraft System, PDF page 44",
+  "url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_107-2A.pdf#page=44"
+ },
+ "faa-ac/ac-107-2a__p045.txt": {
+  "attribution": "Federal Aviation Administration",
+  "license": "US government work, public domain (17 U.S.C. § 105)",
+  "license_url": "https://www.govinfo.gov/link/uscode/17/105",
+  "revision": "retrieved 2027-01-01",
+  "title": "Advisory Circular AC 107-2A, Small Unmanned Aircraft System, PDF page 45",
+  "url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_107-2A.pdf#page=45"
+ },
+ "faa-ac/ac-107-2a__p046.txt": {
+  "attribution": "Federal Aviation Administration",
+  "license": "US government work, public domain (17 U.S.C. § 105)",
+  "license_url": "https://www.govinfo.gov/link/uscode/17/105",
+  "revision": "retrieved 2027-01-01",
+  "title": "Advisory Circular AC 107-2A, Small Unmanned Aircraft System, PDF page 46",
+  "url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_107-2A.pdf#page=46"
+ },
+ "faa-ac/ac-107-2a__p048.txt": {
+  "attribution": "Federal Aviation Administration",
+  "license": "US government work, public domain (17 U.S.C. § 105)",
+  "license_url": "https://www.govinfo.gov/link/uscode/17/105",
+  "revision": "retrieved 2027-01-01",
+  "title": "Advisory Circular AC 107-2A, Small Unmanned Aircraft System, PDF page 48",
+  "url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_107-2A.pdf#page=48"
+ },
+ "faa-ac/ac-107-2a__p049.txt": {
+  "attribution": "Federal Aviation Administration",
+  "license": "US government work, public domain (17 U.S.C. § 105)",
+  "license_url": "https://www.govinfo.gov/link/uscode/17/105",
+  "revision": "retrieved 2027-01-01",
+  "title": "Advisory Circular AC 107-2A, Small Unmanned Aircraft System, PDF page 49",
+  "url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_107-2A.pdf#page=49"
+ },
+ "faa-ac/ac-107-2a__p050.txt": {
+  "attribution": "Federal Aviation Administration",
+  "license": "US government work, public domain (17 U.S.C. § 105)",
+  "license_url": "https://www.govinfo.gov/link/uscode/17/105",
+  "revision": "retrieved 2027-01-01",
+  "title": "Advisory Circular AC 107-2A, Small Unmanned Aircraft System, PDF page 50",
+  "url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_107-2A.pdf#page=50"
+ },
+ "faa-ac/ac-107-2a__p054.txt": {
+  "attribution": "Federal Aviation Administration",
+  "license": "US government work, public domain (17 U.S.C. § 105)",
+  "license_url": "https://www.govinfo.gov/link/uscode/17/105",
+  "revision": "retrieved 2027-01-01",
+  "title": "Advisory Circular AC 107-2A, Small Unmanned Aircraft System, PDF page 54",
+  "url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_107-2A.pdf#page=54"
+ },
+ "faa-ac/ac-107-2a__p055.txt": {
+  "attribution": "Federal Aviation Administration",
+  "license": "US government work, public domain (17 U.S.C. § 105)",
+  "license_url": "https://www.govinfo.gov/link/uscode/17/105",
+  "revision": "retrieved 2027-01-01",
+  "title": "Advisory Circular AC 107-2A, Small Unmanned Aircraft System, PDF page 55",
+  "url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_107-2A.pdf#page=55"
+ },
+ "faa-ac/ac-107-2a__p056.txt": {
+  "attribution": "Federal Aviation Administration",
+  "license": "US government work, public domain (17 U.S.C. § 105)",
+  "license_url": "https://www.govinfo.gov/link/uscode/17/105",
+  "revision": "retrieved 2027-01-01",
+  "title": "Advisory Circular AC 107-2A, Small Unmanned Aircraft System, PDF page 56",
+  "url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_107-2A.pdf#page=56"
+ },
+ "faa-ac/ac-107-2a__p059.txt": {
+  "attribution": "Federal Aviation Administration",
+  "license": "US government work, public domain (17 U.S.C. § 105)",
+  "license_url": "https://www.govinfo.gov/link/uscode/17/105",
+  "revision": "retrieved 2027-01-01",
+  "title": "Advisory Circular AC 107-2A, Small Unmanned Aircraft System, PDF page 59",
+  "url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_107-2A.pdf#page=59"
+ },
+ "faa-ac/ac-107-2a__p061.txt": {
+  "attribution": "Federal Aviation Administration",
+  "license": "US government work, public domain (17 U.S.C. § 105)",
+  "license_url": "https://www.govinfo.gov/link/uscode/17/105",
+  "revision": "retrieved 2027-01-01",
+  "title": "Advisory Circular AC 107-2A, Small Unmanned Aircraft System, PDF page 61",
+  "url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_107-2A.pdf#page=61"
+ },
+ "faa-ac/ac-107-2a__p063.txt": {
+  "attribution": "Federal Aviation Administration",
+  "license": "US government work, public domain (17 U.S.C. § 105)",
+  "license_url": "https://www.govinfo.gov/link/uscode/17/105",
+  "revision": "retrieved 2027-01-01",
+  "title": "Advisory Circular AC 107-2A, Small Unmanned Aircraft System, PDF page 63",
+  "url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_107-2A.pdf#page=63"
+ },
+ "faa-ac/ac-107-2a__p065.txt": {
+  "attribution": "Federal Aviation Administration",
+  "license": "US government work, public domain (17 U.S.C. § 105)",
+  "license_url": "https://www.govinfo.gov/link/uscode/17/105",
+  "revision": "retrieved 2027-01-01",
+  "title": "Advisory Circular AC 107-2A, Small Unmanned Aircraft System, PDF page 65",
+  "url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_107-2A.pdf#page=65"
+ },
+ "faa-ac/ac-107-2a__p072.txt": {
+  "attribution": "Federal Aviation Administration",
+  "license": "US government work, public domain (17 U.S.C. § 105)",
+  "license_url": "https://www.govinfo.gov/link/uscode/17/105",
+  "revision": "retrieved 2027-01-01",
+  "title": "Advisory Circular AC 107-2A, Small Unmanned Aircraft System, PDF page 72",
+  "url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_107-2A.pdf#page=72"
+ },
+ "faa-ac/ac-107-2a__p073.txt": {
+  "attribution": "Federal Aviation Administration",
+  "license": "US government work, public domain (17 U.S.C. § 105)",
+  "license_url": "https://www.govinfo.gov/link/uscode/17/105",
+  "revision": "retrieved 2027-01-01",
+  "title": "Advisory Circular AC 107-2A, Small Unmanned Aircraft System, PDF page 73",
+  "url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_107-2A.pdf#page=73"
+ },
+ "faa-ac/ac-107-2a__p074.txt": {
+  "attribution": "Federal Aviation Administration",
+  "license": "US government work, public domain (17 U.S.C. § 105)",
+  "license_url": "https://www.govinfo.gov/link/uscode/17/105",
+  "revision": "retrieved 2027-01-01",
+  "title": "Advisory Circular AC 107-2A, Small Unmanned Aircraft System, PDF page 74",
+  "url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_107-2A.pdf#page=74"
+ },
+ "faa-ac/ac-107-2a__p078.txt": {
+  "attribution": "Federal Aviation Administration",
+  "license": "US government work, public domain (17 U.S.C. § 105)",
+  "license_url": "https://www.govinfo.gov/link/uscode/17/105",
+  "revision": "retrieved 2027-01-01",
+  "title": "Advisory Circular AC 107-2A, Small Unmanned Aircraft System, PDF page 78",
+  "url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_107-2A.pdf#page=78"
+ },
+ "faa-ac/ac-107-2a__p080.txt": {
+  "attribution": "Federal Aviation Administration",
+  "license": "US government work, public domain (17 U.S.C. § 105)",
+  "license_url": "https://www.govinfo.gov/link/uscode/17/105",
+  "revision": "retrieved 2027-01-01",
+  "title": "Advisory Circular AC 107-2A, Small Unmanned Aircraft System, PDF page 80",
+  "url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_107-2A.pdf#page=80"
+ },
+ "faa-ac/ac-107-2a__p081.txt": {
+  "attribution": "Federal Aviation Administration",
+  "license": "US government work, public domain (17 U.S.C. § 105)",
+  "license_url": "https://www.govinfo.gov/link/uscode/17/105",
+  "revision": "retrieved 2027-01-01",
+  "title": "Advisory Circular AC 107-2A, Small Unmanned Aircraft System, PDF page 81",
+  "url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_107-2A.pdf#page=81"
+ },
+ "faa-ac/ac-107-2a__p082.txt": {
+  "attribution": "Federal Aviation Administration",
+  "license": "US government work, public domain (17 U.S.C. § 105)",
+  "license_url": "https://www.govinfo.gov/link/uscode/17/105",
+  "revision": "retrieved 2027-01-01",
+  "title": "Advisory Circular AC 107-2A, Small Unmanned Aircraft System, PDF page 82",
+  "url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_107-2A.pdf#page=82"
+ },
+ "faa-ac/ac-107-2a__p084.txt": {
+  "attribution": "Federal Aviation Administration",
+  "license": "US government work, public domain (17 U.S.C. § 105)",
+  "license_url": "https://www.govinfo.gov/link/uscode/17/105",
+  "revision": "retrieved 2027-01-01",
+  "title": "Advisory Circular AC 107-2A, Small Unmanned Aircraft System, PDF page 84",
+  "url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_107-2A.pdf#page=84"
+ },
+ "faa-ac/ac-107-2a__p085.txt": {
+  "attribution": "Federal Aviation Administration",
+  "license": "US government work, public domain (17 U.S.C. § 105)",
+  "license_url": "https://www.govinfo.gov/link/uscode/17/105",
+  "revision": "retrieved 2027-01-01",
+  "title": "Advisory Circular AC 107-2A, Small Unmanned Aircraft System, PDF page 85",
+  "url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_107-2A.pdf#page=85"
+ },
+ "faa-ac/ac-107-2a__p087.txt": {
+  "attribution": "Federal Aviation Administration",
+  "license": "US government work, public domain (17 U.S.C. § 105)",
+  "license_url": "https://www.govinfo.gov/link/uscode/17/105",
+  "revision": "retrieved 2027-01-01",
+  "title": "Advisory Circular AC 107-2A, Small Unmanned Aircraft System, PDF page 87",
+  "url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_107-2A.pdf#page=87"
+ },
+ "faa-ac/ac-107-2a__p090.txt": {
+  "attribution": "Federal Aviation Administration",
+  "license": "US government work, public domain (17 U.S.C. § 105)",
+  "license_url": "https://www.govinfo.gov/link/uscode/17/105",
+  "revision": "retrieved 2027-01-01",
+  "title": "Advisory Circular AC 107-2A, Small Unmanned Aircraft System, PDF page 90",
+  "url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_107-2A.pdf#page=90"
+ },
+ "faa-ac/ac-107-2a__p091.txt": {
+  "attribution": "Federal Aviation Administration",
+  "license": "US government work, public domain (17 U.S.C. § 105)",
+  "license_url": "https://www.govinfo.gov/link/uscode/17/105",
+  "revision": "retrieved 2027-01-01",
+  "title": "Advisory Circular AC 107-2A, Small Unmanned Aircraft System, PDF page 91",
+  "url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_107-2A.pdf#page=91"
+ },
+ "faa-ac/ac-107-2a__p092.txt": {
+  "attribution": "Federal Aviation Administration",
+  "license": "US government work, public domain (17 U.S.C. § 105)",
+  "license_url": "https://www.govinfo.gov/link/uscode/17/105",
+  "revision": "retrieved 2027-01-01",
+  "title": "Advisory Circular AC 107-2A, Small Unmanned Aircraft System, PDF page 92",
+  "url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_107-2A.pdf#page=92"
+ },
+ "faa-ac/ac-107-2a__p094.txt": {
+  "attribution": "Federal Aviation Administration",
+  "license": "US government work, public domain (17 U.S.C. § 105)",
+  "license_url": "https://www.govinfo.gov/link/uscode/17/105",
+  "revision": "retrieved 2027-01-01",
+  "title": "Advisory Circular AC 107-2A, Small Unmanned Aircraft System, PDF page 94",
+  "url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_107-2A.pdf#page=94"
+ },
+ "faa-ac/ac-107-2a__p095.txt": {
+  "attribution": "Federal Aviation Administration",
+  "license": "US government work, public domain (17 U.S.C. § 105)",
+  "license_url": "https://www.govinfo.gov/link/uscode/17/105",
+  "revision": "retrieved 2027-01-01",
+  "title": "Advisory Circular AC 107-2A, Small Unmanned Aircraft System, PDF page 95",
+  "url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_107-2A.pdf#page=95"
+ },
+ "faa-ac/ac-107-2a__p101.txt": {
+  "attribution": "Federal Aviation Administration",
+  "license": "US government work, public domain (17 U.S.C. § 105)",
+  "license_url": "https://www.govinfo.gov/link/uscode/17/105",
+  "revision": "retrieved 2027-01-01",
+  "title": "Advisory Circular AC 107-2A, Small Unmanned Aircraft System, PDF page 101",
+  "url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_107-2A.pdf#page=101"
+ },
+ "faa-ac/ac-107-2a__p103.txt": {
+  "attribution": "Federal Aviation Administration",
+  "license": "US government work, public domain (17 U.S.C. § 105)",
+  "license_url": "https://www.govinfo.gov/link/uscode/17/105",
+  "revision": "retrieved 2027-01-01",
+  "title": "Advisory Circular AC 107-2A, Small Unmanned Aircraft System, PDF page 103",
+  "url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_107-2A.pdf#page=103"
+ },
+ "faa-aim/aim_2-1.txt": {
+  "attribution": "Aeronautical Information Manual, Federal Aviation Administration",
+  "license": "US government work, public domain (17 U.S.C. § 105)",
+  "license_url": "https://www.govinfo.gov/link/uscode/17/105",
+  "revision": "retrieved 2027-01-01",
+  "title": "Aeronautical Information Manual, Chapter 2. Aeronautical Lighting and Other Airport Visual Aids, Section 1",
+  "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap2_section_1.html"
+ },
+ "faa-aim/aim_2-2.txt": {
+  "attribution": "Aeronautical Information Manual, Federal Aviation Administration",
+  "license": "US government work, public domain (17 U.S.C. § 105)",
+  "license_url": "https://www.govinfo.gov/link/uscode/17/105",
+  "revision": "retrieved 2027-01-01",
+  "title": "Aeronautical Information Manual, Chapter 2. Aeronautical Lighting and Other Airport Visual Aids, Section 2",
+  "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap2_section_2.html"
+ },
+ "faa-aim/aim_2-3.txt": {
+  "attribution": "Aeronautical Information Manual, Federal Aviation Administration",
+  "license": "US government work, public domain (17 U.S.C. § 105)",
+  "license_url": "https://www.govinfo.gov/link/uscode/17/105",
+  "revision": "retrieved 2027-01-01",
+  "title": "Aeronautical Information Manual, Chapter 2. Aeronautical Lighting and Other Airport Visual Aids, Section 3",
+  "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap2_section_3.html"
+ },
+ "faa-aim/aim_3-1.txt": {
+  "attribution": "Aeronautical Information Manual, Federal Aviation Administration",
+  "license": "US government work, public domain (17 U.S.C. § 105)",
+  "license_url": "https://www.govinfo.gov/link/uscode/17/105",
+  "revision": "retrieved 2027-01-01",
+  "title": "Aeronautical Information Manual, Chapter 3. Airspace, Section 1",
+  "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap3_section_1.html"
+ },
+ "faa-aim/aim_3-2.txt": {
+  "attribution": "Aeronautical Information Manual, Federal Aviation Administration",
+  "license": "US government work, public domain (17 U.S.C. § 105)",
+  "license_url": "https://www.govinfo.gov/link/uscode/17/105",
+  "revision": "retrieved 2027-01-01",
+  "title": "Aeronautical Information Manual, Chapter 3. Airspace, Section 2",
+  "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap3_section_2.html"
+ },
+ "faa-aim/aim_3-3.txt": {
+  "attribution": "Aeronautical Information Manual, Federal Aviation Administration",
+  "license": "US government work, public domain (17 U.S.C. § 105)",
+  "license_url": "https://www.govinfo.gov/link/uscode/17/105",
+  "revision": "retrieved 2027-01-01",
+  "title": "Aeronautical Information Manual, Chapter 3. Airspace, Section 3",
+  "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap3_section_3.html"
+ },
+ "faa-aim/aim_3-4.txt": {
+  "attribution": "Aeronautical Information Manual, Federal Aviation Administration",
+  "license": "US government work, public domain (17 U.S.C. § 105)",
+  "license_url": "https://www.govinfo.gov/link/uscode/17/105",
+  "revision": "retrieved 2027-01-01",
+  "title": "Aeronautical Information Manual, Chapter 3. Airspace, Section 4",
+  "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap3_section_4.html"
+ },
+ "faa-aim/aim_3-5.txt": {
+  "attribution": "Aeronautical Information Manual, Federal Aviation Administration",
+  "license": "US government work, public domain (17 U.S.C. § 105)",
+  "license_url": "https://www.govinfo.gov/link/uscode/17/105",
+  "revision": "retrieved 2027-01-01",
+  "title": "Aeronautical Information Manual, Chapter 3. Airspace, Section 5",
+  "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap3_section_5.html"
+ },
+ "faa-aim/aim_4-1.txt": {
+  "attribution": "Aeronautical Information Manual, Federal Aviation Administration",
+  "license": "US government work, public domain (17 U.S.C. § 105)",
+  "license_url": "https://www.govinfo.gov/link/uscode/17/105",
+  "revision": "retrieved 2027-01-01",
+  "title": "Aeronautical Information Manual, Chapter 4. Air Traffic Control, Section 1",
+  "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_1.html"
+ },
+ "faa-aim/aim_4-2.txt": {
+  "attribution": "Aeronautical Information Manual, Federal Aviation Administration",
+  "license": "US government work, public domain (17 U.S.C. § 105)",
+  "license_url": "https://www.govinfo.gov/link/uscode/17/105",
+  "revision": "retrieved 2027-01-01",
+  "title": "Aeronautical Information Manual, Chapter 4. Air Traffic Control, Section 2",
+  "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_2.html"
+ },
+ "faa-aim/aim_4-3.txt": {
+  "attribution": "Aeronautical Information Manual, Federal Aviation Administration",
+  "license": "US government work, public domain (17 U.S.C. § 105)",
+  "license_url": "https://www.govinfo.gov/link/uscode/17/105",
+  "revision": "retrieved 2027-01-01",
+  "title": "Aeronautical Information Manual, Chapter 4. Air Traffic Control, Section 3",
+  "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_3.html"
+ },
+ "faa-aim/aim_5-1.txt": {
+  "attribution": "Aeronautical Information Manual, Federal Aviation Administration",
+  "license": "US government work, public domain (17 U.S.C. § 105)",
+  "license_url": "https://www.govinfo.gov/link/uscode/17/105",
+  "revision": "retrieved 2027-01-01",
+  "title": "Aeronautical Information Manual, Chapter 5. Air Traffic Procedures, Section 1",
+  "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_1.html"
+ },
+ "faa-aim/aim_7-1.txt": {
+  "attribution": "Aeronautical Information Manual, Federal Aviation Administration",
+  "license": "US government work, public domain (17 U.S.C. § 105)",
+  "license_url": "https://www.govinfo.gov/link/uscode/17/105",
+  "revision": "retrieved 2027-01-01",
+  "title": "Aeronautical Information Manual, Chapter 7. Safety of Flight, Section 1",
+  "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap7_section_1.html"
+ },
+ "faa-aim/aim_7-5.txt": {
+  "attribution": "Aeronautical Information Manual, Federal Aviation Administration",
+  "license": "US government work, public domain (17 U.S.C. § 105)",
+  "license_url": "https://www.govinfo.gov/link/uscode/17/105",
+  "revision": "retrieved 2027-01-01",
+  "title": "Aeronautical Information Manual, Chapter 7. Safety of Flight, Section 5",
+  "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap7_section_5.html"
+ },
+ "faa-aim/aim_7-6.txt": {
+  "attribution": "Aeronautical Information Manual, Federal Aviation Administration",
+  "license": "US government work, public domain (17 U.S.C. § 105)",
+  "license_url": "https://www.govinfo.gov/link/uscode/17/105",
+  "revision": "retrieved 2027-01-01",
+  "title": "Aeronautical Information Manual, Chapter 7. Safety of Flight, Section 6",
+  "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap7_section_6.html"
+ },
+ "faa-aim/aim_8-1.txt": {
+  "attribution": "Aeronautical Information Manual, Federal Aviation Administration",
+  "license": "US government work, public domain (17 U.S.C. § 105)",
+  "license_url": "https://www.govinfo.gov/link/uscode/17/105",
+  "revision": "retrieved 2027-01-01",
+  "title": "Aeronautical Information Manual, Chapter 8. Medical Facts for Pilots, Section 1",
+  "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap8_section_1.html"
+ },
+ "faa-aim/aim_9-1.txt": {
+  "attribution": "Aeronautical Information Manual, Federal Aviation Administration",
+  "license": "US government work, public domain (17 U.S.C. § 105)",
+  "license_url": "https://www.govinfo.gov/link/uscode/17/105",
+  "revision": "retrieved 2027-01-01",
+  "title": "Aeronautical Information Manual, Chapter 9. Aeronautical Charts and Related Publications, Section 1",
+  "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap9_section_1.html"
+ },
+ "faa-study-guide/study-guide__p020.txt": {
+  "attribution": "Federal Aviation Administration",
+  "license": "US government work, public domain (17 U.S.C. § 105)",
+  "license_url": "https://www.govinfo.gov/link/uscode/17/105",
+  "revision": "retrieved 2027-01-01",
+  "title": "Remote Pilot – Small Unmanned Aircraft Systems Study Guide (FAA-G-8082-22), PDF page 20",
+  "url": "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/remote_pilot_study_guide.pdf#page=20"
+ },
+ "faa-study-guide/study-guide__p029.txt": {
+  "attribution": "Federal Aviation Administration",
+  "license": "US government work, public domain (17 U.S.C. § 105)",
+  "license_url": "https://www.govinfo.gov/link/uscode/17/105",
+  "revision": "retrieved 2027-01-01",
+  "title": "Remote Pilot – Small Unmanned Aircraft Systems Study Guide (FAA-G-8082-22), PDF page 29",
+  "url": "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/remote_pilot_study_guide.pdf#page=29"
+ },
+ "faa-study-guide/study-guide__p030.txt": {
+  "attribution": "Federal Aviation Administration",
+  "license": "US government work, public domain (17 U.S.C. § 105)",
+  "license_url": "https://www.govinfo.gov/link/uscode/17/105",
+  "revision": "retrieved 2027-01-01",
+  "title": "Remote Pilot – Small Unmanned Aircraft Systems Study Guide (FAA-G-8082-22), PDF page 30",
+  "url": "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/remote_pilot_study_guide.pdf#page=30"
+ },
+ "faa-study-guide/study-guide__p031.txt": {
+  "attribution": "Federal Aviation Administration",
+  "license": "US government work, public domain (17 U.S.C. § 105)",
+  "license_url": "https://www.govinfo.gov/link/uscode/17/105",
+  "revision": "retrieved 2027-01-01",
+  "title": "Remote Pilot – Small Unmanned Aircraft Systems Study Guide (FAA-G-8082-22), PDF page 31",
+  "url": "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/remote_pilot_study_guide.pdf#page=31"
+ },
+ "faa-study-guide/study-guide__p032.txt": {
+  "attribution": "Federal Aviation Administration",
+  "license": "US government work, public domain (17 U.S.C. § 105)",
+  "license_url": "https://www.govinfo.gov/link/uscode/17/105",
+  "revision": "retrieved 2027-01-01",
+  "title": "Remote Pilot – Small Unmanned Aircraft Systems Study Guide (FAA-G-8082-22), PDF page 32",
+  "url": "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/remote_pilot_study_guide.pdf#page=32"
+ },
+ "faa-study-guide/study-guide__p033.txt": {
+  "attribution": "Federal Aviation Administration",
+  "license": "US government work, public domain (17 U.S.C. § 105)",
+  "license_url": "https://www.govinfo.gov/link/uscode/17/105",
+  "revision": "retrieved 2027-01-01",
+  "title": "Remote Pilot – Small Unmanned Aircraft Systems Study Guide (FAA-G-8082-22), PDF page 33",
+  "url": "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/remote_pilot_study_guide.pdf#page=33"
+ },
+ "faa-study-guide/study-guide__p034.txt": {
+  "attribution": "Federal Aviation Administration",
+  "license": "US government work, public domain (17 U.S.C. § 105)",
+  "license_url": "https://www.govinfo.gov/link/uscode/17/105",
+  "revision": "retrieved 2027-01-01",
+  "title": "Remote Pilot – Small Unmanned Aircraft Systems Study Guide (FAA-G-8082-22), PDF page 34",
+  "url": "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/remote_pilot_study_guide.pdf#page=34"
+ },
+ "faa-study-guide/study-guide__p035.txt": {
+  "attribution": "Federal Aviation Administration",
+  "license": "US government work, public domain (17 U.S.C. § 105)",
+  "license_url": "https://www.govinfo.gov/link/uscode/17/105",
+  "revision": "retrieved 2027-01-01",
+  "title": "Remote Pilot – Small Unmanned Aircraft Systems Study Guide (FAA-G-8082-22), PDF page 35",
+  "url": "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/remote_pilot_study_guide.pdf#page=35"
+ },
+ "faa-study-guide/study-guide__p038.txt": {
+  "attribution": "Federal Aviation Administration",
+  "license": "US government work, public domain (17 U.S.C. § 105)",
+  "license_url": "https://www.govinfo.gov/link/uscode/17/105",
+  "revision": "retrieved 2027-01-01",
+  "title": "Remote Pilot – Small Unmanned Aircraft Systems Study Guide (FAA-G-8082-22), PDF page 38",
+  "url": "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/remote_pilot_study_guide.pdf#page=38"
+ },
+ "faa-study-guide/study-guide__p041.txt": {
+  "attribution": "Federal Aviation Administration",
+  "license": "US government work, public domain (17 U.S.C. § 105)",
+  "license_url": "https://www.govinfo.gov/link/uscode/17/105",
+  "revision": "retrieved 2027-01-01",
+  "title": "Remote Pilot – Small Unmanned Aircraft Systems Study Guide (FAA-G-8082-22), PDF page 41",
+  "url": "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/remote_pilot_study_guide.pdf#page=41"
+ },
+ "faa-study-guide/study-guide__p049.txt": {
+  "attribution": "Federal Aviation Administration",
+  "license": "US government work, public domain (17 U.S.C. § 105)",
+  "license_url": "https://www.govinfo.gov/link/uscode/17/105",
+  "revision": "retrieved 2027-01-01",
+  "title": "Remote Pilot – Small Unmanned Aircraft Systems Study Guide (FAA-G-8082-22), PDF page 49",
+  "url": "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/remote_pilot_study_guide.pdf#page=49"
+ },
+ "faa-study-guide/study-guide__p055.txt": {
+  "attribution": "Federal Aviation Administration",
+  "license": "US government work, public domain (17 U.S.C. § 105)",
+  "license_url": "https://www.govinfo.gov/link/uscode/17/105",
+  "revision": "retrieved 2027-01-01",
+  "title": "Remote Pilot – Small Unmanned Aircraft Systems Study Guide (FAA-G-8082-22), PDF page 55",
+  "url": "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/remote_pilot_study_guide.pdf#page=55"
+ },
+ "faa-study-guide/study-guide__p056.txt": {
+  "attribution": "Federal Aviation Administration",
+  "license": "US government work, public domain (17 U.S.C. § 105)",
+  "license_url": "https://www.govinfo.gov/link/uscode/17/105",
+  "revision": "retrieved 2027-01-01",
+  "title": "Remote Pilot – Small Unmanned Aircraft Systems Study Guide (FAA-G-8082-22), PDF page 56",
+  "url": "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/remote_pilot_study_guide.pdf#page=56"
+ },
+ "faa-study-guide/study-guide__p057.txt": {
+  "attribution": "Federal Aviation Administration",
+  "license": "US government work, public domain (17 U.S.C. § 105)",
+  "license_url": "https://www.govinfo.gov/link/uscode/17/105",
+  "revision": "retrieved 2027-01-01",
+  "title": "Remote Pilot – Small Unmanned Aircraft Systems Study Guide (FAA-G-8082-22), PDF page 57",
+  "url": "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/remote_pilot_study_guide.pdf#page=57"
+ },
+ "faa-study-guide/study-guide__p059.txt": {
+  "attribution": "Federal Aviation Administration",
+  "license": "US government work, public domain (17 U.S.C. § 105)",
+  "license_url": "https://www.govinfo.gov/link/uscode/17/105",
+  "revision": "retrieved 2027-01-01",
+  "title": "Remote Pilot – Small Unmanned Aircraft Systems Study Guide (FAA-G-8082-22), PDF page 59",
+  "url": "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/remote_pilot_study_guide.pdf#page=59"
+ },
+ "faa-study-guide/study-guide__p061.txt": {
+  "attribution": "Federal Aviation Administration",
+  "license": "US government work, public domain (17 U.S.C. § 105)",
+  "license_url": "https://www.govinfo.gov/link/uscode/17/105",
+  "revision": "retrieved 2027-01-01",
+  "title": "Remote Pilot – Small Unmanned Aircraft Systems Study Guide (FAA-G-8082-22), PDF page 61",
+  "url": "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/remote_pilot_study_guide.pdf#page=61"
+ },
+ "faa-study-guide/study-guide__p064.txt": {
+  "attribution": "Federal Aviation Administration",
+  "license": "US government work, public domain (17 U.S.C. § 105)",
+  "license_url": "https://www.govinfo.gov/link/uscode/17/105",
+  "revision": "retrieved 2027-01-01",
+  "title": "Remote Pilot – Small Unmanned Aircraft Systems Study Guide (FAA-G-8082-22), PDF page 64",
+  "url": "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/remote_pilot_study_guide.pdf#page=64"
+ },
+ "faa-study-guide/study-guide__p071.txt": {
+  "attribution": "Federal Aviation Administration",
+  "license": "US government work, public domain (17 U.S.C. § 105)",
+  "license_url": "https://www.govinfo.gov/link/uscode/17/105",
+  "revision": "retrieved 2027-01-01",
+  "title": "Remote Pilot – Small Unmanned Aircraft Systems Study Guide (FAA-G-8082-22), PDF page 71",
+  "url": "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/remote_pilot_study_guide.pdf#page=71"
+ },
+ "faa-study-guide/study-guide__p072.txt": {
+  "attribution": "Federal Aviation Administration",
+  "license": "US government work, public domain (17 U.S.C. § 105)",
+  "license_url": "https://www.govinfo.gov/link/uscode/17/105",
+  "revision": "retrieved 2027-01-01",
+  "title": "Remote Pilot – Small Unmanned Aircraft Systems Study Guide (FAA-G-8082-22), PDF page 72",
+  "url": "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/remote_pilot_study_guide.pdf#page=72"
+ },
+ "faa-study-guide/study-guide__p073.txt": {
+  "attribution": "Federal Aviation Administration",
+  "license": "US government work, public domain (17 U.S.C. § 105)",
+  "license_url": "https://www.govinfo.gov/link/uscode/17/105",
+  "revision": "retrieved 2027-01-01",
+  "title": "Remote Pilot – Small Unmanned Aircraft Systems Study Guide (FAA-G-8082-22), PDF page 73",
+  "url": "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/remote_pilot_study_guide.pdf#page=73"
+ }
+}

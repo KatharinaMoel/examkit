@@ -1,0 +1,2861 @@
+[
+ {
+  "id": "p107-applies-to",
+  "deck": "regulations",
+  "q": "Which matters of civil small unmanned aircraft systems in the United States does part 107 apply to?",
+  "a": "Registration, airman certification, and operation (apart from the exceptions in paragraph (b)), and also the eligibility of the systems to operate over human beings.",
+  "key": [
+   "registration",
+   "airman certification",
+   "operation",
+   "eligibility to operate over human beings"
+  ],
+  "quote": "Except as provided in paragraph (b) of this section, this part applies to the registration, airman certification, and operation of civil small unmanned aircraft systems within the United States. This part also applies to the eligibility of civil small unmanned aircraft systems to operate over human beings in the United States.",
+  "src": "source:cfr/cfr14-107-1.txt",
+  "p": 1,
+  "covers": [
+   "I.A.K1"
+  ]
+ },
+ {
+  "id": "p107-not-applicable",
+  "deck": "regulations",
+  "q": "Which four kinds of operation fall outside part 107?",
+  "a": "Air carrier operations; aircraft subject to 49 U.S.C. 44809; operations under a section 333 or 49 U.S.C. 44807 exemption, unless the exemption says otherwise; and operations someone elects to conduct under part 91 with a small UAS that has an airworthiness certificate.",
+  "key": [
+   "air carrier operations",
+   "49 U.S.C. 44809",
+   "exemption holders",
+   "part 91 with airworthiness certificate"
+  ],
+  "quote": "§ 107.1 Applicability. […] This part does not apply to the following: (1) Air carrier operations; (2) Any aircraft subject to the provisions of 49 U.S.C. 44809; (3) Any operation that the holder of an exemption under section 333 of Public Law 112-95 or 49 U.S.C. 44807 elects to conduct pursuant to the exemption, unless otherwise specified in the exemption; or (4) Any operation that a person elects to conduct under part 91 of this chapter with a small unmanned aircraft system that has been issued an airworthiness certificate.",
+  "src": "source:cfr/cfr14-107-1.txt",
+  "p": 1,
+  "covers": [
+   "I.A.K1"
+  ]
+ },
+ {
+  "id": "p107-part21-only-category4",
+  "deck": "regulations",
+  "q": "In which case do the part 21 certification provisions matter for a small UAS that is operated under part 107?",
+  "a": "Only when the small UAS will operate over human beings in accordance with § 107.140. Otherwise the part 21 provisions do not apply.",
+  "key": [
+   "only over people under § 107.140",
+   "otherwise part 21 does not apply"
+  ],
+  "quote": "The provisions of part 21 of this chapter do not apply to small unmanned aircraft systems operated under this part unless the small unmanned aircraft system will operate over human beings in accordance with § 107.140.",
+  "src": "source:cfr/cfr14-107-2.txt",
+  "p": 3,
+  "covers": [
+   "I.A.K1",
+   "I.E.K3d"
+  ]
+ },
+ {
+  "id": "p107-def-small-unmanned-aircraft",
+  "deck": "regulations",
+  "q": "Your aircraft weighs 53 pounds empty, and you attach a 4-pound camera. Is it still a small unmanned aircraft under part 107?",
+  "a": "No. A small unmanned aircraft weighs less than 55 pounds on takeoff, and everything on board or attached counts. Here the total is 57 pounds.",
+  "key": [
+   "less than 55 pounds",
+   "on takeoff",
+   "everything on board or attached counts"
+  ],
+  "quote": "Small unmanned aircraft means an unmanned aircraft weighing less than 55 pounds on takeoff, including everything that is on board or otherwise attached to the aircraft.",
+  "src": "source:cfr/cfr14-107-3.txt",
+  "p": 1,
+  "covers": [
+   "I.A.K2"
+  ]
+ },
+ {
+  "id": "p107-def-small-uas",
+  "deck": "regulations",
+  "q": "What does the term \"small unmanned aircraft system\" include that \"small unmanned aircraft\" alone does not?",
+  "a": "The associated elements required for safe and efficient operation of the aircraft in the national airspace system, including the communication links and the components that control the aircraft.",
+  "key": [
+   "associated elements",
+   "communication links",
+   "control components"
+  ],
+  "quote": "Small unmanned aircraft system (small UAS) means a small unmanned aircraft and its associated elements (including communication links and the components that control the small unmanned aircraft) that are required for the safe and efficient operation of the small unmanned aircraft in the national airspace system.",
+  "src": "source:cfr/cfr14-107-3.txt",
+  "p": 1,
+  "covers": [
+   "I.A.K2"
+  ]
+ },
+ {
+  "id": "p107-def-unmanned-aircraft",
+  "deck": "regulations",
+  "q": "By which criterion does part 107 decide that an aircraft is \"unmanned\"?",
+  "a": "It is operated without the possibility of direct human intervention from within or on the aircraft.",
+  "key": [
+   "no direct human intervention",
+   "from within or on the aircraft"
+  ],
+  "quote": "Unmanned aircraft means an aircraft operated without the possibility of direct human intervention from within or on the aircraft.",
+  "src": "source:cfr/cfr14-107-3.txt",
+  "p": 3,
+  "covers": [
+   "I.A.K2"
+  ]
+ },
+ {
+  "id": "p107-def-control-station",
+  "deck": "regulations",
+  "q": "A pilot steers the drone from a tablet. Which part 107 term fits the tablet, and why?",
+  "a": "Control station: it is the interface the remote pilot uses to control the flight path of the small unmanned aircraft.",
+  "key": [
+   "control station",
+   "interface for the flight path"
+  ],
+  "quote": "Control station means an interface used by the remote pilot to control the flight path of the small unmanned aircraft.",
+  "src": "source:cfr/cfr14-107-3.txt",
+  "p": 3,
+  "covers": [
+   "I.A.K2"
+  ]
+ },
+ {
+  "id": "p107-def-visual-observer",
+  "deck": "regulations",
+  "q": "Who makes someone a visual observer, and what is the observer there for?",
+  "a": "The remote pilot in command designates the visual observer. The observer helps the remote pilot in command and the person manipulating the controls to see and avoid other air traffic or objects aloft or on the ground.",
+  "key": [
+   "designated by remote PIC",
+   "see and avoid",
+   "traffic and objects"
+  ],
+  "quote": "Visual observer means a person who is designated by the remote pilot in command to assist the remote pilot in command and the person manipulating the flight controls of the small UAS to see and avoid other air traffic or objects aloft or on the ground.",
+  "src": "source:cfr/cfr14-107-3.txt",
+  "p": 1,
+  "covers": [
+   "I.A.K2",
+   "I.B.K11"
+  ]
+ },
+ {
+  "id": "p107-falsification-sanctions",
+  "deck": "regulations",
+  "q": "What can follow when somebody makes a fraudulent or intentionally false statement in a document submitted to the FAA (14 CFR § 3.403)?",
+  "a": "It is a basis for denying, suspending, modifying or revoking a certificate or authorization that the person holds, or for a civil penalty.",
+  "key": [
+   "suspension or revocation",
+   "certificate or authorization",
+   "civil penalty"
+  ],
+  "quote": "(d) The commission by any person of an act prohibited under paragraphs (a) through (c) of this section is a basis for: (1) Denying, suspending, modifying, revoking, rescinding, removing, or withdrawing any acceptance, application, approval, authorization, certificate, rating, declaration, designation, qualification, request for reconsideration, or similar, issued or granted by the Administrator and held by that person; or (2) A civil penalty.",
+  "src": "source:cfr/cfr14-3-403.txt",
+  "p": 1,
+  "covers": [
+   "I.A.K3"
+  ]
+ },
+ {
+  "id": "p107-falsification-who",
+  "deck": "regulations",
+  "q": "Besides false statements, what about leaving something out: when does 14 CFR § 3.403 forbid an omission in a submitted document?",
+  "a": "When a person knowingly omits a material fact, or causes it to be omitted.",
+  "key": [
+   "knowingly",
+   "material fact"
+  ],
+  "quote": "(c) No person may knowingly omit, or cause to be omitted, a material fact in: (1) Any document in any format, submitted under any provision referenced in § 3.401, consisting of or related to any acceptance, application, approval, authorization, certificate, rating, declaration, designation, qualification, record, report, request for reconsideration, or similar;",
+  "src": "source:cfr/cfr14-3-403.txt",
+  "p": 2,
+  "covers": [
+   "I.A.K3"
+  ]
+ },
+ {
+  "id": "p107-report-deadline",
+  "deck": "regulations",
+  "q": "A bystander is seriously injured by your drone. Who must report this to whom, and by when?",
+  "a": "The remote pilot in command must report it to the FAA no later than 10 calendar days after the operation.",
+  "key": [
+   "remote PIC",
+   "to the FAA",
+   "10 calendar days"
+  ],
+  "quote": "No later than 10 calendar days after an operation that meets the criteria of either paragraph (a) or (b) of this section, a remote pilot in command must report to the FAA, in a manner acceptable to the Administrator, any operation of the small unmanned aircraft involving at least: (a) Serious injury to any person or any loss of consciousness; or",
+  "src": "source:cfr/cfr14-107-9.txt",
+  "p": 1,
+  "covers": [
+   "I.A.K4"
+  ]
+ },
+ {
+  "id": "p107-report-property-500",
+  "deck": "regulations",
+  "q": "A drone hits an old shed with a fair market value of $300. Repair would cost $900, so the shed is a total loss. Nobody is hurt. Is an FAA report required for the damage?",
+  "a": "No. Property damage is exempt from the report if the repair cost does not exceed $500 or if the fair market value does not exceed $500 in the event of total loss. One of the two is enough, and $300 is below the limit.",
+  "key": [
+   "repair not over $500",
+   "or market value not over $500",
+   "one condition is enough"
+  ],
+  "quote": "No later than 10 calendar days after an operation that meets the criteria of either paragraph (a) or (b) of this section, a remote pilot in command must report to the FAA, in a manner acceptable to the Administrator, any operation of the small unmanned aircraft involving at least: […] Damage to any property, other than the small unmanned aircraft, unless one of the following conditions is satisfied: (1) The cost of repair (including materials and labor) does not exceed $500; or (2) The fair market value of the property does not exceed $500 in the event of total loss.",
+  "src": "source:cfr/cfr14-107-9.txt",
+  "p": 1,
+  "covers": [
+   "I.A.K4"
+  ]
+ },
+ {
+  "id": "p107-report-own-drone",
+  "deck": "regulations",
+  "q": "Your $4,000 drone is destroyed in a crash in an empty field. Nothing else is damaged and no one is hurt. Does the damage to the drone require a safety report to the FAA?",
+  "a": "No. The property damage that counts is damage to property other than the small unmanned aircraft.",
+  "key": [
+   "own aircraft does not count",
+   "other property only"
+  ],
+  "quote": "No later than 10 calendar days after an operation that meets the criteria of either paragraph (a) or (b) of this section, a remote pilot in command must report to the FAA, in a manner acceptable to the Administrator, any operation of the small unmanned aircraft involving at least: […] Damage to any property, other than the small unmanned aircraft, unless one of the following conditions is satisfied:",
+  "src": "source:cfr/cfr14-107-9.txt",
+  "p": 2,
+  "covers": [
+   "I.A.K4"
+  ]
+ },
+ {
+  "id": "p107-report-serious-injury-ais",
+  "deck": "regulations",
+  "q": "On which scale, and from which level, does the FAA's guidance measure a \"serious injury\" for a part 107 accident report?",
+  "a": "On the Abbreviated Injury Scale (AIS), from Level 3 upward.",
+  "key": [
+   "Abbreviated Injury Scale",
+   "Level 3 or higher"
+  ],
+  "quote": "The remote PIC of the small unmanned aircraft is required to report an accident to the FAA within 10 days if it meets any of the following thresholds: […] A serious injury is an injury that qualifies as Level 3 or higher on the Abbreviated Injury Scale (AIS) of the Association for the Advancement of Automotive Medicine (AAAM).",
+  "src": "source:faa-ac/ac-107-2a__p016.txt",
+  "p": 3,
+  "covers": [
+   "I.A.K4"
+  ]
+ },
+ {
+  "id": "p107-ntsb-unmanned-accident",
+  "deck": "regulations",
+  "q": "When does the NTSB rule treat an occurrence with an unmanned aircraft system as an \"unmanned aircraft accident\"?",
+  "a": "When, between activation of the system for flight and its deactivation at the end of the mission, any person suffers death or serious injury, or the aircraft holds an airworthiness certificate and sustains substantial damage.",
+  "key": [
+   "death or serious injury",
+   "or airworthiness certificate plus substantial damage",
+   "activation to deactivation"
+  ],
+  "quote": "Unmanned aircraft accident means an occurrence associated with the operation of any public or civil unmanned aircraft system that takes place between the time that the system is activated with the purpose of flight and the time that the system is deactivated at the conclusion of its mission, in which: (1) Any person suffers death or serious injury; or (2) The aircraft holds an airworthiness certificate and sustains substantial damage.",
+  "src": "source:cfr/cfr49-830-2.txt",
+  "p": 1,
+  "covers": [
+   "I.A.K4"
+  ]
+ },
+ {
+  "id": "p107-ntsb-immediate-notification",
+  "deck": "regulations",
+  "q": "How quickly, and to whom, must the operator of a civil aircraft give notice of an aircraft accident under the NTSB rules?",
+  "a": "Immediately, and by the most expeditious means available, to the nearest NTSB office.",
+  "key": [
+   "immediately",
+   "most expeditious means",
+   "nearest NTSB office"
+  ],
+  "quote": "The operator of any civil aircraft, or any public aircraft not operated by the Armed Forces or an intelligence agency of the United States, or any foreign aircraft shall immediately, and by the most expeditious means available, notify the nearest National Transportation Safety Board (NTSB) office, 1 when: […] An aircraft accident or any of the following listed serious incidents occur:",
+  "src": "source:cfr/cfr49-830-5.txt",
+  "p": 2,
+  "covers": [
+   "I.A.K4"
+  ]
+ },
+ {
+  "id": "p107-ntsb-serious-incidents",
+  "deck": "regulations",
+  "q": "Two civil aircraft touch in flight, and both land without injuries. Must the NTSB still be notified immediately?",
+  "a": "Yes. An aircraft collision in flight is one of the listed serious incidents that require immediate notification, as is an in-flight fire.",
+  "key": [
+   "collision in flight is listed",
+   "in-flight fire is listed",
+   "immediate notification"
+  ],
+  "quote": "The operator of any civil aircraft, or any public aircraft not operated by the Armed Forces or an intelligence agency of the United States, or any foreign aircraft shall immediately, and by the most expeditious means available, notify the nearest National Transportation Safety Board (NTSB) office, 1 when: […] An aircraft accident or any of the following listed serious incidents occur: […] In-flight fire; (5) Aircraft collision in flight;",
+  "src": "source:cfr/cfr49-830-5.txt",
+  "p": 2,
+  "covers": [
+   "I.A.K4"
+  ]
+ },
+ {
+  "id": "p107-ntsb-property-25000",
+  "deck": "regulations",
+  "q": "From what amount does damage to other people's property count as a serious incident that the NTSB must hear about immediately?",
+  "a": "When the damage to property other than the aircraft is estimated to exceed $25,000, measured by repair cost or by fair market value in the event of total loss, whichever is less.",
+  "key": [
+   "more than $25,000",
+   "repair or market value",
+   "whichever is less"
+  ],
+  "quote": "The operator of any civil aircraft, or any public aircraft not operated by the Armed Forces or an intelligence agency of the United States, or any foreign aircraft shall immediately, and by the most expeditious means available, notify the nearest National Transportation Safety Board (NTSB) office, 1 when: […] An aircraft accident or any of the following listed serious incidents occur: […] Damage to property, other than the aircraft, estimated to exceed $25,000 for repair (including materials and labor) or fair market value in the event of total loss, whichever is less.",
+  "src": "source:cfr/cfr49-830-5.txt",
+  "p": 3,
+  "covers": [
+   "I.A.K4"
+  ]
+ },
+ {
+  "id": "p107-ntsb-written-report",
+  "deck": "regulations",
+  "q": "An aircraft accident has already been notified to the NTSB. By when must the operator file the report on the Board's form?",
+  "a": "Within 10 days after the accident. If an overdue aircraft is still missing, the report is due after 7 days.",
+  "key": [
+   "within 10 days",
+   "7 days if still missing"
+  ],
+  "quote": "The operator of a civil, public (as specified in § 830.5), or foreign aircraft shall file a report on Board Form 6120. 1/2 (OMB No. 3147-0001) 2 within 10 days after an accident, or after 7 days if an overdue aircraft is still missing. A report on an incident for which immediate notification is required by § 830.5(a) shall be filed only as requested by an authorized representative of the Board.",
+  "src": "source:cfr/cfr49-830-15.txt",
+  "p": 3,
+  "covers": [
+   "I.A.K4"
+  ]
+ },
+ {
+  "id": "p107-ntsb-wreckage",
+  "deck": "regulations",
+  "q": "The NTSB has not yet taken custody of the wreckage. For which reasons may it be moved?",
+  "a": "Only to the extent necessary to remove persons injured or trapped, to protect the wreckage from further damage, or to protect the public from injury.",
+  "key": [
+   "rescue people",
+   "prevent further damage",
+   "protect the public"
+  ],
+  "quote": "Prior to the time the Board or its authorized representative takes custody of aircraft wreckage, mail, or cargo, such wreckage, mail, or cargo may not be disturbed or moved except to the extent necessary: (1) To remove persons injured or trapped; (2) To protect the wreckage from further damage; or (3) To protect the public from injury.",
+  "src": "source:cfr/cfr49-830-10.txt",
+  "p": 3,
+  "covers": [
+   "I.A.K4"
+  ]
+ },
+ {
+  "id": "p107-carry-certificate-and-id",
+  "deck": "regulations",
+  "q": "You left your remote pilot certificate in the hotel, but you have a photo ID with you. May you exercise your remote pilot privileges at the site?",
+  "a": "No. While exercising those privileges, you must have both the remote pilot certificate with a small UAS rating and identification in your physical possession and readily accessible.",
+  "key": [
+   "certificate and identification",
+   "physical possession",
+   "readily accessible"
+  ],
+  "quote": "A remote pilot in command, owner, or person manipulating the flight controls of a small unmanned aircraft system must— […] Have in that person's physical possession and readily accessible the remote pilot certificate with a small UAS rating and identification when exercising the privileges of that remote pilot certificate.",
+  "src": "source:cfr/cfr14-107-7.txt",
+  "p": 1,
+  "covers": [
+   "I.A.K5"
+  ]
+ },
+ {
+  "id": "p107-who-may-ask-certificate",
+  "deck": "regulations",
+  "q": "Who may ask to inspect your remote pilot certificate and identification?",
+  "a": "The Administrator, an authorized representative of the NTSB, any Federal, State, or local law enforcement officer, and an authorized representative of the TSA.",
+  "key": [
+   "FAA Administrator",
+   "NTSB",
+   "law enforcement",
+   "TSA"
+  ],
+  "quote": "A remote pilot in command, owner, or person manipulating the flight controls of a small unmanned aircraft system must— […] Present his or her remote pilot certificate with a small UAS rating and identification that contains the information listed at § 107.67(b)(1) through (3) for inspection upon a request from— (i) The Administrator; (ii) An authorized representative of the National Transportation Safety Board; (iii) Any Federal, State, or local law enforcement officer; or (iv) An authorized representative of the Transportation Security Administration.",
+  "src": "source:cfr/cfr14-107-7.txt",
+  "p": 2,
+  "covers": [
+   "I.A.K5"
+  ]
+ },
+ {
+  "id": "p107-inspection-of-crew",
+  "deck": "regulations",
+  "q": "An FAA inspection is announced on site. Can it extend to people as well as to the drone?",
+  "a": "Yes. On request, the Administrator must be allowed to test or inspect the small UAS, the remote pilot in command, the person manipulating the controls and, if applicable, the visual observer.",
+  "key": [
+   "UAS and people",
+   "remote PIC",
+   "person at the controls",
+   "visual observer"
+  ],
+  "quote": "The remote pilot in command, visual observer, owner, operator, or person manipulating the flight controls of a small unmanned aircraft system must, upon request, allow the Administrator to make any test or inspection of the small unmanned aircraft system, the remote pilot in command, the person manipulating the flight controls of a small unmanned aircraft system, and, if applicable, the visual observer to determine compliance with this part.",
+  "src": "source:cfr/cfr14-107-7.txt",
+  "p": 2,
+  "covers": [
+   "I.A.K5"
+  ]
+ },
+ {
+  "id": "p107-multi-category-eligibility",
+  "deck": "regulations",
+  "q": "One drone is meant to qualify for several categories of operation over people through different modes. Which safeguard must be in place?",
+  "a": "The remote pilot in command must not be able to switch inadvertently between modes or configurations.",
+  "key": [
+   "several categories possible",
+   "no inadvertent switching"
+  ],
+  "quote": "A small unmanned aircraft system may be eligible for one or more categories of operation over human beings under this subpart, as long as a remote pilot in command cannot inadvertently switch between modes or configurations.",
+  "src": "source:cfr/cfr14-107-150.txt",
+  "p": 2,
+  "covers": [
+   "I.A.K6"
+  ]
+ },
+ {
+  "id": "p107-multi-category-mode-instructions",
+  "deck": "regulations",
+  "q": "A small unmanned aircraft system for Category 2 operations has variable flight modes. What must its remote pilot operating instructions explain because of this?",
+  "a": "How to verify and how to change the mode or configuration of the small unmanned aircraft system.",
+  "key": [
+   "verify the mode",
+   "change the mode"
+  ],
+  "quote": "Have remote pilot operating instructions that apply to the operation of the small unmanned aircraft system. […] Such instructions must address, at a minimum— […] Instructions for how to verify and change the mode or configuration of the small unmanned aircraft system, if they are variable.",
+  "src": "source:cfr/cfr14-107-120.txt",
+  "p": 2,
+  "covers": [
+   "I.A.K6",
+   "I.E.K9"
+  ]
+ },
+ {
+  "id": "p107-multi-category-relabel",
+  "deck": "regulations",
+  "q": "A drone has been modified and no longer qualifies for the category on its label. What has to happen with the label?",
+  "a": "The label must identify the category the aircraft is now eligible for. The person who did the modification would have to remove or cover the old label so that only the new one is visible.",
+  "key": [
+   "new eligible category",
+   "remove or cover old label"
+  ],
+  "quote": "A label will need to be changed if a small unmanned aircraft is modified for operation in a different or additional category. If the small unmanned aircraft has been modified and is no longer eligible to operate in its previously labeled category, the label must identify the category the small unmanned aircraft is eligible to operate within. The person who performed the modification would have to remove or cover the previous label so only the label with the new eligible category is visible on the aircraft.",
+  "src": "source:faa-ac/ac-107-2a__p074.txt",
+  "p": 3,
+  "covers": [
+   "I.A.K6",
+   "I.E.K7"
+  ]
+ },
+ {
+  "id": "p107-records-doc-producer",
+  "deck": "regulations",
+  "q": "Two companies submit declarations of compliance: one produces its drone, the other only modifies one. From which moment does the two-year record retention period run for each?",
+  "a": "For the producer, from the cessation of production of the small UAS. For the one that designs or modifies, from submission of the declaration of compliance.",
+  "key": [
+   "two years",
+   "producer: end of production",
+   "designer or modifier: submission"
+  ],
+  "quote": "If the person who submits a declaration of compliance produces a small unmanned aircraft, that person must retain the information described in paragraph (a)(1) of this section for two years after the cessation of production of the small unmanned aircraft system for which the person declared compliance. […] If the person who submits a declaration of compliance designs or modifies a small unmanned aircraft, that person must retain the information described in paragraph (a)(1) of this section for two years after the person submitted the declaration of compliance.",
+  "src": "source:cfr/cfr14-107-165.txt",
+  "p": 3,
+  "covers": [
+   "I.A.K7",
+   "I.E.K13"
+  ]
+ },
+ {
+  "id": "p107-records-moc",
+  "deck": "regulations",
+  "q": "How long must the submitter of a means of compliance keep its detailed description and justification?",
+  "a": "For as long as the means of compliance remains accepted.",
+  "key": [
+   "as long as it remains accepted"
+  ],
+  "quote": "A person who submits a means of compliance under this subpart must retain and make available to the Administrator, upon request, and for as long as the means of compliance remains accepted, the detailed description of the means of compliance and justification showing how the means of compliance meets the requirements of §§ 107.120(a), for operations in Category 2, and 107.130(a), for operations in Category 3.",
+  "src": "source:cfr/cfr14-107-165.txt",
+  "p": 3,
+  "covers": [
+   "I.A.K7",
+   "I.E.K15"
+  ]
+ },
+ {
+  "id": "p107-records-cat4-maintenance",
+  "deck": "regulations",
+  "q": "How long must maintenance records for a Category 4 aircraft be kept?",
+  "a": "For 1 year from when the work is completed, or until the maintenance is repeated or superseded by other work.",
+  "key": [
+   "1 year",
+   "or until repeated or superseded"
+  ],
+  "quote": "Maintenance requirements for Category 4. […] The records documenting maintenance, preventive maintenance, or alterations performed must be retained for 1 year from when the work is completed or until the maintenance is repeated or superseded by other work.",
+  "src": "source:cfr/cfr14-107-140.txt",
+  "p": 3,
+  "covers": [
+   "I.A.K7",
+   "I.E.K14"
+  ]
+ },
+ {
+  "id": "p107-records-cat4-sale",
+  "deck": "regulations",
+  "q": "You sell a Category 4 drone. Which records go to the new owner with the aircraft?",
+  "a": "Those documenting the status of life-limited parts, compliance with airworthiness directives, and the inspection status.",
+  "key": [
+   "life-limited parts",
+   "airworthiness directives",
+   "inspection status"
+  ],
+  "quote": "Maintenance requirements for Category 4. […] The records documenting the status of life-limited parts, compliance with airworthiness directives, and inspection status of the small unmanned aircraft must be retained and transferred with the aircraft upon change in ownership.",
+  "src": "source:cfr/cfr14-107-140.txt",
+  "p": 3,
+  "covers": [
+   "I.A.K7",
+   "I.E.K14"
+  ]
+ },
+ {
+  "id": "p107-previously-manufactured-label",
+  "deck": "regulations",
+  "q": "You want to fly over people in Category 2. Your drone was built before the operations-over-people rule took effect and carries no category label. What do you have to do first?",
+  "a": "Determine whether it is listed on an FAA-accepted declaration of compliance (DOC). If it is eligible to operate over people, you are responsible for labeling it.",
+  "key": [
+   "check the declaration of compliance",
+   "label it yourself"
+  ],
+  "quote": "If the small unmanned aircraft was manufactured before the effective date of this rule, or the small unmanned aircraft was otherwise not labeled, the remote pilot is responsible for determining whether the small unmanned aircraft is listed on an FAA-accepted DOC. If the small unmanned aircraft is eligible to operate over people, the remote pilot is responsible for labeling the aircraft in accordance with this § 107.135.",
+  "src": "source:faa-ac/ac-107-2a__p074.txt",
+  "p": 2,
+  "covers": [
+   "I.A.K8",
+   "I.E.K10"
+  ]
+ },
+ {
+  "id": "p107-discontinued-model",
+  "deck": "regulations",
+  "q": "The manufacturer has stopped making your Category 2 drone. Does the declaration of compliance (DOC) end with production?",
+  "a": "No. A DOC remains valid even for discontinued models. However, the FAA may rescind it if an unsafe condition is identified.",
+  "key": [
+   "still valid",
+   "may be rescinded if unsafe"
+  ],
+  "quote": "A DOC remains valid even in the case of discontinued models. Therefore, the small unmanned aircraft may still remain listed on the FAA website as eligible to operate over people in accordance with the original DOC. However, if an unsafe condition is identified, the FAA may rescind the DOC.",
+  "src": "source:faa-ac/ac-107-2a__p072.txt",
+  "p": 3,
+  "covers": [
+   "I.A.K8",
+   "I.E.K13"
+  ]
+ },
+ {
+  "id": "p107-registration-required",
+  "deck": "regulations",
+  "q": "Someone wants to fly a small unmanned aircraft that is eligible for registration without registering and marking it. In which two cases is that allowed?",
+  "a": "If it is operated exclusively in compliance with 49 U.S.C. 44809 and weighs 0.55 pounds or less on takeoff, or if it is an aircraft of the Armed Forces of the United States.",
+  "key": [
+   "only under 44809 and 0.55 pounds or less",
+   "Armed Forces aircraft"
+  ],
+  "quote": "No person may operate a small unmanned aircraft that is eligible for registration under 49 U.S.C. 44101-44103 unless one of the following criteria has been satisfied: (a) The owner has registered and marked the aircraft in accordance with this part; (b) The aircraft is operated exclusively in compliance with 49 U.S.C. 44809 and weighs 0.55 pounds or less on takeoff, including everything that is on board or otherwise attached to the aircraft; or (c) The aircraft is an aircraft of the Armed Forces of the United States.",
+  "src": "source:cfr/cfr14-48-15.txt",
+  "p": 1,
+  "covers": [
+   "I.B.K1"
+  ]
+ },
+ {
+  "id": "p107-registration-validity",
+  "deck": "regulations",
+  "q": "How long is a small unmanned aircraft's registration certificate valid, and how long after a renewal?",
+  "a": "3 years from the date of issue unless renewed. A renewed certificate expires three years from the expiration date of the previous one.",
+  "key": [
+   "3 years from issue",
+   "three more years after renewal"
+  ],
+  "quote": "A Certificate of Aircraft registration issued under this part expires 3 years after the date of issue unless it is renewed. (1) The holder of a Certificate of Aircraft Registration must renew the Certificate by verifying, in a form and manner prescribed by the Administrator, that the information provided in accordance with § 48.110 is accurate and if it is not, provide updated information. […] A certificate issued under this paragraph expires three years from the expiration date of the previous certificate.",
+  "src": "source:cfr/cfr14-48-100.txt",
+  "p": 1,
+  "covers": [
+   "I.B.K1"
+  ]
+ },
+ {
+  "id": "p107-registration-update-14-days",
+  "deck": "regulations",
+  "q": "You sell your registered drone. What do you have to do in the registration system, and by when?",
+  "a": "Update the information in the web-based small unmanned aircraft registration system within 14 calendar days, because a sale requires cancellation of the registration.",
+  "key": [
+   "within 14 calendar days",
+   "web-based system",
+   "sale requires cancellation"
+  ],
+  "quote": "The holder of a Certificate of Aircraft Registration must update the information using the web-based small unmanned aircraft registration system within 14 calendar days of the following: (1) A change in the information provided under § 48.110. (2) When aircraft registration requires cancellation for any reason including sale or transfer, destruction, or export.",
+  "src": "source:cfr/cfr14-48-115.txt",
+  "p": 1,
+  "covers": [
+   "I.B.K1"
+  ]
+ },
+ {
+  "id": "p107-registration-under-13",
+  "deck": "regulations",
+  "q": "A 12-year-old owns a small unmanned aircraft that must be registered. Who registers it?",
+  "a": "A person who is at least 13 years old. An owner younger than 13 cannot be the one who registers.",
+  "key": [
+   "someone at least 13 years old"
+  ],
+  "quote": "A small unmanned aircraft must be registered by its owner using the legal name of its owner, unless the owner is less than 13 years of age. If the owner is less than 13 years of age, then the small unmanned aircraft must be registered by a person who is at least 13 years of age.",
+  "src": "source:cfr/cfr14-48-25.txt",
+  "p": 2,
+  "covers": [
+   "I.B.K1"
+  ]
+ },
+ {
+  "id": "p107-registration-number-display",
+  "deck": "regulations",
+  "q": "Where and how does the unique identifier have to appear on a small unmanned aircraft?",
+  "a": "Legibly displayed on an external surface and kept legible, affixed by any means that ensures it stays on for the duration of each operation.",
+  "key": [
+   "external surface",
+   "legible",
+   "stays affixed during each operation"
+  ],
+  "quote": "The unique identifier must be maintained in a condition that is legible. (b) The unique identifier must be affixed to the small unmanned aircraft by any means necessary to ensure that it will remain affixed for the duration of each operation. (c) The unique identifier must be legibly displayed on an external surface of the small unmanned aircraft.",
+  "src": "source:cfr/cfr14-48-205.txt",
+  "p": 1,
+  "covers": [
+   "I.B.K1"
+  ]
+ },
+ {
+  "id": "p107-registration-identifier-types",
+  "deck": "regulations",
+  "q": "Which two kinds of number can serve as a small unmanned aircraft's unique identifier?",
+  "a": "The registration number issued by the Registry or, if authorized by the Administrator, the aircraft's serial number provided with the registration application.",
+  "key": [
+   "registration number",
+   "serial number if authorized"
+  ],
+  "quote": "A unique identifier is one of the following: (1) The registration number issued to an individual or the registration number issued to the aircraft by the Registry upon completion of the registration process provided by this part; or (2) If authorized by the Administrator, the small unmanned aircraft serial number provided with the application for Certificate of Aircraft Registration under § 48.110(a).",
+  "src": "source:cfr/cfr14-48-200.txt",
+  "p": 3,
+  "covers": [
+   "I.B.K1"
+  ]
+ },
+ {
+  "id": "p107-condition-check-before-flight",
+  "deck": "regulations",
+  "q": "You fly five short missions in one morning. How often must the system be checked for a condition for safe operation, and by whom?",
+  "a": "Before each flight, by the remote pilot in command, so five times.",
+  "key": [
+   "before each flight",
+   "remote PIC"
+  ],
+  "quote": "No person may operate a civil small unmanned aircraft system unless it is in a condition for safe operation. […] Prior to each flight, the remote pilot in command must check the small unmanned aircraft system to determine whether it is in a condition for safe operation.",
+  "src": "source:cfr/cfr14-107-15.txt",
+  "p": 1,
+  "covers": [
+   "I.B.K2",
+   "I.B.K20"
+  ]
+ },
+ {
+  "id": "p107-condition-lost-in-flight",
+  "deck": "regulations",
+  "q": "In flight you have reason to know that a motor mount is failing and the system is no longer safe to operate. May you finish the mission?",
+  "a": "No. You may not continue the flight once you know or have reason to know that the system is no longer in a condition for safe operation.",
+  "key": [
+   "do not continue the flight",
+   "reason to know is enough"
+  ],
+  "quote": "No person may continue flight of the small unmanned aircraft when he or she knows or has reason to know that the small unmanned aircraft system is no longer in a condition for safe operation.",
+  "src": "source:cfr/cfr14-107-15.txt",
+  "p": 2,
+  "covers": [
+   "I.B.K2"
+  ]
+ },
+ {
+  "id": "p107-inspection-method",
+  "deck": "regulations",
+  "q": "Whose procedure should you follow for the preflight inspection of your small UAS?",
+  "a": "The manufacturer's inspection procedures when available, and/or an inspection procedure developed by the small UAS owner or operator.",
+  "key": [
+   "manufacturer's procedure when available",
+   "and/or owner's or operator's own"
+  ],
+  "quote": "This preflight inspection should be conducted in accordance with the small UAS manufacturer’s inspection procedures when available (usually found in the manufacturer’s owner or maintenance manual) and/or an inspection procedure developed by the small UAS owner or operator.",
+  "src": "source:faa-ac/ac-107-2a__p042.txt",
+  "p": 2,
+  "covers": [
+   "I.B.K2",
+   "I.B.K20"
+  ]
+ },
+ {
+  "id": "p107-medical-condition",
+  "deck": "regulations",
+  "q": "For which roles in a small UAS operation is a person barred who knows of a medical condition that would interfere with safe operation?",
+  "a": "Manipulating the flight controls, remote pilot in command, visual observer, and direct participant. The bar covers physical and mental conditions.",
+  "key": [
+   "person at the controls",
+   "remote PIC",
+   "visual observer",
+   "direct participant"
+  ],
+  "quote": "No person may manipulate the flight controls of a small unmanned aircraft system or act as a remote pilot in command, visual observer, or direct participant in the operation of the small unmanned aircraft if he or she knows or has reason to know that he or she has a physical or mental condition that would interfere with the safe operation of the small unmanned aircraft system.",
+  "src": "source:cfr/cfr14-107-17.txt",
+  "p": 2,
+  "covers": [
+   "I.B.K3"
+  ]
+ },
+ {
+  "id": "p107-medical-hearing-impairment",
+  "deck": "regulations",
+  "q": "Your visual observer (VO) is hearing impaired and cannot follow spoken calls. What must the remote PIC do?",
+  "a": "Implement an alternative means of effective communication. Sign language is one example.",
+  "key": [
+   "alternative communication",
+   "for example sign language"
+  ],
+  "quote": "A hearing or speaking impairment that would inhibit the remote PIC, person manipulating the controls, or VO from effectively communicating with each other. In such a situation, the remote PIC must ensure he or she implements an alternative means of effective communication. For example, a person who is hearing impaired may be able to use sign language to communicate effectively.",
+  "src": "source:faa-ac/ac-107-2a__p022.txt",
+  "p": 2,
+  "covers": [
+   "I.B.K3",
+   "I.B.K11"
+  ]
+ },
+ {
+  "id": "p107-pic-final-authority",
+  "deck": "regulations",
+  "q": "The client on site tells the remote pilot in command to fly although the pilot wants to stop. Who has the last word on the operation of the small UAS?",
+  "a": "The remote pilot in command, who is directly responsible for the operation and is its final authority.",
+  "key": [
+   "remote PIC",
+   "directly responsible",
+   "final authority"
+  ],
+  "quote": "The remote pilot in command is directly responsible for and is the final authority as to the operation of the small unmanned aircraft system.",
+  "src": "source:cfr/cfr14-107-19.txt",
+  "p": 1,
+  "covers": [
+   "I.B.K4"
+  ]
+ },
+ {
+  "id": "p107-pic-designation",
+  "deck": "regulations",
+  "q": "By when must it be settled who the remote pilot in command is?",
+  "a": "The remote pilot in command must be designated before or during the flight.",
+  "key": [
+   "before or during the flight"
+  ],
+  "quote": "A remote pilot in command must be designated before or during the flight of the small unmanned aircraft.",
+  "src": "source:cfr/cfr14-107-19.txt",
+  "p": 2,
+  "covers": [
+   "I.B.K4"
+  ]
+ },
+ {
+  "id": "p107-pic-loss-of-control",
+  "deck": "regulations",
+  "q": "The drone could lose control at any moment. What must the remote pilot in command have ensured for that case?",
+  "a": "That the aircraft will pose no undue hazard to other people, other aircraft, or other property, whatever the reason for the loss of control.",
+  "key": [
+   "no undue hazard",
+   "people, aircraft, property",
+   "any reason"
+  ],
+  "quote": "The remote pilot in command must ensure that the small unmanned aircraft will pose no undue hazard to other people, other aircraft, or other property in the event of a loss of control of the small unmanned aircraft for any reason.",
+  "src": "source:cfr/cfr14-107-19.txt",
+  "p": 1,
+  "covers": [
+   "I.B.K4"
+  ]
+ },
+ {
+  "id": "p107-pic-transfer",
+  "deck": "regulations",
+  "q": "Two certificated remote pilots want to swap the remote PIC role in mid-flight. What is needed?",
+  "a": "Both must be capable of maintaining visual line of sight without loss of control, and the pilot taking over must positively communicate the transfer of control.",
+  "key": [
+   "both can keep VLOS",
+   "positive communication of the transfer"
+  ],
+  "quote": "Two or more certificated remote pilots transferring operational control (i.e., the remote PIC designation) to each other may do so only if they are both capable of maintaining Visual Line of Sight (VLOS) of the small unmanned aircraft without loss of control (LOC). […] One remote pilot may be designated the remote PIC at the beginning of the operation, and at some point in the operation another remote pilot may take over as remote PIC by positively communicating the transfer of control.",
+  "src": "source:faa-ac/ac-107-2a__p019.txt",
+  "p": 2,
+  "covers": [
+   "I.B.K4"
+  ]
+ },
+ {
+  "id": "p107-non-certificated-at-controls",
+  "deck": "regulations",
+  "q": "A trainee without a remote pilot certificate wants to fly your drone in a part 107 operation. Under which conditions is that allowed?",
+  "a": "The trainee must be under the direct supervision of a remote pilot in command, who must be able to immediately take direct control of the flight.",
+  "key": [
+   "direct supervision",
+   "immediate takeover possible"
+  ],
+  "quote": "Except as provided in paragraph (c) of this section, no person may manipulate the flight controls of a small unmanned aircraft system unless: (1) That person has a remote pilot certificate with a small UAS rating issued pursuant to subpart C of this part and satisfies the requirements of § 107.65; or (2) That person is under the direct supervision of a remote pilot in command and the remote pilot in command has the ability to immediately take direct control of the flight of the small unmanned aircraft.",
+  "src": "source:cfr/cfr14-107-12.txt",
+  "p": 1,
+  "covers": [
+   "I.B.K4a",
+   "I.B.K22"
+  ]
+ },
+ {
+  "id": "p107-takeover-buddy-box",
+  "deck": "regulations",
+  "q": "How can a \"buddy box\" help a remote PIC who supervises an uncertificated person at the controls?",
+  "a": "It uses two control stations, one for each of them. The remote PIC can override the other station and immediately take direct control of the aircraft.",
+  "key": [
+   "two control stations",
+   "remote PIC can override"
+  ],
+  "quote": "The ability of the remote PIC to take over the flight controls immediately could be achieved by using a number of different methods. The operation could involve a “buddy box” type system that uses two control stations (CS): one for the person manipulating the flight controls and one for the remote PIC that allows the remote PIC to override the other CS and immediately take direct control of the small unmanned aircraft (§ 107.19).",
+  "src": "source:faa-ac/ac-107-2a__p019.txt",
+  "p": 3,
+  "covers": [
+   "I.B.K4a"
+  ]
+ },
+ {
+  "id": "p107-emergency-deviation",
+  "deck": "regulations",
+  "q": "How far may a remote pilot in command depart from part 107 when an in-flight emergency requires immediate action?",
+  "a": "From any rule of part 107, but only to the extent necessary to meet that emergency.",
+  "key": [
+   "any rule of part 107",
+   "only to the extent necessary"
+  ],
+  "quote": "§ 107.21 In-flight emergency. […] In an in-flight emergency requiring immediate action, the remote pilot in command may deviate from any rule of this part to the extent necessary to meet that emergency.",
+  "src": "source:cfr/cfr14-107-21.txt",
+  "p": 1,
+  "covers": [
+   "I.B.K5"
+  ]
+ },
+ {
+  "id": "p107-emergency-report",
+  "deck": "regulations",
+  "q": "You broke the 400-foot limit to avoid a collision in an emergency. Do you have to send a report about it on your own initiative?",
+  "a": "No. The written report of the deviation is due upon request of the Administrator.",
+  "key": [
+   "written report",
+   "only upon request"
+  ],
+  "quote": "§ 107.21 In-flight emergency. […] In an in-flight emergency requiring immediate action, the remote pilot in command may deviate from any rule of this part to the extent necessary to meet that emergency. […] Each remote pilot in command who deviates from a rule under paragraph (a) of this section must, upon request of the Administrator, send a written report of that deviation to the Administrator.",
+  "src": "source:cfr/cfr14-107-21.txt",
+  "p": 1,
+  "covers": [
+   "I.B.K5"
+  ]
+ },
+ {
+  "id": "p107-careless-reckless",
+  "deck": "regulations",
+  "q": "Nobody was hurt, but a pilot flew carelessly and put someone's property in danger. Is that already a violation?",
+  "a": "Yes. It is prohibited to operate a small UAS in a careless or reckless manner so as to endanger the life or property of another.",
+  "key": [
+   "careless or reckless",
+   "endangering life or property"
+  ],
+  "quote": "No person may: (a) Operate a small unmanned aircraft system in a careless or reckless manner so as to endanger the life or property of another; or",
+  "src": "source:cfr/cfr14-107-23.txt",
+  "p": 1,
+  "covers": [
+   "I.B.K6",
+   "I.B.K6a"
+  ]
+ },
+ {
+  "id": "p107-dropping-objects",
+  "deck": "regulations",
+  "q": "Does part 107 ban every drop of an object from a small unmanned aircraft?",
+  "a": "No. It bans drops made in a manner that creates an undue hazard to persons or property.",
+  "key": [
+   "only with undue hazard",
+   "persons or property"
+  ],
+  "quote": "No person may: […] Allow an object to be dropped from a small unmanned aircraft in a manner that creates an undue hazard to persons or property.",
+  "src": "source:cfr/cfr14-107-23.txt",
+  "p": 2,
+  "covers": [
+   "I.B.K6b"
+  ]
+ },
+ {
+  "id": "p107-moving-aircraft-or-vehicle",
+  "deck": "regulations",
+  "q": "You want to control your drone as a passenger, once from a moving boat and once from a moving airplane. What does the rule say for each, without a waiver?",
+  "a": "From the boat it is allowed only if the drone is flown over a sparsely populated area and is not transporting another person's property for compensation or hire. From a moving aircraft it is not allowed.",
+  "key": [
+   "boat: sparsely populated area, no property for hire",
+   "airplane: not allowed"
+  ],
+  "quote": "No person may operate a small unmanned aircraft system— (a) From a moving aircraft; or (b) From a moving land or water-borne vehicle unless the small unmanned aircraft is flown over a sparsely populated area and is not transporting another person's property for compensation or hire.",
+  "src": "source:cfr/cfr14-107-25.txt",
+  "p": 1,
+  "covers": [
+   "I.B.K7"
+  ]
+ },
+ {
+  "id": "p107-alcohol-crew-bar",
+  "deck": "regulations",
+  "q": "Which three alcohol limits rule out serving as remote PIC or visual observer (VO)?",
+  "a": "Having consumed any alcoholic beverage within the preceding 8 hours, being under the influence of alcohol, or having a blood alcohol concentration of .04 percent or greater.",
+  "key": [
+   "8 hours",
+   "under the influence",
+   ".04 percent or greater"
+  ],
+  "quote": "Additionally, part 107 prohibits a person from serving as a remote PIC, VO, or other crewmember, or manipulating the controls, if he or she: • Consumed any alcoholic beverage within the preceding 8 hours; • Is under the influence of alcohol; • Has a blood alcohol concentration of .04 percent or greater; or",
+  "src": "source:faa-ac/ac-107-2a__p031.txt",
+  "p": 1,
+  "covers": [
+   "I.B.K8"
+  ]
+ },
+ {
+  "id": "p107-otc-medication",
+  "deck": "regulations",
+  "q": "Your cold medicine is sold without a prescription. Why should you still think twice before flying?",
+  "a": "Certain over-the-counter medications could also affect the ability to operate a small unmanned aircraft safely. Certain antihistamines and decongestants, for example, may cause drowsiness.",
+  "key": [
+   "over-the-counter drugs count too",
+   "may cause drowsiness"
+  ],
+  "quote": "While drug and alcohol use are known to impair judgment, certain over-the-counter medications and medical conditions could also affect the ability to operate a small unmanned aircraft safely. For example, certain antihistamines and decongestants may cause drowsiness.",
+  "src": "source:faa-ac/ac-107-2a__p031.txt",
+  "p": 2,
+  "covers": [
+   "I.B.K8",
+   "I.B.K3"
+  ]
+ },
+ {
+  "id": "p107-crew-impairment-responsibility",
+  "deck": "regulations",
+  "q": "Your visual observer seems drunk. Whose job is it to make sure that the crew is not impaired?",
+  "a": "The remote PIC's. The remote PIC must ensure that all crewmembers are not impaired while participating in the operation.",
+  "key": [
+   "remote PIC",
+   "all crewmembers"
+  ],
+  "quote": "It is the remote PIC’s responsibility to ensure all crewmembers are not impaired while participating in the operation.",
+  "src": "source:faa-ac/ac-107-2a__p031.txt",
+  "p": 2,
+  "covers": [
+   "I.B.K8",
+   "I.B.K4"
+  ]
+ },
+ {
+  "id": "p107-daylight-anticollision-light",
+  "deck": "regulations",
+  "q": "Do you need to switch on an anti-collision light for a flight at noon?",
+  "a": "No, § 107.29 does not require it during the day. Lighting is generally not effective for reducing collision risk in daytime, but remote pilots may choose to have it on.",
+  "key": [
+   "not required by day",
+   "generally not effective",
+   "voluntary"
+  ],
+  "quote": "Section 107.29 does not require small unmanned aircraft operating during the day to have illuminated small unmanned aircraft anti-collision lighting. Lighting is generally not effective for mitigating risk of collision during daytime operations. […] Remote pilots may exercise their discretion, however, and elect to have lighting on during all daytime operations.",
+  "src": "source:faa-ac/ac-107-2a__p023.txt",
+  "p": 2,
+  "covers": [
+   "I.B.K9"
+  ]
+ },
+ {
+  "id": "p107-vlos-purpose",
+  "deck": "regulations",
+  "q": "What must seeing the unmanned aircraft enable the crew to do throughout the flight under the visual line of sight rule?",
+  "a": "Know its location; determine its attitude, altitude, and direction of flight; observe the airspace for other traffic or hazards; and determine that it does not endanger the life or property of another.",
+  "key": [
+   "location",
+   "attitude, altitude, direction",
+   "traffic and hazards",
+   "no danger to others"
+  ],
+  "quote": "With vision that is unaided by any device other than corrective lenses, the remote pilot in command, the visual observer (if one is used), and the person manipulating the flight control of the small unmanned aircraft system must be able to see the unmanned aircraft throughout the entire flight in order to: (1) Know the unmanned aircraft's location; (2) Determine the unmanned aircraft's attitude, altitude, and direction of flight; (3) Observe the airspace for other air traffic or hazards; and (4) Determine that the unmanned aircraft does not endanger the life or property of another.",
+  "src": "source:cfr/cfr14-107-31.txt",
+  "p": 1,
+  "covers": [
+   "I.B.K10"
+  ]
+ },
+ {
+  "id": "p107-vlos-unaided-vision",
+  "deck": "regulations",
+  "q": "With which aid to vision may you meet the visual line of sight requirement?",
+  "a": "Only corrective lenses. The vision must be unaided by any other device.",
+  "key": [
+   "corrective lenses only"
+  ],
+  "quote": "With vision that is unaided by any device other than corrective lenses, the remote pilot in command, the visual observer (if one is used), and the person manipulating the flight control of the small unmanned aircraft system must be able to see the unmanned aircraft throughout the entire flight in order to:",
+  "src": "source:cfr/cfr14-107-31.txt",
+  "p": 1,
+  "covers": [
+   "I.B.K10"
+  ]
+ },
+ {
+  "id": "p107-vlos-who-exercises",
+  "deck": "regulations",
+  "q": "Who has to actually exercise the ability to see the aircraft at every moment of the flight?",
+  "a": "Either the remote pilot in command together with the person manipulating the flight controls, or a visual observer.",
+  "key": [
+   "remote PIC and person at the controls",
+   "or a visual observer"
+  ],
+  "quote": "Throughout the entire flight of the small unmanned aircraft, the ability described in paragraph (a) of this section must be exercised by either: (1) The remote pilot in command and the person manipulating the flight controls of the small unmanned aircraft system; or (2) A visual observer.",
+  "src": "source:cfr/cfr14-107-31.txt",
+  "p": 2,
+  "covers": [
+   "I.B.K10"
+  ]
+ },
+ {
+  "id": "p107-vlos-fpv-binoculars",
+  "deck": "regulations",
+  "q": "What role may binoculars and first person view devices play in a flight that must be kept within visual line of sight (VLOS)?",
+  "a": "Binoculars may be used only momentarily to enhance situational awareness. First person view devices may be used, but they do not satisfy the visual line of sight requirement.",
+  "key": [
+   "binoculars only momentarily",
+   "FPV does not satisfy VLOS"
+  ],
+  "quote": "Vision aids, such as binoculars, may be used only momentarily to enhance situational awareness. […] First person view devices may be used during operations, but do not satisfy the VLOS requirement.",
+  "src": "source:faa-ac/ac-107-2a__p024.txt",
+  "p": 1,
+  "covers": [
+   "I.B.K10"
+  ]
+ },
+ {
+  "id": "p107-vlos-no-time-limit",
+  "deck": "regulations",
+  "q": "For how many seconds may visual line of sight (VLOS) be interrupted?",
+  "a": "There is no specific permissible time interval, because one could allow a hazardous interruption. If VLOS cannot be regained, the pre-determined procedures for its loss should be followed.",
+  "key": [
+   "no fixed interval",
+   "follow loss-of-VLOS procedures"
+  ],
+  "quote": "For this reason, no specific time interval exists in which interruption of VLOS is permissible, as it would have the effect of potentially allowing a hazardous interruption of the operation. […] If the remote PIC cannot regain VLOS, the remote PIC or person manipulating the controls should follow pre-determined procedures for the loss of VLOS.",
+  "src": "source:faa-ac/ac-107-2a__p024.txt",
+  "p": 3,
+  "covers": [
+   "I.B.K10"
+  ]
+ },
+ {
+  "id": "p107-visual-observer-optional",
+  "deck": "regulations",
+  "q": "A visual observer (VO) is not mandatory. What does using one free the remote PIC and the person at the controls to do?",
+  "a": "To conduct other mission-critical duties, such as checking displays, while still ensuring situational awareness of the small unmanned aircraft. Both must still maintain the capability to see it.",
+  "key": [
+   "other mission-critical duties",
+   "awareness kept",
+   "must still be able to see the aircraft"
+  ],
+  "quote": "The use of a VO is optional. The remote PIC may choose to use a VO to supplement situational awareness and VLOS. Although the remote PIC and person manipulating the controls must maintain the capability to see the small unmanned aircraft, using one or more VOs allows the remote PIC and person manipulating the controls to conduct other mission-critical duties (such as checking displays) while still ensuring situational awareness of the small unmanned aircraft.",
+  "src": "source:faa-ac/ac-107-2a__p024.txt",
+  "p": 2,
+  "covers": [
+   "I.B.K11"
+  ]
+ },
+ {
+  "id": "p107-visual-observer-requirements",
+  "deck": "regulations",
+  "q": "You decide to use a visual observer. What must hold for communication, and what must you ensure about the observer's view?",
+  "a": "You, the person at the controls, and the observer must maintain effective communication at all times. You must ensure that the observer is able to see the aircraft in the manner § 107.31 specifies.",
+  "key": [
+   "effective communication at all times",
+   "observer can see the aircraft"
+  ],
+  "quote": "If a visual observer is used during the aircraft operation, all of the following requirements must be met: (a) The remote pilot in command, the person manipulating the flight controls of the small unmanned aircraft system, and the visual observer must maintain effective communication with each other at all times. (b) The remote pilot in command must ensure that the visual observer is able to see the unmanned aircraft in the manner specified in § 107.31.",
+  "src": "source:cfr/cfr14-107-33.txt",
+  "p": 1,
+  "covers": [
+   "I.B.K11"
+  ]
+ },
+ {
+  "id": "p107-visual-observer-coordination",
+  "deck": "regulations",
+  "q": "Which two tasks must the remote PIC, the person at the controls, and the visual observer coordinate?",
+  "a": "Scanning the airspace for any potential collision hazard, and maintaining awareness of the aircraft's position through direct visual observation.",
+  "key": [
+   "scan for collision hazards",
+   "keep track of position by eye"
+  ],
+  "quote": "The remote pilot in command, the person manipulating the flight controls of the small unmanned aircraft system, and the visual observer must coordinate to do the following: (1) Scan the airspace where the small unmanned aircraft is operating for any potential collision hazard; and (2) Maintain awareness of the position of the small unmanned aircraft through direct visual observation.",
+  "src": "source:cfr/cfr14-107-33.txt",
+  "p": 2,
+  "covers": [
+   "I.B.K11"
+  ]
+ },
+ {
+  "id": "p107-one-aircraft-at-a-time",
+  "deck": "regulations",
+  "q": "One visual observer wants to watch two drones of two different pilots at the same time. Does part 107 allow this without a waiver?",
+  "a": "No. A person may not act as visual observer for more than one unmanned aircraft at the same time. The same limit applies to remote pilots in command and to people manipulating the controls.",
+  "key": [
+   "one aircraft at a time",
+   "applies to observers too"
+  ],
+  "quote": "A person may not manipulate flight controls or act as a remote pilot in command or visual observer in the operation of more than one unmanned aircraft at the same time.",
+  "src": "source:cfr/cfr14-107-35.txt",
+  "p": 1,
+  "covers": [
+   "I.B.K12"
+  ]
+ },
+ {
+  "id": "p107-hazmat-prohibited",
+  "deck": "regulations",
+  "q": "A customer wants you to deliver a small package that counts as hazardous material under 49 CFR 171.8. What does part 107 say?",
+  "a": "A small unmanned aircraft may not carry it. Part 107 uses the 49 CFR 171.8 definition of hazardous material.",
+  "key": [
+   "not allowed",
+   "definition in 49 CFR 171.8"
+  ],
+  "quote": "§ 107.36 Carriage of hazardous material. […] A small unmanned aircraft may not carry hazardous material. For purposes of this section, the term hazardous material is defined in 49 CFR 171.8.",
+  "src": "source:cfr/cfr14-107-36.txt",
+  "p": 1,
+  "covers": [
+   "I.B.K13"
+  ]
+ },
+ {
+  "id": "p107-row-yield-to-all",
+  "deck": "regulations",
+  "q": "To whom must a small unmanned aircraft yield, and what does \"yielding the right of way\" require of it?",
+  "a": "It must yield to all aircraft, airborne vehicles, and launch and reentry vehicles. It must give way and may not pass over, under, or ahead of them unless well clear.",
+  "key": [
+   "all aircraft",
+   "give way",
+   "not over, under, or ahead",
+   "unless well clear"
+  ],
+  "quote": "Each small unmanned aircraft must yield the right of way to all aircraft, airborne vehicles, and launch and reentry vehicles. Yielding the right of way means that the small unmanned aircraft must give way to the aircraft or vehicle and may not pass over, under, or ahead of it unless well clear.",
+  "src": "source:cfr/cfr14-107-37.txt",
+  "p": 1,
+  "covers": [
+   "I.B.K14"
+  ]
+ },
+ {
+  "id": "p107-collision-hazard",
+  "deck": "regulations",
+  "q": "How close to another aircraft is too close for a small unmanned aircraft?",
+  "a": "So close that it creates a collision hazard. Operating like that is prohibited.",
+  "key": [
+   "no collision hazard"
+  ],
+  "quote": "No person may operate a small unmanned aircraft so close to another aircraft as to create a collision hazard.",
+  "src": "source:cfr/cfr14-107-37.txt",
+  "p": 2,
+  "covers": [
+   "I.B.K14"
+  ]
+ },
+ {
+  "id": "p107-see-and-avoid",
+  "deck": "regulations",
+  "q": "What must the remote PIC know at all times to meet the duty called \"see and avoid\"?",
+  "a": "The location and flightpath of the small unmanned aircraft. The duty is to remain clear of and yield to all other aircraft.",
+  "key": [
+   "own location",
+   "own flightpath",
+   "remain clear and yield"
+  ],
+  "quote": "A remote PIC has a responsibility to operate the small unmanned aircraft so that it remains clear of and yields to all other aircraft (§ 107.37). This is traditionally referred to as “see and avoid.” To satisfy this responsibility, the remote PIC must know the location and flightpath of his or her small unmanned aircraft at all times.",
+  "src": "source:faa-ac/ac-107-2a__p030.txt",
+  "p": 2,
+  "covers": [
+   "I.B.K14a"
+  ]
+ },
+ {
+  "id": "p107-see-and-avoid-other-pilot",
+  "deck": "regulations",
+  "q": "A helicopter pilot has to swerve to miss your drone. Why have you failed, even though there was no collision?",
+  "a": "The remote PIC must take action so that other aircraft do not need to maneuver to avoid colliding with the small unmanned aircraft.",
+  "key": [
+   "others must not need to maneuver",
+   "remote PIC acts first"
+  ],
+  "quote": "The remote PIC must be aware of other aircraft, persons, and property in the vicinity of the operating area, and maneuver the small unmanned aircraft to avoid collision. The remote PIC must take action to ensure other aircraft will not need to maneuver to avoid colliding with the small unmanned aircraft.",
+  "src": "source:faa-ac/ac-107-2a__p030.txt",
+  "p": 2,
+  "covers": [
+   "I.B.K14a"
+  ]
+ },
+ {
+  "id": "p107-over-people-three-cases",
+  "deck": "regulations",
+  "q": "In which three cases may a small unmanned aircraft be flown over a human being without a waiver?",
+  "a": "If that person directly participates in the operation, is under a covered structure or inside a stationary vehicle that gives reasonable protection, or if the operation meets at least one of the operational categories of subpart D.",
+  "key": [
+   "direct participant",
+   "covered structure or stationary vehicle",
+   "subpart D category"
+  ],
+  "quote": "No person may operate a small unmanned aircraft over a human being unless— (a) That human being is directly participating in the operation of the small unmanned aircraft; (b) That human being is located under a covered structure or inside a stationary vehicle that can provide reasonable protection from a falling small unmanned aircraft; or (c) The operation meets the requirements of at least one of the operational categories specified in subpart D of this part.",
+  "src": "source:cfr/cfr14-107-39.txt",
+  "p": 1,
+  "covers": [
+   "I.B.K15",
+   "I.E.K1"
+  ]
+ },
+ {
+  "id": "p107-direct-participant",
+  "deck": "regulations",
+  "q": "Who counts as a direct participant over whom you may fly, and what does the remote pilot do with them beforehand?",
+  "a": "The remote PIC, a person manipulating the controls, a visual observer, or crewmembers necessary for the safety of the operation. The remote pilot assigns and briefs them in preparation.",
+  "key": [
+   "necessary crew",
+   "assigned and briefed by the remote pilot"
+  ],
+  "quote": "Direct participants include the remote pilot in command (PIC), another person who may be manipulating the controls, a visual observer (VO), or crewmembers necessary for the safety of the small unmanned aircraft operation. […] The remote pilot assigns and briefs the direct participants in preparation for the operation.",
+  "src": "source:faa-ac/ac-107-2a__p045.txt",
+  "p": 2,
+  "covers": [
+   "I.B.K15",
+   "I.E.K1"
+  ]
+ },
+ {
+  "id": "p107-controlled-airspace-authorization",
+  "deck": "regulations",
+  "q": "In which airspace do you need prior authorization from Air Traffic Control for a small unmanned aircraft?",
+  "a": "In Class B, Class C, or Class D airspace, and within the lateral boundaries of the surface area of Class E airspace designated for an airport.",
+  "key": [
+   "Class B, C, D",
+   "Class E surface area for an airport"
+  ],
+  "quote": "No person may operate a small unmanned aircraft in Class B, Class C, or Class D airspace or within the lateral boundaries of the surface area of Class E airspace designated for an airport unless that person has prior authorization from Air Traffic Control (ATC).",
+  "src": "source:cfr/cfr14-107-41.txt",
+  "p": 1,
+  "covers": [
+   "I.B.K16"
+  ]
+ },
+ {
+  "id": "p107-airport-no-interference",
+  "deck": "regulations",
+  "q": "Does the rule against interfering with traffic patterns protect only airports with a control tower?",
+  "a": "No. It covers operations and traffic patterns at any airport, heliport, or seaplane base.",
+  "key": [
+   "any airport",
+   "heliport",
+   "seaplane base"
+  ],
+  "quote": "No person may operate a small unmanned aircraft in a manner that interferes with operations and traffic patterns at any airport, heliport, or seaplane base.",
+  "src": "source:cfr/cfr14-107-43.txt",
+  "p": 1,
+  "covers": [
+   "I.B.K17"
+  ]
+ },
+ {
+  "id": "p107-airport-uncontrolled-airspace",
+  "deck": "regulations",
+  "q": "You want to fly near a small airport that lies outside controlled airspace. Do you need authorization, and what must you watch out for?",
+  "a": "No notification or authorization is necessary there. But you must be aware of and avoid all traffic patterns and approach corridors to runways and landing areas.",
+  "key": [
+   "no authorization outside controlled airspace",
+   "avoid patterns and approach corridors"
+  ],
+  "quote": "Unless the flight is conducted within controlled airspace, no notification or authorization is necessary to operate a small unmanned aircraft at or near an airport. When operating in the vicinity of an airport, the remote PIC must be aware of and avoid all traffic patterns and approach corridors to runways and landing areas.",
+  "src": "source:faa-ac/ac-107-2a__p025.txt",
+  "p": 2,
+  "covers": [
+   "I.B.K17",
+   "I.B.K16"
+  ]
+ },
+ {
+  "id": "p107-airport-hover-example",
+  "deck": "regulations",
+  "q": "A drone hovers 200 feet above a runway and poses no immediate traffic conflict. Why can this still break the rules?",
+  "a": "It may cause manned aircraft to delay takeoff or landing. It would then have interfered with the operations of the traffic pattern at the airport.",
+  "key": [
+   "delays takeoff or landing",
+   "interference with the traffic pattern"
+  ],
+  "quote": "A small unmanned aircraft hovering 200 feet above a runway may cause a manned aircraft holding short of the runway to delay takeoff, or a manned aircraft on the downwind leg of the pattern to delay landing. While the small unmanned aircraft in this scenario would not present an immediate traffic conflict to the aircraft on the downwind leg of the traffic pattern or to the aircraft intending to take off, nor would it violate the right-of-way provision of § 107.37(a), the small unmanned aircraft would have interfered with the operations of the traffic pattern at an airport.",
+  "src": "source:faa-ac/ac-107-2a__p026.txt",
+  "p": 3,
+  "covers": [
+   "I.B.K17"
+  ]
+ },
+ {
+  "id": "p107-prohibited-restricted-areas",
+  "deck": "regulations",
+  "q": "Your flight path crosses a restricted area. Who can permit it?",
+  "a": "The using or controlling agency, as appropriate. Without its permission you may not operate there.",
+  "key": [
+   "using or controlling agency",
+   "permission needed"
+  ],
+  "quote": "No person may operate a small unmanned aircraft in prohibited or restricted areas unless that person has permission from the using or controlling agency, as appropriate.",
+  "src": "source:cfr/cfr14-107-45.txt",
+  "p": 1,
+  "covers": [
+   "I.B.K18"
+  ]
+ },
+ {
+  "id": "p107-notam-check",
+  "deck": "regulations",
+  "q": "Why must a remote PIC look at NOTAMs again before each flight, even at a familiar site?",
+  "a": "To determine whether any airspace restrictions apply to the operation. Certain temporary flight restrictions (TFRs) may be imposed by NOTAM.",
+  "key": [
+   "before each flight",
+   "TFRs may come by NOTAM"
+  ],
+  "quote": "Certain TFRs may be imposed by way of a NOTAM. […] The remote PIC must check for NOTAMs before each flight to determine whether any airspace restrictions apply to the operation.",
+  "src": "source:faa-ac/ac-107-2a__p026.txt",
+  "p": 1,
+  "covers": [
+   "I.B.K19",
+   "I.B.K20"
+  ]
+ },
+ {
+  "id": "p107-notam-areas-compliance",
+  "deck": "regulations",
+  "q": "Drone pilots fly under part 107. Do the sections of parts 91 and 99 on areas restricted by notice to airmen still concern them?",
+  "a": "Yes. A person acting as remote pilot in command must comply with §§ 91.137 through 91.145 and 99.7.",
+  "key": [
+   "§§ 91.137 through 91.145",
+   "§ 99.7"
+  ],
+  "quote": "§ 107.47 Flight restrictions in the proximity of certain areas designated by notice to airmen. A person acting as a remote pilot in command must comply with the provisions of §§ 91.137 through 91.145 and 99.7 of this chapter.",
+  "src": "source:cfr/cfr14-107-47.txt",
+  "p": 2,
+  "covers": [
+   "I.B.K19"
+  ]
+ },
+ {
+  "id": "p107-preflight-assessment",
+  "deck": "regulations",
+  "q": "You arrive at a new site. What must your assessment of the operating environment include?",
+  "a": "Local weather conditions, local airspace and any flight restrictions, the location of persons and property on the surface, and other ground hazards.",
+  "key": [
+   "weather",
+   "airspace and restrictions",
+   "persons and property",
+   "ground hazards"
+  ],
+  "quote": "Prior to flight, the remote pilot in command must: (a) Assess the operating environment, considering risks to persons and property in the immediate vicinity both on the surface and in the air. This assessment must include: (1) Local weather conditions; (2) Local airspace and any flight restrictions; (3) The location of persons and property on the surface; and (4) Other ground hazards.",
+  "src": "source:cfr/cfr14-107-49.txt",
+  "p": 1,
+  "covers": [
+   "I.B.K20"
+  ]
+ },
+ {
+  "id": "p107-preflight-briefing",
+  "deck": "regulations",
+  "q": "What must the direct participants know before takeoff?",
+  "a": "The operating conditions, emergency procedures, contingency procedures, roles and responsibilities, and potential hazards.",
+  "key": [
+   "conditions",
+   "emergency and contingency procedures",
+   "roles",
+   "hazards"
+  ],
+  "quote": "Prior to flight, the remote pilot in command must: […] Ensure that all persons directly participating in the small unmanned aircraft operation are informed about the operating conditions, emergency procedures, contingency procedures, roles and responsibilities, and potential hazards;",
+  "src": "source:cfr/cfr14-107-49.txt",
+  "p": 2,
+  "covers": [
+   "I.B.K20"
+  ]
+ },
+ {
+  "id": "p107-preflight-links-power-load",
+  "deck": "regulations",
+  "q": "Your drone carries an external light. Which technical points must you ensure before the flight?",
+  "a": "That the control links work properly, that there is enough power for the intended operational time, and that the attached object is secure and does not adversely affect flight characteristics or controllability.",
+  "key": [
+   "control links",
+   "enough power",
+   "secure load, controllability"
+  ],
+  "quote": "Prior to flight, the remote pilot in command must: […] Ensure that all control links between ground control station and the small unmanned aircraft are working properly; (d) If the small unmanned aircraft is powered, ensure that there is enough available power for the small unmanned aircraft system to operate for the intended operational time; (e) Ensure that any object attached or carried by the small unmanned aircraft is secure and does not adversely affect the flight characteristics or controllability of the aircraft; and",
+  "src": "source:cfr/cfr14-107-49.txt",
+  "p": 2,
+  "covers": [
+   "I.B.K20"
+  ]
+ },
+ {
+  "id": "p107-preflight-control-surfaces",
+  "deck": "regulations",
+  "q": "In the preflight check, one control surface does not respond correctly to control station (CS) inputs. What now?",
+  "a": "The remote PIC may not conduct flight operations until correct movement of all flight control surfaces is established.",
+  "key": [
+   "no flight",
+   "until all surfaces move correctly"
+  ],
+  "quote": "Before each flight, the remote PIC must determine the small unmanned aircraft flight control surfaces necessary for the safety of flight are moving correctly through the manipulation of the small unmanned aircraft CS. If the remote PIC observes that one or more of the control surfaces are not responding correctly to CS inputs, then the remote PIC may not conduct flight operations until correct movement of all flight control surface(s) is established.",
+  "src": "source:faa-ac/ac-107-2a__p028.txt",
+  "p": 2,
+  "covers": [
+   "I.B.K20",
+   "I.B.K2"
+  ]
+ },
+ {
+  "id": "p107-limit-groundspeed",
+  "deck": "regulations",
+  "q": "What is the top speed for a small unmanned aircraft, and is it measured through the air or over the ground?",
+  "a": "87 knots (100 miles per hour), measured as groundspeed.",
+  "key": [
+   "87 knots",
+   "100 mph",
+   "groundspeed"
+  ],
+  "quote": "The groundspeed of the small unmanned aircraft may not exceed 87 knots (100 miles per hour).",
+  "src": "source:cfr/cfr14-107-51.txt",
+  "p": 1,
+  "covers": [
+   "I.B.K21a",
+   "I.B.K21"
+  ]
+ },
+ {
+  "id": "p107-limit-altitude",
+  "deck": "regulations",
+  "q": "Over open ground your limit is 400 feet above ground level. Now you inspect an 800-foot tower. How high above the ground may you fly there, and how close must you stay?",
+  "a": "Up to 1,200 feet, because it may fly up to 400 feet above the structure's immediate uppermost limit. It must be flown within a 400-foot radius of the structure.",
+  "key": [
+   "400 feet above the structure's top",
+   "within 400-foot radius"
+  ],
+  "quote": "The altitude of the small unmanned aircraft cannot be higher than 400 feet above ground level, unless the small unmanned aircraft: (1) Is flown within a 400-foot radius of a structure; and (2) Does not fly higher than 400 feet above the structure's immediate uppermost limit.",
+  "src": "source:cfr/cfr14-107-51.txt",
+  "p": 1,
+  "covers": [
+   "I.B.K21b",
+   "I.B.K21"
+  ]
+ },
+ {
+  "id": "p107-limit-visibility",
+  "deck": "regulations",
+  "q": "How much flight visibility do you need, and from which point is it judged?",
+  "a": "At least 3 statute miles, as observed from the location of the control station.",
+  "key": [
+   "3 statute miles",
+   "from the control station"
+  ],
+  "quote": "The minimum flight visibility, as observed from the location of the control station must be no less than 3 statute miles.",
+  "src": "source:cfr/cfr14-107-51.txt",
+  "p": 1,
+  "covers": [
+   "I.B.K21c",
+   "I.B.K21"
+  ]
+ },
+ {
+  "id": "p107-visibility-definition",
+  "deck": "regulations",
+  "q": "How does judging flight visibility differ between day and night?",
+  "a": "It is the average slant distance from the control station at which prominent objects can be seen and identified: unlighted objects by day, lighted objects by night.",
+  "key": [
+   "average slant distance",
+   "unlighted objects by day",
+   "lighted objects by night"
+  ],
+  "quote": "For purposes of this section, flight visibility means the average slant distance from the control station at which prominent unlighted objects may be seen and identified by day and prominent lighted objects may be seen and identified by night.",
+  "src": "source:cfr/cfr14-107-51.txt",
+  "p": 2,
+  "covers": [
+   "I.B.K21c"
+  ]
+ },
+ {
+  "id": "p107-limit-clouds",
+  "deck": "regulations",
+  "q": "The cloud base is 800 feet above the ground. How high may you fly directly beneath it, and how far must you stay to the side of a cloud?",
+  "a": "At most 300 feet above the ground, since the drone must stay at least 500 feet below the cloud. To the side, at least 2,000 feet horizontally.",
+  "key": [
+   "500 feet below",
+   "2,000 feet horizontally"
+  ],
+  "quote": "The minimum distance of the small unmanned aircraft from clouds must be no less than: (1) 500 feet below the cloud; and (2) 2,000 feet horizontally from the cloud.",
+  "src": "source:cfr/cfr14-107-51.txt",
+  "p": 1,
+  "covers": [
+   "I.B.K21d",
+   "I.B.K21"
+  ]
+ },
+ {
+  "id": "p107-weather-report-missing",
+  "deck": "regulations",
+  "q": "No local aviation weather report is available at your site. Does that alone end the day's flying?",
+  "a": "Not necessarily. You cannot operate until you are able to determine the required visibility and cloud clearances by other reliable means.",
+  "key": [
+   "other reliable means",
+   "no flight before that"
+  ],
+  "quote": "If local aviation weather reports are not available, the remote PIC cannot operate the small unmanned aircraft until he or she is able to determine the required visibility and cloud clearances by other reliable means.",
+  "src": "source:faa-ac/ac-107-2a__p030.txt",
+  "p": 2,
+  "covers": [
+   "I.B.K21c",
+   "I.B.K21d"
+  ]
+ },
+ {
+  "id": "p107-certificate-to-act-as-pic",
+  "deck": "regulations",
+  "q": "You hold a remote pilot certificate with a small UAS rating but have let the § 107.65 knowledge requirements lapse. Is the certificate alone enough to act as remote pilot in command?",
+  "a": "No. You must have the certificate and also satisfy the requirements of § 107.65.",
+  "key": [
+   "certificate",
+   "plus § 107.65 requirements"
+  ],
+  "quote": "Except as provided in paragraph (c) of this section, no person may act as a remote pilot in command unless that person has a remote pilot certificate with a small UAS rating issued pursuant to Subpart C of this part and satisfies the requirements of § 107.65.",
+  "src": "source:cfr/cfr14-107-12.txt",
+  "p": 1,
+  "covers": [
+   "I.B.K22"
+  ]
+ },
+ {
+  "id": "p107-address-change",
+  "deck": "regulations",
+  "q": "You moved 40 days ago and never told the FAA. May you exercise the privileges of your remote pilot certificate?",
+  "a": "No. After 30 days from the change of permanent mailing address, you may not exercise them unless you have notified the FAA.",
+  "key": [
+   "30 days",
+   "notify the FAA first"
+  ],
+  "quote": "The holder of a remote pilot certificate with small UAS rating issued under this subpart who has made a change in permanent mailing address may not, after 30 days from that date, exercise the privileges of the certificate unless the holder has notified the FAA of the change in address using one of the following methods:",
+  "src": "source:cfr/cfr14-107-77.txt",
+  "p": 2,
+  "covers": [
+   "I.B.K22"
+  ]
+ },
+ {
+  "id": "p107-automation-abilities",
+  "deck": "regulations",
+  "q": "Your drone flies a programmed route on autopilot. What must you still be able to do?",
+  "a": "Change the routing or altitude, or command the aircraft to land immediately. This may be by manual control or by commands using automation.",
+  "key": [
+   "change route or altitude",
+   "command landing",
+   "manually or by automation"
+  ],
+  "quote": "During automated flight, the remote PIC must have the ability to change routing/altitude or command the aircraft to land immediately. […] The ability to direct the small unmanned aircraft may be through manual manipulation of the flight controls or through commands using automation.",
+  "src": "source:faa-ac/ac-107-2a__p020.txt",
+  "p": 2,
+  "covers": [
+   "I.B.K23"
+  ]
+ },
+ {
+  "id": "p107-twilight-definition",
+  "deck": "regulations",
+  "q": "Official sunset is at 19:10 outside Alaska. When does evening civil twilight run, and when does morning civil twilight run?",
+  "a": "From 19:10 to 19:40, because it ends 30 minutes after official sunset. The morning period begins 30 minutes before official sunrise and ends at official sunrise.",
+  "key": [
+   "sunset to 30 minutes after",
+   "30 minutes before sunrise to sunrise"
+  ],
+  "quote": "For purposes of paragraph (b) of this section, civil twilight refers to the following: (1) Except for Alaska, a period of time that begins 30 minutes before official sunrise and ends at official sunrise; (2) Except for Alaska, a period of time that begins at official sunset and ends 30 minutes after official sunset; and (3) In Alaska, the period of civil twilight as defined in the Air Almanac.",
+  "src": "source:cfr/cfr14-107-29.txt",
+  "p": 2,
+  "covers": [
+   "I.B.K24"
+  ]
+ },
+ {
+  "id": "p107-twilight-lighting",
+  "deck": "regulations",
+  "q": "Which equipment does the aircraft need for a flight during civil twilight?",
+  "a": "Lighted anti-collision lighting that is visible for at least 3 statute miles and has a flash rate sufficient to avoid a collision.",
+  "key": [
+   "anti-collision lighting",
+   "3 statute miles",
+   "sufficient flash rate"
+  ],
+  "quote": "No person may operate a small unmanned aircraft system during periods of civil twilight unless the small unmanned aircraft has lighted anti-collision lighting visible for at least 3 statute miles that has a flash rate sufficient to avoid a collision.",
+  "src": "source:cfr/cfr14-107-29.txt",
+  "p": 1,
+  "covers": [
+   "I.B.K24"
+  ]
+ },
+ {
+  "id": "p107-night-two-conditions",
+  "deck": "regulations",
+  "q": "Which two conditions, one for the pilot and one for the aircraft, must be met for operating at night?",
+  "a": "The remote pilot in command must have completed an initial knowledge test or training under § 107.65 after April 6, 2021. The aircraft must have lighted anti-collision lighting visible for at least 3 statute miles with a flash rate sufficient to avoid a collision.",
+  "key": [
+   "test or training after April 6, 2021",
+   "lighting visible 3 statute miles"
+  ],
+  "quote": "Except as provided in paragraph (d) of this section, no person may operate a small unmanned aircraft system at night unless— (1) The remote pilot in command of the small unmanned aircraft has completed an initial knowledge test or training, as applicable, under § 107.65 after April 6, 2021; and (2) The small unmanned aircraft has lighted anti-collision lighting visible for at least 3 statute miles that has a flash rate sufficient to avoid a collision.",
+  "src": "source:cfr/cfr14-107-29.txt",
+  "p": 1,
+  "covers": [
+   "I.B.K25"
+  ]
+ },
+ {
+  "id": "p107-night-dim-not-off",
+  "deck": "regulations",
+  "q": "The strobe dazzles you at close range at night. What may you do with the anti-collision lighting?",
+  "a": "You may reduce its intensity if you determine that operating conditions make this in the interest of safety. You may not extinguish it.",
+  "key": [
+   "reduce intensity",
+   "never extinguish",
+   "in the interest of safety"
+  ],
+  "quote": "The remote pilot in command may reduce the intensity of, but may not extinguish, the anti-collision lighting if he or she determines that, because of operating conditions, it would be in the interest of safety to do so.",
+  "src": "source:cfr/cfr14-107-29.txt",
+  "p": 1,
+  "covers": [
+   "I.B.K25",
+   "I.B.K24"
+  ]
+ },
+ {
+  "id": "p107-night-definition",
+  "deck": "regulations",
+  "q": "Between which two points in time is it \"night\" in the sense of the FAA definition?",
+  "a": "Between the end of evening civil twilight and the beginning of morning civil twilight, as published in The Air Almanac and converted to local time.",
+  "key": [
+   "end of evening civil twilight",
+   "beginning of morning civil twilight"
+  ],
+  "quote": "Night is defined in § 1.1 as the time between the end of evening civil twilight and the beginning of morning civil twilight, as published in The Air Almanac, converted to local time.",
+  "src": "source:faa-ac/ac-107-2a__p022.txt",
+  "p": 2,
+  "covers": [
+   "I.B.K25"
+  ]
+ },
+ {
+  "id": "p107-night-vlos-not-by-light",
+  "deck": "regulations",
+  "q": "At night you see only the drone's anti-collision light and read its position from the telemetry screen. Is this enough for visual line of sight?",
+  "a": "No. You cannot rely solely on the anti-collision lighting, the telemetry data displays, or a combination of the two to comply with § 107.31.",
+  "key": [
+   "light alone is not enough",
+   "telemetry neither",
+   "nor both together"
+  ],
+  "quote": "A remote pilot cannot solely rely on the small unmanned aircraft’s anti-collision lighting, Ground Control Station (GCS) telemetry data displays, or a combination of the two for compliance with § 107.31.",
+  "src": "source:faa-ac/ac-107-2a__p025.txt",
+  "p": 2,
+  "covers": [
+   "I.B.K25",
+   "I.B.K10"
+  ]
+ },
+ {
+  "id": "p107-property-single-state",
+  "deck": "regulations",
+  "q": "A client near a state border offers you money to fly parcels to the neighboring state. Does part 107 permit this transport for hire?",
+  "a": "No. Transporting property for compensation or hire is permitted, but the transport must occur wholly within the bounds of a single State.",
+  "key": [
+   "for hire allowed",
+   "wholly within one State"
+  ],
+  "quote": "Part 107 permits transportation of property by small unmanned aircraft for compensation or hire. These operations must be conducted within a confined area and in compliance with the operating restrictions of part 107. When transporting property, the transport must occur wholly within the bounds of a single State.",
+  "src": "source:faa-ac/ac-107-2a__p031.txt",
+  "p": 2,
+  "covers": [
+   "I.B.K26"
+  ]
+ },
+ {
+  "id": "p107-property-weight",
+  "deck": "regulations",
+  "q": "When you carry a parcel, does its weight count toward the aircraft's weight limit?",
+  "a": "Yes. The total weight of the small unmanned aircraft including any property being transported is limited to under 55 pounds.",
+  "key": [
+   "parcel counts",
+   "total under 55 pounds"
+  ],
+  "quote": "The maximum total weight of the small unmanned aircraft (including any property being transported) is limited to under 55 pounds.",
+  "src": "source:faa-ac/ac-107-2a__p031.txt",
+  "p": 2,
+  "covers": [
+   "I.B.K26"
+  ]
+ },
+ {
+  "id": "p107-transponder-off",
+  "deck": "regulations",
+  "q": "Would it be a good idea to fit your drone with an active ATC transponder so that others can see it?",
+  "a": "No. You may not operate a small UAS under part 107 with a transponder on unless the Administrator has authorized it.",
+  "key": [
+   "no transponder on",
+   "unless authorized"
+  ],
+  "quote": "§ 107.52 ATC transponder equipment prohibition. […] Unless otherwise authorized by the Administrator, no person may operate a small unmanned aircraft system under this part with a transponder on.",
+  "src": "source:cfr/cfr14-107-52.txt",
+  "p": 1,
+  "covers": [
+   "I.B.K27"
+  ]
+ },
+ {
+  "id": "p107-adsb-out-off",
+  "deck": "regulations",
+  "q": "Your drone has ADS-B Out equipment on board. In which state must it be during a part 107 flight without special authorization?",
+  "a": "Not in transmit mode. Operating with ADS-B Out transmitting is prohibited unless the Administrator authorizes it.",
+  "key": [
+   "not in transmit mode",
+   "unless authorized"
+  ],
+  "quote": "§ 107.53 Automatic Dependent Surveillance-Broadcast (ADS-B) Out prohibition. […] Unless otherwise authorized by the Administrator, no person may operate a small unmanned aircraft system under this part with ADS-B Out equipment in transmit mode.",
+  "src": "source:cfr/cfr14-107-53.txt",
+  "p": 2,
+  "covers": [
+   "I.B.K28"
+  ]
+ },
+ {
+  "id": "p107-drug-conviction",
+  "deck": "regulations",
+  "q": "Someone is convicted under a State statute on the sale of marijuana. What can this mean for a remote pilot certificate that the person wants or already holds?",
+  "a": "It is grounds for denying an application for up to 1 year after the date of final conviction, or for suspending or revoking an existing certificate.",
+  "key": [
+   "denial up to 1 year after final conviction",
+   "suspension or revocation"
+  ],
+  "quote": "A conviction for the violation of any Federal or State statute relating to the growing, processing, manufacture, sale, disposition, possession, transportation, or importation of narcotic drugs, marijuana, or depressant or stimulant drugs or substances is grounds for: (1) Denial of an application for a remote pilot certificate with a small UAS rating for a period of up to 1 year after the date of final conviction; or (2) Suspension or revocation of a remote pilot certificate with a small UAS rating.",
+  "src": "source:cfr/cfr14-107-57.txt",
+  "p": 2,
+  "covers": [
+   "I.C.K1"
+  ]
+ },
+ {
+  "id": "p107-prohibited-act-alcohol",
+  "deck": "regulations",
+  "q": "A person commits an act prohibited by § 91.17(a) but is never convicted. From which date does the possible denial of a remote pilot application of up to 1 year run?",
+  "a": "From the date of the act itself.",
+  "key": [
+   "date of the act",
+   "up to 1 year"
+  ],
+  "quote": "Committing an act prohibited by § 91.17(a) or § 91.19(a) of this chapter is grounds for: (1) Denial of an application for a remote pilot certificate with a small UAS rating for a period of up to 1 year after the date of that act; or",
+  "src": "source:cfr/cfr14-107-57.txt",
+  "p": 2,
+  "covers": [
+   "I.C.K1"
+  ]
+ },
+ {
+  "id": "p107-refusal-consequences",
+  "deck": "regulations",
+  "q": "A law enforcement officer requests a blood alcohol test under § 91.17(c), and a remote pilot refuses. What are the possible consequences?",
+  "a": "Denial of an application for a remote pilot certificate for up to 1 year after the refusal, or suspension or revocation of the certificate.",
+  "key": [
+   "denial up to 1 year after refusal",
+   "suspension or revocation"
+  ],
+  "quote": "A refusal to submit to a test to indicate the percentage by weight of alcohol in the blood, when requested by a law enforcement officer in accordance with § 91.17(c) of this chapter, or a refusal to furnish or authorize the release of the test results requested by the Administrator in accordance with § 91.17(c) or (d) of this chapter, is grounds for: (a) Denial of an application for a remote pilot certificate with a small UAS rating for a period of up to 1 year after the date of that refusal; or (b) Suspension or revocation of a remote pilot certificate with a small UAS rating.",
+  "src": "source:cfr/cfr14-107-59.txt",
+  "p": 1,
+  "covers": [
+   "I.C.K2"
+  ]
+ },
+ {
+  "id": "p107-eligibility-basics",
+  "deck": "regulations",
+  "q": "How old must an applicant for a remote pilot certificate be, and what language ability is required?",
+  "a": "At least 16 years old, and able to read, speak, write, and understand English. If medical reasons prevent one of these language abilities, the FAA may place operating limitations on the certificate.",
+  "key": [
+   "16 years",
+   "read, speak, write, understand English",
+   "medical reasons: operating limitations possible"
+  ],
+  "quote": "Subject to the provisions of §§ 107.57 and 107.59, in order to be eligible for a remote pilot certificate with a small UAS rating under this subpart, a person must: (a) Be at least 16 years of age; (b) Be able to read, speak, write, and understand the English language. If the applicant is unable to meet one of these requirements due to medical reasons, the FAA may place such operating limitations on that applicant's certificate as are necessary for the safe operation of the small unmanned aircraft;",
+  "src": "source:cfr/cfr14-107-61.txt",
+  "p": 1,
+  "covers": [
+   "I.C.K3"
+  ]
+ },
+ {
+  "id": "p107-eligibility-part61-route",
+  "deck": "regulations",
+  "q": "Which applicants can skip the initial aeronautical knowledge test, and what do they do instead?",
+  "a": "Holders of a part 61 pilot certificate (other than a student pilot certificate) who meet the flight review requirements of § 61.56. They can complete training covering the areas in § 107.74.",
+  "key": [
+   "part 61 certificate, not student",
+   "flight review met",
+   "training instead"
+  ],
+  "quote": "Demonstrate aeronautical knowledge by satisfying one of the following conditions, in a manner acceptable to the Administrator: (1) Pass an initial aeronautical knowledge test covering the areas of knowledge specified in § 107.73; or (2) If a person holds a pilot certificate (other than a student pilot certificate) issued under part 61 of this chapter and meets the flight review requirements specified in § 61.56, complete training covering the areas of knowledge specified in § 107.74.",
+  "src": "source:cfr/cfr14-107-61.txt",
+  "p": 2,
+  "covers": [
+   "I.C.K3"
+  ]
+ },
+ {
+  "id": "p107-temporary-certificate",
+  "deck": "regulations",
+  "q": "For how long is a temporary remote pilot certificate issued?",
+  "a": "For up to 120 calendar days. A permanent certificate is then issued to a person found qualified.",
+  "key": [
+   "120 calendar days",
+   "then permanent certificate"
+  ],
+  "quote": "A temporary remote pilot certificate with a small UAS rating is issued for up to 120 calendar days, at which time a permanent certificate will be issued to a person whom the Administrator finds qualified under this part.",
+  "src": "source:cfr/cfr14-107-64.txt",
+  "p": 3,
+  "covers": [
+   "I.C.K3"
+  ]
+ },
+ {
+  "id": "p107-retest-waiting-period",
+  "deck": "regulations",
+  "q": "You fail the knowledge test on March 1. How long do you have to wait before you may reapply for it?",
+  "a": "14 calendar days after failing the test.",
+  "key": [
+   "14 calendar days"
+  ],
+  "quote": "An applicant for a knowledge test who fails that test may not reapply for the test for 14 calendar days after failing the test.",
+  "src": "source:cfr/cfr14-107-71.txt",
+  "p": 2,
+  "covers": [
+   "I.C.K3"
+  ]
+ },
+ {
+  "id": "p107-cheating-consequences",
+  "deck": "regulations",
+  "q": "What does it cost an applicant to be caught in conduct prohibited by the knowledge test rules, such as cheating?",
+  "a": "For 1 year after the act, no applying for any certificate, rating, or authorization and no applying for or taking any test under this chapter. Certificates already held may be suspended or revoked.",
+  "key": [
+   "1 year ban",
+   "applications and tests",
+   "existing certificates at risk"
+  ],
+  "quote": "An applicant who the Administrator finds has committed an act prohibited by paragraph (a) of this section is prohibited, for 1 year after the date of committing that act, from: (1) Applying for any certificate, rating, or authorization issued under this chapter; and (2) Applying for and taking any test under this chapter. (c) Any certificate or rating held by an applicant may be suspended or revoked if the Administrator finds that person has committed an act prohibited by paragraph (a) of this section.",
+  "src": "source:cfr/cfr14-107-69.txt",
+  "p": 2,
+  "covers": [
+   "I.C.K3",
+   "I.A.K3"
+  ]
+ },
+ {
+  "id": "p107-recency-24-months",
+  "deck": "regulations",
+  "q": "You hold no pilot certificate under part 61, and your initial knowledge test was 25 calendar months ago. What can you complete to exercise remote PIC privileges again?",
+  "a": "Recurrent training covering the areas in § 107.73, or another initial aeronautical knowledge test. One of the required steps must lie within the previous 24 calendar months.",
+  "key": [
+   "24 calendar months",
+   "recurrent training",
+   "or initial test"
+  ],
+  "quote": "A person may not exercise the privileges of a remote pilot in command with small UAS rating unless that person has accomplished one of the following in a manner acceptable to the Administrator within the previous 24 calendar months: (a) Passed an initial aeronautical knowledge test covering the areas of knowledge specified in § 107.73; (b) Completed recurrent training covering the areas of knowledge specified in § 107.73; or (c) If a person holds a pilot certificate (other than a student pilot certificate) issued under part 61 of this chapter and meets the flight review requirements specified in § 61.56, completed training covering the areas of knowledge specified in § 107.74.",
+  "src": "source:cfr/cfr14-107-65.txt",
+  "p": 1,
+  "covers": [
+   "I.C.K4"
+  ]
+ },
+ {
+  "id": "p107-recency-month-end",
+  "deck": "regulations",
+  "q": "A pilot passes the initial knowledge test in the middle of a month. In the FAA's example, does the 24-month period end on that same day two years later?",
+  "a": "No, at the end of the month. After a test on September 13, 2020, recurrent training must be completed no later than September 30, 2022.",
+  "key": [
+   "calendar months",
+   "until the end of the month"
+  ],
+  "quote": "Individual passes an initial aeronautical knowledge test on September 13, 2020. Then Recurrent training must be completed no later than September 30, 2022, which does not exceed 24 calendar-months.",
+  "src": "source:faa-ac/ac-107-2a__p040.txt",
+  "p": 2,
+  "covers": [
+   "I.C.K4"
+  ]
+ },
+ {
+  "id": "p107-waiver-finding",
+  "deck": "regulations",
+  "q": "What must the Administrator find before granting a certificate of waiver?",
+  "a": "That the proposed small UAS operation can safely be conducted under the terms of the certificate of waiver.",
+  "key": [
+   "safe under the waiver's terms"
+  ],
+  "quote": "The Administrator may issue a certificate of waiver authorizing a deviation from any regulation specified in § 107.205 if the Administrator finds that a proposed small UAS operation can safely be conducted under the terms of that certificate of waiver.",
+  "src": "source:cfr/cfr14-107-200.txt",
+  "p": 1,
+  "covers": [
+   "I.D.K1"
+  ]
+ },
+ {
+  "id": "p107-waiver-request-content",
+  "deck": "regulations",
+  "q": "What must a request for a certificate of waiver contain?",
+  "a": "A complete description of the proposed operation and a justification that establishes that it can safely be conducted under the terms of a waiver.",
+  "key": [
+   "complete description",
+   "safety justification"
+  ],
+  "quote": "A request for a certificate of waiver must contain a complete description of the proposed operation and justification that establishes that the operation can safely be conducted under the terms of a certificate of waiver.",
+  "src": "source:cfr/cfr14-107-200.txt",
+  "p": 2,
+  "covers": [
+   "I.D.K1"
+  ]
+ },
+ {
+  "id": "p107-waiver-holder-duties",
+  "deck": "regulations",
+  "q": "You hold a certificate of waiver. Does it free you from part 107 as a whole?",
+  "a": "No. You may deviate only to the extent the certificate specifies, and you must comply with any conditions or limitations in it.",
+  "key": [
+   "only to the specified extent",
+   "follow its conditions"
+  ],
+  "quote": "A person who receives a certificate of waiver issued under this section: (1) May deviate from the regulations of this part to the extent specified in the certificate of waiver; and (2) Must comply with any conditions or limitations that are specified in the certificate of waiver.",
+  "src": "source:cfr/cfr14-107-200.txt",
+  "p": 2,
+  "covers": [
+   "I.D.K1"
+  ]
+ },
+ {
+  "id": "p107-waiver-list",
+  "deck": "regulations",
+  "q": "An operator wants one person to fly several drones at once, and over people. Can these two rules be waived at all?",
+  "a": "Yes. Operation of multiple small UAS (§ 107.35) and operation over people (§ 107.39) are both on the list of regulations from which a waiver may authorize a deviation.",
+  "key": [
+   "multiple aircraft § 107.35",
+   "over people § 107.39"
+  ],
+  "quote": "A certificate of waiver issued pursuant to § 107.200 may authorize a deviation from the following regulations of this part: […] Section 107.33—Visual observer. (e) Section 107.35—Operation of multiple small unmanned aircraft systems. (f) Section 107.37(a)—Yielding the right of way. (g) Section 107.39—Operation over people. (h) Section 107.41—Operation in certain airspace. (i) Section 107.51—Operating limitations for small unmanned aircraft. (j) Section 107.145—Operations over moving vehicles.",
+  "src": "source:cfr/cfr14-107-205.txt",
+  "p": 1,
+  "covers": [
+   "I.D.K1"
+  ]
+ },
+ {
+  "id": "p107-waiver-not-for-carriage",
+  "deck": "regulations",
+  "q": "A delivery company wants to carry customers' goods by drone for hire, beyond visual line of sight or from a moving truck. Why will a part 107 waiver not help?",
+  "a": "Waivers of the visual line of sight rule (§ 107.31) and the moving vehicle rule (§ 107.25) will not be issued to allow carriage of another's property by aircraft for compensation or hire.",
+  "key": [
+   "no waiver for property for hire",
+   "§ 107.31 and § 107.25"
+  ],
+  "quote": "A certificate of waiver issued pursuant to § 107.200 may authorize a deviation from the following regulations of this part: […] Section 107.25—Operation from a moving vehicle or aircraft. However, no waiver of this provision will be issued to allow the carriage of property of another by aircraft for compensation or hire. […] Section 107.31—Visual line of sight aircraft operation. However, no waiver of this provision will be issued to allow the carriage of property of another by aircraft for compensation or hire.",
+  "src": "source:cfr/cfr14-107-205.txt",
+  "p": 2,
+  "covers": [
+   "I.D.K1",
+   "I.B.K26",
+   "I.B.K7"
+  ]
+ },
+ {
+  "id": "p107-waiver-60-days",
+  "deck": "regulations",
+  "q": "How early does the FAA encourage you to submit a waiver application, and is this a legal deadline?",
+  "a": "At least 60 days before the start of the proposed operation. It is not required by part 107.",
+  "key": [
+   "60 days ahead",
+   "encouraged, not required"
+  ],
+  "quote": "Although not required by part 107, the FAA encourages waiver applicants to submit their application at least 60 days prior to the start of the proposed operation.",
+  "src": "source:faa-ac/ac-107-2a__p034.txt",
+  "p": 3,
+  "covers": [
+   "I.D.K1"
+  ]
+ },
+ {
+  "id": "p107-rid-requirement",
+  "deck": "regulations",
+  "q": "Since September 16, 2023, which rule applies in general to unmanned aircraft in U.S. airspace regarding remote identification?",
+  "a": "The operation must meet the requirements of § 89.110 or § 89.115, unless the Administrator authorizes otherwise or § 89.120 applies.",
+  "key": [
+   "§ 89.110 or § 89.115",
+   "exceptions by authorization"
+  ],
+  "quote": "Except as otherwise authorized by the Administrator or as provided in § 89.120, after September 16, 2023, no person may operate an unmanned aircraft within the airspace of the United States unless the operation meets the requirements of § 89.110 or § 89.115.",
+  "src": "source:cfr/cfr14-89-105.txt",
+  "p": 1,
+  "covers": [
+   "I.F.K1",
+   "I.F.K2"
+  ]
+ },
+ {
+  "id": "p107-rid-standard-broadcast-period",
+  "deck": "regulations",
+  "q": "During which part of a flight must a standard remote identification unmanned aircraft broadcast its message elements?",
+  "a": "From takeoff to shutdown.",
+  "key": [
+   "takeoff to shutdown"
+  ],
+  "quote": "A person may operate a standard remote identification unmanned aircraft only if the person operating the standard remote identification unmanned aircraft ensures that all of the following conditions are met: (1) From takeoff to shutdown, the standard remote identification unmanned aircraft must broadcast the message elements of § 89.305.",
+  "src": "source:cfr/cfr14-89-110.txt",
+  "p": 1,
+  "covers": [
+   "I.F.K1"
+  ]
+ },
+ {
+  "id": "p107-rid-standard-broadcast-lost",
+  "deck": "regulations",
+  "q": "In flight, your standard remote identification aircraft stops broadcasting. What must the person at the controls do?",
+  "a": "Land the unmanned aircraft as soon as practicable.",
+  "key": [
+   "land as soon as practicable"
+  ],
+  "quote": "The person manipulating the flight controls of the unmanned aircraft system must land the unmanned aircraft as soon as practicable if the standard remote identification unmanned aircraft is no longer broadcasting the message elements of § 89.305.",
+  "src": "source:cfr/cfr14-89-110.txt",
+  "p": 2,
+  "covers": [
+   "I.F.K1"
+  ]
+ },
+ {
+  "id": "p107-rid-standard-not-disabled",
+  "deck": "regulations",
+  "q": "Before takeoff, you switch off your standard remote identification aircraft's remote identification to save battery. Why may you not fly like this?",
+  "a": "The remote identification equipment must be functional from takeoff to shutdown, and the equipment and its functionality must not have been disabled.",
+  "key": [
+   "functional from takeoff to shutdown",
+   "not disabled"
+  ],
+  "quote": "A person may operate a standard remote identification unmanned aircraft only if the unmanned aircraft meets all of the following requirements: […] Its remote identification equipment is functional and complies with the requirements of this part from takeoff to shutdown. (3) Its remote identification equipment and functionality have not been disabled.",
+  "src": "source:cfr/cfr14-89-110.txt",
+  "p": 2,
+  "covers": [
+   "I.F.K1"
+  ]
+ },
+ {
+  "id": "p107-rid-serial-on-registration",
+  "deck": "regulations",
+  "q": "Where must the serial number of a standard remote identification aircraft be listed, and can two registrations share it?",
+  "a": "On the Certificate of Aircraft Registration. It may only be listed on one certificate at a time, so two cannot share it.",
+  "key": [
+   "on the registration certificate",
+   "only one certificate at a time"
+  ],
+  "quote": "The serial number of a standard remote identification unmanned aircraft, or of the remote identification broadcast module, if one is installed on the unmanned aircraft, must be listed on the Certificate of Aircraft Registration. The serial number may only be listed on one Certificate of Aircraft Registration at a time.",
+  "src": "source:faa-ac/ac-107-2a__p032.txt",
+  "p": 2,
+  "covers": [
+   "I.F.K1",
+   "I.B.K1"
+  ]
+ },
+ {
+  "id": "p107-rid-two-alternatives",
+  "deck": "regulations",
+  "q": "Your older drone has no built-in standard remote identification. In which two ways may it still be flown?",
+  "a": "Equipped with a remote identification broadcast module, or within an FAA-recognized identification area (FRIA).",
+  "key": [
+   "broadcast module",
+   "or FRIA"
+  ],
+  "quote": "Small unmanned aircraft that are not standard remote identification unmanned aircraft may operate in one of two ways: the small unmanned aircraft may be equipped with a remote identification broadcast module, or the small unmanned aircraft may be operated within an FAA-recognized identification area (FRIA) (§ 89.115).",
+  "src": "source:faa-ac/ac-107-2a__p032.txt",
+  "p": 1,
+  "covers": [
+   "I.F.K2"
+  ]
+ },
+ {
+  "id": "p107-rid-module-rules",
+  "deck": "regulations",
+  "q": "You have fitted a remote identification broadcast module. What must the person at the controls ensure before takeoff and be able to do during the operation?",
+  "a": "Before takeoff, ensure that the module is functioning. During the operation, be able to see the unmanned aircraft at all times.",
+  "key": [
+   "module works before takeoff",
+   "see the aircraft at all times"
+  ],
+  "quote": "Remote identification broadcast modules. Unless otherwise authorized by the Administrator, a person may operate an unmanned aircraft that is not a standard remote identification unmanned aircraft if all of the following conditions are met: […] The person manipulating the flight controls of the unmanned aircraft system must be able to see the unmanned aircraft at all times throughout the operation. […] Prior to takeoff, the person manipulating the flight controls of the unmanned aircraft system must ensure the remote identification broadcast module is functioning in accordance with this subpart.",
+  "src": "source:cfr/cfr14-89-115.txt",
+  "p": 1,
+  "covers": [
+   "I.F.K2"
+  ]
+ },
+ {
+  "id": "p107-rid-fria-conditions",
+  "deck": "regulations",
+  "q": "A drone without any remote identification equipment is to be flown at an FAA-recognized identification area. Which two conditions must be met?",
+  "a": "The aircraft and the person at the controls must both stay within the area's boundaries throughout the operation, and that person must be able to see the aircraft at all times.",
+  "key": [
+   "aircraft and person inside",
+   "always able to see it"
+  ],
+  "quote": "Operations at FAA-recognized identification areas. Unless otherwise authorized by the Administrator, a person may operate an unmanned aircraft without remote identification equipment only if all of the following conditions are met: (1) The unmanned aircraft and the person manipulating the flight controls of the unmanned aircraft system remain within the boundaries of an FAA-recognized identification area throughout the operation; and (2) The person manipulating the flight controls of the unmanned aircraft system must be able to see the unmanned aircraft at all times throughout the operation.",
+  "src": "source:cfr/cfr14-89-115.txt",
+  "p": 2,
+  "covers": [
+   "I.F.K2"
+  ]
+ },
+ {
+  "id": "p107-rid-fria-applicants",
+  "deck": "regulations",
+  "q": "A commercial drone company wants an FAA-recognized identification area of its own. Can it apply?",
+  "a": "No, not as a mere company. Only community-based organizations recognized by the Administrator and educational institutions are eligible to apply.",
+  "key": [
+   "community-based organizations",
+   "educational institutions"
+  ],
+  "quote": "Only the following persons are eligible to apply for the establishment of an FAA-recognized identification area under this subpart: (a) A community-based organization recognized by the Administrator. (b) An educational institution, including primary and secondary educational institutions, trade schools, colleges, and universities.",
+  "src": "source:cfr/cfr14-89-205.txt",
+  "p": 3,
+  "covers": [
+   "I.F.K2"
+  ]
+ },
+ {
+  "id": "p107-rid-module-move",
+  "deck": "regulations",
+  "q": "You own two drones for part 107 work and one broadcast module. What do you have to do when you move the module to the other drone?",
+  "a": "Before operating, move the module's serial number from the first aircraft's Certificate of Aircraft Registration to the second one's.",
+  "key": [
+   "move the serial number too",
+   "before operation"
+  ],
+  "quote": "The remote identification broadcast module may be moved from one unmanned aircraft operated under part 107 to another, but the serial number must also be moved from the first aircraft’s Certificate of Aircraft Registration to the second aircraft’s certificate prior to operation.",
+  "src": "source:faa-ac/ac-107-2a__p032.txt",
+  "p": 3,
+  "covers": [
+   "I.F.K2",
+   "I.B.K1"
+  ]
+ },
+ {
+  "id": "p107-rid-research",
+  "deck": "regulations",
+  "q": "For which two purposes does part 89 let the FAA Administrator authorize operations without remote identification?",
+  "a": "Solely for aeronautical research, or to show compliance with regulations.",
+  "key": [
+   "aeronautical research",
+   "showing compliance"
+  ],
+  "quote": "The Administrator may authorize operations without remote identification where the operation is solely for the purpose of aeronautical research or to show compliance with regulations.",
+  "src": "source:cfr/cfr14-89-120.txt",
+  "p": 2,
+  "covers": [
+   "I.F.K3"
+  ]
+ },
+ {
+  "id": "p107-rid-adsb-no-substitute",
+  "deck": "regulations",
+  "q": "Your drone already transmits ADS-B Out. Why does this not settle the remote identification question?",
+  "a": "ADS-B Out equipment cannot be used to comply with the remote identification requirements of part 89.",
+  "key": [
+   "no substitute for remote ID"
+  ],
+  "quote": "§ 89.125 Automatic Dependent Surveillance-Broadcast (ADS-B) Out prohibition. Automatic Dependent Surveillance-Broadcast (ADS-B) Out equipment cannot be used to comply with the remote identification requirements of this part.",
+  "src": "source:cfr/cfr14-89-125.txt",
+  "p": 1,
+  "covers": [
+   "I.F.K4"
+  ]
+ },
+ {
+  "id": "p107-rid-foreign-notice",
+  "deck": "regulations",
+  "q": "A visitor wants to fly a foreign registered drone with remote identification in the United States. What must be submitted before the flight?",
+  "a": "A notice of identification, in a form and manner acceptable to the Administrator.",
+  "key": [
+   "notice of identification",
+   "before the operation"
+  ],
+  "quote": "No person may operate a foreign registered civil unmanned aircraft with remote identification in the airspace of the United States unless, prior to the operation, the person submits a notice of identification in a form and manner acceptable to the Administrator.",
+  "src": "source:cfr/cfr14-89-130.txt",
+  "p": 2,
+  "covers": [
+   "I.F.K5"
+  ]
+ },
+ {
+  "id": "p107-rid-confirmation-keep",
+  "deck": "regulations",
+  "q": "Where does the operator of a foreign registered drone keep the Confirmation of Identification, and who may ask to see it?",
+  "a": "At the unmanned aircraft's control station. It must be produced when the FAA or a law enforcement officer requests it.",
+  "key": [
+   "at the control station",
+   "FAA or law enforcement officer"
+  ],
+  "quote": "No person may operate a foreign registered civil unmanned aircraft with remote identification in the United States unless the person obtains a Confirmation of Identification under paragraph (b)(1) of this section, maintains such Confirmation of Identification at the unmanned aircraft's control station, and produces the Confirmation of Identification when requested by the FAA or a law enforcement officer.",
+  "src": "source:cfr/cfr14-89-130.txt",
+  "p": 2,
+  "covers": [
+   "I.F.K5"
+  ]
+ },
+ {
+  "id": "p107-rid-confirmation-not-registration",
+  "deck": "regulations",
+  "q": "A foreign operator has received the Confirmation of Identification. Is the drone now registered in the United States?",
+  "a": "No. Neither the notification nor the Confirmation of Identification has the effect of United States aircraft registration.",
+  "key": [
+   "no U.S. registration"
+  ],
+  "quote": "Issuance of a Confirmation of Identification. […] The filing of a notification under paragraph (a) of this section and the Confirmation of Identification issued under paragraph (b)(1) of this section do not have the effect of United States aircraft registration.",
+  "src": "source:cfr/cfr14-89-130.txt",
+  "p": 3,
+  "covers": [
+   "I.F.K5"
+  ]
+ },
+ {
+  "id": "p107-rid-elements-standard",
+  "deck": "regulations",
+  "q": "A standard remote identification aircraft broadcasts more than its identity. What else must it be capable of sending?",
+  "a": "Latitude, longitude, and geometric altitude of both the control station and the aircraft; the aircraft's velocity; a UTC time mark; and an indication of its emergency status.",
+  "key": [
+   "position and altitude of control station",
+   "position, altitude, velocity of aircraft",
+   "time mark",
+   "emergency status"
+  ],
+  "quote": "A standard remote identification unmanned aircraft must be capable of broadcasting the following remote identification message elements: […] An indication of the latitude and longitude of the control station. (c) An indication of the geometric altitude of the control station. (d) An indication of the latitude and longitude of the unmanned aircraft. (e) An indication of the geometric altitude of the unmanned aircraft. (f) An indication of the velocity of the unmanned aircraft. (g) A time mark identifying the Coordinated Universal Time (UTC) time of applicability of a position source output. (h) An indication of the emergency status of the unmanned aircraft.",
+  "src": "source:cfr/cfr14-89-305.txt",
+  "p": 1,
+  "covers": [
+   "I.F.K6"
+  ]
+ },
+ {
+  "id": "p107-rid-elements-module",
+  "deck": "regulations",
+  "q": "Besides the position of the aircraft, which other position must a remote identification broadcast module be capable of broadcasting?",
+  "a": "The latitude, longitude, and geometric altitude of the unmanned aircraft's take-off location.",
+  "key": [
+   "take-off location",
+   "latitude, longitude, altitude"
+  ],
+  "quote": "Remote identification broadcast modules must be capable of broadcasting the following remote identification message elements: […] An indication of the latitude and longitude of the take-off location of the unmanned aircraft. (f) An indication of the geometric altitude of the take-off location of the unmanned aircraft.",
+  "src": "source:cfr/cfr14-89-315.txt",
+  "p": 2,
+  "covers": [
+   "I.F.K6"
+  ]
+ },
+ {
+  "id": "p107-rid-elements-identity",
+  "deck": "regulations",
+  "q": "Must a standard remote identification aircraft always reveal its serial number in the broadcast?",
+  "a": "No. Its identity can consist of the serial number or a session ID.",
+  "key": [
+   "serial number",
+   "or session ID"
+  ],
+  "quote": "A standard remote identification unmanned aircraft must be capable of broadcasting the following remote identification message elements: (a) The identity of the unmanned aircraft, consisting of: (1) A serial number assigned to the unmanned aircraft by the person responsible for the production of the standard remote identification unmanned aircraft; or (2) A session ID.",
+  "src": "source:cfr/cfr14-89-305.txt",
+  "p": 2,
+  "covers": [
+   "I.F.K6"
+  ]
+ },
+ {
+  "id": "p107-rid-label-aircraft",
+  "deck": "regulations",
+  "q": "What does the label on a newly produced standard remote identification aircraft have to state, and in which form?",
+  "a": "That the aircraft meets the requirements of part 89. The label must be in English, legible, prominent, and permanently affixed to the aircraft.",
+  "key": [
+   "meets part 89",
+   "English, legible, prominent",
+   "permanently affixed"
+  ],
+  "quote": "§ 89.525 Labeling. […] No person may produce a standard remote identification unmanned aircraft under § 89.515 unless it displays a label indicating that the unmanned aircraft meets the requirements of this part. The label must be in English and be legible, prominent, and permanently affixed to the unmanned aircraft.",
+  "src": "source:cfr/cfr14-89-525.txt",
+  "p": 2,
+  "covers": [
+   "I.F.K7"
+  ]
+ },
+ {
+  "id": "p107-oop-pilot-duties",
+  "deck": "regulations",
+  "q": "Before flying over people in Category 2 or 3, what must the remote pilot determine or verify in addition to the other operational requirements of part 107?",
+  "a": "That the aircraft is in the appropriate category for the type of operation, that it is properly labeled, and that it is listed on an FAA-accepted declaration of compliance (DOC).",
+  "key": [
+   "right category",
+   "label",
+   "listed on a DOC"
+  ],
+  "quote": "In addition to the other operational requirements in part 107, the pilot is responsible for determining he or she is operating a small unmanned aircraft in the appropriate category for the type of operation he or she will conduct. The remote pilot is also responsible for verifying the small unmanned aircraft is properly labeled and listed on an FAA-accepted DOC.",
+  "src": "source:faa-ac/ac-107-2a__p080.txt",
+  "p": 1,
+  "covers": [
+   "I.E.K1"
+  ]
+ },
+ {
+  "id": "p107-oop-night-categories",
+  "deck": "regulations",
+  "q": "Do the restrictions of the four categories for flying over people become stricter at night?",
+  "a": "No. The categories and their restrictions do not change because of conditions of night.",
+  "key": [
+   "no change at night"
+  ],
+  "quote": "The categories and their respective restrictions for operations over people do not change due to conditions of night.",
+  "src": "source:faa-ac/ac-107-2a__p080.txt",
+  "p": 2,
+  "covers": [
+   "I.E.K2"
+  ]
+ },
+ {
+  "id": "p107-oop-night-requirements",
+  "deck": "regulations",
+  "q": "Your drone is eligible for Category 2. Which two sections of part 107 govern a flight with it over people at night?",
+  "a": "§ 107.29 and § 107.39. If the aircraft is eligible for any category of subpart D, the remote pilot may fly it over people at night under those requirements.",
+  "key": [
+   "§ 107.29",
+   "§ 107.39",
+   "eligible category"
+  ],
+  "quote": "8.14.1 If the small unmanned aircraft used in an operation at night is eligible to operate in any category for operations over people listed in part 107 subpart D, then the remote pilot may operate the small unmanned aircraft over human beings at night pursuant to the requirements of §§ 107.29 and 107.39.",
+  "src": "source:faa-ac/ac-107-2a__p080.txt",
+  "p": 2,
+  "covers": [
+   "I.E.K2",
+   "I.B.K25"
+  ]
+ },
+ {
+  "id": "p107-oop-open-air-cat1-2-4",
+  "deck": "regulations",
+  "q": "A concert crowd stands in the open. How does the rule for Category 1, 2, and 4 differ from the rule for Category 3?",
+  "a": "Category 1, 2, and 4: no sustained flight over the assembly unless the operation meets § 89.110 or § 89.115(a); this prohibition is subject to waiver. Category 3: operations over an open-air assembly are not allowed.",
+  "key": [
+   "1, 2, 4: only with § 89.110 or § 89.115(a)",
+   "3: not allowed"
+  ],
+  "quote": "Remote pilots are prohibited from operating a small unmanned aircraft as a Category 1, 2, or 4 operation in sustained flight over open-air assemblies, unless the operation meets the requirements of § 89.110 or § 89.115(a). This prohibition is subject to waiver. […] Category 3 operations are not allowed over an open-air assembly of persons.",
+  "src": "source:faa-ac/ac-107-2a__p046.txt",
+  "p": 1,
+  "covers": [
+   "I.E.K3",
+   "I.E.K3a",
+   "I.E.K3b",
+   "I.E.K3d"
+  ]
+ },
+ {
+  "id": "p107-oop-sustained-flight-transit",
+  "deck": "regulations",
+  "q": "On the way from one site to another, a Category 2 drone briefly crosses the edge of a street festival once. Is this \"sustained flight\" over the assembly?",
+  "a": "No. Sustained flight does not include a brief, one-time transit over a portion of the gathering that is merely incidental to a point-to-point operation unrelated to the assembly.",
+  "key": [
+   "brief, one-time transit",
+   "incidental",
+   "unrelated to the assembly"
+  ],
+  "quote": "“Sustained flight” over an open-air assembly of persons in a Category 1, 2, or 4 operation does not include a brief, one-time transiting over a portion of the assembled gathering where the transit is merely incidental to a point-to-point operation unrelated to the assembly.",
+  "src": "source:faa-ac/ac-107-2a__p046.txt",
+  "p": 3,
+  "covers": [
+   "I.E.K3"
+  ]
+ },
+ {
+  "id": "p107-oop-open-air-assembly-meaning",
+  "deck": "regulations",
+  "q": "Who decides before the flight whether a crowded beach counts as an \"open-air assembly\", and what does the term generally mean?",
+  "a": "The remote pilot must assess it, case by case. The term is generally understood as dense gatherings of people in the open, usually associated with concert venues, sporting events, parks, and beaches during certain events.",
+  "key": [
+   "remote pilot assesses",
+   "dense gatherings in the open",
+   "case by case"
+  ],
+  "quote": "An open-air assembly is generally understood as dense gatherings of people in the open, usually associated with concert venues, sporting events, parks, and beaches during certain events. […] Whether an open-air assembly exists depends on a case-by-case determination based on the facts and circumstances of each case. The remote pilot must assess whether the operational area would be considered an open-air assembly prior to conducting flight operations.",
+  "src": "source:faa-ac/ac-107-2a__p049.txt",
+  "p": 2,
+  "covers": [
+   "I.E.K4",
+   "I.E.K3c"
+  ]
+ },
+ {
+  "id": "p107-cat1-aircraft",
+  "deck": "regulations",
+  "q": "Which two properties must a drone have for Category 1 operations over people?",
+  "a": "It must weigh 0.55 pounds or less on takeoff and throughout the operation, including everything attached. It must have no exposed rotating parts that would lacerate human skin upon impact.",
+  "key": [
+   "0.55 pounds or less",
+   "everything attached counts",
+   "no lacerating exposed rotating parts"
+  ],
+  "quote": "To conduct Category 1 operations— (a) A remote pilot in command must use a small unmanned aircraft that— (1) Weighs 0.55 pounds or less on takeoff and throughout the duration of each operation under Category 1, including everything that is on board or otherwise attached to the aircraft; and (2) Does not contain any exposed rotating parts that would lacerate human skin upon impact with a human being.",
+  "src": "source:cfr/cfr14-107-110.txt",
+  "p": 1,
+  "covers": [
+   "I.E.K3a"
+  ]
+ },
+ {
+  "id": "p107-cat1-no-label",
+  "deck": "regulations",
+  "q": "A Category 1 drone has no category label. Is this a violation, and who has to check its weight?",
+  "a": "No, the FAA does not require labeling for Category 1. The remote pilot must determine before the operation that it weighs 0.55 pounds or less, including everything attached.",
+  "key": [
+   "no label required",
+   "remote pilot checks the weight"
+  ],
+  "quote": "The FAA does not require labeling of small unmanned aircraft eligible for Category 1 operations. […] Before conducting Category 1 operations, the remote pilot must determine that the small unmanned aircraft weighs 0.55 pounds or less, including everything that is on board or otherwise attached to the aircraft at the time of takeoff and throughout the duration of each operation.",
+  "src": "source:faa-ac/ac-107-2a__p073.txt",
+  "p": 2,
+  "covers": [
+   "I.E.K3a",
+   "I.E.K10"
+  ]
+ },
+ {
+  "id": "p107-cat2-injury-limit",
+  "deck": "regulations",
+  "q": "Which injury limit must a Category 2 drone stay below when it hits a person?",
+  "a": "It must not cause an injury equivalent to or greater than the severity caused by a transfer of 11 foot-pounds of kinetic energy from a rigid object.",
+  "key": [
+   "11 foot-pounds"
+  ],
+  "quote": "To be eligible for use in Category 2 operations, the small unmanned aircraft must be designed, produced, or modified such that it— (1) Will not cause injury to a human being that is equivalent to or greater than the severity of injury caused by a transfer of 11 foot-pounds of kinetic energy upon impact from a rigid object;",
+  "src": "source:cfr/cfr14-107-120.txt",
+  "p": 1,
+  "covers": [
+   "I.E.K3b",
+   "I.E.K16"
+  ]
+ },
+ {
+  "id": "p107-cat2-pilot-conditions",
+  "deck": "regulations",
+  "q": "Which three things must be true of the aircraft before a remote pilot in command uses it for Category 2 operations?",
+  "a": "It is eligible for Category 2, it is listed on an FAA-accepted declaration of compliance as eligible for Category 2, and it is labeled as eligible for Category 2.",
+  "key": [
+   "eligible",
+   "listed",
+   "labeled"
+  ],
+  "quote": "To conduct Category 2 operations— (a) A remote pilot in command must use a small unmanned aircraft that— (1) Is eligible for Category 2 operations pursuant to § 107.120(a); (2) Is listed on an FAA-accepted declaration of compliance as eligible for Category 2 operations in accordance with § 107.160; and (3) Is labeled as eligible to conduct Category 2 operations in accordance with § 107.120(b)(1).",
+  "src": "source:cfr/cfr14-107-115.txt",
+  "p": 1,
+  "covers": [
+   "I.E.K3b"
+  ]
+ },
+ {
+  "id": "p107-cat3-injury-limit",
+  "deck": "regulations",
+  "q": "How much kinetic energy transferred by a rigid object marks the injury limit for Category 3?",
+  "a": "25 foot-pounds. The aircraft must not cause an injury equivalent to or greater than the severity caused by such a transfer.",
+  "key": [
+   "25 foot-pounds"
+  ],
+  "quote": "To be eligible for use in Category 3 operations, the small unmanned aircraft must be designed, produced, or modified such that it— (1) Will not cause injury to a human being that is equivalent to or greater than the severity of the injury caused by a transfer of 25 foot-pounds of kinetic energy upon impact from a rigid object;",
+  "src": "source:cfr/cfr14-107-130.txt",
+  "p": 1,
+  "covers": [
+   "I.E.K3c",
+   "I.E.K16"
+  ]
+ },
+ {
+  "id": "p107-cat3-where",
+  "deck": "regulations",
+  "q": "Under which two alternative conditions may a Category 3 drone fly over people?",
+  "a": "Either the flight is over a closed- or restricted-access site where everyone is on notice, or there is no sustained flight over any person who is not directly participating or under a covered structure or in a stationary vehicle with reasonable protection.",
+  "key": [
+   "closed or restricted site, people on notice",
+   "or no sustained flight over unprotected others"
+  ],
+  "quote": "Location Requirements and Restrictions. Category 3 operations are allowed under the following conditions: […] The operation is conducted over a closed- or restricted-access site and everyone located within the site must be on notice that a small unmanned aircraft may fly over them. • The operation is not conducted within a closed- or restricted-access site, and the small unmanned aircraft does not sustain flight over any person unless that person is directly participating in the operation or located under a covered structure or inside a stationary vehicle that can provide reasonable protection from a falling small unmanned aircraft.",
+  "src": "source:faa-ac/ac-107-2a__p049.txt",
+  "p": 1,
+  "covers": [
+   "I.E.K3c",
+   "I.E.K8"
+  ]
+ },
+ {
+  "id": "p107-cat4-requirements",
+  "deck": "regulations",
+  "q": "What makes a small unmanned aircraft eligible for Category 4, and what must its operating limitations not say?",
+  "a": "It must have an airworthiness certificate issued under part 21, be operated within its specified operating limitations, and be maintained and inspected as paragraph (c)(1) requires. The limitations must not prohibit operations over human beings.",
+  "key": [
+   "part 21 airworthiness certificate",
+   "operating limitations",
+   "required maintenance",
+   "limitations do not prohibit it"
+  ],
+  "quote": "To be eligible to operate over human beings under this section, the small unmanned aircraft must— (1) Have an airworthiness certificate issued under part 21 of this chapter. (2) Be operated in accordance with the operating limitations specified in the approved Flight Manual or as otherwise specified by the Administrator. The operating limitations must not prohibit operations over human beings. (3) Have maintenance, preventive maintenance, alterations, or inspections performed in accordance with paragraph (c)(1) of this section.",
+  "src": "source:cfr/cfr14-107-140.txt",
+  "p": 2,
+  "covers": [
+   "I.E.K3d"
+  ]
+ },
+ {
+  "id": "p107-area-with-people-plan",
+  "deck": "regulations",
+  "q": "The only possible launch site has people nearby. What should the remote pilot plan?",
+  "a": "A plan of action to ensure that people remain clear of the operating area. For example, the pilot may be able to direct them to stay indoors or under safe cover until the flight has ended.",
+  "key": [
+   "plan of action",
+   "people clear of the area",
+   "indoors or safe cover"
+  ],
+  "quote": "If the remote pilot selects a location where people are present, the remote pilot should have a plan of action to ensure human beings remain clear of the operating area. The remote pilot may be able to direct people to remain indoors or remain under safe cover until the small unmanned aircraft flight operation has ended.",
+  "src": "source:faa-ac/ac-107-2a__p045.txt",
+  "p": 2,
+  "covers": [
+   "I.E.K4"
+  ]
+ },
+ {
+  "id": "p107-area-closed-site-barriers",
+  "deck": "regulations",
+  "q": "How can a remote pilot assure that nobody wanders into a closed- or restricted-access site?",
+  "a": "With physical barriers such as barricading and fencing, or with monitoring personnel. Geographical boundaries such as rivers, canals, or cliffs may also serve as effective barriers.",
+  "key": [
+   "barriers",
+   "monitoring personnel",
+   "geographical boundaries"
+  ],
+  "quote": "Remote pilots are responsible for ensuring no inadvertent or unauthorized access to the site occur. Adequate assurance could include physical barriers such as barricading and fencing or monitoring personnel to ensure inadvertent or unauthorized access to the site does not occur. Geographical boundaries, such as rivers, canals, cliffs, and heavily wooded areas may serve as effective barriers to restrict access.",
+  "src": "source:faa-ac/ac-107-2a__p050.txt",
+  "p": 2,
+  "covers": [
+   "I.E.K8",
+   "I.E.K4"
+  ]
+ },
+ {
+  "id": "p107-distance-no-fixed-value",
+  "deck": "regulations",
+  "q": "How many feet of distance from people does part 107 prescribe?",
+  "a": "None: it imposes no specific stand-off distance. The remote pilot may elect to observe a minimum distance to ensure safety.",
+  "key": [
+   "no specific distance",
+   "pilot may set a minimum"
+  ],
+  "quote": "Part 107 does not impose a specific stand-off distance requirement from people when operating a small unmanned aircraft. The remote pilot may elect to observe a minimum stand-off distance to ensure the safety of the operation.",
+  "src": "source:faa-ac/ac-107-2a__p046.txt",
+  "p": 1,
+  "covers": [
+   "I.E.K5"
+  ]
+ },
+ {
+  "id": "p107-moving-vehicles-two-options",
+  "deck": "regulations",
+  "q": "A Category 2 drone is to fly over people in moving cars. Which two ways does the rule offer?",
+  "a": "Stay within or over a closed- or restricted-access site where everyone in a moving vehicle is on notice, or do not maintain sustained flight over moving vehicles.",
+  "key": [
+   "closed or restricted site, on notice",
+   "or no sustained flight"
+  ],
+  "quote": "No person may operate a small unmanned aircraft over a human being located inside a moving vehicle unless the following conditions are met: […] For an operation under Category 1, Category 2, or Category 3, the small unmanned aircraft, throughout the operation— (1) Must remain within or over a closed- or restricted-access site, and all human beings located inside a moving vehicle within the closed- or restricted-access site must be on notice that a small unmanned aircraft may fly over them; or (2) Must not maintain sustained flight over moving vehicles.",
+  "src": "source:cfr/cfr14-107-145.txt",
+  "p": 1,
+  "covers": [
+   "I.E.K6"
+  ]
+ },
+ {
+  "id": "p107-modification-not-permitted",
+  "deck": "regulations",
+  "q": "You fit a part to your Category 2 drone that its operating instructions do not permit. What does this do, and how could you still fly it over people in Category 2?",
+  "a": "It makes the drone ineligible. You would have to take on the responsibilities of an applicant, show with an FAA-accepted means of compliance (MOC) that it meets the safety requirements, and submit a new declaration of compliance (DOC).",
+  "key": [
+   "ineligible",
+   "take on applicant's duties",
+   "new DOC"
+  ],
+  "quote": "8.4.4 Any person who makes a modification not permissible by the remote pilot operating instructions to a small unmanned aircraft eligible for Category 2 or Category 3 operations over people renders that small unmanned aircraft ineligible. If the person making the modification intends to conduct Category 2 or Category 3 operations over people with the modified small unmanned aircraft, that person is required to take on the responsibilities of an applicant. In this case, the applicant is required to determine the modified small unmanned aircraft meets the performance-based safety requirements for either Category 2 or Category 3, or both, using an FAA-accepted MOC and submit a new DOC.",
+  "src": "source:faa-ac/ac-107-2a__p055.txt",
+  "p": 2,
+  "covers": [
+   "I.E.K7",
+   "I.E.K13"
+  ]
+ },
+ {
+  "id": "p107-modification-propellers",
+  "deck": "regulations",
+  "q": "You replace the propellers of a Category 3 drone. On what does it depend whether a new declaration of compliance (DOC) is needed?",
+  "a": "On the remote pilot operating instructions. If they list propeller replacement as an allowed modification, no new DOC is required. If they do not cover it, one is required to operate over people.",
+  "key": [
+   "operating instructions decide",
+   "allowed: no new DOC"
+  ],
+  "quote": "For example, if replacing propellers is listed as an allowed modification in the remote pilot operating instructions, a new DOC would not be required. However, replacing propellers not covered in the remote pilot operating instructions requires submission of a new DOC to conduct Category 2 or Category 3 operations over people.",
+  "src": "source:faa-ac/ac-107-2a__p055.txt",
+  "p": 3,
+  "covers": [
+   "I.E.K7",
+   "I.E.K14"
+  ]
+ },
+ {
+  "id": "p107-operating-instructions-content",
+  "deck": "regulations",
+  "q": "Remote pilot operating instructions for a Category 2 drone must cover both components and modifications. What must they say about each?",
+  "a": "A system description with the required components, and the modifications that will not change the system's ability to meet its category requirements.",
+  "key": [
+   "required components",
+   "permitted modifications"
+  ],
+  "quote": "Have remote pilot operating instructions that apply to the operation of the small unmanned aircraft system. […] Such instructions must address, at a minimum— (i) A system description that includes the required small unmanned aircraft system components, any system limitations, and the declared category or categories of operation; […] Modifications that will not change the ability of the small unmanned aircraft system to meet the requirements for the category or categories of operation the small unmanned aircraft system is eligible to conduct; and",
+  "src": "source:cfr/cfr14-107-120.txt",
+  "p": 2,
+  "covers": [
+   "I.E.K9",
+   "I.E.K10"
+  ]
+ },
+ {
+  "id": "p107-label-form",
+  "deck": "regulations",
+  "q": "What must the label on a Category 3 drone look like, and how must it be attached?",
+  "a": "It must indicate eligibility for Category 3, be in English, legible, and prominent, and be permanently affixed to the aircraft.",
+  "key": [
+   "English",
+   "legible and prominent",
+   "permanently affixed"
+  ],
+  "quote": "The applicant for a declaration of compliance for a small unmanned aircraft that is eligible for use in Category 3 operations in accordance with paragraph (a) of this section, must meet all of the following requirements for the applicant's small unmanned aircraft to be used in Category 3 operations: (1) Display a label on the small unmanned aircraft indicating eligibility to conduct Category 3 operations. The label must be in English and be legible, prominent, and permanently affixed to the small unmanned aircraft.",
+  "src": "source:cfr/cfr14-107-130.txt",
+  "p": 2,
+  "covers": [
+   "I.E.K10"
+  ]
+ },
+ {
+  "id": "p107-label-damaged",
+  "deck": "regulations",
+  "q": "The Category 3 label on your drone has come off. What must you do before you fly over people?",
+  "a": "Label the aircraft yourself, in English, so that the label is legible, prominent, and stays on for the duration of the operation.",
+  "key": [
+   "remote PIC relabels",
+   "English, legible, prominent",
+   "before the operation"
+  ],
+  "quote": "If a Category 2 or Category 3 label affixed to a small unmanned aircraft is damaged, destroyed, or missing, a remote pilot in command must label the aircraft in English such that the label is legible, prominent, and will remain on the small unmanned aircraft for the duration of the operation before conducting operations over human beings.",
+  "src": "source:cfr/cfr14-107-135.txt",
+  "p": 1,
+  "covers": [
+   "I.E.K10",
+   "I.E.K14"
+  ]
+ },
+ {
+  "id": "p107-check-doc-online",
+  "deck": "regulations",
+  "q": "How can a remote pilot confirm that a Category 2 drone has a valid declaration of compliance (DOC) and the right label?",
+  "a": "By checking on the FAA site uasdoc.faa.gov whether the DOC is valid, and by visually inspecting the aircraft for the Category 2 label.",
+  "key": [
+   "check online",
+   "inspect the label"
+  ],
+  "quote": "A remote pilot can accomplish these things by checking online at https://uasdoc.faa.gov to see if the DOC is valid and by visually inspecting the aircraft to ensure a label identifying the aircraft as Category 2 is affixed to the aircraft.",
+  "src": "source:faa-ac/ac-107-2a__p048.txt",
+  "p": 2,
+  "covers": [
+   "I.E.K10",
+   "I.E.K13"
+  ]
+ },
+ {
+  "id": "p107-optional-components-camera",
+  "deck": "regulations",
+  "q": "The FAA's sample operating instructions for a camera drone limit what you may add for Category 2 or 3 flights over people. Which replacement camera and which other payload do they allow?",
+  "a": "Only a pre-approved camera, and only payload, that is listed in the remote pilot operating instructions.",
+  "key": [
+   "pre-approved camera",
+   "only listed payload"
+  ],
+  "quote": "OPTIONAL COMPONENTS The [small unmanned aircraft make and model] is already equipped with a high-definition camera. If you intend to conduct operations over people in accordance with Category 2 or Category 3, you may replace the camera only with a pre-approved camera listed in the remote pilot operating instructions, which may be found on the [manufacturer’s] website. […] Additionally, for operations over people in accordance with Category 2 or Category 3, you may not affix any other payload to the [small unmanned aircraft make and model] unless it is listed in the remote pilot operating instructions, which may be found on the [manufacturer’s] website.",
+  "src": "source:faa-ac/ac-107-2a__p078.txt",
+  "p": 3,
+  "covers": [
+   "I.E.K11",
+   "I.E.K7"
+  ]
+ },
+ {
+  "id": "p107-applicant-self-builder",
+  "deck": "regulations",
+  "q": "You build a drone from separately bought parts, not from a kit. What does this make you, and what must you submit to fly Category 2 or 3 operations?",
+  "a": "An applicant. You are required to submit a declaration of compliance (DOC).",
+  "key": [
+   "applicant",
+   "declaration of compliance"
+  ],
+  "quote": "8.4.2 Someone who builds a small unmanned aircraft from separate components and parts not from a kit is an applicant. For example, someone may purchase the parts of a small unmanned aircraft separately, and build the small unmanned aircraft. An applicant is required to submit a DOC in order to conduct Category 2 or 3 operations.",
+  "src": "source:faa-ac/ac-107-2a__p054.txt",
+  "p": 2,
+  "covers": [
+   "I.E.K12"
+  ]
+ },
+ {
+  "id": "p107-doc-definition",
+  "deck": "regulations",
+  "q": "What does a declaration of compliance certify, and for which categories?",
+  "a": "That the small unmanned aircraft conforms to the Category 2 or Category 3 requirements of subpart D. It is a record submitted to the FAA.",
+  "key": [
+   "record to the FAA",
+   "Category 2 or 3 requirements"
+  ],
+  "quote": "Declaration of compliance means a record submitted to the FAA that certifies the small unmanned aircraft conforms to the Category 2 or Category 3 requirements under subpart D of this part.",
+  "src": "source:cfr/cfr14-107-3.txt",
+  "p": 1,
+  "covers": [
+   "I.E.K13",
+   "I.A.K2"
+  ]
+ },
+ {
+  "id": "p107-doc-rescinded",
+  "deck": "regulations",
+  "q": "The FAA has rescinded the declaration of compliance that lists your drone. What follows for its operation?",
+  "a": "No person may operate an aircraft identified on that declaration while it is rescinded.",
+  "key": [
+   "no operation while rescinded"
+  ],
+  "quote": "No person may operate a small unmanned aircraft identified on a declaration of compliance that the FAA has rescinded pursuant to this subpart while that declaration of compliance is rescinded.",
+  "src": "source:cfr/cfr14-107-160.txt",
+  "p": 2,
+  "covers": [
+   "I.E.K13"
+  ]
+ },
+ {
+  "id": "p107-cat4-maintenance-person",
+  "deck": "regulations",
+  "q": "A friend offers to repair your Category 4 drone. What must you as the owner ensure about this person?",
+  "a": "That the friend has the knowledge, skill, and appropriate equipment to perform the work. An agreement with an operator can shift this duty to the operator.",
+  "key": [
+   "knowledge, skill, equipment",
+   "owner, or operator by agreement"
+  ],
+  "quote": "Maintenance requirements for Category 4. The owner must (unless the owner enters into an agreement with an operator to meet the requirements of this paragraph (c), then the operator must) meet the requirements of this paragraph (c): (1) Ensure the person performing any maintenance, preventive maintenance, alterations, or inspections: […] Has the knowledge, skill, and appropriate equipment to perform the work;",
+  "src": "source:cfr/cfr14-107-140.txt",
+  "p": 3,
+  "covers": [
+   "I.E.K14"
+  ]
+ },
+ {
+  "id": "p107-moc-forms",
+  "deck": "regulations",
+  "q": "Of what must a means of compliance for Category 2 or 3 consist?",
+  "a": "Of test, analysis, or inspection.",
+  "key": [
+   "test",
+   "analysis",
+   "inspection"
+  ],
+  "quote": "To meet the requirements of § 107.120(a) for operations in Category 2, or the requirements of § 107.130(a) for operations in Category 3, the means of compliance must consist of test, analysis, or inspection.",
+  "src": "source:cfr/cfr14-107-155.txt",
+  "p": 2,
+  "covers": [
+   "I.E.K15"
+  ]
+ },
+ {
+  "id": "p107-moc-accepted-first",
+  "deck": "regulations",
+  "q": "A company has developed its own means of compliance (MOC) for flying over people. May it use it at once to declare compliance?",
+  "a": "No. The FAA must accept the MOC before an applicant can rely on it.",
+  "key": [
+   "FAA acceptance first"
+  ],
+  "quote": "An MOC must be accepted by the FAA before an applicant can rely on it to declare compliance with the safety requirements for operations over people.",
+  "src": "source:faa-ac/ac-107-2a__p056.txt",
+  "p": 2,
+  "covers": [
+   "I.E.K15",
+   "I.E.K13"
+  ]
+ },
+ {
+  "id": "p107-kinetic-energy-formula",
+  "deck": "regulations",
+  "q": "In the FAA's example, a 1.0-pound drone hitting at 26 ft/s has a maximum impact kinetic energy of 10.5 ft-lbs. What happens to that energy if the same weight hits at 40 ft/s?",
+  "a": "It rises to 24.8 ft-lbs, more than double, although the weight is the same.",
+  "key": [
+   "24.8 ft-lbs",
+   "speed matters a lot"
+  ],
+  "quote": "For example, a small unmanned aircraft that weighs 1.0 pound and has a maximum impact speed of 26 ft/s has a maximum impact kinetic energy of: KEimpact = 0.0155 × 1.0 × (26)2 = 10.5 ft-lbs 2. Similarly, a small unmanned aircraft that weighs 1.0 pound and has a maximum impact speed of 40 ft/s has an impact kinetic energy of: KEimpact = 0.0155 × 1.0 × (40)2 = 24.8 ft-lbs",
+  "src": "source:faa-ac/ac-107-2a__p059.txt",
+  "p": 3,
+  "covers": [
+   "I.E.K16"
+  ]
+ },
+ {
+  "id": "p107-rotating-parts-ducted",
+  "deck": "regulations",
+  "q": "Why may a drone with ducted fans satisfy the requirement on exposed rotating parts although it has propellers?",
+  "a": "Its propellers are internal to the aircraft. If they would not make contact with a person as a result of a typical impact, they are not exposed.",
+  "key": [
+   "internal propellers",
+   "no contact in a typical impact"
+  ],
+  "quote": "For example, if the propellers that provide lift and thrust for the small unmanned aircraft are internal to the unmanned aircraft, such as in a ducted fan configuration, and would not make contact with a person as a result of a typical impact, then the parts would not be exposed.",
+  "src": "source:faa-ac/ac-107-2a__p061.txt",
+  "p": 2,
+  "covers": [
+   "I.E.K17"
+  ]
+ },
+ {
+  "id": "p107-rotating-parts-laceration",
+  "deck": "regulations",
+  "q": "A rotor scrapes someone superficially. Is this a laceration in the FAA's sense?",
+  "a": "No, it is an abrasion, a superficial injury to the skin. A laceration is a cut that goes all the way through the skin.",
+  "key": [
+   "abrasion: superficial",
+   "laceration: all the way through"
+  ],
+  "quote": "The FAA distinguishes between a laceration to mean a cut that goes all the way through the skin while an abrasion means a superficial injury to the skin.",
+  "src": "source:faa-ac/ac-107-2a__p063.txt",
+  "p": 3,
+  "covers": [
+   "I.E.K17"
+  ]
+ }
+]

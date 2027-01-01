@@ -1,0 +1,34 @@
+{
+  "id": "kcsa",
+  "title": "Kubernetes and Cloud Native Security Associate",
+  "exam_code": "KCSA",
+  "description": "Security of Kubernetes clusters and cloud native platforms.",
+  "description_de": "KCSA: Sicherheit in Kubernetes und Cloud Native.",
+  "guide": {
+    "url": "https://github.com/cncf/curriculum/blob/master/KCSA_Curriculum.pdf",
+    "fetched": "2027-01-01",
+    "version": "CNCF curriculum, read on 1 January 2027"
+  },
+  "languages": [
+    "en"
+  ],
+  "ui_language": "en",
+  "decks": {
+    "overview": "Overview of cloud native security",
+    "components": "Cluster component security",
+    "fundamentals": "Security fundamentals",
+    "threats": "Threat model",
+    "platform": "Platform security",
+    "compliance": "Compliance and frameworks"
+  },
+  "priorities": {
+    "1": "Core",
+    "2": "Depth",
+    "3": "Background"
+  },
+  "notes_dir": "notes",
+  "storage_key": "examkit-kcsa-v1",
+  "grading_prompt": "You grade an answer to a flashcard for the exam {exam_code} ({title}).",
+  "quotes": "required",
+  "notice": "Unofficial study aid, not affiliated with, endorsed or sponsored by the CNCF or The Linux Foundation. All questions are our own, none comes from an exam. Product and exam names only say what the cards are about."
+}

@@ -1,0 +1,18 @@
+2/1/21
+AC 107-2A
+Table 8-4. Operations Over People – Not Over or Within a Closed/Restricted Access Site OPERATIONS OVER PEOPLE – NOT OVER OR WITHIN CLOSED/RESTRICTED ACCESS SITE Category 1
+Category 2
+***Category 3
+Category 4
+Directly Participating
+Allowed
+Allowed
+Allowed
+Allowed
+Not Directly Participating
+*Allowed
+**Allowed
+Transit Only, No Sustained Flight
+****Operating Limitations
+* Remote pilots are prohibited from operating as a Category 1 operation in sustained flight over open-air assemblies, unless the operation meets the requirements of § 89.110 or § 89.115(a). This prohibition is subject to waiver. ** Remote pilots are prohibited from operating as a Category 2 operation in sustained flight over open-air assemblies, unless the operation meets the requirements of § 89.110 or § 89.115(a). This prohibition is subject to waiver. *** Category 3 eligible small unmanned aircraft must not operate over open-air assemblies of human beings (§ 107.125(b)). **** Category 4 eligible small unmanned aircraft may conduct operations over human beings if not prohibited by the operating limitations specified in the FAA-approved Flight Manual or otherwise prescribed by the FAA. Remote pilots are prohibited from operating as a Category 4 operation in sustained flight over open-air assemblies, unless the operation meets the requirements of § 89.110 or § 89.115(a). This prohibition is subject to waiver.
+8.4 Applicant. An applicant includes any person who produces, designs, or modifies a small unmanned aircraft eligible to operate over people within the United States. An applicant may produce many small unmanned aircraft, sell kits from which to build small unmanned aircraft, or modify a small unmanned aircraft in a way that affects the eligibility of the small unmanned aircraft to conduct a different category of operations over people than it was previously eligible. 8.4.1 An applicant who manufactures and sells a kit that contains all the components and parts from which to build an operable small unmanned aircraft must comply with the requirements of part 107 subpart D, if the aircraft is intended for operations over people. The kit must contain all the components necessary to build an operable small unmanned aircraft, and would not require the owner to purchase any additional materials. Before the kit is sold, the applicant must ensure that the completely assembled small unmanned aircraft, not only its individual component parts, complies with the performance-based safety requirements to determine eligibility using an FAA-accepted MOC and declare compliance. This will ensure that the small unmanned aircraft meets the requirements of part 107 subpart D. 8.4.2 Someone who builds a small unmanned aircraft from separate components and parts not from a kit is an applicant. For example, someone may purchase the parts of a small unmanned aircraft separately, and build the small unmanned aircraft. An applicant is required to submit a DOC in order to conduct Category 2 or 3 operations. 8-10

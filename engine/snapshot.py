@@ -414,6 +414,18 @@ def learn_units(repo, module):
 
 # ---------- German federal law (gesetze-im-internet.de XML) ----------
 
+def gii_rulings(norm):
+    """Official footnotes in which the Constitutional Court struck down or changed the section.
+
+    The printed text stays as it was after such a ruling, so a quote from it alone can be wrong."""
+    out = []
+    for p in norm.iterfind("textdaten/fussnoten/Content/P"):
+        t = " ".join("".join(p.itertext()).split())
+        if "BVerfG" in t and re.search(r"unvereinbar|nichtig|mit der Maßgabe", t):
+            out.append("Amtliche Fußnote: " + t)
+    return out
+
+
 def gii_norms(xml, law, only=None):
     """One snapshot per section; numbering (DT/DD) goes in front of its text, one item per line."""
     root = ET.parse(xml).getroot()
@@ -452,6 +464,7 @@ def gii_norms(xml, law, only=None):
         text = "\n".join(" ".join(x.split()) for x in "".join(buf).splitlines() if x.strip())
         if not text or text in ("-", "(weggefallen)"):
             continue
+        text = "\n".join([text, *gii_rulings(n)])
         m = re.match(r"^(§|Art\.?|Art)\s*(\d+)\s*([a-z]?)$", enbez)
         if m:
             page = ("__" if m.group(1) == "§" else "art_") + m.group(2) + m.group(3) + ".html"

@@ -1,0 +1,795 @@
+[
+ {
+  "id": "einb-regionale-besonderheiten",
+  "deck": "gesellschaft",
+  "q": "Ist das Leben in Deutschland überall gleich geprägt, oder unterscheiden sich die Regionen?",
+  "a": "Die Regionen unterscheiden sich. Deutschland hat vielfältige regionale Besonderheiten und Unterschiede.",
+  "key": [
+   "vielfältige regionale Besonderheiten",
+   "Unterschiede zwischen Regionen"
+  ],
+  "quote": "erkennen, dass die Bundesrepublik Deutschland über vielfältige regionale Besonderheiten und Unterschiede verfügt.",
+  "src": "source:gesetze/einbtestv__anlage-2.txt",
+  "p": 1,
+  "covers": [
+   "5.1"
+  ]
+ },
+ {
+  "id": "einb-kultur-wandelt-sich",
+  "deck": "gesellschaft",
+  "q": "Jemand sagt: „Die Kultur eines Landes bleibt immer gleich.“ Was sagt das Rahmencurriculum dazu?",
+  "a": "Das stimmt nicht. Kultur wandelt sich stetig.",
+  "key": [
+   "stetiger Wandel der Kultur"
+  ],
+  "quote": "Kultur im föderalen Deutschland […] Stetiger Wandel von Kultur",
+  "src": "source:gesetze/einbtestv__anlage-2.txt",
+  "p": 1,
+  "covers": [
+   "5.1"
+  ]
+ },
+ {
+  "id": "einb-kultureller-wandel-ursachen",
+  "deck": "gesellschaft",
+  "q": "Wodurch wandelt sich die Kultur in Deutschland? Nenne zwei Einflüsse aus dem Rahmencurriculum.",
+  "a": "Durch Zuwanderung und durch ethnische Minderheiten.",
+  "key": [
+   "Zuwanderung",
+   "ethnische Minderheiten"
+  ],
+  "quote": "kultureller Wandel Deutschlands durch Zuwanderung und ethnische Minderheiten",
+  "src": "source:gesetze/einbtestv__anlage-2.txt",
+  "p": 2,
+  "covers": [
+   "5.1"
+  ]
+ },
+ {
+  "id": "einb-migration-gemeinsamkeiten",
+  "deck": "gesellschaft",
+  "q": "Bei Migration denken viele zuerst an kulturelle Unterschiede. Was gehört nach dem Rahmencurriculum genauso in den Blick?",
+  "a": "Die kulturellen Gemeinsamkeiten.",
+  "key": [
+   "kulturelle Gemeinsamkeiten"
+  ],
+  "quote": "Kulturelle Unterschiede und Gemeinsamkeiten im Zusammenhang mit Migrationsprozessen",
+  "src": "source:gesetze/einbtestv__anlage-2.txt",
+  "p": 2,
+  "covers": [
+   "5.1"
+  ]
+ },
+ {
+  "id": "einb-bildung-teilhabe",
+  "deck": "gesellschaft",
+  "q": "Warum ist Bildung für das Leben in der Gesellschaft und die Politik so wichtig?",
+  "a": "Sie ist eine zentrale Voraussetzung dafür, gleichberechtigt am gesellschaftlichen und politischen Leben in Deutschland teilzuhaben.",
+  "key": [
+   "zentrale Voraussetzung",
+   "gleichberechtigte Teilhabe"
+  ],
+  "quote": "Bildung soll als zentrale Voraussetzung zur gleichberechtigten Teilhabe am gesellschaftlich-politischen Leben in Deutschland vermittelt werden.",
+  "src": "source:gesetze/einbtestv__anlage-2.txt",
+  "p": 1,
+  "covers": [
+   "5.4"
+  ]
+ },
+ {
+  "id": "einb-lebenslanges-lernen",
+  "deck": "gesellschaft",
+  "q": "Herr Demir ist 45 und fragt sich, ob Lernen für ihn noch wichtig ist. Für welche zwei Bereiche hat lebenslanges Lernen Bedeutung?",
+  "a": "Für die persönliche Entwicklung und für den beruflichen Erfolg.",
+  "key": [
+   "persönliche Entwicklung",
+   "beruflicher Erfolg"
+  ],
+  "quote": "erkennen die Bedeutung von Bildung und lebenslangem Lernen für die persönliche Entwicklung und den beruflichen Erfolg in Deutschland.",
+  "src": "source:gesetze/einbtestv__anlage-2.txt",
+  "p": 1,
+  "covers": [
+   "5.4"
+  ]
+ },
+ {
+  "id": "einb-familie-bildungserfolg",
+  "deck": "gesellschaft",
+  "q": "Ein Vater sagt: „Für den Schulerfolg meiner Kinder ist allein die Schule zuständig.“ Was sagt das Rahmencurriculum dazu?",
+  "a": "Auch die Familie trägt Verantwortung für den Bildungserfolg der Kinder.",
+  "key": [
+   "Verantwortung der Familie"
+  ],
+  "quote": "reflektieren die Verantwortung der Familie für den Bildungserfolg der Kinder.",
+  "src": "source:gesetze/einbtestv__anlage-2.txt",
+  "p": 2,
+  "covers": [
+   "5.4"
+  ]
+ },
+ {
+  "id": "einb-bildung-mann-und-frau",
+  "deck": "gesellschaft",
+  "q": "Eine Familie will nur dem Sohn eine gute Ausbildung ermöglichen, nicht der Tochter. Welchem Grundsatz zur Bildung widerspricht das?",
+  "a": "Dem Grundsatz der gleichberechtigten Bildung von Mann und Frau.",
+  "key": [
+   "gleichberechtigte Bildung",
+   "Mann und Frau"
+  ],
+  "quote": "Bedeutung von gleichberechtigtem Zugang zu Bildung ▪ Gleichberechtigte Bildung von Mann und Frau",
+  "src": "source:gesetze/einbtestv__anlage-2.txt",
+  "p": 1,
+  "covers": [
+   "5.4"
+  ]
+ },
+ {
+  "id": "einb-staat-wacht-ueber-erziehung",
+  "deck": "gesellschaft",
+  "q": "Ein Vater sagt: „Wie ich mein Kind behandle, geht den Staat nichts an.“ Stimmt das?",
+  "a": "Nein. Erziehung ist zwar das Recht der Eltern, aber auch ihre Pflicht. Die staatliche Gemeinschaft wacht darüber.",
+  "key": [
+   "nein",
+   "Recht und Pflicht",
+   "Staat wacht"
+  ],
+  "quote": "Pflege und Erziehung der Kinder sind das natürliche Recht der Eltern und die zuvörderst ihnen obliegende Pflicht. Über ihre Betätigung wacht die staatliche Gemeinschaft.",
+  "src": "source:gesetze/gg__art-6.txt",
+  "p": 1,
+  "covers": [
+   "5.2"
+  ]
+ },
+ {
+  "id": "einb-kinder-unverheirateter-eltern",
+  "deck": "gesellschaft",
+  "q": "Anas Eltern sind nicht verheiratet. Soll Ana deshalb schlechtere Chancen haben als Kinder verheirateter Eltern?",
+  "a": "Nein. Die Gesetze müssen für uneheliche Kinder die gleichen Bedingungen schaffen wie für eheliche Kinder. Das gilt für ihre Entwicklung und ihre Stellung in der Gesellschaft.",
+  "key": [
+   "nein",
+   "gleiche Bedingungen",
+   "Entwicklung und Stellung in der Gesellschaft"
+  ],
+  "quote": "Den unehelichen Kindern sind durch die Gesetzgebung die gleichen Bedingungen für ihre leibliche und seelische Entwicklung und ihre Stellung in der Gesellschaft zu schaffen wie den ehelichen Kindern.",
+  "src": "source:gesetze/gg__art-6.txt",
+  "p": 1,
+  "covers": [
+   "5.2"
+  ]
+ },
+ {
+  "id": "einb-schutz-der-mutter",
+  "deck": "gesellschaft",
+  "q": "Worauf hat jede Mutter nach dem Grundgesetz einen Anspruch?",
+  "a": "Auf den Schutz und die Fürsorge der Gemeinschaft.",
+  "key": [
+   "Schutz",
+   "Fürsorge"
+  ],
+  "quote": "Jede Mutter hat Anspruch auf den Schutz und die Fürsorge der Gemeinschaft.",
+  "src": "source:gesetze/gg__art-6.txt",
+  "p": 2,
+  "covers": [
+   "5.2"
+  ]
+ },
+ {
+  "id": "einb-rollen-in-der-familie",
+  "deck": "gesellschaft",
+  "q": "Ein Paar überlegt, wer den Haushalt macht und wer das Geld verdient. Welchen Grundsatz soll man nach dem Rahmencurriculum beim Nachdenken über die Rollen in der Familie im Blick haben?",
+  "a": "Die Gleichberechtigung aller Familienmitglieder.",
+  "key": [
+   "Gleichberechtigung aller Familienmitglieder"
+  ],
+  "quote": "reflektieren die Rollenverteilung in der Familie im Hinblick auf die Gleichberechtigung aller Familienmitglieder.",
+  "src": "source:gesetze/einbtestv__anlage-2.txt",
+  "p": 2,
+  "covers": [
+   "5.2"
+  ]
+ },
+ {
+  "id": "einb-religionen-in-deutschland",
+  "deck": "gesellschaft",
+  "q": "In Deutschland gibt es religiöse Vielfalt. Nenne mindestens drei Religionen, die es hier gibt.",
+  "a": "Zum Beispiel das Christentum, den Islam und das Judentum. Es gibt auch noch andere.",
+  "key": [
+   "Christentum",
+   "Islam",
+   "Judentum"
+  ],
+  "quote": "Konfessionen/Religionen in Deutschland: Christentum (kath., ev.), Islam, Judentum u. a.",
+  "src": "source:gesetze/einbtestv__anlage-2.txt",
+  "p": 2,
+  "covers": [
+   "5.3"
+  ]
+ },
+ {
+  "id": "einb-religion-und-oeffentliches-amt",
+  "deck": "gesellschaft",
+  "q": "Daniel gehört keiner Religion an. Er will in den öffentlichen Dienst. Darf man ihn deswegen ablehnen?",
+  "a": "Nein. Die Zulassung zu öffentlichen Ämtern ist unabhängig vom religiösen Bekenntnis. Auch wer zu keinem Bekenntnis gehört, darf dadurch keinen Nachteil haben.",
+  "key": [
+   "nein",
+   "unabhängig vom Bekenntnis",
+   "kein Nachteil ohne Religion"
+  ],
+  "quote": "Der Genuß bürgerlicher und staatsbürgerlicher Rechte, die Zulassung zu öffentlichen Ämtern sowie die im öffentlichen Dienste erworbenen Rechte sind unabhängig von dem religiösen Bekenntnis. Niemandem darf aus seiner Zugehörigkeit oder Nichtzugehörigkeit zu einem Bekenntnisse oder einer Weltanschauung ein Nachteil erwachsen.",
+  "src": "source:gesetze/gg__art-33.txt",
+  "p": 1,
+  "covers": [
+   "5.3"
+  ]
+ },
+ {
+  "id": "einb-keine-bevorzugung-einer-religion",
+  "deck": "gesellschaft",
+  "q": "Eine Stadt vergibt günstige Wohnungen. Menschen einer bestimmten Religion kommen zuerst dran, nur wegen ihres Glaubens. Ist das erlaubt?",
+  "a": "Nein. Niemand darf wegen seines Glaubens oder seiner religiösen Anschauungen benachteiligt oder bevorzugt werden.",
+  "key": [
+   "nein",
+   "weder Vorteil noch Nachteil wegen des Glaubens"
+  ],
+  "quote": "Niemand darf wegen seines Geschlechtes, seiner Abstammung, seiner Rasse, seiner Sprache, seiner Heimat und Herkunft, seines Glaubens, seiner religiösen oder politischen Anschauungen benachteiligt oder bevorzugt werden.",
+  "src": "source:gesetze/gg__art-3.txt",
+  "p": 2,
+  "covers": [
+   "5.3"
+  ]
+ },
+ {
+  "id": "einb-eid-ohne-gott",
+  "deck": "gesellschaft",
+  "q": "Der Amtseid des Bundespräsidenten endet mit „So wahr mir Gott helfe“. Muss ein Bundespräsident, der nicht an Gott glaubt, das sagen?",
+  "a": "Nein. Der Eid kann auch ohne religiöse Beteuerung geleistet werden.",
+  "key": [
+   "nein",
+   "Eid ohne religiöse Beteuerung möglich"
+  ],
+  "quote": "Der Bundespräsident leistet bei seinem Amtsantritt vor den versammelten Mitgliedern des Bundestages und des Bundesrates folgenden Eid: […] So wahr mir Gott helfe.\" Der Eid kann auch ohne religiöse Beteuerung geleistet werden.",
+  "src": "source:gesetze/gg__art-56.txt",
+  "p": 3,
+  "covers": [
+   "5.3"
+  ]
+ },
+ {
+  "id": "einb-religionsunterricht-wer-praegt-inhalt",
+  "deck": "gesellschaft",
+  "q": "Beim Religionsunterricht an öffentlichen Schulen wirken Staat und Religionsgemeinschaften zusammen. Welche Rolle hat jede Seite?",
+  "a": "Der Unterricht folgt den Grundsätzen der Religionsgemeinschaften. Der Staat behält sein Aufsichtsrecht.",
+  "key": [
+   "Grundsätze der Religionsgemeinschaften",
+   "Aufsicht des Staates"
+  ],
+  "quote": "Der Religionsunterricht ist in den öffentlichen Schulen mit Ausnahme der bekenntnisfreien Schulen ordentliches Lehrfach. Unbeschadet des staatlichen Aufsichtsrechtes wird der Religionsunterricht in Übereinstimmung mit den Grundsätzen der Religionsgemeinschaften erteilt.",
+  "src": "source:gesetze/gg__art-7.txt",
+  "p": 2,
+  "covers": [
+   "5.3"
+  ]
+ },
+ {
+  "id": "einb-agg-geschuetzte-gruende",
+  "deck": "gesellschaft",
+  "q": "Das Allgemeine Gleichbehandlungsgesetz (AGG) will Benachteiligungen verhindern oder beseitigen. Aus welchen Gründen? Nenne mindestens vier.",
+  "a": "Rasse oder ethnische Herkunft, Geschlecht, Religion oder Weltanschauung, Behinderung, Alter und sexuelle Identität.",
+  "key": [
+   "Herkunft",
+   "Geschlecht",
+   "Religion",
+   "Behinderung, Alter, sexuelle Identität"
+  ],
+  "quote": "Ziel des Gesetzes ist, Benachteiligungen aus Gründen der Rasse oder wegen der ethnischen Herkunft, des Geschlechts, der Religion oder Weltanschauung, einer Behinderung, des Alters oder der sexuellen Identität zu verhindern oder zu beseitigen.",
+  "src": "source:gesetze/agg__par-1.txt",
+  "p": 1,
+  "covers": [
+   "5.5"
+  ]
+ },
+ {
+  "id": "einb-agg-schon-bei-bewerbung",
+  "deck": "gesellschaft",
+  "q": "Fatou wird noch nicht beschäftigt, sie bewirbt sich erst. Schützt das AGG sie auch schon bei der Auswahl der Bewerber?",
+  "a": "Ja. Der Schutz gilt auch für den Zugang zur Arbeit. Dazu gehören die Auswahlkriterien und die Bedingungen für die Einstellung.",
+  "key": [
+   "ja",
+   "Auswahl und Einstellung gehören dazu"
+  ],
+  "quote": "(1) Benachteiligungen aus einem in § 1 genannten Grund sind nach Maßgabe dieses Gesetzes unzulässig in Bezug auf: 1. die Bedingungen, einschließlich Auswahlkriterien und Einstellungsbedingungen, für den Zugang zu unselbstständiger und selbstständiger Erwerbstätigkeit, unabhängig von Tätigkeitsfeld und beruflicher Position, sowie für den beruflichen Aufstieg,",
+  "src": "source:gesetze/agg__par-2.txt",
+  "p": 1,
+  "covers": [
+   "5.5"
+  ]
+ },
+ {
+  "id": "einb-agg-auch-wohnung",
+  "deck": "gesellschaft",
+  "q": "Gilt das Allgemeine Gleichbehandlungsgesetz (AGG) nur am Arbeitsplatz? Wenn nein: Nenne mindestens zwei andere Bereiche.",
+  "a": "Nein. Es gilt zum Beispiel auch für die Bildung und für den Zugang zu Gütern und Dienstleistungen, die öffentlich angeboten werden. Dazu gehört auch Wohnraum.",
+  "key": [
+   "nicht nur Arbeit",
+   "Bildung",
+   "Güter, Dienstleistungen, Wohnraum"
+  ],
+  "quote": "(1) Benachteiligungen aus einem in § 1 genannten Grund sind nach Maßgabe dieses Gesetzes unzulässig in Bezug auf: […] 7. die Bildung, 8. den Zugang zu und die Versorgung mit Gütern und Dienstleistungen, die der Öffentlichkeit zur Verfügung stehen, einschließlich von Wohnraum.",
+  "src": "source:gesetze/agg__par-2.txt",
+  "p": 2,
+  "covers": [
+   "5.5"
+  ]
+ },
+ {
+  "id": "einb-agg-beschwerde-im-betrieb",
+  "deck": "gesellschaft",
+  "q": "Kollegen machen bei der Arbeit ständig abwertende Witze über Daouds ethnische Herkunft. Sie ist einer der Gründe aus § 1 AGG. Er fühlt sich dadurch benachteiligt. Welches Recht hat er im Betrieb, und was muss danach passieren?",
+  "a": "Er darf sich bei der zuständigen Stelle im Betrieb beschweren. Die Beschwerde muss geprüft werden, und das Ergebnis muss ihm mitgeteilt werden.",
+  "key": [
+   "Beschwerderecht",
+   "Beschwerde wird geprüft",
+   "Ergebnis wird mitgeteilt"
+  ],
+  "quote": "(1) Die Beschäftigten haben das Recht, sich bei den zuständigen Stellen des Betriebs, des Unternehmens oder der Dienststelle zu beschweren, wenn sie sich im Zusammenhang mit ihrem Beschäftigungsverhältnis vom Arbeitgeber, von Vorgesetzten, anderen Beschäftigten oder Dritten wegen eines in § 1 genannten Grundes benachteiligt fühlen. Die Beschwerde ist zu prüfen und das Ergebnis der oder dem beschwerdeführenden Beschäftigten mitzuteilen.",
+  "src": "source:gesetze/agg__par-13.txt",
+  "p": 1,
+  "covers": [
+   "5.5"
+  ]
+ },
+ {
+  "id": "einb-agg-arbeitgeber-muss-handeln",
+  "deck": "gesellschaft",
+  "q": "Eine Mitarbeiterin verstößt gegenüber einem Kollegen gegen das Benachteiligungsverbot des AGG. Darf die Arbeitgeberin sagen: „Das geht mich nichts an“?",
+  "a": "Nein. Der Arbeitgeber muss geeignete, erforderliche und angemessene Maßnahmen ergreifen, um die Benachteiligung zu stoppen. Beispiele sind Abmahnung, Umsetzung, Versetzung oder Kündigung.",
+  "key": [
+   "Arbeitgeber muss handeln",
+   "z. B. Abmahnung oder Versetzung"
+  ],
+  "quote": "(3) Verstoßen Beschäftigte gegen das Benachteiligungsverbot des § 7 Abs. 1, so hat der Arbeitgeber die im Einzelfall geeigneten, erforderlichen und angemessenen Maßnahmen zur Unterbindung der Benachteiligung wie Abmahnung, Umsetzung, Versetzung oder Kündigung zu ergreifen.",
+  "src": "source:gesetze/agg__par-12.txt",
+  "p": 2,
+  "covers": [
+   "5.5"
+  ]
+ },
+ {
+  "id": "einb-agg-frist-zwei-monate",
+  "deck": "gesellschaft",
+  "q": "Ein Arbeitgeber hat gegen das Benachteiligungsverbot verstoßen. Die Betroffene will Schadensersatz oder Entschädigung. Welche Frist und welche Form gelten grundsätzlich?",
+  "a": "Sie muss den Anspruch innerhalb von zwei Monaten schriftlich geltend machen. Ein Tarifvertrag kann etwas anderes vorsehen.",
+  "key": [
+   "zwei Monate",
+   "schriftlich"
+  ],
+  "quote": "(1) Bei einem Verstoß gegen das Benachteiligungsverbot ist der Arbeitgeber verpflichtet, den hierdurch entstandenen Schaden zu ersetzen. […] (2) Wegen eines Schadens, der nicht Vermögensschaden ist, kann der oder die Beschäftigte eine angemessene Entschädigung in Geld verlangen. […] (4) Ein Anspruch nach Absatz 1 oder 2 muss innerhalb einer Frist von zwei Monaten schriftlich geltend gemacht werden, es sei denn, die Tarifvertragsparteien haben etwas anderes vereinbart.",
+  "src": "source:gesetze/agg__par-15.txt",
+  "p": 2,
+  "covers": [
+   "5.5"
+  ]
+ },
+ {
+  "id": "einb-agg-erlaubte-ausnahme",
+  "deck": "gesellschaft",
+  "q": "Ist es im Beruf immer verboten, Menschen wegen eines Grundes wie Geschlecht oder Alter unterschiedlich zu behandeln?",
+  "a": "Nein. Es ist zulässig, wenn der Grund für die Tätigkeit eine wesentliche und entscheidende berufliche Anforderung ist. Der Zweck muss dabei rechtmäßig und die Anforderung angemessen sein.",
+  "key": [
+   "Ausnahme: entscheidende berufliche Anforderung",
+   "rechtmäßig und angemessen"
+  ],
+  "quote": "(1) Eine unterschiedliche Behandlung wegen eines in § 1 genannten Grundes ist zulässig, wenn dieser Grund wegen der Art der auszuübenden Tätigkeit oder der Bedingungen ihrer Ausübung eine wesentliche und entscheidende berufliche Anforderung darstellt, sofern der Zweck rechtmäßig und die Anforderung angemessen ist.",
+  "src": "source:gesetze/agg__par-8.txt",
+  "p": 3,
+  "covers": [
+   "5.5"
+  ]
+ },
+ {
+  "id": "einb-antidiskriminierungsstelle",
+  "deck": "gesellschaft",
+  "q": "Jemand meint, wegen seiner Religion benachteiligt worden zu sein. An welche Stelle des Bundes kann er sich wenden, und was tut sie für ihn?",
+  "a": "An die Antidiskriminierungsstelle des Bundes. Sie unterstützt ihn unabhängig dabei, seine Rechte durchzusetzen. Sie kann zum Beispiel über Ansprüche informieren oder Beratung vermitteln.",
+  "key": [
+   "Antidiskriminierungsstelle des Bundes",
+   "Information und Vermittlung von Beratung"
+  ],
+  "quote": "(1) Wer der Ansicht ist, wegen eines in § 1 genannten Grundes benachteiligt worden zu sein, kann sich an die Antidiskriminierungsstelle des Bundes wenden. […] (2) Die Antidiskriminierungsstelle des Bundes unterstützt auf unabhängige Weise Personen, die sich nach Absatz 1 an sie wenden, bei der Durchsetzung ihrer Rechte zum Schutz vor Benachteiligungen. Hierbei kann sie insbesondere 1. über Ansprüche und die Möglichkeiten des rechtlichen Vorgehens im Rahmen gesetzlicher Regelungen zum Schutz vor Benachteiligungen informieren, 2. Beratung durch andere Stellen vermitteln,",
+  "src": "source:gesetze/agg__par-27.txt",
+  "p": 2,
+  "covers": [
+   "5.5"
+  ]
+ },
+ {
+  "id": "einb-mindestlohn-kein-verzicht",
+  "deck": "gesellschaft",
+  "q": "Im Arbeitsvertrag steht ein Lohn unter dem Mindestlohn. Der Arbeitnehmer hat unterschrieben. Der Mindestlohn gilt für seine Arbeit. Ist er an den niedrigen Lohn gebunden?",
+  "a": "Nein. Vereinbarungen unter dem Mindestlohn sind insoweit unwirksam.",
+  "key": [
+   "nein",
+   "Vereinbarung ist insoweit unwirksam"
+  ],
+  "quote": "Vereinbarungen, die den Anspruch auf Mindestlohn unterschreiten oder seine Geltendmachung beschränken oder ausschließen, sind insoweit unwirksam.",
+  "src": "source:gesetze/milog__par-3.txt",
+  "p": 1,
+  "covers": [
+   "5.5"
+  ]
+ },
+ {
+  "id": "einb-mindestlohn-nicht-azubi-ehrenamt",
+  "deck": "gesellschaft",
+  "q": "Das Mindestlohngesetz gilt für Arbeitnehmer. Regelt es auch die Bezahlung einer Auszubildenden oder eines Ehrenamtlichen?",
+  "a": "Nein. Die Vergütung von Menschen in der Berufsausbildung und von ehrenamtlich Tätigen regelt dieses Gesetz nicht.",
+  "key": [
+   "nicht für Auszubildende",
+   "nicht für Ehrenamtliche"
+  ],
+  "quote": "(1) Dieses Gesetz gilt für Arbeitnehmerinnen und Arbeitnehmer. […] (3) Von diesem Gesetz nicht geregelt wird die Vergütung von zu ihrer Berufsausbildung Beschäftigten sowie ehrenamtlich Tätigen.",
+  "src": "source:gesetze/milog__par-22.txt",
+  "p": 2,
+  "covers": [
+   "5.5"
+  ]
+ },
+ {
+  "id": "einb-kuendigung-nur-schriftlich",
+  "deck": "gesellschaft",
+  "q": "Der Chef schreibt Maria per WhatsApp: „Du bist gekündigt.“ Ist die Kündigung so wirksam?",
+  "a": "Nein. Eine Kündigung des Arbeitsverhältnisses braucht die Schriftform. Die elektronische Form ist ausgeschlossen.",
+  "key": [
+   "nein",
+   "Schriftform nötig",
+   "nicht elektronisch"
+  ],
+  "quote": "Die Beendigung von Arbeitsverhältnissen durch Kündigung oder Auflösungsvertrag bedürfen zu ihrer Wirksamkeit der Schriftform; die elektronische Form ist ausgeschlossen.",
+  "src": "source:gesetze/bgb__par-623.txt",
+  "p": 1,
+  "covers": [
+   "5.5"
+  ]
+ },
+ {
+  "id": "einb-kuendigung-erlaubte-gruende",
+  "deck": "gesellschaft",
+  "q": "Für Jans Stelle gilt das Kündigungsschutzgesetz. Die Kündigung muss sozial gerechtfertigt sein. Welche drei Arten von Gründen kommen dafür infrage?",
+  "a": "Gründe in der Person des Arbeitnehmers, Gründe in seinem Verhalten oder dringende Gründe des Betriebs, die einer Weiterbeschäftigung entgegenstehen.",
+  "key": [
+   "Person",
+   "Verhalten",
+   "dringende betriebliche Gründe"
+  ],
+  "quote": "(2) Sozial ungerechtfertigt ist die Kündigung, wenn sie nicht durch Gründe, die in der Person oder in dem Verhalten des Arbeitnehmers liegen, oder durch dringende betriebliche Erfordernisse, die einer Weiterbeschäftigung des Arbeitnehmers in diesem Betrieb entgegenstehen, bedingt ist.",
+  "src": "source:gesetze/kschg__par-1.txt",
+  "p": 2,
+  "covers": [
+   "5.5"
+  ]
+ },
+ {
+  "id": "einb-betriebsrat-ab-fuenf",
+  "deck": "gesellschaft",
+  "q": "In welchen Betrieben werden Betriebsräte gewählt? Nenne die Mindestgröße.",
+  "a": "In Betrieben mit in der Regel mindestens fünf ständigen Arbeitnehmern, die wahlberechtigt sind. Drei davon müssen wählbar sein.",
+  "key": [
+   "mindestens fünf wahlberechtigte Arbeitnehmer",
+   "drei wählbar"
+  ],
+  "quote": "(1) In Betrieben mit in der Regel mindestens fünf ständigen wahlberechtigten Arbeitnehmern, von denen drei wählbar sind, werden Betriebsräte gewählt.",
+  "src": "source:gesetze/betrvg__par-1.txt",
+  "p": 1,
+  "covers": [
+   "5.5"
+  ]
+ },
+ {
+  "id": "einb-betriebsrat-waehlen-ab-16",
+  "deck": "gesellschaft",
+  "q": "Linh ist 17 und Arbeitnehmerin im Betrieb. Bald wird der Betriebsrat gewählt. Darf sie mitwählen?",
+  "a": "Ja. Wahlberechtigt sind alle Arbeitnehmer des Betriebs ab 16 Jahren.",
+  "key": [
+   "ja",
+   "ab 16 Jahren"
+  ],
+  "quote": "Wahlberechtigt sind alle Arbeitnehmer des Betriebs, die das 16. Lebensjahr vollendet haben.",
+  "src": "source:gesetze/betrvg__par-7.txt",
+  "p": 2,
+  "covers": [
+   "5.5"
+  ]
+ },
+ {
+  "id": "einb-betriebsrat-vor-kuendigung",
+  "deck": "gesellschaft",
+  "q": "In Omars Betrieb gibt es einen Betriebsrat. Die Chefin kündigt Omar, ohne den Betriebsrat vorher zu fragen. Welche Folge hat das?",
+  "a": "Die Kündigung ist unwirksam. Der Betriebsrat muss vor jeder Kündigung angehört werden.",
+  "key": [
+   "Kündigung unwirksam",
+   "Anhörung vor jeder Kündigung"
+  ],
+  "quote": "(1) Der Betriebsrat ist vor jeder Kündigung zu hören. Der Arbeitgeber hat ihm die Gründe für die Kündigung mitzuteilen. Eine ohne Anhörung des Betriebsrats ausgesprochene Kündigung ist unwirksam.",
+  "src": "source:gesetze/betrvg__par-102.txt",
+  "p": 2,
+  "covers": [
+   "5.5"
+  ]
+ },
+ {
+  "id": "einb-ehe-erst-ab-18",
+  "deck": "gesellschaft",
+  "q": "Zwei Verliebte sind 17 Jahre alt und wollen heiraten. Die Eltern sind einverstanden. Ab wann darf man eine Ehe schließen?",
+  "a": "Erst mit der Volljährigkeit. Vorher darf eine Ehe nicht geschlossen werden.",
+  "key": [
+   "erst wenn man volljährig ist"
+  ],
+  "quote": "Eine Ehe darf nicht vor Eintritt der Volljährigkeit eingegangen werden.",
+  "src": "source:gesetze/bgb__par-1303.txt",
+  "p": 1,
+  "covers": [
+   "5.2"
+  ]
+ },
+ {
+  "id": "einb-ehe-fuer-alle",
+  "deck": "gesellschaft",
+  "q": "Können in Deutschland auch zwei Frauen oder zwei Männer miteinander verheiratet sein?",
+  "a": "Ja. Die Ehe wird von zwei Personen verschiedenen oder gleichen Geschlechts geschlossen.",
+  "key": [
+   "ja",
+   "verschiedenes oder gleiches Geschlecht"
+  ],
+  "quote": "(1) Die Ehe wird von zwei Personen verschiedenen oder gleichen Geschlechts auf Lebenszeit geschlossen.",
+  "src": "source:gesetze/bgb__par-1353.txt",
+  "p": 1,
+  "covers": [
+   "5.2"
+  ]
+ },
+ {
+  "id": "einb-beide-ehegatten-duerfen-arbeiten",
+  "deck": "gesellschaft",
+  "q": "Ein Ehemann will seiner Frau verbieten, arbeiten zu gehen. Wie sieht das Gesetz die Arbeit und den Haushalt in der Ehe?",
+  "a": "Beide Ehegatten dürfen arbeiten. Dabei müssen sie auf den anderen und auf die Familie Rücksicht nehmen. Wer den Haushalt führt, regeln sie gemeinsam.",
+  "key": [
+   "beide dürfen arbeiten",
+   "Haushalt gemeinsam regeln",
+   "Rücksicht nehmen"
+  ],
+  "quote": "(1) Die Ehegatten regeln die Haushaltsführung im gegenseitigen Einvernehmen. […] (2) Beide Ehegatten sind berechtigt, erwerbstätig zu sein. Bei der Wahl und Ausübung einer Erwerbstätigkeit haben sie auf die Belange des anderen Ehegatten und der Familie die gebotene Rücksicht zu nehmen.",
+  "src": "source:gesetze/bgb__par-1356.txt",
+  "p": 1,
+  "covers": [
+   "5.2"
+  ]
+ },
+ {
+  "id": "einb-scheidung-durch-gericht",
+  "deck": "gesellschaft",
+  "q": "Ein Ehepaar will nicht mehr verheiratet sein. Kann ein Partner die Ehe einfach selbst für beendet erklären?",
+  "a": "Nein. Geschieden wird eine Ehe nur durch ein Gericht. Mindestens einer der beiden muss das beantragen.",
+  "key": [
+   "nur durch Richter",
+   "auf Antrag"
+  ],
+  "quote": "Eine Ehe kann nur durch richterliche Entscheidung auf Antrag eines oder beider Ehegatten geschieden werden.",
+  "src": "source:gesetze/bgb__par-1564.txt",
+  "p": 2,
+  "covers": [
+   "5.2"
+  ]
+ },
+ {
+  "id": "einb-elterliche-sorge",
+  "deck": "gesellschaft",
+  "q": "Was bedeutet „elterliche Sorge“? Ist sie nur ein Recht der Eltern?",
+  "a": "Nein, sie ist Pflicht und Recht zugleich. Die Eltern sorgen für die Person und für das Vermögen ihres minderjährigen Kindes.",
+  "key": [
+   "Pflicht und Recht",
+   "Person und Vermögen des Kindes"
+  ],
+  "quote": "(1) Die Eltern haben die Pflicht und das Recht, für das minderjährige Kind zu sorgen (elterliche Sorge). Die elterliche Sorge umfasst die Sorge für die Person des Kindes (Personensorge) und das Vermögen des Kindes (Vermögenssorge).",
+  "src": "source:gesetze/bgb__par-1626.txt",
+  "p": 2,
+  "covers": [
+   "5.2"
+  ]
+ },
+ {
+  "id": "einb-umgang-nach-trennung",
+  "deck": "gesellschaft",
+  "q": "Die Eltern von Mila leben getrennt. Hat Mila grundsätzlich ein Recht darauf, beide zu sehen?",
+  "a": "Ja. Ein Kind hat das Recht auf Umgang mit jedem Elternteil. Jeder Elternteil ist zum Umgang verpflichtet und berechtigt.",
+  "key": [
+   "Recht auf Umgang mit beiden Eltern",
+   "Pflicht jedes Elternteils"
+  ],
+  "quote": "(1) Das Kind hat das Recht auf Umgang mit jedem Elternteil; jeder Elternteil ist zum Umgang mit dem Kind verpflichtet und berechtigt.",
+  "src": "source:gesetze/bgb__par-1684.txt",
+  "p": 2,
+  "covers": [
+   "5.2"
+  ]
+ },
+ {
+  "id": "einb-gewaltschutz-kontaktverbot",
+  "deck": "gesellschaft",
+  "q": "Eine Frau wird von ihrem Ex-Freund absichtlich verletzt und hat Angst vor weiterer Gewalt. Wer kann sie schützen, und womit zum Beispiel?",
+  "a": "Das Gericht, wenn sie es beantragt. Es kann dem Täter zum Beispiel verbieten, ihre Wohnung zu betreten oder sich in der Nähe der Wohnung aufzuhalten.",
+  "key": [
+   "Gericht auf Antrag",
+   "Wohnung nicht betreten",
+   "Abstand halten"
+  ],
+  "quote": "(1) Hat eine Person vorsätzlich den Körper, die Gesundheit, die Freiheit oder die sexuelle Selbstbestimmung einer anderen Person widerrechtlich verletzt, hat das Gericht auf Antrag der verletzten Person die zur Abwendung weiterer Verletzungen erforderlichen Maßnahmen zu treffen. […] Das Gericht kann insbesondere anordnen, dass der Täter es unterlässt, 1. die Wohnung der verletzten Person zu betreten, 2. sich in einem bestimmten Umkreis der Wohnung der verletzten Person aufzuhalten,",
+  "src": "source:gesetze/gewschg__par-1.txt",
+  "p": 1,
+  "covers": [
+   "5.2"
+  ]
+ },
+ {
+  "id": "einb-gewaltschutz-wohnung",
+  "deck": "gesellschaft",
+  "q": "Ein Mann hat seine Partnerin absichtlich verletzt. Beide leben auf Dauer in einer gemeinsamen Wohnung. Muss immer das Opfer ausziehen?",
+  "a": "Nein. Die verletzte Person kann grundsätzlich verlangen, dass der Täter ihr die Wohnung allein überlässt. Sie muss das innerhalb von drei Monaten nach der Tat schriftlich vom Täter verlangen. Es gibt weitere Ausnahmen, zum Beispiel wenn besonders schwerwiegende Belange des Täters dagegen sprechen.",
+  "key": [
+   "Opfer kann die Wohnung verlangen",
+   "schriftlich innerhalb von drei Monaten"
+  ],
+  "quote": "(1) Hat die verletzte Person zum Zeitpunkt einer Tat nach § 1 Abs. 1 Satz 1, auch in Verbindung mit Abs. 3, mit dem Täter einen auf Dauer angelegten gemeinsamen Haushalt geführt, so kann sie von diesem verlangen, ihr die gemeinsam genutzte Wohnung zur alleinigen Benutzung zu überlassen. […] (3) Der Anspruch nach Absatz 1 ist ausgeschlossen, […] 2. wenn die verletzte Person nicht innerhalb von drei Monaten nach der Tat die Überlassung der Wohnung schriftlich vom Täter verlangt oder 3. soweit der Überlassung der Wohnung an die verletzte Person besonders schwerwiegende Belange des Täters entgegenstehen.",
+  "src": "source:gesetze/gewschg__par-2.txt",
+  "p": 2,
+  "covers": [
+   "5.2"
+  ]
+ },
+ {
+  "id": "einb-zwangsheirat-strafbar",
+  "deck": "gesellschaft",
+  "q": "Eine Familie droht ihrer Tochter mit Gewalt, damit sie einen Mann heiratet. Ist das eine private Familiensache?",
+  "a": "Nein. Wer einen Menschen rechtswidrig mit Gewalt oder durch eine ernste Drohung zur Ehe nötigt, macht sich strafbar. Die Strafe ist in der Regel Freiheitsstrafe von sechs Monaten bis zu fünf Jahren.",
+  "key": [
+   "Zwangsheirat ist strafbar",
+   "Freiheitsstrafe"
+  ],
+  "quote": "(1) Wer einen Menschen rechtswidrig mit Gewalt oder durch Drohung mit einem empfindlichen Übel zur Eingehung der Ehe nötigt, wird mit Freiheitsstrafe von sechs Monaten bis zu fünf Jahren bestraft. […] (4) In minder schweren Fällen ist die Strafe Freiheitsstrafe bis zu drei Jahren oder Geldstrafe.",
+  "src": "source:gesetze/stgb__par-237.txt",
+  "p": 1,
+  "covers": [
+   "5.2"
+  ]
+ },
+ {
+  "id": "einb-belaestigung-wegen-herkunft",
+  "deck": "gesellschaft",
+  "q": "Nicht jedes unfreundliche Wort ist eine Belästigung nach dem AGG. Das Verhalten muss mit einem Grund aus § 1 AGG zusammenhängen, zum Beispiel mit der ethnischen Herkunft. Was muss noch dazukommen?",
+  "a": "Das Verhalten ist unerwünscht und verletzt die Würde der Person. Außerdem entsteht ein feindliches Umfeld, zum Beispiel durch Einschüchterungen oder Beleidigungen. Es reicht auch, wenn das Verhalten genau das bezweckt.",
+  "key": [
+   "unerwünschtes Verhalten",
+   "verletzt die Würde",
+   "feindliches Umfeld"
+  ],
+  "quote": "(3) Eine Belästigung ist eine Benachteiligung, wenn unerwünschte Verhaltensweisen, die mit einem in § 1 genannten Grund in Zusammenhang stehen, bezwecken oder bewirken, dass die Würde der betreffenden Person verletzt und ein von Einschüchterungen, Anfeindungen, Erniedrigungen, Entwürdigungen oder Beleidigungen gekennzeichnetes Umfeld geschaffen wird.",
+  "src": "source:gesetze/agg__par-3.txt",
+  "p": 2,
+  "covers": [
+   "5.5"
+  ]
+ },
+ {
+  "id": "einb-seminar-nur-eine-meinung",
+  "deck": "gesellschaft",
+  "q": "Im Bundesfreiwilligendienst gibt es ein Seminar zur politischen Bildung. Der Leiter stellt dort nur die Ansichten seiner eigenen Partei vor. Ist das in Ordnung?",
+  "a": "Nein. Politische Fragen dürfen dort nicht nur aus einer einseitigen Meinung dargestellt werden. Die Freiwilligen sollen nicht für oder gegen eine bestimmte politische Richtung beeinflusst werden.",
+  "key": [
+   "keine einseitige Meinung",
+   "keine Beeinflussung für oder gegen eine Richtung"
+  ],
+  "quote": "(4) Die Freiwilligen nehmen im Rahmen der Seminare nach Absatz 3 an einem fünftägigen Seminar zur politischen Bildung teil. In diesem Seminar darf die Behandlung politischer Fragen nicht auf die Darlegung einer einseitigen Meinung beschränkt werden. Das Gesamtbild des Unterrichts ist so zu gestalten, dass die Dienstleistenden nicht zugunsten oder zuungunsten einer bestimmten politischen Richtung beeinflusst werden.",
+  "src": "source:gesetze/bfdg__par-4.txt",
+  "p": 2,
+  "covers": [
+   "5.4"
+  ]
+ },
+ {
+  "id": "einb-gottesdienst-gestoert",
+  "deck": "gesellschaft",
+  "q": "Ein Mann mag eine Religionsgemeinschaft in seiner Stadt nicht. Er stört ihren Gottesdienst absichtlich und in grober Weise. Ist das nur unhöflich?",
+  "a": "Nein, es ist strafbar. Es droht Freiheitsstrafe bis zu drei Jahren oder Geldstrafe. Das gilt für Kirchen und für andere Religionsgesellschaften in Deutschland.",
+  "key": [
+   "strafbar",
+   "Schutz für Kirchen und andere Religionsgesellschaften"
+  ],
+  "quote": "(1) Wer 1. den Gottesdienst oder eine gottesdienstliche Handlung einer im Inland bestehenden Kirche oder anderen Religionsgesellschaft absichtlich und in grober Weise stört oder […] wird mit Freiheitsstrafe bis zu drei Jahren oder mit Geldstrafe bestraft.",
+  "src": "source:gesetze/stgb__par-167.txt",
+  "p": 1,
+  "covers": [
+   "5.3"
+  ]
+ },
+ {
+  "id": "einb-kirche-als-arbeitgeber",
+  "deck": "gesellschaft",
+  "q": "Eine normale Firma darf bei der Einstellung in der Regel nicht nach der Religion unterscheiden. Eine Kirche sucht nun eine Pfarrerin. Darf sie verlangen, dass die Bewerberin zu ihrer Religion gehört?",
+  "a": "Ja, das kann erlaubt sein. Religionsgemeinschaften dürfen eine bestimmte Religion verlangen, wenn sie für die Arbeit eine gerechtfertigte berufliche Anforderung ist. Dabei zählen ihr Selbstbestimmungsrecht oder die Art der Tätigkeit.",
+  "key": [
+   "Ausnahme für Religionsgemeinschaften",
+   "gerechtfertigte berufliche Anforderung"
+  ],
+  "quote": "(1) Ungeachtet des § 8 ist eine unterschiedliche Behandlung wegen der Religion oder der Weltanschauung bei der Beschäftigung durch Religionsgemeinschaften, die ihnen zugeordneten Einrichtungen ohne Rücksicht auf ihre Rechtsform oder durch Vereinigungen, die sich die gemeinschaftliche Pflege einer Religion oder Weltanschauung zur Aufgabe machen, auch zulässig, wenn eine bestimmte Religion oder Weltanschauung unter Beachtung des Selbstverständnisses der jeweiligen Religionsgemeinschaft oder Vereinigung im Hinblick auf ihr Selbstbestimmungsrecht oder nach der Art der Tätigkeit eine gerechtfertigte berufliche Anforderung darstellt.",
+  "src": "source:gesetze/agg__par-9.txt",
+  "p": 2,
+  "covers": [
+   "5.3"
+  ]
+ },
+ {
+  "id": "einb-klagefrist-verpasst",
+  "deck": "gesellschaft",
+  "q": "Gegen eine schriftliche Kündigung muss man rechtzeitig beim Arbeitsgericht klagen. Mehmets Kündigung war eigentlich unwirksam, aber er klagt nicht rechtzeitig. Welche Folge hat das grundsätzlich?",
+  "a": "Die Kündigung gilt dann als von Anfang an wirksam, obwohl sie einen Fehler hatte.",
+  "key": [
+   "Kündigung gilt als wirksam",
+   "von Anfang an"
+  ],
+  "quote": "Wird die Rechtsunwirksamkeit einer Kündigung nicht rechtzeitig geltend gemacht (§ 4 Satz 1, §§ 5 und 6), so gilt die Kündigung als von Anfang an rechtswirksam; ein vom Arbeitnehmer nach § 2 erklärter Vorbehalt erlischt.",
+  "src": "source:gesetze/kschg__par-7.txt",
+  "p": 1,
+  "covers": [
+   "5.5"
+  ]
+ },
+ {
+  "id": "einb-scheidung-wann-ehe-endet",
+  "deck": "gesellschaft",
+  "q": "Man darf nur mit einer Person verheiratet sein. Ali lebt getrennt und hat die Scheidung beantragt. Er will bald neu heiraten. Ab wann ist seine alte Ehe aufgelöst?",
+  "a": "Erst wenn die Entscheidung des Gerichts über die Scheidung rechtskräftig ist. Der Antrag oder die Trennung reicht nicht.",
+  "key": [
+   "erst mit rechtskräftiger Entscheidung",
+   "Antrag reicht nicht"
+  ],
+  "quote": "Eine Ehe kann nur durch richterliche Entscheidung auf Antrag eines oder beider Ehegatten geschieden werden. Die Ehe ist mit der Rechtskraft der Entscheidung aufgelöst.",
+  "src": "source:gesetze/bgb__par-1564.txt",
+  "p": 1,
+  "covers": [
+   "5.2"
+  ]
+ },
+ {
+  "id": "einb-ja-wort-per-video",
+  "deck": "gesellschaft",
+  "q": "Lea und Tarek wollen auf dem Standesamt heiraten. Tarek ist am Termin im Ausland und möchte sein Ja per Videoanruf geben oder seinen Bruder schicken. Geht das?",
+  "a": "Nein. Beide müssen die Erklärung persönlich abgeben und gleichzeitig anwesend sein.",
+  "key": [
+   "persönlich",
+   "beide gleichzeitig anwesend"
+  ],
+  "quote": "Die Eheschließenden müssen die Erklärungen nach § 1310 Abs. 1 persönlich und bei gleichzeitiger Anwesenheit abgeben.",
+  "src": "source:gesetze/bgb__par-1311.txt",
+  "p": 2,
+  "covers": [
+   "5.2"
+  ]
+ },
+ {
+  "id": "einb-kind-sucht-heimlich-hilfe",
+  "deck": "gesellschaft",
+  "q": "Amal ist 14 und wird zu Hause geschlagen. Sie möchte beim Jugendamt Rat holen, hat aber Angst: Wenn die Eltern davon erfahren, kann ihr die Beratung nicht mehr helfen. Darf sie sich ohne Wissen der Eltern beraten lassen?",
+  "a": "Ja. Kinder und Jugendliche dürfen sich selbst an das Jugendamt wenden. Sie haben Anspruch auf Beratung ohne Wissen der Eltern, solange eine Mitteilung an die Eltern den Zweck der Beratung vereiteln würde.",
+  "key": [
+   "selbst zum Jugendamt gehen",
+   "Beratung ohne Wissen der Eltern",
+   "solange es für den Zweck nötig ist"
+  ],
+  "quote": "(2) Kinder und Jugendliche haben das Recht, sich in allen Angelegenheiten der Erziehung und Entwicklung an das Jugendamt zu wenden. (3) Kinder und Jugendliche haben Anspruch auf Beratung ohne Kenntnis des Personensorgeberechtigten, solange durch die Mitteilung an den Personensorgeberechtigten der Beratungszweck vereitelt würde.",
+  "src": "source:gesetze/sgb_8__par-8.txt",
+  "p": 1,
+  "covers": [
+   "5.2"
+  ]
+ }
+]

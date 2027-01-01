@@ -1,0 +1,1182 @@
+[
+ {
+  "id": "aevo-zwischenpruefung-zweck",
+  "deck": "abschluss",
+  "q": "Wozu dient die Zwischenprüfung?",
+  "a": "Sie ermittelt den Ausbildungsstand während der Ausbildung.",
+  "key": [
+   "Ausbildungsstand ermitteln",
+   "während der Ausbildung"
+  ],
+  "quote": "(1) Während der Berufsausbildung ist zur Ermittlung des Ausbildungsstandes eine Zwischenprüfung entsprechend der Ausbildungsordnung durchzuführen.",
+  "src": "source:gesetze/bbig_2005__par-48.txt",
+  "p": 1,
+  "covers": [
+   "4.1"
+  ]
+ },
+ {
+  "id": "aevo-zwischenpruefung-entfaellt",
+  "deck": "abschluss",
+  "q": "Ein Ausbildungsberuf hat eine Abschlussprüfung in zwei zeitlich getrennten Teilen. Gibt es dann noch eine Zwischenprüfung?",
+  "a": "Nein. Sieht die Ausbildungsordnung diese zweiteilige Abschlussprüfung vor, entfällt die Zwischenprüfung.",
+  "key": [
+   "nein, sie entfällt",
+   "zweiteilige Abschlussprüfung"
+  ],
+  "quote": "(2) Die Zwischenprüfung entfällt, sofern […] 1. die Ausbildungsordnung vorsieht, dass die Abschlussprüfung in zwei zeitlich auseinanderfallenden Teilen durchgeführt wird, oder",
+  "src": "source:gesetze/bbig_2005__par-48.txt",
+  "p": 1,
+  "covers": [
+   "4.1"
+  ]
+ },
+ {
+  "id": "aevo-gestreckt-teil-eins-wiederholen",
+  "deck": "abschluss",
+  "q": "Ein Auszubildender hat im ersten Teil der zweiteiligen Abschlussprüfung schlecht abgeschnitten. Kann er nur diesen Teil wiederholen?",
+  "a": "Nein. Der erste Teil ist nicht eigenständig wiederholbar.",
+  "key": [
+   "nein",
+   "Teil 1 nicht eigenständig wiederholbar"
+  ],
+  "quote": "Sofern die Abschlussprüfung in zwei zeitlich auseinanderfallenden Teilen durchgeführt wird, ist der erste Teil der Abschlussprüfung nicht eigenständig wiederholbar.",
+  "src": "source:gesetze/bbig_2005__par-37.txt",
+  "p": 1,
+  "covers": [
+   "4.1"
+  ]
+ },
+ {
+  "id": "aevo-gestreckt-ergebnis-mitteilen",
+  "deck": "abschluss",
+  "q": "Wie erfährt ein Prüfling bei einer zweiteiligen Abschlussprüfung, was er im ersten Teil erreicht hat?",
+  "a": "Das Ergebnis der Prüfungsleistungen im ersten Teil ist ihm schriftlich oder elektronisch mitzuteilen.",
+  "key": [
+   "Ergebnis aus Teil 1",
+   "schriftlich oder elektronisch"
+  ],
+  "quote": "Sofern die Abschlussprüfung in zwei zeitlich auseinanderfallenden Teilen durchgeführt wird, ist das Ergebnis der Prüfungsleistungen im ersten Teil der Abschlussprüfung dem Prüfling schriftlich oder elektronisch mitzuteilen.",
+  "src": "source:gesetze/bbig_2005__par-37.txt",
+  "p": 2,
+  "covers": [
+   "4.1"
+  ]
+ },
+ {
+  "id": "aevo-gestreckt-zulassung-getrennt",
+  "deck": "abschluss",
+  "q": "Genügt bei der zweiteiligen Abschlussprüfung eine einzige Zulassung für beide Teile?",
+  "a": "Nein. Über die Zulassung ist für jeden Teil gesondert zu entscheiden.",
+  "key": [
+   "nein",
+   "je Teil gesonderte Entscheidung"
+  ],
+  "quote": "(1) Sofern die Abschlussprüfung in zwei zeitlich auseinanderfallenden Teilen durchgeführt wird, ist über die Zulassung jeweils gesondert zu entscheiden.",
+  "src": "source:gesetze/bbig_2005__par-44.txt",
+  "p": 2,
+  "covers": [
+   "4.1"
+  ]
+ },
+ {
+  "id": "aevo-gestreckt-teil-eins-verpasst",
+  "deck": "abschluss",
+  "q": "Eine Auszubildende hat Teil 1 der Abschlussprüfung ohne eigenes Verschulden verpasst. Wie geht es bei der Zulassung zu Teil 2 weiter?",
+  "a": "Sie ist trotzdem zum zweiten Teil zuzulassen. Den ersten Teil legt sie dann zusammen mit dem zweiten ab.",
+  "key": [
+   "Zulassung zu Teil 2 möglich",
+   "beide Teile zusammen ablegen"
+  ],
+  "quote": "(3) Zum zweiten Teil der Abschlussprüfung ist zuzulassen, wer […] 3. aus Gründen, die er nicht zu vertreten hat, am ersten Teil der Abschlussprüfung nicht teilgenommen hat. Im Fall des Satzes 1 Nummer 3 ist der erste Teil der Abschlussprüfung zusammen mit dem zweiten Teil abzulegen.",
+  "src": "source:gesetze/bbig_2005__par-44.txt",
+  "p": 2,
+  "covers": [
+   "4.1"
+  ]
+ },
+ {
+  "id": "aevo-zwischenpruefung-umschueler",
+  "deck": "abschluss",
+  "q": "Können auch Personen in einer Umschulung an der Zwischenprüfung teilnehmen?",
+  "a": "Ja. Umzuschulende sind auf ihren Antrag zuzulassen.",
+  "key": [
+   "ja",
+   "auf eigenen Antrag"
+  ],
+  "quote": "(3) Umzuschulende sind auf ihren Antrag zur Zwischenprüfung zuzulassen.",
+  "src": "source:gesetze/bbig_2005__par-48.txt",
+  "p": 3,
+  "covers": [
+   "4.1"
+  ]
+ },
+ {
+  "id": "aevo-zulassung-zwei-monate",
+  "deck": "abschluss",
+  "q": "Das Ausbildungsverhältnis endet am 31. August, der Prüfungstermin ist am 10. Juli. Ist die Ausbildungsdauer für die Zulassung zur Abschlussprüfung ausreichend?",
+  "a": "Ja. Es genügt, wenn die Ausbildungsdauer nicht später als zwei Monate nach dem Prüfungstermin endet.",
+  "key": [
+   "ja",
+   "Ende höchstens 2 Monate nach dem Termin"
+  ],
+  "quote": "(1) Zur Abschlussprüfung ist zuzulassen, […] 1. wer die Ausbildungsdauer zurückgelegt hat oder wessen Ausbildungsdauer nicht später als zwei Monate nach dem Prüfungstermin endet,",
+  "src": "source:gesetze/bbig_2005__par-43.txt",
+  "p": 1,
+  "covers": [
+   "4.2"
+  ]
+ },
+ {
+  "id": "aevo-zulassung-zwischenpruefung-teilnahme",
+  "deck": "abschluss",
+  "q": "Was verlangt die reguläre Zulassung zur Abschlussprüfung in Bezug auf vorgeschriebene Zwischenprüfungen: Teilnahme oder ein bestimmtes Ergebnis?",
+  "a": "Verlangt wird die Teilnahme. Ein bestimmtes Ergebnis nennt die Vorschrift nicht.",
+  "key": [
+   "Teilnahme",
+   "kein Ergebnis genannt"
+  ],
+  "quote": "(1) Zur Abschlussprüfung ist zuzulassen, […] 2. wer an vorgeschriebenen Zwischenprüfungen teilgenommen sowie einen Ausbildungsnachweis nach § 13 Satz 2 Nummer 7 über den Ausbildenden oder die Ausbildende schriftlich oder elektronisch vorgelegt hat und",
+  "src": "source:gesetze/bbig_2005__par-43.txt",
+  "p": 1,
+  "covers": [
+   "4.2"
+  ]
+ },
+ {
+  "id": "aevo-zulassung-nicht-eingetragen",
+  "deck": "abschluss",
+  "q": "Ein Ausbildungsverhältnis wurde nicht ins Verzeichnis eingetragen, weil der Betrieb den Antrag vergessen hat. Der Auszubildende und seine Eltern können nichts dafür. Scheitert die Zulassung zur Abschlussprüfung an der fehlenden Eintragung?",
+  "a": "Nein. Es schadet nicht, wenn weder die Auszubildenden noch ihre gesetzlichen Vertreter den Grund dafür zu vertreten haben.",
+  "key": [
+   "nein",
+   "Auszubildende nicht verantwortlich"
+  ],
+  "quote": "(1) Zur Abschlussprüfung ist zuzulassen, […] 3. wessen Berufsausbildungsverhältnis in das Verzeichnis der Berufsausbildungsverhältnisse eingetragen oder aus einem Grund nicht eingetragen ist, den weder die Auszubildenden noch deren gesetzliche Vertreter oder Vertreterinnen zu vertreten haben.",
+  "src": "source:gesetze/bbig_2005__par-43.txt",
+  "p": 2,
+  "covers": [
+   "4.2"
+  ]
+ },
+ {
+  "id": "aevo-zulassung-vorzeitig",
+  "deck": "abschluss",
+  "q": "Eine Auszubildende ist sehr gut und möchte die Abschlussprüfung früher machen. Unter welcher Bedingung geht das, und wer wird vorher angehört?",
+  "a": "Ihre Leistungen müssen es rechtfertigen. Vorher werden die Ausbildenden und die Berufsschule angehört.",
+  "key": [
+   "Leistungen rechtfertigen es",
+   "Anhörung Betrieb und Berufsschule"
+  ],
+  "quote": "(1) Auszubildende können nach Anhörung der Ausbildenden und der Berufsschule vor Ablauf ihrer Ausbildungszeit zur Abschlussprüfung zugelassen werden, wenn ihre Leistungen dies rechtfertigen.",
+  "src": "source:gesetze/bbig_2005__par-45.txt",
+  "p": 1,
+  "covers": [
+   "4.2"
+  ]
+ },
+ {
+  "id": "aevo-zulassung-berufserfahrung",
+  "deck": "abschluss",
+  "q": "Ein Mann hat seinen Beruf nie gelernt, arbeitet aber seit Jahren darin. Die Ausbildung dauert drei Jahre. Wie viel Berufstätigkeit muss er grundsätzlich nachweisen, um zur Abschlussprüfung zugelassen zu werden?",
+  "a": "Mindestens viereinhalb Jahre, also das Eineinhalbfache der vorgeschriebenen Ausbildungsdauer.",
+  "key": [
+   "Eineinhalbfaches der Ausbildungsdauer",
+   "hier 4,5 Jahre"
+  ],
+  "quote": "(2) Zur Abschlussprüfung ist auch zuzulassen, wer nachweist, dass er mindestens das Eineinhalbfache der Zeit, die als Ausbildungsdauer vorgeschrieben ist, in dem Beruf tätig gewesen ist, in dem die Prüfung abgelegt werden soll.",
+  "src": "source:gesetze/bbig_2005__par-45.txt",
+  "p": 2,
+  "covers": [
+   "4.2"
+  ]
+ },
+ {
+  "id": "aevo-zulassung-mindestzeit-verzicht",
+  "deck": "abschluss",
+  "q": "Jemand will ohne Ausbildung zur Abschlussprüfung, erreicht aber die Mindestzeit an Berufstätigkeit nicht. Welche Möglichkeit bleibt?",
+  "a": "Vom Nachweis der Mindestzeit kann abgesehen werden, wenn zum Beispiel durch Zeugnisse glaubhaft wird, dass die nötige berufliche Handlungsfähigkeit vorhanden ist.",
+  "key": [
+   "Handlungsfähigkeit glaubhaft machen",
+   "Zeugnisse oder auf andere Weise",
+   "Kann-Regel"
+  ],
+  "quote": "(2) Zur Abschlussprüfung ist auch zuzulassen, wer nachweist, dass er mindestens das Eineinhalbfache der Zeit, die als Ausbildungsdauer vorgeschrieben ist, in dem Beruf tätig gewesen ist, in dem die Prüfung abgelegt werden soll. […] Vom Nachweis der Mindestzeit nach Satz 1 kann ganz oder teilweise abgesehen werden, wenn durch Vorlage von Zeugnissen oder auf andere Weise glaubhaft gemacht wird, dass der Bewerber oder die Bewerberin die berufliche Handlungsfähigkeit erworben hat, die die Zulassung zur Prüfung rechtfertigt.",
+  "src": "source:gesetze/bbig_2005__par-45.txt",
+  "p": 3,
+  "covers": [
+   "4.2"
+  ]
+ },
+ {
+  "id": "aevo-zulassung-wer-entscheidet",
+  "deck": "abschluss",
+  "q": "Wer entscheidet über die Zulassung zur Abschlussprüfung, und was passiert, wenn diese Stelle die Voraussetzungen nicht erfüllt sieht?",
+  "a": "Die zuständige Stelle entscheidet. Hält sie die Voraussetzungen nicht für gegeben, entscheidet der Prüfungsausschuss.",
+  "key": [
+   "zuständige Stelle",
+   "Voraussetzungen nicht gegeben: Prüfungsausschuss"
+  ],
+  "quote": "(1) Über die Zulassung zur Abschlussprüfung entscheidet die zuständige Stelle. Hält sie die Zulassungsvoraussetzungen nicht für gegeben, so entscheidet der Prüfungsausschuss.",
+  "src": "source:gesetze/bbig_2005__par-46.txt",
+  "p": 1,
+  "covers": [
+   "4.2"
+  ]
+ },
+ {
+  "id": "aevo-zulassung-elternzeit",
+  "deck": "abschluss",
+  "q": "Ein Auszubildender war in Elternzeit. Darf sich das bei der Entscheidung über seine Prüfungszulassung negativ auswirken?",
+  "a": "Nein. Aus der Elternzeit darf ihm dabei kein Nachteil entstehen.",
+  "key": [
+   "nein",
+   "kein Nachteil durch Elternzeit"
+  ],
+  "quote": "(2) Auszubildenden, die Elternzeit in Anspruch genommen haben, darf bei der Entscheidung über die Zulassung hieraus kein Nachteil erwachsen.",
+  "src": "source:gesetze/bbig_2005__par-46.txt",
+  "p": 2,
+  "covers": [
+   "4.2"
+  ]
+ },
+ {
+  "id": "aevo-zulassung-schulische-ausbildung",
+  "deck": "abschluss",
+  "q": "Jemand wurde nicht im Betrieb, sondern in einer berufsbildenden Schule ausgebildet. Wann ist er zur Abschlussprüfung zuzulassen?",
+  "a": "Wenn der Bildungsgang der Berufsausbildung in einem anerkannten Ausbildungsberuf entspricht.",
+  "key": [
+   "Bildungsgang entspricht anerkanntem Ausbildungsberuf"
+  ],
+  "quote": "(2) Zur Abschlussprüfung ist ferner zuzulassen, wer in einer berufsbildenden Schule oder einer sonstigen Berufsbildungseinrichtung ausgebildet worden ist, wenn dieser Bildungsgang der Berufsausbildung in einem anerkannten Ausbildungsberuf entspricht.",
+  "src": "source:gesetze/bbig_2005__par-43.txt",
+  "p": 3,
+  "covers": [
+   "4.2"
+  ]
+ },
+ {
+  "id": "aevo-pruefung-zweck",
+  "deck": "abschluss",
+  "q": "Was soll die Abschlussprüfung feststellen, und welche Grundlage gilt für sie?",
+  "a": "Sie stellt fest, ob der Prüfling die berufliche Handlungsfähigkeit erworben hat. Grundlage ist die Ausbildungsordnung.",
+  "key": [
+   "berufliche Handlungsfähigkeit",
+   "Grundlage: Ausbildungsordnung"
+  ],
+  "quote": "Durch die Abschlussprüfung ist festzustellen, ob der Prüfling die berufliche Handlungsfähigkeit erworben hat. […] Die Ausbildungsordnung ist zugrunde zu legen.",
+  "src": "source:gesetze/bbig_2005__par-38.txt",
+  "p": 1,
+  "covers": [
+   "4.3"
+  ]
+ },
+ {
+  "id": "aevo-ausschuss-zusammensetzung",
+  "deck": "abschluss",
+  "q": "Welche drei Gruppen sind im Prüfungsausschuss nach der gesetzlichen Regel vertreten, und wie groß ist er mindestens?",
+  "a": "Beauftragte der Arbeitgeber und der Arbeitnehmer in gleicher Zahl sowie mindestens eine Lehrkraft einer berufsbildenden Schule. Der Ausschuss hat mindestens drei Mitglieder.",
+  "key": [
+   "Arbeitgeber und Arbeitnehmer in gleicher Zahl",
+   "mindestens eine Lehrkraft",
+   "mindestens 3 Mitglieder"
+  ],
+  "quote": "(1) Der Prüfungsausschuss besteht aus mindestens drei Mitgliedern. […] (2) Dem Prüfungsausschuss müssen als Mitglieder Beauftragte der Arbeitgeber und der Arbeitnehmer in gleicher Zahl sowie mindestens eine Lehrkraft einer berufsbildenden Schule angehören.",
+  "src": "source:gesetze/bbig_2005__par-40.txt",
+  "p": 1,
+  "covers": [
+   "4.3"
+  ]
+ },
+ {
+  "id": "aevo-ausschuss-ehrenamt",
+  "deck": "abschluss",
+  "q": "Bekommen Mitglieder des Prüfungsausschusses ein Gehalt für ihre Tätigkeit?",
+  "a": "Nein, die Tätigkeit ist ehrenamtlich. Für Auslagen und Zeitversäumnis wird aber eine angemessene Entschädigung gezahlt, soweit sie nicht von anderer Seite kommt.",
+  "key": [
+   "ehrenamtlich",
+   "Entschädigung für Auslagen und Zeit"
+  ],
+  "quote": "(6) Die Tätigkeit im Prüfungsausschuss oder in einer Prüferdelegation ist ehrenamtlich. Für bare Auslagen und für Zeitversäumnis ist, soweit eine Entschädigung nicht von anderer Seite gewährt wird, eine angemessene Entschädigung zu zahlen, deren Höhe von der zuständigen Stelle mit Genehmigung der obersten Landesbehörde festgesetzt wird.",
+  "src": "source:gesetze/bbig_2005__par-40.txt",
+  "p": 2,
+  "covers": [
+   "4.3"
+  ]
+ },
+ {
+  "id": "aevo-ausschuss-freistellung-arbeitgeber",
+  "deck": "abschluss",
+  "q": "Eine Prüferin braucht für die ordnungsgemäße Durchführung ihrer Prüfungsaufgaben frei. Wann darf der Arbeitgeber die Freistellung verweigern?",
+  "a": "Wenn wichtige betriebliche Gründe entgegenstehen. Sonst muss er sie freistellen, soweit es für ihre Aufgaben erforderlich ist.",
+  "key": [
+   "wichtige betriebliche Gründe",
+   "sonst Freistellung"
+  ],
+  "quote": "(6a) Prüfende sind von ihrem Arbeitgeber von der Erbringung der Arbeitsleistung freizustellen, wenn 1. es zur ordnungsgemäßen Durchführung der ihnen durch das Gesetz zugewiesenen Aufgaben erforderlich ist und 2. wichtige betriebliche Gründe nicht entgegenstehen.",
+  "src": "source:gesetze/bbig_2005__par-40.txt",
+  "p": 3,
+  "covers": [
+   "4.3"
+  ]
+ },
+ {
+  "id": "aevo-ausschuss-beschlussfaehig",
+  "deck": "abschluss",
+  "q": "Ein Prüfungsausschuss hat sechs Mitglieder, vier wirken mit. Ist er beschlussfähig?",
+  "a": "Ja. Es müssen zwei Drittel der Mitglieder mitwirken, mindestens aber drei. Vier von sechs genügen.",
+  "key": [
+   "ja",
+   "zwei Drittel",
+   "mindestens 3"
+  ],
+  "quote": "(2) Der Prüfungsausschuss ist beschlussfähig, wenn zwei Drittel der Mitglieder, mindestens drei, mitwirken.",
+  "src": "source:gesetze/bbig_2005__par-41.txt",
+  "p": 2,
+  "covers": [
+   "4.3"
+  ]
+ },
+ {
+  "id": "aevo-ausschuss-stimmengleichheit",
+  "deck": "abschluss",
+  "q": "Im Prüfungsausschuss steht es zwei zu zwei. Wie fällt die Entscheidung?",
+  "a": "Die Stimme des vorsitzenden Mitglieds gibt den Ausschlag.",
+  "key": [
+   "Stimme des Vorsitzes entscheidet"
+  ],
+  "quote": "(2) Der Prüfungsausschuss ist beschlussfähig, wenn zwei Drittel der Mitglieder, mindestens drei, mitwirken. Er beschließt mit der Mehrheit der abgegebenen Stimmen. Bei Stimmengleichheit gibt die Stimme des vorsitzenden Mitglieds den Ausschlag.",
+  "src": "source:gesetze/bbig_2005__par-41.txt",
+  "p": 2,
+  "covers": [
+   "4.3"
+  ]
+ },
+ {
+  "id": "aevo-ausschuss-beschluesse",
+  "deck": "abschluss",
+  "q": "Wer beschließt, ob jemand die Abschlussprüfung bestanden hat?",
+  "a": "Der Prüfungsausschuss. Er beschließt auch über die Note für die Prüfung insgesamt.",
+  "key": [
+   "Prüfungsausschuss",
+   "Bestehen oder Nichtbestehen",
+   "Gesamtnote"
+  ],
+  "quote": "(1) Der Prüfungsausschuss fasst die Beschlüsse über 1. die Noten zur Bewertung einzelner Prüfungsleistungen, die er selbst abgenommen hat, 2. die Noten zur Bewertung der Prüfung insgesamt sowie 3. das Bestehen oder Nichtbestehen der Abschlussprüfung.",
+  "src": "source:gesetze/bbig_2005__par-42.txt",
+  "p": 1,
+  "covers": [
+   "4.3"
+  ]
+ },
+ {
+  "id": "aevo-bewertung-zehn-prozent",
+  "deck": "abschluss",
+  "q": "Zwei Prüfende bewerten eine schriftliche Leistung unabhängig voneinander. Ihre Bewertungen liegen um 8 Prozent der erreichbaren Punkte auseinander. Wie entsteht das Endergebnis?",
+  "a": "Aus dem Durchschnitt beider Bewertungen. Das gilt bei einer Abweichung von nicht mehr als 10 Prozent der erreichbaren Punkte.",
+  "key": [
+   "Durchschnitt",
+   "Abweichung bis 10 Prozent"
+  ],
+  "quote": "Weichen die auf der Grundlage des in der Prüfungsordnung vorgesehenen Bewertungsschlüssels erfolgten Bewertungen der beiden Prüfenden um nicht mehr als 10 Prozent der erreichbaren Punkte voneinander ab, so errechnet sich die endgültige Bewertung aus dem Durchschnitt der beiden Bewertungen.",
+  "src": "source:gesetze/bbig_2005__par-42.txt",
+  "p": 3,
+  "covers": [
+   "4.3"
+  ]
+ },
+ {
+  "id": "aevo-pruefungsordnung-inhalt",
+  "deck": "abschluss",
+  "q": "Wer erlässt nach der Grundregel in § 47 Absatz 1 BBiG die Prüfungsordnung für die Abschlussprüfung, und wer muss sie genehmigen?",
+  "a": "Die zuständige Stelle erlässt sie. Die zuständige oberste Landesbehörde muss sie genehmigen.",
+  "key": [
+   "zuständige Stelle erlässt",
+   "oberste Landesbehörde genehmigt"
+  ],
+  "quote": "(1) Die zuständige Stelle hat eine Prüfungsordnung für die Abschlussprüfung zu erlassen. Die Prüfungsordnung bedarf der Genehmigung der zuständigen obersten Landesbehörde.",
+  "src": "source:gesetze/bbig_2005__par-47.txt",
+  "p": 2,
+  "covers": [
+   "4.3"
+  ]
+ },
+ {
+  "id": "aevo-pruefung-gebuehrenfrei",
+  "deck": "abschluss",
+  "q": "Darf von Auszubildenden eine Gebühr für die Abschlussprüfung verlangt werden?",
+  "a": "Nein. Die Abschlussprüfung ist für Auszubildende gebührenfrei.",
+  "key": [
+   "nein",
+   "gebührenfrei"
+  ],
+  "quote": "(4) Die Abschlussprüfung ist für Auszubildende gebührenfrei.",
+  "src": "source:gesetze/bbig_2005__par-37.txt",
+  "p": 1,
+  "covers": [
+   "4.3"
+  ]
+ },
+ {
+  "id": "aevo-ende-normalfall",
+  "deck": "abschluss",
+  "q": "Wann endet ein Ausbildungsverhältnis im Normalfall?",
+  "a": "Mit dem Ablauf der Ausbildungsdauer.",
+  "key": [
+   "Ablauf der Ausbildungsdauer"
+  ],
+  "quote": "(1) Das Berufsausbildungsverhältnis endet mit dem Ablauf der Ausbildungsdauer.",
+  "src": "source:gesetze/bbig_2005__par-21.txt",
+  "p": 1,
+  "covers": [
+   "4.4"
+  ]
+ },
+ {
+  "id": "aevo-ende-vorzeitig-bestanden",
+  "deck": "abschluss",
+  "q": "Der Vertrag läuft bis 31. August. Am 18. Juni legt eine Auszubildende den letzten Teil der Abschlussprüfung ab. Der Prüfungsausschuss gibt am 20. Juni bekannt, dass die Auszubildende bestanden hat. Wann endet die Ausbildung?",
+  "a": "Am 20. Juni. Wer vor Ablauf der Ausbildungsdauer besteht, dessen Ausbildungsverhältnis endet mit der Bekanntgabe des Ergebnisses.",
+  "key": [
+   "20. Juni",
+   "Bekanntgabe des Ergebnisses",
+   "nicht der Prüfungstag"
+  ],
+  "quote": "(2) Bestehen Auszubildende vor Ablauf der Ausbildungsdauer die Abschlussprüfung, so endet das Berufsausbildungsverhältnis mit Bekanntgabe des Ergebnisses durch den Prüfungsausschuss.",
+  "src": "source:gesetze/bbig_2005__par-21.txt",
+  "p": 1,
+  "covers": [
+   "4.4"
+  ]
+ },
+ {
+  "id": "aevo-nicht-bestanden-verlaengerung",
+  "deck": "abschluss",
+  "q": "Ein Auszubildender fällt durch die Abschlussprüfung. Verlängert sich die Ausbildung automatisch?",
+  "a": "Nein, sie verlängert sich auf sein Verlangen, und zwar bis zur nächstmöglichen Wiederholungsprüfung, höchstens um ein Jahr.",
+  "key": [
+   "nur auf Verlangen",
+   "bis zur nächsten Wiederholungsprüfung"
+  ],
+  "quote": "(3) Bestehen Auszubildende die Abschlussprüfung nicht, so verlängert sich das Berufsausbildungsverhältnis auf ihr Verlangen bis zur nächstmöglichen Wiederholungsprüfung, höchstens um ein Jahr.",
+  "src": "source:gesetze/bbig_2005__par-21.txt",
+  "p": 1,
+  "covers": [
+   "4.4"
+  ]
+ },
+ {
+  "id": "aevo-nicht-bestanden-hoechstdauer",
+  "deck": "abschluss",
+  "q": "Wo liegt die zeitliche Obergrenze, wenn sich die Ausbildung nach einer nicht bestandenen Abschlussprüfung verlängert?",
+  "a": "Bei einem Jahr.",
+  "key": [
+   "höchstens 1 Jahr"
+  ],
+  "quote": "(3) Bestehen Auszubildende die Abschlussprüfung nicht, so verlängert sich das Berufsausbildungsverhältnis auf ihr Verlangen bis zur nächstmöglichen Wiederholungsprüfung, höchstens um ein Jahr.",
+  "src": "source:gesetze/bbig_2005__par-21.txt",
+  "p": 2,
+  "covers": [
+   "4.4"
+  ]
+ },
+ {
+  "id": "aevo-pruefung-wiederholungen",
+  "deck": "abschluss",
+  "q": "Wie oft kann eine nicht bestandene Abschlussprüfung wiederholt werden?",
+  "a": "Zweimal.",
+  "key": [
+   "zweimal"
+  ],
+  "quote": "Die Abschlussprüfung kann im Falle des Nichtbestehens zweimal wiederholt werden.",
+  "src": "source:gesetze/bbig_2005__par-37.txt",
+  "p": 1,
+  "covers": [
+   "4.4"
+  ]
+ },
+ {
+  "id": "aevo-nicht-bestanden-zweijaehriger-abschluss",
+  "deck": "abschluss",
+  "q": "Jemand fällt in einem dreijährigen Beruf, der auf einem zweijährigen aufbaut, durch die zweiteilige Abschlussprüfung. Teil 1 war mindestens ausreichend. Kann trotzdem ein Abschluss herauskommen?",
+  "a": "Ja, der des zweijährigen Berufs, wenn die Ausbildungsordnung das vorsieht und die Auszubildenden es beantragen.",
+  "key": [
+   "Abschluss des zweijährigen Berufs",
+   "Ausbildungsordnung sieht es vor",
+   "Antrag nötig"
+  ],
+  "quote": "(2) Die Ausbildungsordnung kann vorsehen, […] 1. dass die Abschlussprüfung in zwei zeitlich auseinanderfallenden Teilen durchgeführt wird, 2. dass im Fall einer Regelung nach Nummer 1 bei nicht bestandener Abschlussprüfung in einem drei- oder dreieinhalbjährigen Ausbildungsberuf, der auf einem zweijährigen Ausbildungsberuf aufbaut, der Abschluss des zweijährigen Ausbildungsberufs erworben wird, sofern im ersten Teil der Abschlussprüfung mindestens ausreichende Prüfungsleistungen erbracht worden sind, […] Im Fall des Satzes 1 Nummer 2 bedarf es eines Antrags der Auszubildenden.",
+  "src": "source:gesetze/bbig_2005__par-5.txt",
+  "p": 3,
+  "covers": [
+   "4.4"
+  ]
+ },
+ {
+  "id": "aevo-gesellenpruefung-wiederholen",
+  "deck": "abschluss",
+  "q": "Ein Lehrling im Handwerk ist schon einmal durch die Gesellenprüfung gefallen und jetzt auch durch die erste Wiederholung. Darf er es noch einmal versuchen?",
+  "a": "Ja. Eine nicht bestandene Gesellenprüfung kann zweimal wiederholt werden.",
+  "key": [
+   "ja",
+   "zwei Wiederholungen"
+  ],
+  "quote": "(1) In den anerkannten Ausbildungsberufen (Gewerbe der Anlage A oder der Anlage B) sind Gesellenprüfungen durchzuführen. Die Prüfung kann im Falle des Nichtbestehens zweimal wiederholt werden.",
+  "src": "source:gesetze/hwo__par-31.txt",
+  "p": 3,
+  "covers": [
+   "4.4"
+  ]
+ },
+ {
+  "id": "aevo-kuendigung-betrieb-nach-probezeit",
+  "deck": "abschluss",
+  "q": "Die Probezeit ist vorbei. Der Betrieb ist mit einem Auszubildenden unzufrieden und will mit vier Wochen Frist kündigen. Geht das?",
+  "a": "Nein. Nach der Probezeit kann der Betrieb nur aus einem wichtigen Grund kündigen. Die Kündigung mit vier Wochen Frist steht nur Auszubildenden offen.",
+  "key": [
+   "nein",
+   "nur wichtiger Grund",
+   "4-Wochen-Kündigung nur für Auszubildende"
+  ],
+  "quote": "(2) Nach der Probezeit kann das Berufsausbildungsverhältnis nur gekündigt werden 1. aus einem wichtigen Grund ohne Einhalten einer Kündigungsfrist, 2. von Auszubildenden mit einer Kündigungsfrist von vier Wochen, wenn sie die Berufsausbildung aufgeben oder sich für eine andere Berufstätigkeit ausbilden lassen wollen.",
+  "src": "source:gesetze/bbig_2005__par-22.txt",
+  "p": 1,
+  "covers": [
+   "4.5"
+  ]
+ },
+ {
+  "id": "aevo-kuendigung-azubi-aufgabe",
+  "deck": "abschluss",
+  "q": "Eine Auszubildende will nach der Probezeit ihre Ausbildung ganz aufgeben. Welche Kündigungsfrist gilt für sie?",
+  "a": "Vier Wochen.",
+  "key": [
+   "4 Wochen"
+  ],
+  "quote": "(2) Nach der Probezeit kann das Berufsausbildungsverhältnis nur gekündigt werden […] 2. von Auszubildenden mit einer Kündigungsfrist von vier Wochen, wenn sie die Berufsausbildung aufgeben oder sich für eine andere Berufstätigkeit ausbilden lassen wollen.",
+  "src": "source:gesetze/bbig_2005__par-22.txt",
+  "p": 1,
+  "covers": [
+   "4.5"
+  ]
+ },
+ {
+  "id": "aevo-kuendigung-wichtiger-grund-frist",
+  "deck": "abschluss",
+  "q": "Muss bei einer Kündigung aus wichtigem Grund eine Kündigungsfrist eingehalten werden?",
+  "a": "Nein. Sie ist ohne Einhalten einer Kündigungsfrist möglich.",
+  "key": [
+   "nein",
+   "ohne Kündigungsfrist"
+  ],
+  "quote": "(2) Nach der Probezeit kann das Berufsausbildungsverhältnis nur gekündigt werden […] 1. aus einem wichtigen Grund ohne Einhalten einer Kündigungsfrist,",
+  "src": "source:gesetze/bbig_2005__par-22.txt",
+  "p": 1,
+  "covers": [
+   "4.5"
+  ]
+ },
+ {
+  "id": "aevo-kuendigung-form-gruende",
+  "deck": "abschluss",
+  "q": "Ein Betrieb kündigt nach der Probezeit schriftlich aus wichtigem Grund, nennt den Grund im Schreiben aber nicht. Was ist daran falsch?",
+  "a": "Nach der Probezeit muss die schriftliche Kündigung die Kündigungsgründe angeben.",
+  "key": [
+   "schriftlich",
+   "Kündigungsgründe angeben"
+  ],
+  "quote": "(2) Nach der Probezeit kann das Berufsausbildungsverhältnis nur gekündigt werden […] 1. aus einem wichtigen Grund ohne Einhalten einer Kündigungsfrist, […] (3) Die Kündigung muss schriftlich und in den Fällen des Absatzes 2 unter Angabe der Kündigungsgründe erfolgen; die elektronische Form ist ausgeschlossen.",
+  "src": "source:gesetze/bbig_2005__par-22.txt",
+  "p": 1,
+  "covers": [
+   "4.5"
+  ]
+ },
+ {
+  "id": "aevo-kuendigung-zwei-wochen",
+  "deck": "abschluss",
+  "q": "Der Kündigungsberechtigte im Betrieb weiß seit drei Wochen von einem Vorfall. Ein Güteverfahren läuft nicht. Kann er wegen dieses Vorfalls noch aus wichtigem Grund kündigen?",
+  "a": "Nein. Die Kündigung ist unwirksam, wenn die Tatsachen dem Kündigungsberechtigten länger als zwei Wochen bekannt sind.",
+  "key": [
+   "nein, unwirksam",
+   "höchstens 2 Wochen ab Kenntnis"
+  ],
+  "quote": "(4) Eine Kündigung aus einem wichtigen Grund ist unwirksam, wenn die ihr zugrunde liegenden Tatsachen dem zur Kündigung Berechtigten länger als zwei Wochen bekannt sind. Ist ein vorgesehenes Güteverfahren vor einer außergerichtlichen Stelle eingeleitet, so wird bis zu dessen Beendigung der Lauf dieser Frist gehemmt.",
+  "src": "source:gesetze/bbig_2005__par-22.txt",
+  "p": 1,
+  "covers": [
+   "4.5"
+  ]
+ },
+ {
+  "id": "aevo-kuendigung-gueteverfahren",
+  "deck": "abschluss",
+  "q": "Ein vorgesehenes Güteverfahren vor einer außergerichtlichen Stelle wird eingeleitet. Was passiert mit der Zwei-Wochen-Frist für die Kündigung aus wichtigem Grund?",
+  "a": "Der Lauf der Frist ist bis zum Ende des Güteverfahrens gehemmt.",
+  "key": [
+   "Frist gehemmt",
+   "bis Ende des Güteverfahrens"
+  ],
+  "quote": "(4) Eine Kündigung aus einem wichtigen Grund ist unwirksam, wenn die ihr zugrunde liegenden Tatsachen dem zur Kündigung Berechtigten länger als zwei Wochen bekannt sind. Ist ein vorgesehenes Güteverfahren vor einer außergerichtlichen Stelle eingeleitet, so wird bis zu dessen Beendigung der Lauf dieser Frist gehemmt.",
+  "src": "source:gesetze/bbig_2005__par-22.txt",
+  "p": 3,
+  "covers": [
+   "4.5"
+  ]
+ },
+ {
+  "id": "aevo-schadensersatz-vorzeitige-loesung",
+  "deck": "abschluss",
+  "q": "Die Ausbildung wird nach der Probezeit vorzeitig gelöst. Wann kann eine Seite grundsätzlich Schadensersatz verlangen?",
+  "a": "Wenn die andere Seite den Grund für die Auflösung zu vertreten hat.",
+  "key": [
+   "andere Seite hat den Grund zu vertreten"
+  ],
+  "quote": "(1) Wird das Berufsausbildungsverhältnis nach der Probezeit vorzeitig gelöst, so können Ausbildende oder Auszubildende Ersatz des Schadens verlangen, wenn die andere Person den Grund für die Auflösung zu vertreten hat.",
+  "src": "source:gesetze/bbig_2005__par-23.txt",
+  "p": 2,
+  "covers": [
+   "4.5"
+  ]
+ },
+ {
+  "id": "aevo-schadensersatz-drei-monate",
+  "deck": "abschluss",
+  "q": "Wie lange kann Schadensersatz wegen einer vorzeitig gelösten Ausbildung geltend gemacht werden?",
+  "a": "Innerhalb von drei Monaten nach dem Ende des Ausbildungsverhältnisses. Danach erlischt der Anspruch.",
+  "key": [
+   "3 Monate",
+   "nach Ende des Ausbildungsverhältnisses",
+   "sonst erloschen"
+  ],
+  "quote": "(1) Wird das Berufsausbildungsverhältnis nach der Probezeit vorzeitig gelöst, so können Ausbildende oder Auszubildende Ersatz des Schadens verlangen, wenn die andere Person den Grund für die Auflösung zu vertreten hat. […] (2) Der Anspruch erlischt, wenn er nicht innerhalb von drei Monaten nach Beendigung des Berufsausbildungsverhältnisses geltend gemacht wird.",
+  "src": "source:gesetze/bbig_2005__par-23.txt",
+  "p": 2,
+  "covers": [
+   "4.5"
+  ]
+ },
+ {
+  "id": "aevo-kuendigung-betriebsrat-hoeren",
+  "deck": "abschluss",
+  "q": "Im Betrieb gibt es einen Betriebsrat. Der Arbeitgeber kündigt, ohne ihn vorher anzuhören. Was ist die Folge?",
+  "a": "Die Kündigung ist unwirksam. Der Betriebsrat ist vor jeder Kündigung zu hören.",
+  "key": [
+   "unwirksam",
+   "Anhörung vor jeder Kündigung"
+  ],
+  "quote": "(1) Der Betriebsrat ist vor jeder Kündigung zu hören. Der Arbeitgeber hat ihm die Gründe für die Kündigung mitzuteilen. Eine ohne Anhörung des Betriebsrats ausgesprochene Kündigung ist unwirksam.",
+  "src": "source:gesetze/betrvg__par-102.txt",
+  "p": 1,
+  "covers": [
+   "4.5"
+  ]
+ },
+ {
+  "id": "aevo-kuendigung-jav-mitglied",
+  "deck": "abschluss",
+  "q": "Der Arbeitgeber will einem Mitglied der Jugend- und Auszubildendenvertretung außerordentlich kündigen. Wessen Zustimmung braucht er, und was kann er tun, wenn sie verweigert wird?",
+  "a": "Er braucht die Zustimmung des Betriebsrats. Verweigert dieser sie, kann das Arbeitsgericht sie auf Antrag ersetzen, wenn die Kündigung gerechtfertigt ist.",
+  "key": [
+   "Zustimmung des Betriebsrats",
+   "Arbeitsgericht kann sie ersetzen"
+  ],
+  "quote": "(1) Die außerordentliche Kündigung von Mitgliedern des Betriebsrats, der Jugend- und Auszubildendenvertretung, der Bordvertretung und des Seebetriebsrats, des Wahlvorstands sowie von Wahlbewerbern bedarf der Zustimmung des Betriebsrats. (2) Verweigert der Betriebsrat seine Zustimmung, so kann das Arbeitsgericht sie auf Antrag des Arbeitgebers ersetzen, wenn die außerordentliche Kündigung unter Berücksichtigung aller Umstände gerechtfertigt ist.",
+  "src": "source:gesetze/betrvg__par-103.txt",
+  "p": 3,
+  "covers": [
+   "4.5"
+  ]
+ },
+ {
+  "id": "aevo-zeugnis-pflicht",
+  "deck": "abschluss",
+  "q": "Muss der Betrieb am Ende der Ausbildung von sich aus ein Zeugnis ausstellen?",
+  "a": "Ja. Bei Beendigung des Ausbildungsverhältnisses müssen Ausbildende ein schriftliches Zeugnis ausstellen.",
+  "key": [
+   "ja",
+   "schriftliches Zeugnis",
+   "bei Beendigung"
+  ],
+  "quote": "(1) Ausbildende haben den Auszubildenden bei Beendigung des Berufsausbildungsverhältnisses ein schriftliches Zeugnis auszustellen.",
+  "src": "source:gesetze/bbig_2005__par-16.txt",
+  "p": 1,
+  "covers": [
+   "4.6"
+  ]
+ },
+ {
+  "id": "aevo-zeugnis-elektronisch",
+  "deck": "abschluss",
+  "q": "Der Betrieb will das Ausbildungszeugnis nur elektronisch erteilen. Wovon hängt das ab?",
+  "a": "Von der Einwilligung der Auszubildenden.",
+  "key": [
+   "Einwilligung der Auszubildenden"
+  ],
+  "quote": "Das Zeugnis kann mit Einwilligung der Auszubildenden in elektronischer Form erteilt werden.",
+  "src": "source:gesetze/bbig_2005__par-16.txt",
+  "p": 2,
+  "covers": [
+   "4.6"
+  ]
+ },
+ {
+  "id": "aevo-zeugnis-mindestinhalt",
+  "deck": "abschluss",
+  "q": "Was muss in jedem Ausbildungszeugnis stehen, auch ohne besonderen Wunsch?",
+  "a": "Art, Dauer und Ziel der Ausbildung sowie die erworbenen beruflichen Fertigkeiten, Kenntnisse und Fähigkeiten.",
+  "key": [
+   "Art, Dauer, Ziel",
+   "Fertigkeiten, Kenntnisse, Fähigkeiten"
+  ],
+  "quote": "(2) Das Zeugnis muss Angaben enthalten über Art, Dauer und Ziel der Berufsausbildung sowie über die erworbenen beruflichen Fertigkeiten, Kenntnisse und Fähigkeiten der Auszubildenden. Auf Verlangen Auszubildender sind auch Angaben über Verhalten und Leistung aufzunehmen.",
+  "src": "source:gesetze/bbig_2005__par-16.txt",
+  "p": 1,
+  "covers": [
+   "4.6"
+  ]
+ },
+ {
+  "id": "aevo-zeugnis-verhalten-leistung",
+  "deck": "abschluss",
+  "q": "Wann gehören Angaben über Verhalten und Leistung ins Ausbildungszeugnis?",
+  "a": "Wenn die Auszubildenden es verlangen.",
+  "key": [
+   "auf Verlangen der Auszubildenden"
+  ],
+  "quote": "(2) Das Zeugnis muss Angaben enthalten über Art, Dauer und Ziel der Berufsausbildung sowie über die erworbenen beruflichen Fertigkeiten, Kenntnisse und Fähigkeiten der Auszubildenden. Auf Verlangen Auszubildender sind auch Angaben über Verhalten und Leistung aufzunehmen.",
+  "src": "source:gesetze/bbig_2005__par-16.txt",
+  "p": 1,
+  "covers": [
+   "4.6"
+  ]
+ },
+ {
+  "id": "aevo-zeugnis-unterschrift-ausbilder",
+  "deck": "abschluss",
+  "q": "Die Chefin hat nicht selbst ausgebildet, sondern ein Ausbilder. Wer soll das Ausbildungszeugnis unterschreiben?",
+  "a": "Auch der Ausbilder soll unterschreiben.",
+  "key": [
+   "auch der Ausbilder soll unterschreiben"
+  ],
+  "quote": "Haben Ausbildende die Berufsausbildung nicht selbst durchgeführt, so soll auch der Ausbilder oder die Ausbilderin das Zeugnis unterschreiben.",
+  "src": "source:gesetze/bbig_2005__par-16.txt",
+  "p": 2,
+  "covers": [
+   "4.6"
+  ]
+ },
+ {
+  "id": "aevo-pruefungszeugnis-uebersetzung",
+  "deck": "abschluss",
+  "q": "Eine Absolventin will sich im Ausland bewerben. Welche Übersetzungen ihres Prüfungszeugnisses kann sie beantragen?",
+  "a": "Eine englischsprachige und eine französischsprachige Übersetzung.",
+  "key": [
+   "Englisch",
+   "Französisch"
+  ],
+  "quote": "(2) Dem Prüfling ist ein Zeugnis auszustellen. […] (3) Dem Zeugnis ist auf Antrag des oder der Auszubildenden eine englischsprachige und eine französischsprachige Übersetzung beizufügen.",
+  "src": "source:gesetze/bbig_2005__par-37.txt",
+  "p": 2,
+  "covers": [
+   "4.6"
+  ]
+ },
+ {
+  "id": "aevo-pruefungszeugnis-berufsschulnoten",
+  "deck": "abschluss",
+  "q": "Ein Auszubildender möchte sein Berufsschulergebnis auf dem Zeugnis der Abschlussprüfung haben. Was muss er tun, wenn die Schule es nicht selbst übermitteln muss?",
+  "a": "Er stellt einen Antrag und fügt den Nachweis der berufsschulischen Leistungsfeststellungen bei.",
+  "key": [
+   "Antrag stellen",
+   "Nachweis beifügen"
+  ],
+  "quote": "(2) Dem Prüfling ist ein Zeugnis auszustellen. […] Auf Antrag des oder der Auszubildenden ist das Ergebnis berufsschulischer Leistungsfeststellungen auf dem Zeugnis auszuweisen. Der oder die Auszubildende hat den Nachweis der berufsschulischen Leistungsfeststellungen dem Antrag beizufügen.",
+  "src": "source:gesetze/bbig_2005__par-37.txt",
+  "p": 3,
+  "covers": [
+   "4.6"
+  ]
+ },
+ {
+  "id": "aevo-pruefungsergebnis-an-betrieb",
+  "deck": "abschluss",
+  "q": "Erfährt der Betrieb das Ergebnis der Abschlussprüfung seiner Auszubildenden von der Prüfungsseite?",
+  "a": "Ja, wenn er es verlangt. Dann werden ihm die Ergebnisse übermittelt.",
+  "key": [
+   "ja, auf Verlangen"
+  ],
+  "quote": "Ausbildenden werden auf deren Verlangen die Ergebnisse der Abschlussprüfung der Auszubildenden übermittelt.",
+  "src": "source:gesetze/bbig_2005__par-37.txt",
+  "p": 3,
+  "covers": [
+   "4.6"
+  ]
+ },
+ {
+  "id": "aevo-weiterarbeit-unbefristet",
+  "deck": "abschluss",
+  "q": "Nach dem Ende der Ausbildung arbeitet eine junge Frau am nächsten Tag einfach weiter im Betrieb. Niemand hat etwas ausdrücklich vereinbart. Was gilt?",
+  "a": "Es gilt ein Arbeitsverhältnis auf unbestimmte Zeit als begründet.",
+  "key": [
+   "Arbeitsverhältnis",
+   "unbefristet"
+  ],
+  "quote": "Werden Auszubildende im Anschluss an das Berufsausbildungsverhältnis beschäftigt, ohne dass hierüber ausdrücklich etwas vereinbart worden ist, so gilt ein Arbeitsverhältnis auf unbestimmte Zeit als begründet.",
+  "src": "source:gesetze/bbig_2005__par-24.txt",
+  "p": 1,
+  "covers": [
+   "4.7"
+  ]
+ },
+ {
+  "id": "aevo-jav-mitteilung-vergessen",
+  "deck": "abschluss",
+  "q": "Der Arbeitgeber hat vergessen, einem auszubildenden Mitglied der Jugend- und Auszubildendenvertretung die geplante Nichtübernahme mitzuteilen (Pflicht nach § 78a Absatz 1 BetrVG). Kann das Mitglied trotzdem wirksam die Weiterbeschäftigung verlangen?",
+  "a": "Ja. Das Recht besteht unabhängig davon, ob der Arbeitgeber seine Mitteilungspflicht erfüllt hat. Das Mitglied muss es in den letzten drei Monaten vor Ausbildungsende schriftlich verlangen.",
+  "key": [
+   "ja",
+   "unabhängig von der Mitteilung",
+   "schriftlich in den letzten 3 Monaten"
+  ],
+  "quote": "(2) Verlangt ein in Absatz 1 genannter Auszubildender innerhalb der letzten drei Monate vor Beendigung des Berufsausbildungsverhältnisses schriftlich vom Arbeitgeber die Weiterbeschäftigung, so gilt zwischen Auszubildendem und Arbeitgeber im Anschluss an das Berufsausbildungsverhältnis ein Arbeitsverhältnis auf unbestimmte Zeit als begründet. […] (5) Die Absätze 2 bis 4 finden unabhängig davon Anwendung, ob der Arbeitgeber seiner Mitteilungspflicht nach Absatz 1 nachgekommen ist.",
+  "src": "source:gesetze/betrvg__par-78a.txt",
+  "p": 2,
+  "covers": [
+   "4.7"
+  ]
+ },
+ {
+  "id": "aevo-jav-nichtuebernahme-mitteilen",
+  "deck": "abschluss",
+  "q": "Ein Betrieb will ein auszubildendes Mitglied der Jugend- und Auszubildendenvertretung nicht unbefristet übernehmen. Was muss er wann tun?",
+  "a": "Er muss es dem Auszubildenden drei Monate vor Ende der Ausbildung schriftlich mitteilen.",
+  "key": [
+   "3 Monate vorher",
+   "schriftlich"
+  ],
+  "quote": "(1) Beabsichtigt der Arbeitgeber, einen Auszubildenden, der Mitglied der Jugend- und Auszubildendenvertretung, des Betriebsrats, der Bordvertretung oder des Seebetriebsrats ist, nach Beendigung des Berufsausbildungsverhältnisses nicht in ein Arbeitsverhältnis auf unbestimmte Zeit zu übernehmen, so hat er dies drei Monate vor Beendigung des Berufsausbildungsverhältnisses dem Auszubildenden schriftlich mitzuteilen.",
+  "src": "source:gesetze/betrvg__par-78a.txt",
+  "p": 1,
+  "covers": [
+   "4.7"
+  ]
+ },
+ {
+  "id": "aevo-jav-weiterbeschaeftigung-verlangen",
+  "deck": "abschluss",
+  "q": "Wie erreicht ein auszubildendes Mitglied der Jugend- und Auszubildendenvertretung, dass nach der Ausbildung ein unbefristetes Arbeitsverhältnis als begründet gilt?",
+  "a": "Es muss die Weiterbeschäftigung schriftlich vom Arbeitgeber verlangen, und zwar innerhalb der letzten drei Monate vor Ende der Ausbildung.",
+  "key": [
+   "schriftlich verlangen",
+   "letzte 3 Monate"
+  ],
+  "quote": "(2) Verlangt ein in Absatz 1 genannter Auszubildender innerhalb der letzten drei Monate vor Beendigung des Berufsausbildungsverhältnisses schriftlich vom Arbeitgeber die Weiterbeschäftigung, so gilt zwischen Auszubildendem und Arbeitgeber im Anschluss an das Berufsausbildungsverhältnis ein Arbeitsverhältnis auf unbestimmte Zeit als begründet. […] (3) Die Absätze 1 und 2 gelten auch, wenn das Berufsausbildungsverhältnis vor Ablauf eines Jahres nach Beendigung der Amtszeit der Jugend- und Auszubildendenvertretung, des Betriebsrats, der Bordvertretung oder des Seebetriebsrats endet.",
+  "src": "source:gesetze/betrvg__par-78a.txt",
+  "p": 1,
+  "covers": [
+   "4.7"
+  ]
+ },
+ {
+  "id": "aevo-jav-ehemalige-mitglieder",
+  "deck": "abschluss",
+  "q": "Die Amtszeit der Jugend- und Auszubildendenvertretung endete vor acht Monaten, jetzt endet die Ausbildung eines früheren Mitglieds. Gilt der besondere Schutz nach § 78a Absatz 1 und 2 BetrVG für dieses Mitglied noch?",
+  "a": "Ja. Er gilt auch, wenn die Ausbildung vor Ablauf eines Jahres nach dem Ende der Amtszeit endet.",
+  "key": [
+   "ja",
+   "bis 1 Jahr nach der Amtszeit"
+  ],
+  "quote": "(3) Die Absätze 1 und 2 gelten auch, wenn das Berufsausbildungsverhältnis vor Ablauf eines Jahres nach Beendigung der Amtszeit der Jugend- und Auszubildendenvertretung, des Betriebsrats, der Bordvertretung oder des Seebetriebsrats endet.",
+  "src": "source:gesetze/betrvg__par-78a.txt",
+  "p": 3,
+  "covers": [
+   "4.7"
+  ]
+ },
+ {
+  "id": "aevo-jav-arbeitsgericht-frist",
+  "deck": "abschluss",
+  "q": "Ein Mitglied der Jugend- und Auszubildendenvertretung hat wirksam seine Weiterbeschäftigung verlangt. Der Arbeitgeber hält sie für unzumutbar. Bis wann kann er das Arbeitsgericht anrufen?",
+  "a": "Spätestens bis zum Ablauf von zwei Wochen nach dem Ende des Ausbildungsverhältnisses.",
+  "key": [
+   "2 Wochen nach Ausbildungsende"
+  ],
+  "quote": "(4) Der Arbeitgeber kann spätestens bis zum Ablauf von zwei Wochen nach Beendigung des Berufsausbildungsverhältnisses beim Arbeitsgericht beantragen, 1. festzustellen, dass ein Arbeitsverhältnis nach Absatz 2 oder 3 nicht begründet wird, oder 2. das bereits nach Absatz 2 oder 3 begründete Arbeitsverhältnis aufzulösen, wenn Tatsachen vorliegen, aufgrund derer dem Arbeitgeber unter Berücksichtigung aller Umstände die Weiterbeschäftigung nicht zugemutet werden kann.",
+  "src": "source:gesetze/betrvg__par-78a.txt",
+  "p": 2,
+  "covers": [
+   "4.7"
+  ]
+ },
+ {
+  "id": "aevo-fortbildung-drei-stufen",
+  "deck": "abschluss",
+  "q": "Wie heißen die drei Fortbildungsstufen der höherqualifizierenden Berufsbildung, von unten nach oben?",
+  "a": "Geprüfter Berufsspezialist oder Geprüfte Berufsspezialistin, Bachelor Professional, Master Professional.",
+  "key": [
+   "Geprüfte/r Berufsspezialist/in",
+   "Bachelor Professional",
+   "Master Professional"
+  ],
+  "quote": "(1) Die Fortbildungsstufen der höherqualifizierenden Berufsbildung sind 1. als erste Fortbildungsstufe der Geprüfte Berufsspezialist und die Geprüfte Berufsspezialistin, 2. als zweite Fortbildungsstufe der Bachelor Professional und 3. als dritte Fortbildungsstufe der Master Professional.",
+  "src": "source:gesetze/bbig_2005__par-53a.txt",
+  "p": 1,
+  "covers": [
+   "4.8"
+  ]
+ },
+ {
+  "id": "aevo-fortbildung-zugang-stufe-eins",
+  "deck": "abschluss",
+  "q": "Was ist der Regelzugang zur Prüfung der ersten Fortbildungsstufe, wenn jemand eine Ausbildung gemacht hat?",
+  "a": "Der Abschluss in einem anerkannten Ausbildungsberuf.",
+  "key": [
+   "Abschluss in anerkanntem Ausbildungsberuf"
+  ],
+  "quote": "(3) Als Voraussetzung zur Zulassung für eine Prüfung der ersten beruflichen Fortbildungsstufe ist als Regelzugang vorzusehen: 1. der Abschluss in einem anerkannten Ausbildungsberuf oder",
+  "src": "source:gesetze/bbig_2005__par-53b.txt",
+  "p": 2,
+  "covers": [
+   "4.8"
+  ]
+ },
+ {
+  "id": "aevo-bachelor-professional-zugang",
+  "deck": "abschluss",
+  "q": "Muss man erst Geprüfte Berufsspezialistin sein, um zur Prüfung zum Bachelor Professional zu kommen?",
+  "a": "Nein. Als Regelzugang genügt auch der Abschluss in einem anerkannten Ausbildungsberuf.",
+  "key": [
+   "nein",
+   "anerkannter Ausbildungsabschluss genügt"
+  ],
+  "quote": "(1) Den Fortbildungsabschluss Bachelor Professional erlangt, wer eine Prüfung der zweiten beruflichen Fortbildungsstufe erfolgreich besteht. […] (3) Als Voraussetzung zur Zulassung für eine Prüfung der zweiten beruflichen Fortbildungsstufe ist als Regelzugang vorzusehen: 1. der Abschluss in einem anerkannten Ausbildungsberuf, 2. das Zeugnis der vollständigen Vergleichbarkeit der individuellen beruflichen Handlungsfähigkeit mit der für die Ausübung eines Ausbildungsberufs erforderlichen beruflichen Handlungsfähigkeit nach § 1 Absatz 6 oder 3. ein Abschluss der ersten beruflichen Fortbildungsstufe.",
+  "src": "source:gesetze/bbig_2005__par-53c.txt",
+  "p": 2,
+  "covers": [
+   "4.8"
+  ]
+ },
+ {
+  "id": "aevo-master-professional-zugang",
+  "deck": "abschluss",
+  "q": "Was ist der Regelzugang zur Prüfung für den Master Professional?",
+  "a": "Ein Abschluss auf der zweiten beruflichen Fortbildungsstufe.",
+  "key": [
+   "Abschluss der zweiten Fortbildungsstufe"
+  ],
+  "quote": "(1) Den Fortbildungsabschluss Master Professional erlangt, wer die Prüfung der dritten beruflichen Fortbildungsstufe besteht. […] (3) Als Voraussetzung zur Zulassung für eine Prüfung der dritten beruflichen Fortbildungsstufe ist als Regelzugang ein Abschluss auf der zweiten beruflichen Fortbildungsstufe vorzusehen.",
+  "src": "source:gesetze/bbig_2005__par-53d.txt",
+  "p": 2,
+  "covers": [
+   "4.8"
+  ]
+ },
+ {
+  "id": "aevo-umschulung-anzeigen",
+  "deck": "abschluss",
+  "q": "Ein Betrieb will eine berufliche Umschulung durchführen. Was muss er vor Beginn bei der zuständigen Stelle tun?",
+  "a": "Er muss die Umschulung schriftlich oder elektronisch anzeigen. Gibt es einen Umschulungsvertrag, legt er eine Kopie bei.",
+  "key": [
+   "vorher anzeigen",
+   "schriftlich oder elektronisch",
+   "Kopie des Umschulungsvertrags"
+  ],
+  "quote": "(2) Umschulende haben die Durchführung der beruflichen Umschulung vor Beginn der Maßnahme der zuständigen Stelle schriftlich oder elektronisch anzuzeigen. Die Anzeigepflicht erstreckt sich auf den wesentlichen Inhalt des Umschulungsverhältnisses. Bei Abschluss eines Umschulungsvertrages ist eine Kopie des Umschulungsvertrages beizufügen.",
+  "src": "source:gesetze/bbig_2005__par-62.txt",
+  "p": 2,
+  "covers": [
+   "4.8"
+  ]
+ },
+ {
+  "id": "aevo-umschulung-erwachsene",
+  "deck": "abschluss",
+  "q": "Woran müssen sich Inhalt, Art, Ziel und Dauer einer Umschulung ausrichten?",
+  "a": "An den besonderen Erfordernissen der beruflichen Erwachsenenbildung.",
+  "key": [
+   "Erfordernisse der Erwachsenenbildung"
+  ],
+  "quote": "(1) Maßnahmen der beruflichen Umschulung müssen nach Inhalt, Art, Ziel und Dauer den besonderen Erfordernissen der beruflichen Erwachsenenbildung entsprechen.",
+  "src": "source:gesetze/bbig_2005__par-62.txt",
+  "p": 2,
+  "covers": [
+   "4.8"
+  ]
+ },
+ {
+  "id": "aevo-umschulung-anerkannter-beruf",
+  "deck": "abschluss",
+  "q": "Eine Umschulungsordnung richtet sich auf die Umschulung für einen anerkannten Ausbildungsberuf. Welche drei Dinge sind dabei zugrunde zu legen?",
+  "a": "Das Ausbildungsberufsbild, der Ausbildungsrahmenplan und die Prüfungsanforderungen.",
+  "key": [
+   "Ausbildungsberufsbild",
+   "Ausbildungsrahmenplan",
+   "Prüfungsanforderungen"
+  ],
+  "quote": "Sofern sich die Umschulungsordnung (§ 58) oder eine Regelung der zuständigen Stelle (§ 59) auf die Umschulung für einen anerkannten Ausbildungsberuf richtet, sind das Ausbildungsberufsbild (§ 5 Absatz 1 Satz 1 Nummer 3), der Ausbildungsrahmenplan (§ 5 Absatz 1 Satz 1 Nummer 4) und die Prüfungsanforderungen (§ 5 Absatz 1 Satz 1 Nummer 5) zugrunde zu legen.",
+  "src": "source:gesetze/bbig_2005__par-60.txt",
+  "p": 3,
+  "covers": [
+   "4.8"
+  ]
+ },
+ {
+  "id": "aevo-fortbildung-ausland",
+  "deck": "abschluss",
+  "q": "Eine Fortbildungsordnung verlangt für die Prüfung bestimmte Vorkenntnisse. Zählen auch Abschlüsse und Berufsjahre aus dem Ausland?",
+  "a": "Ja. Ausländische Bildungsabschlüsse und Zeiten der Berufstätigkeit im Ausland sind zu berücksichtigen.",
+  "key": [
+   "ja",
+   "ausländische Abschlüsse",
+   "Berufstätigkeit im Ausland"
+  ],
+  "quote": "Sofern Fortbildungsordnungen, Anpassungsfortbildungsordnungen oder Fortbildungsprüfungsregelungen nach § 54 Zulassungsvoraussetzungen zu Prüfungen vorsehen, sind ausländische Bildungsabschlüsse und Zeiten der Berufstätigkeit im Ausland zu berücksichtigen.",
+  "src": "source:gesetze/bbig_2005__par-55.txt",
+  "p": 3,
+  "covers": [
+   "4.8"
+  ]
+ },
+ {
+  "id": "aevo-bussgeld-nicht-freistellen",
+  "deck": "abschluss",
+  "q": "Ein Betrieb stellt einen volljährigen Auszubildenden nicht für die Berufsschule frei, obwohl er es nach § 15 BBiG muss. Welche Geldbuße droht höchstens?",
+  "a": "Bis zu 5 000 Euro.",
+  "key": [
+   "bis 5 000 Euro"
+  ],
+  "quote": "(1) Ordnungswidrig handelt, wer […] 5. entgegen § 15 Absatz 1 Satz 1 oder 2 Auszubildende beschäftigt oder nicht freistellt, […] (2) Die Ordnungswidrigkeit kann in den Fällen des Absatzes 1 Nummer 4 bis 8 mit einer Geldbuße bis zu fünftausend Euro, in den Fällen des Absatzes 1 Nummer 1 bis 3 mit einer Geldbuße bis zu zweitausend Euro und in den übrigen Fällen mit einer Geldbuße bis zu tausend Euro geahndet werden.",
+  "src": "source:gesetze/bbig_2005__par-101.txt",
+  "p": 1,
+  "covers": [
+   "4.9"
+  ]
+ },
+ {
+  "id": "aevo-bussgeld-zweckfremde-arbeit",
+  "deck": "abschluss",
+  "q": "Ein Auszubildender muss ständig Arbeiten erledigen, die dem Ausbildungszweck nicht dienen. Welche Folge kann das für den Betrieb haben?",
+  "a": "Das ist eine Ordnungswidrigkeit. Sie kann mit einer Geldbuße bis zu 5 000 Euro geahndet werden.",
+  "key": [
+   "Ordnungswidrigkeit",
+   "bis 5 000 Euro"
+  ],
+  "quote": "(1) Ordnungswidrig handelt, wer […] 4. entgegen § 14 Absatz 3 Auszubildenden eine Verrichtung überträgt, die dem Ausbildungszweck nicht dient, […] (2) Die Ordnungswidrigkeit kann in den Fällen des Absatzes 1 Nummer 4 bis 8 mit einer Geldbuße bis zu fünftausend Euro, in den Fällen des Absatzes 1 Nummer 1 bis 3 mit einer Geldbuße bis zu zweitausend Euro und in den übrigen Fällen mit einer Geldbuße bis zu tausend Euro geahndet werden.",
+  "src": "source:gesetze/bbig_2005__par-101.txt",
+  "p": 1,
+  "covers": [
+   "4.9"
+  ]
+ },
+ {
+  "id": "aevo-bussgeld-vertragsabfassung",
+  "deck": "abschluss",
+  "q": "Ein Betrieb fasst den wesentlichen Inhalt des Ausbildungsvertrags nicht rechtzeitig ab. Wie hoch kann die Geldbuße sein?",
+  "a": "Bis zu 2 000 Euro.",
+  "key": [
+   "bis 2 000 Euro"
+  ],
+  "quote": "(1) Ordnungswidrig handelt, wer […] 1. entgegen § 11 Absatz 1 Satz 1, auch in Verbindung mit Absatz 3, den wesentlichen Inhalt des Vertrages oder eine wesentliche Änderung nicht, nicht richtig, nicht vollständig, nicht in der vorgeschriebenen Weise oder nicht rechtzeitig abfasst, […] (2) Die Ordnungswidrigkeit kann in den Fällen des Absatzes 1 Nummer 4 bis 8 mit einer Geldbuße bis zu fünftausend Euro, in den Fällen des Absatzes 1 Nummer 1 bis 3 mit einer Geldbuße bis zu zweitausend Euro und in den übrigen Fällen mit einer Geldbuße bis zu tausend Euro geahndet werden.",
+  "src": "source:gesetze/bbig_2005__par-101.txt",
+  "p": 2,
+  "covers": [
+   "4.9"
+  ]
+ },
+ {
+  "id": "aevo-bussgeld-eintragung-vergessen",
+  "deck": "abschluss",
+  "q": "Ein Betrieb beantragt die vorgeschriebene Eintragung nach § 36 BBiG nicht rechtzeitig. Ist das nur ein Formfehler ohne Folgen?",
+  "a": "Nein. Es ist eine Ordnungswidrigkeit, die mit einer Geldbuße bis zu 1 000 Euro geahndet werden kann.",
+  "key": [
+   "Ordnungswidrigkeit",
+   "bis 1 000 Euro"
+  ],
+  "quote": "(1) Ordnungswidrig handelt, wer […] 9. entgegen § 36 Absatz 1 Satz 1, auch in Verbindung mit Satz 4, eine dort genannte Eintragung nicht, nicht richtig, nicht in der vorgeschriebenen Weise oder nicht rechtzeitig beantragt, […] (2) Die Ordnungswidrigkeit kann in den Fällen des Absatzes 1 Nummer 4 bis 8 mit einer Geldbuße bis zu fünftausend Euro, in den Fällen des Absatzes 1 Nummer 1 bis 3 mit einer Geldbuße bis zu zweitausend Euro und in den übrigen Fällen mit einer Geldbuße bis zu tausend Euro geahndet werden.",
+  "src": "source:gesetze/bbig_2005__par-101.txt",
+  "p": 2,
+  "covers": [
+   "4.9"
+  ]
+ },
+ {
+  "id": "aevo-bussgeld-jugend-arbeitszeit",
+  "deck": "abschluss",
+  "q": "Ein Arbeitgeber lässt einen Jugendlichen fahrlässig länger arbeiten als erlaubt. Welche Geldbuße ist nach dem Jugendarbeitsschutzgesetz möglich?",
+  "a": "Bis zu 30 000 Euro. Fahrlässigkeit reicht für die Ordnungswidrigkeit aus.",
+  "key": [
+   "bis 30 000 Euro",
+   "Fahrlässigkeit reicht"
+  ],
+  "quote": "(1) Ordnungswidrig handelt, wer als Arbeitgeber vorsätzlich oder fahrlässig […] 5. entgegen § 8 einen Jugendlichen über die zulässige Dauer der Arbeitszeit hinaus beschäftigt, […] (4) Die Ordnungswidrigkeit kann mit einer Geldbuße bis zu dreißigtausend Euro geahndet werden.",
+  "src": "source:gesetze/jarbschg__par-58.txt",
+  "p": 1,
+  "covers": [
+   "4.9"
+  ]
+ },
+ {
+  "id": "aevo-bussgeld-jugend-unterweisung",
+  "deck": "abschluss",
+  "q": "Ein Arbeitgeber unterweist eine Jugendliche fahrlässig nicht rechtzeitig über Gefahren. Wie hoch kann die Geldbuße sein?",
+  "a": "Bis zu 5 000 Euro.",
+  "key": [
+   "bis 5 000 Euro"
+  ],
+  "quote": "(1) Ordnungswidrig handelt, wer als Arbeitgeber vorsätzlich oder fahrlässig […] 3. entgegen § 29 einen Jugendlichen über Gefahren nicht, nicht richtig oder nicht rechtzeitig unterweist, […] (3) Die Ordnungswidrigkeit kann mit einer Geldbuße bis zu fünftausend Euro geahndet werden.",
+  "src": "source:gesetze/jarbschg__par-59.txt",
+  "p": 2,
+  "covers": [
+   "4.9"
+  ]
+ },
+ {
+  "id": "aevo-straftat-jugend-gefaehrdung",
+  "deck": "abschluss",
+  "q": "Ein Arbeitgeber beschäftigt einen Jugendlichen vorsätzlich länger als erlaubt und gefährdet dadurch auch vorsätzlich dessen Gesundheit. Bleibt es bei einer Geldbuße?",
+  "a": "Nein, das ist eine Straftat. Möglich sind Freiheitsstrafe bis zu einem Jahr oder Geldstrafe.",
+  "key": [
+   "Straftat",
+   "Freiheitsstrafe bis 1 Jahr oder Geldstrafe"
+  ],
+  "quote": "(1) Ordnungswidrig handelt, wer als Arbeitgeber vorsätzlich oder fahrlässig […] 5. entgegen § 8 einen Jugendlichen über die zulässige Dauer der Arbeitszeit hinaus beschäftigt, […] (5) Wer vorsätzlich eine in Absatz 1, 2 oder 3 bezeichnete Handlung begeht und dadurch ein Kind, einen Jugendlichen oder im Fall des Absatzes 1 Nr. 6 eine Person, die noch nicht 21 Jahre alt ist, in ihrer Gesundheit oder Arbeitskraft gefährdet, wird mit Freiheitsstrafe bis zu einem Jahr oder mit Geldstrafe bestraft.",
+  "src": "source:gesetze/jarbschg__par-58.txt",
+  "p": 2,
+  "covers": [
+   "4.9"
+  ]
+ },
+ {
+  "id": "aevo-bussgeld-handwerk-untersagt",
+  "deck": "abschluss",
+  "q": "Einem Handwerksmeister wurde das Ausbilden untersagt. Er stellt trotzdem einen Lehrling ein. Welche Geldbuße ist nach der Handwerksordnung möglich?",
+  "a": "Bis zu 5 000 Euro.",
+  "key": [
+   "bis 5 000 Euro"
+  ],
+  "quote": "(1) Ordnungswidrig handelt, wer […] 5. Lehrlinge (Auszubildende) einstellt oder ausbildet, obwohl ihm das Einstellen oder Ausbilden nach § 24 untersagt worden ist, […] (2) Die Ordnungswidrigkeiten nach Absatz 1 Nr. 1, 2, 6 und 7 können mit einer Geldbuße bis zu eintausend Euro, die Ordnungswidrigkeiten nach Absatz 1 Nr. 3 bis 5 können mit einer Geldbuße bis zu fünftausend Euro geahndet werden.",
+  "src": "source:gesetze/hwo__par-118.txt",
+  "p": 3,
+  "covers": [
+   "4.9"
+  ]
+ },
+ {
+  "id": "aevo-bussgeld-aufbewahrung-vertrag",
+  "deck": "abschluss",
+  "q": "Ein Betrieb wirft die Vertragsabfassung vor Ablauf von drei Jahren weg, obwohl er sie nach § 11 BBiG noch aufbewahren muss. Was droht ihm?",
+  "a": "Eine Geldbuße bis zu 2 000 Euro. Wer die Vertragsabfassung nicht mindestens drei Jahre aufbewahrt, handelt ordnungswidrig.",
+  "key": [
+   "Ordnungswidrigkeit",
+   "mindestens 3 Jahre aufbewahren",
+   "bis 2 000 Euro"
+  ],
+  "quote": "(1) Ordnungswidrig handelt, wer […] 3. entgegen § 11 Absatz 2 Satz 4, auch in Verbindung mit Absatz 3, die Vertragsabfassung oder den Empfangsnachweis nicht oder nicht mindestens drei Jahre aufbewahrt, […] (2) Die Ordnungswidrigkeit kann in den Fällen des Absatzes 1 Nummer 4 bis 8 mit einer Geldbuße bis zu fünftausend Euro, in den Fällen des Absatzes 1 Nummer 1 bis 3 mit einer Geldbuße bis zu zweitausend Euro und in den übrigen Fällen mit einer Geldbuße bis zu tausend Euro geahndet werden.",
+  "src": "source:gesetze/bbig_2005__par-101.txt",
+  "p": 3,
+  "covers": [
+   "4.9"
+  ]
+ }
+]

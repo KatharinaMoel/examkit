@@ -1,0 +1,27 @@
+2/1/21
+AC 107-2A sm
+Statute Mile
+TAF
+Terminal Aerodrome Forecast
+TFR
+Temporary Flight Restriction
+TSA
+Transportation Security Administration
+TWIC
+Transportation Worker Identification Credential
+UAS
+Unmanned Aircraft System
+U.S.C.
+United States Code
+USCIS
+U.S. Citizenship and Immigration Services
+VLOS
+Visual Line of Sight
+VO
+Visual Observer
+W&B
+Weight and Balance
+WINGS
+Pilot Proficiency Program
+4.3 Falsification, Reproduction, or Alteration. The FAA relies on information provided by owners and remote pilots of small UAS when it authorizes operations or when it has to make a compliance determination. Accordingly, the United States government may take appropriate action against a small UAS owner, operator, remote PIC, applicant for a DOC, or anyone else who fraudulently or knowingly provides false records or reports, or otherwise reproduces or alters any records, reports, or other information for fraudulent purposes. Such action could include the FAA’s imposition of civil sanctions and the suspension or revocation of a certificate or waiver (§ 107.5). 4.4 Accident Reporting. The remote PIC of the small unmanned aircraft is required to report an accident to the FAA within 10 days if it meets any of the following thresholds: 1. At least serious injury to any person or any loss of consciousness. A serious injury is an injury that qualifies as Level 3 or higher on the Abbreviated Injury Scale (AIS) of the Association for the Advancement of Automotive Medicine (AAAM). The AIS is an anatomical scoring system that provides a means of ranking the severity of an injury and is widely used by emergency medical personnel. The FAA currently uses serious injury (AIS Level 3) as an injury threshold in other FAA regulations. AIS 3 Example: A person requires hospitalization, but the injury can fully heal (including, but not limited to, head trauma, broken bone(s), or laceration(s) to the skin that requires suturing). 2. Damage to any property, other than the small unmanned aircraft, if the cost is greater than $500 to repair or replace the property (whichever is lower). Example: A small unmanned aircraft damages a property with a fair market value of $200, and it would cost $600 to repair the damage. Because the fair
+4-5

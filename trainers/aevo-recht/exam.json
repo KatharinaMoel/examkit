@@ -1,0 +1,32 @@
+{
+  "id": "aevo-recht",
+  "title": "Ausbildereignung: der rechtliche Teil",
+  "exam_code": "AEVO",
+  "description": "The legal part of the German trainer aptitude exam.",
+  "description_de": "Rechtsfragen der Ausbildereignungsprüfung: Vertrag, Pflichten, Jugendschutz, Prüfung.",
+  "guide": {
+    "url": "https://www.gesetze-im-internet.de/ausbeignv_2009/",
+    "fetched": "2027-01-01",
+    "version": "Ausbilder-Eignungsverordnung"
+  },
+  "languages": [
+    "de"
+  ],
+  "ui_language": "de",
+  "decks": {
+    "planung": "Voraussetzungen prüfen und Ausbildung planen",
+    "einstellung": "Ausbildung vorbereiten und einstellen",
+    "durchfuehrung": "Ausbildung durchführen",
+    "abschluss": "Ausbildung abschließen"
+  },
+  "priorities": {
+    "1": "Kern",
+    "2": "Vertiefung",
+    "3": "Hintergrund"
+  },
+  "notes_dir": "notes",
+  "storage_key": "examkit-aevo-recht-v1",
+  "grading_prompt": "Du bewertest eine Antwort auf eine Lernkarte für die Prüfung {exam_code} ({title}).",
+  "quotes": "required",
+  "notice": "Inoffizielle Lernhilfe, nicht verbunden mit einer Industrie- und Handelskammer, einer Handwerkskammer oder einer Behörde. Alle Fragen sind selbst geschrieben, keine stammt aus einer Prüfung. Keine Rechtsberatung: Es gilt das Gesetz in seiner aktuellen Fassung."
+}

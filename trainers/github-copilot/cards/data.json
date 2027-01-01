@@ -1,0 +1,675 @@
+[
+ {
+  "id": "ghc-data-training-business-excluded",
+  "deck": "data",
+  "q": "Your company is on Copilot Business and worries that its source code ends up in model training. What can you tell it?",
+  "a": "GitHub does not use Copilot Business or Copilot Enterprise customer data to train AI models. The data is protected by GitHub's Data Protection Agreement, which prohibits such use without customer authorization.",
+  "key": [
+   "no training on Business/Enterprise data",
+   "Data Protection Agreement",
+   "only with customer authorization"
+  ],
+  "quote": "GitHub does not use Copilot Business or Copilot Enterprise customer data to train AI models. Copilot Business and Copilot Enterprise customers' data is protected under GitHub's Data Protection Agreement, which prohibits such use without customer authorization.",
+  "src": "source:github-docs/copilot__how-tos__manage-your-account__manage-policies.txt",
+  "p": 1,
+  "covers": [
+   "3.1"
+  ]
+ },
+ {
+  "id": "ghc-data-training-individual-default",
+  "deck": "data",
+  "q": "What may happen to the prompts and code snippets of someone on an individual Copilot plan (Free, Pro, Pro+ or Max)?",
+  "a": "Since April 24, 2026, GitHub may use these interactions, including inputs, outputs, code snippets and associated context, to train and improve AI models. Users can opt out in their personal Copilot settings. Students and teachers who get Copilot Pro for free through GitHub Education are not affected.",
+  "key": [
+   "may be used for training",
+   "inputs, outputs, snippets, context",
+   "opt-out in personal settings",
+   "GitHub Education users not affected"
+  ],
+  "quote": "Starting on April 24, 2026, if you have a Copilot Free, Copilot Pro, Copilot Pro+, or Copilot Max plan, GitHub may use your interactions with GitHub features and services—including inputs, outputs, code snippets, and associated context—to train and improve AI models. […] Students and teachers who receive Copilot Pro for free through GitHub Education aren’t affected by this change and don’t need to opt out. You can opt-out from allowing your data to be used for training in your personal settings for GitHub Copilot.",
+  "src": "source:github-docs/copilot__how-tos__manage-your-account__manage-policies.txt",
+  "p": 1,
+  "covers": [
+   "3.1"
+  ]
+ },
+ {
+  "id": "ghc-data-training-setting-missing",
+  "deck": "data",
+  "q": "A developer with a Copilot Business license cannot find the setting \"Allow GitHub to use my data for AI model training\". Is something broken?",
+  "a": "No. The setting is not displayed for Copilot Business and Copilot Enterprise, because that customer data is protected under GitHub's Data Protection Agreement.",
+  "key": [
+   "not shown on Business/Enterprise",
+   "protected by the agreement"
+  ],
+  "quote": "Copilot Business and Copilot Enterprise customers' data is protected under GitHub's Data Protection Agreement, so the setting is not displayed for these plans.",
+  "src": "source:github-docs/copilot__how-tos__manage-your-account__manage-policies.txt",
+  "p": 2,
+  "covers": [
+   "3.1"
+  ]
+ },
+ {
+  "id": "ghc-data-https-transmission",
+  "deck": "data",
+  "q": "How is a prompt protected on its way from the developer to GitHub Copilot's servers?",
+  "a": "It is transmitted over HTTPS, so that it is sent securely and confidentially.",
+  "key": [
+   "HTTPS",
+   "secure and confidential transfer"
+  ],
+  "quote": "The process begins with the secure transmission of the user prompt over HTTPS. This ensures that your natural language comment is sent to GitHub Copilot's servers securely and confidentially, protecting sensitive information.",
+  "src": "source:ms-learn/github__introduction-prompt-engineering-with-github-copilot__3-github-copilot-user-prompt-process-flow.txt",
+  "p": 1,
+  "covers": [
+   "3.1"
+  ]
+ },
+ {
+  "id": "ghc-data-retention-depends",
+  "deck": "data",
+  "q": "Is there one fixed period for which GitHub keeps what you type into Copilot Chat?",
+  "a": "No. How long inputs and outputs are kept depends on your Copilot plan, your settings and where you use Copilot, for example the code editor, Copilot CLI or GitHub.com.",
+  "key": [
+   "plan",
+   "settings",
+   "place of use"
+  ],
+  "quote": "Data retention: How long GitHub keeps chat inputs and outputs depends on your Copilot plan, your settings, and where you use Copilot, such as the code editor, Copilot CLI, or GitHub.com.",
+  "src": "source:ms-learn/github__introduction-prompt-engineering-with-github-copilot__4-github-copilot-data.txt",
+  "p": 2,
+  "covers": [
+   "3.1"
+  ]
+ },
+ {
+  "id": "ghc-data-openai-zero-retention",
+  "deck": "data",
+  "q": "What does GitHub's agreement with OpenAI say about keeping data, and does OpenAI train on customer business data?",
+  "a": "GitHub maintains a zero data retention agreement with OpenAI, and OpenAI commits not to train models on customer business data.",
+  "key": [
+   "zero data retention",
+   "no training on customer business data"
+  ],
+  "quote": "OpenAI makes the following data commitment: We [OpenAI] do not train models on customer business data. Data processing follows OpenAI's enterprise privacy comments. […] GitHub maintains a zero data retention agreement with OpenAI.",
+  "src": "source:github-docs/copilot__reference__ai-models__model-hosting.txt",
+  "p": 3,
+  "covers": [
+   "3.1"
+  ]
+ },
+ {
+  "id": "ghc-data-gemini-commitment",
+  "deck": "data",
+  "q": "You pick a Gemini model in Copilot. Where do your prompts go, and what commitment applies to them?",
+  "a": "Prompts and metadata are sent to Google Cloud Platform (GCP), where the models are hosted. GCP commits that Gemini does not use your prompts or its responses as data to train its models.",
+  "key": [
+   "sent to GCP",
+   "not used for training"
+  ],
+  "quote": "GitHub Copilot uses Gemini models hosted on Google Cloud Platform (GCP). When using Gemini models, prompts and metadata are sent to GCP, which makes the following data commitment: Gemini doesn't use your prompts, or its responses, as data to train its models.",
+  "src": "source:github-docs/copilot__reference__ai-models__model-hosting.txt",
+  "p": 3,
+  "covers": [
+   "3.1"
+  ]
+ },
+ {
+  "id": "ghc-data-byok-flow",
+  "deck": "data",
+  "q": "What changes in the data flow when you use Bring Your Own Key (BYOK) with Copilot Chat?",
+  "a": "Your prompts and responses are transmitted to the provider you selected and may be subject to that provider's data retention and privacy policies.",
+  "key": [
+   "data goes to chosen provider",
+   "provider's policies may apply"
+  ],
+  "quote": "Using Bring Your Own Key (BYOK) […] Data handling: When using BYOK, your prompts and responses are transmitted to your selected provider and may be subject to that provider's data retention and privacy policies.",
+  "src": "source:github-docs/copilot__responsible-use__chat.txt",
+  "p": 2,
+  "covers": [
+   "3.1"
+  ]
+ },
+ {
+  "id": "ghc-data-bing-query",
+  "deck": "data",
+  "q": "Web search is switched on for Copilot Chat. What leaves Copilot when a question needs a web search?",
+  "a": "The content of your prompt, along with additional context, is used to generate a Bing search query on your behalf. The query sent to Bing is governed by Microsoft's Privacy Statement.",
+  "key": [
+   "query built from prompt and context",
+   "sent to Bing",
+   "Microsoft's Privacy Statement"
+  ],
+  "quote": "When web search is used, the content of your prompt, along with additional context, is used to generate a Bing search query on your behalf. The search query sent to Bing is governed by Microsoft's Privacy Statement.",
+  "src": "source:github-docs/copilot__responsible-use__chat.txt",
+  "p": 3,
+  "covers": [
+   "3.1"
+  ]
+ },
+ {
+  "id": "ghc-data-session-what",
+  "deck": "data",
+  "q": "What can be recorded as \"session data\" when you work with Copilot?",
+  "a": "The information about a period of interaction: this can include prompts and responses, the tools used and the changes made to files.",
+  "key": [
+   "prompts and responses",
+   "tools used",
+   "file changes"
+  ],
+  "quote": "A session is a period of interaction with Copilot, such as a conversation in an IDE or work performed by an agent. Session data is the information recorded about that interaction. This can include prompts and responses, tools used, and changes made to files.",
+  "src": "source:github-docs/copilot__concepts__security-governance-and-network-settings__session-data.txt",
+  "p": 3,
+  "covers": [
+   "3.1"
+  ]
+ },
+ {
+  "id": "ghc-data-session-sync-admin",
+  "deck": "data",
+  "q": "Session data is synced to your GitHub account. Can your administrator now read it?",
+  "a": "Not by enabling syncing. Synced session data is tied to your personal account and by default accessible only to you. Administrators can control whether syncing is available, but this does not give them access to the data.",
+  "key": [
+   "accessible only to you by default",
+   "admins control availability",
+   "no access through syncing"
+  ],
+  "quote": "Synced session data is tied to your personal account and is accessible only to you by default. Administrators can control whether syncing is available, but enabling syncing does not give them access to your session data.",
+  "src": "source:github-docs/copilot__concepts__security-governance-and-network-settings__session-data.txt",
+  "p": 3,
+  "covers": [
+   "3.1"
+  ]
+ },
+ {
+  "id": "ghc-input-step-inline",
+  "deck": "data",
+  "q": "What is assembled into the prompt before an inline suggestion can be generated?",
+  "a": "The surrounding code from your cursor position is pre-processed and combined with contextual information, such as code snippets from open tabs in the editor. The result is sent to a large language model as a prompt.",
+  "key": [
+   "code around the cursor",
+   "context such as open tabs",
+   "sent to an LLM"
+  ],
+  "quote": "Input processing: The surrounding code from your cursor position is pre-processed by the inline suggestions system, combined with contextual information (such as code snippets from open tabs in the editor), and sent to a large language model in the form of a prompt.",
+  "src": "source:github-docs/copilot__responsible-use__inline-suggestions.txt",
+  "p": 1,
+  "covers": [
+   "3.2"
+  ]
+ },
+ {
+  "id": "ghc-input-step-chat",
+  "deck": "data",
+  "q": "Which extra information can Copilot Chat add to your question before the language model sees it?",
+  "a": "Contextual information, for example the current repository, open files or the chat history.",
+  "key": [
+   "current repository",
+   "open files",
+   "chat history"
+  ],
+  "quote": "Input processing: The user's prompt is pre-processed by the system, combined with contextual information (for example, the current repository, open files, or chat history), and sent to a large language model.",
+  "src": "source:github-docs/copilot__responsible-use__chat.txt",
+  "p": 1,
+  "covers": [
+   "3.2",
+   "4.6"
+  ]
+ },
+ {
+  "id": "ghc-input-context-details",
+  "deck": "data",
+  "q": "Name details that Copilot collects from the editor while it gathers context for a prompt.",
+  "a": "Among others: the code before and after the cursor, the filename and file type, information about adjacent open tabs, the project structure and file paths, and the programming languages and frameworks.",
+  "key": [
+   "code around the cursor",
+   "filename and type",
+   "open tabs",
+   "project structure, languages, frameworks"
+  ],
+  "quote": "Simultaneously, Copilot collects context details: - Code before and after the cursor position, which helps it understand the immediate context of the prompt. - Filename and type of the file being edited, allowing it to tailor code suggestions to the specific file type. - Information about adjacent open tabs, ensuring that the generated code aligns with other code segments in the same project. - Information on project structure and file paths - Information on programming languages and frameworks",
+  "src": "source:ms-learn/github__introduction-prompt-engineering-with-github-copilot__3-github-copilot-user-prompt-process-flow.txt",
+  "p": 1,
+  "covers": [
+   "3.2"
+  ]
+ },
+ {
+  "id": "ghc-input-fim",
+  "deck": "data",
+  "q": "Copilot completes a line in the middle of a function and the suggestion also fits the code below it. Which technique makes this possible?",
+  "a": "Fill-in-the-Middle (FIM). It considers both the preceding and the following code context and so gives the model a broader context for more accurate suggestions.",
+  "key": [
+   "Fill-in-the-Middle",
+   "code before and after",
+   "broader context"
+  ],
+  "quote": "Pre-processing using Fill-in-the-Middle (FIM) technique to consider both the preceding and following code context, effectively expanding the model's understanding allowing Copilot to generate more accurate and relevant code suggestions by leveraging a broader context.",
+  "src": "source:ms-learn/github__introduction-prompt-engineering-with-github-copilot__3-github-copilot-user-prompt-process-flow.txt",
+  "p": 1,
+  "covers": [
+   "3.2"
+  ]
+ },
+ {
+  "id": "ghc-input-pr-completion",
+  "deck": "data",
+  "q": "Copilot continues your sentence in a pull request description. What material does it use for that?",
+  "a": "The pull request title, the existing description text, commit titles, partial diffs, and recently viewed pull request and issue titles.",
+  "key": [
+   "PR title and description",
+   "commit titles",
+   "partial diffs",
+   "recently viewed titles"
+  ],
+  "quote": "When you pause while typing a pull request description, the system combines the pull request title, existing description text, commit titles, partial diffs, and recently viewed pull request and issue titles to suggest prose that continues your thought. The primary supported language is English.",
+  "src": "source:github-docs/copilot__responsible-use__inline-suggestions.txt",
+  "p": 3,
+  "covers": [
+   "3.2"
+  ]
+ },
+ {
+  "id": "ghc-input-scope-limited",
+  "deck": "data",
+  "q": "How is the model behind inline suggestions kept to its narrow task?",
+  "a": "The code context is structured and scoped before it reaches the model. The model has to predict the next code edit within a defined window and must follow a strict output format that produces only code edits instead of freeform responses.",
+  "key": [
+   "context structured and scoped",
+   "predict the next edit",
+   "strict output format"
+  ],
+  "quote": "Input and output processing: Code context — including edit history, surrounding code, and cursor position — is structured and scoped before reaching the language model. The model is constrained to a narrow task (predicting the next code edit within a defined window) and must follow a strict output format, producing only code edits rather than freeform responses.",
+  "src": "source:github-docs/copilot__responsible-use__inline-suggestions.txt",
+  "p": 2,
+  "covers": [
+   "3.2"
+  ]
+ },
+ {
+  "id": "ghc-filter-proxy-role",
+  "deck": "data",
+  "q": "What does the proxy server do with a prompt before it reaches the language model?",
+  "a": "It filters the traffic and blocks attempts to hack the prompt or to manipulate the system into revealing details about how the model generates code suggestions.",
+  "key": [
+   "filters traffic",
+   "blocks prompt hacking",
+   "protects details of how the model works"
+  ],
+  "quote": "Once Copilot gathers the context and builds the prompt, it passes securely to a proxy server in GitHub's Azure tenant or at another model provider. The proxy filters traffic, blocking attempts to hack the prompt or manipulate the system into revealing details about how the model generates code suggestions.",
+  "src": "source:ms-learn/github__introduction-prompt-engineering-with-github-copilot__3-github-copilot-user-prompt-process-flow.txt",
+  "p": 1,
+  "covers": [
+   "3.3"
+  ]
+ },
+ {
+  "id": "ghc-filter-toxicity",
+  "deck": "data",
+  "q": "Which two kinds of content does the toxicity filtering step try to keep out of prompts, code and responses?",
+  "a": "Hate speech and inappropriate content, and personal data such as names, addresses or identification numbers.",
+  "key": [
+   "hate speech and inappropriate content",
+   "personal data"
+  ],
+  "quote": "Copilot incorporates content filtering mechanisms before proceeding with intent extraction and code generation, to ensure that the generated code and responses don't include or promote: - Hate speech and inappropriate content: Copilot employs algorithms to detect and prevent the intake of hate speech, offensive language, or inappropriate content that could be harmful or offensive. - Personal data: Copilot actively filters out any personal data, such as names, addresses, or identification numbers, to protect user privacy and data security.",
+  "src": "source:ms-learn/github__introduction-prompt-engineering-with-github-copilot__3-github-copilot-user-prompt-process-flow.txt",
+  "p": 1,
+  "covers": [
+   "3.3"
+  ]
+ },
+ {
+  "id": "ghc-filter-output-checks",
+  "deck": "data",
+  "q": "The model has produced a response. Which checks follow before the user sees it?",
+  "a": "First the toxicity filter removes harmful or offensive generated content. Then the proxy server applies a final layer of checks for code quality, security and ethical standards.",
+  "key": [
+   "toxicity filter",
+   "proxy server",
+   "quality, security, ethics"
+  ],
+  "quote": "Once the model produces its responses, the toxicity filter removes any harmful or offensive generated content. The proxy server then applies a final layer of checks to ensure code quality, security, and ethical standards.",
+  "src": "source:ms-learn/github__introduction-prompt-engineering-with-github-copilot__3-github-copilot-user-prompt-process-flow.txt",
+  "p": 1,
+  "covers": [
+   "3.3"
+  ]
+ },
+ {
+  "id": "ghc-filter-code-quality-check",
+  "deck": "data",
+  "q": "What does the code quality check in Copilot's post-processing look for?",
+  "a": "Common bugs or vulnerabilities, such as cross-site scripting (XSS) or SQL injection.",
+  "key": [
+   "common bugs",
+   "vulnerabilities",
+   "XSS, SQL injection"
+  ],
+  "quote": "Code quality: Responses are checked for common bugs or vulnerabilities, such as cross-site scripting (XSS) or SQL injection, ensuring that the generated code is robust and secure.",
+  "src": "source:ms-learn/github__introduction-prompt-engineering-with-github-copilot__3-github-copilot-user-prompt-process-flow.txt",
+  "p": 2,
+  "covers": [
+   "3.3"
+  ]
+ },
+ {
+  "id": "ghc-filter-failed-response",
+  "deck": "data",
+  "q": "Part of a generated response fails the checks in post-processing. What happens to it?",
+  "a": "It is either truncated or discarded.",
+  "key": [
+   "truncated",
+   "or discarded"
+  ],
+  "quote": "Code quality: Responses are checked for common bugs or vulnerabilities, such as cross-site scripting (XSS) or SQL injection, ensuring that the generated code is robust and secure. […] If any part of the response fails these checks, it is either truncated or discarded.",
+  "src": "source:ms-learn/github__introduction-prompt-engineering-with-github-copilot__3-github-copilot-user-prompt-process-flow.txt",
+  "p": 2,
+  "covers": [
+   "3.3"
+  ]
+ },
+ {
+  "id": "ghc-filter-all-models",
+  "deck": "data",
+  "q": "If you switch to a Claude model in Copilot, do Copilot's own filters still apply?",
+  "a": "Yes. Input prompts and output completions continue to run through Copilot's content filters for harmful or offensive content, and through those for public code matching when applied.",
+  "key": [
+   "still filtered",
+   "harmful or offensive content",
+   "public code matching when applied"
+  ],
+  "quote": "When using Claude, input prompts and output completions continue to run through GitHub Copilot's content filters for public code matching, when applied, along with those for harmful or offensive content.",
+  "src": "source:github-docs/copilot__reference__ai-models__model-hosting.txt",
+  "p": 2,
+  "covers": [
+   "3.3"
+  ]
+ },
+ {
+  "id": "ghc-filter-content-filter-definition",
+  "deck": "data",
+  "q": "At which two points does content filtering look for harmful, offensive or insecure content?",
+  "a": "It scans both the prompts and the responses, and blocks such content before it is shown to the user.",
+  "key": [
+   "scans prompts",
+   "scans responses",
+   "blocks before display"
+  ],
+  "quote": "Content filtering: A safety system that scans prompts and responses to detect and block harmful, offensive, or insecure content before it is shown to the user.",
+  "src": "source:github-docs/copilot__responsible-use__inline-suggestions.txt",
+  "p": 3,
+  "covers": [
+   "3.3"
+  ]
+ },
+ {
+  "id": "ghc-cycle-stage-order",
+  "deck": "data",
+  "q": "Put these three steps of processing a prompt in order: the LLM generates code, toxicity filtering, proxy filter.",
+  "a": "First the proxy filter, then toxicity filtering, then code generation with the LLM.",
+  "key": [
+   "proxy filter",
+   "toxicity filter",
+   "LLM"
+  ],
+  "quote": "2. Proxy filter […] 3. Toxicity filtering […] 4. Code generation with LLM",
+  "src": "source:ms-learn/github__introduction-prompt-engineering-with-github-copilot__3-github-copilot-user-prompt-process-flow.txt",
+  "p": 1,
+  "covers": [
+   "3.4",
+   "4.6"
+  ]
+ },
+ {
+  "id": "ghc-cycle-inbound-outbound",
+  "deck": "data",
+  "q": "Copilot's data flow is split into an inbound and an outbound flow. Which events belong to which side?",
+  "a": "Copilot receives prompts (inbound) and returns code suggestions or responses (outbound).",
+  "key": [
+   "inbound: prompts",
+   "outbound: suggestions or responses"
+  ],
+  "quote": "Generally, GitHub Copilot receives prompts and returns code suggestions or responses in its data flow. This process suggests an inbound and outbound flow.",
+  "src": "source:ms-learn/github__introduction-prompt-engineering-with-github-copilot__3-github-copilot-user-prompt-process-flow.txt",
+  "p": 3,
+  "covers": [
+   "3.4"
+  ]
+ },
+ {
+  "id": "ghc-cycle-delivery-feedback",
+  "deck": "data",
+  "q": "Which responses reach the user at the end of the cycle, and what starts after that?",
+  "a": "Only responses that pass all filters are delivered. Copilot then initiates a feedback loop based on your actions, to learn from modifications and rejections of its suggestions.",
+  "key": [
+   "only filtered responses",
+   "feedback loop",
+   "modifications and rejections"
+  ],
+  "quote": "Only responses that pass all filters are delivered to the user. Copilot then initiates a feedback loop based on your actions to achieve the following: - Learn and improve through modifications and rejections of its suggestions.",
+  "src": "source:ms-learn/github__introduction-prompt-engineering-with-github-copilot__3-github-copilot-user-prompt-process-flow.txt",
+  "p": 1,
+  "covers": [
+   "3.4"
+  ]
+ },
+ {
+  "id": "ghc-cycle-llm-output-forms",
+  "deck": "data",
+  "q": "In the response step for inline suggestions, which forms can the model's answer take?",
+  "a": "It may complete code, generate new blocks, or propose changes to existing code, including deletions. It predicts both what to edit and where in the codebase.",
+  "key": [
+   "complete code",
+   "new blocks",
+   "changes and deletions",
+   "predicts what and where"
+  ],
+  "quote": "For inline suggestions, this may take the form of completing code, generating new blocks, or proposing changes to existing code (including deletions) by predicting both what edits should be made and where in the codebase they should occur.",
+  "src": "source:github-docs/copilot__responsible-use__inline-suggestions.txt",
+  "p": 2,
+  "covers": [
+   "3.4"
+  ]
+ },
+ {
+  "id": "ghc-cycle-applied-on-accept",
+  "deck": "data",
+  "q": "Copilot shows an inline suggestion in your editor. When does it actually change your file?",
+  "a": "Only if you explicitly accept it. Until then it is presented as a suggested change that is visually distinct from the surrounding content.",
+  "key": [
+   "only on explicit acceptance",
+   "visually distinct"
+  ],
+  "quote": "Output formatting: The response is presented inline in the editor as a suggested change that is visually distinct from the surrounding content. Suggestions may appear at or near the cursor, as well as highlight other relevant locations in the codebase where edits are proposed, and are only applied to the file or text field if you explicitly accept them.",
+  "src": "source:github-docs/copilot__responsible-use__inline-suggestions.txt",
+  "p": 1,
+  "covers": [
+   "3.4"
+  ]
+ },
+ {
+  "id": "ghc-cycle-chat-formatting",
+  "deck": "data",
+  "q": "What happens to a Copilot Chat answer between generation and display?",
+  "a": "It is formatted with syntax highlighting, indentation and other features to add clarity. Depending on the question, links to the context the model used may also be provided.",
+  "key": [
+   "syntax highlighting",
+   "indentation",
+   "links to context used"
+  ],
+  "quote": "Output formatting: The response is formatted with syntax highlighting, indentation, and other features to add clarity. Depending on the type of question, links to context that the model used—such as source code files, issues, or documentation—may also be provided.",
+  "src": "source:github-docs/copilot__responsible-use__chat.txt",
+  "p": 3,
+  "covers": [
+   "3.4"
+  ]
+ },
+ {
+  "id": "ghc-limits-language-coverage",
+  "deck": "data",
+  "q": "Why are Copilot's suggestions often better for JavaScript than for a rare programming language?",
+  "a": "The quality depends on the volume and diversity of training data for each language. JavaScript is well represented in public repositories; languages with less representation may be more challenging to assist with.",
+  "key": [
+   "volume and diversity of training data",
+   "representation in public repositories"
+  ],
+  "quote": "For each language, the quality of suggestions depends on the volume and diversity of training data for that language. For example, JavaScript is well-represented in public repositories and is one of the best supported languages. Languages with less representation in public repositories may be more challenging to assist with.",
+  "src": "source:github-docs/copilot__responsible-use__inline-suggestions.txt",
+  "p": 1,
+  "covers": [
+   "3.5"
+  ]
+ },
+ {
+  "id": "ghc-limits-architecture",
+  "deck": "data",
+  "q": "Why should you not expect inline suggestions to spot a flaw in the overall design of your application?",
+  "a": "They can only suggest code based on the context of the code being written, so they may not be able to identify larger design or architectural issues.",
+  "key": [
+   "only context of the code being written",
+   "may miss design or architecture issues"
+  ],
+  "quote": "Additionally, inline suggestions can only suggest code based on the context of the code being written, so they may not be able to identify larger design or architectural issues.",
+  "src": "source:github-docs/copilot__responsible-use__inline-suggestions.txt",
+  "p": 1,
+  "covers": [
+   "3.5"
+  ]
+ },
+ {
+  "id": "ghc-limits-hallucination",
+  "deck": "data",
+  "q": "A language model answers fluently, but the claim is invented. What is this called, and what does it mean for your work?",
+  "a": "A hallucination: output that sounds plausible but is factually incorrect, unsupported by the context or entirely fabricated. It is a known risk of large language models and a key reason why human review is important.",
+  "key": [
+   "hallucination",
+   "plausible but wrong",
+   "human review"
+  ],
+  "quote": "Hallucination: A phenomenon where a language model generates output that sounds plausible but is factually incorrect, unsupported by the provided context, or entirely fabricated. Hallucinations are a known risk of large language models and are a key reason that human review of AI-generated output is important.",
+  "src": "source:github-docs/copilot__responsible-use__inline-suggestions.txt",
+  "p": 1,
+  "covers": [
+   "3.5",
+   "1.1"
+  ]
+ },
+ {
+  "id": "ghc-limits-context-window",
+  "deck": "data",
+  "q": "What is meant by the limited context window of a model, and is its size the same for every model?",
+  "a": "It is the amount of surrounding code and text the model can process simultaneously to generate suggestions. Each model has its own context window, and the sizes change as models change.",
+  "key": [
+   "amount of code and text processed at once",
+   "differs by model"
+  ],
+  "quote": "While GitHub Copilot Chat excels at understanding and responding to prompts, it's essential to acknowledge the limitation of context windows. This refers to the amount of surrounding code and text the model can process simultaneously to generate suggestions. Each model has its own context window, and the sizes change as models change.",
+  "src": "source:ms-learn/github__introduction-prompt-engineering-with-github-copilot__4-github-copilot-data.txt",
+  "p": 1,
+  "covers": [
+   "3.5"
+  ]
+ },
+ {
+  "id": "ghc-limits-context-window-remedy",
+  "deck": "data",
+  "q": "Your problem is too large for the model's context window. Which two approaches help?",
+  "a": "Break the complex problem into smaller, more focused queries, or provide the relevant code snippets.",
+  "key": [
+   "smaller, focused queries",
+   "relevant snippets"
+  ],
+  "quote": "Despite these advancements, you should be mindful of context window limitations when crafting prompts. Breaking down complex problems into smaller, more focused queries or providing relevant code snippets can significantly enhance the model's ability to provide accurate and helpful responses.",
+  "src": "source:ms-learn/github__introduction-prompt-engineering-with-github-copilot__4-github-copilot-data.txt",
+  "p": 3,
+  "covers": [
+   "3.5"
+  ]
+ },
+ {
+  "id": "ghc-limits-nondeterministic",
+  "deck": "data",
+  "q": "Copilot returns a block of text that has nothing to do with the prompt. Does this mean that another user's content has leaked to you?",
+  "a": "No. Models produce responses probabilistically, so they can occasionally return off-topic output. It does not mean that data was compromised or that another user's content was exposed.",
+  "key": [
+   "probabilistic output",
+   "no compromise",
+   "no exposure of others' content"
+  ],
+  "quote": "In rare cases, a response may contain a block of text that has nothing to do with your prompt. This can include unintelligible wording or fragments in another language or writing system, and it may appear in a chat response, a suggested code edit, or a tool call made by an agent. This is generated by the underlying AI model. Models produce responses probabilistically, so they can occasionally return off-topic output. It does not mean your account, code, or data has been compromised, and it does not mean another user's content has been exposed to you.",
+  "src": "source:github-docs/copilot__how-tos__troubleshoot-copilot__troubleshoot-common-issues.txt",
+  "p": 2,
+  "covers": [
+   "3.5"
+  ]
+ },
+ {
+  "id": "ghc-limits-bias",
+  "deck": "data",
+  "q": "Where can biases and errors in Copilot's suggestions come from?",
+  "a": "The sources of Copilot's training data may contain biases and errors that the tool can perpetuate. Inline suggestions may also be biased towards certain programming languages or coding styles.",
+  "key": [
+   "training data",
+   "certain languages or styles favoured"
+  ],
+  "quote": "Potential biases: The sources of Copilot's training data may contain biases and errors that can be perpetuated by the tool. Additionally, inline suggestions may be biased towards certain programming languages or coding styles, which can lead to suboptimal or incomplete code suggestions.",
+  "src": "source:github-docs/copilot__responsible-use__inline-suggestions.txt",
+  "p": 1,
+  "covers": [
+   "3.5",
+   "1.1"
+  ]
+ },
+ {
+  "id": "ghc-limits-llm-training",
+  "deck": "data",
+  "q": "What are large language models technically, and how do they come to predict text?",
+  "a": "They are neural networks with millions or even billions of parameters that are fine-tuned during the training process to understand and predict text effectively.",
+  "key": [
+   "neural networks",
+   "millions or billions of parameters",
+   "fine-tuned in training"
+  ],
+  "quote": "LLMs are grounded in machine learning and artificial intelligence principles. They're neural networks with millions, or even billions, of parameters that are fine-tuned during the training process to understand and predict text effectively.",
+  "src": "source:ms-learn/github__introduction-prompt-engineering-with-github-copilot__5-github-copilot-large-language-models.txt",
+  "p": 3,
+  "covers": [
+   "3.5"
+  ]
+ },
+ {
+  "id": "ghc-limits-lora",
+  "deck": "data",
+  "q": "How does LoRA adapt a pretrained model without retraining all of it?",
+  "a": "It adds smaller trainable parts to each layer of the pretrained model instead of changing everything. The original model remains the same, which saves time and resources.",
+  "key": [
+   "small trainable parts per layer",
+   "original model unchanged",
+   "saves time and resources"
+  ],
+  "quote": "LoRA adds smaller trainable parts to each layer of the pretrained model, instead of changing everything. - The original model remains the same, which saves time and resources.",
+  "src": "source:ms-learn/github__introduction-prompt-engineering-with-github-copilot__5-github-copilot-large-language-models.txt",
+  "p": 3,
+  "covers": [
+   "3.5"
+  ]
+ },
+ {
+  "id": "ghc-limits-non-coding",
+  "deck": "data",
+  "q": "A colleague wants to use Copilot Chat for general questions outside of programming. What should you warn about?",
+  "a": "Copilot Chat is not designed to answer non-coding questions, and its responses in those contexts may be irrelevant or nonsensical.",
+  "key": [
+   "not designed for it",
+   "irrelevant or nonsensical answers"
+  ],
+  "quote": "Inaccurate responses to non-coding topics: GitHub Copilot Chat is not designed to answer non-coding questions, and its responses in those contexts may be irrelevant or nonsensical.",
+  "src": "source:github-docs/copilot__responsible-use__chat.txt",
+  "p": 2,
+  "covers": [
+   "3.5"
+  ]
+ }
+]

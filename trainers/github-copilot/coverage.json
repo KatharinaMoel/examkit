@@ -1,0 +1,214 @@
+{
+ "exam_code": "GH-300",
+ "source": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/gh-300",
+ "fetched": "2027-01-01",
+ "note": "Topics in our own short words after the official description.",
+ "domains": [
+  {
+   "id": "1",
+   "title": "Use Copilot responsibly",
+   "weight": "15–20",
+   "tasks": [
+    {
+     "id": "1.1",
+     "title": "Risks and limits of generative AI tools"
+    },
+    {
+     "id": "1.2",
+     "title": "Ethical and responsible use"
+    },
+    {
+     "id": "1.3",
+     "title": "Possible harms and how to reduce them"
+    },
+    {
+     "id": "1.4",
+     "title": "Why AI output must be checked"
+    },
+    {
+     "id": "1.5",
+     "title": "Working with Copilot responsibly"
+    }
+   ]
+  },
+  {
+   "id": "2",
+   "title": "Copilot features",
+   "weight": "25–30",
+   "tasks": [
+    {
+     "id": "2.1",
+     "title": "Turning on Copilot in the IDE"
+    },
+    {
+     "id": "2.2",
+     "title": "Ways to call Copilot: inline, chat, CLI, agent mode"
+    },
+    {
+     "id": "2.3",
+     "title": "Content exclusion for files and repositories"
+    },
+    {
+     "id": "2.4",
+     "title": "What Copilot CLI is and what it is good for"
+    },
+    {
+     "id": "2.5",
+     "title": "Installing Copilot CLI"
+    },
+    {
+     "id": "2.6",
+     "title": "Main features and commands of Copilot CLI"
+    },
+    {
+     "id": "2.7",
+     "title": "Interactive use and sessions in Copilot CLI"
+    },
+    {
+     "id": "2.8",
+     "title": "Scripts and files with Copilot CLI"
+    },
+    {
+     "id": "2.9",
+     "title": "Agent mode, edits, MCP, agent sessions and sub-agents"
+    },
+    {
+     "id": "2.10",
+     "title": "Code review with Copilot"
+    },
+    {
+     "id": "2.11",
+     "title": "Spaces, Spark, pull request summaries, review instructions"
+    },
+    {
+     "id": "2.12",
+     "title": "Copilot Chat: limits, options, feedback, commands, prompt files"
+    },
+    {
+     "id": "2.13",
+     "title": "Organization policies and feature availability"
+    },
+    {
+     "id": "2.14",
+     "title": "Audit log events"
+    },
+    {
+     "id": "2.15",
+     "title": "Managing subscriptions through the REST API"
+    }
+   ]
+  },
+  {
+   "id": "3",
+   "title": "Data and architecture",
+   "weight": "10–15",
+   "tasks": [
+    {
+     "id": "3.1",
+     "title": "How data is used, flows and is shared"
+    },
+    {
+     "id": "3.2",
+     "title": "Input processing and building the prompt"
+    },
+    {
+     "id": "3.3",
+     "title": "Filtering through the proxy and post-processing"
+    },
+    {
+     "id": "3.4",
+     "title": "Life cycle of a code suggestion"
+    },
+    {
+     "id": "3.5",
+     "title": "Limits of language models and of Copilot"
+    }
+   ]
+  },
+  {
+   "id": "4",
+   "title": "Prompts and context",
+   "weight": "10–15",
+   "tasks": [
+    {
+     "id": "4.1",
+     "title": "Structure and context of a prompt"
+    },
+    {
+     "id": "4.2",
+     "title": "How context is determined"
+    },
+    {
+     "id": "4.3",
+     "title": "Zero-shot and few-shot prompts"
+    },
+    {
+     "id": "4.4",
+     "title": "Good practice for prompts"
+    },
+    {
+     "id": "4.5",
+     "title": "Principles of prompt engineering"
+    },
+    {
+     "id": "4.6",
+     "title": "Prompt process and the role of chat history"
+    }
+   ]
+  },
+  {
+   "id": "5",
+   "title": "Developer productivity",
+   "weight": "10–15",
+   "tasks": [
+    {
+     "id": "5.1",
+     "title": "Generating, refactoring and documenting code"
+    },
+    {
+     "id": "5.2",
+     "title": "Learning faster and switching context less"
+    },
+    {
+     "id": "5.3",
+     "title": "Sample data and modernizing legacy code"
+    },
+    {
+     "id": "5.4",
+     "title": "Unit and integration tests"
+    },
+    {
+     "id": "5.5",
+     "title": "Edge cases and assertions"
+    },
+    {
+     "id": "5.6",
+     "title": "Security and performance improvements"
+    }
+   ]
+  },
+  {
+   "id": "6",
+   "title": "Privacy and safeguards",
+   "weight": "10–15",
+   "tasks": [
+    {
+     "id": "6.1",
+     "title": "Setting up content exclusion and editor settings"
+    },
+    {
+     "id": "6.2",
+     "title": "Ownership and limits of outputs"
+    },
+    {
+     "id": "6.3",
+     "title": "Filter for suggestions that match public code"
+    },
+    {
+     "id": "6.4",
+     "title": "Solving problems with suggestions and exclusions"
+    }
+   ]
+  }
+ ]
+}

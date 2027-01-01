@@ -1,0 +1,33 @@
+{
+  "id": "github-actions",
+  "title": "GitHub Actions",
+  "exam_code": "GH-200",
+  "description": "Workflows, actions, runners and secure automation.",
+  "description_de": "GH-200: Abläufe auf GitHub automatisieren.",
+  "guide": {
+    "url": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/gh-200",
+    "fetched": "2027-01-01",
+    "version": "Skills outline of January 2026"
+  },
+  "languages": [
+    "en"
+  ],
+  "ui_language": "en",
+  "decks": {
+    "author": "Author and manage workflows",
+    "use": "Use and troubleshoot workflows",
+    "actions": "Write and maintain actions",
+    "enterprise": "Actions in the enterprise",
+    "secure": "Secure and optimize"
+  },
+  "priorities": {
+    "1": "Core",
+    "2": "Depth",
+    "3": "Background"
+  },
+  "notes_dir": "notes",
+  "storage_key": "examkit-github-actions-v1",
+  "grading_prompt": "You grade an answer to a flashcard for the exam {exam_code} ({title}).",
+  "quotes": "required",
+  "notice": "Unofficial study aid, not affiliated with, endorsed or sponsored by GitHub, Inc. or Microsoft. All questions are our own, none comes from an exam. Product and exam names only say what the cards are about."
+}

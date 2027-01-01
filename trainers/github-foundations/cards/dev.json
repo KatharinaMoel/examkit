@@ -1,0 +1,948 @@
+[
+ {
+  "id": "ghf-actions-purpose",
+  "deck": "dev",
+  "q": "A colleague thinks GitHub Actions is just a place to store scripts. How would you describe what the platform is really for?",
+  "a": "It is a continuous integration and continuous delivery (CI/CD) platform that lets you automate your build, test and deployment pipeline.",
+  "key": [
+   "CI/CD platform",
+   "automates build, test, deployment"
+  ],
+  "quote": "GitHub Actions is a continuous integration and continuous delivery (CI/CD) platform that allows you to automate your build, test, and deployment pipeline.",
+  "src": "source:github-docs/actions__get-started__understand-github-actions.txt",
+  "p": 1,
+  "covers": [
+   "4.1"
+  ]
+ },
+ {
+  "id": "ghf-actions-beyond-devops",
+  "deck": "dev",
+  "q": "Is GitHub Actions useful for a repository that never builds or deploys anything? Give an example.",
+  "a": "Yes. It goes beyond DevOps and can run workflows when other events happen in the repository, for example adding the appropriate labels whenever someone creates a new issue.",
+  "key": [
+   "more than DevOps",
+   "reacts to repository events",
+   "example: label new issues"
+  ],
+  "quote": "GitHub Actions goes beyond just DevOps and lets you run workflows when other events happen in your repository. For example, you can run a workflow to automatically add the appropriate labels whenever someone creates a new issue in your repository.",
+  "src": "source:github-docs/actions__get-started__understand-github-actions.txt",
+  "p": 1,
+  "covers": [
+   "4.1"
+  ]
+ },
+ {
+  "id": "ghf-actions-workflow-definition",
+  "deck": "dev",
+  "q": "What is a workflow in GitHub Actions, and in what form and place does it live in a repository?",
+  "a": "It is a configurable automated process that runs one or more jobs. It is defined by a YAML file checked in to the repository, in the .github/workflows directory.",
+  "key": [
+   "automated process with one or more jobs",
+   "YAML file",
+   ".github/workflows"
+  ],
+  "quote": "A workflow is a configurable automated process that will run one or more jobs. Workflows are defined by a YAML file checked in to your repository and will run when triggered by an event in your repository, or they can be triggered manually, or at a defined schedule. Workflows are defined in the .github/workflows directory in a repository.",
+  "src": "source:github-docs/actions__concepts__workflows-and-actions__workflows.txt",
+  "p": 1,
+  "covers": [
+   "4.1"
+  ]
+ },
+ {
+  "id": "ghf-actions-trigger-kinds",
+  "deck": "dev",
+  "q": "Which kinds of triggers can start a GitHub Actions workflow?",
+  "a": "Events in the workflow's repository, events outside of GitHub that trigger a repository_dispatch event on GitHub, scheduled times, and a manual start.",
+  "key": [
+   "repository events",
+   "outside events via repository_dispatch",
+   "schedule",
+   "manual"
+  ],
+  "quote": "Workflow triggers are events that cause a workflow to run. These events can be: - Events that occur in your workflow's repository - Events that occur outside of GitHub and trigger a repository_dispatch event on GitHub - Scheduled times - Manual",
+  "src": "source:github-docs/actions__concepts__workflows-and-actions__workflows.txt",
+  "p": 1,
+  "covers": [
+   "4.1"
+  ]
+ },
+ {
+  "id": "ghf-actions-job-vs-step",
+  "deck": "dev",
+  "q": "In a workflow, how do a job and a step relate, and why can one step use what an earlier step produced?",
+  "a": "A job is a set of steps executed on the same runner. Because each step runs on the same runner, data can be shared from one step to another.",
+  "key": [
+   "job = set of steps",
+   "same runner",
+   "data can be shared"
+  ],
+  "quote": "A job is a set of steps in a workflow that is executed on the same runner. Each step is either a shell script that will be executed, or an action that will be run. Steps are executed in order and are dependent on each other. Since each step is executed on the same runner, you can share data from one step to another.",
+  "src": "source:github-docs/actions__get-started__understand-github-actions.txt",
+  "p": 1,
+  "covers": [
+   "4.1"
+  ]
+ },
+ {
+  "id": "ghf-actions-jobs-parallel-default",
+  "deck": "dev",
+  "q": "You define a build job and a packaging job without saying anything about their order. How do they run, and what changes once packaging depends on build?",
+  "a": "By default jobs have no dependencies and run in parallel. When a job depends on another job, it waits for that job to complete before running.",
+  "key": [
+   "default: parallel",
+   "dependency: waits for completion"
+  ],
+  "quote": "You can configure a job's dependencies with other jobs; by default, jobs have no dependencies and run in parallel. When a job takes a dependency on another job, it waits for the dependent job to complete before running.",
+  "src": "source:github-docs/actions__get-started__understand-github-actions.txt",
+  "p": 2,
+  "covers": [
+   "4.1"
+  ]
+ },
+ {
+  "id": "ghf-actions-action-reuse",
+  "deck": "dev",
+  "q": "What is a single \"action\" within GitHub Actions, and what problem does it solve for people who write workflow files?",
+  "a": "An action is a pre-defined, reusable set of jobs or code that performs specific tasks within a workflow. It reduces the amount of repetitive code in workflow files.",
+  "key": [
+   "pre-defined and reusable",
+   "specific tasks",
+   "less repetitive code"
+  ],
+  "quote": "An action is a pre-defined, reusable set of jobs or code that performs specific tasks within a workflow, reducing the amount of repetitive code you write in your workflow files.",
+  "src": "source:github-docs/actions__get-started__understand-github-actions.txt",
+  "p": 1,
+  "covers": [
+   "4.1"
+  ]
+ },
+ {
+  "id": "ghf-actions-runner-choice",
+  "deck": "dev",
+  "q": "Your workflow needs special hardware that GitHub's Ubuntu, Windows and macOS runners do not have. What can you do?",
+  "a": "You can host your own runners. That option is for cases where you need a different operating system or a specific hardware configuration.",
+  "key": [
+   "self-hosted runner",
+   "other OS or specific hardware"
+  ],
+  "quote": "GitHub provides Ubuntu Linux, Microsoft Windows, and macOS runners to run your workflows. […] If you need a different operating system or require a specific hardware configuration, you can host your own runners.",
+  "src": "source:github-docs/actions__get-started__understand-github-actions.txt",
+  "p": 2,
+  "covers": [
+   "4.1"
+  ]
+ },
+ {
+  "id": "ghf-actions-ci-benefit",
+  "deck": "dev",
+  "q": "Why does continuous integration ask developers to commit to the shared repository often instead of once at the end?",
+  "a": "Committing more often detects errors sooner and reduces the amount of code to debug when looking for the source of an error. Frequent updates also make it easier to merge changes from different team members.",
+  "key": [
+   "errors found sooner",
+   "less code to debug",
+   "easier merging"
+  ],
+  "quote": "Continuous integration (CI) is a software practice that requires frequently committing code to a shared repository. Committing code more often detects errors sooner and reduces the amount of code a developer needs to debug when finding the source of an error. Frequent code updates also make it easier to merge changes from different members of a software development team.",
+  "src": "source:github-docs/actions__get-started__continuous-integration.txt",
+  "p": 2,
+  "covers": [
+   "4.1"
+  ]
+ },
+ {
+  "id": "ghf-actions-ci-pull-request-results",
+  "deck": "dev",
+  "q": "Where does a reviewer see whether the CI tests run by GitHub passed for a proposed change?",
+  "a": "In the pull request: GitHub runs the CI tests and provides the results of each test there.",
+  "key": [
+   "results shown in the pull request"
+  ],
+  "quote": "GitHub runs your CI tests and provides the results of each test in the pull request, so you can see whether the change in your branch introduces an error.",
+  "src": "source:github-docs/actions__get-started__continuous-integration.txt",
+  "p": 2,
+  "covers": [
+   "4.1"
+  ]
+ },
+ {
+  "id": "ghf-actions-vs-apps-hosting",
+  "deck": "dev",
+  "q": "You want automation but do not want to operate a server. Does that speak for a GitHub App or for GitHub Actions?",
+  "a": "For GitHub Actions: they don't require you to deploy code or serve an app. GitHub Apps run on a server or compute infrastructure that you provide.",
+  "key": [
+   "Actions: no app to serve",
+   "Apps: own server or compute"
+  ],
+  "quote": "GitHub Apps: […] - Run on a server or compute infrastructure that you provide. GitHub Actions: […] - Don't require you to deploy code or serve an app.",
+  "src": "source:github-docs/actions__get-started__actions-vs-apps.txt",
+  "p": 3,
+  "covers": [
+   "4.1"
+  ]
+ },
+ {
+  "id": "ghf-copilot-what-it-does",
+  "deck": "dev",
+  "q": "What kinds of help does GitHub Copilot offer while you work on software?",
+  "a": "It suggests code as you type, answers questions about a codebase, reviews your changes, and works on tasks you assign it.",
+  "key": [
+   "code suggestions",
+   "answers about the codebase",
+   "reviews",
+   "assigned tasks"
+  ],
+  "quote": "GitHub Copilot is an AI assistant that helps you write, understand, and ship software. It suggests code as you type, answers questions about a codebase, reviews your changes, and works on tasks you assign it.",
+  "src": "source:github-docs/copilot__get-started__about-github-copilot.txt",
+  "p": 1,
+  "covers": [
+   "4.2"
+  ]
+ },
+ {
+  "id": "ghf-copilot-assistive-vs-agentic",
+  "deck": "dev",
+  "q": "What is the difference between Copilot's assistive and agentic capabilities?",
+  "a": "Assistive: Copilot responds while you work, suggesting code, answering questions or explaining code. Agentic: you describe a goal and Copilot can work through multiple steps, such as planning, editing files and running tools.",
+  "key": [
+   "assistive: responds while you work",
+   "agentic: goal, multiple steps"
+  ],
+  "quote": "Assistive. Copilot responds while you work, suggesting code, answering questions, or explaining code. You review and apply each suggestion. Agentic. You describe a goal, and Copilot can work through multiple steps. It researches a repository, proposes a plan, edits files, reviews pull requests, runs tools, and prepares tasks for your review.",
+  "src": "source:github-docs/copilot__get-started__about-github-copilot.txt",
+  "p": 1,
+  "covers": [
+   "4.2"
+  ]
+ },
+ {
+  "id": "ghf-copilot-agent-definition",
+  "deck": "dev",
+  "q": "What can an AI agent do that an assistant which only returns a response cannot?",
+  "a": "It can plan a task, use tools to take action, inspect the results and adjust its approach in order to complete a goal on your behalf.",
+  "key": [
+   "plan",
+   "use tools",
+   "inspect results",
+   "adjust"
+  ],
+  "quote": "An agent is an AI system that can complete a goal on your behalf. Unlike an assistant that only returns a response, an agent can plan a task, use tools to take action, inspect the results, and adjust its approach.",
+  "src": "source:github-docs/copilot__concepts__agent-capabilities__about-agents__about-github-copilot-agents.txt",
+  "p": 1,
+  "covers": [
+   "4.2"
+  ]
+ },
+ {
+  "id": "ghf-copilot-agent-mode-ide",
+  "deck": "dev",
+  "q": "What is Copilot's agent mode in an IDE, and what can the agent do there?",
+  "a": "It provides a collaborative experience in your local development environment. The agent can identify files to change, propose edits, run commands and respond to your feedback while you work.",
+  "key": [
+   "local development environment",
+   "finds files, edits, runs commands",
+   "responds to feedback"
+  ],
+  "quote": "Agent mode in supported IDEs provides a collaborative experience in your local development environment. The agent can identify files to change, propose edits, run commands, and respond to your feedback while you work.",
+  "src": "source:github-docs/copilot__concepts__agent-capabilities__about-agents__about-github-copilot-agents.txt",
+  "p": 1,
+  "covers": [
+   "4.2"
+  ]
+ },
+ {
+  "id": "ghf-copilot-cloud-agent-github",
+  "deck": "dev",
+  "q": "You delegate a task to Copilot on GitHub itself, for example from an issue. Where does the agent work, and how can it hand its result back?",
+  "a": "It works in a cloud environment. It can make changes on a branch and open a pull request for review.",
+  "key": [
+   "cloud environment",
+   "branch",
+   "pull request for review"
+  ],
+  "quote": "On GitHub, you can delegate asynchronous work to Copilot from entry points such as github.com/copilot, issues, and pull requests. The agent works in a cloud environment and can research a repository, create a plan, make changes on a branch, and open a pull request for review.",
+  "src": "source:github-docs/copilot__concepts__agent-capabilities__about-agents__about-github-copilot-agents.txt",
+  "p": 1,
+  "covers": [
+   "4.2"
+  ]
+ },
+ {
+  "id": "ghf-copilot-choose-agent-experience",
+  "deck": "dev",
+  "q": "When does a cloud agent fit better than a collaborative IDE session?",
+  "a": "Use a cloud agent when you want to delegate a well-scoped task and review the result later. A collaborative IDE session fits when you want to guide the work closely.",
+  "key": [
+   "cloud agent: delegate, review later",
+   "IDE: guide closely"
+  ],
+  "quote": "Use the GitHub Copilot app, Copilot CLI or a collaborative IDE session when you want to guide work closely. Use a cloud agent when you want to delegate a well-scoped task and review the result later.",
+  "src": "source:github-docs/copilot__concepts__agent-capabilities__about-agents__about-github-copilot-agents.txt",
+  "p": 2,
+  "covers": [
+   "4.2"
+  ]
+ },
+ {
+  "id": "ghf-copilot-edit-mode-control",
+  "deck": "dev",
+  "q": "You want tight control over which files Copilot Chat may touch. Which mode fits, and what do you decide in it?",
+  "a": "Edit mode. You choose which files Copilot can change, provide context with each iteration, and decide whether or not to accept the suggested edits.",
+  "key": [
+   "edit mode",
+   "choose files",
+   "accept or reject edits"
+  ],
+  "quote": "Use Copilot Chat in edit mode when you want more granular control over the edits that Copilot proposes. In edit mode, you choose which files Copilot can make changes to, provide context to Copilot with each iteration, and decide whether or not to accept the suggested edits.",
+  "src": "source:github-docs/copilot__concepts__agent-capabilities__choosing-and-delegating-agent-work__ai-tools.txt",
+  "p": 2,
+  "covers": [
+   "4.2"
+  ]
+ },
+ {
+  "id": "ghf-copilot-inline-vs-chat",
+  "deck": "dev",
+  "q": "For which work are Copilot inline suggestions a better fit, and when is Copilot Chat better?",
+  "a": "Inline suggestions work best for completing code snippets, variable names and functions as you write them. Chat is best suited for answering questions about code in natural language, and for generating large sections of code and then iterating on them.",
+  "key": [
+   "inline: completing while writing",
+   "chat: questions, large sections, iteration"
+  ],
+  "quote": "Inline suggestions work best for: - Completing code snippets, variable names, and functions as you write them […] Alternatively, Copilot Chat is best suited for: - Answering questions about code in natural language - Generating large sections of code, then iterating on that code to meet your needs",
+  "src": "source:github-docs/copilot__get-started__best-practices.txt",
+  "p": 2,
+  "covers": [
+   "4.2"
+  ]
+ },
+ {
+  "id": "ghf-copilot-next-edit-suggestions",
+  "deck": "dev",
+  "q": "You rename a variable in one place. How can next edit suggestions help with the rest of the code?",
+  "a": "Copilot predicts related edits based on the changes you are actively making, so after a rename it suggests corresponding updates throughout your code. The feature is in public preview.",
+  "key": [
+   "predicts related edits",
+   "updates throughout the code",
+   "public preview"
+  ],
+  "quote": "With next edit suggestions (public preview), Copilot predicts related edits based on the changes you’re actively making. For example, if you rename a variable or update a function’s parameters, it suggests corresponding updates throughout your code.",
+  "src": "source:github-docs/copilot__concepts__agent-capabilities__choosing-and-delegating-agent-work__ai-tools.txt",
+  "p": 2,
+  "covers": [
+   "4.2"
+  ]
+ },
+ {
+  "id": "ghf-copilot-model-strengths",
+  "deck": "dev",
+  "q": "Why does Copilot support several AI models rather than just one?",
+  "a": "Different models have different strengths. Some prioritize low latency, while others are optimized for complex reasoning or large context windows.",
+  "key": [
+   "different strengths",
+   "low latency",
+   "complex reasoning",
+   "large context"
+  ],
+  "quote": "GitHub Copilot supports a range of AI models. Different models have different strengths. For example, some prioritize low latency, while others are optimized for complex reasoning or large context windows.",
+  "src": "source:github-docs/copilot__concepts__models__overview.txt",
+  "p": 1,
+  "covers": [
+   "4.2"
+  ]
+ },
+ {
+  "id": "ghf-copilot-model-availability",
+  "deck": "dev",
+  "q": "Two developers see different model lists in Copilot. Name three things that decide which models are available to someone.",
+  "a": "The plan, the Copilot surface or client being used, and administrator policies, which can enable or disable specific models.",
+  "key": [
+   "plan",
+   "surface or client",
+   "administrator policies"
+  ],
+  "quote": "- Your plan. Some models are available on all plans, while others, such as premium models, require a paid plan. See Plans for GitHub Copilot. - The Copilot surface or client you're using. Not every model is available in every IDE, on GitHub, in Copilot CLI, or in the GitHub Copilot app. See Supported AI models in GitHub Copilot. - Administrator policies. If you're part of an organization or enterprise, administrators can enable or disable specific models, which affects what you and auto model selection can use.",
+  "src": "source:github-docs/copilot__concepts__models__overview.txt",
+  "p": 1,
+  "covers": [
+   "4.2"
+  ]
+ },
+ {
+  "id": "ghf-copilot-auto-model",
+  "deck": "dev",
+  "q": "What happens if you pick \"Auto\" in Copilot's model picker?",
+  "a": "Auto model selection routes your request to an appropriate supported model, based on the complexity of your task and real-time model availability.",
+  "key": [
+   "routes to a suitable model",
+   "task complexity",
+   "real-time availability"
+  ],
+  "quote": "Rather than requiring you to track every model's strengths yourself, you can select Auto in the model picker. Auto model selection then routes your request to an appropriate supported model based on the complexity of your task and real-time model availability.",
+  "src": "source:github-docs/copilot__concepts__models__overview.txt",
+  "p": 2,
+  "covers": [
+   "4.2"
+  ]
+ },
+ {
+  "id": "ghf-copilot-validate-output",
+  "deck": "dev",
+  "q": "Copilot's suggestion compiles and looks fine. Why should you still check it before using it?",
+  "a": "Copilot is a tool capable of making mistakes, so you should always validate the code it suggests.",
+  "key": [
+   "can make mistakes",
+   "always validate"
+  ],
+  "quote": "While Copilot is very powerful, it is still a tool capable of making mistakes, and you should always validate the code it suggests.",
+  "src": "source:github-docs/copilot__get-started__best-practices.txt",
+  "p": 1,
+  "covers": [
+   "4.2"
+  ]
+ },
+ {
+  "id": "ghf-copilot-repo-instructions",
+  "deck": "dev",
+  "q": "Where do you put instructions that Copilot should follow for all requests made in the context of one repository?",
+  "a": "In a copilot-instructions.md file in the .github directory of the repository. These are the repository-wide custom instructions.",
+  "key": [
+   "copilot-instructions.md",
+   ".github directory",
+   "repository-wide"
+  ],
+  "quote": "- Repository-wide custom instructions, which apply to all requests made in the context of a repository. These are specified in a copilot-instructions.md file in the .github directory of the repository.",
+  "src": "source:github-docs/copilot__concepts__prompting-and-context__custom-instructions.txt",
+  "p": 2,
+  "covers": [
+   "4.2"
+  ]
+ },
+ {
+  "id": "ghf-copilot-mcp-purpose",
+  "deck": "dev",
+  "q": "What is the Model Context Protocol (MCP), and why is it useful for Copilot?",
+  "a": "MCP is an open standard that defines how applications share context with large language models. You can use it to extend Copilot by integrating it with existing tools and services.",
+  "key": [
+   "open standard",
+   "context for LLMs",
+   "connects tools and services"
+  ],
+  "quote": "The Model Context Protocol (MCP) is an open standard that defines how applications share context with large language models (LLMs). […] You can use MCP to extend the capabilities of GitHub Copilot by integrating it with a wide range of existing tools and services.",
+  "src": "source:github-docs/copilot__concepts__customizations__mcp.txt",
+  "p": 3,
+  "covers": [
+   "4.2"
+  ]
+ },
+ {
+  "id": "ghf-copilot-free-plan",
+  "deck": "dev",
+  "q": "What does the Copilot Free plan offer, and what does it cost?",
+  "a": "It includes limited access to a selection of Copilot features, so that you can try AI-powered coding assistance at no cost.",
+  "key": [
+   "limited access",
+   "selection of features",
+   "no cost"
+  ],
+  "quote": "Copilot Free: Start using Copilot Free. - This plan includes limited access to a selection of Copilot features allowing you to try AI-powered coding assistance at no cost.",
+  "src": "source:github-docs/copilot__get-started__plans.txt",
+  "p": 1,
+  "covers": [
+   "4.3"
+  ]
+ },
+ {
+  "id": "ghf-copilot-free-not-for-org-users",
+  "deck": "dev",
+  "q": "A developer already has Copilot access through the employer's organization. Can this person also be on Copilot Free?",
+  "a": "No. Copilot Free plans are only available to individual developers who don't have access to Copilot through an organization or enterprise.",
+  "key": [
+   "individuals only",
+   "no Copilot through organization or enterprise"
+  ],
+  "quote": "- Copilot Free plans are only available to individual developers who don't have access to Copilot through an organization or enterprise.",
+  "src": "source:github-docs/copilot__get-started__plans.txt",
+  "p": 2,
+  "covers": [
+   "4.3"
+  ]
+ },
+ {
+  "id": "ghf-copilot-pro-vs-pro-plus",
+  "deck": "dev",
+  "q": "How does Copilot Pro+ differ from Copilot Pro?",
+  "a": "Pro+ includes everything in Copilot Pro and a higher monthly allowance of AI credits. It is aimed at AI power users who want access to the most advanced capabilities.",
+  "key": [
+   "everything in Pro",
+   "more AI credits",
+   "power users"
+  ],
+  "quote": "GitHub Copilot Pro+: Subscribe to Copilot Pro+. - Ideal for AI power users who want access to the most advanced capabilities. This paid plan includes everything in GitHub Copilot Pro and a higher monthly allowance of AI credits.",
+  "src": "source:github-docs/copilot__get-started__plans.txt",
+  "p": 1,
+  "covers": [
+   "4.3"
+  ]
+ },
+ {
+  "id": "ghf-copilot-max-plan",
+  "deck": "dev",
+  "q": "Which individual Copilot plan is meant for sustained, high-volume use, and what does it add to Copilot Pro+?",
+  "a": "Copilot Max. It includes everything in Copilot Pro+ plus the highest individual monthly allowance of AI credits.",
+  "key": [
+   "Copilot Max",
+   "everything in Pro+",
+   "highest individual allowance"
+  ],
+  "quote": "GitHub Copilot Max: Upgrade to Copilot Max. - Ideal for sustained, high-volume AI power users who want access to the most AI credits available to them. This paid plan includes everything in Copilot Pro+, plus our highest individual monthly allowance of AI credits.",
+  "src": "source:github-docs/copilot__get-started__plans.txt",
+  "p": 3,
+  "covers": [
+   "4.3"
+  ]
+ },
+ {
+  "id": "ghf-copilot-business-plan",
+  "deck": "dev",
+  "q": "A company wants to manage Copilot for its members from one place. What does Copilot Business offer for that?",
+  "a": "It is made for organizations and enterprises and offers centralized management and Copilot policy control for organization members.",
+  "key": [
+   "organizations and enterprises",
+   "centralized management",
+   "policy control"
+  ],
+  "quote": "GitHub Copilot Business: Subscribe to Copilot Business. - Made for organizations and enterprises, this plan offers centralized management and Copilot policy control for organization members.",
+  "src": "source:github-docs/copilot__get-started__plans.txt",
+  "p": 1,
+  "covers": [
+   "4.3"
+  ]
+ },
+ {
+  "id": "ghf-copilot-enterprise-plan",
+  "deck": "dev",
+  "q": "For whom is Copilot Enterprise designed, and what does it offer beyond Copilot Business?",
+  "a": "It is designed for enterprises using GitHub Enterprise Cloud. It includes all features of Copilot Business, a larger monthly pool of AI credits and additional enterprise-grade capabilities.",
+  "key": [
+   "GitHub Enterprise Cloud",
+   "all of Business",
+   "larger credit pool",
+   "enterprise-grade extras"
+  ],
+  "quote": "GitHub Copilot Enterprise: Subscribe to Copilot Enterprise. - Designed for enterprises using GitHub Enterprise Cloud. This plan includes all the features of Copilot Business, offers a larger monthly pool of AI credits, plus additional enterprise-grade capabilities.",
+  "src": "source:github-docs/copilot__get-started__plans.txt",
+  "p": 1,
+  "covers": [
+   "4.3"
+  ]
+ },
+ {
+  "id": "ghf-copilot-pro-free-eligibility",
+  "deck": "dev",
+  "q": "Who may be eligible to use Copilot Pro without paying?",
+  "a": "Verified teachers and maintainers of popular open source projects may be eligible for free access to Copilot Pro.",
+  "key": [
+   "verified teachers",
+   "maintainers of popular open source projects"
+  ],
+  "quote": "- Verified teachers and maintainers of popular open source projects may be eligible for free access to Copilot Pro.",
+  "src": "source:github-docs/copilot__get-started__plans.txt",
+  "p": 2,
+  "covers": [
+   "4.3"
+  ]
+ },
+ {
+  "id": "ghf-copilot-seat-assignment",
+  "deck": "dev",
+  "q": "Your enterprise license includes the right to use Copilot. Why might you still be unable to use it at the company's expense?",
+  "a": "An administrator must first assign you a seat, even if the right to use Copilot is included with the enterprise license.",
+  "key": [
+   "administrator assigns a seat",
+   "also with included right"
+  ],
+  "quote": "To use Copilot at the expense of your organization or enterprise, an administrator must assign you a seat, even if the right to use Copilot is included with your enterprise license.",
+  "src": "source:github-docs/copilot__get-started__about-github-copilot.txt",
+  "p": 2,
+  "covers": [
+   "4.3"
+  ]
+ },
+ {
+  "id": "ghf-copilot-personal-plan-cancelled",
+  "deck": "dev",
+  "q": "You pay for a personal Copilot plan and your company now assigns you a Copilot license on the same account. What happens to your own plan?",
+  "a": "It is automatically canceled, because a user can't have a personal Copilot plan and an organization- or enterprise-granted license on the same account.",
+  "key": [
+   "personal plan canceled automatically",
+   "not both on one account"
+  ],
+  "quote": "A user can't have a personal Copilot plan and an organization- or enterprise-granted license on the same account. If you assign a license to a user with a paid personal plan, their personal plan is automatically canceled.",
+  "src": "source:github-docs/copilot__concepts__billing-and-usage__organizations-and-enterprises__seats-and-billing-cycles.txt",
+  "p": 2,
+  "covers": [
+   "4.3"
+  ]
+ },
+ {
+  "id": "ghf-copilot-exclude-files-plans",
+  "deck": "dev",
+  "q": "What changes for Copilot once files are covered by content exclusion, and which plans provide support for it?",
+  "a": "Inline suggestions are not available in the excluded files, and their content does not inform Copilot's responses. Copilot Business and Copilot Enterprise provide support for content exclusion.",
+  "key": [
+   "no inline suggestions in those files",
+   "content not used in responses",
+   "Business and Enterprise"
+  ],
+  "quote": "You can configure content exclusion to make Copilot ignore certain files. When you exclude content from Copilot: - Inline suggestions will not be available in the affected files. […] - The content in affected files will not inform Copilot's responses. […] The Copilot Business and Copilot Enterprise plans provide the following level of support for content exclusion.",
+  "src": "source:github-docs/copilot__concepts__security-governance-and-network-settings__content-exclusion.txt",
+  "p": 2,
+  "covers": [
+   "4.3"
+  ]
+ },
+ {
+  "id": "ghf-copilot-ai-credits",
+  "deck": "dev",
+  "q": "Under usage-based billing, which two things decide what a single Copilot interaction costs?",
+  "a": "The model used and the number of tokens consumed.",
+  "key": [
+   "model",
+   "number of tokens"
+  ],
+  "quote": "The cost of an interaction therefore depends on two things: - The model used - The number of tokens consumed",
+  "src": "source:github-docs/copilot__concepts__billing-and-usage__individuals__billing.txt",
+  "p": 3,
+  "covers": [
+   "4.3"
+  ]
+ },
+ {
+  "id": "ghf-codespace-what",
+  "deck": "dev",
+  "q": "What is a codespace, and where does it actually run?",
+  "a": "It is a development environment hosted in the cloud. GitHub hosts each codespace in a Docker container that runs on a virtual machine.",
+  "key": [
+   "cloud development environment",
+   "Docker container",
+   "virtual machine"
+  ],
+  "quote": "A codespace is a development environment that's hosted in the cloud. […] Each codespace you create is hosted by GitHub in a Docker container, running on a virtual machine.",
+  "src": "source:github-docs/codespaces__about-codespaces__what-are-codespaces.txt",
+  "p": 1,
+  "covers": [
+   "4.4"
+  ]
+ },
+ {
+  "id": "ghf-codespace-linux-only",
+  "deck": "dev",
+  "q": "A developer on a Windows laptop opens a codespace. Which operating system does the codespace use?",
+  "a": "Linux. Regardless of your local operating system, a codespace runs in a Linux environment; Windows and macOS are not supported for the remote development container.",
+  "key": [
+   "always Linux",
+   "local system does not matter"
+  ],
+  "quote": "Regardless of your local operating system, your codespace will run in a Linux environment. Windows and macOS are not supported operating systems for the remote development container.",
+  "src": "source:github-docs/codespaces__about-codespaces__what-are-codespaces.txt",
+  "p": 2,
+  "covers": [
+   "4.4"
+  ]
+ },
+ {
+  "id": "ghf-codespace-connect-options",
+  "deck": "dev",
+  "q": "Which ways do you have to connect to a codespace?",
+  "a": "From your browser, from Visual Studio Code, or by using GitHub CLI.",
+  "key": [
+   "browser",
+   "VS Code",
+   "GitHub CLI"
+  ],
+  "quote": "You can connect to your codespaces from your browser, from Visual Studio Code, or by using GitHub CLI.",
+  "src": "source:github-docs/codespaces__about-codespaces__what-are-codespaces.txt",
+  "p": 2,
+  "covers": [
+   "4.4"
+  ]
+ },
+ {
+  "id": "ghf-codespace-same-environment",
+  "deck": "dev",
+  "q": "\"It works on my machine\" keeps slowing your team down. How can codespaces reduce this kind of problem?",
+  "a": "Everyone who works on the repository in a codespace has the same environment. This reduces the likelihood of environment-related problems occurring and being difficult to debug.",
+  "key": [
+   "same environment for everyone",
+   "fewer environment problems"
+  ],
+  "quote": "Everyone who works on that repository in a codespace will have the same environment. This reduces the likelihood of environment-related problems occurring and being difficult to debug.",
+  "src": "source:github-docs/codespaces__about-codespaces__codespaces-features.txt",
+  "p": 1,
+  "covers": [
+   "4.4"
+  ]
+ },
+ {
+  "id": "ghf-devcontainer-what",
+  "deck": "dev",
+  "q": "What is a dev container, and how is it connected to codespaces?",
+  "a": "Dev containers are Docker containers specifically configured to provide a fully featured development environment. Whenever you work in a codespace, you are using a dev container on a virtual machine.",
+  "key": [
+   "Docker container",
+   "full development environment",
+   "used by every codespace"
+  ],
+  "quote": "Development containers, or dev containers, are Docker containers that are specifically configured to provide a fully featured development environment. Whenever you work in a codespace, you are using a dev container on a virtual machine.",
+  "src": "source:github-docs/codespaces__setting-up-your-project-for-codespaces__adding-a-dev-container-configuration__introduction-to-dev-containers.txt",
+  "p": 1,
+  "covers": [
+   "4.4"
+  ]
+ },
+ {
+  "id": "ghf-devcontainer-json-role",
+  "deck": "dev",
+  "q": "Which file mainly determines the environment of codespaces created for a repository, and what can it include?",
+  "a": "The devcontainer.json file. It defines a dev container that can include frameworks, tools, extensions and port forwarding.",
+  "key": [
+   "devcontainer.json",
+   "frameworks, tools, extensions",
+   "port forwarding"
+  ],
+  "quote": "The primary file in a dev container configuration is the devcontainer.json file. You can use this file to determine the environment of codespaces created for your repository. The contents of this file define a dev container that can include frameworks, tools, extensions, and port forwarding.",
+  "src": "source:github-docs/codespaces__setting-up-your-project-for-codespaces__adding-a-dev-container-configuration__introduction-to-dev-containers.txt",
+  "p": 1,
+  "covers": [
+   "4.4"
+  ]
+ },
+ {
+  "id": "ghf-devcontainer-default-config",
+  "deck": "dev",
+  "q": "A repository has no dev container configuration at all. Can you still get a usable codespace for it?",
+  "a": "Yes. GitHub Codespaces then uses a default configuration, which contains many of the common tools a team might need for development.",
+  "key": [
+   "yes",
+   "default configuration",
+   "common tools included"
+  ],
+  "quote": "If you don't define a configuration in the repository then GitHub Codespaces uses a default configuration, which contains many of the common tools that your team might need for development with your project.",
+  "src": "source:github-docs/codespaces__setting-up-your-project-for-codespaces__adding-a-dev-container-configuration__introduction-to-dev-containers.txt",
+  "p": 1,
+  "covers": [
+   "4.4"
+  ]
+ },
+ {
+  "id": "ghf-devcontainer-not-personal",
+  "deck": "dev",
+  "q": "Should your favorite editor theme go into the repository's devcontainer.json? What about the linter the whole team relies on?",
+  "a": "The theme should not: it is a personal choice. The linter is good to include, because the file should only contain things that everyone working on the codebase needs as standard.",
+  "key": [
+   "theme: personal, leave out",
+   "linter: standard for all, include"
+  ],
+  "quote": "You should only include things that everyone working on your codebase needs as standard elements of the development environment, not things that are personal preferences. Things like linters are good to standardize on, and to require everyone to have installed, so they're good to include in your devcontainer.json file. Things like user interface decorators or themes are personal choices that should not be put in the devcontainer.json file.",
+  "src": "source:github-docs/codespaces__setting-up-your-project-for-codespaces__adding-a-dev-container-configuration__introduction-to-dev-containers.txt",
+  "p": 2,
+  "covers": [
+   "4.4"
+  ]
+ },
+ {
+  "id": "ghf-codespace-dotfiles",
+  "deck": "dev",
+  "q": "How can you bring your personal shell aliases and preferred tools into your codespaces?",
+  "a": "By using a public dotfiles repository. With dotfiles you can set shell aliases and preferences, or install the tools you personally like to use.",
+  "key": [
+   "dotfiles repository",
+   "aliases and preferences",
+   "personal tools"
+  ],
+  "quote": "You can personalize aspects of your codespace environment by using a public dotfiles repository. You can use dotfiles to set shell aliases and preferences, or to install your personal preference of the tools you like to use.",
+  "src": "source:github-docs/codespaces__about-codespaces__what-are-codespaces.txt",
+  "p": 3,
+  "covers": [
+   "4.4"
+  ]
+ },
+ {
+  "id": "ghf-codespace-idle-timeout",
+  "deck": "dev",
+  "q": "You close the browser tab and forget about your running codespace. What happens to it?",
+  "a": "It keeps running until it times out from inactivity; closing does not stop it. By default, a codespace times out after 30 minutes of inactivity.",
+  "key": [
+   "closing is not stopping",
+   "default timeout 30 minutes of inactivity"
+  ],
+  "quote": "By default, a codespace will time out after 30 minutes of inactivity, but you can customize the duration of the timeout period for new codespaces that you create. […] If you do not explicitly stop a codespace, it will continue to run until it times out from inactivity. Closing a codespace does not stop the codespace.",
+  "src": "source:github-docs/codespaces__about-codespaces__understanding-the-codespace-lifecycle.txt",
+  "p": 1,
+  "covers": [
+   "4.4"
+  ]
+ },
+ {
+  "id": "ghf-codespace-stopped-cost",
+  "deck": "dev",
+  "q": "Does a stopped codespace still cost anything?",
+  "a": "Yes, but only storage. CPU charges are incurred only by running codespaces.",
+  "key": [
+   "stopped: storage only",
+   "running: CPU charges"
+  ],
+  "quote": "Only running codespaces incur CPU charges. A stopped codespace incurs only storage costs.",
+  "src": "source:github-docs/codespaces__about-codespaces__understanding-the-codespace-lifecycle.txt",
+  "p": 1,
+  "covers": [
+   "4.4"
+  ]
+ },
+ {
+  "id": "ghf-codespace-delete-unpushed",
+  "deck": "dev",
+  "q": "Before you delete a codespace, what must you do to keep the work you did in it, and why?",
+  "a": "Commit your changes and push them to your remote repository. If the codespace is deleted, your work in it is deleted too.",
+  "key": [
+   "commit and push",
+   "deletion removes the work"
+  ],
+  "quote": "However, if your codespace is deleted, then your work will be deleted too. To persist your work, you will need to commit your changes and push them to your remote repository, or publish your work to a new remote repository if you created your codespace from a template.",
+  "src": "source:github-docs/codespaces__about-codespaces__understanding-the-codespace-lifecycle.txt",
+  "p": 2,
+  "covers": [
+   "4.4"
+  ]
+ },
+ {
+  "id": "ghf-codespace-prebuilds",
+  "deck": "dev",
+  "q": "Creating a codespace for a very large repository takes several minutes. What do prebuilds change about that, and why?",
+  "a": "They let you create a new codespace more quickly, because source code, editor extensions, project dependencies, commands and configurations have already been downloaded, installed and applied beforehand.",
+  "key": [
+   "faster creation",
+   "dependencies and configuration already in place"
+  ],
+  "quote": "For complex and/or large repositories in particular, you can create a new codespace more quickly by using a prebuild. If it currently takes more than 2 minutes to create a codespace for a repository, you are likely to benefit from using prebuilds. This is because, with a prebuild, any source code, editor extensions, project dependencies, commands, and configurations have already been downloaded, installed, and applied before you create a codespace.",
+  "src": "source:github-docs/codespaces__prebuilding-your-codespaces__about-github-codespaces-prebuilds.txt",
+  "p": 3,
+  "covers": [
+   "4.4"
+  ]
+ },
+ {
+  "id": "ghf-githubdev-what",
+  "deck": "dev",
+  "q": "What do you get when you open a repository at github.dev?",
+  "a": "The repository opens in VS Code for the Web, the browser-based version of VS Code. There you can navigate files and make and commit code changes.",
+  "key": [
+   "VS Code for the Web",
+   "runs in the browser",
+   "edit and commit"
+  ],
+  "quote": "Opening a repository at github.dev opens it in VS Code for the Web, the browser-based version of VS Code. […] VS Code for the Web is a lightweight editing experience that runs entirely in your browser. With VS Code for the Web, you can navigate files and source code repositories from GitHub, and make and commit code changes.",
+  "src": "source:github-docs/codespaces__the-githubdev-web-based-editor.txt",
+  "p": 1,
+  "covers": [
+   "4.5"
+  ]
+ },
+ {
+  "id": "ghf-githubdev-open",
+  "deck": "dev",
+  "q": "You are browsing a repository on GitHub and want to edit it in github.dev. Name two quick ways to get there.",
+  "a": "Press the . key to open it in the same browser tab, or change the URL from \"github.com\" to \"github.dev\".",
+  "key": [
+   "press .",
+   "github.com to github.dev"
+  ],
+  "quote": "You can open any GitHub repository in VS Code for the Web in any of the following ways: - To open the repository in the same browser tab, press . while browsing any repository or pull request on GitHub. […] - Change the URL from \"github.com\" to \"github.dev\".",
+  "src": "source:github-docs/codespaces__the-githubdev-web-based-editor.txt",
+  "p": 1,
+  "covers": [
+   "4.5"
+  ]
+ },
+ {
+  "id": "ghf-githubdev-no-compute",
+  "deck": "dev",
+  "q": "You want to run the test suite of a project. Why is VS Code for the Web the wrong place, and what does GitHub Codespaces offer instead?",
+  "a": "VS Code for the Web has no associated compute, so you can't build and run code or use an integrated terminal. Codespaces gives you a dedicated VM on which you can run and debug your application.",
+  "key": [
+   "web editor: no compute, no terminal",
+   "Codespaces: dedicated VM"
+  ],
+  "quote": "| VS Code for the Web | GitHub Codespaces | […] | Compute | There is no associated compute, so you won’t be able to build and run your code or use an integrated terminal. | With GitHub Codespaces, you get the power of a dedicated VM on which you can run and debug your application, and you can use the terminal exactly as you would in your local environment. |",
+  "src": "source:github-docs/codespaces__the-githubdev-web-based-editor.txt",
+  "p": 1,
+  "covers": [
+   "4.5"
+  ]
+ },
+ {
+  "id": "ghf-githubdev-startup",
+  "deck": "dev",
+  "q": "You only need to fix a typo. Compare how quickly VS Code for the Web and a codespace are ready.",
+  "a": "VS Code for the Web opens instantly with a key press, without extra configuration or installation. A codespace is assigned a VM and its container is configured, which may take a few minutes.",
+  "key": [
+   "web editor: instant",
+   "codespace: may take a few minutes"
+  ],
+  "quote": "| Start up | VS Code for the Web opens instantly with a key press and you can start using it right away, without having to wait for additional configuration or installation. | When you create or resume a codespace, the codespace is assigned a VM and the container is configured based on the contents of a devcontainer.json file. This set up may take a few minutes to create the environment.",
+  "src": "source:github-docs/codespaces__the-githubdev-web-based-editor.txt",
+  "p": 2,
+  "covers": [
+   "4.5"
+  ]
+ },
+ {
+  "id": "ghf-githubdev-cost",
+  "deck": "dev",
+  "q": "How do VS Code for the Web and GitHub Codespaces differ in cost?",
+  "a": "VS Code for the Web is free. GitHub Codespaces has a free monthly quota of usage for personal accounts.",
+  "key": [
+   "web editor: free",
+   "Codespaces: free monthly quota"
+  ],
+  "quote": "| VS Code for the Web | GitHub Codespaces | […] | Cost | Free. | Free monthly quota of usage for personal accounts, see GitHub Codespaces billing. |",
+  "src": "source:github-docs/codespaces__the-githubdev-web-based-editor.txt",
+  "p": 1,
+  "covers": [
+   "4.5"
+  ]
+ },
+ {
+  "id": "ghf-githubdev-local-storage",
+  "deck": "dev",
+  "q": "Why should you commit regularly when you work in VS Code for the Web?",
+  "a": "Your work is saved in the browser's local storage until you commit it. Regular commits ensure that your changes are always accessible.",
+  "key": [
+   "saved in browser storage until commit",
+   "commit keeps changes accessible"
+  ],
+  "quote": "VS Code for the Web runs entirely in your browser’s sandbox. […] Your work is saved in the browser’s local storage until you commit it. You should commit your changes regularly to ensure that they're always accessible.",
+  "src": "source:github-docs/codespaces__the-githubdev-web-based-editor.txt",
+  "p": 2,
+  "covers": [
+   "4.5"
+  ]
+ },
+ {
+  "id": "ghf-githubdev-extensions",
+  "deck": "dev",
+  "q": "An extension you rely on does not show up in VS Code for the Web. What is the likely reason, and how do codespaces compare?",
+  "a": "Only a subset of extensions, those that can run in the web, can be installed in VS Code for the Web. With GitHub Codespaces you can use most extensions from the Visual Studio Code Marketplace.",
+  "key": [
+   "web editor: only web-capable subset",
+   "Codespaces: most Marketplace extensions"
+  ],
+  "quote": "| VS Code for the Web | GitHub Codespaces | […] | Extensions | Only a subset of extensions that can run in the web will appear in the Extensions View and can be installed. See Using extensions. | With GitHub Codespaces, you can use most extensions from the Visual Studio Code Marketplace. |",
+  "src": "source:github-docs/codespaces__the-githubdev-web-based-editor.txt",
+  "p": 3,
+  "covers": [
+   "4.5"
+  ]
+ }
+]

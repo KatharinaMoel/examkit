@@ -1,0 +1,633 @@
+[
+ {
+  "id": "ghc-match-training-code",
+  "deck": "responsible",
+  "q": "Inline suggestions create new code. Can the result still be identical to existing code?",
+  "a": "Yes. Code is generated in a probabilistic way, and while the probability is low, Copilot may generate suggestions that match code in the training set.",
+  "key": [
+   "probabilistic generation",
+   "low probability, but possible"
+  ],
+  "quote": "Inline suggestions are capable of generating new code, which they do in a probabilistic way. While the probability is low, Copilot may generate code suggestions that match code in the training set.",
+  "src": "source:github-docs/copilot__responsible-use__inline-suggestions.txt",
+  "p": 2,
+  "covers": [
+   "1.1"
+  ]
+ },
+ {
+  "id": "ghc-opaque-decisions",
+  "deck": "responsible",
+  "q": "What follows when an AI system makes decisions that are difficult to interpret?",
+  "a": "A lack of transparency and accountability.",
+  "key": [
+   "lack of transparency",
+   "lack of accountability"
+  ],
+  "quote": "One of the primary concerns is that AI systems can sometimes make decisions that are difficult to interpret, leading to a lack of transparency and accountability.",
+  "src": "source:ms-learn/github__responsible-ai-with-github-copilot__2-manage-ai-risks.txt",
+  "p": 2,
+  "covers": [
+   "1.1"
+  ]
+ },
+ {
+  "id": "ghc-chat-prompt-language",
+  "deck": "responsible",
+  "q": "Does it matter to Copilot Chat in which natural language you write your prompt?",
+  "a": "Yes, it can. Chat has been optimized primarily for English, and performance may differ with prompts in other languages.",
+  "key": [
+   "optimized primarily for English",
+   "others may perform differently"
+  ],
+  "quote": "GitHub Copilot Chat has been optimized primarily for English. You may notice differing performance with prompts in other languages.",
+  "src": "source:github-docs/copilot__responsible-use__chat.txt",
+  "p": 3,
+  "covers": [
+   "1.1"
+  ]
+ },
+ {
+  "id": "ghc-responsible-ai-meaning",
+  "deck": "responsible",
+  "q": "What does the term Responsible AI stand for?",
+  "a": "An approach to developing, assessing and deploying AI systems in a safe, trustworthy and ethical way.",
+  "key": [
+   "develop, assess, deploy",
+   "safe, trustworthy, ethical"
+  ],
+  "quote": "Responsible AI is an approach to developing, assessing, and deploying artificial intelligent systems in a safe, trustworthy, and ethical way.",
+  "src": "source:ms-learn/github__responsible-ai-with-github-copilot__2-manage-ai-risks.txt",
+  "p": 1,
+  "covers": [
+   "1.2"
+  ]
+ },
+ {
+  "id": "ghc-other-four-principles",
+  "deck": "responsible",
+  "q": "GitHub adheres to six core principles from Microsoft for responsible AI. Two are fairness and transparency. Which are the other four?",
+  "a": "Reliability and safety, privacy and security, inclusiveness, and accountability.",
+  "key": [
+   "reliability and safety",
+   "privacy and security",
+   "inclusiveness",
+   "accountability"
+  ],
+  "quote": "As part of its commitment to responsible AI, GitHub adheres to Microsoft's six core principles: fairness, reliability and safety, privacy and security, inclusiveness, transparency, and accountability.",
+  "src": "source:github-docs/copilot__responsible-use__inline-suggestions.txt",
+  "p": 1,
+  "covers": [
+   "1.2"
+  ]
+ },
+ {
+  "id": "ghc-principle-fairness",
+  "deck": "responsible",
+  "q": "Two loan applicants are in similar financial situations. What does the fairness principle expect from an AI system?",
+  "a": "Consistent recommendations for both. AI systems should avoid differential impacts on similarly situated groups.",
+  "key": [
+   "consistent recommendations",
+   "no differential impact on similar groups"
+  ],
+  "quote": "AI systems should treat everyone fairly, avoiding differential impacts on similarly situated groups. In contexts like medical treatment, loan applications, or employment, AI should provide consistent recommendations to individuals with similar symptoms, financial situations, or qualifications.",
+  "src": "source:ms-learn/github__responsible-ai-with-github-copilot__3-six-principles-of-responsible-ai.txt",
+  "p": 1,
+  "covers": [
+   "1.2"
+  ]
+ },
+ {
+  "id": "ghc-reliability-versus-safety",
+  "deck": "responsible",
+  "q": "How do safety and reliability differ when people talk about responsible AI?",
+  "a": "Safety means minimizing unintended harm, including physical, emotional and financial harm. Reliability means the system performs consistently as intended, without unwanted variability or errors.",
+  "key": [
+   "safety: minimize unintended harm",
+   "reliability: consistent, as intended"
+  ],
+  "quote": "Safety in AI refers to minimizing unintended harm, including physical, emotional, and financial harm to individuals and societies. Reliability means that AI systems perform consistently as intended without unwanted variability or errors.",
+  "src": "source:ms-learn/github__responsible-ai-with-github-copilot__3-six-principles-of-responsible-ai.txt",
+  "p": 2,
+  "covers": [
+   "1.2"
+  ]
+ },
+ {
+  "id": "ghc-principle-transparency",
+  "deck": "responsible",
+  "q": "An AI creator hides the known weaknesses of a product. Which responsible AI principle is violated, and what does it ask for?",
+  "a": "Transparency: AI creators should be honest about the capabilities and limitations of AI systems.",
+  "key": [
+   "transparency",
+   "honest about capabilities and limitations"
+  ],
+  "quote": "Microsoft's Responsible AI principle of Transparency emphasizes that AI systems must be understandable and interpretable. AI creators should: […] Be honest about the capabilities and limitations of AI systems.",
+  "src": "source:ms-learn/github__responsible-ai-with-github-copilot__3-six-principles-of-responsible-ai.txt",
+  "p": 1,
+  "covers": [
+   "1.2"
+  ]
+ },
+ {
+  "id": "ghc-principle-accountability",
+  "deck": "responsible",
+  "q": "What does the accountability principle demand from AI creators once a system is running?",
+  "a": "They should be responsible for how their systems operate, and need to continuously monitor system performance and mitigate risks.",
+  "key": [
+   "responsible for how systems operate",
+   "monitor performance",
+   "mitigate risks"
+  ],
+  "quote": "The Accountability principle states that AI creators should be responsible for how their systems operate. They need to continuously monitor system performance and mitigate risks.",
+  "src": "source:ms-learn/github__responsible-ai-with-github-copilot__3-six-principles-of-responsible-ai.txt",
+  "p": 1,
+  "covers": [
+   "1.2"
+  ]
+ },
+ {
+  "id": "ghc-principle-inclusiveness",
+  "deck": "responsible",
+  "q": "Whom must AI creators proactively design for under Microsoft's inclusiveness standard?",
+  "a": "All people, communities and geographies, especially areas of society that were historically underrepresented.",
+  "key": [
+   "all people, communities, geographies",
+   "especially historically underrepresented"
+  ],
+  "quote": "Microsoft's Responsible AI standard recognizes that AI creators (including GitHub) must proactively design AI to include all people, communities, and geographies - especially those areas of society historically underrepresented.",
+  "src": "source:ms-learn/github__responsible-ai-with-github-copilot__3-six-principles-of-responsible-ai.txt",
+  "p": 2,
+  "covers": [
+   "1.2"
+  ]
+ },
+ {
+  "id": "ghc-privacy-data-minimum",
+  "deck": "responsible",
+  "q": "How much user data should an AI system collect under the privacy and security principle, and what happens to sensitive data?",
+  "a": "Only the data the AI needs to work. Extra information should be avoided, and sensitive data removed once the AI is in use.",
+  "key": [
+   "only what is needed",
+   "remove sensitive data once in use"
+  ],
+  "quote": "Collecting only the data needed for the AI to work. Avoid gathering extra information and remove sensitive data once the AI is in use.",
+  "src": "source:ms-learn/github__responsible-ai-with-github-copilot__3-six-principles-of-responsible-ai.txt",
+  "p": 2,
+  "covers": [
+   "1.2"
+  ]
+ },
+ {
+  "id": "ghc-pseudonymization-aggregation",
+  "deck": "responsible",
+  "q": "Both pseudonymization and aggregation protect identities. How does each one do it?",
+  "a": "Pseudonymization replaces personal details with random identifiers. Aggregation groups data into summaries, removing specific individual details.",
+  "key": [
+   "pseudonymization: random identifiers",
+   "aggregation: summaries"
+  ],
+  "quote": "Pseudonymization replaces personal details with random identifiers, while aggregation groups data into summaries, removing specific individual details.",
+  "src": "source:ms-learn/github__responsible-ai-with-github-copilot__3-six-principles-of-responsible-ai.txt",
+  "p": 3,
+  "covers": [
+   "1.2"
+  ]
+ },
+ {
+  "id": "ghc-ai-harm-examples",
+  "deck": "responsible",
+  "q": "Name two examples of unintended, harmful outcomes that AI can produce.",
+  "a": "Biased decision-making and privacy violations.",
+  "key": [
+   "biased decisions",
+   "privacy violations"
+  ],
+  "quote": "Additionally, AI can result in unintended and harmful outcomes, such as biased decision-making or privacy violations.",
+  "src": "source:ms-learn/github__responsible-ai-with-github-copilot__2-manage-ai-risks.txt",
+  "p": 1,
+  "covers": [
+   "1.3"
+  ]
+ },
+ {
+  "id": "ghc-three-risk-measures",
+  "deck": "responsible",
+  "q": "An organization wants the benefits of AI with fewer negative impacts. Which three measures are essential?",
+  "a": "Robust governance frameworks, transparency in AI processes, and human oversight.",
+  "key": [
+   "governance frameworks",
+   "transparency",
+   "human oversight"
+  ],
+  "quote": "To mitigate these risks, it is essential to implement robust governance frameworks, ensure transparency in AI processes, and incorporate human oversight. By doing so, organizations can harness the benefits of AI while minimizing potential negative impacts.",
+  "src": "source:ms-learn/github__responsible-ai-with-github-copilot__2-manage-ai-risks.txt",
+  "p": 1,
+  "covers": [
+   "1.3"
+  ]
+ },
+ {
+  "id": "ghc-overreliance-meaning",
+  "deck": "responsible",
+  "q": "What is overreliance on AI, and why does it happen so easily?",
+  "a": "Users accept incorrect or incomplete AI outputs, mainly because mistakes in AI outputs may be hard to detect.",
+  "key": [
+   "accepting wrong or incomplete output",
+   "mistakes hard to detect"
+  ],
+  "quote": "Overreliance on AI happens when users accept incorrect or incomplete AI outputs, mainly because mistakes in AI outputs may be hard to detect.",
+  "src": "source:github-docs/copilot__responsible-use__inline-suggestions.txt",
+  "p": 1,
+  "covers": [
+   "1.3"
+  ]
+ },
+ {
+  "id": "ghc-consequential-decisions",
+  "deck": "responsible",
+  "q": "AI supports decisions about housing or healthcare. What should the people affected be able to do?",
+  "a": "They should be able to understand how decisions are made, appeal decisions, and update any relevant input data.",
+  "key": [
+   "understand decisions",
+   "appeal",
+   "update input data"
+  ],
+  "quote": "Sensitive domains—such as financial platforms, healthcare, and housing—require particular care due to the potential for disproportionate impact on different groups of people. When using AI for decisions in these areas, make sure that impacted stakeholders can understand how decisions are made, appeal decisions, and update any relevant input data.",
+  "src": "source:github-docs/copilot__responsible-use__inline-suggestions.txt",
+  "p": 2,
+  "covers": [
+   "1.3"
+  ]
+ },
+ {
+  "id": "ghc-hidden-messages-injection",
+  "deck": "responsible",
+  "q": "Someone hides instructions for Copilot cloud agent in an HTML comment of an issue. What kind of attack is this, and how does GitHub counter it?",
+  "a": "Prompt injection. GitHub filters hidden characters before passing user input to the agent, so text entered as an HTML comment is not passed on.",
+  "key": [
+   "prompt injection",
+   "hidden characters filtered"
+  ],
+  "quote": "Users can include hidden messages in issues assigned to Copilot cloud agent or comments left for Copilot cloud agent as a form of prompt injection. To mitigate this risk, GitHub filters hidden characters before passing user input to Copilot cloud agent: For example, text entered as an HTML comment in an issue or pull request comment is not passed to Copilot cloud agent.",
+  "src": "source:github-docs/copilot__concepts__security-governance-and-network-settings__risks-and-mitigations.txt",
+  "p": 1,
+  "covers": [
+   "1.3"
+  ]
+ },
+ {
+  "id": "ghc-agent-leak-risk",
+  "deck": "responsible",
+  "q": "Copilot cloud agent could leak code or other sensitive information. What does GitHub restrict to reduce this risk?",
+  "a": "The agent's access to the internet.",
+  "key": [
+   "internet access restricted"
+  ],
+  "quote": "Copilot cloud agent has access to code and other sensitive information, and could leak it, either accidentally or due to malicious user input. To mitigate this risk, GitHub restricts Copilot cloud agent's access to the internet.",
+  "src": "source:github-docs/copilot__concepts__security-governance-and-network-settings__risks-and-mitigations.txt",
+  "p": 1,
+  "covers": [
+   "1.3"
+  ]
+ },
+ {
+  "id": "ghc-agent-who-triggers",
+  "deck": "responsible",
+  "q": "A stranger without write access comments on an issue to steer Copilot cloud agent. What happens?",
+  "a": "The comment is never presented to the agent. Only users with write access to the repository can trigger it to work.",
+  "key": [
+   "write access required",
+   "other comments not presented"
+  ],
+  "quote": "Only users with write access to the repository can trigger Copilot cloud agent to work. Comments from users without write access are never presented to the agent.",
+  "src": "source:github-docs/copilot__concepts__security-governance-and-network-settings__risks-and-mitigations.txt",
+  "p": 2,
+  "covers": [
+   "1.3"
+  ]
+ },
+ {
+  "id": "ghc-agent-requester-approval",
+  "deck": "responsible",
+  "q": "You ask Copilot cloud agent to create a pull request. Why can you not approve it yourself?",
+  "a": "GitHub prevents the requester from approving it. This maintains the expected controls in the \"Required approvals\" rule and branch protection.",
+  "key": [
+   "requester cannot approve",
+   "keeps required approvals intact"
+  ],
+  "quote": "Prevents the user who asked Copilot cloud agent to create a pull request from approving it. This maintains the expected controls in the \"Required approvals\" rule and branch protection.",
+  "src": "source:github-docs/copilot__concepts__security-governance-and-network-settings__risks-and-mitigations.txt",
+  "p": 2,
+  "covers": [
+   "1.3"
+  ]
+ },
+ {
+  "id": "ghc-bias-detection-steps",
+  "deck": "responsible",
+  "q": "Name three techniques to detect bias in an AI system or mitigate its unfair impacts.",
+  "a": "For example: reviewing training data, testing models with balanced demographic samples, and monitoring model performance across user segments.",
+  "key": [
+   "review training data",
+   "balanced test samples",
+   "monitor across user segments"
+  ],
+  "quote": "Employs techniques to detect bias and mitigate unfair impacts such as: - Reviewing training data. - Testing models with balanced demographic samples. - Using adversarial debiasing. - Monitoring model performance across user segments.",
+  "src": "source:ms-learn/github__responsible-ai-with-github-copilot__3-six-principles-of-responsible-ai.txt",
+  "p": 3,
+  "covers": [
+   "1.3"
+  ]
+ },
+ {
+  "id": "ghc-destructive-commands",
+  "deck": "responsible",
+  "q": "Copilot in Windows Terminal suggests a command. Which risk do you carry when you run it?",
+  "a": "Copilot may suggest commands that could be destructive, such as deleting content or formatting a hard drive. You are ultimately responsible for any commands you choose to execute.",
+  "key": [
+   "may be destructive",
+   "you are responsible"
+  ],
+  "quote": "Copilot may suggest commands that could be destructive—such as deleting content or formatting a hard drive—that may be necessary in certain scenarios but can cause problems if used incorrectly. You are ultimately responsible for any commands you choose to execute.",
+  "src": "source:github-docs/copilot__responsible-use__chat.txt",
+  "p": 2,
+  "covers": [
+   "1.3"
+  ]
+ },
+ {
+  "id": "ghc-who-validates-suggestions",
+  "deck": "responsible",
+  "q": "Who has to make sure that an inline suggestion is accurate and appropriate, and when?",
+  "a": "The users: they are responsible for reviewing and validating suggestions before accepting them.",
+  "key": [
+   "users responsible",
+   "before accepting"
+  ],
+  "quote": "Users are responsible for reviewing and validating suggestions before accepting them to ensure they are accurate and appropriate.",
+  "src": "source:github-docs/copilot__responsible-use__inline-suggestions.txt",
+  "p": 1,
+  "covers": [
+   "1.4"
+  ]
+ },
+ {
+  "id": "ghc-correct-not-secure",
+  "deck": "responsible",
+  "q": "An inline suggestion is syntactically correct. Why is a security check still needed?",
+  "a": "Syntactically correct code may not always be secure. You should follow secure coding best practices, such as avoiding hard-coded passwords or SQL injection vulnerabilities, and code review best practices.",
+  "key": [
+   "correct syntax is not security",
+   "secure coding",
+   "code review"
+  ],
+  "quote": "While inline suggestions can generate syntactically correct code, it may not always be secure. You should always follow best practices for secure coding, such as avoiding hard-coded passwords or SQL injection vulnerabilities, as well as following code review best practices.",
+  "src": "source:github-docs/copilot__responsible-use__inline-suggestions.txt",
+  "p": 1,
+  "covers": [
+   "1.4"
+  ]
+ },
+ {
+  "id": "ghc-why-ai-errs",
+  "deck": "responsible",
+  "q": "Name two possible reasons why an AI application returns inaccurate or incomplete output.",
+  "a": "Ambiguity in the inputs and limitations of the underlying models.",
+  "key": [
+   "ambiguous input",
+   "model limitations"
+  ],
+  "quote": "While we continuously improve our AI applications, AI might still make mistakes. The outputs generated may be inaccurate, incomplete, biased, misaligned, or irrelevant to your intended goals. This could happen due to various reasons, such as ambiguity in the inputs or limitations of the underlying models.",
+  "src": "source:github-docs/copilot__responsible-use__inline-suggestions.txt",
+  "p": 2,
+  "covers": [
+   "1.4"
+  ]
+ },
+ {
+  "id": "ghc-review-first-step",
+  "deck": "responsible",
+  "q": "You start reviewing AI-generated code. What should you run first, and what are you checking for?",
+  "a": "Automated tests and static analysis tools. Make sure the code compiles and all tests pass, and check for new warnings or errors.",
+  "key": [
+   "automated tests and static analysis",
+   "compiles, tests pass",
+   "new warnings or errors"
+  ],
+  "quote": "Always run automated tests and static analysis tools first. - Make sure the code compiles and all tests pass. Check for any new warnings or errors.",
+  "src": "source:github-docs/copilot__tutorials__review-ai-generated-code.txt",
+  "p": 1,
+  "covers": [
+   "1.4"
+  ]
+ },
+ {
+  "id": "ghc-fake-packages",
+  "deck": "responsible",
+  "q": "AI-generated code imports a package you have never heard of. Which two dangers should you consider?",
+  "a": "The package may be hallucinated, meaning it doesn't actually exist, or it may be slopsquatting: a theoretical attack on LLMs that uses fake or malicious packages.",
+  "key": [
+   "hallucinated package",
+   "slopsquatting"
+  ],
+  "quote": "Watch out for hallucinated or suspicious packages (such as packages that don't actually exist), or slopsquatting (a theoretical attack on LLMs using fake or malicious packages).",
+  "src": "source:github-docs/copilot__tutorials__review-ai-generated-code.txt",
+  "p": 1,
+  "covers": [
+   "1.4"
+  ]
+ },
+ {
+  "id": "ghc-deleted-tests-trick",
+  "deck": "responsible",
+  "q": "After an AI change, all tests suddenly pass. Which AI-specific pitfall should you rule out?",
+  "a": "That tests were deleted or skipped instead of fixed.",
+  "key": [
+   "tests deleted or skipped",
+   "not fixed"
+  ],
+  "quote": "AI tools can make unique mistakes. […] Watch for tests that are deleted or skipped, instead of fixed.",
+  "src": "source:github-docs/copilot__tutorials__review-ai-generated-code.txt",
+  "p": 2,
+  "covers": [
+   "1.4"
+  ]
+ },
+ {
+  "id": "ghc-explain-before-use",
+  "deck": "responsible",
+  "q": "You don't fully understand a code suggestion. What should you do before implementing it, and how can Copilot help?",
+  "a": "Understand the code first. You can ask Copilot Chat to explain it.",
+  "key": [
+   "understand before implementing",
+   "ask Chat to explain"
+  ],
+  "quote": "Understand suggested code before you implement it. To ensure you fully understand Copilot's suggestion, you can ask Copilot Chat to explain the code.",
+  "src": "source:github-docs/copilot__get-started__best-practices.txt",
+  "p": 1,
+  "covers": [
+   "1.4"
+  ]
+ },
+ {
+  "id": "ghc-diff-before-summary",
+  "deck": "responsible",
+  "q": "An agent reports that its work is complete. What should you look at before relying on its summary?",
+  "a": "The diff, the view that shows line by line what changed.",
+  "key": [
+   "read the diff first",
+   "line-by-line view"
+  ],
+  "quote": "Read the diff, the view that shows what changed line by line, before you rely on the agent's summary.",
+  "src": "source:ms-learn/github__control-copilot-costs-model-choice-governance__6-apply-responsible-ai-workflows.txt",
+  "p": 2,
+  "covers": [
+   "1.4"
+  ]
+ },
+ {
+  "id": "ghc-tool-not-replacement",
+  "deck": "responsible",
+  "q": "What role should Copilot have next to human programming, and what does that mean for each suggestion?",
+  "a": "It should be a tool, not a replacement. You should always review suggestions before accepting them, and afterwards validate that they meet your requirements and are free of errors or security concerns.",
+  "key": [
+   "tool, not replacement",
+   "review before accepting",
+   "validate afterwards"
+  ],
+  "quote": "While Copilot can be a powerful tool for generating code, it is important to use it as a tool rather than as a replacement for human programming. You should always review Copilot's suggestions before accepting them, and further validate it after to ensure that it meets your requirements and is free of errors or security concerns.",
+  "src": "source:github-docs/copilot__responsible-use__inline-suggestions.txt",
+  "p": 1,
+  "covers": [
+   "1.5"
+  ]
+ },
+ {
+  "id": "ghc-copilot-strengths",
+  "deck": "responsible",
+  "q": "Name three kinds of tasks that are among the things Copilot does best.",
+  "a": "For example: writing tests and repetitive code, debugging and correcting syntax, and explaining and commenting code.",
+  "key": [
+   "tests and repetitive code",
+   "debugging, correcting syntax",
+   "explaining, commenting"
+  ],
+  "quote": "Some of the things Copilot does best include: - Writing tests and repetitive code - Debugging and correcting syntax - Explaining and commenting code",
+  "src": "source:github-docs/copilot__get-started__best-practices.txt",
+  "p": 1,
+  "covers": [
+   "1.5"
+  ]
+ },
+ {
+  "id": "ghc-copilot-not-designed-for",
+  "deck": "responsible",
+  "q": "Which two things is Copilot not designed to do?",
+  "a": "Respond to prompts unrelated to coding and technology, and replace your expertise and skills.",
+  "key": [
+   "prompts unrelated to coding and technology",
+   "replacing your expertise"
+  ],
+  "quote": "Copilot is not designed to: - Respond to prompts unrelated to coding and technology - Replace your expertise and skills.",
+  "src": "source:github-docs/copilot__get-started__best-practices.txt",
+  "p": 2,
+  "covers": [
+   "1.5"
+  ]
+ },
+ {
+  "id": "ghc-legal-check-customer",
+  "deck": "responsible",
+  "q": "A company in a regulated industry wants to use Copilot. Who has to evaluate the legal obligations, and why?",
+  "a": "The customer. AI platforms and solutions may not be appropriate for use in every industry or scenario, so customers need to evaluate specific legal and regulatory obligations.",
+  "key": [
+   "customer evaluates",
+   "not appropriate for every industry"
+  ],
+  "quote": "Customers need to evaluate potential specific legal and regulatory obligations when using any AI platforms and solutions, which may not be appropriate for use in every industry or scenario.",
+  "src": "source:github-docs/copilot__responsible-use__inline-suggestions.txt",
+  "p": 2,
+  "covers": [
+   "1.5"
+  ]
+ },
+ {
+  "id": "ghc-on-topic-prompts",
+  "deck": "responsible",
+  "q": "How does staying on coding topics in your prompts affect Copilot Chat?",
+  "a": "Limiting prompts to coding questions or tasks enhances the model's output quality.",
+  "key": [
+   "better output quality"
+  ],
+  "quote": "GitHub Copilot is intended to address coding-related queries. Limiting prompts to coding questions or tasks enhances the model's output quality.",
+  "src": "source:github-docs/copilot__responsible-use__chat.txt",
+  "p": 2,
+  "covers": [
+   "1.5"
+  ]
+ },
+ {
+  "id": "ghc-sensitive-changes-review",
+  "deck": "responsible",
+  "q": "Which AI-assisted changes should you show to teammates, and what is the benefit?",
+  "a": "Complex or sensitive changes. Pairing and team input helps catch subtle issues.",
+  "key": [
+   "complex or sensitive changes",
+   "catches subtle issues"
+  ],
+  "quote": "Pairing and team input helps catch subtle issues. - Ask teammates to review complex or sensitive changes.",
+  "src": "source:github-docs/copilot__tutorials__review-ai-generated-code.txt",
+  "p": 2,
+  "covers": [
+   "1.5"
+  ]
+ },
+ {
+  "id": "ghc-contributing-ai-expectations",
+  "deck": "responsible",
+  "q": "Where can a repository document what it expects of AI-generated source code and content?",
+  "a": "In a CONTRIBUTING.md file.",
+  "key": [
+   "CONTRIBUTING.md"
+  ],
+  "quote": "Use a CONTRIBUTING.md file in your repository to document your expectations for AI-generated source code and content, see Setting guidelines for repository contributors.",
+  "src": "source:github-docs/copilot__tutorials__review-ai-generated-code.txt",
+  "p": 3,
+  "covers": [
+   "1.5"
+  ]
+ },
+ {
+  "id": "ghc-agent-asks-more-access",
+  "deck": "responsible",
+  "q": "During a task, an agent makes an unrelated edit or requests broader access. What is the right immediate action?",
+  "a": "Withhold the merge or the access, and keep the evidence.",
+  "key": [
+   "withhold merge or access",
+   "keep evidence"
+  ],
+  "quote": "| Unrelated edit or a request for broader access | Withhold the merge or the access, and keep the evidence. |",
+  "src": "source:ms-learn/github__control-copilot-costs-model-choice-governance__6-apply-responsible-ai-workflows.txt",
+  "p": 3,
+  "covers": [
+   "1.5"
+  ]
+ },
+ {
+  "id": "ghc-sensitive-agentic-design",
+  "deck": "responsible",
+  "q": "In which situations is special caution needed when you design or deploy an agentic AI application?",
+  "a": "In sensitive domains where agent actions are irreversible or highly consequential.",
+  "key": [
+   "sensitive domains",
+   "irreversible or highly consequential actions"
+  ],
+  "quote": "Users should exercise caution when designing and/or deploying agentic AI applications in sensitive domains where agent actions are irreversible or highly consequential.",
+  "src": "source:github-docs/copilot__responsible-use__inline-suggestions.txt",
+  "p": 2,
+  "covers": [
+   "1.5"
+  ]
+ }
+]

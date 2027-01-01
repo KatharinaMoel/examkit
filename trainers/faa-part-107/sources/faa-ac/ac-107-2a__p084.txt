@@ -1,0 +1,24 @@
+2/1/21
+AC 107-2A Appendix A Figure A-2. Sample Safety Risk Assessment and Mitigation Steps Before Flight Risk Management – Example of Identified Potential Hazard Hazard
+Cause
+Effect
+Describe “what might happen?”
+Describe the “why might it happen?”
+Describe the effect.
+Example: Loss of control link over people
+Example: Loss of power supply from control station, small UAS out of range, signal interference from another device (Wi-Fi, Bluetooth, etc.)
+Example: Ground impact, injury to people, damage to small unmanned aircraft.
+Likelihood (1)
+Severity (2)
+Risk (3)
+Mitigation
+Describe the chances of the hazard occurring.
+Describe the consequences if the event does occur.
+State the overall risk.
+Describe how the risk is minimized.
+Example: Occasional
+Example: Injury to people (possibly including death)
+Example: High
+Example (partial): The remote PIC must conduct a control link check prior to operations over people. The preflight briefing must include control link loss procedures.
+Emergency or Contingency Procedures (4) Describe what will be done if the hazard occurs. Example: Try to reestablish control link connection with the small unmanned aircraft. If connection cannot be reestablished, start emergency or contingency procedures for loss of control link.
+Notes: (1) Likelihood: Likelihood the risk will occur – Improbable, Remote, Occasional, Probable, or Frequent. (2) Severity: Consequence if the hazard occurs – No safety effect, Minor, Major, Hazardous, or Catastrophic. (3) Risk: Combination of Likelihood and Severity – Low, Medium, High, or Avoid (i.e., changes to operation are required for mitigation or the operation should not be conducted). These definitions are used to assign the level of risk prior to consideration of risk mitigation effects. A-4

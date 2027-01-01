@@ -1,0 +1,1305 @@
+[
+ {
+  "id": "aevo-berufsbildung-vier-bereiche",
+  "deck": "planung",
+  "q": "Der Begriff „Berufsbildung“ umfasst im Berufsbildungsgesetz mehr als nur die Ausbildung. Welche vier Bereiche gehören dazu?",
+  "a": "Berufsausbildungsvorbereitung, Berufsausbildung, berufliche Fortbildung und berufliche Umschulung.",
+  "key": [
+   "Vorbereitung",
+   "Ausbildung",
+   "Fortbildung",
+   "Umschulung"
+  ],
+  "quote": "Berufsbildung im Sinne dieses Gesetzes sind die Berufsausbildungsvorbereitung, die Berufsausbildung, die berufliche Fortbildung und die berufliche Umschulung.",
+  "src": "source:gesetze/bbig_2005__par-1.txt",
+  "p": 1,
+  "covers": [
+   "1.1"
+  ]
+ },
+ {
+  "id": "aevo-berufsausbildung-auftrag",
+  "deck": "planung",
+  "q": "Was muss eine Berufsausbildung leisten? Nenne die zwei Aufgaben aus dem Berufsbildungsgesetz.",
+  "a": "Sie muss in einem geordneten Ausbildungsgang die berufliche Handlungsfähigkeit vermitteln, die man für eine qualifizierte Tätigkeit in einer sich wandelnden Arbeitswelt braucht. Und sie muss es ermöglichen, die nötige Berufserfahrung zu sammeln.",
+  "key": [
+   "berufliche Handlungsfähigkeit vermitteln",
+   "Berufserfahrung ermöglichen"
+  ],
+  "quote": "Die Berufsausbildung hat die für die Ausübung einer qualifizierten beruflichen Tätigkeit in einer sich wandelnden Arbeitswelt notwendigen beruflichen Fertigkeiten, Kenntnisse und Fähigkeiten (berufliche Handlungsfähigkeit) in einem geordneten Ausbildungsgang zu vermitteln. Sie hat ferner den Erwerb der erforderlichen Berufserfahrungen zu ermöglichen.",
+  "src": "source:gesetze/bbig_2005__par-1.txt",
+  "p": 1,
+  "covers": [
+   "1.1"
+  ]
+ },
+ {
+  "id": "aevo-handlungsfaehigkeit-begriff",
+  "deck": "planung",
+  "q": "Was meint das Gesetz mit „beruflicher Handlungsfähigkeit“?",
+  "a": "Die beruflichen Fertigkeiten, Kenntnisse und Fähigkeiten, die man für eine qualifizierte berufliche Tätigkeit in einer sich wandelnden Arbeitswelt braucht.",
+  "key": [
+   "Fertigkeiten, Kenntnisse, Fähigkeiten",
+   "für qualifizierte Tätigkeit"
+  ],
+  "quote": "Die Berufsausbildung hat die für die Ausübung einer qualifizierten beruflichen Tätigkeit in einer sich wandelnden Arbeitswelt notwendigen beruflichen Fertigkeiten, Kenntnisse und Fähigkeiten (berufliche Handlungsfähigkeit) in einem geordneten Ausbildungsgang zu vermitteln.",
+  "src": "source:gesetze/bbig_2005__par-1.txt",
+  "p": 1,
+  "covers": [
+   "1.1"
+  ]
+ },
+ {
+  "id": "aevo-feststellung-ohne-ausbildung",
+  "deck": "planung",
+  "q": "Eine Frau arbeitet seit Jahren in einem Beruf, hat ihn aber nie gelernt. Schließt das die Feststellung ihrer beruflichen Handlungsfähigkeit aus?",
+  "a": "Nein. Die Handlungsfähigkeit wird am Maßstab eines anerkannten Ausbildungsberufs festgestellt. Dabei spielt es keine Rolle, ob sie durch Berufsbildung erworben wurde.",
+  "key": [
+   "nein",
+   "Maßstab: anerkannter Ausbildungsberuf",
+   "Weg des Erwerbs egal"
+  ],
+  "quote": "Nach diesem Gesetz und nach der Handwerksordnung wird eine individuelle berufliche Handlungsfähigkeit am Maßstab eines anerkannten Ausbildungsberufs festgestellt. Die Feststellung erfolgt unabhängig davon, ob die berufliche Handlungsfähigkeit durch Berufsbildung erworben wurde.",
+  "src": "source:gesetze/bbig_2005__par-1.txt",
+  "p": 2,
+  "covers": [
+   "1.1"
+  ]
+ },
+ {
+  "id": "aevo-feststellung-bescheinigung",
+  "deck": "planung",
+  "q": "Wie weit muss die berufliche Handlungsfähigkeit einer Person mit der eines anerkannten Ausbildungsberufs vergleichbar sein, damit das bescheinigt wird?",
+  "a": "Sie muss überwiegend oder vollständig vergleichbar sein.",
+  "key": [
+   "überwiegend oder vollständig"
+  ],
+  "quote": "Ist die berufliche Handlungsfähigkeit überwiegend oder vollständig mit der für die Ausübung des anerkannten Ausbildungsberufs erforderlichen beruflichen Handlungsfähigkeit vergleichbar, wird dies bescheinigt.",
+  "src": "source:gesetze/bbig_2005__par-1.txt",
+  "p": 3,
+  "covers": [
+   "1.1"
+  ]
+ },
+ {
+  "id": "aevo-bbig-nicht-berufsschulen",
+  "deck": "planung",
+  "q": "Gilt das Berufsbildungsgesetz auch für die Berufsbildung, die in der Berufsschule stattfindet?",
+  "a": "Nein, soweit die Berufsbildung in berufsbildenden Schulen stattfindet, die den Schulgesetzen der Länder unterstehen. Für die übrige Berufsbildung gilt es grundsätzlich.",
+  "key": [
+   "nicht für berufsbildende Schulen",
+   "Schulgesetze der Länder"
+  ],
+  "quote": "Dieses Gesetz gilt für die Berufsbildung, soweit sie nicht in berufsbildenden Schulen durchgeführt wird, die den Schulgesetzen der Länder unterstehen.",
+  "src": "source:gesetze/bbig_2005__par-3.txt",
+  "p": 2,
+  "covers": [
+   "1.1"
+  ]
+ },
+ {
+  "id": "aevo-bbig-ausnahmen-bereiche",
+  "deck": "planung",
+  "q": "Eine Person studiert in einem berufsqualifizierenden Studiengang an einer Hochschule, eine andere wird in einem öffentlich-rechtlichen Dienstverhältnis ausgebildet. Gilt für diese Berufsbildung das Berufsbildungsgesetz?",
+  "a": "Nein, in beiden Fällen gilt es nicht. Das betrifft Studiengänge auf der Grundlage des Hochschulrahmengesetzes und der Hochschulgesetze der Länder sowie Berufsbildung in einem öffentlich-rechtlichen Dienstverhältnis.",
+  "key": [
+   "nein, beide ausgenommen"
+  ],
+  "quote": "Dieses Gesetz gilt nicht für 1. die Berufsbildung, die in berufsqualifizierenden oder vergleichbaren Studiengängen an Hochschulen auf der Grundlage des Hochschulrahmengesetzes und der Hochschulgesetze der Länder durchgeführt wird, 2. die Berufsbildung in einem öffentlich-rechtlichen Dienstverhältnis,",
+  "src": "source:gesetze/bbig_2005__par-3.txt",
+  "p": 3,
+  "covers": [
+   "1.1"
+  ]
+ },
+ {
+  "id": "aevo-handwerk-eigenes-gesetz",
+  "deck": "planung",
+  "q": "Ein Betrieb bildet in einem Beruf der Handwerksordnung aus. Warum reicht hier der Blick ins Berufsbildungsgesetz nicht aus?",
+  "a": "Weil viele Vorschriften des Berufsbildungsgesetzes für Berufe der Handwerksordnung nicht gelten, zum Beispiel die §§ 27 bis 49. Soweit sie nicht gelten, gilt die Handwerksordnung.",
+  "key": [
+   "Teile des BBiG gelten nicht",
+   "insoweit Handwerksordnung"
+  ],
+  "quote": "Für die Berufsbildung in Berufen der Handwerksordnung und die Feststellung nach § 1 Absatz 6 am Maßstab eines anerkannten Ausbildungsberufs nach der Handwerksordnung gelten § 4 Absatz 1 und 3 bis 6, § 5 Absatz 1 und 2, die §§ 6 bis 9, 27 bis 49, 50b bis 50e, 53 Absatz 1 bis 3, die §§ 53a bis 53e Absatz 1 bis 3, die §§ 54 bis 58 Satz 1, die §§ 59 bis 70, 76 bis 80 sowie 101 Absatz 1 Nummer 7 bis 11 nicht; insoweit gilt die Handwerksordnung.",
+  "src": "source:gesetze/bbig_2005__par-3.txt",
+  "p": 2,
+  "covers": [
+   "1.1"
+  ]
+ },
+ {
+  "id": "aevo-nur-nach-ausbildungsordnung",
+  "deck": "planung",
+  "q": "Ein Betrieb will in einem anerkannten Ausbildungsberuf nach einem selbst erfundenen Konzept statt nach der Ausbildungsordnung ausbilden. Was gilt grundsätzlich?",
+  "a": "Das darf er nicht. In einem anerkannten Ausbildungsberuf darf nur nach der Ausbildungsordnung ausgebildet werden.",
+  "key": [
+   "nicht erlaubt",
+   "nur nach Ausbildungsordnung"
+  ],
+  "quote": "Für einen anerkannten Ausbildungsberuf darf nur nach der Ausbildungsordnung ausgebildet werden.",
+  "src": "source:gesetze/bbig_2005__par-4.txt",
+  "p": 1,
+  "covers": [
+   "1.2"
+  ]
+ },
+ {
+  "id": "aevo-jugendliche-nicht-anerkannter-beruf",
+  "deck": "planung",
+  "q": "Jana ist 16 und soll in einem Beruf ausgebildet werden, der nicht staatlich anerkannt ist. Ist das erlaubt?",
+  "a": "Grundsätzlich nein. Jugendliche unter 18 dürfen nur in anerkannten Ausbildungsberufen ausgebildet werden. Eine Ausnahme gilt, soweit die Ausbildung auf den Besuch weiterführender Bildungsgänge vorbereitet.",
+  "key": [
+   "grundsätzlich nein",
+   "Grenze: unter 18",
+   "Ausnahme: weiterführende Bildungsgänge"
+  ],
+  "quote": "In anderen als anerkannten Ausbildungsberufen dürfen Jugendliche unter 18 Jahren nicht ausgebildet werden, soweit die Berufsausbildung nicht auf den Besuch weiterführender Bildungsgänge vorbereitet.",
+  "src": "source:gesetze/bbig_2005__par-4.txt",
+  "p": 1,
+  "covers": [
+   "1.2"
+  ]
+ },
+ {
+  "id": "aevo-ausbildungsordnung-pflichtinhalte",
+  "deck": "planung",
+  "q": "Welche fünf Punkte muss jede Ausbildungsordnung festlegen?",
+  "a": "1. Bezeichnung des Ausbildungsberufs, 2. Ausbildungsdauer, 3. Ausbildungsberufsbild, 4. Ausbildungsrahmenplan, 5. Prüfungsanforderungen.",
+  "key": [
+   "Bezeichnung und Dauer",
+   "Ausbildungsberufsbild",
+   "Ausbildungsrahmenplan",
+   "Prüfungsanforderungen"
+  ],
+  "quote": "Die Ausbildungsordnung hat festzulegen 1. die Bezeichnung des Ausbildungsberufes, der anerkannt wird, 2. die Ausbildungsdauer; sie soll nicht mehr als drei und nicht weniger als zwei Jahre betragen, 3. die beruflichen Fertigkeiten, Kenntnisse und Fähigkeiten, die mindestens Gegenstand der Berufsausbildung sind (Ausbildungsberufsbild), 4. eine Anleitung zur sachlichen und zeitlichen Gliederung der Vermittlung der beruflichen Fertigkeiten, Kenntnisse und Fähigkeiten (Ausbildungsrahmenplan), 5. die Prüfungsanforderungen.",
+  "src": "source:gesetze/bbig_2005__par-5.txt",
+  "p": 1,
+  "covers": [
+   "1.2"
+  ]
+ },
+ {
+  "id": "aevo-ausbildungsdauer-rahmen",
+  "deck": "planung",
+  "q": "In welchem Rahmen soll die Ausbildungsdauer liegen, die eine Ausbildungsordnung festlegt?",
+  "a": "Sie soll nicht weniger als zwei und nicht mehr als drei Jahre betragen.",
+  "key": [
+   "mindestens zwei Jahre",
+   "höchstens drei Jahre",
+   "Soll-Regel"
+  ],
+  "quote": "Die Ausbildungsordnung hat festzulegen […] 2. die Ausbildungsdauer; sie soll nicht mehr als drei und nicht weniger als zwei Jahre betragen,",
+  "src": "source:gesetze/bbig_2005__par-5.txt",
+  "p": 1,
+  "covers": [
+   "1.2"
+  ]
+ },
+ {
+  "id": "aevo-ausbildungsberufsbild",
+  "deck": "planung",
+  "q": "Du willst wissen, welche Inhalte du in einem Ausbildungsberuf mindestens vermitteln musst. Wie heißt der Teil der Ausbildungsordnung, in dem das steht, und was enthält er?",
+  "a": "Das Ausbildungsberufsbild. Es nennt die beruflichen Fertigkeiten, Kenntnisse und Fähigkeiten, die mindestens Gegenstand der Ausbildung sind.",
+  "key": [
+   "Ausbildungsberufsbild",
+   "Mindestinhalte"
+  ],
+  "quote": "Die Ausbildungsordnung hat festzulegen […] 3. die beruflichen Fertigkeiten, Kenntnisse und Fähigkeiten, die mindestens Gegenstand der Berufsausbildung sind (Ausbildungsberufsbild),",
+  "src": "source:gesetze/bbig_2005__par-5.txt",
+  "p": 1,
+  "covers": [
+   "1.2",
+   "2.1"
+  ]
+ },
+ {
+  "id": "aevo-neue-ordnung-laufende-ausbildung",
+  "deck": "planung",
+  "q": "Während Ben seine Ausbildung macht, wird die Ausbildungsordnung seines Berufs geändert. Nach welchen Vorschriften wird er weiter ausgebildet?",
+  "a": "Grundsätzlich weiter nach den bisherigen Vorschriften. Anders ist es nur, wenn die ändernde Verordnung eine abweichende Regelung vorsieht.",
+  "key": [
+   "bisherige Vorschriften",
+   "außer: Verordnung regelt es anders"
+  ],
+  "quote": "Wird die Ausbildungsordnung eines Ausbildungsberufs aufgehoben oder geändert, so sind für bestehende Berufsausbildungsverhältnisse weiterhin die Vorschriften, die bis zum Zeitpunkt der Aufhebung oder der Änderung gelten, anzuwenden, es sei denn, die ändernde Verordnung sieht eine abweichende Regelung vor.",
+  "src": "source:gesetze/bbig_2005__par-4.txt",
+  "p": 2,
+  "covers": [
+   "1.2"
+  ]
+ },
+ {
+  "id": "aevo-wer-erkennt-berufe-an",
+  "deck": "planung",
+  "q": "Wer kann Ausbildungsberufe staatlich anerkennen, und wozu dient die Anerkennung?",
+  "a": "Das Bundesministerium für Wirtschaft und Klimaschutz oder das sonst zuständige Fachministerium, im Einvernehmen mit dem Bundesministerium für Bildung und Forschung. Die Anerkennung geschieht durch Rechtsverordnung und ist Grundlage für eine geordnete und einheitliche Berufsausbildung.",
+  "key": [
+   "zuständiges Bundesministerium",
+   "durch Rechtsverordnung",
+   "geordnete, einheitliche Ausbildung"
+  ],
+  "quote": "Als Grundlage für eine geordnete und einheitliche Berufsausbildung kann das Bundesministerium für Wirtschaft und Klimaschutz oder das sonst zuständige Fachministerium im Einvernehmen mit dem Bundesministerium für Bildung und Forschung durch Rechtsverordnung, die nicht der Zustimmung des Bundesrates bedarf, Ausbildungsberufe staatlich anerkennen und hierfür Ausbildungsordnungen nach § 5 erlassen.",
+  "src": "source:gesetze/bbig_2005__par-4.txt",
+  "p": 2,
+  "covers": [
+   "1.2"
+  ]
+ },
+ {
+  "id": "aevo-zusatzqualifikation-ordnung",
+  "deck": "planung",
+  "q": "Kann eine Ausbildungsordnung auch Inhalte zulassen, die über das Ausbildungsberufsbild hinausgehen?",
+  "a": "Ja. Sie kann vorsehen, dass zusätzliche berufliche Fertigkeiten, Kenntnisse und Fähigkeiten vermittelt werden können, die die berufliche Handlungsfähigkeit ergänzen oder erweitern.",
+  "key": [
+   "ja, als Kann-Regel",
+   "ergänzen oder erweitern"
+  ],
+  "quote": "Die Ausbildungsordnung kann vorsehen, […] 6. dass über das in Absatz 1 Satz 1 Nummer 3 beschriebene Ausbildungsberufsbild hinaus zusätzliche berufliche Fertigkeiten, Kenntnisse und Fähigkeiten vermittelt werden können, die die berufliche Handlungsfähigkeit ergänzen oder erweitern,",
+  "src": "source:gesetze/bbig_2005__par-5.txt",
+  "p": 3,
+  "covers": [
+   "1.2"
+  ]
+ },
+ {
+  "id": "aevo-digitale-entwicklung-beachten",
+  "deck": "planung",
+  "q": "Worauf muss man insbesondere achten, wenn die Inhalte eines Ausbildungsberufsbilds festgelegt werden?",
+  "a": "Auf die technologische und digitale Entwicklung.",
+  "key": [
+   "technologische Entwicklung",
+   "digitale Entwicklung"
+  ],
+  "quote": "3. die beruflichen Fertigkeiten, Kenntnisse und Fähigkeiten, die mindestens Gegenstand der Berufsausbildung sind (Ausbildungsberufsbild), […] Bei der Festlegung der Fertigkeiten, Kenntnisse und Fähigkeiten nach Satz 1 Nummer 3 ist insbesondere die technologische und digitale Entwicklung zu beachten.",
+  "src": "source:gesetze/bbig_2005__par-5.txt",
+  "p": 3,
+  "covers": [
+   "1.2"
+  ]
+ },
+ {
+  "id": "aevo-wechsel-neue-ordnung",
+  "deck": "planung",
+  "q": "Eine neue Ausbildungsordnung erlaubt den Wechsel aus der alten Ordnung. Was müssen Betrieb und Auszubildende tun, damit die Ausbildung nach der neuen Ordnung weitergeht, und was wird aus der schon geleisteten Zeit?",
+  "a": "Sie müssen die Fortsetzung als Vertragsparteien vereinbaren. Die bereits zurückgelegte Ausbildungszeit wird angerechnet.",
+  "key": [
+   "Vereinbarung der Vertragsparteien",
+   "bisherige Zeit wird angerechnet"
+  ],
+  "quote": "Die Ausbildungsordnung kann vorsehen, […] 4. dass abweichend von § 4 Absatz 5 die Berufsausbildung in diesem Ausbildungsberuf unter Anrechnung der bereits zurückgelegten Ausbildungszeit fortgesetzt werden kann, wenn die Vertragsparteien dies vereinbaren,",
+  "src": "source:gesetze/bbig_2005__par-5.txt",
+  "p": 2,
+  "covers": [
+   "1.2"
+  ]
+ },
+ {
+  "id": "aevo-ausbildungsstaette-zwei-bedingungen",
+  "deck": "planung",
+  "q": "Ein Betrieb möchte zum ersten Mal Auszubildende einstellen. Welche zwei Punkte müssen bei der Ausbildungsstätte grundsätzlich stimmen?",
+  "a": "Die Ausbildungsstätte muss nach Art und Einrichtung für die Ausbildung geeignet sein. Und die Zahl der Auszubildenden muss in einem angemessenen Verhältnis zur Zahl der Ausbildungsplätze oder der beschäftigten Fachkräfte stehen, es sei denn, die Ausbildung ist trotzdem nicht gefährdet.",
+  "key": [
+   "geeignete Art und Einrichtung",
+   "angemessene Zahl der Auszubildenden"
+  ],
+  "quote": "Auszubildende dürfen nur eingestellt und ausgebildet werden, wenn 1. die Ausbildungsstätte nach Art und Einrichtung für die Berufsausbildung geeignet ist und 2. die Zahl der Auszubildenden in einem angemessenen Verhältnis zur Zahl der Ausbildungsplätze oder zur Zahl der beschäftigten Fachkräfte steht, es sei denn, dass anderenfalls die Berufsausbildung nicht gefährdet wird.",
+  "src": "source:gesetze/bbig_2005__par-27.txt",
+  "p": 1,
+  "covers": [
+   "1.3"
+  ]
+ },
+ {
+  "id": "aevo-verhaeltnis-ausnahme",
+  "deck": "planung",
+  "q": "In einem Betrieb ist die Zahl der Auszubildenden im Verhältnis zu den Fachkräften und Ausbildungsplätzen zu hoch. Unter welcher Bedingung steht das der Ausbildung trotzdem nicht entgegen?",
+  "a": "Wenn die Berufsausbildung dadurch nicht gefährdet wird.",
+  "key": [
+   "Ausbildung nicht gefährdet"
+  ],
+  "quote": "Auszubildende dürfen nur eingestellt und ausgebildet werden, wenn […] 2. die Zahl der Auszubildenden in einem angemessenen Verhältnis zur Zahl der Ausbildungsplätze oder zur Zahl der beschäftigten Fachkräfte steht, es sei denn, dass anderenfalls die Berufsausbildung nicht gefährdet wird.",
+  "src": "source:gesetze/bbig_2005__par-27.txt",
+  "p": 2,
+  "covers": [
+   "1.3"
+  ]
+ },
+ {
+  "id": "aevo-luecken-extern-ausgleichen",
+  "deck": "planung",
+  "q": "Eine kleine Firma kann einen Teil der vorgeschriebenen Inhalte nicht selbst vermitteln. Kann sie trotzdem als Ausbildungsstätte geeignet sein?",
+  "a": "Ja. Sie gilt als geeignet, wenn die fehlenden Inhalte durch Ausbildungsmaßnahmen außerhalb der Ausbildungsstätte vermittelt werden.",
+  "key": [
+   "ja",
+   "Ausgleich durch externe Maßnahmen"
+  ],
+  "quote": "Eine Ausbildungsstätte, in der die erforderlichen beruflichen Fertigkeiten, Kenntnisse und Fähigkeiten nicht im vollen Umfang vermittelt werden können, gilt als geeignet, wenn diese durch Ausbildungsmaßnahmen außerhalb der Ausbildungsstätte vermittelt werden.",
+  "src": "source:gesetze/bbig_2005__par-27.txt",
+  "p": 1,
+  "covers": [
+   "1.3",
+   "2.6"
+  ]
+ },
+ {
+  "id": "aevo-anerkennung-landwirtschaft-hauswirtschaft",
+  "deck": "planung",
+  "q": "Ein Bauernhof und ein Betrieb der Hauswirtschaft wollen in Berufen ihres Bereichs ausbilden. Was brauchen beide unbedingt, damit ihre Ausbildungsstätte nach Art und Einrichtung geeignet ist?",
+  "a": "Sie müssen von der nach Landesrecht zuständigen Behörde als Ausbildungsstätte anerkannt sein.",
+  "key": [
+   "Anerkennung als Ausbildungsstätte",
+   "Behörde nach Landesrecht"
+  ],
+  "quote": "Eine Ausbildungsstätte ist nach Art und Einrichtung für die Berufsausbildung in Berufen der Landwirtschaft, einschließlich der ländlichen Hauswirtschaft, nur geeignet, wenn sie von der nach Landesrecht zuständigen Behörde als Ausbildungsstätte anerkannt ist. […] Eine Ausbildungsstätte ist nach Art und Einrichtung für die Berufsausbildung in Berufen der Hauswirtschaft nur geeignet, wenn sie von der nach Landesrecht zuständigen Behörde als Ausbildungsstätte anerkannt ist.",
+  "src": "source:gesetze/bbig_2005__par-27.txt",
+  "p": 2,
+  "covers": [
+   "1.3"
+  ]
+ },
+ {
+  "id": "aevo-mindestanforderungen-hof",
+  "deck": "planung",
+  "q": "Für Ausbildungsstätten der Landwirtschaft kann ein Bundesministerium Mindestanforderungen festsetzen. Auf welche drei Merkmale beziehen sie sich?",
+  "a": "Auf die Größe, die Einrichtung und den Bewirtschaftungszustand der Ausbildungsstätte.",
+  "key": [
+   "Größe",
+   "Einrichtung",
+   "Bewirtschaftungszustand"
+  ],
+  "quote": "Das Bundesministerium für Ernährung und Landwirtschaft kann im Einvernehmen mit dem Bundesministerium für Bildung und Forschung nach Anhörung des Hauptausschusses des Bundesinstituts für Berufsbildung durch Rechtsverordnung, die nicht der Zustimmung des Bundesrates bedarf, Mindestanforderungen für die Größe, die Einrichtung und den Bewirtschaftungszustand der Ausbildungsstätte festsetzen.",
+  "src": "source:gesetze/bbig_2005__par-27.txt",
+  "p": 3,
+  "covers": [
+   "1.3"
+  ]
+ },
+ {
+  "id": "aevo-vertrag-nennt-externe-massnahmen",
+  "deck": "planung",
+  "q": "Ein Betrieb schickt Auszubildende für einzelne Inhalte in Kurse außerhalb des Betriebs. Muss das in der Vertragsabfassung stehen?",
+  "a": "Ja. Dort sind mindestens die Ausbildungsstätte und die Ausbildungsmaßnahmen außerhalb der Ausbildungsstätte anzugeben.",
+  "key": [
+   "ja, Pflichtangabe",
+   "Ausbildungsstätte und externe Maßnahmen"
+  ],
+  "quote": "In die Vertragsabfassung sind mindestens aufzunehmen […] 4. die Ausbildungsstätte und Ausbildungsmaßnahmen außerhalb der Ausbildungsstätte,",
+  "src": "source:gesetze/bbig_2005__par-11.txt",
+  "p": 2,
+  "covers": [
+   "1.3",
+   "2.3"
+  ]
+ },
+ {
+  "id": "aevo-einstellen-oder-ausbilden",
+  "deck": "planung",
+  "q": "Welche Eignung braucht man, um Auszubildende einzustellen, und welche, um sie auszubilden?",
+  "a": "Zum Einstellen muss man persönlich geeignet sein. Zum Ausbilden muss man persönlich und fachlich geeignet sein.",
+  "key": [
+   "einstellen: persönlich",
+   "ausbilden: persönlich und fachlich"
+  ],
+  "quote": "Auszubildende darf nur einstellen, wer persönlich geeignet ist. Auszubildende darf nur ausbilden, wer persönlich und fachlich geeignet ist.",
+  "src": "source:gesetze/bbig_2005__par-28.txt",
+  "p": 1,
+  "covers": [
+   "1.4"
+  ]
+ },
+ {
+  "id": "aevo-chefin-ohne-fachliche-eignung",
+  "deck": "planung",
+  "q": "Frau Kurt ist persönlich geeignet, aber nicht fachlich. Wie kann sie trotzdem Auszubildende einstellen?",
+  "a": "Sie muss persönlich und fachlich geeignete Ausbilder oder Ausbilderinnen bestellen. Diese müssen die Inhalte in der Ausbildungsstätte unmittelbar, verantwortlich und in wesentlichem Umfang vermitteln.",
+  "key": [
+   "geeignete Ausbilder bestellen",
+   "unmittelbar, verantwortlich, in wesentlichem Umfang"
+  ],
+  "quote": "Auszubildende darf nur einstellen, wer persönlich geeignet ist. […] Wer fachlich nicht geeignet ist oder wer nicht selbst ausbildet, darf Auszubildende nur dann einstellen, wenn er persönlich und fachlich geeignete Ausbilder oder Ausbilderinnen bestellt, die die Ausbildungsinhalte in der Ausbildungsstätte unmittelbar, verantwortlich und in wesentlichem Umfang vermitteln.",
+  "src": "source:gesetze/bbig_2005__par-28.txt",
+  "p": 1,
+  "covers": [
+   "1.4"
+  ]
+ },
+ {
+  "id": "aevo-digital-mobil-ausbilden",
+  "deck": "planung",
+  "q": "Eine Ausbilderin möchte einen angemessenen Teil der Inhalte per Videokonferenz vermitteln. Welche drei Bedingungen müssen dafür erfüllt sein?",
+  "a": "Es wird Informationstechnik eingesetzt. Die Inhalte und die Aufenthaltsorte sind für das Lernen auf Distanz geeignet. Die Qualität ist gleichwertig mit der Vermittlung bei gemeinsamer Anwesenheit am gleichen Ort.",
+  "key": [
+   "Informationstechnik",
+   "Inhalte und Orte geeignet",
+   "gleichwertige Qualität"
+  ],
+  "quote": "Eine unmittelbare Vermittlung der Ausbildungsinhalte ist in angemessenem Umfang auch als digitales mobiles Ausbilden ohne gleichzeitige Anwesenheit der Auszubildenden und ihrer Ausbilder oder Ausbilderinnen am gleichen Ort möglich, wenn 1. für die Vermittlung Informationstechnik eingesetzt wird, 2. die Ausbildungsinhalte und die Orte, an denen sich die Auszubildenden und ihre Ausbilder oder Ausbilderinnen jeweils aufhalten, für die Vermittlung von Ausbildungsinhalten auf Distanz geeignet sind und 3. die Qualität der Vermittlung derjenigen bei gleichzeitiger Anwesenheit der Auszubildenden und ihrer Ausbilder oder Ausbilderinnen am gleichen Ort gleichwertig ist;",
+  "src": "source:gesetze/bbig_2005__par-28.txt",
+  "p": 2,
+  "covers": [
+   "1.4"
+  ]
+ },
+ {
+  "id": "aevo-digital-gleichwertige-qualitaet",
+  "deck": "planung",
+  "q": "Woran erkennt man insbesondere, dass das Ausbilden auf Distanz genauso gut ist wie das Ausbilden am gleichen Ort? Nenne, was der Ausbilder oder die Ausbilderin dafür tun muss.",
+  "a": "Der Ausbilder oder die Ausbilderin ist zu den betriebsüblichen Zeiten jederzeit erreichbar, steuert und begleitet den Lernprozess und kontrolliert die Lernfortschritte.",
+  "key": [
+   "erreichbar",
+   "Lernprozess steuern und begleiten",
+   "Fortschritte kontrollieren"
+  ],
+  "quote": "3. die Qualität der Vermittlung derjenigen bei gleichzeitiger Anwesenheit der Auszubildenden und ihrer Ausbilder oder Ausbilderinnen am gleichen Ort gleichwertig ist; dies ist insbesondere der Fall, wenn der Ausbilder oder die Ausbilderin jederzeit zu den betriebsüblichen Zeiten für den Auszubildenden oder die Auszubildende erreichbar ist, den Lernprozess steuert und begleitet sowie die Lernfortschritte kontrolliert.",
+  "src": "source:gesetze/bbig_2005__par-28.txt",
+  "p": 3,
+  "covers": [
+   "1.4"
+  ]
+ },
+ {
+  "id": "aevo-ausbildungshelfer",
+  "deck": "planung",
+  "q": "Ein erfahrener Geselle ohne Ausbildereignung soll Auszubildenden etwas beibringen. Unter welchen Bedingungen darf er mitwirken?",
+  "a": "Er handelt unter der Verantwortung des Ausbilders oder der Ausbilderin. Er besitzt die beruflichen Fertigkeiten, Kenntnisse und Fähigkeiten, die für die Vermittlung nötig sind. Und er ist persönlich geeignet.",
+  "key": [
+   "Verantwortung beim Ausbilder",
+   "berufliches Können",
+   "persönlich geeignet"
+  ],
+  "quote": "Unter der Verantwortung des Ausbilders oder der Ausbilderin kann bei der Berufsausbildung mitwirken, wer selbst nicht Ausbilder oder Ausbilderin ist, aber abweichend von den besonderen Voraussetzungen des § 30 die für die Vermittlung von Ausbildungsinhalten erforderlichen beruflichen Fertigkeiten, Kenntnisse und Fähigkeiten besitzt und persönlich geeignet ist.",
+  "src": "source:gesetze/bbig_2005__par-28.txt",
+  "p": 1,
+  "covers": [
+   "1.4"
+  ]
+ },
+ {
+  "id": "aevo-persoenlich-ungeeignet",
+  "deck": "planung",
+  "q": "Wann ist jemand nach dem Berufsbildungsgesetz insbesondere persönlich nicht geeignet? Nenne beide Fälle aus dem Gesetz.",
+  "a": "Wenn er oder sie Kinder und Jugendliche nicht beschäftigen darf. Oder wenn er oder sie wiederholt oder schwer gegen das Berufsbildungsgesetz oder die darauf beruhenden Vorschriften verstoßen hat.",
+  "key": [
+   "Beschäftigungsverbot für Kinder und Jugendliche",
+   "wiederholte oder schwere Verstöße"
+  ],
+  "quote": "Persönlich nicht geeignet ist insbesondere, wer 1. Kinder und Jugendliche nicht beschäftigen darf oder 2. wiederholt oder schwer gegen dieses Gesetz oder die auf Grund dieses Gesetzes erlassenen Vorschriften und Bestimmungen verstoßen hat.",
+  "src": "source:gesetze/bbig_2005__par-29.txt",
+  "p": 1,
+  "covers": [
+   "1.4"
+  ]
+ },
+ {
+  "id": "aevo-fachliche-eignung-bestandteile",
+  "deck": "planung",
+  "q": "Eine sehr gute Fachkraft beherrscht ihren Beruf, weiß aber nicht, wie man Inhalte vermittelt. Warum reicht das für die fachliche Eignung nicht?",
+  "a": "Zur fachlichen Eignung gehören neben den beruflichen auch die berufs- und arbeitspädagogischen Fertigkeiten, Kenntnisse und Fähigkeiten, die für die Vermittlung der Inhalte nötig sind.",
+  "key": [
+   "berufliches Können",
+   "berufs- und arbeitspädagogisches Können"
+  ],
+  "quote": "Fachlich geeignet ist, wer die beruflichen sowie die berufs- und arbeitspädagogischen Fertigkeiten, Kenntnisse und Fähigkeiten besitzt, die für die Vermittlung der Ausbildungsinhalte erforderlich sind.",
+  "src": "source:gesetze/bbig_2005__par-30.txt",
+  "p": 1,
+  "covers": [
+   "1.4"
+  ]
+ },
+ {
+  "id": "aevo-abschluss-plus-praxis",
+  "deck": "planung",
+  "q": "Nora hat gestern die Abschlussprüfung im passenden Beruf bestanden und noch nie in diesem Beruf gearbeitet. Was fehlt ihr nach der Grundregel noch, um die erforderlichen beruflichen Fertigkeiten, Kenntnisse und Fähigkeiten für das Ausbilden zu besitzen?",
+  "a": "Sie muss noch eine angemessene Zeit in ihrem Beruf praktisch tätig gewesen sein. Die Prüfung in der passenden Fachrichtung allein reicht nicht.",
+  "key": [
+   "angemessene Zeit",
+   "praktische Tätigkeit im Beruf"
+  ],
+  "quote": "Die erforderlichen beruflichen Fertigkeiten, Kenntnisse und Fähigkeiten besitzt, wer 1. die Abschlussprüfung in einer dem Ausbildungsberuf entsprechenden Fachrichtung bestanden hat, […] und eine angemessene Zeit in seinem Beruf praktisch tätig gewesen ist.",
+  "src": "source:gesetze/bbig_2005__par-30.txt",
+  "p": 1,
+  "covers": [
+   "1.4"
+  ]
+ },
+ {
+  "id": "aevo-auslaendischer-abschluss-eignung",
+  "deck": "planung",
+  "q": "Herr Silva hat seinen passenden Berufsabschluss im Ausland erworben. Was muss dazukommen, damit er die erforderlichen beruflichen Fertigkeiten, Kenntnisse und Fähigkeiten zum Ausbilden besitzt?",
+  "a": "Die Gleichwertigkeit des Abschlusses muss festgestellt worden sein, und er muss eine angemessene Zeit in seinem Beruf praktisch tätig gewesen sein.",
+  "key": [
+   "Gleichwertigkeit festgestellt",
+   "angemessene Praxiszeit"
+  ],
+  "quote": "Die erforderlichen beruflichen Fertigkeiten, Kenntnisse und Fähigkeiten besitzt, wer […] 5. im Ausland einen Bildungsabschluss in einer dem Ausbildungsberuf entsprechenden Fachrichtung erworben hat, dessen Gleichwertigkeit nach dem Berufsqualifikationsfeststellungsgesetz oder anderen rechtlichen Regelungen festgestellt worden ist und eine angemessene Zeit in seinem Beruf praktisch tätig gewesen ist.",
+  "src": "source:gesetze/bbig_2005__par-30.txt",
+  "p": 2,
+  "covers": [
+   "1.4"
+  ]
+ },
+ {
+  "id": "aevo-eignung-widerruflich-zuerkannt",
+  "deck": "planung",
+  "q": "Jemand erfüllt die üblichen Voraussetzungen der fachlichen Eignung nicht. Gibt es trotzdem einen Weg, und wer entscheidet darüber?",
+  "a": "Ja. Die nach Landesrecht zuständige Behörde kann die fachliche Eignung zuerkennen. Sie hört vorher die zuständige Stelle an, und die Zuerkennung ist widerruflich.",
+  "key": [
+   "Behörde nach Landesrecht",
+   "Anhörung der zuständigen Stelle",
+   "widerruflich"
+  ],
+  "quote": "Die nach Landesrecht zuständige Behörde kann Personen, die die Voraussetzungen des Absatzes 2, 4 oder 5 nicht erfüllen, die fachliche Eignung nach Anhörung der zuständigen Stelle widerruflich zuerkennen.",
+  "src": "source:gesetze/bbig_2005__par-30.txt",
+  "p": 2,
+  "covers": [
+   "1.4"
+  ]
+ },
+ {
+  "id": "aevo-handwerk-meister-eignung",
+  "deck": "planung",
+  "q": "In einem zulassungspflichtigen Handwerk soll ausgebildet werden. In welchem Handwerk muss jemand die Meisterprüfung bestanden haben, damit sie zur fachlichen Eignung führt?",
+  "a": "In dem Handwerk, in dem ausgebildet werden soll, oder in einem damit verwandten Handwerk.",
+  "key": [
+   "gleiches Handwerk",
+   "oder verwandtes Handwerk"
+  ],
+  "quote": "In einem zulassungspflichtigen Handwerk besitzt die fachliche Eignung, wer 1. die Meisterprüfung in dem zulassungspflichtigen Handwerk, in dem ausgebildet werden soll, oder in einem mit diesem verwandten Handwerk bestanden hat oder",
+  "src": "source:gesetze/hwo__par-22b.txt",
+  "p": 2,
+  "covers": [
+   "1.4"
+  ]
+ },
+ {
+  "id": "aevo-handwerk-teil-vier-nachweis",
+  "deck": "planung",
+  "q": "Im Handwerk kann verlangt werden, dass berufs- und arbeitspädagogische Kenntnisse gesondert nachgewiesen werden. Welcher Teil der Meisterprüfung gilt als dieser Nachweis?",
+  "a": "Teil IV der Meisterprüfung. Wer ihn bestanden hat, hat den Nachweis erbracht.",
+  "key": [
+   "Teil IV der Meisterprüfung"
+  ],
+  "quote": "Das Bundesministerium für Wirtschaft und Klimaschutz kann nach Anhörung des Hauptausschusses des Bundesinstituts für Berufsbildung durch Rechtsverordnung, die nicht der Zustimmung des Bundesrates bedarf, bestimmen, dass der Erwerb berufs- und arbeitspädagogischer Fertigkeiten, Kenntnisse und Fähigkeiten gesondert nachzuweisen ist. Dabei können Inhalt, Umfang und Abschluss der Maßnahmen für den Nachweis geregelt werden. Das Bestehen des Teils IV der Meisterprüfung gilt als Nachweis.",
+  "src": "source:gesetze/hwo__par-22b.txt",
+  "p": 2,
+  "covers": [
+   "1.4"
+  ]
+ },
+ {
+  "id": "aevo-handwerk-zulassungsfrei-geselle",
+  "deck": "planung",
+  "q": "In einem zulassungsfreien Handwerk hat eine Mitarbeiterin die passende Gesellenprüfung, aber keine Meisterprüfung. Kann sie die beruflichen Kenntnisse besitzen, die für die fachliche Eignung nötig sind?",
+  "a": "Ja. Es genügt die Gesellen- oder Abschlussprüfung in der entsprechenden Fachrichtung, wenn sie außerdem eine angemessene Zeit in ihrem Beruf praktisch tätig gewesen ist.",
+  "key": [
+   "ja",
+   "passende Gesellenprüfung",
+   "plus Praxiszeit"
+  ],
+  "quote": "In einem zulassungsfreien Handwerk oder einem handwerksähnlichen Gewerbe besitzt die für die fachliche Eignung erforderlichen beruflichen Fertigkeiten, Kenntnisse und Fähigkeiten, wer […] 2. die Gesellen- oder Abschlussprüfung in einer dem Ausbildungsberuf entsprechenden Fachrichtung bestanden hat, […] und eine angemessene Zeit in seinem Beruf praktisch tätig gewesen ist.",
+  "src": "source:gesetze/hwo__par-22b.txt",
+  "p": 3,
+  "covers": [
+   "1.4"
+  ]
+ },
+ {
+  "id": "aevo-zustaendige-stelle-hwk-ihk",
+  "deck": "planung",
+  "q": "Welche Kammer ist grundsätzlich zuständige Stelle für Berufe der Handwerksordnung, welche für nichthandwerkliche Gewerbeberufe?",
+  "a": "Für Berufe der Handwerksordnung ist es die Handwerkskammer, für nichthandwerkliche Gewerbeberufe die Industrie- und Handelskammer.",
+  "key": [
+   "Handwerk: Handwerkskammer",
+   "nichthandwerklich: IHK"
+  ],
+  "quote": "Für die Berufsbildung in Berufen der Handwerksordnung ist die Handwerkskammer zuständige Stelle im Sinne dieses Gesetzes. […] Für die Berufsbildung in nichthandwerklichen Gewerbeberufen ist die Industrie- und Handelskammer zuständige Stelle im Sinne dieses Gesetzes.",
+  "src": "source:gesetze/bbig_2005__par-71.txt",
+  "p": 1,
+  "covers": [
+   "1.5"
+  ]
+ },
+ {
+  "id": "aevo-buerokauffrau-im-handwerksbetrieb",
+  "deck": "planung",
+  "q": "Ein Betrieb eines zulassungspflichtigen Handwerks bildet im eigenen Büro eine Kauffrau aus, also in einem nichthandwerklichen Beruf. Welche Kammer ist zuständig?",
+  "a": "Die Handwerkskammer. Findet die Ausbildung in einem Handwerksbetrieb statt, ist sie abweichend von den sonstigen Regeln die zuständige Stelle.",
+  "key": [
+   "Handwerkskammer",
+   "es zählt der Betrieb"
+  ],
+  "quote": "Soweit die Berufsausbildungsvorbereitung, die Berufsausbildung und die berufliche Umschulung in Betrieben zulassungspflichtiger Handwerke, zulassungsfreier Handwerke und handwerksähnlicher Gewerbe durchgeführt wird, ist abweichend von den Absätzen 2 bis 6 die Handwerkskammer zuständige Stelle im Sinne dieses Gesetzes.",
+  "src": "source:gesetze/bbig_2005__par-71.txt",
+  "p": 2,
+  "covers": [
+   "1.5"
+  ]
+ },
+ {
+  "id": "aevo-zustaendige-stelle-freie-berufe",
+  "deck": "planung",
+  "q": "Eine Zahnarztpraxis und eine Apotheke bilden Fachangestellte im Bereich der Gesundheitsdienstberufe aus. Ist dafür die Industrie- und Handelskammer zuständig?",
+  "a": "Nein. Zuständig sind, jeweils für ihren Bereich, die Ärzte-, Zahnärzte-, Tierärzte- und Apothekerkammern.",
+  "key": [
+   "nein",
+   "Kammer des jeweiligen Heilberufs"
+  ],
+  "quote": "Für die Berufsbildung der Fachangestellten im Bereich der Gesundheitsdienstberufe sind jeweils für ihren Bereich die Ärzte-, Zahnärzte-, Tierärzte- und Apothekerkammern zuständige Stelle im Sinne dieses Gesetzes.",
+  "src": "source:gesetze/bbig_2005__par-71.txt",
+  "p": 3,
+  "covers": [
+   "1.5"
+  ]
+ },
+ {
+  "id": "aevo-kammer-ueberwacht-und-beraet",
+  "deck": "planung",
+  "q": "Die zuständige Stelle überwacht die Berufsbildung nicht nur. Welche zweite Aufgabe hat sie gegenüber den Beteiligten der Berufsbildung, und wen muss sie dafür einsetzen?",
+  "a": "Sie fördert die Berufsbildung durch Beratung der beteiligten Personen. Dafür muss sie Berater oder Beraterinnen bestellen.",
+  "key": [
+   "Beratung",
+   "Berater bestellen"
+  ],
+  "quote": "Die zuständige Stelle überwacht die Durchführung 1. der Berufsausbildungsvorbereitung, 2. der Berufsausbildung und 3. der beruflichen Umschulung und fördert diese durch Beratung der an der Berufsbildung beteiligten Personen. Sie hat zu diesem Zweck Berater oder Beraterinnen zu bestellen.",
+  "src": "source:gesetze/bbig_2005__par-76.txt",
+  "p": 1,
+  "covers": [
+   "1.5"
+  ]
+ },
+ {
+  "id": "aevo-kammer-auskunft-besichtigung",
+  "deck": "planung",
+  "q": "Die zuständige Stelle will einen Ausbildungsbetrieb überprüfen und verlangt Einblick. Wozu ist der Ausbildende verpflichtet?",
+  "a": "Er muss die für die Überwachung nötigen Auskünfte erteilen, Unterlagen vorlegen und die Besichtigung der Ausbildungsstätte gestatten.",
+  "key": [
+   "Auskünfte erteilen",
+   "Unterlagen vorlegen",
+   "Besichtigung gestatten"
+  ],
+  "quote": "Ausbildende, Umschulende und Anbieter von Maßnahmen der Berufsausbildungsvorbereitung sind auf Verlangen verpflichtet, die für die Überwachung notwendigen Auskünfte zu erteilen und Unterlagen vorzulegen sowie die Besichtigung der Ausbildungsstätten zu gestatten.",
+  "src": "source:gesetze/bbig_2005__par-76.txt",
+  "p": 1,
+  "covers": [
+   "1.5"
+  ]
+ },
+ {
+  "id": "aevo-auskunft-verweigern",
+  "deck": "planung",
+  "q": "Die zuständige Stelle stellt einem auskunftspflichtigen Ausbildenden eine Frage. Mit der Antwort würde er sich selbst der Gefahr strafgerichtlicher Verfolgung aussetzen. Muss er antworten?",
+  "a": "Nein, er kann die Auskunft auf solche Fragen verweigern. Das gilt auch, wenn ihm ein Verfahren nach dem Gesetz über Ordnungswidrigkeiten droht.",
+  "key": [
+   "Auskunft darf verweigert werden",
+   "Gefahr der Verfolgung"
+  ],
+  "quote": "Auskunftspflichtige können die Auskunft auf solche Fragen verweigern, deren Beantwortung sie selbst oder einen der in § 52 der Strafprozessordnung bezeichneten Angehörigen der Gefahr strafgerichtlicher Verfolgung oder eines Verfahrens nach dem Gesetz über Ordnungswidrigkeiten aussetzen würde.",
+  "src": "source:gesetze/bbig_2005__par-76.txt",
+  "p": 3,
+  "covers": [
+   "1.5"
+  ]
+ },
+ {
+  "id": "aevo-kammer-wacht-ueber-eignung",
+  "deck": "planung",
+  "q": "Wer muss darüber wachen, dass Betriebe und Ausbilder geeignet sind, und welche Arten der Eignung gehören dazu?",
+  "a": "Die zuständige Stelle. Sie wacht über die Eignung der Ausbildungsstätte sowie über die persönliche und die fachliche Eignung.",
+  "key": [
+   "zuständige Stelle",
+   "Ausbildungsstätte",
+   "persönliche und fachliche Eignung"
+  ],
+  "quote": "Die zuständige Stelle hat darüber zu wachen, dass die Eignung der Ausbildungsstätte sowie die persönliche und fachliche Eignung vorliegen.",
+  "src": "source:gesetze/bbig_2005__par-32.txt",
+  "p": 1,
+  "covers": [
+   "1.5"
+  ]
+ },
+ {
+  "id": "aevo-mangel-behebbar-frist",
+  "deck": "planung",
+  "q": "Die zuständige Stelle stellt bei einem Betrieb einen Mangel der Eignung fest. Er lässt sich beheben, und eine Gefährdung Auszubildender ist nicht zu erwarten. Was muss sie tun?",
+  "a": "Sie muss den Ausbildenden auffordern, den Mangel innerhalb einer von ihr gesetzten Frist zu beseitigen.",
+  "key": [
+   "Aufforderung zur Beseitigung",
+   "Frist der zuständigen Stelle"
+  ],
+  "quote": "Werden Mängel der Eignung festgestellt, so hat die zuständige Stelle, falls der Mangel zu beheben und eine Gefährdung Auszubildender nicht zu erwarten ist, Ausbildende aufzufordern, innerhalb einer von ihr gesetzten Frist den Mangel zu beseitigen.",
+  "src": "source:gesetze/bbig_2005__par-32.txt",
+  "p": 1,
+  "covers": [
+   "1.5"
+  ]
+ },
+ {
+  "id": "aevo-mangel-meldung-behoerde",
+  "deck": "planung",
+  "q": "In welchen drei Fällen muss die zuständige Stelle einen Mangel der Eignung an die nach Landesrecht zuständige Behörde melden?",
+  "a": "Wenn der Mangel nicht zu beheben ist, wenn eine Gefährdung Auszubildender zu erwarten ist oder wenn der Mangel nicht innerhalb der gesetzten Frist beseitigt wird.",
+  "key": [
+   "nicht behebbar",
+   "Gefährdung zu erwarten",
+   "Frist versäumt"
+  ],
+  "quote": "Ist der Mangel der Eignung nicht zu beheben oder ist eine Gefährdung Auszubildender zu erwarten oder wird der Mangel nicht innerhalb der gesetzten Frist beseitigt, so hat die zuständige Stelle dies der nach Landesrecht zuständigen Behörde mitzuteilen.",
+  "src": "source:gesetze/bbig_2005__par-32.txt",
+  "p": 2,
+  "covers": [
+   "1.5"
+  ]
+ },
+ {
+  "id": "aevo-untersagung-kann-oder-muss",
+  "deck": "planung",
+  "q": "Einmal ist die Ausbildungsstätte nicht mehr geeignet, einmal fehlt die fachliche Eignung. In welchem Fall muss die Behörde das Einstellen und Ausbilden untersagen, in welchem kann sie es?",
+  "a": "Fehlt die persönliche oder fachliche Eignung, muss sie es untersagen. Liegen die Voraussetzungen für die Ausbildungsstätte (§ 27) nicht oder nicht mehr vor, kann sie es für diese Ausbildungsstätte untersagen.",
+  "key": [
+   "Person ungeeignet: muss",
+   "Ausbildungsstätte ungeeignet: kann"
+  ],
+  "quote": "Die nach Landesrecht zuständige Behörde kann für eine bestimmte Ausbildungsstätte das Einstellen und Ausbilden untersagen, wenn die Voraussetzungen nach § 27 nicht oder nicht mehr vorliegen. […] Die nach Landesrecht zuständige Behörde hat das Einstellen und Ausbilden zu untersagen, wenn die persönliche oder fachliche Eignung nicht oder nicht mehr vorliegt.",
+  "src": "source:gesetze/bbig_2005__par-33.txt",
+  "p": 1,
+  "covers": [
+   "1.5",
+   "1.4"
+  ]
+ },
+ {
+  "id": "aevo-anhoerung-vor-untersagung",
+  "deck": "planung",
+  "q": "Wer muss grundsätzlich angehört werden, bevor die Behörde einem Betrieb das Einstellen und Ausbilden untersagt?",
+  "a": "Die Beteiligten und die zuständige Stelle. Im Fall des § 29 Nummer 1 BBiG entfällt die Anhörung.",
+  "key": [
+   "Beteiligte",
+   "zuständige Stelle"
+  ],
+  "quote": "Vor der Untersagung sind die Beteiligten und die zuständige Stelle zu hören. Dies gilt nicht im Falle des § 29 Nummer 1.",
+  "src": "source:gesetze/bbig_2005__par-33.txt",
+  "p": 2,
+  "covers": [
+   "1.5"
+  ]
+ },
+ {
+  "id": "aevo-kammer-regelt-luecken",
+  "deck": "planung",
+  "q": "Für eine Frage zur Durchführung der Berufsausbildung gibt es keine Vorschrift. Wer regelt sie?",
+  "a": "Die zuständige Stelle. Sie regelt die Durchführung der Berufsausbildung im Rahmen des Berufsbildungsgesetzes.",
+  "key": [
+   "zuständige Stelle",
+   "im Rahmen des Gesetzes"
+  ],
+  "quote": "Soweit Vorschriften nicht bestehen, regelt die zuständige Stelle die Durchführung der Berufsausbildung im Rahmen dieses Gesetzes.",
+  "src": "source:gesetze/bbig_2005__par-9.txt",
+  "p": 3,
+  "covers": [
+   "1.5"
+  ]
+ },
+ {
+  "id": "aevo-azubi-ist-arbeitnehmer",
+  "deck": "planung",
+  "q": "Zählen Auszubildende im Sinne des Betriebsverfassungsgesetzes grundsätzlich zu den Arbeitnehmern eines Betriebs?",
+  "a": "Ja. Arbeitnehmer sind Arbeiter und Angestellte einschließlich der zu ihrer Berufsausbildung Beschäftigten.",
+  "key": [
+   "ja",
+   "zur Berufsausbildung Beschäftigte zählen mit"
+  ],
+  "quote": "Arbeitnehmer (Arbeitnehmerinnen und Arbeitnehmer) im Sinne dieses Gesetzes sind Arbeiter und Angestellte einschließlich der zu ihrer Berufsausbildung Beschäftigten, unabhängig davon, ob sie im Betrieb, im Außendienst oder mit Telearbeit beschäftigt werden.",
+  "src": "source:gesetze/betrvg__par-5.txt",
+  "p": 1,
+  "covers": [
+   "1.6"
+  ]
+ },
+ {
+  "id": "aevo-bildungsbedarf-ermitteln",
+  "deck": "planung",
+  "q": "Der Betriebsrat möchte wissen, welche Qualifizierung die Belegschaft braucht. Was kann er vom Arbeitgeber verlangen?",
+  "a": "Der Arbeitgeber muss auf Verlangen den Berufsbildungsbedarf ermitteln und mit dem Betriebsrat über Fragen der Berufsbildung beraten. Der Betriebsrat kann dazu Vorschläge machen.",
+  "key": [
+   "Bedarf ermitteln",
+   "mit Betriebsrat beraten"
+  ],
+  "quote": "Der Arbeitgeber hat auf Verlangen des Betriebsrats den Berufsbildungsbedarf zu ermitteln und mit ihm Fragen der Berufsbildung der Arbeitnehmer des Betriebs zu beraten. Hierzu kann der Betriebsrat Vorschläge machen.",
+  "src": "source:gesetze/betrvg__par-96.txt",
+  "p": 1,
+  "covers": [
+   "1.6"
+  ]
+ },
+ {
+  "id": "aevo-einigungsstelle-vermittelt",
+  "deck": "planung",
+  "q": "Arbeitgeber und Betriebsrat beraten über Maßnahmen der Berufsbildung nach § 96 BetrVG, werden sich aber nicht einig. Wer kann die Einigungsstelle anrufen, und was ist dort ihre Aufgabe?",
+  "a": "Beide Seiten können sie um Vermittlung anrufen. Die Einigungsstelle muss eine Einigung der Parteien versuchen.",
+  "key": [
+   "Arbeitgeber oder Betriebsrat",
+   "Vermittlung, Einigungsversuch"
+  ],
+  "quote": "Kommt im Rahmen der Beratung nach Absatz 1 eine Einigung über Maßnahmen der Berufsbildung nicht zustande, können der Arbeitgeber oder der Betriebsrat die Einigungsstelle um Vermittlung anrufen. Die Einigungsstelle hat eine Einigung der Parteien zu versuchen.",
+  "src": "source:gesetze/betrvg__par-96.txt",
+  "p": 2,
+  "covers": [
+   "1.6"
+  ]
+ },
+ {
+  "id": "aevo-teilnahme-an-bildung-ermoeglichen",
+  "deck": "planung",
+  "q": "Arbeitgeber und Betriebsrat müssen darauf achten, dass Arbeitnehmer an Maßnahmen der Berufsbildung teilnehmen können. Die Belange welcher drei Gruppen müssen sie dabei auch berücksichtigen?",
+  "a": "Die Belange älterer Arbeitnehmer, Teilzeitbeschäftigter und von Arbeitnehmern mit Familienpflichten.",
+  "key": [
+   "Ältere",
+   "Teilzeitbeschäftigte",
+   "Familienpflichten"
+  ],
+  "quote": "Arbeitgeber und Betriebsrat haben darauf zu achten, dass unter Berücksichtigung der betrieblichen Notwendigkeiten den Arbeitnehmern die Teilnahme an betrieblichen oder außerbetrieblichen Maßnahmen der Berufsbildung ermöglicht wird. Sie haben dabei auch die Belange älterer Arbeitnehmer, Teilzeitbeschäftigter und von Arbeitnehmern mit Familienpflichten zu berücksichtigen.",
+  "src": "source:gesetze/betrvg__par-96.txt",
+  "p": 2,
+  "covers": [
+   "1.6"
+  ]
+ },
+ {
+  "id": "aevo-lehrwerkstatt-beraten",
+  "deck": "planung",
+  "q": "Ein Arbeitgeber plant eine eigene Lehrwerkstatt für die betriebliche Berufsbildung. Welches Recht hat der Betriebsrat bei der Errichtung und Ausstattung nach § 97 Absatz 1 BetrVG?",
+  "a": "Ein Recht auf Beratung: Der Arbeitgeber muss mit ihm über Errichtung und Ausstattung betrieblicher Einrichtungen zur Berufsbildung beraten.",
+  "key": [
+   "Beratung",
+   "Errichtung und Ausstattung"
+  ],
+  "quote": "Der Arbeitgeber hat mit dem Betriebsrat über die Errichtung und Ausstattung betrieblicher Einrichtungen zur Berufsbildung, die Einführung betrieblicher Berufsbildungsmaßnahmen und die Teilnahme an außerbetrieblichen Berufsbildungsmaßnahmen zu beraten.",
+  "src": "source:gesetze/betrvg__par-97.txt",
+  "p": 2,
+  "covers": [
+   "1.6"
+  ]
+ },
+ {
+  "id": "aevo-neue-technik-qualifizierung",
+  "deck": "planung",
+  "q": "Durch eine geplante Umstellung des Arbeitgebers ändert sich die Tätigkeit der Beschäftigten, und ihre Kenntnisse reichen nicht mehr aus. Welches Recht hat der Betriebsrat, und was passiert ohne Einigung?",
+  "a": "Er hat bei der Einführung von Maßnahmen der betrieblichen Berufsbildung mitzubestimmen. Kommt keine Einigung zustande, entscheidet die Einigungsstelle.",
+  "key": [
+   "Mitbestimmung",
+   "sonst Einigungsstelle"
+  ],
+  "quote": "Hat der Arbeitgeber Maßnahmen geplant oder durchgeführt, die dazu führen, dass sich die Tätigkeit der betroffenen Arbeitnehmer ändert und ihre beruflichen Kenntnisse und Fähigkeiten zur Erfüllung ihrer Aufgaben nicht mehr ausreichen, so hat der Betriebsrat bei der Einführung von Maßnahmen der betrieblichen Berufsbildung mitzubestimmen. Kommt eine Einigung nicht zustande, so entscheidet die Einigungsstelle.",
+  "src": "source:gesetze/betrvg__par-97.txt",
+  "p": 2,
+  "covers": [
+   "1.6"
+  ]
+ },
+ {
+  "id": "aevo-durchfuehrung-mitbestimmung",
+  "deck": "planung",
+  "q": "Der Arbeitgeber will die Durchführung der betrieblichen Berufsbildung allein festlegen. Was gilt, und wer entscheidet im Streit?",
+  "a": "Der Betriebsrat hat bei der Durchführung mitzubestimmen. Gibt es keine Einigung, entscheidet die Einigungsstelle. Ihr Spruch ersetzt die Einigung.",
+  "key": [
+   "Mitbestimmung des Betriebsrats",
+   "Einigungsstelle entscheidet"
+  ],
+  "quote": "Der Betriebsrat hat bei der Durchführung von Maßnahmen der betrieblichen Berufsbildung mitzubestimmen. […] Kommt im Fall des Absatzes 1 oder über die nach Absatz 3 vom Betriebsrat vorgeschlagenen Teilnehmer eine Einigung nicht zustande, so entscheidet die Einigungsstelle. Der Spruch der Einigungsstelle ersetzt die Einigung zwischen Arbeitgeber und Betriebsrat.",
+  "src": "source:gesetze/betrvg__par-98.txt",
+  "p": 1,
+  "covers": [
+   "1.6"
+  ]
+ },
+ {
+  "id": "aevo-ausbilder-widerspruch-betriebsrat",
+  "deck": "planung",
+  "q": "Ein bestellter Ausbilder vernachlässigt seine Aufgaben. Was kann der Betriebsrat tun, und aus welchem anderen Grund könnte er das auch?",
+  "a": "Er kann die Abberufung des Ausbilders verlangen. Das kann er auch, wenn dem Ausbilder die persönliche oder fachliche Eignung im Sinne des Berufsbildungsgesetzes fehlt.",
+  "key": [
+   "Abberufung verlangen",
+   "Aufgaben vernachlässigt",
+   "Eignung fehlt"
+  ],
+  "quote": "Der Betriebsrat kann der Bestellung einer mit der Durchführung der betrieblichen Berufsbildung beauftragten Person widersprechen oder ihre Abberufung verlangen, wenn diese die persönliche oder fachliche, insbesondere die berufs- und arbeitspädagogische Eignung im Sinne des Berufsbildungsgesetzes nicht besitzt oder ihre Aufgaben vernachlässigt.",
+  "src": "source:gesetze/betrvg__par-98.txt",
+  "p": 1,
+  "covers": [
+   "1.6",
+   "1.4"
+  ]
+ },
+ {
+  "id": "aevo-streit-um-ausbilder-gericht",
+  "deck": "planung",
+  "q": "Der Betriebsrat widerspricht der Bestellung einer ungeeigneten Ausbilderin, der Arbeitgeber bleibt dabei. Wohin kann sich der Betriebsrat wenden, und was kann er beantragen?",
+  "a": "An das Arbeitsgericht. Er kann beantragen, dass dem Arbeitgeber aufgegeben wird, die Bestellung zu unterlassen.",
+  "key": [
+   "Arbeitsgericht",
+   "Bestellung unterlassen"
+  ],
+  "quote": "Der Betriebsrat kann der Bestellung einer mit der Durchführung der betrieblichen Berufsbildung beauftragten Person widersprechen oder ihre Abberufung verlangen, wenn diese die persönliche oder fachliche, insbesondere die berufs- und arbeitspädagogische Eignung im Sinne des Berufsbildungsgesetzes nicht besitzt oder ihre Aufgaben vernachlässigt. […] Kommt im Fall des Absatzes 2 eine Einigung nicht zustande, so kann der Betriebsrat beim Arbeitsgericht beantragen, dem Arbeitgeber aufzugeben, die Bestellung zu unterlassen oder die Abberufung durchzuführen.",
+  "src": "source:gesetze/betrvg__par-98.txt",
+  "p": 2,
+  "covers": [
+   "1.6"
+  ]
+ },
+ {
+  "id": "aevo-teilnehmer-vorschlagen",
+  "deck": "planung",
+  "q": "Der Arbeitgeber stellt Arbeitnehmer für eine außerbetriebliche Maßnahme der Berufsbildung frei. Kann der Betriebsrat Einfluss darauf nehmen, wer teilnimmt?",
+  "a": "Ja. Er kann Vorschläge für die Teilnahme von Arbeitnehmern oder Gruppen von Arbeitnehmern machen.",
+  "key": [
+   "ja",
+   "Vorschlagsrecht"
+  ],
+  "quote": "Führt der Arbeitgeber betriebliche Maßnahmen der Berufsbildung durch oder stellt er für außerbetriebliche Maßnahmen der Berufsbildung Arbeitnehmer frei oder trägt er die durch die Teilnahme von Arbeitnehmern an solchen Maßnahmen entstehenden Kosten ganz oder teilweise, so kann der Betriebsrat Vorschläge für die Teilnahme von Arbeitnehmern oder Gruppen von Arbeitnehmern des Betriebs an diesen Maßnahmen der beruflichen Bildung machen.",
+  "src": "source:gesetze/betrvg__par-98.txt",
+  "p": 3,
+  "covers": [
+   "1.6"
+  ]
+ },
+ {
+  "id": "aevo-jav-ab-fuenf",
+  "deck": "planung",
+  "q": "In einem Betrieb arbeiten in der Regel drei Arbeitnehmer unter 18 Jahren und vier volljährige Auszubildende. Wird dort eine Jugend- und Auszubildendenvertretung (JAV) gewählt?",
+  "a": "Ja. Nötig sind in der Regel mindestens fünf Arbeitnehmer, die unter 18 sind oder zu ihrer Berufsausbildung beschäftigt werden. Hier sind es sieben.",
+  "key": [
+   "ja",
+   "mindestens fünf",
+   "unter 18 oder in Ausbildung"
+  ],
+  "quote": "In Betrieben mit in der Regel mindestens fünf Arbeitnehmern, die das 18. Lebensjahr noch nicht vollendet haben (jugendliche Arbeitnehmer) oder die zu ihrer Berufsausbildung beschäftigt sind, werden Jugend- und Auszubildendenvertretungen gewählt.",
+  "src": "source:gesetze/betrvg__par-60.txt",
+  "p": 1,
+  "covers": [
+   "1.7"
+  ]
+ },
+ {
+  "id": "aevo-jav-waehlbar",
+  "deck": "planung",
+  "q": "Ein Auszubildender ist schon 30 Jahre alt. Ist er für die JAV wählbar? Begründe mit der Grundregel.",
+  "a": "Ja. Wählbar sind alle Arbeitnehmer des Betriebs, die noch nicht 25 sind oder die zu ihrer Berufsausbildung beschäftigt sind. Bei Auszubildenden kommt es daher nicht auf das Alter an.",
+  "key": [
+   "ja",
+   "unter 25 oder in Ausbildung"
+  ],
+  "quote": "Wählbar sind alle Arbeitnehmer des Betriebs, die das 25. Lebensjahr noch nicht vollendet haben oder die zu ihrer Berufsausbildung beschäftigt sind;",
+  "src": "source:gesetze/betrvg__par-61.txt",
+  "p": 1,
+  "covers": [
+   "1.7"
+  ]
+ },
+ {
+  "id": "aevo-jav-nicht-zugleich-betriebsrat",
+  "deck": "planung",
+  "q": "Eine 23-jährige Arbeitnehmerin sitzt im Betriebsrat und möchte zusätzlich für die JAV kandidieren. Geht das?",
+  "a": "Nein. Mitglieder des Betriebsrats können nicht in die JAV gewählt werden.",
+  "key": [
+   "nein",
+   "Betriebsratsmitglieder ausgeschlossen"
+  ],
+  "quote": "Mitglieder des Betriebsrats können nicht zu Jugend- und Auszubildendenvertretern gewählt werden.",
+  "src": "source:gesetze/betrvg__par-61.txt",
+  "p": 2,
+  "covers": [
+   "1.7"
+  ]
+ },
+ {
+  "id": "aevo-jav-groesse-sechzig",
+  "deck": "planung",
+  "q": "Für die Größe der JAV zählen die Arbeitnehmer nach § 60 Abs. 1 BetrVG (Arbeitnehmer unter 18 Jahren und alle, die zu ihrer Berufsausbildung beschäftigt sind). Wie viele Personen gehören zur JAV, wenn es im Betrieb in der Regel 12 davon gibt? Und wie viele bei 60?",
+  "a": "Bei 12 besteht die JAV aus einer Person, bei 60 aus fünf Mitgliedern.",
+  "key": [
+   "5 bis 20: eine Person",
+   "51 bis 150: fünf Mitglieder"
+  ],
+  "quote": "Die Jugend- und Auszubildendenvertretung besteht in Betrieben mit in der Regel […] 5 bis 20 der in § 60 Abs. 1 genannten Arbeitnehmer aus einer Person, […] 51 bis 150 der in § 60 Abs. 1 genannten Arbeitnehmer aus 5 Mitgliedern,",
+  "src": "source:gesetze/betrvg__par-62.txt",
+  "p": 2,
+  "covers": [
+   "1.7"
+  ]
+ },
+ {
+  "id": "aevo-jav-wahlzeitraum",
+  "deck": "planung",
+  "q": "Wie oft und in welchem Zeitraum finden die regelmäßigen Wahlen zur JAV statt?",
+  "a": "Alle zwei Jahre in der Zeit vom 1. Oktober bis 30. November.",
+  "key": [
+   "alle zwei Jahre",
+   "1. Oktober bis 30. November"
+  ],
+  "quote": "Die regelmäßigen Wahlen der Jugend- und Auszubildendenvertretung finden alle zwei Jahre in der Zeit vom 1. Oktober bis 30. November statt.",
+  "src": "source:gesetze/betrvg__par-64.txt",
+  "p": 1,
+  "covers": [
+   "1.7"
+  ]
+ },
+ {
+  "id": "aevo-jav-25-im-amt",
+  "deck": "planung",
+  "q": "Ein JAV-Mitglied beendet mitten in der Amtszeit seine Ausbildung. Ein anderes wird 25. Müssen die beiden die JAV verlassen?",
+  "a": "Nein. Beide bleiben bis zum Ende der Amtszeit Mitglied.",
+  "key": [
+   "nein",
+   "bleiben bis Ende der Amtszeit"
+  ],
+  "quote": "Ein Mitglied der Jugend- und Auszubildendenvertretung, das im Laufe der Amtszeit das 25. Lebensjahr vollendet oder sein Berufsausbildungsverhältnis beendet, bleibt bis zum Ende der Amtszeit Mitglied der Jugend- und Auszubildendenvertretung.",
+  "src": "source:gesetze/betrvg__par-64.txt",
+  "p": 2,
+  "covers": [
+   "1.7"
+  ]
+ },
+ {
+  "id": "aevo-jav-wahlvorstand-bestellen",
+  "deck": "planung",
+  "q": "Die Amtszeit der JAV läuft ab. Wer bestellt den Wahlvorstand, und wie lange vorher muss das spätestens passieren? Unterscheide danach, wie viele Arbeitnehmer nach § 60 Abs. 1 BetrVG (Arbeitnehmer unter 18 Jahren und alle, die zu ihrer Berufsausbildung beschäftigt sind) der Betrieb hat.",
+  "a": "Der Betriebsrat, grundsätzlich spätestens acht Wochen vor Ablauf der Amtszeit. In Betrieben mit in der Regel fünf bis 100 dieser Arbeitnehmer verkürzt sich die Frist auf vier Wochen.",
+  "key": [
+   "Betriebsrat",
+   "grundsätzlich acht Wochen",
+   "fünf bis 100: vier Wochen"
+  ],
+  "quote": "(2) Spätestens acht Wochen vor Ablauf der Amtszeit der Jugend- und Auszubildendenvertretung bestellt der Betriebsrat den Wahlvorstand und seinen Vorsitzenden. […] (4) In Betrieben mit in der Regel fünf bis 100 der in § 60 Abs. 1 genannten Arbeitnehmer gilt auch § 14a entsprechend. Die Frist zur Bestellung des Wahlvorstands wird im Fall des Absatzes 2 Satz 1 auf vier Wochen und im Fall des Absatzes 3 Satz 1 auf drei Wochen verkürzt.",
+  "src": "source:gesetze/betrvg__par-63.txt",
+  "p": 2,
+  "covers": [
+   "1.7"
+  ]
+ },
+ {
+  "id": "aevo-jav-uebernahme-beantragen",
+  "deck": "planung",
+  "q": "Die JAV möchte, dass mehr Auszubildende nach der Ausbildung übernommen werden. An wen richtet sie ihren Antrag auf entsprechende Maßnahmen?",
+  "a": "An den Betriebsrat. Es gehört zu ihren allgemeinen Aufgaben, dort Maßnahmen zur Berufsbildung und zur Übernahme in ein Arbeitsverhältnis zu beantragen.",
+  "key": [
+   "Antrag beim Betriebsrat",
+   "Thema Übernahme"
+  ],
+  "quote": "Die Jugend- und Auszubildendenvertretung hat folgende allgemeine Aufgaben: 1. Maßnahmen, die den in § 60 Abs. 1 genannten Arbeitnehmern dienen, insbesondere in Fragen der Berufsbildung und der Übernahme der zu ihrer Berufsausbildung Beschäftigten in ein Arbeitsverhältnis, beim Betriebsrat zu beantragen;",
+  "src": "source:gesetze/betrvg__par-70.txt",
+  "p": 1,
+  "covers": [
+   "1.7"
+  ]
+ },
+ {
+  "id": "aevo-jav-wacht-ueber-gesetze",
+  "deck": "planung",
+  "q": "Die JAV vermutet, dass ein Gesetz zugunsten der Arbeitnehmer nach § 60 Abs. 1 BetrVG (Arbeitnehmer unter 18 Jahren und alle, die zu ihrer Berufsausbildung beschäftigt sind) im Betrieb nicht eingehalten wird. Warum darf sie sich darum kümmern?",
+  "a": "Weil es zu ihren allgemeinen Aufgaben gehört, darüber zu wachen. Das betrifft Gesetze, Verordnungen, Unfallverhütungsvorschriften, Tarifverträge und Betriebsvereinbarungen zugunsten dieser Arbeitnehmer.",
+  "key": [
+   "Überwachungsaufgabe",
+   "Gesetze, Tarifverträge, Betriebsvereinbarungen"
+  ],
+  "quote": "Die Jugend- und Auszubildendenvertretung hat folgende allgemeine Aufgaben: […] 2. darüber zu wachen, dass die zugunsten der in § 60 Abs. 1 genannten Arbeitnehmer geltenden Gesetze, Verordnungen, Unfallverhütungsvorschriften, Tarifverträge und Betriebsvereinbarungen durchgeführt werden;",
+  "src": "source:gesetze/betrvg__par-70.txt",
+  "p": 1,
+  "covers": [
+   "1.7"
+  ]
+ },
+ {
+  "id": "aevo-jav-betriebsratssitzung-teilnahme",
+  "deck": "planung",
+  "q": "Wie viele JAV-Mitglieder dürfen an einer Betriebsratssitzung teilnehmen: im Normalfall, und wenn ein Punkt besonders die Arbeitnehmer nach § 60 Abs. 1 BetrVG (Arbeitnehmer unter 18 Jahren und alle, die zu ihrer Berufsausbildung beschäftigt sind) betrifft?",
+  "a": "Zu allen Sitzungen kann die JAV einen Vertreter entsenden. Zu den besonderen Tagesordnungspunkten darf die gesamte JAV teilnehmen.",
+  "key": [
+   "normal: ein Vertreter",
+   "besondere Punkte: gesamte JAV"
+  ],
+  "quote": "Die Jugend- und Auszubildendenvertretung kann zu allen Betriebsratssitzungen einen Vertreter entsenden. Werden Angelegenheiten behandelt, die besonders die in § 60 Abs. 1 genannten Arbeitnehmer betreffen, so hat zu diesen Tagesordnungspunkten die gesamte Jugend- und Auszubildendenvertretung ein Teilnahmerecht.",
+  "src": "source:gesetze/betrvg__par-67.txt",
+  "p": 1,
+  "covers": [
+   "1.7"
+  ]
+ },
+ {
+  "id": "aevo-jav-stimmrecht",
+  "deck": "planung",
+  "q": "Die JAV vertritt die Arbeitnehmer nach § 60 Abs. 1 BetrVG (Arbeitnehmer unter 18 Jahren und alle, die zu ihrer Berufsausbildung beschäftigt sind). Wann dürfen ihre Mitglieder bei Beschlüssen des Betriebsrats mitstimmen?",
+  "a": "Soweit die Beschlüsse überwiegend diese Arbeitnehmer betreffen.",
+  "key": [
+   "überwiegend betroffen"
+  ],
+  "quote": "Die Jugend- und Auszubildendenvertreter haben Stimmrecht, soweit die zu fassenden Beschlüsse des Betriebsrats überwiegend die in § 60 Abs. 1 genannten Arbeitnehmer betreffen.",
+  "src": "source:gesetze/betrvg__par-67.txt",
+  "p": 2,
+  "covers": [
+   "1.7"
+  ]
+ },
+ {
+  "id": "aevo-jav-beschluss-aussetzen",
+  "deck": "planung",
+  "q": "Die Mehrheit der JAV sieht durch einen Beschluss des Betriebsrats wichtige Interessen der Arbeitnehmer nach § 60 Abs. 1 BetrVG (Arbeitnehmer unter 18 Jahren und alle, die zu ihrer Berufsausbildung beschäftigt sind) erheblich beeinträchtigt. Was kann sie erreichen, und wozu dient das?",
+  "a": "Auf ihren Antrag ist der Beschluss für eine Woche auszusetzen. In dieser Zeit kann eine Verständigung versucht werden.",
+  "key": [
+   "Aussetzung auf Antrag",
+   "eine Woche",
+   "Verständigung versuchen"
+  ],
+  "quote": "Erachtet die Mehrheit der Jugend- und Auszubildendenvertreter einen Beschluss des Betriebsrats als eine erhebliche Beeinträchtigung wichtiger Interessen der in § 60 Abs. 1 genannten Arbeitnehmer, so ist auf ihren Antrag der Beschluss auf die Dauer von einer Woche auszusetzen, damit in dieser Frist eine Verständigung, gegebenenfalls mit Hilfe der im Betrieb vertretenen Gewerkschaften, versucht werden kann.",
+  "src": "source:gesetze/betrvg__par-66.txt",
+  "p": 2,
+  "covers": [
+   "1.7"
+  ]
+ },
+ {
+  "id": "aevo-jav-sprechstunden",
+  "deck": "planung",
+  "q": "Für die Sprechstunden der JAV zählt, wie viele Arbeitnehmer nach § 60 Abs. 1 BetrVG (Arbeitnehmer unter 18 Jahren und alle, die zu ihrer Berufsausbildung beschäftigt sind) der Betrieb hat. Ab welcher Zahl kann die JAV Sprechstunden während der Arbeitszeit einrichten, und wer vereinbart Zeit und Ort?",
+  "a": "Wenn der Betrieb in der Regel mehr als fünfzig dieser Arbeitnehmer beschäftigt. Zeit und Ort vereinbaren Betriebsrat und Arbeitgeber.",
+  "key": [
+   "mehr als fünfzig",
+   "Betriebsrat und Arbeitgeber"
+  ],
+  "quote": "In Betrieben, die in der Regel mehr als fünfzig der in § 60 Abs. 1 genannten Arbeitnehmer beschäftigen, kann die Jugend- und Auszubildendenvertretung Sprechstunden während der Arbeitszeit einrichten. Zeit und Ort sind durch Betriebsrat und Arbeitgeber zu vereinbaren.",
+  "src": "source:gesetze/betrvg__par-69.txt",
+  "p": 3,
+  "covers": [
+   "1.7"
+  ]
+ },
+ {
+  "id": "aevo-jav-unterrichtung",
+  "deck": "planung",
+  "q": "Von wem bekommt die JAV die Informationen und Unterlagen, die sie für ihre Arbeit braucht?",
+  "a": "Vom Betriebsrat. Er muss sie rechtzeitig und umfassend unterrichten. Die JAV kann verlangen, dass er ihr die erforderlichen Unterlagen zur Verfügung stellt.",
+  "key": [
+   "Betriebsrat",
+   "rechtzeitig und umfassend"
+  ],
+  "quote": "Zur Durchführung ihrer Aufgaben ist die Jugend- und Auszubildendenvertretung durch den Betriebsrat rechtzeitig und umfassend zu unterrichten. Die Jugend- und Auszubildendenvertretung kann verlangen, dass ihr der Betriebsrat die zur Durchführung ihrer Aufgaben erforderlichen Unterlagen zur Verfügung stellt.",
+  "src": "source:gesetze/betrvg__par-70.txt",
+  "p": 3,
+  "covers": [
+   "1.7"
+  ]
+ },
+ {
+  "id": "aevo-vorbereitung-ziel",
+  "deck": "planung",
+  "q": "Worauf arbeitet die Berufsausbildungsvorbereitung hin, und was vermittelt sie dafür?",
+  "a": "Sie führt an eine Ausbildung in einem anerkannten Ausbildungsberuf heran. Dafür vermittelt sie Grundlagen für den Erwerb beruflicher Handlungsfähigkeit.",
+  "key": [
+   "Heranführen an eine Ausbildung",
+   "Grundlagen vermitteln"
+  ],
+  "quote": "Die Berufsausbildungsvorbereitung dient dem Ziel, durch die Vermittlung von Grundlagen für den Erwerb beruflicher Handlungsfähigkeit an eine Berufsausbildung in einem anerkannten Ausbildungsberuf heranzuführen.",
+  "src": "source:gesetze/bbig_2005__par-1.txt",
+  "p": 1,
+  "covers": [
+   "1.8"
+  ]
+ },
+ {
+  "id": "aevo-vorbereitung-zielgruppe",
+  "deck": "planung",
+  "q": "Für wen ist die Berufsausbildungsvorbereitung gedacht?",
+  "a": "Für lernbeeinträchtigte oder sozial benachteiligte Personen, deren Entwicklungsstand eine erfolgreiche Ausbildung in einem anerkannten Ausbildungsberuf noch nicht erwarten lässt.",
+  "key": [
+   "lernbeeinträchtigt oder sozial benachteiligt",
+   "Ausbildungserfolg noch nicht zu erwarten"
+  ],
+  "quote": "Die Berufsausbildungsvorbereitung richtet sich an lernbeeinträchtigte oder sozial benachteiligte Personen, deren Entwicklungsstand eine erfolgreiche Ausbildung in einem anerkannten Ausbildungsberuf noch nicht erwarten lässt.",
+  "src": "source:gesetze/bbig_2005__par-68.txt",
+  "p": 1,
+  "covers": [
+   "1.8"
+  ]
+ },
+ {
+  "id": "aevo-vorbereitung-begleitung",
+  "deck": "planung",
+  "q": "In der Berufsausbildungsvorbereitung reicht es nicht, nur Fachliches zu erklären. Welche Begleitung verlangt das Gesetz?",
+  "a": "Eine umfassende sozialpädagogische Betreuung und Unterstützung.",
+  "key": [
+   "sozialpädagogische Betreuung",
+   "umfassend"
+  ],
+  "quote": "Die Berufsausbildungsvorbereitung richtet sich an lernbeeinträchtigte oder sozial benachteiligte Personen, deren Entwicklungsstand eine erfolgreiche Ausbildung in einem anerkannten Ausbildungsberuf noch nicht erwarten lässt. Sie muss nach Inhalt, Art, Ziel und Dauer den besonderen Erfordernissen des in Satz 1 genannten Personenkreises entsprechen und durch umfassende sozialpädagogische Betreuung und Unterstützung begleitet werden.",
+  "src": "source:gesetze/bbig_2005__par-68.txt",
+  "p": 1,
+  "covers": [
+   "1.8"
+  ]
+ },
+ {
+  "id": "aevo-qualifizierungsbausteine",
+  "deck": "planung",
+  "q": "Was sind Qualifizierungsbausteine, und woraus werden sie entwickelt?",
+  "a": "Es sind inhaltlich und zeitlich abgegrenzte Lerneinheiten, mit denen Grundlagen für den Erwerb beruflicher Handlungsfähigkeit vermittelt werden können. Sie werden aus den Inhalten anerkannter Ausbildungsberufe entwickelt.",
+  "key": [
+   "abgegrenzte Lerneinheiten",
+   "aus anerkannten Ausbildungsberufen"
+  ],
+  "quote": "Die Vermittlung von Grundlagen für den Erwerb beruflicher Handlungsfähigkeit (§ 1 Absatz 2) kann insbesondere durch inhaltlich und zeitlich abgegrenzte Lerneinheiten erfolgen, die aus den Inhalten anerkannter Ausbildungsberufe entwickelt werden (Qualifizierungsbausteine).",
+  "src": "source:gesetze/bbig_2005__par-69.txt",
+  "p": 1,
+  "covers": [
+   "1.8"
+  ]
+ },
+ {
+  "id": "aevo-vorbereitung-bescheinigung",
+  "deck": "planung",
+  "q": "Ein Teilnehmer hat in der Berufsausbildungsvorbereitung Grundlagen erworben. Wer bestätigt ihm das?",
+  "a": "Der Anbieter der Berufsausbildungsvorbereitung. Er stellt darüber eine Bescheinigung aus.",
+  "key": [
+   "Anbieter",
+   "Bescheinigung"
+  ],
+  "quote": "Über vermittelte Grundlagen für den Erwerb beruflicher Handlungsfähigkeit stellt der Anbieter der Berufsausbildungsvorbereitung eine Bescheinigung aus.",
+  "src": "source:gesetze/bbig_2005__par-69.txt",
+  "p": 2,
+  "covers": [
+   "1.8"
+  ]
+ },
+ {
+  "id": "aevo-vorbereitung-anzeigen",
+  "deck": "planung",
+  "q": "Ein Betrieb bietet eine Berufsausbildungsvorbereitung an, die nicht öffentlich gefördert wird. Wem muss er das melden, wann und in welcher Form?",
+  "a": "Er muss es der zuständigen Stelle anzeigen, vor Beginn der Maßnahme, schriftlich oder elektronisch.",
+  "key": [
+   "zuständige Stelle",
+   "vor Beginn",
+   "schriftlich oder elektronisch"
+  ],
+  "quote": "(2) Der Anbieter hat die Durchführung von Maßnahmen der Berufsausbildungsvorbereitung vor Beginn der Maßnahme der zuständigen Stelle schriftlich oder elektronisch anzuzeigen. […] (3) Die Absätze 1 und 2 sowie § 76 finden keine Anwendung, soweit die Berufsausbildungsvorbereitung im Rahmen des Dritten Buches Sozialgesetzbuch oder anderer vergleichbarer, öffentlich geförderter Maßnahmen durchgeführt wird.",
+  "src": "source:gesetze/bbig_2005__par-70.txt",
+  "p": 2,
+  "covers": [
+   "1.8"
+  ]
+ },
+ {
+  "id": "aevo-vorbereitung-untersagen",
+  "deck": "planung",
+  "q": "Einer nicht öffentlich geförderten Berufsausbildungsvorbereitung fehlt die sozialpädagogische Betreuung, die § 68 Absatz 1 BBiG voraussetzt. Was muss geschehen, und durch wen?",
+  "a": "Die nach Landesrecht zuständige Behörde muss sie untersagen.",
+  "key": [
+   "Untersagung",
+   "Behörde nach Landesrecht"
+  ],
+  "quote": "(1) Die nach Landesrecht zuständige Behörde hat die Berufsausbildungsvorbereitung zu untersagen, wenn die Voraussetzungen des § 68 Absatz 1 nicht vorliegen. […] (3) Die Absätze 1 und 2 sowie § 76 finden keine Anwendung, soweit die Berufsausbildungsvorbereitung im Rahmen des Dritten Buches Sozialgesetzbuch oder anderer vergleichbarer, öffentlich geförderter Maßnahmen durchgeführt wird.",
+  "src": "source:gesetze/bbig_2005__par-70.txt",
+  "p": 3,
+  "covers": [
+   "1.8"
+  ]
+ }
+]

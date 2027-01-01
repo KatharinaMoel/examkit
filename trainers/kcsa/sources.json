@@ -1,0 +1,686 @@
+{
+ "kubernetes/docs__concepts__architecture.txt": {
+  "attribution": "The Kubernetes Authors",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/en/docs/concepts/architecture/_index.md",
+  "revision": "kubernetes/website@03dcb4c7f68c",
+  "title": "Cluster Architecture",
+  "url": "https://kubernetes.io/docs/concepts/architecture/"
+ },
+ "kubernetes/docs__concepts__architecture__control-plane-node-communication.txt": {
+  "attribution": "The Kubernetes Authors",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/en/docs/concepts/architecture/control-plane-node-communication.md",
+  "revision": "kubernetes/website@03dcb4c7f68c",
+  "title": "Communication between Nodes and the Control Plane",
+  "url": "https://kubernetes.io/docs/concepts/architecture/control-plane-node-communication/"
+ },
+ "kubernetes/docs__concepts__cluster-administration__admission-webhooks-good-practices.txt": {
+  "attribution": "The Kubernetes Authors",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/en/docs/concepts/cluster-administration/admission-webhooks-good-practices.md",
+  "revision": "kubernetes/website@03dcb4c7f68c",
+  "title": "Admission Webhook Good Practices",
+  "url": "https://kubernetes.io/docs/concepts/cluster-administration/admission-webhooks-good-practices/"
+ },
+ "kubernetes/docs__concepts__cluster-administration__flow-control.txt": {
+  "attribution": "The Kubernetes Authors",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/en/docs/concepts/cluster-administration/flow-control.md",
+  "revision": "kubernetes/website@03dcb4c7f68c",
+  "title": "API Priority and Fairness",
+  "url": "https://kubernetes.io/docs/concepts/cluster-administration/flow-control/"
+ },
+ "kubernetes/docs__concepts__cluster-administration__logging.txt": {
+  "attribution": "The Kubernetes Authors",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/en/docs/concepts/cluster-administration/logging.md",
+  "revision": "kubernetes/website@03dcb4c7f68c",
+  "title": "Logging Architecture",
+  "url": "https://kubernetes.io/docs/concepts/cluster-administration/logging/"
+ },
+ "kubernetes/docs__concepts__cluster-administration__networking.txt": {
+  "attribution": "The Kubernetes Authors",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/en/docs/concepts/cluster-administration/networking.md",
+  "revision": "kubernetes/website@03dcb4c7f68c",
+  "title": "Cluster Networking",
+  "url": "https://kubernetes.io/docs/concepts/cluster-administration/networking/"
+ },
+ "kubernetes/docs__concepts__cluster-administration__observability.txt": {
+  "attribution": "The Kubernetes Authors",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/en/docs/concepts/cluster-administration/observability.md",
+  "revision": "kubernetes/website@03dcb4c7f68c",
+  "title": "Observability",
+  "url": "https://kubernetes.io/docs/concepts/cluster-administration/observability/"
+ },
+ "kubernetes/docs__concepts__cluster-administration__proxies.txt": {
+  "attribution": "The Kubernetes Authors",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/en/docs/concepts/cluster-administration/proxies.md",
+  "revision": "kubernetes/website@03dcb4c7f68c",
+  "title": "Proxies in Kubernetes",
+  "url": "https://kubernetes.io/docs/concepts/cluster-administration/proxies/"
+ },
+ "kubernetes/docs__concepts__cluster-administration__system-metrics.txt": {
+  "attribution": "The Kubernetes Authors",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/en/docs/concepts/cluster-administration/system-metrics.md",
+  "revision": "kubernetes/website@03dcb4c7f68c",
+  "title": "Metrics For Kubernetes System Components",
+  "url": "https://kubernetes.io/docs/concepts/cluster-administration/system-metrics/"
+ },
+ "kubernetes/docs__concepts__configuration__manage-resources-containers.txt": {
+  "attribution": "The Kubernetes Authors",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/en/docs/concepts/configuration/manage-resources-containers.md",
+  "revision": "kubernetes/website@03dcb4c7f68c",
+  "title": "Resource Management for Pods and Containers",
+  "url": "https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/"
+ },
+ "kubernetes/docs__concepts__configuration__organize-cluster-access-kubeconfig.txt": {
+  "attribution": "The Kubernetes Authors",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/en/docs/concepts/configuration/organize-cluster-access-kubeconfig.md",
+  "revision": "kubernetes/website@03dcb4c7f68c",
+  "title": "Organizing Cluster Access Using kubeconfig Files",
+  "url": "https://kubernetes.io/docs/concepts/configuration/organize-cluster-access-kubeconfig/"
+ },
+ "kubernetes/docs__concepts__configuration__secret.txt": {
+  "attribution": "The Kubernetes Authors",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/en/docs/concepts/configuration/secret.md",
+  "revision": "kubernetes/website@03dcb4c7f68c",
+  "title": "Secrets",
+  "url": "https://kubernetes.io/docs/concepts/configuration/secret/"
+ },
+ "kubernetes/docs__concepts__containers__cri.txt": {
+  "attribution": "The Kubernetes Authors",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/en/docs/concepts/containers/cri.md",
+  "revision": "kubernetes/website@03dcb4c7f68c",
+  "title": "Container Runtime Interface (CRI)",
+  "url": "https://kubernetes.io/docs/concepts/containers/cri/"
+ },
+ "kubernetes/docs__concepts__containers__images.txt": {
+  "attribution": "The Kubernetes Authors",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/en/docs/concepts/containers/images.md",
+  "revision": "kubernetes/website@03dcb4c7f68c",
+  "title": "Images",
+  "url": "https://kubernetes.io/docs/concepts/containers/images/"
+ },
+ "kubernetes/docs__concepts__containers__runtime-class.txt": {
+  "attribution": "The Kubernetes Authors",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/en/docs/concepts/containers/runtime-class.md",
+  "revision": "kubernetes/website@03dcb4c7f68c",
+  "title": "Runtime Class",
+  "url": "https://kubernetes.io/docs/concepts/containers/runtime-class/"
+ },
+ "kubernetes/docs__concepts__extend-kubernetes__compute-storage-net__network-plugins.txt": {
+  "attribution": "The Kubernetes Authors",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/en/docs/concepts/extend-kubernetes/compute-storage-net/network-plugins.md",
+  "revision": "kubernetes/website@03dcb4c7f68c",
+  "title": "Network Plugins",
+  "url": "https://kubernetes.io/docs/concepts/extend-kubernetes/compute-storage-net/network-plugins/"
+ },
+ "kubernetes/docs__concepts__policy.txt": {
+  "attribution": "The Kubernetes Authors",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/en/docs/concepts/policy/_index.md",
+  "revision": "kubernetes/website@03dcb4c7f68c",
+  "title": "Policies",
+  "url": "https://kubernetes.io/docs/concepts/policy/"
+ },
+ "kubernetes/docs__concepts__policy__limit-range.txt": {
+  "attribution": "The Kubernetes Authors",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/en/docs/concepts/policy/limit-range.md",
+  "revision": "kubernetes/website@03dcb4c7f68c",
+  "title": "Limit Ranges",
+  "url": "https://kubernetes.io/docs/concepts/policy/limit-range/"
+ },
+ "kubernetes/docs__concepts__policy__pid-limiting.txt": {
+  "attribution": "The Kubernetes Authors",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/en/docs/concepts/policy/pid-limiting.md",
+  "revision": "kubernetes/website@03dcb4c7f68c",
+  "title": "Process ID Limits And Reservations",
+  "url": "https://kubernetes.io/docs/concepts/policy/pid-limiting/"
+ },
+ "kubernetes/docs__concepts__scheduling-eviction__assign-pod-node.txt": {
+  "attribution": "The Kubernetes Authors",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/en/docs/concepts/scheduling-eviction/assign-pod-node.md",
+  "revision": "kubernetes/website@03dcb4c7f68c",
+  "title": "Assigning Pods to Nodes",
+  "url": "https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/"
+ },
+ "kubernetes/docs__concepts__scheduling-eviction__pod-priority-preemption.txt": {
+  "attribution": "The Kubernetes Authors",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/en/docs/concepts/scheduling-eviction/pod-priority-preemption.md",
+  "revision": "kubernetes/website@03dcb4c7f68c",
+  "title": "Pod Priority and Preemption",
+  "url": "https://kubernetes.io/docs/concepts/scheduling-eviction/pod-priority-preemption/"
+ },
+ "kubernetes/docs__concepts__scheduling-eviction__running-multiple-schedulers.txt": {
+  "attribution": "The Kubernetes Authors",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/en/docs/concepts/scheduling-eviction/running-multiple-schedulers.md",
+  "revision": "kubernetes/website@03dcb4c7f68c",
+  "title": "Running multiple schedulers",
+  "url": "https://kubernetes.io/docs/concepts/scheduling-eviction/running-multiple-schedulers/"
+ },
+ "kubernetes/docs__concepts__security.txt": {
+  "attribution": "The Kubernetes Authors",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/en/docs/concepts/security/_index.md",
+  "revision": "kubernetes/website@03dcb4c7f68c",
+  "title": "Security",
+  "url": "https://kubernetes.io/docs/concepts/security/"
+ },
+ "kubernetes/docs__concepts__security__api-server-bypass-risks.txt": {
+  "attribution": "The Kubernetes Authors",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/en/docs/concepts/security/api-server-bypass-risks.md",
+  "revision": "kubernetes/website@03dcb4c7f68c",
+  "title": "Kubernetes API Server Bypass Risks",
+  "url": "https://kubernetes.io/docs/concepts/security/api-server-bypass-risks/"
+ },
+ "kubernetes/docs__concepts__security__application-security-checklist.txt": {
+  "attribution": "The Kubernetes Authors",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/en/docs/concepts/security/application-security-checklist.md",
+  "revision": "kubernetes/website@03dcb4c7f68c",
+  "title": "Application Security Checklist",
+  "url": "https://kubernetes.io/docs/concepts/security/application-security-checklist/"
+ },
+ "kubernetes/docs__concepts__security__cloud-native-security.txt": {
+  "attribution": "The Kubernetes Authors",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/en/docs/concepts/security/cloud-native-security.md",
+  "revision": "kubernetes/website@03dcb4c7f68c",
+  "title": "Cloud Native Security and Kubernetes",
+  "url": "https://kubernetes.io/docs/concepts/security/cloud-native-security/"
+ },
+ "kubernetes/docs__concepts__security__controlling-access.txt": {
+  "attribution": "The Kubernetes Authors",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/en/docs/concepts/security/controlling-access.md",
+  "revision": "kubernetes/website@03dcb4c7f68c",
+  "title": "Controlling Access to the Kubernetes API",
+  "url": "https://kubernetes.io/docs/concepts/security/controlling-access/"
+ },
+ "kubernetes/docs__concepts__security__hardening-guide__authentication-mechanisms.txt": {
+  "attribution": "The Kubernetes Authors",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/en/docs/concepts/security/hardening-guide/authentication-mechanisms.md",
+  "revision": "kubernetes/website@03dcb4c7f68c",
+  "title": "Hardening Guide - Authentication Mechanisms",
+  "url": "https://kubernetes.io/docs/concepts/security/hardening-guide/authentication-mechanisms/"
+ },
+ "kubernetes/docs__concepts__security__hardening-guide__scheduler.txt": {
+  "attribution": "The Kubernetes Authors",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/en/docs/concepts/security/hardening-guide/scheduler.md",
+  "revision": "kubernetes/website@03dcb4c7f68c",
+  "title": "Hardening Guide - Scheduler Configuration",
+  "url": "https://kubernetes.io/docs/concepts/security/hardening-guide/scheduler/"
+ },
+ "kubernetes/docs__concepts__security__linux-kernel-security-constraints.txt": {
+  "attribution": "The Kubernetes Authors",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/en/docs/concepts/security/linux-kernel-security-constraints.md",
+  "revision": "kubernetes/website@03dcb4c7f68c",
+  "title": "Linux kernel security constraints for Pods and containers",
+  "url": "https://kubernetes.io/docs/concepts/security/linux-kernel-security-constraints/"
+ },
+ "kubernetes/docs__concepts__security__multi-tenancy.txt": {
+  "attribution": "The Kubernetes Authors",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/en/docs/concepts/security/multi-tenancy.md",
+  "revision": "kubernetes/website@03dcb4c7f68c",
+  "title": "Multi-tenancy",
+  "url": "https://kubernetes.io/docs/concepts/security/multi-tenancy/"
+ },
+ "kubernetes/docs__concepts__security__pod-security-admission.txt": {
+  "attribution": "The Kubernetes Authors",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/en/docs/concepts/security/pod-security-admission.md",
+  "revision": "kubernetes/website@03dcb4c7f68c",
+  "title": "Pod Security Admission",
+  "url": "https://kubernetes.io/docs/concepts/security/pod-security-admission/"
+ },
+ "kubernetes/docs__concepts__security__pod-security-standards.txt": {
+  "attribution": "The Kubernetes Authors",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/en/docs/concepts/security/pod-security-standards.md",
+  "revision": "kubernetes/website@03dcb4c7f68c",
+  "title": "Pod Security Standards",
+  "url": "https://kubernetes.io/docs/concepts/security/pod-security-standards/"
+ },
+ "kubernetes/docs__concepts__security__rbac-good-practices.txt": {
+  "attribution": "The Kubernetes Authors",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/en/docs/concepts/security/rbac-good-practices.md",
+  "revision": "kubernetes/website@03dcb4c7f68c",
+  "title": "Role Based Access Control Good Practices",
+  "url": "https://kubernetes.io/docs/concepts/security/rbac-good-practices/"
+ },
+ "kubernetes/docs__concepts__security__secrets-good-practices.txt": {
+  "attribution": "The Kubernetes Authors",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/en/docs/concepts/security/secrets-good-practices.md",
+  "revision": "kubernetes/website@03dcb4c7f68c",
+  "title": "Good practices for Kubernetes Secrets",
+  "url": "https://kubernetes.io/docs/concepts/security/secrets-good-practices/"
+ },
+ "kubernetes/docs__concepts__security__security-checklist.txt": {
+  "attribution": "The Kubernetes Authors",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/en/docs/concepts/security/security-checklist.md",
+  "revision": "kubernetes/website@03dcb4c7f68c",
+  "title": "Security Checklist",
+  "url": "https://kubernetes.io/docs/concepts/security/security-checklist/"
+ },
+ "kubernetes/docs__concepts__security__service-accounts.txt": {
+  "attribution": "The Kubernetes Authors",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/en/docs/concepts/security/service-accounts.md",
+  "revision": "kubernetes/website@03dcb4c7f68c",
+  "title": "Service Accounts",
+  "url": "https://kubernetes.io/docs/concepts/security/service-accounts/"
+ },
+ "kubernetes/docs__concepts__services-networking.txt": {
+  "attribution": "The Kubernetes Authors",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/en/docs/concepts/services-networking/_index.md",
+  "revision": "kubernetes/website@03dcb4c7f68c",
+  "title": "Services, Load Balancing, and Networking",
+  "url": "https://kubernetes.io/docs/concepts/services-networking/"
+ },
+ "kubernetes/docs__concepts__services-networking__ingress.txt": {
+  "attribution": "The Kubernetes Authors",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/en/docs/concepts/services-networking/ingress.md",
+  "revision": "kubernetes/website@03dcb4c7f68c",
+  "title": "Ingress",
+  "url": "https://kubernetes.io/docs/concepts/services-networking/ingress/"
+ },
+ "kubernetes/docs__concepts__services-networking__network-policies.txt": {
+  "attribution": "The Kubernetes Authors",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/en/docs/concepts/services-networking/network-policies.md",
+  "revision": "kubernetes/website@03dcb4c7f68c",
+  "title": "Network Policies",
+  "url": "https://kubernetes.io/docs/concepts/services-networking/network-policies/"
+ },
+ "kubernetes/docs__concepts__services-networking__service.txt": {
+  "attribution": "The Kubernetes Authors",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/en/docs/concepts/services-networking/service.md",
+  "revision": "kubernetes/website@03dcb4c7f68c",
+  "title": "Service",
+  "url": "https://kubernetes.io/docs/concepts/services-networking/service/"
+ },
+ "kubernetes/docs__concepts__storage__persistent-volumes.txt": {
+  "attribution": "The Kubernetes Authors",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/en/docs/concepts/storage/persistent-volumes.md",
+  "revision": "kubernetes/website@03dcb4c7f68c",
+  "title": "Persistent Volumes",
+  "url": "https://kubernetes.io/docs/concepts/storage/persistent-volumes/"
+ },
+ "kubernetes/docs__concepts__storage__volumes.txt": {
+  "attribution": "The Kubernetes Authors",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/en/docs/concepts/storage/volumes.md",
+  "revision": "kubernetes/website@03dcb4c7f68c",
+  "title": "Volumes",
+  "url": "https://kubernetes.io/docs/concepts/storage/volumes/"
+ },
+ "kubernetes/docs__concepts__workloads__pods.txt": {
+  "attribution": "The Kubernetes Authors",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/en/docs/concepts/workloads/pods/_index.md",
+  "revision": "kubernetes/website@03dcb4c7f68c",
+  "title": "Pods",
+  "url": "https://kubernetes.io/docs/concepts/workloads/pods/"
+ },
+ "kubernetes/docs__concepts__workloads__pods__ephemeral-containers.txt": {
+  "attribution": "The Kubernetes Authors",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/en/docs/concepts/workloads/pods/ephemeral-containers.md",
+  "revision": "kubernetes/website@03dcb4c7f68c",
+  "title": "Ephemeral Containers",
+  "url": "https://kubernetes.io/docs/concepts/workloads/pods/ephemeral-containers/"
+ },
+ "kubernetes/docs__concepts__workloads__pods__user-namespaces.txt": {
+  "attribution": "The Kubernetes Authors",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/en/docs/concepts/workloads/pods/user-namespaces.md",
+  "revision": "kubernetes/website@03dcb4c7f68c",
+  "title": "User Namespaces",
+  "url": "https://kubernetes.io/docs/concepts/workloads/pods/user-namespaces/"
+ },
+ "kubernetes/docs__reference__access-authn-authz__admission-controllers.txt": {
+  "attribution": "The Kubernetes Authors",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/en/docs/reference/access-authn-authz/admission-controllers.md",
+  "revision": "kubernetes/website@03dcb4c7f68c",
+  "title": "Admission Control in Kubernetes",
+  "url": "https://kubernetes.io/docs/reference/access-authn-authz/admission-controllers/"
+ },
+ "kubernetes/docs__reference__access-authn-authz__authentication.txt": {
+  "attribution": "The Kubernetes Authors",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/en/docs/reference/access-authn-authz/authentication.md",
+  "revision": "kubernetes/website@03dcb4c7f68c",
+  "title": "Authenticating",
+  "url": "https://kubernetes.io/docs/reference/access-authn-authz/authentication/"
+ },
+ "kubernetes/docs__reference__access-authn-authz__certificate-signing-requests.txt": {
+  "attribution": "The Kubernetes Authors",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/en/docs/reference/access-authn-authz/certificate-signing-requests.md",
+  "revision": "kubernetes/website@03dcb4c7f68c",
+  "title": "Certificates and Certificate Signing Requests",
+  "url": "https://kubernetes.io/docs/reference/access-authn-authz/certificate-signing-requests/"
+ },
+ "kubernetes/docs__reference__access-authn-authz__extensible-admission-controllers.txt": {
+  "attribution": "The Kubernetes Authors",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/en/docs/reference/access-authn-authz/extensible-admission-controllers.md",
+  "revision": "kubernetes/website@03dcb4c7f68c",
+  "title": "Dynamic Admission Control",
+  "url": "https://kubernetes.io/docs/reference/access-authn-authz/extensible-admission-controllers/"
+ },
+ "kubernetes/docs__reference__access-authn-authz__kubelet-authn-authz.txt": {
+  "attribution": "The Kubernetes Authors",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/en/docs/reference/access-authn-authz/kubelet-authn-authz.md",
+  "revision": "kubernetes/website@03dcb4c7f68c",
+  "title": "Kubelet authentication/authorization",
+  "url": "https://kubernetes.io/docs/reference/access-authn-authz/kubelet-authn-authz/"
+ },
+ "kubernetes/docs__reference__access-authn-authz__kubelet-tls-bootstrapping.txt": {
+  "attribution": "The Kubernetes Authors",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/en/docs/reference/access-authn-authz/kubelet-tls-bootstrapping.md",
+  "revision": "kubernetes/website@03dcb4c7f68c",
+  "title": "TLS bootstrapping",
+  "url": "https://kubernetes.io/docs/reference/access-authn-authz/kubelet-tls-bootstrapping/"
+ },
+ "kubernetes/docs__reference__access-authn-authz__node.txt": {
+  "attribution": "The Kubernetes Authors",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/en/docs/reference/access-authn-authz/node.md",
+  "revision": "kubernetes/website@03dcb4c7f68c",
+  "title": "Using Node Authorization",
+  "url": "https://kubernetes.io/docs/reference/access-authn-authz/node/"
+ },
+ "kubernetes/docs__reference__access-authn-authz__rbac.txt": {
+  "attribution": "The Kubernetes Authors",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/en/docs/reference/access-authn-authz/rbac.md",
+  "revision": "kubernetes/website@03dcb4c7f68c",
+  "title": "Using RBAC Authorization",
+  "url": "https://kubernetes.io/docs/reference/access-authn-authz/rbac/"
+ },
+ "kubernetes/docs__reference__access-authn-authz__service-accounts-admin.txt": {
+  "attribution": "The Kubernetes Authors",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/en/docs/reference/access-authn-authz/service-accounts-admin.md",
+  "revision": "kubernetes/website@03dcb4c7f68c",
+  "title": "Managing Service Accounts",
+  "url": "https://kubernetes.io/docs/reference/access-authn-authz/service-accounts-admin/"
+ },
+ "kubernetes/docs__reference__access-authn-authz__validating-admission-policy.txt": {
+  "attribution": "The Kubernetes Authors",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/en/docs/reference/access-authn-authz/validating-admission-policy.md",
+  "revision": "kubernetes/website@03dcb4c7f68c",
+  "title": "Validating Admission Policy",
+  "url": "https://kubernetes.io/docs/reference/access-authn-authz/validating-admission-policy/"
+ },
+ "kubernetes/docs__reference__command-line-tools-reference__kube-apiserver.txt": {
+  "attribution": "The Kubernetes Authors",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/en/docs/reference/command-line-tools-reference/kube-apiserver.md",
+  "revision": "kubernetes/website@03dcb4c7f68c",
+  "title": "kube-apiserver",
+  "url": "https://kubernetes.io/docs/reference/command-line-tools-reference/kube-apiserver/"
+ },
+ "kubernetes/docs__reference__command-line-tools-reference__kube-controller-manager.txt": {
+  "attribution": "The Kubernetes Authors",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/en/docs/reference/command-line-tools-reference/kube-controller-manager.md",
+  "revision": "kubernetes/website@03dcb4c7f68c",
+  "title": "kube-controller-manager",
+  "url": "https://kubernetes.io/docs/reference/command-line-tools-reference/kube-controller-manager/"
+ },
+ "kubernetes/docs__reference__command-line-tools-reference__kube-proxy.txt": {
+  "attribution": "The Kubernetes Authors",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/en/docs/reference/command-line-tools-reference/kube-proxy.md",
+  "revision": "kubernetes/website@03dcb4c7f68c",
+  "title": "kube-proxy",
+  "url": "https://kubernetes.io/docs/reference/command-line-tools-reference/kube-proxy/"
+ },
+ "kubernetes/docs__reference__command-line-tools-reference__kube-scheduler.txt": {
+  "attribution": "The Kubernetes Authors",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/en/docs/reference/command-line-tools-reference/kube-scheduler.md",
+  "revision": "kubernetes/website@03dcb4c7f68c",
+  "title": "kube-scheduler",
+  "url": "https://kubernetes.io/docs/reference/command-line-tools-reference/kube-scheduler/"
+ },
+ "kubernetes/docs__reference__glossary__istio.txt": {
+  "attribution": "The Kubernetes Authors",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/en/docs/reference/glossary/istio.md",
+  "revision": "kubernetes/website@03dcb4c7f68c",
+  "title": "Glossary: Istio",
+  "url": "https://kubernetes.io/docs/reference/glossary/?all=true#term-istio"
+ },
+ "kubernetes/docs__reference__networking__virtual-ips.txt": {
+  "attribution": "The Kubernetes Authors",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/en/docs/reference/networking/virtual-ips.md",
+  "revision": "kubernetes/website@03dcb4c7f68c",
+  "title": "Virtual IPs and Service Proxies",
+  "url": "https://kubernetes.io/docs/reference/networking/virtual-ips/"
+ },
+ "kubernetes/docs__setup__best-practices__certificates.txt": {
+  "attribution": "The Kubernetes Authors",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/en/docs/setup/best-practices/certificates.md",
+  "revision": "kubernetes/website@03dcb4c7f68c",
+  "title": "PKI certificates and requirements",
+  "url": "https://kubernetes.io/docs/setup/best-practices/certificates/"
+ },
+ "kubernetes/docs__setup__best-practices__enforcing-pod-security-standards.txt": {
+  "attribution": "The Kubernetes Authors",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/en/docs/setup/best-practices/enforcing-pod-security-standards.md",
+  "revision": "kubernetes/website@03dcb4c7f68c",
+  "title": "Enforcing Pod Security Standards",
+  "url": "https://kubernetes.io/docs/setup/best-practices/enforcing-pod-security-standards/"
+ },
+ "kubernetes/docs__tasks__access-application-cluster__access-cluster.txt": {
+  "attribution": "The Kubernetes Authors",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/en/docs/tasks/access-application-cluster/access-cluster.md",
+  "revision": "kubernetes/website@03dcb4c7f68c",
+  "title": "Accessing Clusters",
+  "url": "https://kubernetes.io/docs/tasks/access-application-cluster/access-cluster/"
+ },
+ "kubernetes/docs__tasks__administer-cluster__access-cluster-api.txt": {
+  "attribution": "The Kubernetes Authors",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/en/docs/tasks/administer-cluster/access-cluster-api.md",
+  "revision": "kubernetes/website@03dcb4c7f68c",
+  "title": "Access Clusters Using the Kubernetes API",
+  "url": "https://kubernetes.io/docs/tasks/administer-cluster/access-cluster-api/"
+ },
+ "kubernetes/docs__tasks__administer-cluster__configure-upgrade-etcd.txt": {
+  "attribution": "The Kubernetes Authors",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/en/docs/tasks/administer-cluster/configure-upgrade-etcd.md",
+  "revision": "kubernetes/website@03dcb4c7f68c",
+  "title": "Operating etcd clusters for Kubernetes",
+  "url": "https://kubernetes.io/docs/tasks/administer-cluster/configure-upgrade-etcd/"
+ },
+ "kubernetes/docs__tasks__administer-cluster__encrypt-data.txt": {
+  "attribution": "The Kubernetes Authors",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/en/docs/tasks/administer-cluster/encrypt-data.md",
+  "revision": "kubernetes/website@03dcb4c7f68c",
+  "title": "Encrypting Confidential Data at Rest",
+  "url": "https://kubernetes.io/docs/tasks/administer-cluster/encrypt-data/"
+ },
+ "kubernetes/docs__tasks__administer-cluster__securing-a-cluster.txt": {
+  "attribution": "The Kubernetes Authors",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/en/docs/tasks/administer-cluster/securing-a-cluster.md",
+  "revision": "kubernetes/website@03dcb4c7f68c",
+  "title": "Securing a Cluster",
+  "url": "https://kubernetes.io/docs/tasks/administer-cluster/securing-a-cluster/"
+ },
+ "kubernetes/docs__tasks__administer-cluster__verify-signed-artifacts.txt": {
+  "attribution": "The Kubernetes Authors",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/en/docs/tasks/administer-cluster/verify-signed-artifacts.md",
+  "revision": "kubernetes/website@03dcb4c7f68c",
+  "title": "Verify Signed Kubernetes Artifacts",
+  "url": "https://kubernetes.io/docs/tasks/administer-cluster/verify-signed-artifacts/"
+ },
+ "kubernetes/docs__tasks__configure-pod-container__configure-bind-mount-options.txt": {
+  "attribution": "The Kubernetes Authors",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/en/docs/tasks/configure-pod-container/configure-bind-mount-options.md",
+  "revision": "kubernetes/website@03dcb4c7f68c",
+  "title": "Set Bind Mount Options on Volume Mounts",
+  "url": "https://kubernetes.io/docs/tasks/configure-pod-container/configure-bind-mount-options/"
+ },
+ "kubernetes/docs__tasks__configure-pod-container__create-hostprocess-pod.txt": {
+  "attribution": "The Kubernetes Authors",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/en/docs/tasks/configure-pod-container/create-hostprocess-pod.md",
+  "revision": "kubernetes/website@03dcb4c7f68c",
+  "title": "Create a Windows HostProcess Pod",
+  "url": "https://kubernetes.io/docs/tasks/configure-pod-container/create-hostprocess-pod/"
+ },
+ "kubernetes/docs__tasks__configure-pod-container__enforce-standards-namespace-labels.txt": {
+  "attribution": "The Kubernetes Authors",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/en/docs/tasks/configure-pod-container/enforce-standards-namespace-labels.md",
+  "revision": "kubernetes/website@03dcb4c7f68c",
+  "title": "Enforce Pod Security Standards with Namespace Labels",
+  "url": "https://kubernetes.io/docs/tasks/configure-pod-container/enforce-standards-namespace-labels/"
+ },
+ "kubernetes/docs__tasks__configure-pod-container__security-context.txt": {
+  "attribution": "The Kubernetes Authors",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/en/docs/tasks/configure-pod-container/security-context.md",
+  "revision": "kubernetes/website@03dcb4c7f68c",
+  "title": "Configure a Security Context for a Pod or Container",
+  "url": "https://kubernetes.io/docs/tasks/configure-pod-container/security-context/"
+ },
+ "kubernetes/docs__tasks__debug__debug-cluster__audit.txt": {
+  "attribution": "The Kubernetes Authors",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/en/docs/tasks/debug/debug-cluster/audit.md",
+  "revision": "kubernetes/website@03dcb4c7f68c",
+  "title": "Auditing",
+  "url": "https://kubernetes.io/docs/tasks/debug/debug-cluster/audit/"
+ },
+ "kubernetes/docs__tasks__tls__managing-tls-in-a-cluster.txt": {
+  "attribution": "The Kubernetes Authors",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/en/docs/tasks/tls/managing-tls-in-a-cluster.md",
+  "revision": "kubernetes/website@03dcb4c7f68c",
+  "title": "Manage TLS Certificates in a Cluster",
+  "url": "https://kubernetes.io/docs/tasks/tls/managing-tls-in-a-cluster/"
+ }
+}

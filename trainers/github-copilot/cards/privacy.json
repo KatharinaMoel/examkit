@@ -1,0 +1,581 @@
+[
+ {
+  "id": "ghc-excl-effects",
+  "deck": "privacy",
+  "q": "A file is excluded from Copilot. What are the effects?",
+  "a": "There are no inline suggestions in that file, its content informs neither inline suggestions in other files nor Copilot's responses, and it is not reviewed in a Copilot code review.",
+  "key": [
+   "no inline suggestions",
+   "not used elsewhere",
+   "not in responses",
+   "no code review"
+  ],
+  "quote": "When you exclude content from Copilot: - Inline suggestions will not be available in the affected files. - The content in affected files will not inform inline suggestions in other files. - The content in affected files will not inform Copilot's responses. - Affected files will not be reviewed in a Copilot code review.",
+  "src": "source:github-docs/copilot__concepts__security-governance-and-network-settings__content-exclusion.txt",
+  "p": 1,
+  "covers": [
+   "6.1",
+   "2.3"
+  ]
+ },
+ {
+  "id": "ghc-excl-who",
+  "deck": "privacy",
+  "q": "Who can configure content exclusion?",
+  "a": "Repository administrators, organization owners and enterprise owners.",
+  "key": [
+   "repository admins",
+   "organization owners",
+   "enterprise owners"
+  ],
+  "quote": "Repository administrators, organization owners, and enterprise owners can configure content exclusion.",
+  "src": "source:github-docs/copilot__concepts__security-governance-and-network-settings__content-exclusion.txt",
+  "p": 1,
+  "covers": [
+   "6.1",
+   "2.3"
+  ]
+ },
+ {
+  "id": "ghc-excl-scope-repo-org",
+  "deck": "privacy",
+  "q": "How does the group of affected users differ between a repository exclusion and an organization exclusion?",
+  "a": "A repository exclusion affects any Copilot users working within that repository. An organization owner's exclusion applies to users assigned a Copilot seat through that organization.",
+  "key": [
+   "repository: anyone working there",
+   "organization: its seat holders"
+  ],
+  "quote": "Repository administrators can exclude content for any organization-owned repositories that they administer. This affects any Copilot users working within those specific repositories. - Organization owners can exclude content for users assigned a Copilot seat through their organization.",
+  "src": "source:github-docs/copilot__concepts__security-governance-and-network-settings__content-exclusion.txt",
+  "p": 1,
+  "covers": [
+   "6.1",
+   "2.3"
+  ]
+ },
+ {
+  "id": "ghc-excl-enterprise-scope",
+  "deck": "privacy",
+  "q": "What is the key difference between exclusion rules at enterprise level and at organization level?",
+  "a": "Enterprise rules apply to all Copilot users in the enterprise. Organization rules apply only to users who are assigned a Copilot seat by that organization.",
+  "key": [
+   "enterprise: all Copilot users",
+   "organization: only its seats"
+  ],
+  "quote": "The key difference between setting content exclusion at the enterprise level and the organization level is that rules set at the enterprise level apply to all Copilot users in the enterprise, whereas the rules set by organization owners only apply to users who are assigned a Copilot seat by that organization.",
+  "src": "source:github-docs/copilot__how-tos__configure-content-exclusion__exclude-content-from-copilot.txt",
+  "p": 2,
+  "covers": [
+   "6.1",
+   "2.3"
+  ]
+ },
+ {
+  "id": "ghc-excl-plans",
+  "deck": "privacy",
+  "q": "Which Copilot plans provide support for content exclusion?",
+  "a": "Copilot Business and Copilot Enterprise.",
+  "key": [
+   "Business",
+   "Enterprise"
+  ],
+  "quote": "The Copilot Business and Copilot Enterprise plans provide the following level of support for content exclusion.",
+  "src": "source:github-docs/copilot__concepts__security-governance-and-network-settings__content-exclusion.txt",
+  "p": 2,
+  "covers": [
+   "6.1",
+   "2.3"
+  ]
+ },
+ {
+  "id": "ghc-excl-path-format",
+  "deck": "privacy",
+  "q": "How do you write paths in the exclusion settings of a repository, and how do you add a comment?",
+  "a": "Use the format - \"/PATH/TO/DIRECTORY/OR/FILE\" with each path on a separate line. A line starting with # is a comment.",
+  "key": [
+   "- \"/PATH\"",
+   "one path per line",
+   "# for comments"
+  ],
+  "quote": "Use the format: - \"/PATH/TO/DIRECTORY/OR/FILE\", with each path on a separate line. You can add comments by starting a line with #.",
+  "src": "source:github-docs/copilot__how-tos__configure-content-exclusion__exclude-content-from-copilot.txt",
+  "p": 3,
+  "covers": [
+   "6.1",
+   "2.3"
+  ]
+ },
+ {
+  "id": "ghc-excl-patterns",
+  "deck": "privacy",
+  "q": "Which notation can you use for patterns in exclusion paths, and does upper or lower case matter?",
+  "a": "fnmatch pattern matching notation. Patterns are case insensitive.",
+  "key": [
+   "fnmatch",
+   "case insensitive"
+  ],
+  "quote": "You can use fnmatch pattern matching notation to specify file paths. Patterns are case insensitive.",
+  "src": "source:github-docs/copilot__how-tos__configure-content-exclusion__exclude-content-from-copilot.txt",
+  "p": 2,
+  "covers": [
+   "6.1",
+   "2.3"
+  ]
+ },
+ {
+  "id": "ghc-excl-outside-git",
+  "deck": "privacy",
+  "q": "Can an organization exclude files that are not in any Git repository?",
+  "a": "Yes. The files can be within a Git repository or anywhere on the file system that is not under Git control.",
+  "key": [
+   "yes",
+   "Git repositories and other files"
+  ],
+  "quote": "You can use your organization settings to specify files that GitHub Copilot should ignore. The files can be within a Git repository or anywhere on the file system that is not under Git control.",
+  "src": "source:github-docs/copilot__how-tos__configure-content-exclusion__exclude-content-from-copilot.txt",
+  "p": 3,
+  "covers": [
+   "6.1",
+   "2.3"
+  ]
+ },
+ {
+  "id": "ghc-excl-audit",
+  "deck": "privacy",
+  "q": "You want to know who last changed the content exclusion settings of a repository, and when. Which audit log action records such changes?",
+  "a": "copilot.content_exclusion_changed. The settings page shows the name of the person and the time of the last change, and clicking that time opens the audit log.",
+  "key": [
+   "copilot.content_exclusion_changed",
+   "name and time",
+   "link to audit log"
+  ],
+  "quote": "You will see the name of the person who last changed the content exclusion settings, and information about when they made this change. 1. Click the time of the last change. The \"Audit log\" page for the organization is displayed, showing the most recently logged occurrences of the copilot.content_exclusion_changed action in the repository.",
+  "src": "source:github-docs/copilot__how-tos__configure-content-exclusion__review-changes.txt",
+  "p": 3,
+  "covers": [
+   "6.1",
+   "2.3"
+  ]
+ },
+ {
+  "id": "ghc-excl-trade-off",
+  "deck": "privacy",
+  "q": "What can you lose in suggestion quality when you exclude many files from Copilot?",
+  "a": "Exclusion might reduce the overall context available to Copilot, which could affect the accuracy and usefulness of its suggestions.",
+  "key": [
+   "less context",
+   "less accurate or useful suggestions"
+  ],
+  "quote": "When you exclude certain files or directories, GitHub Copilot won't use the content in those files to inform its suggestions. This action can lead to more secure and compliant code suggestions, but it might also reduce the overall context available to GitHub Copilot. This reduction could potentially affect the accuracy and usefulness of the suggestions.",
+  "src": "source:ms-learn/github__github-copilot-management-and-customizations__4-manage-content-exclusions.txt",
+  "p": 2,
+  "covers": [
+   "6.1",
+   "2.3"
+  ]
+ },
+ {
+  "id": "ghc-editor-language-settings",
+  "deck": "privacy",
+  "q": "You do not want Copilot to work in Markdown files in Visual Studio Code. Where can you set that per language?",
+  "a": "In the settings.json file, where you add or remove the languages for which Copilot is enabled or disabled.",
+  "key": [
+   "settings.json",
+   "enable or disable per language"
+  ],
+  "quote": "From the Visual Studio Code, click the Extensions tab, then navigate to the Copilot section. […] Under \"Enable or disable Copilot for specified languages,\" click Edit in settings.json. […] In the settings.json file, add or remove the languages you want to enable or disable GitHub Copilot for. For example, to enable Python in GitHub Copilot, add \"python\": true to the list, ensuring there is a trailing comma after all but the last list item.",
+  "src": "source:github-docs/copilot__how-tos__copilot-in-your-ide__set-up-copilot__configure-in-ide.txt",
+  "p": 2,
+  "covers": [
+   "6.1"
+  ]
+ },
+ {
+  "id": "ghc-output-risk-user",
+  "deck": "privacy",
+  "q": "Who bears the risk if code generated by Copilot contains a bug or infringes intellectual property?",
+  "a": "The users. They assume all risks associated with generated code, including security vulnerabilities, bugs and IP infringement.",
+  "key": [
+   "users assume all risks",
+   "vulnerabilities, bugs, IP"
+  ],
+  "quote": "Users assume all risks associated with generated code including security vulnerabilities, bugs, and IP infringement.",
+  "src": "source:github-docs/copilot__responsible-use__inline-suggestions.txt",
+  "p": 1,
+  "covers": [
+   "6.2"
+  ]
+ },
+ {
+  "id": "ghc-output-same-precautions",
+  "deck": "privacy",
+  "q": "Code from Copilot Chat might match code in the training set. Which precautions should you take with it?",
+  "a": "The same as with any code that uses material you did not independently originate, including rigorous testing, IP scanning and checking for security vulnerabilities.",
+  "key": [
+   "rigorous testing",
+   "IP scanning",
+   "vulnerability checks"
+  ],
+  "quote": "Matches with public code: While the probability is low, GitHub Copilot Chat may produce code that matches code in the training set. You should take the same precautions as you would with any code that uses material you did not independently originate including rigorous testing, IP scanning, and checking for security vulnerabilities.",
+  "src": "source:github-docs/copilot__responsible-use__chat.txt",
+  "p": 1,
+  "covers": [
+   "6.2"
+  ]
+ },
+ {
+  "id": "ghc-output-indemnity",
+  "deck": "privacy",
+  "q": "What does IP indemnity offer a company, and which Copilot plans include it?",
+  "a": "Legal protection against intellectual property claims related to the use of Copilot suggestions. The Business and Enterprise plans include it; the terms depend on your agreement.",
+  "key": [
+   "protection against IP claims",
+   "Business and Enterprise",
+   "terms per agreement"
+  ],
+  "quote": "IP indemnity: The GitHub Copilot Business and Enterprise plans include IP indemnity, which provides legal protection against intellectual property claims related to the use of Copilot suggestions. IP indemnity terms depend on your agreement.",
+  "src": "source:ms-learn/github__github-copilot-management-and-customizations__3-github-copilot-contractual-protections-disabling-matching-public-code.txt",
+  "p": 1,
+  "covers": [
+   "6.2"
+  ]
+ },
+ {
+  "id": "ghc-output-copyright-open",
+  "deck": "privacy",
+  "q": "Is the copyright status of code generated by trained models a settled question?",
+  "a": "No. There is ongoing debate about the copyright implications.",
+  "key": [
+   "ongoing debate"
+  ],
+  "quote": "Copyright concerns: There's ongoing debate about the copyright implications of code generated from trained models.",
+  "src": "source:ms-learn/github__developer-use-cases-for-ai-with-github-copilot__5-understand-limitations-measure-impact.txt",
+  "p": 3,
+  "covers": [
+   "6.2"
+  ]
+ },
+ {
+  "id": "ghc-output-looks-valid",
+  "deck": "privacy",
+  "q": "A suggestion looks correct at first glance. Which limits of generated code should make you test it anyway?",
+  "a": "Code that appears valid may not be semantically or syntactically correct, or may not accurately reflect what the developer intended.",
+  "key": [
+   "may be incorrect",
+   "may miss the intent"
+  ],
+  "quote": "Inaccurate code: Copilot may generate code that appears to be valid but may not actually be semantically or syntactically correct or may not accurately reflect the intent of the developer. To mitigate the risk of inaccurate code, you should carefully review and test the generated code, particularly when dealing with critical or sensitive applications.",
+  "src": "source:github-docs/copilot__responsible-use__inline-suggestions.txt",
+  "p": 2,
+  "covers": [
+   "6.2"
+  ]
+ },
+ {
+  "id": "ghc-output-license-dependency",
+  "deck": "privacy",
+  "q": "Generated code pulls in a new dependency. What should you check about its license?",
+  "a": "Whether it is compatible with your project's license. Avoid, for example, AGPL-3.0 code in an MIT licensed project or dependencies with no declared license.",
+  "key": [
+   "compatible license",
+   "no undeclared licenses"
+  ],
+  "quote": "Review licensing. Avoid introducing code or dependencies that are incompatible with your project’s license (for example, AGPL-3.0 in a MIT licensed project, or dependencies with no declared license).",
+  "src": "source:github-docs/copilot__tutorials__review-ai-generated-code.txt",
+  "p": 2,
+  "covers": [
+   "6.2"
+  ]
+ },
+ {
+  "id": "ghc-match-what",
+  "deck": "privacy",
+  "q": "What can happen to a suggestion that matches publicly available code, depending on your settings?",
+  "a": "It is either blocked or annotated with a reference to the source repository and any license information.",
+  "key": [
+   "blocked",
+   "or annotated with source and license"
+  ],
+  "quote": "Public code matching: A safety feature that checks whether Copilot's suggestions match publicly available code. Depending on your settings, matching suggestions are either blocked or annotated with a reference to the source repository and any license information.",
+  "src": "source:github-docs/copilot__responsible-use__inline-suggestions.txt",
+  "p": 1,
+  "covers": [
+   "6.3"
+  ]
+ },
+ {
+  "id": "ghc-match-block-check",
+  "deck": "privacy",
+  "q": "You set \"Suggestions matching public code\" to Block. What does Copilot compare in most products, and what happens with a near match?",
+  "a": "It checks the code suggestion with its surrounding code of about 150 characters against public code on GitHub. If there is a match or a near match, the suggestion is not shown.",
+  "key": [
+   "about 150 characters",
+   "public code on GitHub",
+   "match or near match hidden"
+  ],
+  "quote": "If you choose to block suggestions matching public code, in most GitHub Copilot products, GitHub Copilot checks code suggestions with their surrounding code of about 150 characters against public code on GitHub. If there is a match, or a near match, the suggestion is not shown to you.",
+  "src": "source:github-docs/copilot__how-tos__manage-your-account__manage-policies.txt",
+  "p": 1,
+  "covers": [
+   "6.3"
+  ]
+ },
+ {
+  "id": "ghc-match-allow-details",
+  "deck": "privacy",
+  "q": "What can you do with a matching suggestion if you allow suggestions matching public code?",
+  "a": "You can display details of the matches and click through to the relevant repositories on GitHub.",
+  "key": [
+   "view details",
+   "go to the repositories"
+  ],
+  "quote": "If you choose to allow suggestions matching public code or use a product that does not support \"Block\" mode, when Copilot suggests matching code you can display details of the matches and click through to the relevant repositories on GitHub.",
+  "src": "source:github-docs/copilot__how-tos__manage-your-account__manage-policies.txt",
+  "p": 2,
+  "covers": [
+   "6.3"
+  ]
+ },
+ {
+  "id": "ghc-match-org-inherit",
+  "deck": "privacy",
+  "q": "Your organization assigned you a Copilot Business seat. Can you change the public code filter in your personal settings?",
+  "a": "No. You inherit the organization or enterprise policy and can't override it in your personal settings.",
+  "key": [
+   "policy is inherited",
+   "no personal override"
+  ],
+  "quote": "| Seat that an organization assigns (Copilot Business or Copilot Enterprise) | Organization or enterprise administrators | Policy that allows or blocks suggestions matching public code | You inherit the organization or enterprise policy and can't override it in your personal settings. |",
+  "src": "source:ms-learn/github__github-copilot-management-and-customizations__3-github-copilot-contractual-protections-disabling-matching-public-code.txt",
+  "p": 1,
+  "covers": [
+   "6.3"
+  ]
+ },
+ {
+  "id": "ghc-match-log-details",
+  "deck": "privacy",
+  "q": "You accept an inline suggestion in Visual Studio Code that matches public code. Which facts about the match are in the log entry?",
+  "a": "Among other things, the license type of the matching code if found, and the URL of the file on GitHub.com where the similar code was found.",
+  "key": [
+   "license type",
+   "URL of the similar code"
+  ],
+  "quote": "When you accept an inline suggestion that matches code in a public GitHub repository, an entry is added to the log. […] The license type for the matching code, if found, otherwise unknown. […] The URL of the file on GitHub.com where the similar code was found.",
+  "src": "source:github-docs/copilot__how-tos__copilot-in-your-ide__copilot-for-common-tasks__find-matching-code.txt",
+  "p": 3,
+  "covers": [
+   "6.3"
+  ]
+ },
+ {
+  "id": "ghc-match-references-when",
+  "deck": "privacy",
+  "q": "When does Copilot generate references to matching public code at all?",
+  "a": "Only if Copilot is configured to allow suggestions that match publicly available code, or if you use a product that does not support \"Block\" mode.",
+  "key": [
+   "matching suggestions allowed",
+   "or no \"Block\" mode"
+  ],
+  "quote": "References to matching code are only generated if you use a product that does not support \"Block\" mode, or if Copilot is configured to allow suggestions that match publicly available code. This is configured in either your personal or organization settings.",
+  "src": "source:github-docs/copilot__how-tos__copilot-in-your-ide__copilot-for-common-tasks__find-matching-code.txt",
+  "p": 3,
+  "covers": [
+   "6.3"
+  ]
+ },
+ {
+  "id": "ghc-match-cloud-agent",
+  "deck": "privacy",
+  "q": "Copilot cloud agent writes code that matches code in a public repository. Where do you find out about it?",
+  "a": "In the agent session logs, with a link to display details of the matched code.",
+  "key": [
+   "agent session logs",
+   "link to details"
+  ],
+  "quote": "View code references for Copilot cloud agent […] When Copilot provides a response that includes code that matches code in a public GitHub repository, this is indicated in the agent session logs with a link to display details of the matched code.",
+  "src": "source:github-docs/copilot__how-tos__copilot-in-your-ide__copilot-for-common-tasks__find-matching-code.txt",
+  "p": 3,
+  "covers": [
+   "6.3"
+  ]
+ },
+ {
+  "id": "ghc-match-fewer-suggestions",
+  "deck": "privacy",
+  "q": "Copilot gives you few or no suggestions, although everything is connected. Which filter setting could be the reason?",
+  "a": "You may have duplication detection enabled.",
+  "key": [
+   "duplication detection enabled"
+  ],
+  "quote": "If you receive limited or no suggestions from Copilot, you may have duplication detection enabled. For more information about duplication detection, see Managing GitHub Copilot policies as an individual subscriber.",
+  "src": "source:github-docs/copilot__how-tos__copilot-in-your-ide__copilot-for-common-tasks__get-ide-code-suggestions.txt",
+  "p": 2,
+  "covers": [
+   "6.3"
+  ]
+ },
+ {
+  "id": "ghc-trouble-no-suggestions-file",
+  "deck": "privacy",
+  "q": "In a company with Copilot Business, suggestions appear in most files but not in one. What is a likely cause, and how does the status bar show it?",
+  "a": "The file is excluded from Copilot. The icon in the status bar then has a diagonal line through it, and its tooltip tells you which settings applied the restriction.",
+  "key": [
+   "content exclusion",
+   "icon with diagonal line",
+   "tooltip names the settings"
+  ],
+  "quote": "If you're using GitHub Copilot with a Copilot Business or Copilot Enterprise license, you may not see inline suggestions in your editor for some files. This happens when a file is excluded from being used by GitHub Copilot. […] If a file has been configured as excluded content for GitHub Copilot, the icon in the status bar will have a diagonal line through it. Hover over the icon to see a tooltip that tells you which settings have applied this restriction.",
+  "src": "source:github-docs/copilot__how-tos__troubleshoot-copilot__troubleshoot-common-issues.txt",
+  "p": 1,
+  "covers": [
+   "6.4"
+  ]
+ },
+ {
+  "id": "ghc-trouble-exclusion-delay",
+  "deck": "privacy",
+  "q": "You added an exclusion five minutes ago, but Copilot still makes suggestions in the file. Why, and what can you do?",
+  "a": "It can take up to 30 minutes to take effect in IDEs where the settings are already loaded. You can manually reload the content exclusion settings.",
+  "key": [
+   "up to 30 minutes",
+   "manual reload"
+  ],
+  "quote": "After you add or change content exclusions, it can take up to 30 minutes to take effect in IDEs where the settings are already loaded. If you don't want to wait, you can manually reload the content exclusion settings using the following instructions.",
+  "src": "source:github-docs/copilot__how-tos__configure-content-exclusion__exclude-content-from-copilot.txt",
+  "p": 1,
+  "covers": [
+   "6.4"
+  ]
+ },
+ {
+  "id": "ghc-trouble-reload-ides",
+  "deck": "privacy",
+  "q": "How do you reload content exclusion settings in JetBrains IDEs and Visual Studio, and what about Vim/Neovim?",
+  "a": "In JetBrains IDEs and Visual Studio, close and reopen the application. In Vim/Neovim, the exclusions are fetched automatically from GitHub each time you open a file.",
+  "key": [
+   "JetBrains, Visual Studio: reopen",
+   "Vim/Neovim: automatic"
+  ],
+  "quote": "For JetBrains IDEs and Visual Studio, reload the content exclusion settings by closing and reopening the application. […] For Vim/Neovim, content exclusions are automatically fetched from GitHub each time you open a file.",
+  "src": "source:github-docs/copilot__how-tos__configure-content-exclusion__exclude-content-from-copilot.txt",
+  "p": 3,
+  "covers": [
+   "6.4"
+  ]
+ },
+ {
+  "id": "ghc-trouble-exclusion-not-boundary",
+  "deck": "privacy",
+  "q": "Is content exclusion enough to keep a file of secrets safe from every form of access?",
+  "a": "No. It is not a filesystem security boundary and cannot guarantee prevention of every form of file access. It is a guardrail for the tools that GitHub controls.",
+  "key": [
+   "no security boundary",
+   "guardrail for GitHub's tools"
+  ],
+  "quote": "Content exclusion is not a filesystem security boundary and cannot guarantee prevention of every form of file access. It is a guardrail for the tools that GitHub controls, and is not guaranteed to be respected by third-party MCP servers or clients.",
+  "src": "source:github-docs/copilot__concepts__security-governance-and-network-settings__content-exclusion.txt",
+  "p": 1,
+  "covers": [
+   "6.4"
+  ]
+ },
+ {
+  "id": "ghc-trouble-semantic-leak",
+  "deck": "privacy",
+  "q": "Copilot seems to know a type that is defined in an excluded file. How can that happen?",
+  "a": "The IDE may provide semantic information from the excluded file indirectly, for example type information and hover-over definitions for symbols.",
+  "key": [
+   "indirect information from the IDE",
+   "types",
+   "hover definitions"
+  ],
+  "quote": "It's also possible that Copilot may use semantic information from an excluded file if the information is provided by the IDE indirectly. Examples of such content include type information and hover-over definitions for symbols used in code, as well as general project properties such as build configuration information.",
+  "src": "source:github-docs/copilot__concepts__security-governance-and-network-settings__content-exclusion.txt",
+  "p": 2,
+  "covers": [
+   "6.4"
+  ]
+ },
+ {
+  "id": "ghc-trouble-symlinks",
+  "deck": "privacy",
+  "q": "An excluded file is reached through a symbolic link, or the repository is on a remote filesystem. Does the exclusion apply?",
+  "a": "No. Currently, content exclusions do not apply to symbolic links and to repositories located on remote filesystems.",
+  "key": [
+   "not for symlinks",
+   "not for remote filesystems"
+  ],
+  "quote": "Currently, content exclusions do not apply to symbolic links (symlinks) and repositories located on remote filesystems.",
+  "src": "source:github-docs/copilot__concepts__security-governance-and-network-settings__content-exclusion.txt",
+  "p": 3,
+  "covers": [
+   "6.4"
+  ]
+ },
+ {
+  "id": "ghc-trouble-test-exclusion",
+  "deck": "privacy",
+  "q": "How can you check in your IDE that an exclusion works for inline suggestions?",
+  "a": "Make an edit that would normally generate a suggestion in a file that is not excluded: a suggestion should be offered. Then make the same edit in the excluded file: no suggestion should be offered.",
+  "key": [
+   "compare two files",
+   "same edit",
+   "none in the excluded file"
+  ],
+  "quote": "In your IDE, open a file that is not subject to content exclusion. - Make an edit that would normally generate an inline suggestion. A suggestion should be offered 1. Open a file that should be excluded and make the same edit. No suggestion should be offered.",
+  "src": "source:github-docs/copilot__how-tos__configure-content-exclusion__exclude-content-from-copilot.txt",
+  "p": 2,
+  "covers": [
+   "6.4"
+  ]
+ },
+ {
+  "id": "ghc-trouble-outdated-extension",
+  "deck": "privacy",
+  "q": "The Copilot extension has not been updated for a long time and stops working. Why does updating matter?",
+  "a": "Older clients cannot communicate with the GitHub Copilot servers.",
+  "key": [
+   "older clients cannot reach the servers"
+  ],
+  "quote": "The GitHub Copilot extension is frequently updated to fix bugs and add new features. It's important to keep your extension up to date because older clients cannot communicate with the GitHub Copilot servers. Update your GitHub Copilot extension on all the machines you have it installed.",
+  "src": "source:github-docs/copilot__how-tos__troubleshoot-copilot__troubleshoot-common-issues.txt",
+  "p": 2,
+  "covers": [
+   "6.4"
+  ]
+ },
+ {
+  "id": "ghc-trouble-better-suggestions",
+  "deck": "privacy",
+  "q": "Copilot's suggestions are available but unsatisfactory. What can you improve in your code and your prompt?",
+  "a": "Provide clear context with descriptive comments and meaningful variable names, and experiment with the prompt length: a longer or more detailed prompt sometimes helps.",
+  "key": [
+   "descriptive comments",
+   "meaningful names",
+   "try longer prompts"
+  ],
+  "quote": "Provide clear context: Ensure that your code provides clear context for GitHub Copilot to generate relevant suggestions. This task includes writing descriptive comments and using meaningful variable names. […] Adjust prompt length: Sometimes, providing a longer or more detailed prompt can help Copilot generate better suggestions. Experiment with different prompt lengths to see what works best.",
+  "src": "source:ms-learn/github__github-copilot-management-and-customizations__5-troubleshoot-common-issues-with-github-copilot.txt",
+  "p": 2,
+  "covers": [
+   "6.4"
+  ]
+ },
+ {
+  "id": "ghc-trouble-network-logs",
+  "deck": "privacy",
+  "q": "You suspect that a firewall or proxy blocks Copilot in Visual Studio Code. Which command gives you diagnostics, and which section do you check?",
+  "a": "Run \"Developer: Chat Diagnostics\" from the Command Palette and check the section on Reachability.",
+  "key": [
+   "Developer: Chat Diagnostics",
+   "Reachability"
+  ],
+  "quote": "Open the VS Code Command Palette […] Type \"Diagnostics\", and then select Developer: Chat Diagnostics from the list. This opens a new editor with the relevant information that you can inspect yourself or share with the support team. […] Check the section on Reachability to determine if GitHub Copilot can actually access the necessary services.",
+  "src": "source:github-docs/copilot__how-tos__troubleshoot-copilot__view-logs.txt",
+  "p": 3,
+  "covers": [
+   "6.4"
+  ]
+ }
+]

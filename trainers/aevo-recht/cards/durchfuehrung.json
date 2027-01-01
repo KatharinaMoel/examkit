@@ -1,0 +1,2540 @@
+[
+ {
+  "id": "aevo-pflicht-handlungsfaehigkeit",
+  "deck": "durchfuehrung",
+  "q": "Ein Auszubildender arbeitet jeden Tag fleißig mit, lernt aber kaum Neues. Was schuldet ihm der Betrieb, auch wenn die Arbeit erledigt wird?",
+  "a": "Der Betrieb muss dafür sorgen, dass ihm die berufliche Handlungsfähigkeit vermittelt wird, die er für das Ausbildungsziel braucht.",
+  "key": [
+   "berufliche Handlungsfähigkeit vermitteln",
+   "für das Ausbildungsziel erforderlich"
+  ],
+  "quote": "Ausbildende haben […] 1. dafür zu sorgen, dass den Auszubildenden die berufliche Handlungsfähigkeit vermittelt wird, die zum Erreichen des Ausbildungsziels erforderlich ist, und die Berufsausbildung in einer durch ihren Zweck gebotenen Form planmäßig, zeitlich und sachlich gegliedert so durchzuführen, dass das Ausbildungsziel in der vorgesehenen Ausbildungszeit erreicht werden kann,",
+  "src": "source:gesetze/bbig_2005__par-14.txt",
+  "p": 1,
+  "covers": [
+   "3.1"
+  ]
+ },
+ {
+  "id": "aevo-pflicht-selbst-oder-beauftragen",
+  "deck": "durchfuehrung",
+  "q": "Die Inhaberin eines Betriebs hat keine Zeit, selbst auszubilden. Was muss sie dann tun?",
+  "a": "Sie muss einen Ausbilder oder eine Ausbilderin ausdrücklich mit der Ausbildung beauftragen.",
+  "key": [
+   "Ausbilder oder Ausbilderin",
+   "ausdrücklich beauftragen"
+  ],
+  "quote": "Ausbildende haben […] 2. selbst auszubilden oder einen Ausbilder oder eine Ausbilderin ausdrücklich damit zu beauftragen,",
+  "src": "source:gesetze/bbig_2005__par-14.txt",
+  "p": 1,
+  "covers": [
+   "3.1"
+  ]
+ },
+ {
+  "id": "aevo-pflicht-ausbildungsmittel-kostenlos",
+  "deck": "durchfuehrung",
+  "q": "Für die Ausbildung ist ein bestimmtes Fachbuch erforderlich. Wer bezahlt es?",
+  "a": "Der Betrieb. Ausbildende müssen die erforderlichen Ausbildungsmittel kostenlos zur Verfügung stellen, zum Beispiel Werkzeuge, Werkstoffe und Fachliteratur.",
+  "key": [
+   "Betrieb zahlt",
+   "erforderliche Ausbildungsmittel kostenlos",
+   "Werkzeuge, Werkstoffe, Fachliteratur"
+  ],
+  "quote": "Ausbildende haben […] 3. Auszubildenden kostenlos die Ausbildungsmittel, insbesondere Werkzeuge, Werkstoffe und Fachliteratur zur Verfügung zu stellen, die zur Berufsausbildung und zum Ablegen von Zwischen- und Abschlussprüfungen, auch soweit solche nach Beendigung des Berufsausbildungsverhältnisses stattfinden, erforderlich sind;",
+  "src": "source:gesetze/bbig_2005__par-14.txt",
+  "p": 1,
+  "covers": [
+   "3.1"
+  ]
+ },
+ {
+  "id": "aevo-pflicht-pruefungsmittel-nach-ende",
+  "deck": "durchfuehrung",
+  "q": "Eine Abschlussprüfung findet erst statt, wenn das Ausbildungsverhältnis schon beendet ist. Muss der Betrieb das dafür erforderliche Werkzeug trotzdem kostenlos bereitstellen?",
+  "a": "Ja. Die Pflicht gilt auch für Zwischen- und Abschlussprüfungen, die nach dem Ende des Ausbildungsverhältnisses stattfinden.",
+  "key": [
+   "ja",
+   "auch Prüfungen nach dem Ende der Ausbildung"
+  ],
+  "quote": "Ausbildende haben […] 3. Auszubildenden kostenlos die Ausbildungsmittel, insbesondere Werkzeuge, Werkstoffe und Fachliteratur zur Verfügung zu stellen, die zur Berufsausbildung und zum Ablegen von Zwischen- und Abschlussprüfungen, auch soweit solche nach Beendigung des Berufsausbildungsverhältnisses stattfinden, erforderlich sind;",
+  "src": "source:gesetze/bbig_2005__par-14.txt",
+  "p": 3,
+  "covers": [
+   "3.1"
+  ]
+ },
+ {
+  "id": "aevo-pflicht-hardware-mobiles-ausbilden",
+  "deck": "durchfuehrung",
+  "q": "Ein Betrieb bildet teilweise digital und mobil aus. Dafür ist zusätzliche Hard- und Software erforderlich. Müssen Auszubildende sie selbst bezahlen?",
+  "a": "Nein. Die zusätzlich erforderliche Hard- und Software ist ihnen kostenlos zur Verfügung zu stellen.",
+  "key": [
+   "nein",
+   "erforderliche Hard- und Software kostenlos"
+  ],
+  "quote": "die für das digitale mobile Ausbilden nach § 28 Absatz 2 Satz 2 zusätzlich erforderliche Hard- und Software sind für die Auszubildenden kostenlos zur Verfügung zu stellen,",
+  "src": "source:gesetze/bbig_2005__par-14.txt",
+  "p": 3,
+  "covers": [
+   "3.1"
+  ]
+ },
+ {
+  "id": "aevo-pflicht-berufsschule-anhalten",
+  "deck": "durchfuehrung",
+  "q": "Ein Ausbilder merkt, dass sein Auszubildender die Berufsschule schwänzt, und sagt: „Das ist allein seine Sache.“ Was übersieht er?",
+  "a": "Ausbildende haben eine eigene Pflicht: Sie müssen Auszubildende zum Besuch der Berufsschule anhalten.",
+  "key": [
+   "Pflicht des Betriebs",
+   "zum Berufsschulbesuch anhalten"
+  ],
+  "quote": "Ausbildende haben […] 4. Auszubildende zum Besuch der Berufsschule anzuhalten,",
+  "src": "source:gesetze/bbig_2005__par-14.txt",
+  "p": 2,
+  "covers": [
+   "3.1"
+  ]
+ },
+ {
+  "id": "aevo-pflicht-charakterlich-foerdern",
+  "deck": "durchfuehrung",
+  "q": "Welche Pflicht hat der Betrieb gegenüber Auszubildenden neben der fachlichen Ausbildung, wenn es um die Person geht?",
+  "a": "Er muss dafür sorgen, dass sie charakterlich gefördert und weder sittlich noch körperlich gefährdet werden.",
+  "key": [
+   "charakterlich fördern",
+   "nicht sittlich gefährden",
+   "nicht körperlich gefährden"
+  ],
+  "quote": "Ausbildende haben […] 5. dafür zu sorgen, dass Auszubildende charakterlich gefördert sowie sittlich und körperlich nicht gefährdet werden.",
+  "src": "source:gesetze/bbig_2005__par-14.txt",
+  "p": 2,
+  "covers": [
+   "3.1"
+  ]
+ },
+ {
+  "id": "aevo-pflicht-aufgaben-zweck-kraefte",
+  "deck": "durchfuehrung",
+  "q": "Ein Auszubildender soll eine neue Aufgabe bekommen. Welche zwei Bedingungen muss sie erfüllen?",
+  "a": "Sie muss dem Ausbildungszweck dienen und seinen körperlichen Kräften angemessen sein.",
+  "key": [
+   "dient dem Ausbildungszweck",
+   "den körperlichen Kräften angemessen"
+  ],
+  "quote": "(3) Auszubildenden dürfen nur Aufgaben übertragen werden, die dem Ausbildungszweck dienen und ihren körperlichen Kräften angemessen sind.",
+  "src": "source:gesetze/bbig_2005__par-14.txt",
+  "p": 1,
+  "covers": [
+   "3.1"
+  ]
+ },
+ {
+  "id": "aevo-azubi-lernpflicht",
+  "deck": "durchfuehrung",
+  "q": "Was ist die Grundpflicht von Auszubildenden in der Ausbildung?",
+  "a": "Sie müssen sich bemühen, die berufliche Handlungsfähigkeit zu erwerben, die für das Ausbildungsziel nötig ist.",
+  "key": [
+   "sich bemühen",
+   "berufliche Handlungsfähigkeit erwerben"
+  ],
+  "quote": "Auszubildende haben sich zu bemühen, die berufliche Handlungsfähigkeit zu erwerben, die zum Erreichen des Ausbildungsziels erforderlich ist.",
+  "src": "source:gesetze/bbig_2005__par-13.txt",
+  "p": 1,
+  "covers": [
+   "3.2"
+  ]
+ },
+ {
+  "id": "aevo-azubi-weisungen-von-wem",
+  "deck": "durchfuehrung",
+  "q": "Eine Auszubildende will nur auf die Chefin hören. Von wem muss sie im Rahmen der Ausbildung Weisungen befolgen?",
+  "a": "Von den Ausbildenden, von Ausbildern oder Ausbilderinnen und von anderen weisungsberechtigten Personen.",
+  "key": [
+   "Ausbildende",
+   "Ausbilder oder Ausbilderinnen",
+   "andere weisungsberechtigte Personen"
+  ],
+  "quote": "Auszubildende haben sich zu bemühen, die berufliche Handlungsfähigkeit zu erwerben, die zum Erreichen des Ausbildungsziels erforderlich ist. Sie sind insbesondere verpflichtet, […] 3. den Weisungen zu folgen, die ihnen im Rahmen der Berufsausbildung von Ausbildenden, von Ausbildern oder Ausbilderinnen oder von anderen weisungsberechtigten Personen erteilt werden,",
+  "src": "source:gesetze/bbig_2005__par-13.txt",
+  "p": 1,
+  "covers": [
+   "3.2"
+  ]
+ },
+ {
+  "id": "aevo-azubi-sorgfalt",
+  "deck": "durchfuehrung",
+  "q": "Ein Auszubildender erledigt seine Ausbildungsaufgaben schnell, aber schlampig. Gegen welche Pflicht verstößt er?",
+  "a": "Gegen die Pflicht, die Aufgaben, die ihm im Rahmen der Ausbildung übertragen wurden, sorgfältig auszuführen.",
+  "key": [
+   "aufgetragene Aufgaben",
+   "sorgfältig ausführen"
+  ],
+  "quote": "Auszubildende haben sich zu bemühen, die berufliche Handlungsfähigkeit zu erwerben, die zum Erreichen des Ausbildungsziels erforderlich ist. Sie sind insbesondere verpflichtet, […] 1. die ihnen im Rahmen ihrer Berufsausbildung aufgetragenen Aufgaben sorgfältig auszuführen,",
+  "src": "source:gesetze/bbig_2005__par-13.txt",
+  "p": 2,
+  "covers": [
+   "3.2"
+  ]
+ },
+ {
+  "id": "aevo-azubi-teilnahme-freistellung",
+  "deck": "durchfuehrung",
+  "q": "Der Betrieb stellt eine Auszubildende nach § 15 BBiG für eine Ausbildungsmaßnahme frei. Darf sie die Zeit stattdessen als freien Tag nutzen?",
+  "a": "Nein. Auszubildende müssen an Ausbildungsmaßnahmen teilnehmen, für die sie freigestellt werden.",
+  "key": [
+   "nein",
+   "Teilnahmepflicht bei Freistellung"
+  ],
+  "quote": "Auszubildende haben sich zu bemühen, die berufliche Handlungsfähigkeit zu erwerben, die zum Erreichen des Ausbildungsziels erforderlich ist. Sie sind insbesondere verpflichtet, […] 2. an Ausbildungsmaßnahmen teilzunehmen, für die sie nach § 15 freigestellt werden,",
+  "src": "source:gesetze/bbig_2005__par-13.txt",
+  "p": 2,
+  "covers": [
+   "3.2"
+  ]
+ },
+ {
+  "id": "aevo-azubi-betriebsordnung",
+  "deck": "durchfuehrung",
+  "q": "Im Betrieb gilt eine Ordnung für die Ausbildungsstätte. Müssen sich auch Auszubildende daran halten?",
+  "a": "Ja. Sie müssen die für die Ausbildungsstätte geltende Ordnung beachten.",
+  "key": [
+   "ja",
+   "geltende Ordnung beachten"
+  ],
+  "quote": "Auszubildende haben sich zu bemühen, die berufliche Handlungsfähigkeit zu erwerben, die zum Erreichen des Ausbildungsziels erforderlich ist. Sie sind insbesondere verpflichtet, […] 4. die für die Ausbildungsstätte geltende Ordnung zu beachten,",
+  "src": "source:gesetze/bbig_2005__par-13.txt",
+  "p": 2,
+  "covers": [
+   "3.2"
+  ]
+ },
+ {
+  "id": "aevo-azubi-werkzeug-pfleglich",
+  "deck": "durchfuehrung",
+  "q": "Wie müssen Auszubildende mit Werkzeug, Maschinen und anderen Einrichtungen umgehen?",
+  "a": "Sie müssen sie pfleglich behandeln.",
+  "key": [
+   "pfleglich behandeln"
+  ],
+  "quote": "Auszubildende haben sich zu bemühen, die berufliche Handlungsfähigkeit zu erwerben, die zum Erreichen des Ausbildungsziels erforderlich ist. Sie sind insbesondere verpflichtet, […] 5. Werkzeug, Maschinen und sonstige Einrichtungen pfleglich zu behandeln,",
+  "src": "source:gesetze/bbig_2005__par-13.txt",
+  "p": 2,
+  "covers": [
+   "3.2"
+  ]
+ },
+ {
+  "id": "aevo-azubi-geheimnisse",
+  "deck": "durchfuehrung",
+  "q": "Ein Auszubildender will Freunden ein Geschäftsgeheimnis des Betriebs erzählen. Was spricht dagegen?",
+  "a": "Auszubildende müssen über Betriebs- und Geschäftsgeheimnisse schweigen.",
+  "key": [
+   "Stillschweigen",
+   "Betriebs- und Geschäftsgeheimnisse"
+  ],
+  "quote": "Auszubildende haben sich zu bemühen, die berufliche Handlungsfähigkeit zu erwerben, die zum Erreichen des Ausbildungsziels erforderlich ist. Sie sind insbesondere verpflichtet, […] 6. über Betriebs- und Geschäftsgeheimnisse Stillschweigen zu wahren,",
+  "src": "source:gesetze/bbig_2005__par-13.txt",
+  "p": 1,
+  "covers": [
+   "3.2"
+  ]
+ },
+ {
+  "id": "aevo-nachweis-wer-fuehrt-form",
+  "deck": "durchfuehrung",
+  "q": "Wer muss den Ausbildungsnachweis führen und in welcher Form?",
+  "a": "Die Auszubildenden müssen ihn führen, schriftlich oder elektronisch.",
+  "key": [
+   "Auszubildende",
+   "schriftlich oder elektronisch"
+  ],
+  "quote": "Auszubildende haben sich zu bemühen, die berufliche Handlungsfähigkeit zu erwerben, die zum Erreichen des Ausbildungsziels erforderlich ist. Sie sind insbesondere verpflichtet, […] 7. einen schriftlichen oder elektronischen Ausbildungsnachweis zu führen,",
+  "src": "source:gesetze/bbig_2005__par-13.txt",
+  "p": 1,
+  "covers": [
+   "3.3"
+  ]
+ },
+ {
+  "id": "aevo-nachweis-pflichten-betrieb",
+  "deck": "durchfuehrung",
+  "q": "Welche zwei Aufgaben haben Ausbildende beim Ausbildungsnachweis?",
+  "a": "Sie müssen Auszubildende anhalten, ihn zu führen, und ihn regelmäßig durchsehen.",
+  "key": [
+   "zum Führen anhalten",
+   "regelmäßig durchsehen"
+  ],
+  "quote": "(2) Ausbildende haben Auszubildende zum Führen der Ausbildungsnachweise nach § 13 Satz 2 Nummer 7 anzuhalten und diese regelmäßig durchzusehen.",
+  "src": "source:gesetze/bbig_2005__par-14.txt",
+  "p": 1,
+  "covers": [
+   "3.3"
+  ]
+ },
+ {
+  "id": "aevo-nachweis-am-arbeitsplatz",
+  "deck": "durchfuehrung",
+  "q": "Der Chef sagt: „Dein Berichtsheft schreibst du zu Hause, nie hier.“ Ist das richtig?",
+  "a": "Nein. Auszubildende müssen Gelegenheit bekommen, den Ausbildungsnachweis am Arbeitsplatz zu führen.",
+  "key": [
+   "nein",
+   "Gelegenheit am Arbeitsplatz geben"
+  ],
+  "quote": "Den Auszubildenden ist Gelegenheit zu geben, den Ausbildungsnachweis am Arbeitsplatz zu führen.",
+  "src": "source:gesetze/bbig_2005__par-14.txt",
+  "p": 1,
+  "covers": [
+   "3.3"
+  ]
+ },
+ {
+  "id": "aevo-nachweis-form-im-vertrag",
+  "deck": "durchfuehrung",
+  "q": "Wo wird festgehalten, ob der Ausbildungsnachweis auf Papier oder digital geführt wird?",
+  "a": "In der Vertragsabfassung. Die Form des Ausbildungsnachweises gehört zu ihren Mindestangaben.",
+  "key": [
+   "Vertragsabfassung",
+   "Form ist Mindestangabe"
+  ],
+  "quote": "In die Vertragsabfassung sind mindestens aufzunehmen […] 12. die Form des Ausbildungsnachweises nach § 13 Satz 2 Nummer 7.",
+  "src": "source:gesetze/bbig_2005__par-11.txt",
+  "p": 2,
+  "covers": [
+   "3.3"
+  ]
+ },
+ {
+  "id": "aevo-nachweis-zulassung-pruefung",
+  "deck": "durchfuehrung",
+  "q": "Eine Auszubildende hat alle vorgeschriebenen Zwischenprüfungen mitgemacht, aber nie einen Ausbildungsnachweis geführt. Warum gefährdet das nach der Grundregel ihre Zulassung zur Abschlussprüfung?",
+  "a": "Weil die Zulassung auch voraussetzt, dass ein Ausbildungsnachweis vorgelegt wurde.",
+  "key": [
+   "Nachweis muss vorgelegt sein",
+   "Voraussetzung der Zulassung"
+  ],
+  "quote": "(1) Zur Abschlussprüfung ist zuzulassen, […] 2. wer an vorgeschriebenen Zwischenprüfungen teilgenommen sowie einen Ausbildungsnachweis nach § 13 Satz 2 Nummer 7 über den Ausbildenden oder die Ausbildende schriftlich oder elektronisch vorgelegt hat und",
+  "src": "source:gesetze/bbig_2005__par-43.txt",
+  "p": 1,
+  "covers": [
+   "3.3"
+  ]
+ },
+ {
+  "id": "aevo-nachweis-gesellenpruefung",
+  "deck": "durchfuehrung",
+  "q": "Spielt der Ausbildungsnachweis nach § 36 Absatz 1 HwO auch für die Zulassung zur Gesellenprüfung eine Rolle?",
+  "a": "Ja. Er muss über den Ausbildenden schriftlich oder elektronisch vorgelegt worden sein.",
+  "key": [
+   "ja",
+   "auch bei der Gesellenprüfung vorlegen"
+  ],
+  "quote": "(1) Zur Gesellenprüfung ist zuzulassen, […] 2. wer an vorgeschriebenen Zwischenprüfungen teilgenommen sowie einen Ausbildungsnachweis nach § 13 Satz 2 Nummer 7 des Berufsbildungsgesetzes über den Ausbildenden schriftlich oder elektronisch vorgelegt hat und",
+  "src": "source:gesetze/hwo__par-36.txt",
+  "p": 3,
+  "covers": [
+   "3.3"
+  ]
+ },
+ {
+  "id": "aevo-frei-vor-neun-uhr",
+  "deck": "durchfuehrung",
+  "q": "Lena ist 22 und Auszubildende. Ihr Berufsschulunterricht beginnt um 8 Uhr. Darf der Betrieb sie vorher noch kurz arbeiten lassen?",
+  "a": "Nein. Beginnt der Berufsschulunterricht vor 9 Uhr, dürfen Auszubildende davor nicht beschäftigt werden.",
+  "key": [
+   "nein",
+   "Unterrichtsbeginn vor 9 Uhr",
+   "davor keine Beschäftigung"
+  ],
+  "quote": "(1) Ausbildende dürfen Auszubildende vor einem vor 9 Uhr beginnenden Berufsschulunterricht nicht beschäftigen.",
+  "src": "source:gesetze/bbig_2005__par-15.txt",
+  "p": 1,
+  "covers": [
+   "3.4"
+  ]
+ },
+ {
+  "id": "aevo-frei-langer-berufsschultag",
+  "deck": "durchfuehrung",
+  "q": "Ab welcher Länge eines Berufsschultags müssen Auszubildende für diesen Tag freigestellt werden, und wie oft pro Woche gilt das?",
+  "a": "Bei mehr als fünf Unterrichtsstunden von mindestens je 45 Minuten, und zwar einmal in der Woche.",
+  "key": [
+   "mehr als 5 Unterrichtsstunden",
+   "je mindestens 45 Minuten",
+   "einmal pro Woche"
+  ],
+  "quote": "(1) Ausbildende dürfen Auszubildende vor einem vor 9 Uhr beginnenden Berufsschulunterricht nicht beschäftigen. Sie haben Auszubildende freizustellen […] 2. an einem Berufsschultag mit mehr als fünf Unterrichtsstunden von mindestens je 45 Minuten, einmal in der Woche,",
+  "src": "source:gesetze/bbig_2005__par-15.txt",
+  "p": 1,
+  "covers": [
+   "3.4"
+  ]
+ },
+ {
+  "id": "aevo-frei-blockunterricht",
+  "deck": "durchfuehrung",
+  "q": "Wann ist Blockunterricht so umfangreich, dass der Betrieb Auszubildende für die ganze Berufsschulwoche freistellen muss?",
+  "a": "Wenn mindestens 25 Stunden an mindestens fünf Tagen geplant sind.",
+  "key": [
+   "mindestens 25 Stunden",
+   "an mindestens 5 Tagen"
+  ],
+  "quote": "(1) Ausbildende dürfen Auszubildende vor einem vor 9 Uhr beginnenden Berufsschulunterricht nicht beschäftigen. Sie haben Auszubildende freizustellen […] 3. in Berufsschulwochen mit einem planmäßigen Blockunterricht von mindestens 25 Stunden an mindestens fünf Tagen,",
+  "src": "source:gesetze/bbig_2005__par-15.txt",
+  "p": 2,
+  "covers": [
+   "3.4"
+  ]
+ },
+ {
+  "id": "aevo-frei-block-zwei-stunden",
+  "deck": "durchfuehrung",
+  "q": "In einer Blockwoche mit 25 Stunden an fünf Tagen will der Betrieb noch eine eigene Schulung anbieten. Wie viel ist erlaubt?",
+  "a": "Zusätzliche betriebliche Ausbildungsveranstaltungen sind bis zu zwei Stunden in der Woche zulässig.",
+  "key": [
+   "höchstens 2 Stunden wöchentlich",
+   "betriebliche Ausbildungsveranstaltungen"
+  ],
+  "quote": "(1) Ausbildende dürfen Auszubildende vor einem vor 9 Uhr beginnenden Berufsschulunterricht nicht beschäftigen. Sie haben Auszubildende freizustellen […] 3. in Berufsschulwochen mit einem planmäßigen Blockunterricht von mindestens 25 Stunden an mindestens fünf Tagen, […] Im Fall von Satz 2 Nummer 3 sind zusätzliche betriebliche Ausbildungsveranstaltungen bis zu zwei Stunden wöchentlich zulässig.",
+  "src": "source:gesetze/bbig_2005__par-15.txt",
+  "p": 3,
+  "covers": [
+   "3.4"
+  ]
+ },
+ {
+  "id": "aevo-frei-tag-vor-schriftlicher",
+  "deck": "durchfuehrung",
+  "q": "Die schriftliche Abschlussprüfung ist am Mittwoch. Dienstag ist ein normaler Arbeitstag. Was gilt für den Dienstag?",
+  "a": "Der Betrieb muss Auszubildende freistellen, weil dieser Arbeitstag der schriftlichen Abschlussprüfung unmittelbar vorangeht.",
+  "key": [
+   "freistellen",
+   "Arbeitstag direkt vor der schriftlichen Prüfung"
+  ],
+  "quote": "(1) Ausbildende dürfen Auszubildende vor einem vor 9 Uhr beginnenden Berufsschulunterricht nicht beschäftigen. Sie haben Auszubildende freizustellen […] 5. an dem Arbeitstag, der der schriftlichen Abschlussprüfung unmittelbar vorangeht.",
+  "src": "source:gesetze/bbig_2005__par-15.txt",
+  "p": 1,
+  "covers": [
+   "3.4"
+  ]
+ },
+ {
+  "id": "aevo-frei-pruefung-und-massnahmen",
+  "deck": "durchfuehrung",
+  "q": "Für welche Termine außerhalb der Ausbildungsstätte muss der Betrieb neben der Berufsschule freistellen?",
+  "a": "Für Prüfungen und Ausbildungsmaßnahmen, die nach öffentlich-rechtlichen oder vertraglichen Bestimmungen außerhalb der Ausbildungsstätte stattfinden müssen.",
+  "key": [
+   "Prüfungen",
+   "Ausbildungsmaßnahmen",
+   "vorgeschrieben oder vertraglich vereinbart"
+  ],
+  "quote": "(1) Ausbildende dürfen Auszubildende vor einem vor 9 Uhr beginnenden Berufsschulunterricht nicht beschäftigen. Sie haben Auszubildende freizustellen […] 4. für die Teilnahme an Prüfungen und Ausbildungsmaßnahmen, die auf Grund öffentlich-rechtlicher oder vertraglicher Bestimmungen außerhalb der Ausbildungsstätte durchzuführen sind, und",
+  "src": "source:gesetze/bbig_2005__par-15.txt",
+  "p": 2,
+  "covers": [
+   "3.4"
+  ]
+ },
+ {
+  "id": "aevo-anrechnung-unterricht-pausen-wege",
+  "deck": "durchfuehrung",
+  "q": "An einem kurzen Berufsschultag fährt ein Auszubildender nach dem Unterricht in den Betrieb. Welche Zeiten zählen für die Ausbildungszeit mit?",
+  "a": "Der Unterricht samt Pausen und die notwendigen Wegezeiten zwischen Berufsschule und Ausbildungsstätte.",
+  "key": [
+   "Unterrichtszeit",
+   "Pausen",
+   "notwendige Wege Schule – Betrieb"
+  ],
+  "quote": "(2) Auf die Ausbildungszeit der Auszubildenden werden angerechnet […] 1. die Berufsschulunterrichtszeit nach Absatz 1 Satz 2 Nummer 1 einschließlich der Pausen und der notwendigen Wegezeiten zwischen Berufsschule und Ausbildungsstätte,",
+  "src": "source:gesetze/bbig_2005__par-15.txt",
+  "p": 2,
+  "covers": [
+   "3.4"
+  ]
+ },
+ {
+  "id": "aevo-anrechnung-tag-vor-pruefung",
+  "deck": "durchfuehrung",
+  "q": "Mit wie viel Zeit zählt der freie Arbeitstag direkt vor der schriftlichen Abschlussprüfung?",
+  "a": "Mit der durchschnittlichen täglichen Ausbildungszeit.",
+  "key": [
+   "durchschnittliche tägliche Ausbildungszeit"
+  ],
+  "quote": "5. an dem Arbeitstag, der der schriftlichen Abschlussprüfung unmittelbar vorangeht. […] (2) Auf die Ausbildungszeit der Auszubildenden werden angerechnet […] 5. die Freistellung nach Absatz 1 Satz 2 Nummer 5 mit der durchschnittlichen täglichen Ausbildungszeit.",
+  "src": "source:gesetze/bbig_2005__par-15.txt",
+  "p": 2,
+  "covers": [
+   "3.4"
+  ]
+ },
+ {
+  "id": "aevo-anrechnung-berufsschulwoche",
+  "deck": "durchfuehrung",
+  "q": "Eine Auszubildende ist wegen Blockunterricht (mindestens 25 Stunden an mindestens fünf Tagen) die ganze Woche freigestellt. Muss sie die Stunden bis zu ihrer normalen Woche nacharbeiten?",
+  "a": "Nein. Die Berufsschulwoche wird mit der durchschnittlichen wöchentlichen Ausbildungszeit angerechnet.",
+  "key": [
+   "nein",
+   "durchschnittliche wöchentliche Ausbildungszeit"
+  ],
+  "quote": "3. in Berufsschulwochen mit einem planmäßigen Blockunterricht von mindestens 25 Stunden an mindestens fünf Tagen, […] (2) Auf die Ausbildungszeit der Auszubildenden werden angerechnet […] 3. Berufsschulwochen nach Absatz 1 Satz 2 Nummer 3 mit der durchschnittlichen wöchentlichen Ausbildungszeit,",
+  "src": "source:gesetze/bbig_2005__par-15.txt",
+  "p": 2,
+  "covers": [
+   "3.4"
+  ]
+ },
+ {
+  "id": "aevo-verguetung-angemessen-steigt",
+  "deck": "durchfuehrung",
+  "q": "Ein Betrieb will drei Jahre lang dieselbe Ausbildungsvergütung zahlen. Was spricht grundsätzlich dagegen?",
+  "a": "Die Vergütung muss angemessen sein und mit fortschreitender Ausbildung steigen, mindestens jährlich.",
+  "key": [
+   "angemessene Vergütung",
+   "steigt mindestens jährlich"
+  ],
+  "quote": "(1) Ausbildende haben Auszubildenden eine angemessene Vergütung zu gewähren. Die Vergütung steigt mit fortschreitender Berufsausbildung, mindestens jährlich, an.",
+  "src": "source:gesetze/bbig_2005__par-17.txt",
+  "p": 1,
+  "covers": [
+   "3.5"
+  ]
+ },
+ {
+  "id": "aevo-mindestverguetung-aufschlaege",
+  "deck": "durchfuehrung",
+  "q": "Um wie viel Prozent liegt die Mindestvergütung im zweiten, dritten und vierten Ausbildungsjahr über dem Betrag des ersten Jahres?",
+  "a": "Im zweiten Jahr um 18 Prozent, im dritten um 35 Prozent und im vierten um 40 Prozent.",
+  "key": [
+   "2. Jahr: 18 Prozent",
+   "3. Jahr: 35 Prozent",
+   "4. Jahr: 40 Prozent"
+  ],
+  "quote": "(2) Die Angemessenheit der Vergütung ist ausgeschlossen, wenn sie folgende monatliche Mindestvergütung unterschreitet: […] 2. im zweiten Jahr einer Berufsausbildung den Betrag nach Nummer 1 für das jeweilige Jahr, in dem die Berufsausbildung begonnen worden ist, zuzüglich 18 Prozent, 3. im dritten Jahr einer Berufsausbildung den Betrag nach Nummer 1 für das jeweilige Jahr, in dem die Berufsausbildung begonnen worden ist, zuzüglich 35 Prozent und 4. im vierten Jahr einer Berufsausbildung den Betrag nach Nummer 1 für das jeweilige Jahr, in dem die Berufsausbildung begonnen worden ist, zuzüglich 40 Prozent.",
+  "src": "source:gesetze/bbig_2005__par-17.txt",
+  "p": 2,
+  "covers": [
+   "3.5"
+  ]
+ },
+ {
+  "id": "aevo-mindestverguetung-bekanntgabe",
+  "deck": "durchfuehrung",
+  "q": "Bis wann und wo wird bekannt gegeben, wie hoch die Mindestvergütung für Auszubildende im nächsten Kalenderjahr ist?",
+  "a": "Spätestens bis zum 1. November im Bundesgesetzblatt.",
+  "key": [
+   "spätestens 1. November",
+   "Bundesgesetzblatt"
+  ],
+  "quote": "Das Bundesministerium für Bildung und Forschung gibt jeweils spätestens bis zum 1. November eines jeden Kalenderjahres die Höhe der Mindestvergütung nach Satz 1 Nummer 1 bis 4, die für das folgende Kalenderjahr maßgebend ist, im Bundesgesetzblatt bekannt.",
+  "src": "source:gesetze/bbig_2005__par-17.txt",
+  "p": 3,
+  "covers": [
+   "3.5"
+  ]
+ },
+ {
+  "id": "aevo-verguetung-tarif-unter-minimum",
+  "deck": "durchfuehrung",
+  "q": "Ein für den Betrieb geltender Tarifvertrag sieht weniger als die gesetzliche Mindestvergütung vor. Kann diese Vergütung trotzdem angemessen sein?",
+  "a": "Ja. Auch eine geltende tarifliche Vergütung unterhalb der Mindestvergütung gilt als angemessen.",
+  "key": [
+   "ja",
+   "geltende tarifliche Vergütung gilt als angemessen"
+  ],
+  "quote": "(3) Angemessen ist auch eine für den Ausbildenden nach § 3 Absatz 1 des Tarifvertragsgesetzes geltende tarifvertragliche Vergütungsregelung, durch die die in Absatz 2 genannte jeweilige Mindestvergütung unterschritten wird.",
+  "src": "source:gesetze/bbig_2005__par-17.txt",
+  "p": 2,
+  "covers": [
+   "3.5"
+  ]
+ },
+ {
+  "id": "aevo-verguetung-zwanzig-prozent",
+  "deck": "durchfuehrung",
+  "q": "Ein Betrieb ist nicht an den Tarifvertrag gebunden, in dessen Geltungsbereich die Ausbildung fällt. Er zahlt mehr als die Mindestvergütung, aber 25 Prozent weniger als der Tarif. Ist das angemessen?",
+  "a": "In der Regel nicht. Die Vergütung darf die tarifliche Höhe in der Regel nicht um mehr als 20 Prozent unterschreiten.",
+  "key": [
+   "in der Regel nein",
+   "höchstens 20 Prozent unter Tarif"
+  ],
+  "quote": "(4) Die Angemessenheit der vereinbarten Vergütung ist auch dann, wenn sie die Mindestvergütung nach Absatz 2 nicht unterschreitet, in der Regel ausgeschlossen, wenn sie die Höhe der in einem Tarifvertrag geregelten Vergütung, in dessen Geltungsbereich das Ausbildungsverhältnis fällt, an den der Ausbildende aber nicht gebunden ist, um mehr als 20 Prozent unterschreitet.",
+  "src": "source:gesetze/bbig_2005__par-17.txt",
+  "p": 2,
+  "covers": [
+   "3.5"
+  ]
+ },
+ {
+  "id": "aevo-verguetung-teilzeit",
+  "deck": "durchfuehrung",
+  "q": "Eine Auszubildende lernt in Teilzeit mit 25 Prozent weniger Wochenstunden. Um wie viel Prozent darf ihre Vergütung höchstens gekürzt werden?",
+  "a": "Um höchstens 25 Prozent. Die Kürzung der Vergütung darf prozentual nicht höher sein als die Kürzung der Arbeitszeit.",
+  "key": [
+   "höchstens 25 Prozent",
+   "nicht stärker als die Arbeitszeit"
+  ],
+  "quote": "(5) Bei einer Teilzeitberufsausbildung kann eine nach den Absätzen 2 bis 4 zu gewährende Vergütung unterschritten werden. Die Angemessenheit der Vergütung ist jedoch ausgeschlossen, wenn die prozentuale Kürzung der Vergütung höher ist als die prozentuale Kürzung der täglichen oder der wöchentlichen Arbeitszeit.",
+  "src": "source:gesetze/bbig_2005__par-17.txt",
+  "p": 2,
+  "covers": [
+   "3.5"
+  ]
+ },
+ {
+  "id": "aevo-verguetung-sachleistungen",
+  "deck": "durchfuehrung",
+  "q": "Ein Betrieb gibt Auszubildenden Sachleistungen und rechnet sie auf die Vergütung an. Wo liegt die Obergrenze?",
+  "a": "Sachleistungen dürfen höchstens bis zu 75 Prozent der Bruttovergütung angerechnet werden.",
+  "key": [
+   "höchstens 75 Prozent",
+   "der Bruttovergütung"
+  ],
+  "quote": "(6) Sachleistungen können in Höhe der nach § 17 Absatz 1 Satz 1 Nummer 4 des Vierten Buches Sozialgesetzbuch festgesetzten Sachbezugswerte angerechnet werden, jedoch nicht über 75 Prozent der Bruttovergütung hinaus.",
+  "src": "source:gesetze/bbig_2005__par-17.txt",
+  "p": 3,
+  "covers": [
+   "3.5"
+  ]
+ },
+ {
+  "id": "aevo-verguetung-ueberstunden",
+  "deck": "durchfuehrung",
+  "q": "Ein Auszubildender bleibt länger als die vereinbarte tägliche Ausbildungszeit. Welche zwei Möglichkeiten hat der Betrieb beim Ausgleich?",
+  "a": "Er muss die zusätzliche Zeit besonders vergüten oder durch entsprechende Freizeit ausgleichen.",
+  "key": [
+   "besonders vergüten",
+   "oder Freizeitausgleich"
+  ],
+  "quote": "(7) Eine über die vereinbarte regelmäßige tägliche Ausbildungszeit hinausgehende Beschäftigung ist besonders zu vergüten oder durch die Gewährung entsprechender Freizeit auszugleichen.",
+  "src": "source:gesetze/bbig_2005__par-17.txt",
+  "p": 1,
+  "covers": [
+   "3.5"
+  ]
+ },
+ {
+  "id": "aevo-verguetung-faelligkeit",
+  "deck": "durchfuehrung",
+  "q": "Wann muss die Ausbildungsvergütung für den laufenden Monat spätestens gezahlt werden?",
+  "a": "Spätestens am letzten Arbeitstag des Monats.",
+  "key": [
+   "letzter Arbeitstag des Monats"
+  ],
+  "quote": "(2) Ausbildende haben die Vergütung für den laufenden Kalendermonat spätestens am letzten Arbeitstag des Monats zu zahlen.",
+  "src": "source:gesetze/bbig_2005__par-18.txt",
+  "p": 1,
+  "covers": [
+   "3.5"
+  ]
+ },
+ {
+  "id": "aevo-fortzahlung-ausfall",
+  "deck": "durchfuehrung",
+  "q": "Die Werkstatt ist zwei Wochen geschlossen und die Ausbildung fällt aus. Der Auszubildende steht bereit. Bekommt er seine Vergütung?",
+  "a": "Ja. Hält er sich für die Ausbildung bereit und fällt sie aus, wird die Vergütung bis zu sechs Wochen weitergezahlt.",
+  "key": [
+   "ja",
+   "bereithalten",
+   "bis zu 6 Wochen"
+  ],
+  "quote": "(1) Auszubildenden ist die Vergütung auch zu zahlen […] 2. bis zur Dauer von sechs Wochen, wenn sie a) sich für die Berufsausbildung bereithalten, diese aber ausfällt oder",
+  "src": "source:gesetze/bbig_2005__par-19.txt",
+  "p": 1,
+  "covers": [
+   "3.5"
+  ]
+ },
+ {
+  "id": "aevo-fortzahlung-freistellung",
+  "deck": "durchfuehrung",
+  "q": "Kürzt der Betrieb die Vergütung zu Recht, wenn er Auszubildende nach § 15 BBiG für die Berufsschule freistellt?",
+  "a": "Nein. Für die Zeit dieser Freistellung ist die Vergütung auch zu zahlen.",
+  "key": [
+   "nein",
+   "Vergütung läuft bei Freistellung weiter"
+  ],
+  "quote": "(1) Auszubildenden ist die Vergütung auch zu zahlen […] 1. für die Zeit der Freistellung (§ 15),",
+  "src": "source:gesetze/bbig_2005__par-19.txt",
+  "p": 1,
+  "covers": [
+   "3.5"
+  ]
+ },
+ {
+  "id": "aevo-probezeit-min-max",
+  "deck": "durchfuehrung",
+  "q": "Wie kurz und wie lang darf die Probezeit in der Ausbildung sein?",
+  "a": "Mindestens einen Monat und höchstens vier Monate.",
+  "key": [
+   "mindestens 1 Monat",
+   "höchstens 4 Monate"
+  ],
+  "quote": "Das Berufsausbildungsverhältnis beginnt mit der Probezeit. Sie muss mindestens einen Monat und darf höchstens vier Monate betragen.",
+  "src": "source:gesetze/bbig_2005__par-20.txt",
+  "p": 1,
+  "covers": [
+   "3.6"
+  ]
+ },
+ {
+  "id": "aevo-probezeit-kein-verzicht",
+  "deck": "durchfuehrung",
+  "q": "Ein Auszubildender hat schon ein Praktikum im Betrieb gemacht. Beide wollen die Probezeit ganz weglassen. Passt das zur gesetzlichen Regel?",
+  "a": "Nein. Das Ausbildungsverhältnis beginnt mit der Probezeit und sie muss mindestens einen Monat dauern.",
+  "key": [
+   "nein",
+   "Ausbildung beginnt mit Probezeit",
+   "mindestens 1 Monat"
+  ],
+  "quote": "Das Berufsausbildungsverhältnis beginnt mit der Probezeit. Sie muss mindestens einen Monat und darf höchstens vier Monate betragen.",
+  "src": "source:gesetze/bbig_2005__par-20.txt",
+  "p": 2,
+  "covers": [
+   "3.6"
+  ]
+ },
+ {
+  "id": "aevo-probezeit-kuendigung-frist",
+  "deck": "durchfuehrung",
+  "q": "Welche Frist gilt für eine Kündigung in der Probezeit?",
+  "a": "Keine. Das Ausbildungsverhältnis kann in der Probezeit jederzeit ohne Kündigungsfrist gekündigt werden.",
+  "key": [
+   "keine Frist",
+   "jederzeit"
+  ],
+  "quote": "(1) Während der Probezeit kann das Berufsausbildungsverhältnis jederzeit ohne Einhalten einer Kündigungsfrist gekündigt werden.",
+  "src": "source:gesetze/bbig_2005__par-22.txt",
+  "p": 1,
+  "covers": [
+   "3.6"
+  ]
+ },
+ {
+  "id": "aevo-probezeit-kuendigung-form",
+  "deck": "durchfuehrung",
+  "q": "Der Betrieb kündigt in der Probezeit per E-Mail. Welche Formregel verletzt er?",
+  "a": "Die Kündigung muss schriftlich erfolgen, die elektronische Form ist ausgeschlossen. Das gilt für jede Kündigung des Ausbildungsverhältnisses, auch in der Probezeit.",
+  "key": [
+   "schriftlich",
+   "elektronische Form ausgeschlossen",
+   "auch in der Probezeit"
+  ],
+  "quote": "(1) Während der Probezeit kann das Berufsausbildungsverhältnis jederzeit ohne Einhalten einer Kündigungsfrist gekündigt werden. […] (3) Die Kündigung muss schriftlich und in den Fällen des Absatzes 2 unter Angabe der Kündigungsgründe erfolgen; die elektronische Form ist ausgeschlossen.",
+  "src": "source:gesetze/bbig_2005__par-22.txt",
+  "p": 1,
+  "covers": [
+   "3.6"
+  ]
+ },
+ {
+  "id": "aevo-probezeit-kuendigung-gruende",
+  "deck": "durchfuehrung",
+  "q": "Muss eine Kündigung in der Probezeit die Gründe nennen? Und wie ist es danach?",
+  "a": "In der Probezeit verlangt diese Regel keine Gründe. Bei einer Kündigung nach der Probezeit müssen die Kündigungsgründe angegeben werden.",
+  "key": [
+   "Probezeit: keine Angabe verlangt",
+   "danach: Gründe angeben"
+  ],
+  "quote": "(2) Nach der Probezeit kann das Berufsausbildungsverhältnis nur gekündigt werden […] (3) Die Kündigung muss schriftlich und in den Fällen des Absatzes 2 unter Angabe der Kündigungsgründe erfolgen; die elektronische Form ist ausgeschlossen.",
+  "src": "source:gesetze/bbig_2005__par-22.txt",
+  "p": 2,
+  "covers": [
+   "3.6"
+  ]
+ },
+ {
+  "id": "aevo-probezeit-im-vertrag",
+  "deck": "durchfuehrung",
+  "q": "Muss die Dauer der Probezeit in der Vertragsabfassung stehen oder genügt eine mündliche Absprache daneben?",
+  "a": "Sie muss in der Vertragsabfassung stehen. Die Dauer der Probezeit gehört zu den Mindestangaben.",
+  "key": [
+   "gehört in die Vertragsabfassung",
+   "Mindestangabe"
+  ],
+  "quote": "In die Vertragsabfassung sind mindestens aufzunehmen […] 6. Dauer der Probezeit,",
+  "src": "source:gesetze/bbig_2005__par-11.txt",
+  "p": 2,
+  "covers": [
+   "3.6"
+  ]
+ },
+ {
+  "id": "aevo-jugend-definition-alter",
+  "deck": "durchfuehrung",
+  "q": "Ab wann gilt man im Jugendarbeitsschutz als Jugendlicher und ab wann nicht mehr?",
+  "a": "Jugendlicher ist, wer 15, aber noch nicht 18 Jahre alt ist.",
+  "key": [
+   "ab 15",
+   "unter 18"
+  ],
+  "quote": "(2) Jugendlicher im Sinne dieses Gesetzes ist, wer 15, aber noch nicht 18 Jahre alt ist.",
+  "src": "source:gesetze/jarbschg__par-2.txt",
+  "p": 1,
+  "covers": [
+   "3.7"
+  ]
+ },
+ {
+  "id": "aevo-jugend-acht-vierzig",
+  "deck": "durchfuehrung",
+  "q": "Wie viele Stunden dürfen Jugendliche grundsätzlich höchstens am Tag und in der Woche arbeiten?",
+  "a": "Höchstens acht Stunden täglich und 40 Stunden wöchentlich.",
+  "key": [
+   "8 Stunden täglich",
+   "40 Stunden wöchentlich"
+  ],
+  "quote": "(1) Jugendliche dürfen nicht mehr als acht Stunden täglich und nicht mehr als 40 Stunden wöchentlich beschäftigt werden.",
+  "src": "source:gesetze/jarbschg__par-8.txt",
+  "p": 1,
+  "covers": [
+   "3.7"
+  ]
+ },
+ {
+  "id": "aevo-jugend-achteinhalb",
+  "deck": "durchfuehrung",
+  "q": "Freitags endet die Arbeit schon nach sechs Stunden. Wie lange darf eine 17-Jährige deshalb an den übrigen Werktagen derselben Woche arbeiten?",
+  "a": "Achteinhalb Stunden. Das ist an den übrigen Werktagen derselben Woche möglich, weil die Arbeitszeit an einem Werktag auf weniger als acht Stunden verkürzt ist.",
+  "key": [
+   "8,5 Stunden",
+   "andere Werktage derselben Woche",
+   "ein Tag unter 8 Stunden"
+  ],
+  "quote": "(2a) Wenn an einzelnen Werktagen die Arbeitszeit auf weniger als acht Stunden verkürzt ist, können Jugendliche an den übrigen Werktagen derselben Woche achteinhalb Stunden beschäftigt werden.",
+  "src": "source:gesetze/jarbschg__par-8.txt",
+  "p": 2,
+  "covers": [
+   "3.7"
+  ]
+ },
+ {
+  "id": "aevo-jugend-arbeitszeit-vs-schichtzeit",
+  "deck": "durchfuehrung",
+  "q": "Worin unterscheiden sich im Jugendarbeitsschutz grundsätzlich tägliche Arbeitszeit und Schichtzeit?",
+  "a": "Die tägliche Arbeitszeit zählt ohne Ruhepausen. Bei der Schichtzeit kommen die Ruhepausen dazu.",
+  "key": [
+   "Arbeitszeit: ohne Pausen",
+   "Schichtzeit: mit Pausen"
+  ],
+  "quote": "(1) Tägliche Arbeitszeit ist die Zeit vom Beginn bis zum Ende der täglichen Beschäftigung ohne die Ruhepausen (§ 11). […] (2) Schichtzeit ist die tägliche Arbeitszeit unter Hinzurechnung der Ruhepausen (§ 11).",
+  "src": "source:gesetze/jarbschg__par-4.txt",
+  "p": 2,
+  "covers": [
+   "3.7"
+  ]
+ },
+ {
+  "id": "aevo-jugend-schichtzeit-grenzen",
+  "deck": "durchfuehrung",
+  "q": "Wie lang darf die Schichtzeit Jugendlicher im Normalfall sein, und wie lang im Gaststättengewerbe?",
+  "a": "Im Normalfall höchstens 10 Stunden, im Gaststättengewerbe höchstens 11 Stunden.",
+  "key": [
+   "Normalfall 10 Stunden",
+   "Gaststätten 11 Stunden"
+  ],
+  "quote": "Bei der Beschäftigung Jugendlicher darf die Schichtzeit (§ 4 Abs. 2) 10 Stunden, im Bergbau unter Tage 8 Stunden, im Gaststättengewerbe, in der Landwirtschaft, in der Tierhaltung, auf Bau- und Montagestellen 11 Stunden nicht überschreiten.",
+  "src": "source:gesetze/jarbschg__par-12.txt",
+  "p": 2,
+  "covers": [
+   "3.7"
+  ]
+ },
+ {
+  "id": "aevo-jugend-pausen-dauer",
+  "deck": "durchfuehrung",
+  "q": "Tim ist 16 und arbeitet heute acht Stunden. Wie viel Pause muss er mindestens bekommen? Und wie viel bei sechs Stunden?",
+  "a": "Bei acht Stunden mindestens 60 Minuten, weil es mehr als sechs Stunden sind. Bei sechs Stunden mindestens 30 Minuten.",
+  "key": [
+   "8 Stunden: 60 Minuten",
+   "6 Stunden: 30 Minuten"
+  ],
+  "quote": "(1) Jugendlichen müssen im voraus feststehende Ruhepausen von angemessener Dauer gewährt werden. Die Ruhepausen müssen mindestens betragen 1. 30 Minuten bei einer Arbeitszeit von mehr als viereinhalb bis zu sechs Stunden, 2. 60 Minuten bei einer Arbeitszeit von mehr als sechs Stunden.",
+  "src": "source:gesetze/jarbschg__par-11.txt",
+  "p": 1,
+  "covers": [
+   "3.7"
+  ]
+ },
+ {
+  "id": "aevo-jugend-pause-mindestlaenge",
+  "deck": "durchfuehrung",
+  "q": "Ein Betrieb teilt die Pausen einer 17-Jährigen in sechs Blöcke zu je zehn Minuten. Zählen sie als Ruhepausen?",
+  "a": "Nein. Als Ruhepause gilt nur eine Unterbrechung der Arbeit von mindestens 15 Minuten.",
+  "key": [
+   "nein",
+   "mindestens 15 Minuten am Stück"
+  ],
+  "quote": "Als Ruhepause gilt nur eine Arbeitsunterbrechung von mindestens 15 Minuten.",
+  "src": "source:gesetze/jarbschg__par-11.txt",
+  "p": 2,
+  "covers": [
+   "3.7"
+  ]
+ },
+ {
+  "id": "aevo-jugend-pause-lage",
+  "deck": "durchfuehrung",
+  "q": "Darf ein Jugendlicher seine Pause ganz an den Anfang oder das Ende des Arbeitstags legen?",
+  "a": "Nein. Pausen dürfen frühestens eine Stunde nach Beginn und spätestens eine Stunde vor Ende der Arbeitszeit liegen.",
+  "key": [
+   "frühestens 1 Stunde nach Beginn",
+   "spätestens 1 Stunde vor Ende"
+  ],
+  "quote": "(2) Die Ruhepausen müssen in angemessener zeitlicher Lage gewährt werden, frühestens eine Stunde nach Beginn und spätestens eine Stunde vor Ende der Arbeitszeit.",
+  "src": "source:gesetze/jarbschg__par-11.txt",
+  "p": 2,
+  "covers": [
+   "3.7"
+  ]
+ },
+ {
+  "id": "aevo-jugend-ohne-pause-max",
+  "deck": "durchfuehrung",
+  "q": "Nach wie vielen Stunden Arbeit am Stück brauchen Jugendliche spätestens eine Ruhepause?",
+  "a": "Nach viereinhalb Stunden.",
+  "key": [
+   "4,5 Stunden"
+  ],
+  "quote": "Länger als viereinhalb Stunden hintereinander dürfen Jugendliche nicht ohne Ruhepause beschäftigt werden.",
+  "src": "source:gesetze/jarbschg__par-11.txt",
+  "p": 1,
+  "covers": [
+   "3.7"
+  ]
+ },
+ {
+  "id": "aevo-jugend-freizeit-zwoelf",
+  "deck": "durchfuehrung",
+  "q": "Eine 16-Jährige hört um 20 Uhr auf zu arbeiten. Ab wann darf sie am nächsten Tag frühestens wieder anfangen?",
+  "a": "Ab 8 Uhr. Nach dem Ende der täglichen Arbeitszeit stehen ihr mindestens 12 Stunden Freizeit ohne Unterbrechung zu.",
+  "key": [
+   "8 Uhr",
+   "mindestens 12 Stunden",
+   "ununterbrochen"
+  ],
+  "quote": "Nach Beendigung der täglichen Arbeitszeit dürfen Jugendliche nicht vor Ablauf einer ununterbrochenen Freizeit von mindestens 12 Stunden beschäftigt werden.",
+  "src": "source:gesetze/jarbschg__par-13.txt",
+  "p": 1,
+  "covers": [
+   "3.7"
+  ]
+ },
+ {
+  "id": "aevo-jugend-mehrere-arbeitgeber",
+  "deck": "durchfuehrung",
+  "q": "Ein 17-Jähriger hat neben der Ausbildung noch einen Job bei einem anderen Arbeitgeber. Wie werden die Zeiten gezählt?",
+  "a": "Arbeits- und Schichtzeiten sowie Arbeitstage bei mehreren Arbeitgebern werden zusammengerechnet.",
+  "key": [
+   "zusammenrechnen",
+   "Arbeitszeit, Schichtzeit, Arbeitstage"
+  ],
+  "quote": "(5) Wird ein Kind oder ein Jugendlicher von mehreren Arbeitgebern beschäftigt, so werden die Arbeits- und Schichtzeiten sowie die Arbeitstage zusammengerechnet.",
+  "src": "source:gesetze/jarbschg__par-4.txt",
+  "p": 3,
+  "covers": [
+   "3.7"
+  ]
+ },
+ {
+  "id": "aevo-jugend-notfall",
+  "deck": "durchfuehrung",
+  "q": "In Notfällen sind mehrere Schutzregeln für Jugendliche ausgesetzt. Unter welchen Bedingungen?",
+  "a": "Die Arbeiten müssen vorübergehend sein und dürfen sich nicht aufschieben lassen. Außerdem dürfen keine erwachsenen Beschäftigten zur Verfügung stehen.",
+  "key": [
+   "vorübergehend",
+   "unaufschiebbar",
+   "keine Erwachsenen verfügbar"
+  ],
+  "quote": "(1) Die §§ 8 und 11 bis 18 finden keine Anwendung auf die Beschäftigung Jugendlicher mit vorübergehenden und unaufschiebbaren Arbeiten in Notfällen, soweit erwachsene Beschäftigte nicht zur Verfügung stehen.",
+  "src": "source:gesetze/jarbschg__par-21.txt",
+  "p": 3,
+  "covers": [
+   "3.7"
+  ]
+ },
+ {
+  "id": "aevo-jugend-sechs-bis-zwanzig",
+  "deck": "durchfuehrung",
+  "q": "Zu welchen Uhrzeiten dürfen Jugendliche grundsätzlich arbeiten?",
+  "a": "Zwischen 6 und 20 Uhr.",
+  "key": [
+   "6 bis 20 Uhr"
+  ],
+  "quote": "(1) Jugendliche dürfen nur in der Zeit von 6 bis 20 Uhr beschäftigt werden.",
+  "src": "source:gesetze/jarbschg__par-14.txt",
+  "p": 1,
+  "covers": [
+   "3.8"
+  ]
+ },
+ {
+  "id": "aevo-jugend-nacht-gaststaette",
+  "deck": "durchfuehrung",
+  "q": "Ali ist 17 und macht eine Ausbildung im Gaststättengewerbe. Der nächste Tag ist kein Berufsschultag. Bis wann darf er abends arbeiten?",
+  "a": "Bis 22 Uhr. Diese Ausnahme gilt im Gaststättengewerbe für Jugendliche über 16 Jahre.",
+  "key": [
+   "bis 22 Uhr",
+   "über 16 Jahre",
+   "Gaststättengewerbe"
+  ],
+  "quote": "(2) Jugendliche über 16 Jahre dürfen […] 1. im Gaststätten- und Schaustellergewerbe bis 22 Uhr,",
+  "src": "source:gesetze/jarbschg__par-14.txt",
+  "p": 1,
+  "covers": [
+   "3.8"
+  ]
+ },
+ {
+  "id": "aevo-jugend-baeckerei-frueh",
+  "deck": "durchfuehrung",
+  "q": "Ab wann dürfen Jugendliche morgens in einer Bäckerei arbeiten? Unterscheide nach Alter.",
+  "a": "Jugendliche über 16 Jahre ab 5 Uhr, Jugendliche über 17 Jahre ab 4 Uhr.",
+  "key": [
+   "über 16: ab 5 Uhr",
+   "über 17: ab 4 Uhr"
+  ],
+  "quote": "(2) Jugendliche über 16 Jahre dürfen […] 4. in Bäckereien und Konditoreien ab 5 Uhr beschäftigt werden. (3) Jugendliche über 17 Jahre dürfen in Bäckereien ab 4 Uhr beschäftigt werden.",
+  "src": "source:gesetze/jarbschg__par-14.txt",
+  "p": 3,
+  "covers": [
+   "3.8"
+  ]
+ },
+ {
+  "id": "aevo-jugend-abend-vor-berufsschule",
+  "deck": "durchfuehrung",
+  "q": "Eine 17-jährige Auszubildende im Hotelrestaurant (Gaststättengewerbe) hat morgen um 8 Uhr Berufsschule. Darf sie heute bis 22 Uhr arbeiten?",
+  "a": "Nein, nur bis 20 Uhr. Die Ausnahme bis 22 Uhr gilt nicht am Tag vor einem Berufsschultag, der vor 9 Uhr beginnt.",
+  "key": [
+   "nein, bis 20 Uhr",
+   "Unterricht beginnt vor 9 Uhr",
+   "Tag vor dem Berufsschultag"
+  ],
+  "quote": "(2) Jugendliche über 16 Jahre dürfen […] 1. im Gaststätten- und Schaustellergewerbe bis 22 Uhr, […] (4) An dem einem Berufsschultag unmittelbar vorangehenden Tag dürfen Jugendliche auch nach Absatz 2 Nr. 1 bis 3 nicht nach 20 Uhr beschäftigt werden, wenn der Berufsschulunterricht am Berufsschultag vor 9 Uhr beginnt.",
+  "src": "source:gesetze/jarbschg__par-14.txt",
+  "p": 2,
+  "covers": [
+   "3.8"
+  ]
+ },
+ {
+  "id": "aevo-jugend-fuenf-tage",
+  "deck": "durchfuehrung",
+  "q": "An wie vielen Tagen pro Woche dürfen Jugendliche grundsätzlich arbeiten, und wie sollen die freien Tage liegen?",
+  "a": "An höchstens fünf Tagen. Die beiden Ruhetage sollen nach Möglichkeit aufeinander folgen.",
+  "key": [
+   "5 Tage",
+   "2 Ruhetage möglichst hintereinander"
+  ],
+  "quote": "Jugendliche dürfen nur an fünf Tagen in der Woche beschäftigt werden. Die beiden wöchentlichen Ruhetage sollen nach Möglichkeit aufeinander folgen.",
+  "src": "source:gesetze/jarbschg__par-15.txt",
+  "p": 1,
+  "covers": [
+   "3.8"
+  ]
+ },
+ {
+  "id": "aevo-jugend-samstag-ausnahme",
+  "deck": "durchfuehrung",
+  "q": "Eine 16-Jährige lernt im Friseurhandwerk. Darf sie samstags arbeiten, obwohl Samstagsarbeit für Jugendliche grundsätzlich verboten ist?",
+  "a": "Ja. Das Friseurhandwerk gehört zu den Bereichen, in denen Samstagsarbeit Jugendlicher zulässig ist.",
+  "key": [
+   "ja",
+   "Friseurhandwerk ist Ausnahme"
+  ],
+  "quote": "(1) An Samstagen dürfen Jugendliche nicht beschäftigt werden. (2) Zulässig ist die Beschäftigung Jugendlicher an Samstagen nur […] 2. in offenen Verkaufsstellen, in Betrieben mit offenen Verkaufsstellen, in Bäckereien und Konditoreien, im Friseurhandwerk und im Marktverkehr,",
+  "src": "source:gesetze/jarbschg__par-16.txt",
+  "p": 2,
+  "covers": [
+   "3.8"
+  ]
+ },
+ {
+  "id": "aevo-jugend-samstage-frei",
+  "deck": "durchfuehrung",
+  "q": "Wie viele Samstage im Monat sollen bei Jugendlichen mindestens frei bleiben, wenn Samstagsarbeit in ihrem Bereich zulässig ist?",
+  "a": "Mindestens zwei Samstage im Monat.",
+  "key": [
+   "mindestens 2 Samstage"
+  ],
+  "quote": "Mindestens zwei Samstage im Monat sollen beschäftigungsfrei bleiben.",
+  "src": "source:gesetze/jarbschg__par-16.txt",
+  "p": 2,
+  "covers": [
+   "3.8"
+  ]
+ },
+ {
+  "id": "aevo-jugend-samstag-ausgleich",
+  "deck": "durchfuehrung",
+  "q": "Ein Jugendlicher arbeitet zulässig am Samstag. Was muss der Betrieb dafür grundsätzlich tun?",
+  "a": "Er muss die Fünf-Tage-Woche sichern und ihn an einem anderen berufsschulfreien Arbeitstag derselben Woche freistellen.",
+  "key": [
+   "Fünf-Tage-Woche sichern",
+   "anderer Arbeitstag derselben Woche frei",
+   "nicht am Berufsschultag"
+  ],
+  "quote": "(3) Werden Jugendliche am Samstag beschäftigt, ist ihnen die Fünf-Tage-Woche (§ 15) durch Freistellung an einem anderen berufsschulfreien Arbeitstag derselben Woche sicherzustellen.",
+  "src": "source:gesetze/jarbschg__par-16.txt",
+  "p": 1,
+  "covers": [
+   "3.8"
+  ]
+ },
+ {
+  "id": "aevo-jugend-sonntage-frei",
+  "deck": "durchfuehrung",
+  "q": "Sonntagsarbeit ist für Jugendliche nur in bestimmten Bereichen zulässig, etwa im Gaststättengewerbe. Wie viele Sonntage müssen dann mindestens frei bleiben?",
+  "a": "Mindestens zwei Sonntage im Monat müssen frei bleiben. Darüber hinaus soll jeder zweite Sonntag frei sein.",
+  "key": [
+   "muss: 2 Sonntage im Monat",
+   "soll: jeder zweite Sonntag"
+  ],
+  "quote": "(2) Zulässig ist die Beschäftigung Jugendlicher an Sonntagen nur […] 8. im Gaststättengewerbe. Jeder zweite Sonntag soll, mindestens zwei Sonntage im Monat müssen beschäftigungsfrei bleiben.",
+  "src": "source:gesetze/jarbschg__par-17.txt",
+  "p": 2,
+  "covers": [
+   "3.8"
+  ]
+ },
+ {
+  "id": "aevo-jugend-heiligabend",
+  "deck": "durchfuehrung",
+  "q": "Der 24. Dezember ist ein Arbeitstag. Bis wann dürfen Jugendliche an diesem Tag grundsätzlich arbeiten, und für welchen weiteren Dezembertag gilt dasselbe?",
+  "a": "Bis 14 Uhr. Dasselbe gilt für den 31. Dezember.",
+  "key": [
+   "bis 14 Uhr",
+   "auch am 31. Dezember"
+  ],
+  "quote": "(1) Am 24. und 31. Dezember nach 14 Uhr und an gesetzlichen Feiertagen dürfen Jugendliche nicht beschäftigt werden.",
+  "src": "source:gesetze/jarbschg__par-18.txt",
+  "p": 2,
+  "covers": [
+   "3.8"
+  ]
+ },
+ {
+  "id": "aevo-jugend-urlaub-staffel",
+  "deck": "durchfuehrung",
+  "q": "Wie viel Urlaub steht Jugendlichen nach ihrem Alter zu Beginn des Kalenderjahres mindestens zu?",
+  "a": "Unter 16 Jahren: 30 Werktage. Unter 17 Jahren: 27 Werktage. Unter 18 Jahren: 25 Werktage.",
+  "key": [
+   "unter 16: 30 Werktage",
+   "unter 17: 27 Werktage",
+   "unter 18: 25 Werktage"
+  ],
+  "quote": "(2) Der Urlaub beträgt jährlich 1. mindestens 30 Werktage, wenn der Jugendliche zu Beginn des Kalenderjahrs noch nicht 16 Jahre alt ist, 2. mindestens 27 Werktage, wenn der Jugendliche zu Beginn des Kalenderjahrs noch nicht 17 Jahre alt ist, 3. mindestens 25 Werktage, wenn der Jugendliche zu Beginn des Kalenderjahrs noch nicht 18 Jahre alt ist.",
+  "src": "source:gesetze/jarbschg__par-19.txt",
+  "p": 1,
+  "covers": [
+   "3.8"
+  ]
+ },
+ {
+  "id": "aevo-jugend-urlaub-stichtag",
+  "deck": "durchfuehrung",
+  "q": "Sara ist am 1. Januar 16 Jahre alt und wird im März 17. Auf wie viele Werktage Urlaub hat sie in diesem Jahr mindestens Anspruch?",
+  "a": "Auf 27 Werktage. Entscheidend ist das Alter zu Beginn des Kalenderjahres, und da war sie noch nicht 17.",
+  "key": [
+   "27 Werktage",
+   "Alter zu Beginn des Kalenderjahres zählt"
+  ],
+  "quote": "(2) Der Urlaub beträgt jährlich […] 2. mindestens 27 Werktage, wenn der Jugendliche zu Beginn des Kalenderjahrs noch nicht 17 Jahre alt ist,",
+  "src": "source:gesetze/jarbschg__par-19.txt",
+  "p": 2,
+  "covers": [
+   "3.8"
+  ]
+ },
+ {
+  "id": "aevo-jugend-urlaub-berufsschulferien",
+  "deck": "durchfuehrung",
+  "q": "Ein Jugendlicher nimmt Urlaub außerhalb der Berufsschulferien und besucht an zwei Urlaubstagen die Berufsschule. Was folgt daraus für seinen Urlaub?",
+  "a": "Er bekommt zwei weitere Urlaubstage, einen für jeden Berufsschultag, an dem er im Urlaub die Schule besucht.",
+  "key": [
+   "2 weitere Urlaubstage",
+   "je besuchtem Berufsschultag einer"
+  ],
+  "quote": "(3) Der Urlaub soll Berufsschülern in der Zeit der Berufsschulferien gegeben werden. Soweit er nicht in den Berufsschulferien gegeben wird, ist für jeden Berufsschultag, an dem die Berufsschule während des Urlaubs besucht wird, ein weiterer Urlaubstag zu gewähren.",
+  "src": "source:gesetze/jarbschg__par-19.txt",
+  "p": 2,
+  "covers": [
+   "3.8"
+  ]
+ },
+ {
+  "id": "aevo-jugend-berufsschule-ueber-achtzehn",
+  "deck": "durchfuehrung",
+  "q": "Das Verbot, vor einem Unterrichtsbeginn vor 9 Uhr zu arbeiten, steht im Jugendarbeitsschutzgesetz. Für welche Personen über 18 gilt es trotzdem?",
+  "a": "Für Personen über 18 Jahre, die noch berufsschulpflichtig sind.",
+  "key": [
+   "über 18",
+   "noch berufsschulpflichtig"
+  ],
+  "quote": "Er darf den Jugendlichen nicht beschäftigen […] 1. vor einem vor 9 Uhr beginnenden Unterricht; dies gilt auch für Personen, die über 18 Jahre alt und noch berufsschulpflichtig sind,",
+  "src": "source:gesetze/jarbschg__par-9.txt",
+  "p": 3,
+  "covers": [
+   "3.8"
+  ]
+ },
+ {
+  "id": "aevo-jugend-berufsschule-entgelt",
+  "deck": "durchfuehrung",
+  "q": "Darf ein Jugendlicher weniger Geld bekommen, weil er die Berufsschule besucht?",
+  "a": "Nein. Durch den Besuch der Berufsschule darf kein Entgeltausfall entstehen.",
+  "key": [
+   "nein",
+   "kein Entgeltausfall"
+  ],
+  "quote": "(3) Ein Entgeltausfall darf durch den Besuch der Berufsschule nicht eintreten.",
+  "src": "source:gesetze/jarbschg__par-9.txt",
+  "p": 2,
+  "covers": [
+   "3.8"
+  ]
+ },
+ {
+  "id": "aevo-jugend-arbeit-ueber-kraefte",
+  "deck": "durchfuehrung",
+  "q": "Ein 16-Jähriger soll eine Arbeit übernehmen, die seine Kräfte übersteigt. Der Betrieb sagt: „Das gehört zum Ausbildungsziel.“ Hilft dieses Argument?",
+  "a": "Nein. Arbeiten, die die körperliche oder psychische Leistungsfähigkeit übersteigen, sind verboten. Die Ausnahme für das Ausbildungsziel erfasst nur die Verbote Nummer 3 bis 7, nicht dieses (Nummer 1).",
+  "key": [
+   "nein",
+   "übersteigt die Leistungsfähigkeit",
+   "Ausnahme gilt nicht für Nummer 1"
+  ],
+  "quote": "(1) Jugendliche dürfen nicht beschäftigt werden […] 1. mit Arbeiten, die ihre physische oder psychische Leistungsfähigkeit übersteigen, […] (2) Absatz 1 Nr. 3 bis 7 gilt nicht für die Beschäftigung Jugendlicher, soweit 1. dies zur Erreichung ihres Ausbildungszieles erforderlich ist,",
+  "src": "source:gesetze/jarbschg__par-22.txt",
+  "p": 1,
+  "covers": [
+   "3.9"
+  ]
+ },
+ {
+  "id": "aevo-jugend-unfallgefahr-warum",
+  "deck": "durchfuehrung",
+  "q": "Warum sind manche Arbeiten mit Unfallgefahr gerade für Jugendliche verboten?",
+  "a": "Weil anzunehmen ist, dass sie die Gefahren nicht erkennen oder abwenden können. Gründe sind mangelndes Sicherheitsbewusstsein oder mangelnde Erfahrung.",
+  "key": [
+   "Gefahren nicht erkennen oder abwenden",
+   "mangelndes Sicherheitsbewusstsein",
+   "mangelnde Erfahrung"
+  ],
+  "quote": "(1) Jugendliche dürfen nicht beschäftigt werden […] 3. mit Arbeiten, die mit Unfallgefahren verbunden sind, von denen anzunehmen ist, daß Jugendliche sie wegen mangelnden Sicherheitsbewußtseins oder mangelnder Erfahrung nicht erkennen oder nicht abwenden können,",
+  "src": "source:gesetze/jarbschg__par-22.txt",
+  "p": 2,
+  "covers": [
+   "3.9"
+  ]
+ },
+ {
+  "id": "aevo-jugend-gefahr-ausnahme-ausbildung",
+  "deck": "durchfuehrung",
+  "q": "Eine 17-Jährige soll in der Ausbildung an einer Stelle arbeiten, an der sie schädlichem Lärm ausgesetzt ist. Wann ist das trotz des Verbots möglich?",
+  "a": "Soweit es für ihr Ausbildungsziel erforderlich ist und die Aufsicht eines Fachkundigen ihren Schutz gewährleistet.",
+  "key": [
+   "für das Ausbildungsziel erforderlich",
+   "Aufsicht eines Fachkundigen",
+   "Schutz gewährleistet"
+  ],
+  "quote": "(1) Jugendliche dürfen nicht beschäftigt werden […] 5. mit Arbeiten, bei denen sie schädlichen Einwirkungen von Lärm, Erschütterungen oder Strahlen ausgesetzt sind, […] (2) Absatz 1 Nr. 3 bis 7 gilt nicht für die Beschäftigung Jugendlicher, soweit 1. dies zur Erreichung ihres Ausbildungszieles erforderlich ist, 2. ihr Schutz durch die Aufsicht eines Fachkundigen gewährleistet ist und 3. der Luftgrenzwert bei gefährlichen Stoffen (Absatz 1 Nr. 6) unterschritten wird.",
+  "src": "source:gesetze/jarbschg__par-22.txt",
+  "p": 1,
+  "covers": [
+   "3.9"
+  ]
+ },
+ {
+  "id": "aevo-jugend-akkord-verbot",
+  "deck": "durchfuehrung",
+  "q": "Ein 17-Jähriger möchte durch schnelleres Arbeiten mehr verdienen und fragt nach Akkordarbeit. Was muss der Betrieb beachten?",
+  "a": "Jugendliche dürfen nicht mit Akkordarbeit beschäftigt werden. Dasselbe gilt für andere Arbeiten, bei denen ein höheres Tempo mehr Entgelt bringt.",
+  "key": [
+   "Akkordarbeit verboten",
+   "kein Mehrverdienst durch Tempo"
+  ],
+  "quote": "(1) Jugendliche dürfen nicht beschäftigt werden […] 1. mit Akkordarbeit und sonstigen Arbeiten, bei denen durch ein gesteigertes Arbeitstempo ein höheres Entgelt erzielt werden kann,",
+  "src": "source:gesetze/jarbschg__par-23.txt",
+  "p": 1,
+  "covers": [
+   "3.9"
+  ]
+ },
+ {
+  "id": "aevo-jugend-akkordgruppe-ausnahme",
+  "deck": "durchfuehrung",
+  "q": "Jugendliche dürfen grundsätzlich nicht in einer Gruppe mit Erwachsenen arbeiten, die Akkord arbeiten. Wann ist das in der Ausbildung doch möglich?",
+  "a": "Soweit es für das Ausbildungsziel erforderlich ist und die Aufsicht eines Fachkundigen ihren Schutz gewährleistet.",
+  "key": [
+   "für das Ausbildungsziel erforderlich",
+   "Aufsicht eines Fachkundigen"
+  ],
+  "quote": "(1) Jugendliche dürfen nicht beschäftigt werden […] 1. mit Akkordarbeit und sonstigen Arbeiten, bei denen durch ein gesteigertes Arbeitstempo ein höheres Entgelt erzielt werden kann, 2. in einer Arbeitsgruppe mit erwachsenen Arbeitnehmern, die mit Arbeiten nach Nummer 1 beschäftigt werden, […] (2) Absatz 1 Nr. 2 gilt nicht für die Beschäftigung Jugendlicher, 1. soweit dies zur Erreichung ihres Ausbildungsziels erforderlich istoder 2. wenn sie eine Berufsausbildung für diese Beschäftigung abgeschlossen haben und ihr Schutz durch die Aufsicht eines Fachkundigen gewährleistet ist.",
+  "src": "source:gesetze/jarbschg__par-23.txt",
+  "p": 3,
+  "covers": [
+   "3.9"
+  ]
+ },
+ {
+  "id": "aevo-jugend-verurteilte-ausbilder",
+  "deck": "durchfuehrung",
+  "q": "Ein Ausbilder wurde vor zwei Jahren wegen einer Straftat nach dem Betäubungsmittelgesetz rechtskräftig verurteilt. Darf er grundsätzlich Jugendliche ausbilden?",
+  "a": "Nein. Er darf sie weder beaufsichtigen noch anweisen oder ausbilden. Die Verurteilung bleibt erst außer Betracht, wenn seit ihrer Rechtskraft fünf Jahre vergangen sind.",
+  "key": [
+   "nein",
+   "auch nicht beaufsichtigen oder anweisen",
+   "5 Jahre ab Rechtskraft"
+  ],
+  "quote": "(1) Personen, die […] 4. wegen einer Straftat nach dem Betäubungsmittelgesetz, […] rechtskräftig verurteilt worden sind, dürfen Jugendliche nicht beschäftigen sowie im Rahmen eines Rechtsverhältnisses im Sinne des § 1 nicht beaufsichtigen, nicht anweisen, nicht ausbilden und nicht mit der Beaufsichtigung, Anweisung oder Ausbildung von Jugendlichen beauftragt werden. Eine Verurteilung bleibt außer Betracht, wenn seit dem Tag ihrer Rechtskraft fünf Jahre verstrichen sind.",
+  "src": "source:gesetze/jarbschg__par-25.txt",
+  "p": 2,
+  "covers": [
+   "3.9"
+  ]
+ },
+ {
+  "id": "aevo-jugend-gefaehrdung-beurteilen",
+  "deck": "durchfuehrung",
+  "q": "Wann muss der Arbeitgeber die Gefährdungen beurteilen, die mit der Beschäftigung Jugendlicher verbunden sind?",
+  "a": "Vor Beginn der Beschäftigung und bei einer wesentlichen Änderung der Arbeitsbedingungen.",
+  "key": [
+   "vor Beginn",
+   "bei wesentlicher Änderung"
+  ],
+  "quote": "Vor Beginn der Beschäftigung Jugendlicher und bei wesentlicher Änderung der Arbeitsbedingungen hat der Arbeitgeber die mit der Beschäftigung verbundenen Gefährdungen Jugendlicher zu beurteilen.",
+  "src": "source:gesetze/jarbschg__par-28a.txt",
+  "p": 1,
+  "covers": [
+   "3.9"
+  ]
+ },
+ {
+  "id": "aevo-jugend-unterweisung-inhalt",
+  "deck": "durchfuehrung",
+  "q": "Worüber muss der Arbeitgeber Jugendliche unterweisen, bevor sie mit der Arbeit beginnen?",
+  "a": "Über die Unfall- und Gesundheitsgefahren bei ihrer Arbeit sowie über die Einrichtungen und Maßnahmen, die diese Gefahren abwenden.",
+  "key": [
+   "Unfallgefahren",
+   "Gesundheitsgefahren",
+   "Schutzeinrichtungen und -maßnahmen"
+  ],
+  "quote": "(1) Der Arbeitgeber hat die Jugendlichen vor Beginn der Beschäftigung und bei wesentlicher Änderung der Arbeitsbedingungen über die Unfall- und Gesundheitsgefahren, denen sie bei der Beschäftigung ausgesetzt sind, sowie über die Einrichtungen und Maßnahmen zur Abwendung dieser Gefahren zu unterweisen.",
+  "src": "source:gesetze/jarbschg__par-29.txt",
+  "p": 1,
+  "covers": [
+   "3.9"
+  ]
+ },
+ {
+  "id": "aevo-jugend-unterweisung-halbjahr",
+  "deck": "durchfuehrung",
+  "q": "Ein 16-Jähriger wurde vor zehn Monaten zuletzt über Gefahren unterwiesen. Reicht das?",
+  "a": "Nein. Die Unterweisungen müssen mindestens halbjährlich wiederholt werden.",
+  "key": [
+   "nein",
+   "mindestens halbjährlich"
+  ],
+  "quote": "(1) Der Arbeitgeber hat die Jugendlichen vor Beginn der Beschäftigung und bei wesentlicher Änderung der Arbeitsbedingungen über die Unfall- und Gesundheitsgefahren, denen sie bei der Beschäftigung ausgesetzt sind, sowie über die Einrichtungen und Maßnahmen zur Abwendung dieser Gefahren zu unterweisen. […] (2) Die Unterweisungen sind in angemessenen Zeitabständen, mindestens aber halbjährlich, zu wiederholen.",
+  "src": "source:gesetze/jarbschg__par-29.txt",
+  "p": 1,
+  "covers": [
+   "3.9"
+  ]
+ },
+ {
+  "id": "aevo-jugend-unterweisung-maschine",
+  "deck": "durchfuehrung",
+  "q": "Eine 17-Jährige wurde zu Beginn der Ausbildung allgemein über Gefahren unterwiesen. Heute soll sie zum ersten Mal an eine Maschine. Was ist vorher nötig?",
+  "a": "Eine Unterweisung über die besonderen Gefahren dieser Arbeit und über das dabei erforderliche Verhalten.",
+  "key": [
+   "Unterweisung",
+   "besondere Gefahren",
+   "erforderliches Verhalten"
+  ],
+  "quote": "Er hat die Jugendlichen vor der erstmaligen Beschäftigung an Maschinen oder gefährlichen Arbeitsstellen oder mit Arbeiten, bei denen sie mit gesundheitsgefährdenden Stoffen in Berührung kommen, über die besonderen Gefahren dieser Arbeiten sowie über das bei ihrer Verrichtung erforderliche Verhalten zu unterweisen.",
+  "src": "source:gesetze/jarbschg__par-29.txt",
+  "p": 2,
+  "covers": [
+   "3.9"
+  ]
+ },
+ {
+  "id": "aevo-jugend-zuechtigung",
+  "deck": "durchfuehrung",
+  "q": "Wem ist es verboten, Jugendliche körperlich zu züchtigen?",
+  "a": "Allen, die Jugendliche beschäftigen oder sie im Rahmen eines Rechtsverhältnisses nach § 1 JArbSchG beaufsichtigen, anweisen oder ausbilden.",
+  "key": [
+   "wer beschäftigt",
+   "wer beaufsichtigt oder anweist",
+   "wer ausbildet"
+  ],
+  "quote": "(1) Wer Jugendliche beschäftigt oder im Rahmen eines Rechtsverhältnisses im Sinne des § 1 beaufsichtigt, anweist oder ausbildet, darf sie nicht körperlich züchtigen.",
+  "src": "source:gesetze/jarbschg__par-31.txt",
+  "p": 2,
+  "covers": [
+   "3.9"
+  ]
+ },
+ {
+  "id": "aevo-jugend-gesetz-aushang",
+  "deck": "durchfuehrung",
+  "q": "Ein Betrieb beschäftigt regelmäßig nur einen Jugendlichen. Was muss er den Beschäftigten zum Jugendarbeitsschutz zugänglich machen?",
+  "a": "Eine Kopie des Gesetzes und die Anschrift der zuständigen Aufsichtsbehörde. Das geht digital über die übliche Technik oder durch Auslegen oder Aushängen.",
+  "key": [
+   "Kopie des Gesetzes",
+   "Anschrift der Aufsichtsbehörde",
+   "digital, Auslage oder Aushang"
+  ],
+  "quote": "Arbeitgeber, die regelmäßig mindestens einen Jugendlichen beschäftigen, haben eine Kopie dieses Gesetzes und die Anschrift der zuständigen Aufsichtsbehörde den Arbeitnehmern über die im Betrieb oder in der Dienststelle übliche Informations- und Kommunikationstechnik zur Verfügung zu stellen oder an geeigneter Stelle im Betrieb oder in der Dienststelle zur Einsicht auszulegen oder auszuhängen.",
+  "src": "source:gesetze/jarbschg__par-47.txt",
+  "p": 3,
+  "covers": [
+   "3.9"
+  ]
+ },
+ {
+  "id": "aevo-behinderung-anerkannter-beruf",
+  "deck": "durchfuehrung",
+  "q": "In welchen Berufen sollen Menschen mit Behinderung nach der Grundregel ausgebildet werden?",
+  "a": "In anerkannten Ausbildungsberufen.",
+  "key": [
+   "anerkannte Ausbildungsberufe"
+  ],
+  "quote": "Behinderte Menschen (§ 2 Absatz 1 Satz 1 des Neunten Buches Sozialgesetzbuch) sollen in anerkannten Ausbildungsberufen ausgebildet werden.",
+  "src": "source:gesetze/bbig_2005__par-64.txt",
+  "p": 1,
+  "covers": [
+   "3.15"
+  ]
+ },
+ {
+  "id": "aevo-behinderung-besondere-verhaeltnisse",
+  "deck": "durchfuehrung",
+  "q": "Bei welchen Punkten von Ausbildung und Prüfung sollen Regelungen die besonderen Verhältnisse behinderter Menschen vor allem berücksichtigen?",
+  "a": "Bei der Gliederung der Ausbildung, der Dauer von Prüfungszeiten, der Zulassung von Hilfsmitteln und der Hilfe durch Dritte.",
+  "key": [
+   "Gliederung der Ausbildung",
+   "Prüfungszeit",
+   "Hilfsmittel",
+   "Hilfe durch Dritte"
+  ],
+  "quote": "(1) Regelungen nach den §§ 9 und 47 sollen die besonderen Verhältnisse behinderter Menschen berücksichtigen. Dies gilt insbesondere für die zeitliche und sachliche Gliederung der Ausbildung, die Dauer von Prüfungszeiten, die Zulassung von Hilfsmitteln und die Inanspruchnahme von Hilfeleistungen Dritter wie Gebärdensprachdolmetscher für hörbehinderte Menschen.",
+  "src": "source:gesetze/bbig_2005__par-65.txt",
+  "p": 1,
+  "covers": [
+   "3.15"
+  ]
+ },
+ {
+  "id": "aevo-behinderung-vertrag-eintragen",
+  "deck": "durchfuehrung",
+  "q": "Muss der Ausbildungsvertrag mit einem behinderten Menschen ins Verzeichnis der Berufsausbildungsverhältnisse?",
+  "a": "Ja, er ist einzutragen.",
+  "key": [
+   "ja",
+   "Eintragung ins Verzeichnis"
+  ],
+  "quote": "(2) Der Berufsausbildungsvertrag mit einem behinderten Menschen ist in das Verzeichnis der Berufsausbildungsverhältnisse (§ 34) einzutragen.",
+  "src": "source:gesetze/bbig_2005__par-65.txt",
+  "p": 2,
+  "covers": [
+   "3.15"
+  ]
+ },
+ {
+  "id": "aevo-behinderung-ausbildungsregelung-wann",
+  "deck": "durchfuehrung",
+  "q": "Wann treffen die zuständigen Stellen für behinderte Menschen besondere Ausbildungsregelungen?",
+  "a": "Wenn wegen Art und Schwere der Behinderung kein anerkannter Ausbildungsberuf in Betracht kommt und ein Antrag gestellt wird.",
+  "key": [
+   "kein anerkannter Ausbildungsberuf möglich",
+   "Art und Schwere der Behinderung",
+   "auf Antrag"
+  ],
+  "quote": "(1) Für behinderte Menschen, für die wegen Art und Schwere ihrer Behinderung eine Ausbildung in einem anerkannten Ausbildungsberuf nicht in Betracht kommt, treffen die zuständigen Stellen auf Antrag der behinderten Menschen oder ihrer gesetzlichen Vertreter oder Vertreterinnen Ausbildungsregelungen entsprechend den Empfehlungen des Hauptausschusses des Bundesinstituts für Berufsbildung.",
+  "src": "source:gesetze/bbig_2005__par-66.txt",
+  "p": 1,
+  "covers": [
+   "3.15"
+  ]
+ },
+ {
+  "id": "aevo-behinderung-ausbildungsregelung-antrag",
+  "deck": "durchfuehrung",
+  "q": "Wer kann eine besondere Ausbildungsregelung für einen behinderten Menschen beantragen, und was muss im Antrag nachgewiesen werden?",
+  "a": "Der behinderte Mensch oder die gesetzliche Vertretung. Nachzuweisen ist eine Ausbildungsmöglichkeit in dem angestrebten Ausbildungsgang.",
+  "key": [
+   "behinderter Mensch oder gesetzliche Vertretung",
+   "Ausbildungsmöglichkeit nachweisen"
+  ],
+  "quote": "(1) Für behinderte Menschen, für die wegen Art und Schwere ihrer Behinderung eine Ausbildung in einem anerkannten Ausbildungsberuf nicht in Betracht kommt, treffen die zuständigen Stellen auf Antrag der behinderten Menschen oder ihrer gesetzlichen Vertreter oder Vertreterinnen Ausbildungsregelungen entsprechend den Empfehlungen des Hauptausschusses des Bundesinstituts für Berufsbildung. […] Im Antrag nach Satz 1 ist eine Ausbildungsmöglichkeit in dem angestrebten Ausbildungsgang nachzuweisen.",
+  "src": "source:gesetze/bbig_2005__par-66.txt",
+  "p": 2,
+  "covers": [
+   "3.15"
+  ]
+ },
+ {
+  "id": "aevo-behinderung-ausbildungsregelung-inhalte",
+  "deck": "durchfuehrung",
+  "q": "Woraus sollen die Inhalte einer besonderen Ausbildungsregelung für behinderte Menschen entwickelt werden?",
+  "a": "Aus den Inhalten anerkannter Ausbildungsberufe. Dabei sollen Lage und Entwicklung des allgemeinen Arbeitsmarktes berücksichtigt werden.",
+  "key": [
+   "Inhalte anerkannter Ausbildungsberufe",
+   "allgemeiner Arbeitsmarkt"
+  ],
+  "quote": "(1) Für behinderte Menschen, für die wegen Art und Schwere ihrer Behinderung eine Ausbildung in einem anerkannten Ausbildungsberuf nicht in Betracht kommt, treffen die zuständigen Stellen auf Antrag der behinderten Menschen oder ihrer gesetzlichen Vertreter oder Vertreterinnen Ausbildungsregelungen entsprechend den Empfehlungen des Hauptausschusses des Bundesinstituts für Berufsbildung. […] Die Ausbildungsinhalte sollen unter Berücksichtigung von Lage und Entwicklung des allgemeinen Arbeitsmarktes aus den Inhalten anerkannter Ausbildungsberufe entwickelt werden.",
+  "src": "source:gesetze/bbig_2005__par-66.txt",
+  "p": 3,
+  "covers": [
+   "3.15"
+  ]
+ },
+ {
+  "id": "aevo-behinderung-handwerkskammer",
+  "deck": "durchfuehrung",
+  "q": "Ein junger Mensch kann wegen Art und Schwere seiner Behinderung keinen anerkannten Ausbildungsberuf im Handwerk lernen. Wer trifft auf Antrag eine Ausbildungsregelung?",
+  "a": "Die Handwerkskammer, entsprechend den Empfehlungen des Hauptausschusses des Bundesinstituts für Berufsbildung.",
+  "key": [
+   "Handwerkskammer",
+   "Empfehlungen des Hauptausschusses"
+  ],
+  "quote": "(1) Für behinderte Menschen, für die wegen Art und Schwere ihrer Behinderung eine Ausbildung in einem anerkannten Ausbildungsberuf nicht in Betracht kommt, trifft die Handwerkskammer auf Antrag der behinderten Menschen oder ihrer gesetzlichen Vertreter Ausbildungsregelungen entsprechend den Empfehlungen des Hauptausschusses des Bundesinstituts für Berufsbildung.",
+  "src": "source:gesetze/hwo__par-42r.txt",
+  "p": 3,
+  "covers": [
+   "3.15"
+  ]
+ },
+ {
+  "id": "aevo-arbschg-auszubildende-beschaeftigte",
+  "deck": "durchfuehrung",
+  "q": "Ein Betriebsleiter meint: „Das Arbeitsschutzgesetz schützt nur Arbeitnehmer, nicht unsere Auszubildenden.“ Stimmt das?",
+  "a": "Nein. Beschäftigte im Sinne des Gesetzes sind auch die Menschen, die zu ihrer Berufsbildung beschäftigt sind.",
+  "key": [
+   "stimmt nicht",
+   "Berufsbildung zählt mit"
+  ],
+  "quote": "Beschäftigte im Sinne dieses Gesetzes sind: 1. Arbeitnehmerinnen und Arbeitnehmer, 2. die zu ihrer Berufsbildung Beschäftigten,",
+  "src": "source:gesetze/arbschg__par-2.txt",
+  "p": 1,
+  "covers": [
+   "3.10"
+  ]
+ },
+ {
+  "id": "aevo-arbschg-gefaehrdungsbeurteilung-zweck",
+  "deck": "durchfuehrung",
+  "q": "Wozu muss der Arbeitgeber beurteilen, welche Gefährdung mit der Arbeit verbunden ist? Und muss er bei gleichartigen Arbeitsbedingungen jeden Platz einzeln beurteilen?",
+  "a": "Er soll so ermitteln, welche Maßnahmen des Arbeitsschutzes erforderlich sind. Bei gleichartigen Arbeitsbedingungen reicht die Beurteilung eines Arbeitsplatzes oder einer Tätigkeit.",
+  "key": [
+   "nötige Schutzmaßnahmen ermitteln",
+   "gleichartig: eine Beurteilung reicht"
+  ],
+  "quote": "Der Arbeitgeber hat durch eine Beurteilung der für die Beschäftigten mit ihrer Arbeit verbundenen Gefährdung zu ermitteln, welche Maßnahmen des Arbeitsschutzes erforderlich sind. (2) Der Arbeitgeber hat die Beurteilung je nach Art der Tätigkeiten vorzunehmen. Bei gleichartigen Arbeitsbedingungen ist die Beurteilung eines Arbeitsplatzes oder einer Tätigkeit ausreichend.",
+  "src": "source:gesetze/arbschg__par-5.txt",
+  "p": 1,
+  "covers": [
+   "3.10"
+  ]
+ },
+ {
+  "id": "aevo-arbschg-quelle-vor-persoenlichem-schutz",
+  "deck": "durchfuehrung",
+  "q": "Der Arbeitgeber überlegt: Gefahr an der Quelle beseitigen oder zuerst jedem Einzelnen individuellen Schutz geben? Was gibt das Arbeitsschutzgesetz vor?",
+  "a": "Gefahren sind an ihrer Quelle zu bekämpfen. Individuelle Schutzmaßnahmen kommen erst nach anderen Maßnahmen.",
+  "key": [
+   "an der Quelle bekämpfen",
+   "individueller Schutz nachrangig"
+  ],
+  "quote": "Der Arbeitgeber hat bei Maßnahmen des Arbeitsschutzes von folgenden allgemeinen Grundsätzen auszugehen: […] 2. Gefahren sind an ihrer Quelle zu bekämpfen; […] 5. individuelle Schutzmaßnahmen sind nachrangig zu anderen Maßnahmen;",
+  "src": "source:gesetze/arbschg__par-4.txt",
+  "p": 1,
+  "covers": [
+   "3.10"
+  ]
+ },
+ {
+  "id": "aevo-arbschg-aufgabe-uebertragen-befaehigung",
+  "deck": "durchfuehrung",
+  "q": "Ein Arbeitgeber will einer neuen Beschäftigten eine Aufgabe übertragen. Was muss er mit Blick auf die Sicherheit berücksichtigen?",
+  "a": "Ob sie befähigt ist, die Bestimmungen und Maßnahmen für Sicherheit und Gesundheitsschutz bei dieser Aufgabe einzuhalten. Das hängt auch von der Art der Tätigkeit ab.",
+  "key": [
+   "Befähigung prüfen",
+   "Sicherheitsregeln einhalten können"
+  ],
+  "quote": "Bei der Übertragung von Aufgaben auf Beschäftigte hat der Arbeitgeber je nach Art der Tätigkeiten zu berücksichtigen, ob die Beschäftigten befähigt sind, die für die Sicherheit und den Gesundheitsschutz bei der Aufgabenerfüllung zu beachtenden Bestimmungen und Maßnahmen einzuhalten.",
+  "src": "source:gesetze/arbschg__par-7.txt",
+  "p": 2,
+  "covers": [
+   "3.10"
+  ]
+ },
+ {
+  "id": "aevo-arbschg-unterweisung-anlaesse",
+  "deck": "durchfuehrung",
+  "q": "Bei welchen Anlässen muss der Arbeitgeber Beschäftigte über Sicherheit und Gesundheitsschutz unterweisen, und wann genau?",
+  "a": "Bei der Einstellung, bei Veränderungen im Aufgabenbereich und wenn neue Arbeitsmittel oder eine neue Technologie eingeführt werden. Die Unterweisung muss vor Aufnahme der Tätigkeit stattfinden.",
+  "key": [
+   "Einstellung",
+   "veränderte Aufgaben",
+   "neue Arbeitsmittel oder Technologie",
+   "vor Beginn der Tätigkeit"
+  ],
+  "quote": "Der Arbeitgeber hat die Beschäftigten über Sicherheit und Gesundheitsschutz bei der Arbeit während ihrer Arbeitszeit ausreichend und angemessen zu unterweisen. […] Die Unterweisung muß bei der Einstellung, bei Veränderungen im Aufgabenbereich, der Einführung neuer Arbeitsmittel oder einer neuen Technologie vor Aufnahme der Tätigkeit der Beschäftigten erfolgen.",
+  "src": "source:gesetze/arbschg__par-12.txt",
+  "p": 1,
+  "covers": [
+   "3.10"
+  ]
+ },
+ {
+  "id": "aevo-arbschg-unterweisung-arbeitszeit-arbeitsplatz",
+  "deck": "durchfuehrung",
+  "q": "Ein Arbeitgeber will die Sicherheitsunterweisung als allgemeinen Vortrag nach Feierabend halten. Welche zwei Fehler macht er?",
+  "a": "Die Unterweisung muss während der Arbeitszeit stattfinden. Und sie muss eigens auf den Arbeitsplatz oder den Aufgabenbereich der Beschäftigten ausgerichtet sein.",
+  "key": [
+   "während der Arbeitszeit",
+   "auf den Arbeitsplatz ausgerichtet"
+  ],
+  "quote": "Der Arbeitgeber hat die Beschäftigten über Sicherheit und Gesundheitsschutz bei der Arbeit während ihrer Arbeitszeit ausreichend und angemessen zu unterweisen. Die Unterweisung umfaßt Anweisungen und Erläuterungen, die eigens auf den Arbeitsplatz oder den Aufgabenbereich der Beschäftigten ausgerichtet sind.",
+  "src": "source:gesetze/arbschg__par-12.txt",
+  "p": 1,
+  "covers": [
+   "3.10"
+  ]
+ },
+ {
+  "id": "aevo-arbschg-arbeitsplatz-bei-gefahr-verlassen",
+  "deck": "durchfuehrung",
+  "q": "In der Werkstatt besteht eine unmittelbare erhebliche Gefahr. Eine Beschäftigte verlässt sofort ihren Arbeitsplatz und bringt sich in Sicherheit. Darf ihr das schaden?",
+  "a": "Nein. Der Arbeitgeber muss das sofortige Verlassen bei einer solchen Gefahr sogar ermöglichen. Den Beschäftigten dürfen dadurch keine Nachteile entstehen.",
+  "key": [
+   "sofortiges Verlassen ermöglichen",
+   "keine Nachteile"
+  ],
+  "quote": "Der Arbeitgeber hat Maßnahmen zu treffen, die es den Beschäftigten bei unmittelbarer erheblicher Gefahr ermöglichen, sich durch sofortiges Verlassen der Arbeitsplätze in Sicherheit zu bringen. Den Beschäftigten dürfen hierdurch keine Nachteile entstehen.",
+  "src": "source:gesetze/arbschg__par-9.txt",
+  "p": 2,
+  "covers": [
+   "3.10"
+  ]
+ },
+ {
+  "id": "aevo-arbschg-pflichten-beschaeftigte",
+  "deck": "durchfuehrung",
+  "q": "Arbeitsschutz ist nicht nur Sache des Chefs. Für wessen Sicherheit müssen Beschäftigte bei der Arbeit sorgen, und wie gehen sie mit ihrer Schutzausrüstung um?",
+  "a": "Sie sorgen nach ihren Möglichkeiten und gemäß Unterweisung und Weisung für sich selbst und für Personen, die von ihrem Handeln oder Unterlassen betroffen sind. Die gestellte persönliche Schutzausrüstung verwenden sie bestimmungsgemäß.",
+  "key": [
+   "eigene Sicherheit",
+   "Sicherheit betroffener Personen",
+   "Schutzausrüstung bestimmungsgemäß verwenden"
+  ],
+  "quote": "Die Beschäftigten sind verpflichtet, nach ihren Möglichkeiten sowie gemäß der Unterweisung und Weisung des Arbeitgebers für ihre Sicherheit und Gesundheit bei der Arbeit Sorge zu tragen. Entsprechend Satz 1 haben die Beschäftigten auch für die Sicherheit und Gesundheit der Personen zu sorgen, die von ihren Handlungen oder Unterlassungen bei der Arbeit betroffen sind. (2) Im Rahmen des Absatzes 1 haben die Beschäftigten insbesondere Maschinen, Geräte, Werkzeuge, Arbeitsstoffe, Transportmittel und sonstige Arbeitsmittel sowie Schutzvorrichtungen und die ihnen zur Verfügung gestellte persönliche Schutzausrüstung bestimmungsgemäß zu verwenden.",
+  "src": "source:gesetze/arbschg__par-15.txt",
+  "p": 2,
+  "covers": [
+   "3.10"
+  ]
+ },
+ {
+  "id": "aevo-arbschg-defekt-melden",
+  "deck": "durchfuehrung",
+  "q": "Ein Beschäftigter entdeckt, dass ein Schutzsystem an einer Maschine defekt ist. Wem muss er das melden, und wie schnell?",
+  "a": "Dem Arbeitgeber oder dem zuständigen Vorgesetzten, und zwar unverzüglich.",
+  "key": [
+   "Arbeitgeber oder Vorgesetzter",
+   "unverzüglich"
+  ],
+  "quote": "Die Beschäftigten haben dem Arbeitgeber oder dem zuständigen Vorgesetzten jede von ihnen festgestellte unmittelbare erhebliche Gefahr für die Sicherheit und Gesundheit sowie jeden an den Schutzsystemen festgestellten Defekt unverzüglich zu melden.",
+  "src": "source:gesetze/arbschg__par-16.txt",
+  "p": 2,
+  "covers": [
+   "3.10"
+  ]
+ },
+ {
+  "id": "aevo-arbschg-aufgaben-delegieren",
+  "deck": "durchfuehrung",
+  "q": "Der Arbeitgeber möchte Aufgaben aus dem Arbeitsschutzgesetz an jemanden abgeben, der sie in eigener Verantwortung erledigt. Welche Anforderungen gelten für Person und Auftrag?",
+  "a": "Die Person muss zuverlässig und fachkundig sein. Der Auftrag muss in Textform erteilt werden.",
+  "key": [
+   "zuverlässig",
+   "fachkundig",
+   "Textform"
+  ],
+  "quote": "Der Arbeitgeber kann zuverlässige und fachkundige Personen in Textform damit beauftragen, ihm obliegende Aufgaben nach diesem Gesetz in eigener Verantwortung wahrzunehmen.",
+  "src": "source:gesetze/arbschg__par-13.txt",
+  "p": 3,
+  "covers": [
+   "3.10"
+  ]
+ },
+ {
+  "id": "aevo-unfallversicherung-lernende",
+  "deck": "durchfuehrung",
+  "q": "Woher kommt der gesetzliche Unfallversicherungsschutz für Menschen, die in Betrieb oder Lehrwerkstatt eine Ausbildung machen: aus einem eigenen Vertrag oder aus dem Gesetz?",
+  "a": "Aus dem Gesetz. Lernende sind während der beruflichen Aus- und Fortbildung in Betriebsstätten, Lehrwerkstätten, Schulungskursen und ähnlichen Einrichtungen kraft Gesetzes versichert.",
+  "key": [
+   "kraft Gesetzes versichert",
+   "Betrieb, Lehrwerkstatt, Kurse"
+  ],
+  "quote": "Kraft Gesetzes sind versichert 1. Beschäftigte, 2. Lernende während der beruflichen Aus- und Fortbildung in Betriebsstätten, Lehrwerkstätten, Schulungskursen und ähnlichen Einrichtungen,",
+  "src": "source:gesetze/sgb_7__par-2.txt",
+  "p": 1,
+  "covers": [
+   "3.10"
+  ]
+ },
+ {
+  "id": "aevo-unfallversicherung-arbeitsweg",
+  "deck": "durchfuehrung",
+  "q": "Eine versicherte Auszubildende stürzt auf dem direkten Weg von zu Hause zum Betrieb und verletzt sich. Kann das ein Arbeitsunfall sein?",
+  "a": "Ja. Auch der unmittelbare Weg zum Ort der Tätigkeit und zurück ist eine versicherte Tätigkeit, wenn er mit ihr zusammenhängt. Unfälle infolge einer versicherten Tätigkeit sind Arbeitsunfälle.",
+  "key": [
+   "direkter Arbeitsweg versichert",
+   "Arbeitsunfall"
+  ],
+  "quote": "Arbeitsunfälle sind Unfälle von Versicherten infolge einer den Versicherungsschutz nach § 2, 3 oder 6 begründenden Tätigkeit (versicherte Tätigkeit). […] Versicherte Tätigkeiten sind auch 1. das Zurücklegen des mit der versicherten Tätigkeit zusammenhängenden unmittelbaren Weges nach und von dem Ort der Tätigkeit,",
+  "src": "source:gesetze/sgb_7__par-8.txt",
+  "p": 2,
+  "covers": [
+   "3.10"
+  ]
+ },
+ {
+  "id": "aevo-unfallanzeige-drei-tage",
+  "deck": "durchfuehrung",
+  "q": "Ein Versicherter verletzt sich im Betrieb und ist deshalb fünf Tage arbeitsunfähig. Wem muss der Unternehmer den Unfall anzeigen, und in welcher Frist?",
+  "a": "Dem Unfallversicherungsträger, binnen drei Tagen, nachdem er von dem Unfall erfahren hat. Die Anzeige ist Pflicht, weil die Arbeitsunfähigkeit mehr als drei Tage dauert.",
+  "key": [
+   "Unfallversicherungsträger",
+   "binnen drei Tagen ab Kenntnis",
+   "bei mehr als drei Tagen Arbeitsunfähigkeit"
+  ],
+  "quote": "Die Unternehmer haben Unfälle von Versicherten in ihren Unternehmen dem Unfallversicherungsträger anzuzeigen, wenn Versicherte getötet oder so verletzt sind, daß sie mehr als drei Tage arbeitsunfähig werden. […] Die Anzeige ist binnen drei Tagen zu erstatten, nachdem die Unternehmer von dem Unfall oder von den Anhaltspunkten für eine Berufskrankheit Kenntnis erlangt haben.",
+  "src": "source:gesetze/sgb_7__par-193.txt",
+  "p": 1,
+  "covers": [
+   "3.10"
+  ]
+ },
+ {
+  "id": "aevo-sicherheitsbeauftragte-fuenfzig",
+  "deck": "durchfuehrung",
+  "q": "Ab welcher Unternehmensgröße muss der Unternehmer grundsätzlich Sicherheitsbeauftragte bestellen, und wer ist daran zu beteiligen?",
+  "a": "Ab regelmäßig 50 Beschäftigten. Bei mehr als 20 und weniger als 50 Beschäftigten ist ein Sicherheitsbeauftragter Pflicht, wenn eine besondere Gefährdung für Leben und Gesundheit besteht. Beteiligt wird der Betriebsrat oder Personalrat.",
+  "key": [
+   "ab regelmäßig 50 Beschäftigten",
+   "bei besonderer Gefährdung schon über 20",
+   "Betriebsrat oder Personalrat beteiligen"
+  ],
+  "quote": "In Unternehmen mit regelmäßig 50 oder mehr Beschäftigten hat der Unternehmer unter Beteiligung des Betriebsrates oder Personalrates Sicherheitsbeauftragte unter Berücksichtigung der im Unternehmen für die Beschäftigten bestehenden Unfall- und Gesundheitsgefahren und der Zahl der Beschäftigten zu bestellen. […] In Unternehmen mit regelmäßig mehr als 20 und weniger als 50 Beschäftigten hat der Unternehmer unter Beteiligung des Betriebsrates oder Personalrates einen Sicherheitsbeauftragten zu bestellen, wenn unter Zugrundelegung der Beurteilung der Arbeitsbedingungen nach § 5 des Arbeitsschutzgesetzes eine besondere Gefährdung für Leben und Gesundheit besteht.",
+  "src": "source:gesetze/sgb_7__par-22.txt",
+  "p": 3,
+  "covers": [
+   "3.10"
+  ]
+ },
+ {
+  "id": "aevo-arbzg-auszubildende-arbeitnehmer",
+  "deck": "durchfuehrung",
+  "q": "Das Arbeitszeitgesetz spricht von „Arbeitnehmern“. Wen zählt es bei den Erwachsenen neben Arbeitern und Angestellten dazu?",
+  "a": "Auch die Menschen, die zu ihrer Berufsbildung beschäftigt sind, also zum Beispiel Auszubildende.",
+  "key": [
+   "zur Berufsbildung Beschäftigte",
+   "auch Auszubildende"
+  ],
+  "quote": "Arbeitnehmer im Sinne dieses Gesetzes sind Arbeiter und Angestellte sowie die zu ihrer Berufsbildung Beschäftigten.",
+  "src": "source:gesetze/arbzg__par-2.txt",
+  "p": 2,
+  "covers": [
+   "3.11"
+  ]
+ },
+ {
+  "id": "aevo-arbzg-unter-achtzehn",
+  "deck": "durchfuehrung",
+  "q": "Ein Betrieb beschäftigt eine 17-Jährige und einen 19-Jährigen. Für wen von beiden gilt das Arbeitszeitgesetz nicht, und was gilt stattdessen?",
+  "a": "Für die 17-Jährige. Bei Personen unter 18 Jahren gilt stattdessen das Jugendarbeitsschutzgesetz.",
+  "key": [
+   "unter 18: nicht das Arbeitszeitgesetz",
+   "Jugendarbeitsschutzgesetz"
+  ],
+  "quote": "Für die Beschäftigung von Personen unter 18 Jahren gilt anstelle dieses Gesetzes das Jugendarbeitsschutzgesetz.",
+  "src": "source:gesetze/arbzg__par-18.txt",
+  "p": 1,
+  "covers": [
+   "3.11"
+  ]
+ },
+ {
+  "id": "aevo-arbzg-acht-bis-zehn-stunden",
+  "deck": "durchfuehrung",
+  "q": "Wie lange darf ein Arbeitnehmer nach der Grundregel des Arbeitszeitgesetzes am Werktag arbeiten? Unter welcher Bedingung sind zehn Stunden möglich?",
+  "a": "Höchstens acht Stunden. Bis zu zehn Stunden sind möglich, wenn innerhalb von sechs Kalendermonaten oder 24 Wochen im Durchschnitt acht Stunden werktäglich nicht überschritten werden.",
+  "key": [
+   "acht Stunden",
+   "bis zehn mit Ausgleich",
+   "sechs Monate oder 24 Wochen"
+  ],
+  "quote": "Die werktägliche Arbeitszeit der Arbeitnehmer darf acht Stunden nicht überschreiten. Sie kann auf bis zu zehn Stunden nur verlängert werden, wenn innerhalb von sechs Kalendermonaten oder innerhalb von 24 Wochen im Durchschnitt acht Stunden werktäglich nicht überschritten werden.",
+  "src": "source:gesetze/arbzg__par-3.txt",
+  "p": 1,
+  "covers": [
+   "3.11"
+  ]
+ },
+ {
+  "id": "aevo-arbzg-pausen-dauer",
+  "deck": "durchfuehrung",
+  "q": "Eine Arbeitnehmerin arbeitet montags acht Stunden und dienstags neuneinhalb Stunden. Wie viel Pause braucht sie nach der Grundregel des Arbeitszeitgesetzes jeweils mindestens?",
+  "a": "Montags 30 Minuten und dienstags 45 Minuten. Die Grenze liegt bei mehr als neun Stunden Arbeitszeit.",
+  "key": [
+   "über 6 bis 9 Stunden: 30 Minuten",
+   "über 9 Stunden: 45 Minuten"
+  ],
+  "quote": "Die Arbeit ist durch im voraus feststehende Ruhepausen von mindestens 30 Minuten bei einer Arbeitszeit von mehr als sechs bis zu neun Stunden und 45 Minuten bei einer Arbeitszeit von mehr als neun Stunden insgesamt zu unterbrechen.",
+  "src": "source:gesetze/arbzg__par-4.txt",
+  "p": 1,
+  "covers": [
+   "3.11"
+  ]
+ },
+ {
+  "id": "aevo-arbzg-pausen-aufteilen",
+  "deck": "durchfuehrung",
+  "q": "Darf ein Arbeitnehmer seine 30 Minuten Pause in drei Blöcke zu zehn Minuten teilen? Und wie lange darf er höchstens am Stück ohne Pause arbeiten? Nenne die Grundregel des Arbeitszeitgesetzes.",
+  "a": "Nein, jeder Abschnitt muss mindestens 15 Minuten dauern. Ohne Ruhepause sind höchstens sechs Stunden hintereinander erlaubt.",
+  "key": [
+   "Abschnitte ab 15 Minuten",
+   "höchstens sechs Stunden am Stück"
+  ],
+  "quote": "Die Ruhepausen nach Satz 1 können in Zeitabschnitte von jeweils mindestens 15 Minuten aufgeteilt werden. Länger als sechs Stunden hintereinander dürfen Arbeitnehmer nicht ohne Ruhepause beschäftigt werden.",
+  "src": "source:gesetze/arbzg__par-4.txt",
+  "p": 2,
+  "covers": [
+   "3.11"
+  ]
+ },
+ {
+  "id": "aevo-arbzg-ruhezeit-elf",
+  "deck": "durchfuehrung",
+  "q": "Ein Arbeitnehmer hört um 22 Uhr auf. Ab wann darf er am nächsten Tag nach der Grundregel des Arbeitszeitgesetzes frühestens wieder anfangen?",
+  "a": "Ab 9 Uhr. Nach dem Ende der täglichen Arbeitszeit müssen mindestens elf Stunden ununterbrochene Ruhezeit liegen.",
+  "key": [
+   "elf Stunden Ruhezeit",
+   "ohne Unterbrechung",
+   "ab 9 Uhr"
+  ],
+  "quote": "Die Arbeitnehmer müssen nach Beendigung der täglichen Arbeitszeit eine ununterbrochene Ruhezeit von mindestens elf Stunden haben.",
+  "src": "source:gesetze/arbzg__par-5.txt",
+  "p": 1,
+  "covers": [
+   "3.11"
+  ]
+ },
+ {
+  "id": "aevo-arbzg-sonntag-gaststaette",
+  "deck": "durchfuehrung",
+  "q": "Sonntagsarbeit ist nach § 9 Arbeitszeitgesetz grundsätzlich verboten. Wann dürfen Arbeitnehmer in einer Gaststätte trotzdem sonntags arbeiten?",
+  "a": "Wenn die Arbeiten nicht an Werktagen vorgenommen werden können. Gaststätten gehören zu den Bereichen, für die das Gesetz dann eine Ausnahme zulässt.",
+  "key": [
+   "Gaststätten sind ausgenommen",
+   "nur wenn werktags nicht möglich"
+  ],
+  "quote": "Sofern die Arbeiten nicht an Werktagen vorgenommen werden können, dürfen Arbeitnehmer an Sonn- und Feiertagen abweichend von § 9 beschäftigt werden […] 4. in Gaststätten und anderen Einrichtungen zur Bewirtung und Beherbergung sowie im Haushalt,",
+  "src": "source:gesetze/arbzg__par-10.txt",
+  "p": 3,
+  "covers": [
+   "3.11"
+  ]
+ },
+ {
+  "id": "aevo-arbzg-ersatzruhetag-sonntag",
+  "deck": "durchfuehrung",
+  "q": "Eine Arbeitnehmerin arbeitet an einem Sonntag. Was muss sie dafür nach der Grundregel des Arbeitszeitgesetzes bekommen, und in welchem Zeitraum?",
+  "a": "Einen Ersatzruhetag. Er muss innerhalb von zwei Wochen gewährt werden. Der Sonntag, an dem sie arbeitet, zählt bei diesen zwei Wochen mit.",
+  "key": [
+   "Ersatzruhetag",
+   "innerhalb von zwei Wochen"
+  ],
+  "quote": "Werden Arbeitnehmer an einem Sonntag beschäftigt, müssen sie einen Ersatzruhetag haben, der innerhalb eines den Beschäftigungstag einschließenden Zeitraums von zwei Wochen zu gewähren ist.",
+  "src": "source:gesetze/arbzg__par-11.txt",
+  "p": 2,
+  "covers": [
+   "3.11"
+  ]
+ },
+ {
+  "id": "aevo-burlg-gilt-fuer-ausbildung",
+  "deck": "durchfuehrung",
+  "q": "Ein Chef sagt zu einem erwachsenen Auszubildenden: „Das Bundesurlaubsgesetz ist nur für fertige Fachkräfte.“ Was steht dazu im Gesetz?",
+  "a": "Das stimmt nicht. Zu den Arbeitnehmern im Sinne des Gesetzes gehören auch die Menschen, die zu ihrer Berufsausbildung beschäftigt sind.",
+  "key": [
+   "Auszubildende zählen mit"
+  ],
+  "quote": "Arbeitnehmer im Sinne des Gesetzes sind Arbeiter und Angestellte sowie die zu ihrer Berufsausbildung Beschäftigten.",
+  "src": "source:gesetze/burlg__par-2.txt",
+  "p": 2,
+  "covers": [
+   "3.11"
+  ]
+ },
+ {
+  "id": "aevo-burlg-vierundzwanzig-werktage",
+  "deck": "durchfuehrung",
+  "q": "Wie viel Urlaub im Jahr schreibt das Bundesurlaubsgesetz mindestens vor? Zählt ein Samstag, der kein Feiertag ist, dabei als Urlaubstag mit?",
+  "a": "Mindestens 24 Werktage. Ja, der Samstag zählt mit: Werktage sind alle Kalendertage außer Sonntagen und gesetzlichen Feiertagen.",
+  "key": [
+   "24 Werktage",
+   "Samstag ist Werktag"
+  ],
+  "quote": "Der Urlaub beträgt jährlich mindestens 24 Werktage. (2) Als Werktage gelten alle Kalendertage, die nicht Sonn- oder gesetzliche Feiertage sind.",
+  "src": "source:gesetze/burlg__par-3.txt",
+  "p": 1,
+  "covers": [
+   "3.11"
+  ]
+ },
+ {
+  "id": "aevo-burlg-wartezeit",
+  "deck": "durchfuehrung",
+  "q": "Ab wann hat ein neuer Arbeitnehmer nach der Grundregel des Bundesurlaubsgesetzes zum ersten Mal den vollen Urlaubsanspruch?",
+  "a": "Wenn das Arbeitsverhältnis sechs Monate besteht.",
+  "key": [
+   "nach sechs Monaten"
+  ],
+  "quote": "Der volle Urlaubsanspruch wird erstmalig nach sechsmonatigem Bestehen des Arbeitsverhältnisses erworben.",
+  "src": "source:gesetze/burlg__par-4.txt",
+  "p": 2,
+  "covers": [
+   "3.11"
+  ]
+ },
+ {
+  "id": "aevo-burlg-zwoelftel-ausscheiden",
+  "deck": "durchfuehrung",
+  "q": "Ein Arbeitnehmer mit 24 Werktagen Jahresurlaub scheidet nach genau vier vollen Monaten aus, also noch vor Ablauf der Wartezeit. Wie viel Urlaub steht ihm zu?",
+  "a": "Acht Werktage. Er bekommt für jeden vollen Monat ein Zwölftel des Jahresurlaubs, also viermal zwei Tage.",
+  "key": [
+   "ein Zwölftel je voller Monat",
+   "acht Werktage"
+  ],
+  "quote": "Anspruch auf ein Zwölftel des Jahresurlaubs für jeden vollen Monat des Bestehens des Arbeitsverhältnisses hat der Arbeitnehmer […] b) wenn er vor erfüllter Wartezeit aus dem Arbeitsverhältnis ausscheidet;",
+  "src": "source:gesetze/burlg__par-5.txt",
+  "p": 3,
+  "covers": [
+   "3.11"
+  ]
+ },
+ {
+  "id": "aevo-burlg-urlaubswunsch-ablehnen",
+  "deck": "durchfuehrung",
+  "q": "Aus welchen zwei Gründen darf der Arbeitgeber grundsätzlich vom Urlaubswunsch eines Arbeitnehmers abweichen?",
+  "a": "Wenn dringende betriebliche Belange entgegenstehen. Oder wenn Urlaubswünsche anderer Arbeitnehmer entgegenstehen, die unter sozialen Gesichtspunkten Vorrang verdienen.",
+  "key": [
+   "dringende betriebliche Belange",
+   "sozial vorrangige Wünsche anderer"
+  ],
+  "quote": "Bei der zeitlichen Festlegung des Urlaubs sind die Urlaubswünsche des Arbeitnehmers zu berücksichtigen, es sei denn, daß ihrer Berücksichtigung dringende betriebliche Belange oder Urlaubswünsche anderer Arbeitnehmer, die unter sozialen Gesichtspunkten den Vorrang verdienen, entgegenstehen.",
+  "src": "source:gesetze/burlg__par-7.txt",
+  "p": 2,
+  "covers": [
+   "3.11"
+  ]
+ },
+ {
+  "id": "aevo-burlg-uebertragung-maerz",
+  "deck": "durchfuehrung",
+  "q": "Ein Arbeitnehmer konnte aus dringenden betrieblichen Gründen nicht den ganzen Urlaub nehmen. Was passiert nach der Grundregel mit dem Rest?",
+  "a": "Der Rest darf auf das nächste Kalenderjahr übertragen werden. Er muss dann in den ersten drei Monaten dieses Jahres gewährt und genommen werden.",
+  "key": [
+   "Übertragung möglich",
+   "in den ersten drei Monaten nehmen"
+  ],
+  "quote": "Der Urlaub muß im laufenden Kalenderjahr gewährt und genommen werden. Eine Übertragung des Urlaubs auf das nächste Kalenderjahr ist nur statthaft, wenn dringende betriebliche oder in der Person des Arbeitnehmers liegende Gründe dies rechtfertigen. Im Fall der Übertragung muß der Urlaub in den ersten drei Monaten des folgenden Kalenderjahrs gewährt und genommen werden.",
+  "src": "source:gesetze/burlg__par-7.txt",
+  "p": 1,
+  "covers": [
+   "3.11"
+  ]
+ },
+ {
+  "id": "aevo-burlg-krank-im-urlaub",
+  "deck": "durchfuehrung",
+  "q": "Eine Arbeitnehmerin wird im Urlaub krank und arbeitsunfähig. Unter welcher Voraussetzung verliert sie diese Urlaubstage nicht?",
+  "a": "Sie muss die Arbeitsunfähigkeit durch ein ärztliches Zeugnis nachweisen. Dann werden die nachgewiesenen Tage nicht auf den Jahresurlaub angerechnet.",
+  "key": [
+   "ärztliches Zeugnis",
+   "keine Anrechnung auf den Urlaub"
+  ],
+  "quote": "Erkrankt ein Arbeitnehmer während des Urlaubs, so werden die durch ärztliches Zeugnis nachgewiesenen Tage der Arbeitsunfähigkeit auf den Jahresurlaub nicht angerechnet.",
+  "src": "source:gesetze/burlg__par-9.txt",
+  "p": 1,
+  "covers": [
+   "3.11"
+  ]
+ },
+ {
+  "id": "aevo-entgfg-gilt-fuer-ausbildung",
+  "deck": "durchfuehrung",
+  "q": "Gilt das Entgeltfortzahlungsgesetz auch für Auszubildende oder nur für Arbeiter und Angestellte?",
+  "a": "Auch für Auszubildende. Arbeitnehmer im Sinne des Gesetzes sind auch die Menschen, die zu ihrer Berufsbildung beschäftigt sind.",
+  "key": [
+   "gilt auch in der Berufsbildung"
+  ],
+  "quote": "Arbeitnehmer in Sinne dieses Gesetzes sind Arbeiter und Angestellte sowie die zu ihrer Berufsbildung Beschäftigten.",
+  "src": "source:gesetze/entgfg__par-1.txt",
+  "p": 2,
+  "covers": [
+   "3.12"
+  ]
+ },
+ {
+  "id": "aevo-entgfg-sechs-wochen",
+  "deck": "durchfuehrung",
+  "q": "Ein Arbeitnehmer ist krank und kann deshalb nicht arbeiten. Wie lange zahlt der Arbeitgeber das Entgelt nach der Grundregel höchstens weiter, und welche Rolle spielt ein Verschulden?",
+  "a": "Bis zu sechs Wochen. Voraussetzung ist, dass den Arbeitnehmer kein Verschulden an der Arbeitsunfähigkeit trifft.",
+  "key": [
+   "bis zu sechs Wochen",
+   "ohne eigenes Verschulden"
+  ],
+  "quote": "Wird ein Arbeitnehmer durch Arbeitsunfähigkeit infolge Krankheit an seiner Arbeitsleistung verhindert, ohne daß ihn ein Verschulden trifft, so hat er Anspruch auf Entgeltfortzahlung im Krankheitsfall durch den Arbeitgeber für die Zeit der Arbeitsunfähigkeit bis zur Dauer von sechs Wochen.",
+  "src": "source:gesetze/entgfg__par-3.txt",
+  "p": 1,
+  "covers": [
+   "3.12"
+  ]
+ },
+ {
+  "id": "aevo-entgfg-erste-vier-wochen",
+  "deck": "durchfuehrung",
+  "q": "Ein neuer Arbeitnehmer wird in der dritten Woche seines Arbeitsverhältnisses krank. Hat er in dieser Woche schon Anspruch auf Entgeltfortzahlung nach dem Entgeltfortzahlungsgesetz?",
+  "a": "Nein. Der Anspruch entsteht erst, wenn das Arbeitsverhältnis vier Wochen ohne Unterbrechung gedauert hat.",
+  "key": [
+   "noch kein Anspruch",
+   "erst nach vier Wochen"
+  ],
+  "quote": "Wird ein Arbeitnehmer durch Arbeitsunfähigkeit infolge Krankheit an seiner Arbeitsleistung verhindert, ohne daß ihn ein Verschulden trifft, so hat er Anspruch auf Entgeltfortzahlung im Krankheitsfall durch den Arbeitgeber für die Zeit der Arbeitsunfähigkeit bis zur Dauer von sechs Wochen. […] Der Anspruch nach Absatz 1 entsteht nach vierwöchiger ununterbrochener Dauer des Arbeitsverhältnisses.",
+  "src": "source:gesetze/entgfg__par-3.txt",
+  "p": 2,
+  "covers": [
+   "3.12"
+  ]
+ },
+ {
+  "id": "aevo-entgfg-krankmeldung-sofort",
+  "deck": "durchfuehrung",
+  "q": "Ein Arbeitnehmer wacht krank auf und kann nicht arbeiten. Was muss er dem Arbeitgeber mitteilen, und wann?",
+  "a": "Er muss unverzüglich mitteilen, dass er arbeitsunfähig ist und wie lange das voraussichtlich dauert.",
+  "key": [
+   "unverzüglich",
+   "Arbeitsunfähigkeit",
+   "voraussichtliche Dauer"
+  ],
+  "quote": "Der Arbeitnehmer ist verpflichtet, dem Arbeitgeber die Arbeitsunfähigkeit und deren voraussichtliche Dauer unverzüglich mitzuteilen.",
+  "src": "source:gesetze/entgfg__par-5.txt",
+  "p": 1,
+  "covers": [
+   "3.12"
+  ]
+ },
+ {
+  "id": "aevo-entgfg-bescheinigung-nicht-gesetzlich",
+  "deck": "durchfuehrung",
+  "q": "Eine Arbeitnehmerin ist nicht in einer gesetzlichen Krankenkasse versichert und länger als drei Kalendertage arbeitsunfähig. Bis wann muss sie eine ärztliche Bescheinigung vorlegen? Kann der Arbeitgeber sie früher verlangen?",
+  "a": "Spätestens am darauffolgenden Arbeitstag. Ja, der Arbeitgeber darf die Vorlage auch früher verlangen.",
+  "key": [
+   "über drei Kalendertage",
+   "am darauffolgenden Arbeitstag",
+   "früher auf Verlangen"
+  ],
+  "quote": "Dauert die Arbeitsunfähigkeit länger als drei Kalendertage, hat der Arbeitnehmer eine ärztliche Bescheinigung über das Bestehen der Arbeitsunfähigkeit sowie deren voraussichtliche Dauer spätestens an dem darauffolgenden Arbeitstag vorzulegen. Der Arbeitgeber ist berechtigt, die Vorlage der ärztlichen Bescheinigung früher zu verlangen. […] Absatz 1 Satz 2 bis 5 gilt nicht für Arbeitnehmer, die Versicherte einer gesetzlichen Krankenkasse sind.",
+  "src": "source:gesetze/entgfg__par-5.txt",
+  "p": 2,
+  "covers": [
+   "3.12"
+  ]
+ },
+ {
+  "id": "aevo-entgfg-gesetzlich-versichert-feststellen",
+  "deck": "durchfuehrung",
+  "q": "Ein gesetzlich versicherter Arbeitnehmer ist länger als drei Kalendertage krank. Muss er dem Arbeitgeber grundsätzlich selbst eine Bescheinigung vorlegen? Was ist seine Pflicht?",
+  "a": "Nein, die Vorlagepflicht gilt für ihn grundsätzlich nicht. Er muss die Arbeitsunfähigkeit und ihre voraussichtliche Dauer aber spätestens am darauffolgenden Arbeitstag feststellen lassen und sich eine ärztliche Bescheinigung aushändigen lassen.",
+  "key": [
+   "keine Vorlage",
+   "ärztlich feststellen lassen",
+   "Bescheinigung aushändigen lassen"
+  ],
+  "quote": "Dauert die Arbeitsunfähigkeit länger als drei Kalendertage, hat der Arbeitnehmer eine ärztliche Bescheinigung über das Bestehen der Arbeitsunfähigkeit sowie deren voraussichtliche Dauer spätestens an dem darauffolgenden Arbeitstag vorzulegen. […] Absatz 1 Satz 2 bis 5 gilt nicht für Arbeitnehmer, die Versicherte einer gesetzlichen Krankenkasse sind. Diese sind verpflichtet, zu den in Absatz 1 Satz 2 bis 4 genannten Zeitpunkten das Bestehen einer Arbeitsunfähigkeit sowie deren voraussichtliche Dauer feststellen und sich eine ärztliche Bescheinigung nach Absatz 1 Satz 2 oder 4 aushändigen zu lassen.",
+  "src": "source:gesetze/entgfg__par-5.txt",
+  "p": 1,
+  "covers": [
+   "3.12"
+  ]
+ },
+ {
+  "id": "aevo-entgfg-zahlung-verweigern",
+  "deck": "durchfuehrung",
+  "q": "Ein Arbeitnehmer muss eine ärztliche Bescheinigung vorlegen, tut es aber nicht. Darf der Arbeitgeber die Entgeltfortzahlung verweigern?",
+  "a": "Ja, solange die Bescheinigung fehlt. Das gilt nicht, wenn der Arbeitnehmer die Pflichtverletzung nicht zu vertreten hat.",
+  "key": [
+   "ja, solange sie fehlt",
+   "nicht ohne Verantwortung des Arbeitnehmers"
+  ],
+  "quote": "Der Arbeitgeber ist berechtigt, die Fortzahlung des Arbeitsentgelts zu verweigern, 1. solange der Arbeitnehmer die von ihm nach § 5 Abs. 1 vorzulegende ärztliche Bescheinigung nicht vorlegt oder den ihm nach § 5 Abs. 2 obliegenden Verpflichtungen nicht nachkommt; […] Absatz 1 gilt nicht, wenn der Arbeitnehmer die Verletzung dieser ihm obliegenden Verpflichtungen nicht zu vertreten hat.",
+  "src": "source:gesetze/entgfg__par-7.txt",
+  "p": 3,
+  "covers": [
+   "3.12"
+  ]
+ },
+ {
+  "id": "aevo-entgfg-feiertag-bezahlt",
+  "deck": "durchfuehrung",
+  "q": "Der 1. Mai ist ein gesetzlicher Feiertag und fällt auf einen normalen Arbeitstag. Die Arbeit fällt deshalb aus. Welches Entgelt steht einem Arbeitnehmer dafür grundsätzlich zu?",
+  "a": "Das Arbeitsentgelt, das er ohne den Arbeitsausfall erhalten hätte.",
+  "key": [
+   "Entgelt wie ohne Arbeitsausfall"
+  ],
+  "quote": "Für Arbeitszeit, die infolge eines gesetzlichen Feiertages ausfällt, hat der Arbeitgeber dem Arbeitnehmer das Arbeitsentgelt zu zahlen, das er ohne den Arbeitsausfall erhalten hätte.",
+  "src": "source:gesetze/entgfg__par-2.txt",
+  "p": 2,
+  "covers": [
+   "3.12"
+  ]
+ },
+ {
+  "id": "aevo-entgfg-feiertag-unentschuldigt",
+  "deck": "durchfuehrung",
+  "q": "Montag ist ein Feiertag. Ein Arbeitnehmer fehlt am Dienstag, seinem ersten Arbeitstag danach, unentschuldigt. Welche Folge hat das für die Bezahlung des Feiertags?",
+  "a": "Er hat keinen Anspruch auf Bezahlung für den Feiertag.",
+  "key": [
+   "Feiertag wird nicht bezahlt"
+  ],
+  "quote": "Arbeitnehmer, die am letzten Arbeitstag vor oder am ersten Arbeitstag nach Feiertagen unentschuldigt der Arbeit fernbleiben, haben keinen Anspruch auf Bezahlung für diese Feiertage.",
+  "src": "source:gesetze/entgfg__par-2.txt",
+  "p": 3,
+  "covers": [
+   "3.12"
+  ]
+ },
+ {
+  "id": "aevo-muschg-gilt-in-ausbildung",
+  "deck": "durchfuehrung",
+  "q": "Eine Auszubildende im Betrieb wird schwanger. Gilt für sie das Mutterschutzgesetz, obwohl sie noch lernt?",
+  "a": "Ja. Das Gesetz gilt auch für Frauen in betrieblicher Berufsbildung. Es schützt ihre Gesundheit und die ihres Kindes ausdrücklich auch am Ausbildungsplatz.",
+  "key": [
+   "gilt in betrieblicher Berufsbildung",
+   "Schutz am Ausbildungsplatz"
+  ],
+  "quote": "Dieses Gesetz schützt die Gesundheit der Frau und ihres Kindes am Arbeits-, Ausbildungs- und Studienplatz während der Schwangerschaft, nach der Entbindung und in der Stillzeit. […] Unabhängig davon, ob ein solches Beschäftigungsverhältnis vorliegt, gilt dieses Gesetz auch für 1. Frauen in betrieblicher Berufsbildung und Praktikantinnen im Sinne von § 26 des Berufsbildungsgesetzes,",
+  "src": "source:gesetze/muschg_2018__par-1.txt",
+  "p": 1,
+  "covers": [
+   "3.13"
+  ]
+ },
+ {
+  "id": "aevo-muschg-schutzfrist-vorher",
+  "deck": "durchfuehrung",
+  "q": "Der errechnete Geburtstermin ist in vier Wochen. Die schwangere Frau möchte noch weiterarbeiten. Geht das?",
+  "a": "Ja, wenn sie sich ausdrücklich dazu bereit erklärt. Ohne diese Erklärung darf der Arbeitgeber sie in den letzten sechs Wochen vor der Entbindung nicht beschäftigen. Sie kann ihre Erklärung jederzeit für die Zukunft widerrufen.",
+  "key": [
+   "sechs Wochen Schutzfrist",
+   "ausdrückliche Erklärung nötig",
+   "jederzeit widerrufbar"
+  ],
+  "quote": "Der Arbeitgeber darf eine schwangere Frau in den letzten sechs Wochen vor der Entbindung nicht beschäftigen (Schutzfrist vor der Entbindung), soweit sie sich nicht zur Arbeitsleistung ausdrücklich bereit erklärt. Sie kann die Erklärung nach Satz 1 jederzeit mit Wirkung für die Zukunft widerrufen.",
+  "src": "source:gesetze/muschg_2018__par-3.txt",
+  "p": 1,
+  "covers": [
+   "3.13"
+  ]
+ },
+ {
+  "id": "aevo-muschg-schutzfrist-nachher",
+  "deck": "durchfuehrung",
+  "q": "Wie lange darf der Arbeitgeber eine Frau nach der Geburt grundsätzlich nicht beschäftigen? Und wie lange grundsätzlich nach einer Mehrlingsgeburt?",
+  "a": "Acht Wochen. Nach einer Mehrlingsgeburt sind es zwölf Wochen.",
+  "key": [
+   "acht Wochen",
+   "bei Mehrlingen zwölf Wochen"
+  ],
+  "quote": "Der Arbeitgeber darf eine Frau bis zum Ablauf von acht Wochen nach der Entbindung nicht beschäftigen (Schutzfrist nach der Entbindung). Die Schutzfrist nach der Entbindung verlängert sich auf zwölf Wochen […] 2. bei Mehrlingsgeburten und,",
+  "src": "source:gesetze/muschg_2018__par-3.txt",
+  "p": 1,
+  "covers": [
+   "3.13"
+  ]
+ },
+ {
+  "id": "aevo-muschg-arbeitszeit-alter",
+  "deck": "durchfuehrung",
+  "q": "Eine schwangere 17-Jährige und eine schwangere 20-Jährige arbeiten im selben Betrieb. Wie viele Stunden am Tag und in der Doppelwoche dürfen sie nach dem Mutterschutzgesetz jeweils höchstens arbeiten?",
+  "a": "Die 17-Jährige höchstens acht Stunden täglich und 80 Stunden in der Doppelwoche. Die 20-Jährige höchstens achteinhalb Stunden täglich und 90 Stunden in der Doppelwoche.",
+  "key": [
+   "unter 18: 8 und 80 Stunden",
+   "ab 18: 8,5 und 90 Stunden"
+  ],
+  "quote": "Der Arbeitgeber darf eine schwangere oder stillende Frau, die 18 Jahre oder älter ist, nicht mit einer Arbeit beschäftigen, die die Frau über achteinhalb Stunden täglich oder über 90 Stunden in der Doppelwoche hinaus zu leisten hat. Eine schwangere oder stillende Frau unter 18 Jahren darf der Arbeitgeber nicht mit einer Arbeit beschäftigen, die die Frau über acht Stunden täglich oder über 80 Stunden in der Doppelwoche hinaus zu leisten hat.",
+  "src": "source:gesetze/muschg_2018__par-4.txt",
+  "p": 2,
+  "covers": [
+   "3.13"
+  ]
+ },
+ {
+  "id": "aevo-muschg-nachtarbeit",
+  "deck": "durchfuehrung",
+  "q": "In welcher Zeit darf der Arbeitgeber eine schwangere oder stillende Frau grundsätzlich nicht beschäftigen, und bis wann kann es unter besonderen Voraussetzungen länger gehen?",
+  "a": "Grundsätzlich nicht zwischen 20 Uhr und 6 Uhr. Bis 22 Uhr ist Arbeit möglich, wenn besondere gesetzliche Voraussetzungen erfüllt sind (§ 28 MuSchG).",
+  "key": [
+   "nicht von 20 bis 6 Uhr",
+   "Ausnahme bis 22 Uhr"
+  ],
+  "quote": "Der Arbeitgeber darf eine schwangere oder stillende Frau nicht zwischen 20 Uhr und 6 Uhr beschäftigen. Er darf sie bis 22 Uhr beschäftigen, wenn die Voraussetzungen des § 28 erfüllt sind.",
+  "src": "source:gesetze/muschg_2018__par-5.txt",
+  "p": 1,
+  "covers": [
+   "3.13"
+  ]
+ },
+ {
+  "id": "aevo-muschg-lasten-heben",
+  "deck": "durchfuehrung",
+  "q": "Eine schwangere Frau soll regelmäßig Kartons mit 7 Kilogramm ohne Hilfsmittel von Hand heben. Darf der Arbeitgeber das verlangen?",
+  "a": "Nein. Regelmäßig sind ohne mechanische Hilfsmittel Lasten von mehr als 5 Kilogramm nicht erlaubt, gelegentlich von mehr als 10 Kilogramm nicht.",
+  "key": [
+   "regelmäßig höchstens 5 Kilogramm",
+   "gelegentlich höchstens 10 Kilogramm"
+  ],
+  "quote": "Der Arbeitgeber darf eine schwangere Frau insbesondere keine Tätigkeiten ausüben lassen, bei denen 1. sie ohne mechanische Hilfsmittel regelmäßig Lasten von mehr als 5 Kilogramm Gewicht oder gelegentlich Lasten von mehr als 10 Kilogramm Gewicht von Hand heben, halten, bewegen oder befördern muss,",
+  "src": "source:gesetze/muschg_2018__par-11.txt",
+  "p": 3,
+  "covers": [
+   "3.13"
+  ]
+ },
+ {
+  "id": "aevo-muschg-rangfolge-schutz",
+  "deck": "durchfuehrung",
+  "q": "Am Arbeitsplatz einer schwangeren Frau wird eine unverantwortbare Gefährdung festgestellt. In welcher Reihenfolge muss der Arbeitgeber handeln?",
+  "a": "Zuerst gestaltet er die Arbeitsbedingungen um. An zweiter Stelle kommt ein Arbeitsplatzwechsel. Lässt sich die Gefährdung durch beides nicht ausschließen, darf er die Frau nicht weiter beschäftigen.",
+  "key": [
+   "1. Arbeitsbedingungen umgestalten",
+   "2. Arbeitsplatz wechseln",
+   "3. nicht weiter beschäftigen"
+  ],
+  "quote": "§ 13 Rangfolge der Schutzmaßnahmen: Umgestaltung der Arbeitsbedingungen, Arbeitsplatzwechsel und betriebliches Beschäftigungsverbot […] Werden unverantwortbare Gefährdungen im Sinne von § 9, § 11 oder § 12 festgestellt, hat der Arbeitgeber für jede Tätigkeit einer schwangeren oder stillenden Frau Schutzmaßnahmen in folgender Rangfolge zu treffen: […] 3. Kann der Arbeitgeber unverantwortbare Gefährdungen für die schwangere oder stillende Frau weder durch Schutzmaßnahmen nach Nummer 1 noch durch einen Arbeitsplatzwechsel nach Nummer 2 ausschließen, darf er die schwangere oder stillende Frau nicht weiter beschäftigen.",
+  "src": "source:gesetze/muschg_2018__par-13.txt",
+  "p": 2,
+  "covers": [
+   "3.13"
+  ]
+ },
+ {
+  "id": "aevo-muschg-schwangerschaft-mitteilen",
+  "deck": "durchfuehrung",
+  "q": "Was soll eine schwangere Frau ihrem Arbeitgeber mitteilen, und ab wann?",
+  "a": "Sie soll ihre Schwangerschaft und den voraussichtlichen Tag der Entbindung mitteilen, sobald sie von der Schwangerschaft weiß. Das Gesetz formuliert es als „soll“.",
+  "key": [
+   "Schwangerschaft",
+   "voraussichtlicher Entbindungstag",
+   "sobald sie es weiß"
+  ],
+  "quote": "Eine schwangere Frau soll ihrem Arbeitgeber ihre Schwangerschaft und den voraussichtlichen Tag der Entbindung mitteilen, sobald sie weiß, dass sie schwanger ist.",
+  "src": "source:gesetze/muschg_2018__par-15.txt",
+  "p": 2,
+  "covers": [
+   "3.13"
+  ]
+ },
+ {
+  "id": "aevo-muschg-aufsichtsbehoerde-benachrichtigen",
+  "deck": "durchfuehrung",
+  "q": "Eine Mitarbeiterin teilt dem Arbeitgeber mit, dass sie schwanger ist. Welche Stelle muss er informieren, und darf er es auch sonst weitererzählen?",
+  "a": "Er muss unverzüglich die Aufsichtsbehörde benachrichtigen. Unbefugt an Dritte weitergeben darf er die Information nicht.",
+  "key": [
+   "Aufsichtsbehörde",
+   "unverzüglich",
+   "nicht unbefugt weitergeben"
+  ],
+  "quote": "Der Arbeitgeber hat die Aufsichtsbehörde unverzüglich zu benachrichtigen, 1. wenn eine Frau ihm mitgeteilt hat, a) dass sie schwanger ist oder […] Er darf diese Informationen nicht unbefugt an Dritte weitergeben.",
+  "src": "source:gesetze/muschg_2018__par-27.txt",
+  "p": 3,
+  "covers": [
+   "3.13"
+  ]
+ },
+ {
+  "id": "aevo-muschg-kuendigungsverbot-dauer",
+  "deck": "durchfuehrung",
+  "q": "Von wann bis wann ist die Kündigung einer schwangeren Frau grundsätzlich unzulässig, wenn der Arbeitgeber von Schwangerschaft und Entbindung weiß?",
+  "a": "Während der Schwangerschaft und bis zum Ende der Schutzfrist nach der Entbindung, mindestens aber bis vier Monate nach der Entbindung.",
+  "key": [
+   "während der Schwangerschaft",
+   "bis Ende der Schutzfrist",
+   "mindestens vier Monate nach der Geburt"
+  ],
+  "quote": "Die Kündigung gegenüber einer Frau ist unzulässig 1. während ihrer Schwangerschaft, […] 3. bis zum Ende ihrer Schutzfrist nach der Entbindung, mindestens jedoch bis zum Ablauf von vier Monaten nach der Entbindung, wenn dem Arbeitgeber zum Zeitpunkt der Kündigung die Schwangerschaft, die Fehlgeburt nach der zwölften Schwangerschaftswoche oder die Entbindung bekannt ist oder wenn sie ihm innerhalb von zwei Wochen nach Zugang der Kündigung mitgeteilt wird.",
+  "src": "source:gesetze/muschg_2018__par-17.txt",
+  "p": 1,
+  "covers": [
+   "3.13"
+  ]
+ },
+ {
+  "id": "aevo-muschg-kuendigung-nachtraeglich-mitteilen",
+  "deck": "durchfuehrung",
+  "q": "Der Arbeitgeber kündigt einer Frau und weiß nicht, dass sie schwanger ist. Was kann sie tun, damit das Kündigungsverbot trotzdem greift?",
+  "a": "Sie teilt ihm die Schwangerschaft innerhalb von zwei Wochen nach Zugang der Kündigung mit. Eine spätere Mitteilung schadet nicht, wenn sie den Grund dafür nicht zu vertreten hat und die Mitteilung unverzüglich nachholt.",
+  "key": [
+   "Mitteilung binnen zwei Wochen",
+   "ab Zugang der Kündigung",
+   "sonst unverzüglich nachholen"
+  ],
+  "quote": "Die Kündigung gegenüber einer Frau ist unzulässig 1. während ihrer Schwangerschaft, […] wenn dem Arbeitgeber zum Zeitpunkt der Kündigung die Schwangerschaft, die Fehlgeburt nach der zwölften Schwangerschaftswoche oder die Entbindung bekannt ist oder wenn sie ihm innerhalb von zwei Wochen nach Zugang der Kündigung mitgeteilt wird. Das Überschreiten dieser Frist ist unschädlich, wenn die Überschreitung auf einem von der Frau nicht zu vertretenden Grund beruht und die Mitteilung unverzüglich nachgeholt wird.",
+  "src": "source:gesetze/muschg_2018__par-17.txt",
+  "p": 2,
+  "covers": [
+   "3.13"
+  ]
+ },
+ {
+  "id": "aevo-agg-geschuetzte-merkmale",
+  "deck": "durchfuehrung",
+  "q": "Benachteiligungen aus welchen Gründen will das Allgemeine Gleichbehandlungsgesetz verhindern oder beseitigen?",
+  "a": "Rasse oder ethnische Herkunft, Geschlecht, Religion oder Weltanschauung, Behinderung, Alter und sexuelle Identität.",
+  "key": [
+   "Rasse, ethnische Herkunft",
+   "Geschlecht, sexuelle Identität",
+   "Religion, Weltanschauung",
+   "Behinderung, Alter"
+  ],
+  "quote": "Ziel des Gesetzes ist, Benachteiligungen aus Gründen der Rasse oder wegen der ethnischen Herkunft, des Geschlechts, der Religion oder Weltanschauung, einer Behinderung, des Alters oder der sexuellen Identität zu verhindern oder zu beseitigen.",
+  "src": "source:gesetze/agg__par-1.txt",
+  "p": 1,
+  "covers": [
+   "3.14"
+  ]
+ },
+ {
+  "id": "aevo-agg-auszubildende-geschuetzt",
+  "deck": "durchfuehrung",
+  "q": "Eine Ausbilderin fragt: „Zählen unsere Auszubildenden im Allgemeinen Gleichbehandlungsgesetz überhaupt zu den Beschäftigten?“ Was antwortest du?",
+  "a": "Ja. Beschäftigte im Sinne des Gesetzes sind neben Arbeitnehmerinnen und Arbeitnehmern auch die Menschen, die zu ihrer Berufsbildung beschäftigt sind.",
+  "key": [
+   "ja, Berufsbildung zählt mit"
+  ],
+  "quote": "Beschäftigte im Sinne dieses Gesetzes sind 1. Arbeitnehmerinnen und Arbeitnehmer, 2. die zu ihrer Berufsbildung Beschäftigten,",
+  "src": "source:gesetze/agg__par-6.txt",
+  "p": 2,
+  "covers": [
+   "3.14"
+  ]
+ },
+ {
+  "id": "aevo-agg-mittelbare-benachteiligung",
+  "deck": "durchfuehrung",
+  "q": "Eine Regel im Betrieb klingt für alle gleich, kann aber manche Menschen wegen eines in § 1 des Allgemeinen Gleichbehandlungsgesetzes genannten Grundes besonders benachteiligen. Kann das trotzdem eine Benachteiligung sein? Wann nicht?",
+  "a": "Ja, eine mittelbare Benachteiligung. Keine ist es, wenn ein rechtmäßiges Ziel die Regel sachlich rechtfertigt und die Mittel dafür angemessen und erforderlich sind.",
+  "key": [
+   "mittelbare Benachteiligung",
+   "rechtmäßiges Ziel als Rechtfertigung",
+   "Mittel angemessen und erforderlich"
+  ],
+  "quote": "Eine mittelbare Benachteiligung liegt vor, wenn dem Anschein nach neutrale Vorschriften, Kriterien oder Verfahren Personen wegen eines in § 1 genannten Grundes gegenüber anderen Personen in besonderer Weise benachteiligen können, es sei denn, die betreffenden Vorschriften, Kriterien oder Verfahren sind durch ein rechtmäßiges Ziel sachlich gerechtfertigt und die Mittel sind zur Erreichung dieses Ziels angemessen und erforderlich.",
+  "src": "source:gesetze/agg__par-3.txt",
+  "p": 2,
+  "covers": [
+   "3.14"
+  ]
+ },
+ {
+  "id": "aevo-agg-belaestigung-begriff",
+  "deck": "durchfuehrung",
+  "q": "Unerwünschtes Verhalten hängt mit einem Grund zusammen, den § 1 des Allgemeinen Gleichbehandlungsgesetzes nennt. Wann wird es nach dem Gesetz zur Belästigung?",
+  "a": "Wenn es bezweckt oder bewirkt, dass die Würde der Person verletzt wird und ein Umfeld entsteht, das von Einschüchterung, Anfeindung, Erniedrigung, Entwürdigung oder Beleidigung geprägt ist.",
+  "key": [
+   "unerwünschtes Verhalten",
+   "Würde verletzt",
+   "feindliches Umfeld",
+   "bezweckt oder bewirkt"
+  ],
+  "quote": "Eine Belästigung ist eine Benachteiligung, wenn unerwünschte Verhaltensweisen, die mit einem in § 1 genannten Grund in Zusammenhang stehen, bezwecken oder bewirken, dass die Würde der betreffenden Person verletzt und ein von Einschüchterungen, Anfeindungen, Erniedrigungen, Entwürdigungen oder Beleidigungen gekennzeichnetes Umfeld geschaffen wird.",
+  "src": "source:gesetze/agg__par-3.txt",
+  "p": 1,
+  "covers": [
+   "3.14"
+  ]
+ },
+ {
+  "id": "aevo-agg-sexuelle-belaestigung-nur-spruch",
+  "deck": "durchfuehrung",
+  "q": "Ein Kollege macht gegenüber einer Auszubildenden unerwünschte Bemerkungen sexuellen Inhalts. Er sagt: „Ich habe sie doch nie angefasst und es nicht böse gemeint.“ Warum hilft ihm das nicht?",
+  "a": "Auch Bemerkungen sexuellen Inhalts können sexuelle Belästigung sein, nicht nur Berührungen. Und es reicht, wenn das Verhalten die Würde der Person verletzt. Das muss nicht bezweckt sein.",
+  "key": [
+   "auch Bemerkungen zählen",
+   "Wirkung reicht",
+   "Würde verletzt"
+  ],
+  "quote": "Eine sexuelle Belästigung ist eine Benachteiligung in Bezug auf § 2 Abs. 1 Nr. 1 bis 4, wenn ein unerwünschtes, sexuell bestimmtes Verhalten, wozu auch unerwünschte sexuelle Handlungen und Aufforderungen zu diesen, sexuell bestimmte körperliche Berührungen, Bemerkungen sexuellen Inhalts sowie unerwünschtes Zeigen und sichtbares Anbringen von pornographischen Darstellungen gehören, bezweckt oder bewirkt, dass die Würde der betreffenden Person verletzt wird, insbesondere wenn ein von Einschüchterungen, Anfeindungen, Erniedrigungen, Entwürdigungen oder Beleidigungen gekennzeichnetes Umfeld geschaffen wird.",
+  "src": "source:gesetze/agg__par-3.txt",
+  "p": 1,
+  "covers": [
+   "3.14"
+  ]
+ },
+ {
+  "id": "aevo-agg-arbeitgeber-muss-eingreifen",
+  "deck": "durchfuehrung",
+  "q": "Ein Beschäftigter benachteiligt einen Kollegen und verstößt damit gegen das Benachteiligungsverbot. Was muss der Arbeitgeber tun? Nenne Beispiele für mögliche Maßnahmen.",
+  "a": "Er muss geeignete, erforderliche und angemessene Maßnahmen ergreifen, um die Benachteiligung zu unterbinden. Beispiele sind Abmahnung, Umsetzung, Versetzung oder Kündigung.",
+  "key": [
+   "Benachteiligung unterbinden",
+   "geeignet, erforderlich, angemessen",
+   "Abmahnung bis Kündigung"
+  ],
+  "quote": "Verstoßen Beschäftigte gegen das Benachteiligungsverbot des § 7 Abs. 1, so hat der Arbeitgeber die im Einzelfall geeigneten, erforderlichen und angemessenen Maßnahmen zur Unterbindung der Benachteiligung wie Abmahnung, Umsetzung, Versetzung oder Kündigung zu ergreifen.",
+  "src": "source:gesetze/agg__par-12.txt",
+  "p": 1,
+  "covers": [
+   "3.14"
+  ]
+ },
+ {
+  "id": "aevo-agg-kunde-benachteiligt",
+  "deck": "durchfuehrung",
+  "q": "Ein Kunde benachteiligt eine Beschäftigte bei der Arbeit in einer Weise, die § 7 Absatz 1 des Allgemeinen Gleichbehandlungsgesetzes verbietet. Der Chef sagt: „Für Kunden bin ich nicht zuständig.“ Hat er recht?",
+  "a": "Nein. Auch wenn Dritte Beschäftigte bei ihrer Tätigkeit benachteiligen, muss der Arbeitgeber die geeigneten, erforderlichen und angemessenen Maßnahmen zu ihrem Schutz ergreifen.",
+  "key": [
+   "gilt auch bei Dritten",
+   "Arbeitgeber muss schützen"
+  ],
+  "quote": "Werden Beschäftigte bei der Ausübung ihrer Tätigkeit durch Dritte nach § 7 Abs. 1 benachteiligt, so hat der Arbeitgeber die im Einzelfall geeigneten, erforderlichen und angemessenen Maßnahmen zum Schutz der Beschäftigten zu ergreifen.",
+  "src": "source:gesetze/agg__par-12.txt",
+  "p": 3,
+  "covers": [
+   "3.14"
+  ]
+ },
+ {
+  "id": "aevo-agg-beschwerde-pruefen",
+  "deck": "durchfuehrung",
+  "q": "Eine Beschäftigte fühlt sich von ihrem Vorgesetzten wegen eines in § 1 des Allgemeinen Gleichbehandlungsgesetzes genannten Grundes benachteiligt und beschwert sich bei der zuständigen Stelle im Betrieb. Was muss dann passieren?",
+  "a": "Die Beschwerde muss geprüft werden. Das Ergebnis muss der Beschäftigten mitgeteilt werden.",
+  "key": [
+   "Beschwerde prüfen",
+   "Ergebnis mitteilen"
+  ],
+  "quote": "Die Beschäftigten haben das Recht, sich bei den zuständigen Stellen des Betriebs, des Unternehmens oder der Dienststelle zu beschweren, wenn sie sich im Zusammenhang mit ihrem Beschäftigungsverhältnis vom Arbeitgeber, von Vorgesetzten, anderen Beschäftigten oder Dritten wegen eines in § 1 genannten Grundes benachteiligt fühlen. Die Beschwerde ist zu prüfen und das Ergebnis der oder dem beschwerdeführenden Beschäftigten mitzuteilen.",
+  "src": "source:gesetze/agg__par-13.txt",
+  "p": 2,
+  "covers": [
+   "3.14"
+  ]
+ },
+ {
+  "id": "aevo-agg-arbeit-einstellen",
+  "deck": "durchfuehrung",
+  "q": "Eine Beschäftigte wird am Arbeitsplatz belästigt, und der Arbeitgeber unternimmt nichts dagegen. Darf sie aufhören zu arbeiten? Was ist mit ihrem Entgelt?",
+  "a": "Ja, soweit es zu ihrem Schutz erforderlich ist. Sie verliert dabei ihr Arbeitsentgelt nicht.",
+  "key": [
+   "Tätigkeit einstellen erlaubt",
+   "soweit zum Schutz nötig",
+   "Entgelt bleibt"
+  ],
+  "quote": "Ergreift der Arbeitgeber keine oder offensichtlich ungeeignete Maßnahmen zur Unterbindung einer Belästigung oder sexuellen Belästigung am Arbeitsplatz, sind die betroffenen Beschäftigten berechtigt, ihre Tätigkeit ohne Verlust des Arbeitsentgelts einzustellen, soweit dies zu ihrem Schutz erforderlich ist.",
+  "src": "source:gesetze/agg__par-14.txt",
+  "p": 2,
+  "covers": [
+   "3.14"
+  ]
+ },
+ {
+  "id": "aevo-agg-zeugen-geschuetzt",
+  "deck": "durchfuehrung",
+  "q": "Ein Beschäftigter sagt als Zeuge für eine Kollegin aus, die ihre Rechte nach dem Allgemeinen Gleichbehandlungsgesetz wahrnimmt. Darf der Arbeitgeber ihn deshalb benachteiligen?",
+  "a": "Nein. Der Arbeitgeber darf weder Beschäftigte benachteiligen, die ihre Rechte in Anspruch nehmen, noch Personen, die sie dabei unterstützen oder als Zeugen aussagen.",
+  "key": [
+   "keine Nachteile für Zeugen",
+   "keine Nachteile für Unterstützer"
+  ],
+  "quote": "Der Arbeitgeber darf Beschäftigte nicht wegen der Inanspruchnahme von Rechten nach diesem Abschnitt oder wegen der Weigerung, eine gegen diesen Abschnitt verstoßende Anweisung auszuführen, benachteiligen. Gleiches gilt für Personen, die den Beschäftigten hierbei unterstützen oder als Zeuginnen oder Zeugen aussagen.",
+  "src": "source:gesetze/agg__par-16.txt",
+  "p": 3,
+  "covers": [
+   "3.14"
+  ]
+ },
+ {
+  "id": "aevo-schwerbehinderung-pflichtquote",
+  "deck": "durchfuehrung",
+  "q": "Ab wie vielen Arbeitsplätzen muss ein Arbeitgeber schwerbehinderte Menschen beschäftigen, und welcher Anteil gilt als Grundregel? Wie ist es bei 30 Arbeitsplätzen?",
+  "a": "Ab 20 Arbeitsplätzen im Jahresdurchschnitt. Grundregel sind wenigstens 5 Prozent der Arbeitsplätze. Bei weniger als 40 Arbeitsplätzen, also auch bei 30, ist es ein schwerbehinderter Mensch.",
+  "key": [
+   "ab 20 Arbeitsplätzen",
+   "wenigstens 5 Prozent",
+   "unter 40: ein Mensch"
+  ],
+  "quote": "Private und öffentliche Arbeitgeber (Arbeitgeber) mit jahresdurchschnittlich monatlich mindestens 20 Arbeitsplätzen im Sinne des § 156 haben auf wenigstens 5 Prozent der Arbeitsplätze schwerbehinderte Menschen zu beschäftigen. […] Abweichend von Satz 1 haben Arbeitgeber mit jahresdurchschnittlich monatlich weniger als 40 Arbeitsplätzen jahresdurchschnittlich je Monat einen schwerbehinderten Menschen, Arbeitgeber mit jahresdurchschnittlich monatlich weniger als 60 Arbeitsplätzen jahresdurchschnittlich je Monat zwei schwerbehinderte Menschen zu beschäftigen.",
+  "src": "source:gesetze/sgb_9_2018__par-154.txt",
+  "p": 3,
+  "covers": [
+   "3.15"
+  ]
+ },
+ {
+  "id": "aevo-schwerbehinderung-ausbildungsstellen-anteil",
+  "deck": "durchfuehrung",
+  "q": "Ein Arbeitgeber muss schwerbehinderte Menschen beschäftigen und bietet auch Ausbildungsstellen an. Was gilt für diese Ausbildungsstellen, und mit wem muss er darüber beraten?",
+  "a": "Er muss einen angemessenen Anteil dieser Stellen mit schwerbehinderten Menschen besetzen. Darüber berät er mit der zuständigen Interessenvertretung und der Schwerbehindertenvertretung.",
+  "key": [
+   "angemessener Anteil",
+   "Interessenvertretung",
+   "Schwerbehindertenvertretung"
+  ],
+  "quote": "Arbeitgeber mit Stellen zur beruflichen Bildung, insbesondere für Auszubildende, haben im Rahmen der Erfüllung der Beschäftigungspflicht einen angemessenen Anteil dieser Stellen mit schwerbehinderten Menschen zu besetzen. Hierüber ist mit der zuständigen Interessenvertretung im Sinne des § 176 und der Schwerbehindertenvertretung zu beraten.",
+  "src": "source:gesetze/sgb_9_2018__par-155.txt",
+  "p": 1,
+  "covers": [
+   "3.15"
+  ]
+ },
+ {
+  "id": "aevo-schwerbehinderung-auszubildende-doppelt",
+  "deck": "durchfuehrung",
+  "q": "Ein Arbeitgeber bildet einen schwerbehinderten Menschen aus. Wie viele Pflichtarbeitsplätze für schwerbehinderte Menschen werden ihm dafür grundsätzlich angerechnet?",
+  "a": "Zwei. Die Bundesagentur für Arbeit kann sogar drei zulassen, wenn die Vermittlung in eine Ausbildungsstelle wegen Art oder Schwere der Behinderung besonders schwierig ist.",
+  "key": [
+   "zwei Pflichtarbeitsplätze",
+   "drei mit Zulassung der Bundesagentur"
+  ],
+  "quote": "Ein schwerbehinderter Mensch, der beruflich ausgebildet wird, wird auf zwei Pflichtarbeitsplätze für schwerbehinderte Menschen angerechnet. […] Die Bundesagentur für Arbeit kann die Anrechnung auf drei Pflichtarbeitsplätze für schwerbehinderte Menschen zulassen, wenn die Vermittlung in eine berufliche Ausbildungsstelle wegen Art oder Schwere der Behinderung auf besondere Schwierigkeiten stößt.",
+  "src": "source:gesetze/sgb_9_2018__par-159.txt",
+  "p": 2,
+  "covers": [
+   "3.15"
+  ]
+ },
+ {
+  "id": "aevo-schwerbehinderung-azubi-stellen-zaehlen-nicht",
+  "deck": "durchfuehrung",
+  "q": "Ein Betrieb hat 18 Arbeitsplätze und zusätzlich vier Stellen mit Auszubildenden. Zählen diese vier mit, wenn berechnet wird, ob er schwerbehinderte Menschen beschäftigen muss?",
+  "a": "Nein. Stellen, auf denen Auszubildende beschäftigt werden, zählen bei der Mindestzahl der Arbeitsplätze nicht mit.",
+  "key": [
+   "Ausbildungsstellen zählen nicht mit"
+  ],
+  "quote": "Bei der Berechnung der Mindestzahl von Arbeitsplätzen und der Zahl der Arbeitsplätze, auf denen schwerbehinderte Menschen zu beschäftigen sind (§ 154), zählen Stellen, auf denen Auszubildende beschäftigt werden, nicht mit.",
+  "src": "source:gesetze/sgb_9_2018__par-157.txt",
+  "p": 3,
+  "covers": [
+   "3.15"
+  ]
+ }
+]

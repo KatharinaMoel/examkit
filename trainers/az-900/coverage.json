@@ -1,0 +1,257 @@
+{
+ "exam_code": "AZ-900",
+ "source": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-900",
+ "fetched": "2027-01-01",
+ "note": "Topics in our own short words after the official description.",
+ "domains": [
+  {
+   "id": "1",
+   "title": "Cloud concepts",
+   "weight": "25–30",
+   "tasks": [
+    {
+     "id": "1.1",
+     "title": "What cloud computing is"
+    },
+    {
+     "id": "1.2",
+     "title": "Shared responsibility"
+    },
+    {
+     "id": "1.3",
+     "title": "Public, private and hybrid cloud"
+    },
+    {
+     "id": "1.4",
+     "title": "Which cloud model for which case"
+    },
+    {
+     "id": "1.5",
+     "title": "Paying for what you use"
+    },
+    {
+     "id": "1.6",
+     "title": "Cloud pricing models compared"
+    },
+    {
+     "id": "1.7",
+     "title": "Serverless"
+    },
+    {
+     "id": "1.8",
+     "title": "High availability and scalability"
+    },
+    {
+     "id": "1.9",
+     "title": "Reliability and predictability"
+    },
+    {
+     "id": "1.10",
+     "title": "Security and governance benefits"
+    },
+    {
+     "id": "1.11",
+     "title": "Manageability"
+    },
+    {
+     "id": "1.12",
+     "title": "Infrastructure as a service"
+    },
+    {
+     "id": "1.13",
+     "title": "Platform as a service"
+    },
+    {
+     "id": "1.14",
+     "title": "Software as a service"
+    },
+    {
+     "id": "1.15",
+     "title": "Which service type for which case"
+    }
+   ]
+  },
+  {
+   "id": "2",
+   "title": "Architecture and services",
+   "weight": "35–40",
+   "tasks": [
+    {
+     "id": "2.1",
+     "title": "Regions, region pairs, sovereign regions"
+    },
+    {
+     "id": "2.2",
+     "title": "Availability zones"
+    },
+    {
+     "id": "2.3",
+     "title": "Datacenters"
+    },
+    {
+     "id": "2.4",
+     "title": "Resources and resource groups"
+    },
+    {
+     "id": "2.5",
+     "title": "Subscriptions"
+    },
+    {
+     "id": "2.6",
+     "title": "Management groups"
+    },
+    {
+     "id": "2.7",
+     "title": "How management groups, subscriptions and resource groups nest"
+    },
+    {
+     "id": "2.8",
+     "title": "Containers, virtual machines and functions compared"
+    },
+    {
+     "id": "2.9",
+     "title": "Virtual machine options: scale sets, availability sets, Azure Virtual Desktop"
+    },
+    {
+     "id": "2.10",
+     "title": "What a virtual machine needs"
+    },
+    {
+     "id": "2.11",
+     "title": "Ways to host an application"
+    },
+    {
+     "id": "2.12",
+     "title": "Virtual networks, subnets, peering, DNS, VPN Gateway, ExpressRoute"
+    },
+    {
+     "id": "2.13",
+     "title": "Public and private endpoints"
+    },
+    {
+     "id": "2.14",
+     "title": "Storage services compared"
+    },
+    {
+     "id": "2.15",
+     "title": "Storage tiers"
+    },
+    {
+     "id": "2.16",
+     "title": "Redundancy options"
+    },
+    {
+     "id": "2.17",
+     "title": "Storage account options and types"
+    },
+    {
+     "id": "2.18",
+     "title": "Moving files: AzCopy, Storage Explorer, File Sync"
+    },
+    {
+     "id": "2.19",
+     "title": "Migration: Azure Migrate, Data Box"
+    },
+    {
+     "id": "2.20",
+     "title": "Entra ID and Entra Domain Services"
+    },
+    {
+     "id": "2.21",
+     "title": "Single sign-on, multifactor authentication, passwordless"
+    },
+    {
+     "id": "2.22",
+     "title": "External identities"
+    },
+    {
+     "id": "2.23",
+     "title": "Conditional Access"
+    },
+    {
+     "id": "2.24",
+     "title": "Role-based access control"
+    },
+    {
+     "id": "2.25",
+     "title": "Zero Trust"
+    },
+    {
+     "id": "2.26",
+     "title": "Defense in depth"
+    },
+    {
+     "id": "2.27",
+     "title": "Microsoft Defender for Cloud"
+    }
+   ]
+  },
+  {
+   "id": "3",
+   "title": "Management and governance",
+   "weight": "30–35",
+   "tasks": [
+    {
+     "id": "3.1",
+     "title": "What drives costs"
+    },
+    {
+     "id": "3.2",
+     "title": "Pricing calculator"
+    },
+    {
+     "id": "3.3",
+     "title": "Cost management"
+    },
+    {
+     "id": "3.4",
+     "title": "Tags"
+    },
+    {
+     "id": "3.5",
+     "title": "Microsoft Purview"
+    },
+    {
+     "id": "3.6",
+     "title": "Azure Policy"
+    },
+    {
+     "id": "3.7",
+     "title": "Resource locks"
+    },
+    {
+     "id": "3.8",
+     "title": "Azure portal"
+    },
+    {
+     "id": "3.9",
+     "title": "Cloud Shell, Azure CLI, Azure PowerShell"
+    },
+    {
+     "id": "3.10",
+     "title": "Azure Arc"
+    },
+    {
+     "id": "3.11",
+     "title": "Infrastructure as code"
+    },
+    {
+     "id": "3.12",
+     "title": "Resource Manager and ARM templates"
+    },
+    {
+     "id": "3.13",
+     "title": "Azure Advisor"
+    },
+    {
+     "id": "3.14",
+     "title": "Service Health"
+    },
+    {
+     "id": "3.15",
+     "title": "Azure Monitor, Log Analytics, alerts, Application Insights"
+    }
+   ]
+  }
+ ]
+}

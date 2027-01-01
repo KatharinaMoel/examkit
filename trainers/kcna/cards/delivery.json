@@ -1,0 +1,606 @@
+[
+ {
+  "id": "kcna-del-desired-state",
+  "deck": "delivery",
+  "q": "You tell a Deployment what you want, not which steps to take. Who does the work, and how?",
+  "a": "The Deployment controller. It changes the actual state to the desired state at a controlled rate.",
+  "key": [
+   "Deployment controller",
+   "actual to desired state",
+   "controlled rate"
+  ],
+  "quote": "You describe a desired state in a Deployment, and the Deployment Controller changes the actual state to the desired state at a controlled rate.",
+  "src": "source:kubernetes/docs__concepts__workloads__controllers__deployment.txt",
+  "p": 1,
+  "covers": [
+   "3.1"
+  ]
+ },
+ {
+  "id": "kcna-del-rollout-trigger",
+  "deck": "delivery",
+  "q": "You scale a Deployment from 3 to 10 replicas, and later you change its container image. Which of these starts a rollout?",
+  "a": "Only the image change. A rollout is triggered if and only if the Pod template is changed; scaling does not trigger one.",
+  "key": [
+   "Pod template change",
+   "not scaling"
+  ],
+  "quote": "A Deployment's rollout is triggered if and only if the Deployment's Pod template (that is, .spec.template) is changed, for example if the labels or container images of the template are updated. Other updates, such as scaling the Deployment, do not trigger a rollout.",
+  "src": "source:kubernetes/docs__concepts__workloads__controllers__deployment.txt",
+  "p": 1,
+  "covers": [
+   "3.1"
+  ]
+ },
+ {
+  "id": "kcna-del-rolling-update",
+  "deck": "delivery",
+  "q": "Why does an application stay available during a rolling update?",
+  "a": "Old Pods are replaced gradually, so at any point during the update a mix of old and new Pods serves traffic.",
+  "key": [
+   "gradual replacement",
+   "old and new Pods serve traffic"
+  ],
+  "quote": "A rolling update gradually replaces old Pods with new ones. At any point during the update, a mix of old and new Pods serves traffic, so the application remains available throughout. This is the default strategy for Deployments.",
+  "src": "source:kubernetes/docs__concepts__workloads__management.txt",
+  "p": 1,
+  "covers": [
+   "3.1"
+  ]
+ },
+ {
+  "id": "kcna-del-surge-unavailable",
+  "deck": "delivery",
+  "q": "Which two parameters control the pace of a rolling update, what does each limit, and what are the defaults?",
+  "a": "maxUnavailable: how many Pods can be unavailable. maxSurge: how many extra Pods can exist above the desired count. Both default to 25%.",
+  "key": [
+   "maxUnavailable",
+   "maxSurge",
+   "25% each"
+  ],
+  "quote": "Two parameters control the pace of a rolling update: […] maxUnavailable: the maximum number of Pods that can be unavailable during the update (default: 25%). […] maxSurge: the maximum number of extra Pods that can exist above the desired count during the update (default: 25%).",
+  "src": "source:kubernetes/docs__concepts__workloads__management.txt",
+  "p": 2,
+  "covers": [
+   "3.1"
+  ]
+ },
+ {
+  "id": "kcna-del-recreate-use",
+  "deck": "delivery",
+  "q": "A new version needs an incompatible database schema, so old and new must never run together. Which strategy do you choose, and what does it cost?",
+  "a": "Recreate. It terminates all existing Pods before creating new ones, which causes a brief period of downtime.",
+  "key": [
+   "Recreate",
+   "brief downtime"
+  ],
+  "quote": "The Recreate strategy terminates all existing Pods before creating new ones. This causes a brief period of downtime but ensures that only one version of the application runs at a time. […] Use the Recreate strategy when: - Your application cannot tolerate running two versions simultaneously (for example, due to database schema incompatibilities).",
+  "src": "source:kubernetes/docs__concepts__workloads__management.txt",
+  "p": 1,
+  "covers": [
+   "3.1"
+  ]
+ },
+ {
+  "id": "kcna-del-canary-idea",
+  "deck": "delivery",
+  "q": "You do not fully trust a new version and want to see it under real production conditions first. Which pattern helps, and how does it work?",
+  "a": "A canary deployment. The new version runs alongside the stable one and receives only a small fraction of the traffic.",
+  "key": [
+   "canary",
+   "alongside the stable version",
+   "small share of traffic"
+  ],
+  "quote": "A canary deployment runs a new version of your application alongside the existing stable version, routing only a small fraction of traffic to the new version. This allows you to monitor the new version under real production conditions before committing to a full rollout.",
+  "src": "source:kubernetes/docs__concepts__workloads__management.txt",
+  "p": 1,
+  "covers": [
+   "3.1"
+  ]
+ },
+ {
+  "id": "kcna-del-canary-labels",
+  "deck": "delivery",
+  "q": "How can one Service send traffic to both the stable and the canary Pods, and how do you set the traffic ratio?",
+  "a": "Both Deployments share a common label that the Service uses. You control the ratio by adjusting the replica counts.",
+  "key": [
+   "common label",
+   "replica counts"
+  ],
+  "quote": "Both Deployments share a common label (for example, app: my-app) that allows a single Service to route traffic to both sets of Pods. A track label (stable or canary) distinguishes the two releases. By adjusting the replica counts, you control the traffic ratio between stable and canary Pods.",
+  "src": "source:kubernetes/docs__concepts__workloads__management.txt",
+  "p": 3,
+  "covers": [
+   "3.1"
+  ]
+ },
+ {
+  "id": "kcna-del-progressive-tools",
+  "deck": "delivery",
+  "q": "In production, who usually shifts the traffic during a canary rollout? Name two example tools.",
+  "a": "Controllers or CI/CD systems, which automate traffic shifting, monitoring, and promotion or rollback. Examples are Flux and Argo Rollouts.",
+  "key": [
+   "controllers or CI/CD systems",
+   "Flux",
+   "Argo Rollouts"
+  ],
+  "quote": "In production environments, canary rollouts are typically managed by controllers or CI/CD systems that automate traffic shifting, monitoring, and promotion or rollback. Tools such as Flux, Argo Rollouts, GitLab, and many others can handle progressive delivery, analysis, and rollback for you.",
+  "src": "source:kubernetes/docs__tutorials__stateless-application__canary-deployment.txt",
+  "p": 3,
+  "covers": [
+   "3.1"
+  ]
+ },
+ {
+  "id": "kcna-del-rollback-template-only",
+  "deck": "delivery",
+  "q": "You changed a Deployment's image, then scaled it to 8 replicas, and now roll back to the earlier revision. Is the replica count rolled back as well?",
+  "a": "No. Only the Pod template part is rolled back. Scaling does not create a revision.",
+  "key": [
+   "only the Pod template",
+   "scaling creates no revision"
+  ],
+  "quote": "Other updates, such as scaling the Deployment, do not create a Deployment revision, so that you can facilitate simultaneous manual- or auto-scaling. This means that when you roll back to an earlier revision, only the Deployment's Pod template part is rolled back.",
+  "src": "source:kubernetes/docs__concepts__workloads__controllers__deployment.txt",
+  "p": 2,
+  "covers": [
+   "3.1"
+  ]
+ },
+ {
+  "id": "kcna-del-revision-history",
+  "deck": "delivery",
+  "q": "How many old ReplicaSets does a Deployment keep by default for rollbacks, and what happens if you set this limit to 0?",
+  "a": "By default 10. With 0 the whole history is cleaned up and the Deployment cannot be rolled back.",
+  "key": [
+   "10 by default",
+   "0: no rollback possible"
+  ],
+  "quote": "You can set .spec.revisionHistoryLimit field in a Deployment to specify how many old ReplicaSets for this Deployment you want to retain. The rest will be garbage-collected in the background. By default, it is 10. […] Explicitly setting this field to 0, will result in cleaning up all the history of your Deployment thus that Deployment will not be able to roll back.",
+  "src": "source:kubernetes/docs__concepts__workloads__controllers__deployment.txt",
+  "p": 3,
+  "covers": [
+   "3.1"
+  ]
+ },
+ {
+  "id": "kcna-del-pause-rollout",
+  "deck": "delivery",
+  "q": "You want to make several changes to a Deployment but start only one rollout. How?",
+  "a": "Pause the rollouts, make the changes, then resume. This avoids unnecessary rollouts in between.",
+  "key": [
+   "pause",
+   "change",
+   "resume"
+  ],
+  "quote": "When you update a Deployment, or plan to, you can pause rollouts for that Deployment before you trigger one or more updates. When you're ready to apply those changes, you resume rollouts for the Deployment. This approach allows you to apply multiple fixes in between pausing and resuming without triggering unnecessary rollouts.",
+  "src": "source:kubernetes/docs__concepts__workloads__controllers__deployment.txt",
+  "p": 2,
+  "covers": [
+   "3.1"
+  ]
+ },
+ {
+  "id": "kcna-del-stalled-rollout",
+  "deck": "delivery",
+  "q": "A rollout stalls. Does Kubernetes roll the Deployment back by itself?",
+  "a": "No. Kubernetes only reports a status condition with the reason ProgressDeadlineExceeded. Higher level orchestrators can act on it, for example with a rollback.",
+  "key": [
+   "no automatic rollback",
+   "ProgressDeadlineExceeded"
+  ],
+  "quote": "Kubernetes takes no action on a stalled Deployment other than to report a status condition with reason: ProgressDeadlineExceeded. Higher level orchestrators can take advantage of it and act accordingly, for example, rollback the Deployment to its previous version.",
+  "src": "source:kubernetes/docs__concepts__workloads__controllers__deployment.txt",
+  "p": 3,
+  "covers": [
+   "3.1"
+  ]
+ },
+ {
+  "id": "kcna-del-hpa-task",
+  "deck": "delivery",
+  "q": "Load on your application rises and falls during the day. Which Kubernetes resource adjusts the number of replicas, and based on what?",
+  "a": "The HorizontalPodAutoscaler (HPA). It periodically adjusts the number of replicas to match observed resource utilization such as CPU or memory usage.",
+  "key": [
+   "HorizontalPodAutoscaler",
+   "number of replicas",
+   "observed utilization"
+  ],
+  "quote": "In Kubernetes, you can automatically scale a workload horizontally using a HorizontalPodAutoscaler (HPA). […] It is implemented as a Kubernetes API resource and a controller and periodically adjusts the number of replicas in a workload to match observed resource utilization such as CPU or memory usage.",
+  "src": "source:kubernetes/docs__concepts__workloads__autoscaling.txt",
+  "p": 1,
+  "covers": [
+   "3.1"
+  ]
+ },
+ {
+  "id": "kcna-del-horizontal-vs-vertical",
+  "deck": "delivery",
+  "q": "What is the difference between horizontal and vertical scaling of a workload?",
+  "a": "Horizontal scaling changes the number of replicas. Vertical scaling adjusts the resources available to the replicas.",
+  "key": [
+   "horizontal: number of replicas",
+   "vertical: resources per replica"
+  ],
+  "quote": "When you scale a workload, you can either increase or decrease the number of replicas managed by the workload, or adjust the resources available to the replicas in-place. […] The first approach is referred to as horizontal scaling, while the second is referred to as vertical scaling.",
+  "src": "source:kubernetes/docs__concepts__workloads__autoscaling.txt",
+  "p": 1,
+  "covers": [
+   "3.1"
+  ]
+ },
+ {
+  "id": "kcna-del-hpa-not-daemonset",
+  "deck": "delivery",
+  "q": "For which workloads is the HorizontalPodAutoscaler typically used, and why not for a DaemonSet?",
+  "a": "Typically for Deployments or ReplicaSets. It cannot be applied to objects that cannot be scaled, such as DaemonSets.",
+  "key": [
+   "Deployments, ReplicaSets",
+   "DaemonSets cannot be scaled"
+  ],
+  "quote": "HorizontalPodAutoscaler (HPA) is typically used with Deployments, or ReplicaSets. It cannot be applied to objects that cannot be scaled, for example DaemonSets.",
+  "src": "source:kubernetes/docs__reference__glossary__horizontal-pod-autoscaler.txt",
+  "p": 2,
+  "covers": [
+   "3.1"
+  ]
+ },
+ {
+  "id": "kcna-del-hpa-manual-replicas",
+  "deck": "delivery",
+  "q": "An HPA manages your Deployment, and a colleague sets the replicas field by hand. What happens?",
+  "a": "The HPA overrides the manual change, because it continuously reconciles the replica count. Do not set the field manually in this case.",
+  "key": [
+   "overridden by the HPA",
+   "do not set replicas manually"
+  ],
+  "quote": "If a HorizontalPodAutoscaler manages a Deployment or StatefulSet, do not set the replicas field manually. The HPA continuously reconciles the replica count and overrides any manual changes.",
+  "src": "source:kubernetes/docs__concepts__workloads__management.txt",
+  "p": 2,
+  "covers": [
+   "3.1"
+  ]
+ },
+ {
+  "id": "kcna-del-hpa-missing-requests",
+  "deck": "delivery",
+  "q": "An HPA targets CPU utilization, but the containers of the Pod and the Pod itself have no CPU request. What does the autoscaler do?",
+  "a": "Nothing for that metric. Without the relevant resource request, utilization for the Pod is undefined.",
+  "key": [
+   "utilization undefined",
+   "no action for that metric"
+  ],
+  "quote": "If the Pod does not set a Pod-level request for the resource and some of the Pod's regular or sidecar containers do not have the relevant resource request set, utilization for the Pod is undefined and the autoscaler takes no action for that metric.",
+  "src": "source:kubernetes/docs__concepts__workloads__autoscaling__horizontal-pod-autoscale.txt",
+  "p": 3,
+  "covers": [
+   "3.1"
+  ]
+ },
+ {
+  "id": "kcna-del-vpa-addon",
+  "deck": "delivery",
+  "q": "What does the VerticalPodAutoscaler adjust, and is it available in every cluster from the start?",
+  "a": "It adjusts resource requests and limits to match actual usage. Unlike the HPA it must be installed separately.",
+  "key": [
+   "requests and limits",
+   "separate installation"
+  ],
+  "quote": "In Kubernetes, a VerticalPodAutoscaler automatically updates a workload management resource (such as a Deployment or StatefulSet), with the aim of automatically adjusting infrastructure resource requests and limits to match actual usage. […] The VerticalPodAutoscaler is defined as a Custom Resource Definition (CRD) in Kubernetes. Unlike HorizontalPodAutoscaler, which is part of the core Kubernetes API, VPA must be installed separately in your cluster.",
+  "src": "source:kubernetes/docs__concepts__workloads__autoscaling__vertical-pod-autoscale.txt",
+  "p": 2,
+  "covers": [
+   "3.1"
+  ]
+ },
+ {
+  "id": "kcna-del-keda",
+  "deck": "delivery",
+  "q": "You want to scale workers by the number of messages in a queue. Which CNCF project is made for this?",
+  "a": "KEDA. It is a CNCF-graduated project for scaling workloads based on the number of events to be processed.",
+  "key": [
+   "KEDA",
+   "event-based scaling"
+  ],
+  "quote": "KEDA is a CNCF-graduated project enabling you to scale your workloads based on the number of events to be processed, for example the amount of messages in a queue.",
+  "src": "source:kubernetes/docs__concepts__workloads__autoscaling.txt",
+  "p": 2,
+  "covers": [
+   "3.1"
+  ]
+ },
+ {
+  "id": "kcna-del-helm-chart",
+  "deck": "delivery",
+  "q": "A team wants to install the same multi-part application in many clusters in a reproducible way. What does Helm offer for this?",
+  "a": "Charts: packages of pre-configured Kubernetes configurations that are managed with the Helm tool and make creating and sharing applications reproducible.",
+  "key": [
+   "chart",
+   "package of configurations",
+   "reproducible"
+  ],
+  "quote": "A package of pre-configured Kubernetes configurations that can be managed with the Helm tool. […] Charts provide a reproducible way of creating and sharing Kubernetes applications.",
+  "src": "source:kubernetes/docs__reference__glossary__helm-chart.txt",
+  "p": 1,
+  "covers": [
+   "3.1"
+  ]
+ },
+ {
+  "id": "kcna-del-kustomize",
+  "deck": "delivery",
+  "q": "You want to change a few options in existing manifests for each environment and install no extra tool besides kubectl. What can you use?",
+  "a": "Kustomize. It adds, removes or updates configuration options in a manifest and is also a native feature of kubectl.",
+  "key": [
+   "Kustomize",
+   "changes manifest options",
+   "built into kubectl"
+  ],
+  "quote": "Kustomize traverses a Kubernetes manifest to add, remove, or update configuration options. It is available both as a standalone binary and as a native feature of kubectl.",
+  "src": "source:kubernetes/docs__concepts__workloads__management.txt",
+  "p": 2,
+  "covers": [
+   "3.1"
+  ]
+ },
+ {
+  "id": "kcna-dbg-crashloop-causes",
+  "deck": "delivery",
+  "q": "Name three kinds of problems that can put a container into CrashLoopBackOff.",
+  "a": "Application errors that make the container exit, configuration errors such as wrong environment variables or missing files, and too little memory or CPU to start.",
+  "key": [
+   "application errors",
+   "configuration errors",
+   "too few resources"
+  ],
+  "quote": "The CrashLoopBackOff can be caused by issues like the following: […] Application errors that cause the container to exit. - Configuration errors, such as incorrect environment variables or missing configuration files. - Resource constraints, where the container might not have enough memory or CPU to start properly.",
+  "src": "source:kubernetes/docs__concepts__workloads__pods__pod-lifecycle.txt",
+  "p": 2,
+  "covers": [
+   "3.2"
+  ]
+ },
+ {
+  "id": "kcna-dbg-crashloop-first-steps",
+  "deck": "delivery",
+  "q": "A container is in CrashLoopBackOff. Which two kubectl commands help you find the cause, and what does each show you?",
+  "a": "\"kubectl logs\" shows the container's logs, often the most direct way to the cause. \"kubectl describe pod\" shows events with hints about configuration or resource issues.",
+  "key": [
+   "kubectl logs: logs",
+   "kubectl describe pod: events"
+  ],
+  "quote": "To investigate the root cause of a CrashLoopBackOff issue, a user can: […] Check logs: Use kubectl logs <name-of-pod> to check the logs of the container. This is often the most direct way to diagnose the issue causing the crashes. […] Inspect events: Use kubectl describe pod <name-of-pod> to see events for the Pod, which can provide hints about configuration or resource issues.",
+  "src": "source:kubernetes/docs__concepts__workloads__pods__pod-lifecycle.txt",
+  "p": 1,
+  "covers": [
+   "3.2"
+  ]
+ },
+ {
+  "id": "kcna-dbg-previous-logs",
+  "deck": "delivery",
+  "q": "A container crashed and has been restarted. How do you still get the logs from before the crash?",
+  "a": "With \"kubectl logs --previous\", which retrieves logs from a previous instantiation of the container.",
+  "key": [
+   "kubectl logs --previous"
+  ],
+  "quote": "You can use kubectl logs --previous to retrieve logs from a previous instantiation of a container.",
+  "src": "source:kubernetes/docs__concepts__cluster-administration__logging.txt",
+  "p": 1,
+  "covers": [
+   "3.2"
+  ]
+ },
+ {
+  "id": "kcna-dbg-waiting-checks",
+  "deck": "delivery",
+  "q": "A Pod is stuck in Waiting. What is the most common cause, and what three things do you check?",
+  "a": "A failure to pull the image. Check that the image name is correct, that the image was pushed to the registry, and whether you can pull it manually.",
+  "key": [
+   "image pull failure",
+   "name",
+   "pushed",
+   "manual pull"
+  ],
+  "quote": "The most common cause of Waiting pods is a failure to pull the image. There are three things to check: - Make sure that you have the name of the image correct. - Have you pushed the image to the registry? - Try to manually pull the image to see if the image can be pulled.",
+  "src": "source:kubernetes/docs__tasks__debug__debug-application__debug-pods.txt",
+  "p": 2,
+  "covers": [
+   "3.2"
+  ]
+ },
+ {
+  "id": "kcna-dbg-silent-typo",
+  "deck": "delivery",
+  "q": "A Pod runs but ignores the command line from your manifest, and there was no error message. What may be the reason?",
+  "a": "A key in the Pod description may be misspelled or nested incorrectly, for example \"commnd\" instead of \"command\". Such a key is ignored silently.",
+  "key": [
+   "misspelled key",
+   "wrong nesting",
+   "silently ignored"
+  ],
+  "quote": "If your pod is not behaving as you expected, it may be that there was an error in your pod description (e.g. mypod.yaml file on your local machine), and that the error was silently ignored when you created the pod. Often a section of the pod description is nested incorrectly, or a key name is typed incorrectly, and so the key is ignored. For example, if you misspelled command as commnd then the pod will be created but will not use the command line you intended it to use.",
+  "src": "source:kubernetes/docs__tasks__debug__debug-application__debug-pods.txt",
+  "p": 3,
+  "covers": [
+   "3.2"
+  ]
+ },
+ {
+  "id": "kcna-dbg-exec-purpose",
+  "deck": "delivery",
+  "q": "Under which condition can you run diagnostic commands inside a container with \"kubectl exec\"?",
+  "a": "When the container image includes debugging utilities.",
+  "key": [
+   "image contains the tools"
+  ],
+  "quote": "If the container image includes debugging utilities, as is the case with images built from Linux and Windows OS base images, you can run commands inside a specific container with kubectl exec:",
+  "src": "source:kubernetes/docs__tasks__debug__debug-application__debug-running-pod.txt",
+  "p": 2,
+  "covers": [
+   "3.2"
+  ]
+ },
+ {
+  "id": "kcna-dbg-ephemeral-not-for-apps",
+  "deck": "delivery",
+  "q": "Why should you not run a part of your application permanently as an ephemeral container?",
+  "a": "Ephemeral containers have no guarantees for resources or execution and are never restarted automatically.",
+  "key": [
+   "no guarantees",
+   "never restarted automatically"
+  ],
+  "quote": "Ephemeral containers differ from other containers in that they lack guarantees for resources or execution, and they will never be automatically restarted, so they are not appropriate for building applications.",
+  "src": "source:kubernetes/docs__concepts__workloads__pods__ephemeral-containers.txt",
+  "p": 2,
+  "covers": [
+   "3.2"
+  ]
+ },
+ {
+  "id": "kcna-dbg-copy-pod",
+  "deck": "delivery",
+  "q": "A container crashes right at startup, so you cannot open a shell in it. How can kubectl debug help without an ephemeral container?",
+  "a": "It can create a copy of the Pod with changed configuration values to aid debugging.",
+  "key": [
+   "copy of the Pod",
+   "changed configuration"
+  ],
+  "quote": "For example, you can't run kubectl exec to troubleshoot your container if your container image does not include a shell or if your application crashes on startup. In these situations you can use kubectl debug to create a copy of the Pod with configuration values changed to aid debugging.",
+  "src": "source:kubernetes/docs__tasks__debug__debug-application__debug-running-pod.txt",
+  "p": 3,
+  "covers": [
+   "3.2"
+  ]
+ },
+ {
+  "id": "kcna-dbg-init-status",
+  "deck": "delivery",
+  "q": "What do the Pod statuses \"Init:1/3\" and \"Init:CrashLoopBackOff\" tell you?",
+  "a": "Init:1/3 means that one of three init containers has completed so far. Init:CrashLoopBackOff means that an init container has failed repeatedly.",
+  "key": [
+   "1 of 3 completed",
+   "init container fails repeatedly"
+  ],
+  "quote": "A Pod status beginning with Init: summarizes the status of Init Container execution. […] | Init:N/M | The Pod has M Init Containers, and N have completed so far. | […] | Init:CrashLoopBackOff | An Init Container has failed repeatedly. |",
+  "src": "source:kubernetes/docs__tasks__debug__debug-application__debug-init-containers.txt",
+  "p": 2,
+  "covers": [
+   "3.2"
+  ]
+ },
+ {
+  "id": "kcna-dbg-termination-message",
+  "deck": "delivery",
+  "q": "Your application wants to leave a short note about a fatal error that dashboards can pick up. Which mechanism fits, and where is the note written by default?",
+  "a": "The termination message. By default Kubernetes reads it from the file /dev/termination-log.",
+  "key": [
+   "termination message",
+   "/dev/termination-log"
+  ],
+  "quote": "Termination messages provide a way for containers to write information about fatal events to a location where it can be easily retrieved and surfaced by tools like dashboards and monitoring software. […] Kubernetes retrieves termination messages from the termination message file specified in the terminationMessagePath field of a Container, which has a default value of /dev/termination-log.",
+  "src": "source:kubernetes/docs__tasks__debug__debug-application__determine-reason-pod-failure.txt",
+  "p": 3,
+  "covers": [
+   "3.2"
+  ]
+ },
+ {
+  "id": "kcna-dbg-validate-option",
+  "deck": "delivery",
+  "q": "You suspect a misspelled field name in your Pod manifest. How do you make kubectl report it?",
+  "a": "Delete the Pod and create it again with the --validate option. A misspelled key such as \"commnd\" then gives an error.",
+  "key": [
+   "delete and recreate",
+   "--validate",
+   "error for the wrong key"
+  ],
+  "quote": "The first thing to do is to delete your pod and try creating it again with the --validate option. For example, run kubectl apply --validate -f mypod.yaml. If you misspelled command as commnd then will give an error like this:",
+  "src": "source:kubernetes/docs__tasks__debug__debug-application__debug-pods.txt",
+  "p": 2,
+  "covers": [
+   "3.2"
+  ]
+ },
+ {
+  "id": "kcna-dbg-terminating-stuck",
+  "deck": "delivery",
+  "q": "A deleted Pod stays in the state Terminating. What does that mean, and what is a typical cause?",
+  "a": "The deletion was issued, but the control plane cannot delete the Pod object. Typically the Pod has a finalizer, and an admission webhook prevents the finalizer from being removed.",
+  "key": [
+   "deletion issued but not possible",
+   "finalizer",
+   "admission webhook"
+  ],
+  "quote": "If a Pod is stuck in the Terminating state, it means that a deletion has been issued for the Pod, but the control plane is unable to delete the Pod object. […] This typically happens if the Pod has a finalizer and there is an admission webhook installed in the cluster that prevents the control plane from removing the finalizer.",
+  "src": "source:kubernetes/docs__tasks__debug__debug-application__debug-pods.txt",
+  "p": 3,
+  "covers": [
+   "3.2"
+  ]
+ },
+ {
+  "id": "kcna-dbg-liveness-cascade",
+  "deck": "delivery",
+  "q": "Under high load your containers keep restarting, although the application only reacts slowly. How can a wrongly implemented liveness probe make things worse?",
+  "a": "It can lead to cascading failures: containers restart under high load, client requests fail, and the remaining Pods get more work.",
+  "key": [
+   "cascading failures",
+   "restarts under load",
+   "more load on remaining Pods"
+  ],
+  "quote": "Incorrect implementation of liveness probes can lead to cascading failures. This results in restarting of container under high load; failed client requests as your application became less scalable; and increased workload on remaining pods due to some failed pods.",
+  "src": "source:kubernetes/docs__concepts__workloads__pods__probes.txt",
+  "p": 2,
+  "covers": [
+   "3.2"
+  ]
+ },
+ {
+  "id": "kcna-dbg-distroless",
+  "deck": "delivery",
+  "q": "What is good about distroless images, and why do they make troubleshooting with kubectl exec difficult?",
+  "a": "They are minimal and reduce the attack surface. But they include no shell or debugging utilities.",
+  "key": [
+   "smaller attack surface",
+   "no shell or debugging tools"
+  ],
+  "quote": "In particular, distroless images enable you to deploy minimal container images that reduce attack surface and exposure to bugs and vulnerabilities. Since distroless images do not include a shell or any debugging utilities, it's difficult to troubleshoot distroless images using kubectl exec alone.",
+  "src": "source:kubernetes/docs__concepts__workloads__pods__ephemeral-containers.txt",
+  "p": 2,
+  "covers": [
+   "3.2"
+  ]
+ },
+ {
+  "id": "kcna-dbg-exec-container-choice",
+  "deck": "delivery",
+  "q": "A Pod has two containers, and you want a shell in a certain one. What do you add to kubectl exec?",
+  "a": "The option --container or -c with the name of the container.",
+  "key": [
+   "--container or -c"
+  ],
+  "quote": "If a Pod has more than one container, use --container or -c to specify a container in the kubectl exec command. For example, suppose you have a Pod named my-pod, and the Pod has two containers named main-app and helper-app. The following command would open a shell to the main-app container.",
+  "src": "source:kubernetes/docs__tasks__debug__debug-application__get-shell-running-container.txt",
+  "p": 1,
+  "covers": [
+   "3.2"
+  ]
+ },
+ {
+  "id": "kcna-dbg-restart-count",
+  "deck": "delivery",
+  "q": "You suspect that a container is in a crash loop. Which value in the Pod description helps you check this, and what does it count?",
+  "a": "The Restart Count. It tells you how many times the container has been restarted.",
+  "key": [
+   "Restart Count",
+   "number of restarts"
+  ],
+  "quote": "Restart Count tells you how many times the container has been restarted; this information can be useful for detecting crash loops in containers that are configured with a restart policy of Always.",
+  "src": "source:kubernetes/docs__tasks__debug__debug-application__debug-running-pod.txt",
+  "p": 1,
+  "covers": [
+   "3.2"
+  ]
+ }
+]

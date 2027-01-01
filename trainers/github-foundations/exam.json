@@ -1,0 +1,35 @@
+{
+  "id": "github-foundations",
+  "title": "GitHub Foundations",
+  "exam_code": "GH-900",
+  "description": "Git, repositories, collaboration and security on GitHub.",
+  "description_de": "GH-900: Git, Repositories, Zusammenarbeit und Sicherheit auf GitHub.",
+  "guide": {
+    "url": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/gh-900",
+    "fetched": "2027-01-01",
+    "version": "Skills outline of January 2026"
+  },
+  "languages": [
+    "en"
+  ],
+  "ui_language": "en",
+  "decks": {
+    "git": "Git and GitHub basics",
+    "repos": "Repositories",
+    "collab": "Collaboration",
+    "dev": "Modern development",
+    "projects": "Project management",
+    "admin": "Privacy, security, administration",
+    "community": "The GitHub community"
+  },
+  "priorities": {
+    "1": "Core",
+    "2": "Depth",
+    "3": "Background"
+  },
+  "notes_dir": "notes",
+  "storage_key": "examkit-github-foundations-v1",
+  "grading_prompt": "You grade an answer to a flashcard for the exam {exam_code} ({title}).",
+  "quotes": "required",
+  "notice": "Unofficial study aid, not affiliated with, endorsed or sponsored by GitHub, Inc. or Microsoft. All questions are our own, none comes from an exam. Product and exam names only say what the cards are about."
+}

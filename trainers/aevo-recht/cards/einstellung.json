@@ -1,0 +1,1166 @@
+[
+ {
+  "id": "aevo-ausbildungsrahmenplan",
+  "deck": "einstellung",
+  "q": "Du willst die Ausbildung sachlich und zeitlich gliedern. Welcher Teil der Ausbildungsordnung hilft dir dabei, und was ist er?",
+  "a": "Der Ausbildungsrahmenplan. Er ist eine Anleitung zur sachlichen und zeitlichen Gliederung der Vermittlung der beruflichen Fertigkeiten, Kenntnisse und Fähigkeiten.",
+  "key": [
+   "Ausbildungsrahmenplan",
+   "Anleitung zur Gliederung"
+  ],
+  "quote": "Die Ausbildungsordnung hat festzulegen […] 4. eine Anleitung zur sachlichen und zeitlichen Gliederung der Vermittlung der beruflichen Fertigkeiten, Kenntnisse und Fähigkeiten (Ausbildungsrahmenplan),",
+  "src": "source:gesetze/bbig_2005__par-5.txt",
+  "p": 1,
+  "covers": [
+   "2.1"
+  ]
+ },
+ {
+  "id": "aevo-planmaessig-gegliedert",
+  "deck": "einstellung",
+  "q": "Ein Betrieb bildet ohne Plan aus, je nachdem, welche Aufträge gerade da sind. Warum passt das nicht zu den Pflichten der Ausbildenden?",
+  "a": "Die Ausbildung muss planmäßig sowie zeitlich und sachlich gegliedert durchgeführt werden. So soll das Ausbildungsziel in der vorgesehenen Zeit erreichbar sein.",
+  "key": [
+   "planmäßig",
+   "zeitlich und sachlich gegliedert",
+   "Ziel in der vorgesehenen Zeit"
+  ],
+  "quote": "Ausbildende haben […] 1. dafür zu sorgen, dass den Auszubildenden die berufliche Handlungsfähigkeit vermittelt wird, die zum Erreichen des Ausbildungsziels erforderlich ist, und die Berufsausbildung in einer durch ihren Zweck gebotenen Form planmäßig, zeitlich und sachlich gegliedert so durchzuführen, dass das Ausbildungsziel in der vorgesehenen Ausbildungszeit erreicht werden kann,",
+  "src": "source:gesetze/bbig_2005__par-14.txt",
+  "p": 1,
+  "covers": [
+   "2.1"
+  ]
+ },
+ {
+  "id": "aevo-gliederung-im-vertrag",
+  "deck": "einstellung",
+  "q": "Die Gliederung der Ausbildung ist nicht nur eine interne Planung des Betriebs. Wo muss sie mindestens stehen, und welche zwei Seiten der Gliederung sind gemeint?",
+  "a": "In der Vertragsabfassung. Dort müssen die sachliche und die zeitliche Gliederung der Ausbildung stehen.",
+  "key": [
+   "Vertragsabfassung",
+   "sachlich und zeitlich"
+  ],
+  "quote": "In die Vertragsabfassung sind mindestens aufzunehmen […] 2. Art, sachliche und zeitliche Gliederung sowie Ziel der Berufsausbildung, insbesondere die Berufstätigkeit, für die ausgebildet werden soll,",
+  "src": "source:gesetze/bbig_2005__par-11.txt",
+  "p": 1,
+  "covers": [
+   "2.1",
+   "2.3"
+  ]
+ },
+ {
+  "id": "aevo-gliederung-geaendert",
+  "deck": "einstellung",
+  "q": "Betrieb und Auszubildende ändern später die vertraglich festgelegte sachliche und zeitliche Gliederung. Was muss der Ausbildende dann tun?",
+  "a": "Er muss auch die Änderung unverzüglich in Textform abfassen. Die Gliederung gehört zu den Mindestangaben, und bei Vertragsänderungen gelten die Regeln zur Vertragsabfassung entsprechend.",
+  "key": [
+   "Änderung in Textform",
+   "Regeln gelten entsprechend"
+  ],
+  "quote": "Ausbildende haben unverzüglich nach Abschluss des Berufsausbildungsvertrages, spätestens vor Beginn der Berufsausbildung, den wesentlichen Inhalt des Vertrages gemäß Satz 2 in Textform abzufassen. In die Vertragsabfassung sind mindestens aufzunehmen […] 2. Art, sachliche und zeitliche Gliederung sowie Ziel der Berufsausbildung, insbesondere die Berufstätigkeit, für die ausgebildet werden soll, […] Bei Änderungen des Berufsausbildungsvertrages gelten die Absätze 1 und 2 entsprechend.",
+  "src": "source:gesetze/bbig_2005__par-11.txt",
+  "p": 2,
+  "covers": [
+   "2.1"
+  ]
+ },
+ {
+  "id": "aevo-ausbildungsplan-liegt-vor",
+  "deck": "einstellung",
+  "q": "Ein Betrieb hat seinen betrieblichen Ausbildungsplan schon früher bei der zuständigen Stelle eingereicht. Was erleichtert das beim nächsten Antrag auf Eintragung?",
+  "a": "Er kann auf den Plan Bezug nehmen, der der zuständigen Stelle bereits vorliegt.",
+  "key": [
+   "Bezugnahme möglich",
+   "Plan liegt schon vor"
+  ],
+  "quote": "Ausbildende haben unverzüglich nach Abschluss des Berufsausbildungsvertrages die Eintragung in das Verzeichnis nach Maßgabe des Satzes 2 zu beantragen. […] Auf einen betrieblichen Ausbildungsplan im Sinne von § 11 Absatz 1 Satz 2 Nummer 2, der der zuständigen Stelle bereits vorliegt, kann dabei Bezug genommen werden.",
+  "src": "source:gesetze/bbig_2005__par-36.txt",
+  "p": 3,
+  "covers": [
+   "2.1",
+   "2.5"
+  ]
+ },
+ {
+  "id": "aevo-betriebsrat-gleichstellung-einstellung",
+  "deck": "einstellung",
+  "q": "Warum darf sich der Betriebsrat einmischen, wenn Frauen und Männer bei der Einstellung nicht gleichgestellt sind?",
+  "a": "Weil es zu seinen allgemeinen Aufgaben gehört, die tatsächliche Gleichstellung von Frauen und Männern zu fördern, insbesondere bei der Einstellung und der Ausbildung.",
+  "key": [
+   "Gleichstellung fördern",
+   "bei Einstellung und Ausbildung"
+  ],
+  "quote": "Der Betriebsrat hat folgende allgemeine Aufgaben: […] 2a. die Durchsetzung der tatsächlichen Gleichstellung von Frauen und Männern, insbesondere bei der Einstellung, Beschäftigung, Aus-, Fort- und Weiterbildung und dem beruflichen Aufstieg, zu fördern;",
+  "src": "source:gesetze/betrvg__par-80.txt",
+  "p": 2,
+  "covers": [
+   "2.2"
+  ]
+ },
+ {
+  "id": "aevo-personalfragebogen-zustimmung",
+  "deck": "einstellung",
+  "q": "Die Personalabteilung will für Bewerberinnen und Bewerber einen neuen Personalfragebogen einführen. Was braucht sie in einem Betrieb mit Betriebsrat, und wer entscheidet bei Streit über den Inhalt?",
+  "a": "Sie braucht die Zustimmung des Betriebsrats. Kommt keine Einigung über den Inhalt zustande, entscheidet die Einigungsstelle.",
+  "key": [
+   "Zustimmung des Betriebsrats",
+   "Streit: Einigungsstelle"
+  ],
+  "quote": "Personalfragebogen bedürfen der Zustimmung des Betriebsrats. Kommt eine Einigung über ihren Inhalt nicht zustande, so entscheidet die Einigungsstelle. Der Spruch der Einigungsstelle ersetzt die Einigung zwischen Arbeitgeber und Betriebsrat.",
+  "src": "source:gesetze/betrvg__par-94.txt",
+  "p": 1,
+  "covers": [
+   "2.2"
+  ]
+ },
+ {
+  "id": "aevo-auswahlrichtlinien",
+  "deck": "einstellung",
+  "q": "Ein Arbeitgeber legt Richtlinien fest, nach denen bei Einstellungen ausgewählt wird. Welche Rolle hat der Betriebsrat?",
+  "a": "Die Richtlinien brauchen seine Zustimmung. Gibt es keine Einigung, entscheidet auf Antrag des Arbeitgebers die Einigungsstelle.",
+  "key": [
+   "Zustimmung nötig",
+   "sonst Einigungsstelle auf Antrag"
+  ],
+  "quote": "Richtlinien über die personelle Auswahl bei Einstellungen, Versetzungen, Umgruppierungen und Kündigungen bedürfen der Zustimmung des Betriebsrats. Kommt eine Einigung über die Richtlinien oder ihren Inhalt nicht zustande, so entscheidet auf Antrag des Arbeitgebers die Einigungsstelle. Der Spruch der Einigungsstelle ersetzt die Einigung zwischen Arbeitgeber und Betriebsrat.",
+  "src": "source:gesetze/betrvg__par-95.txt",
+  "p": 2,
+  "covers": [
+   "2.2"
+  ]
+ },
+ {
+  "id": "aevo-einstellung-betriebsrat-vorher",
+  "deck": "einstellung",
+  "q": "Ein Unternehmen hat in der Regel 40 wahlberechtigte Arbeitnehmer und einen Betriebsrat. Was muss der Arbeitgeber gegenüber dem Betriebsrat tun, bevor er jemanden einstellt?",
+  "a": "Er muss ihn vor der Einstellung unterrichten, ihm die erforderlichen Bewerbungsunterlagen vorlegen, Auskunft über die Beteiligten und die Auswirkungen geben und seine Zustimmung einholen. Das gilt in Unternehmen mit in der Regel mehr als zwanzig wahlberechtigten Arbeitnehmern.",
+  "key": [
+   "vorher unterrichten",
+   "Bewerbungsunterlagen vorlegen",
+   "Zustimmung einholen"
+  ],
+  "quote": "In Unternehmen mit in der Regel mehr als zwanzig wahlberechtigten Arbeitnehmern hat der Arbeitgeber den Betriebsrat vor jeder Einstellung, Eingruppierung, Umgruppierung und Versetzung zu unterrichten, ihm die erforderlichen Bewerbungsunterlagen vorzulegen und Auskunft über die Person der Beteiligten zu geben; er hat dem Betriebsrat unter Vorlage der erforderlichen Unterlagen Auskunft über die Auswirkungen der geplanten Maßnahme zu geben und die Zustimmung des Betriebsrats zu der geplanten Maßnahme einzuholen.",
+  "src": "source:gesetze/betrvg__par-99.txt",
+  "p": 1,
+  "covers": [
+   "2.2"
+  ]
+ },
+ {
+  "id": "aevo-betriebsrat-schweigt-zur-einstellung",
+  "deck": "einstellung",
+  "q": "Der Arbeitgeber braucht für eine Einstellung die Zustimmung des Betriebsrats und hat ihn darüber unterrichtet. Nach mehr als einer Woche hat der Betriebsrat die Zustimmung nicht schriftlich verweigert. Was gilt jetzt?",
+  "a": "Die Zustimmung gilt als erteilt. Eine Verweigerung hätte der Betriebsrat innerhalb einer Woche schriftlich und mit Gründen mitteilen müssen.",
+  "key": [
+   "Zustimmung gilt als erteilt",
+   "Frist: eine Woche",
+   "schriftlich mit Gründen"
+  ],
+  "quote": "Verweigert der Betriebsrat seine Zustimmung, so hat er dies unter Angabe von Gründen innerhalb einer Woche nach Unterrichtung durch den Arbeitgeber diesem schriftlich mitzuteilen. Teilt der Betriebsrat dem Arbeitgeber die Verweigerung seiner Zustimmung nicht innerhalb der Frist schriftlich mit, so gilt die Zustimmung als erteilt.",
+  "src": "source:gesetze/betrvg__par-99.txt",
+  "p": 1,
+  "covers": [
+   "2.2"
+  ]
+ },
+ {
+  "id": "aevo-vertrag-wer-mit-wem",
+  "deck": "einstellung",
+  "q": "Wer muss einen Berufsausbildungsvertrag schließen, und mit wem?",
+  "a": "Ausbildende, also diejenigen, die andere zur Berufsausbildung einstellen. Sie schließen den Vertrag mit den Auszubildenden.",
+  "key": [
+   "Ausbildende",
+   "Auszubildende"
+  ],
+  "quote": "Wer andere Personen zur Berufsausbildung einstellt (Ausbildende), hat mit den Auszubildenden einen Berufsausbildungsvertrag zu schließen.",
+  "src": "source:gesetze/bbig_2005__par-10.txt",
+  "p": 1,
+  "covers": [
+   "2.3"
+  ]
+ },
+ {
+  "id": "aevo-arbeitsrecht-gilt-mit",
+  "deck": "einstellung",
+  "q": "Zu einer Frage sagt das Berufsbildungsgesetz nichts. Welche Regeln gelten dann grundsätzlich für den Ausbildungsvertrag?",
+  "a": "Die Rechtsvorschriften und Rechtsgrundsätze für den Arbeitsvertrag, soweit sich aus Wesen und Zweck des Ausbildungsvertrags nichts anderes ergibt.",
+  "key": [
+   "Regeln für den Arbeitsvertrag",
+   "soweit Wesen und Zweck passen"
+  ],
+  "quote": "Auf den Berufsausbildungsvertrag sind, soweit sich aus seinem Wesen und Zweck und aus diesem Gesetz nichts anderes ergibt, die für den Arbeitsvertrag geltenden Rechtsvorschriften und Rechtsgrundsätze anzuwenden.",
+  "src": "source:gesetze/bbig_2005__par-10.txt",
+  "p": 2,
+  "covers": [
+   "2.3"
+  ]
+ },
+ {
+  "id": "aevo-vertrag-textform-zeitpunkt",
+  "deck": "einstellung",
+  "q": "Der Ausbildungsvertrag ist mündlich geschlossen, am 1. September beginnt die Ausbildung. Was muss der Ausbildende tun, und bis wann?",
+  "a": "Er muss den wesentlichen Inhalt des Vertrags in Textform abfassen. Das muss unverzüglich nach dem Abschluss geschehen, spätestens vor Beginn der Ausbildung.",
+  "key": [
+   "wesentlicher Inhalt in Textform",
+   "unverzüglich",
+   "spätestens vor Ausbildungsbeginn"
+  ],
+  "quote": "Ausbildende haben unverzüglich nach Abschluss des Berufsausbildungsvertrages, spätestens vor Beginn der Berufsausbildung, den wesentlichen Inhalt des Vertrages gemäß Satz 2 in Textform abzufassen.",
+  "src": "source:gesetze/bbig_2005__par-11.txt",
+  "p": 1,
+  "covers": [
+   "2.3"
+  ]
+ },
+ {
+  "id": "aevo-vertrag-minderjaehrige-angaben",
+  "deck": "einstellung",
+  "q": "Mit der 17-jährigen Elif wird ein Ausbildungsvertrag geschlossen. Welche Namen und Anschriften gehören in die Vertragsabfassung?",
+  "a": "Die des Ausbildenden, die von Elif und zusätzlich die ihrer gesetzlichen Vertreter, weil sie minderjährig ist.",
+  "key": [
+   "Ausbildende",
+   "Auszubildende",
+   "gesetzliche Vertreter"
+  ],
+  "quote": "In die Vertragsabfassung sind mindestens aufzunehmen […] 1. Name und Anschrift der Ausbildenden sowie der Auszubildenden, bei Minderjährigen zusätzlich Name und Anschrift ihrer gesetzlichen Vertreter oder Vertreterinnen,",
+  "src": "source:gesetze/bbig_2005__par-11.txt",
+  "p": 2,
+  "covers": [
+   "2.3"
+  ]
+ },
+ {
+  "id": "aevo-vertrag-zeitangaben",
+  "deck": "einstellung",
+  "q": "Ein Vertragsentwurf enthält keine Angaben zur Zeit. Nenne drei Zeitangaben, die in die Vertragsabfassung gehören.",
+  "a": "Beginn und Dauer der Ausbildung, die Dauer der regelmäßigen täglichen Ausbildungszeit und die Dauer der Probezeit.",
+  "key": [
+   "Beginn und Dauer",
+   "tägliche Ausbildungszeit",
+   "Probezeit"
+  ],
+  "quote": "In die Vertragsabfassung sind mindestens aufzunehmen […] 3. Beginn und Dauer der Berufsausbildung, […] 5. Dauer der regelmäßigen täglichen Ausbildungszeit, 6. Dauer der Probezeit,",
+  "src": "source:gesetze/bbig_2005__par-11.txt",
+  "p": 1,
+  "covers": [
+   "2.3"
+  ]
+ },
+ {
+  "id": "aevo-vertrag-geldangaben",
+  "deck": "einstellung",
+  "q": "Was muss die Vertragsabfassung zum Thema Geld mindestens regeln? Denke auch an zusätzliche Arbeitszeit.",
+  "a": "Zahlung und Höhe der Vergütung, ihre Zusammensetzung, falls sie aus mehreren Bestandteilen besteht, und die Vergütung oder den Ausgleich von Überstunden.",
+  "key": [
+   "Zahlung und Höhe",
+   "Zusammensetzung",
+   "Überstunden"
+  ],
+  "quote": "In die Vertragsabfassung sind mindestens aufzunehmen […] 7. Zahlung und Höhe der Vergütung sowie deren Zusammensetzung, sofern sich die Vergütung aus verschiedenen Bestandteilen zusammensetzt, 8. Vergütung oder Ausgleich von Überstunden,",
+  "src": "source:gesetze/bbig_2005__par-11.txt",
+  "p": 1,
+  "covers": [
+   "2.3"
+  ]
+ },
+ {
+  "id": "aevo-vertrag-weitere-angaben",
+  "deck": "einstellung",
+  "q": "In einem Vertragsentwurf fehlen Angaben zu Urlaub und Kündigung sowie ein Hinweis auf Tarifverträge. Darf der Ausbildende diese Punkte in der Vertragsabfassung weglassen?",
+  "a": "Nein. Die Dauer des Urlaubs, die Voraussetzungen einer Kündigung und ein allgemeiner Hinweis auf anzuwendende Tarifverträge, Betriebs- oder Dienstvereinbarungen gehören zu den Mindestangaben.",
+  "key": [
+   "nein, Mindestangaben",
+   "Urlaub",
+   "Kündigung",
+   "Tarifverträge"
+  ],
+  "quote": "In die Vertragsabfassung sind mindestens aufzunehmen […] 9. Dauer des Urlaubs, 10. Voraussetzungen, unter denen der Berufsausbildungsvertrag gekündigt werden kann, 11. ein in allgemeiner Form gehaltener Hinweis auf die Tarifverträge, Betriebs- oder Dienstvereinbarungen, die auf das Berufsausbildungsverhältnis anzuwenden sind,",
+  "src": "source:gesetze/bbig_2005__par-11.txt",
+  "p": 2,
+  "covers": [
+   "2.3"
+  ]
+ },
+ {
+  "id": "aevo-vertrag-aushaendigen",
+  "deck": "einstellung",
+  "q": "Die Vertragsabfassung ist fertig. Wer muss sie bekommen, und was ist zu beachten, wenn sie elektronisch verschickt wird?",
+  "a": "Die Auszubildenden und ihre gesetzlichen Vertreter müssen sie unverzüglich bekommen. Elektronisch muss sie so übermittelt werden, dass die Empfänger sie speichern und ausdrucken können.",
+  "key": [
+   "Auszubildende und gesetzliche Vertreter",
+   "unverzüglich",
+   "speicherbar und druckbar"
+  ],
+  "quote": "Ausbildende haben den Auszubildenden und deren gesetzlichen Vertretern und Vertreterinnen die Vertragsabfassung unverzüglich nach deren Erstellung auszuhändigen oder nach Maßgabe des Satzes 2 zu übermitteln. Bei elektronischer Abfassung ist die Vertragsabfassung so zu übermitteln, dass die Empfänger und Empfängerinnen nach Satz 1 diese speichern und ausdrucken können.",
+  "src": "source:gesetze/bbig_2005__par-11.txt",
+  "p": 1,
+  "covers": [
+   "2.3"
+  ]
+ },
+ {
+  "id": "aevo-vertrag-aufbewahren",
+  "deck": "einstellung",
+  "q": "Ein Ausbildungsverhältnis endet im Juli 2026. Bis wann muss der Ausbildende die Vertragsabfassung und den Empfangsnachweis aufbewahren?",
+  "a": "Bis Ende 2029. Die Frist von drei Jahren beginnt nach Ablauf des Jahres, in dem das Ausbildungsverhältnis endete.",
+  "key": [
+   "drei Jahre",
+   "ab Jahresende",
+   "hier bis Ende 2029"
+  ],
+  "quote": "Die Vertragsabfassung und den Empfangsnachweis haben Ausbildende nach Ablauf des Jahres, in dem das Ausbildungsverhältnis beendet wurde, drei Jahre lang aufzubewahren.",
+  "src": "source:gesetze/bbig_2005__par-11.txt",
+  "p": 2,
+  "covers": [
+   "2.3"
+  ]
+ },
+ {
+  "id": "aevo-vertrag-trotz-fehlender-berechtigung",
+  "deck": "einstellung",
+  "q": "Nach Vertragsschluss stellt sich heraus, dass der Betrieb gar nicht ausbilden durfte. Ist der Ausbildungsvertrag deshalb unwirksam?",
+  "a": "Nein. Fehlt die Berechtigung, Auszubildende einzustellen oder auszubilden, berührt das die Wirksamkeit des Vertrags nicht.",
+  "key": [
+   "nein",
+   "Vertrag bleibt wirksam"
+  ],
+  "quote": "Ein Mangel in der Berechtigung, Auszubildende einzustellen oder auszubilden, berührt die Wirksamkeit des Berufsausbildungsvertrages nicht.",
+  "src": "source:gesetze/bbig_2005__par-10.txt",
+  "p": 2,
+  "covers": [
+   "2.3",
+   "1.4"
+  ]
+ },
+ {
+  "id": "aevo-eltern-bilden-kind-aus",
+  "deck": "einstellung",
+  "q": "Eine Bäckermeisterin will mit ihrem minderjährigen Sohn, den sie gesetzlich vertritt, einen Ausbildungsvertrag schließen. Steht ihr das Verbot des § 181 BGB im Weg?",
+  "a": "Nein. Gesetzliche Vertreter, die mit ihrem Kind einen Berufsausbildungsvertrag schließen, sind von diesem Verbot befreit.",
+  "key": [
+   "nein",
+   "vom Verbot befreit"
+  ],
+  "quote": "Schließen die gesetzlichen Vertreter oder Vertreterinnen mit ihrem Kind einen Berufsausbildungsvertrag, so sind sie von dem Verbot des § 181 des Bürgerlichen Gesetzbuchs befreit.",
+  "src": "source:gesetze/bbig_2005__par-10.txt",
+  "p": 3,
+  "covers": [
+   "2.3"
+  ]
+ },
+ {
+  "id": "aevo-bindung-nach-ausbildung-nichtig",
+  "deck": "einstellung",
+  "q": "Im Ausbildungsvertrag steht von Anfang an: „Nach der Ausbildung darfst du ein Jahr lang nicht bei der Konkurrenz arbeiten.“ Ist das wirksam?",
+  "a": "Nein. Eine Vereinbarung, die Auszubildende für die Zeit nach der Ausbildung in ihrer beruflichen Tätigkeit beschränkt, ist nichtig.",
+  "key": [
+   "nichtig",
+   "Beschränkung nach der Ausbildung"
+  ],
+  "quote": "Eine Vereinbarung, die Auszubildende für die Zeit nach Beendigung des Berufsausbildungsverhältnisses in der Ausübung ihrer beruflichen Tätigkeit beschränkt, ist nichtig. Dies gilt nicht, wenn sich Auszubildende innerhalb der letzten sechs Monate des Berufsausbildungsverhältnisses dazu verpflichten, nach dessen Beendigung mit den Ausbildenden ein Arbeitsverhältnis einzugehen.",
+  "src": "source:gesetze/bbig_2005__par-12.txt",
+  "p": 1,
+  "covers": [
+   "2.4"
+  ]
+ },
+ {
+  "id": "aevo-uebernahme-letzte-sechs-monate",
+  "deck": "einstellung",
+  "q": "Ab wann kann sich eine Auszubildende wirksam verpflichten, nach der Ausbildung ein Arbeitsverhältnis mit ihrem Ausbildungsbetrieb einzugehen?",
+  "a": "Innerhalb der letzten sechs Monate des Ausbildungsverhältnisses. Dann gilt die Regel nicht, nach der solche Bindungen nichtig sind.",
+  "key": [
+   "letzte sechs Monate"
+  ],
+  "quote": "Eine Vereinbarung, die Auszubildende für die Zeit nach Beendigung des Berufsausbildungsverhältnisses in der Ausübung ihrer beruflichen Tätigkeit beschränkt, ist nichtig. Dies gilt nicht, wenn sich Auszubildende innerhalb der letzten sechs Monate des Berufsausbildungsverhältnisses dazu verpflichten, nach dessen Beendigung mit den Ausbildenden ein Arbeitsverhältnis einzugehen.",
+  "src": "source:gesetze/bbig_2005__par-12.txt",
+  "p": 1,
+  "covers": [
+   "2.4"
+  ]
+ },
+ {
+  "id": "aevo-lehrgeld-nichtig",
+  "deck": "einstellung",
+  "q": "Ein Betrieb verlangt im Ausbildungsvertrag, dass der Auszubildende 1.000 Euro für die Ausbildung bezahlt. Was ist von dieser Vereinbarung zu halten?",
+  "a": "Sie ist nichtig. Auszubildende können nicht verpflichtet werden, für die Berufsausbildung eine Entschädigung zu zahlen.",
+  "key": [
+   "nichtig",
+   "keine Entschädigung für die Ausbildung"
+  ],
+  "quote": "Nichtig ist eine Vereinbarung über […] 1. die Verpflichtung Auszubildender, für die Berufsausbildung eine Entschädigung zu zahlen,",
+  "src": "source:gesetze/bbig_2005__par-12.txt",
+  "p": 1,
+  "covers": [
+   "2.4"
+  ]
+ },
+ {
+  "id": "aevo-vertragsstrafe-nichtig",
+  "deck": "einstellung",
+  "q": "Im Ausbildungsvertrag steht: „Wer die Ausbildung nicht antritt, zahlt eine Vertragsstrafe von 300 Euro.“ Muss die Auszubildende zahlen?",
+  "a": "Nein, aus dieser Klausel nicht. Eine Vereinbarung über Vertragsstrafen ist nichtig.",
+  "key": [
+   "nein",
+   "Vertragsstrafen nichtig"
+  ],
+  "quote": "Nichtig ist eine Vereinbarung über 1. die Verpflichtung Auszubildender, für die Berufsausbildung eine Entschädigung zu zahlen, 2. Vertragsstrafen,",
+  "src": "source:gesetze/bbig_2005__par-12.txt",
+  "p": 1,
+  "covers": [
+   "2.4"
+  ]
+ },
+ {
+  "id": "aevo-schadensersatz-ausschluss-nichtig",
+  "deck": "einstellung",
+  "q": "Der Ausbildungsvertrag enthält den Satz: „Der Betrieb haftet dem Auszubildenden nie auf Schadensersatz.“ Ist das wirksam?",
+  "a": "Nein. Eine Vereinbarung, die Schadensersatzansprüche ausschließt oder beschränkt, ist nichtig.",
+  "key": [
+   "nichtig",
+   "kein Ausschluss, keine Beschränkung"
+  ],
+  "quote": "Nichtig ist eine Vereinbarung über […] 3. den Ausschluss oder die Beschränkung von Schadensersatzansprüchen,",
+  "src": "source:gesetze/bbig_2005__par-12.txt",
+  "p": 2,
+  "covers": [
+   "2.4"
+  ]
+ },
+ {
+  "id": "aevo-schadenspauschale-nichtig",
+  "deck": "einstellung",
+  "q": "Ein Betrieb möchte vereinbaren: „Für jedes beschädigte Werkzeug zahlst du pauschal 50 Euro.“ Warum geht das nicht?",
+  "a": "Weil eine Vereinbarung nichtig ist, die die Höhe eines Schadensersatzes in Pauschbeträgen festsetzt.",
+  "key": [
+   "nichtig",
+   "keine Pauschbeträge"
+  ],
+  "quote": "Nichtig ist eine Vereinbarung über […] 4. die Festsetzung der Höhe eines Schadensersatzes in Pauschbeträgen.",
+  "src": "source:gesetze/bbig_2005__par-12.txt",
+  "p": 2,
+  "covers": [
+   "2.4"
+  ]
+ },
+ {
+  "id": "aevo-abweichung-zuungunsten",
+  "deck": "einstellung",
+  "q": "Ausbildender und Auszubildender weichen einvernehmlich von einer Vorschrift ab, die im selben Teil des Berufsbildungsgesetzes steht wie § 25. Wann ist ihre Vereinbarung nichtig, obwohl sich beide einig sind?",
+  "a": "Wenn sie zuungunsten des Auszubildenden von der Vorschrift abweicht.",
+  "key": [
+   "zuungunsten Auszubildender",
+   "nichtig"
+  ],
+  "quote": "Eine Vereinbarung, die zuungunsten Auszubildender von den Vorschriften dieses Teils des Gesetzes abweicht, ist nichtig.",
+  "src": "source:gesetze/bbig_2005__par-25.txt",
+  "p": 2,
+  "covers": [
+   "2.4"
+  ]
+ },
+ {
+  "id": "aevo-verzeichnis-wer-wozu",
+  "deck": "einstellung",
+  "q": "Wer führt das Verzeichnis der Berufsausbildungsverhältnisse, und was kostet die Eintragung die Auszubildenden?",
+  "a": "Die zuständige Stelle führt es. Für Auszubildende ist die Eintragung gebührenfrei.",
+  "key": [
+   "zuständige Stelle",
+   "gebührenfrei für Auszubildende"
+  ],
+  "quote": "Die zuständige Stelle hat zur Regelung, Überwachung, Förderung und zum Nachweis der Berufsausbildung für anerkannte Ausbildungsberufe ein Verzeichnis der in ihrem Zuständigkeitsbereich bestehenden Berufsausbildungsverhältnisse einzurichten und zu führen, in das der Berufsausbildungsvertrag einzutragen ist. Die Eintragung ist für Auszubildende gebührenfrei.",
+  "src": "source:gesetze/bbig_2005__par-34.txt",
+  "p": 1,
+  "covers": [
+   "2.5"
+  ]
+ },
+ {
+  "id": "aevo-eintragung-beantragen-wann",
+  "deck": "einstellung",
+  "q": "Der Ausbildungsvertrag ist geschlossen. Wer muss die Eintragung in das Verzeichnis beantragen, wann, und was gehört zum Antrag?",
+  "a": "Der Ausbildende, und zwar unverzüglich nach Abschluss des Vertrags. Er fügt eine Kopie der Vertragsabfassung und des Empfangsnachweises bei. Der Antrag geht schriftlich oder elektronisch.",
+  "key": [
+   "Ausbildende",
+   "unverzüglich",
+   "Kopie von Vertragsabfassung und Empfangsnachweis"
+  ],
+  "quote": "Ausbildende haben unverzüglich nach Abschluss des Berufsausbildungsvertrages die Eintragung in das Verzeichnis nach Maßgabe des Satzes 2 zu beantragen. Der Antrag kann schriftlich oder elektronisch gestellt werden; eine Kopie der Vertragsabfassung und des Empfangsnachweises ist jeweils beizufügen.",
+  "src": "source:gesetze/bbig_2005__par-36.txt",
+  "p": 1,
+  "covers": [
+   "2.5"
+  ]
+ },
+ {
+  "id": "aevo-eintragung-voraussetzungen",
+  "deck": "einstellung",
+  "q": "Was prüft die zuständige Stelle, bevor sie einen Ausbildungsvertrag in das Verzeichnis einträgt? Nenne die drei Voraussetzungen.",
+  "a": "Der Vertrag entspricht dem Berufsbildungsgesetz und der Ausbildungsordnung. Die persönliche und fachliche Eignung sowie die Eignung der Ausbildungsstätte liegen vor. Bei Auszubildenden unter 18 wird die ärztliche Bescheinigung über die Erstuntersuchung vorgelegt.",
+  "key": [
+   "Vertrag passt zu Gesetz und Ordnung",
+   "Eignung liegt vor",
+   "unter 18: Erstuntersuchung"
+  ],
+  "quote": "Ein Berufsausbildungsvertrag und Änderungen seines wesentlichen Inhalts sind in das Verzeichnis einzutragen, wenn 1. der Berufsausbildungsvertrag diesem Gesetz und der Ausbildungsordnung entspricht, 2. die persönliche und fachliche Eignung sowie die Eignung der Ausbildungsstätte für das Einstellen und Ausbilden vorliegen und 3. für Auszubildende unter 18 Jahren die ärztliche Bescheinigung über die Erstuntersuchung nach § 32 Absatz 1 des Jugendarbeitsschutzgesetzes zur Einsicht vorgelegt wird.",
+  "src": "source:gesetze/bbig_2005__par-35.txt",
+  "p": 1,
+  "covers": [
+   "2.5"
+  ]
+ },
+ {
+  "id": "aevo-eintragung-abgelehnt",
+  "deck": "einstellung",
+  "q": "Für einen eingereichten Ausbildungsvertrag liegen die Voraussetzungen der Eintragung nicht vor. Der Mangel wird auch nicht behoben. Was ist die Folge?",
+  "a": "Die Eintragung ist abzulehnen. Ist der Vertrag schon eingetragen, ist die Eintragung zu löschen.",
+  "key": [
+   "ablehnen",
+   "oder löschen"
+  ],
+  "quote": "Die Eintragung ist abzulehnen oder zu löschen, wenn die Eintragungsvoraussetzungen nicht vorliegen und der Mangel nicht nach § 32 Absatz 2 behoben wird.",
+  "src": "source:gesetze/bbig_2005__par-35.txt",
+  "p": 1,
+  "covers": [
+   "2.5"
+  ]
+ },
+ {
+  "id": "aevo-eintragung-nachuntersuchung-fehlt",
+  "deck": "einstellung",
+  "q": "Bis zu welchem Tag muss die Bescheinigung über die erste Nachuntersuchung eines Jugendlichen spätestens vorgelegt werden, und was droht sonst?",
+  "a": "Spätestens am Tag der Anmeldung zur Zwischenprüfung oder zum ersten Teil der Abschlussprüfung. Fehlt sie und wird der Mangel nicht behoben, ist die Eintragung zu löschen.",
+  "key": [
+   "Tag der Prüfungsanmeldung",
+   "sonst Löschung der Eintragung"
+  ],
+  "quote": "Die Eintragung ist ferner zu löschen, wenn die ärztliche Bescheinigung über die erste Nachuntersuchung nach § 33 Absatz 1 des Jugendarbeitsschutzgesetzes nicht spätestens am Tage der Anmeldung der Auszubildenden zur Zwischenprüfung oder zum ersten Teil der Abschlussprüfung zur Einsicht vorgelegt und der Mangel nicht nach § 32 Absatz 2 behoben wird.",
+  "src": "source:gesetze/bbig_2005__par-35.txt",
+  "p": 2,
+  "covers": [
+   "2.5",
+   "2.7"
+  ]
+ },
+ {
+  "id": "aevo-eintragung-aenderungen",
+  "deck": "einstellung",
+  "q": "Ein eingetragener Ausbildungsvertrag wird in einem wesentlichen Punkt geändert. Interessiert das die zuständige Stelle noch?",
+  "a": "Ja. Auch Änderungen des wesentlichen Vertragsinhalts sind in das Verzeichnis einzutragen, wenn die Voraussetzungen der Eintragung erfüllt sind.",
+  "key": [
+   "ja",
+   "wesentliche Änderungen eintragen"
+  ],
+  "quote": "Ein Berufsausbildungsvertrag und Änderungen seines wesentlichen Inhalts sind in das Verzeichnis einzutragen, wenn 1. der Berufsausbildungsvertrag diesem Gesetz und der Ausbildungsordnung entspricht, 2. die persönliche und fachliche Eignung sowie die Eignung der Ausbildungsstätte für das Einstellen und Ausbilden vorliegen und 3. für Auszubildende unter 18 Jahren die ärztliche Bescheinigung über die Erstuntersuchung nach § 32 Absatz 1 des Jugendarbeitsschutzgesetzes zur Einsicht vorgelegt wird.",
+  "src": "source:gesetze/bbig_2005__par-35.txt",
+  "p": 2,
+  "covers": [
+   "2.5"
+  ]
+ },
+ {
+  "id": "aevo-eintragung-loeschung-speicherung",
+  "deck": "einstellung",
+  "q": "Eine Ausbildung endet im Juni. Wann wird die Eintragung im Verzeichnis gelöscht, und wie lange dürfen die Daten danach höchstens noch gespeichert bleiben?",
+  "a": "Gelöscht wird am Ende des Kalenderjahres, in dem die Ausbildung endet. In einem gesonderten Dateisystem bleiben die Daten gespeichert, solange es für den Nachweis der Ausbildung nötig ist, höchstens 60 Jahre.",
+  "key": [
+   "Ende des Kalenderjahres",
+   "gesondertes Dateisystem",
+   "höchstens 60 Jahre"
+  ],
+  "quote": "Die Eintragungen sind am Ende des Kalenderjahres, in dem das Berufsausbildungsverhältnis beendet wird, in dem Verzeichnis der Berufsausbildungsverhältnisse zu löschen. […] Die nach Absatz 3 gelöschten Daten sind in einem gesonderten Dateisystem zu speichern, so lange und soweit dies für den Nachweis der Berufsausbildung erforderlich ist, höchstens jedoch für 60 Jahre.",
+  "src": "source:gesetze/bbig_2005__par-34.txt",
+  "p": 3,
+  "covers": [
+   "2.5"
+  ]
+ },
+ {
+  "id": "aevo-lehrlingsrolle",
+  "deck": "einstellung",
+  "q": "Wie heißt das Verzeichnis der Berufsausbildungsverhältnisse im Handwerk, und wer führt es?",
+  "a": "Es heißt Lehrlingsrolle. Die Handwerkskammer führt sie für die Ausbildungsverhältnisse in ihrem Bezirk.",
+  "key": [
+   "Lehrlingsrolle",
+   "Handwerkskammer"
+  ],
+  "quote": "Die Handwerkskammer hat zur Regelung, Überwachung, Förderung und zum Nachweis der Berufsausbildung in anerkannten Ausbildungsberufen ein Verzeichnis der in ihrem Bezirk bestehenden Berufsausbildungsverhältnisse nach Maßgabe der Anlage D Abschnitt III zu diesem Gesetz einzurichten und zu führen (Lehrlingsrolle).",
+  "src": "source:gesetze/hwo__par-28.txt",
+  "p": 2,
+  "covers": [
+   "2.5"
+  ]
+ },
+ {
+  "id": "aevo-handwerk-anzeigepflicht",
+  "deck": "einstellung",
+  "q": "Welche zwei Dinge muss ein Ausbildender im Handwerk nach § 30 Absatz 2 HwO anzeigen?",
+  "a": "Eine vorausgegangene allgemeine und berufliche Ausbildung des Lehrlings und die Bestellung von Ausbildern.",
+  "key": [
+   "Vorbildung des Lehrlings",
+   "bestellte Ausbilder"
+  ],
+  "quote": "Der Ausbildende hat anzuzeigen 1. eine vorausgegangene allgemeine und berufliche Ausbildung des Lehrlings (Auszubildenden), 2. die Bestellung von Ausbildern.",
+  "src": "source:gesetze/hwo__par-30.txt",
+  "p": 3,
+  "covers": [
+   "2.5"
+  ]
+ },
+ {
+  "id": "aevo-drei-lernorte",
+  "deck": "einstellung",
+  "q": "An welchen drei Arten von Lernorten findet Berufsbildung statt?",
+  "a": "In Betrieben und vergleichbaren Einrichtungen (betrieblich), in berufsbildenden Schulen (schulisch) und in sonstigen Berufsbildungseinrichtungen (außerbetrieblich).",
+  "key": [
+   "Betrieb",
+   "berufsbildende Schule",
+   "sonstige Einrichtung"
+  ],
+  "quote": "Berufsbildung wird durchgeführt 1. in Betrieben der Wirtschaft, in vergleichbaren Einrichtungen außerhalb der Wirtschaft, insbesondere des öffentlichen Dienstes, der Angehörigen freier Berufe und in Haushalten (betriebliche Berufsbildung), 2. in berufsbildenden Schulen (schulische Berufsbildung) und 3. in sonstigen Berufsbildungseinrichtungen außerhalb der schulischen und betrieblichen Berufsbildung (außerbetriebliche Berufsbildung).",
+  "src": "source:gesetze/bbig_2005__par-2.txt",
+  "p": 1,
+  "covers": [
+   "2.6"
+  ]
+ },
+ {
+  "id": "aevo-lernortkooperation",
+  "deck": "einstellung",
+  "q": "Betrieb und Berufsschule stimmen sich über die Ausbildung ab. Wie nennt das Gesetz dieses Zusammenwirken der Lernorte?",
+  "a": "Lernortkooperation. Die Lernorte wirken bei der Durchführung der Berufsbildung zusammen.",
+  "key": [
+   "Lernortkooperation",
+   "Zusammenwirken"
+  ],
+  "quote": "Die Lernorte nach Absatz 1 wirken bei der Durchführung der Berufsbildung zusammen (Lernortkooperation).",
+  "src": "source:gesetze/bbig_2005__par-2.txt",
+  "p": 1,
+  "covers": [
+   "2.6"
+  ]
+ },
+ {
+  "id": "aevo-ausland-dauer-viertel",
+  "deck": "einstellung",
+  "q": "Die Ausbildungsordnung legt drei Jahre Ausbildung fest. Wie lange sollen Auslandsabschnitte insgesamt höchstens dauern, und welchem Zweck müssen sie dienen?",
+  "a": "Höchstens neun Monate, denn die Gesamtdauer soll ein Viertel der festgelegten Ausbildungsdauer nicht überschreiten. Der Auslandsaufenthalt muss dem Ausbildungsziel dienen.",
+  "key": [
+   "ein Viertel der Dauer",
+   "hier neun Monate",
+   "dient dem Ausbildungsziel"
+  ],
+  "quote": "Teile der Berufsausbildung können im Ausland durchgeführt werden, wenn dies dem Ausbildungsziel dient. Ihre Gesamtdauer soll ein Viertel der in der Ausbildungsordnung festgelegten Ausbildungsdauer nicht überschreiten.",
+  "src": "source:gesetze/bbig_2005__par-2.txt",
+  "p": 1,
+  "covers": [
+   "2.6"
+  ]
+ },
+ {
+  "id": "aevo-ausland-plan-acht-wochen",
+  "deck": "einstellung",
+  "q": "Eine Auszubildende soll zwölf Wochen am Stück im Ausland lernen. Was ist dafür zusätzlich nötig, und ab welcher Dauer gilt das?",
+  "a": "Ein Plan, der mit der zuständigen Stelle abgestimmt ist. Er ist erforderlich, wenn ein Ausbildungsabschnitt im Ausland mehr als acht Wochen dauert.",
+  "key": [
+   "abgestimmter Plan",
+   "mehr als acht Wochen"
+  ],
+  "quote": "Die Durchführung von Auslandsaufenthalten nach § 2 Absatz 3 überwacht und fördert die zuständige Stelle in geeigneter Weise. Beträgt die Dauer eines Ausbildungsabschnitts im Ausland mehr als acht Wochen, ist hierfür ein mit der zuständigen Stelle abgestimmter Plan erforderlich.",
+  "src": "source:gesetze/bbig_2005__par-76.txt",
+  "p": 2,
+  "covers": [
+   "2.6"
+  ]
+ },
+ {
+  "id": "aevo-verbundausbildung",
+  "deck": "einstellung",
+  "q": "Zwei Betriebe wollen sich die Ausbildung teilen. Wie nennt das Gesetz dieses Modell, und was muss dabei sichergestellt sein?",
+  "a": "Verbundausbildung. Die Verantwortlichkeit muss für die einzelnen Ausbildungsabschnitte und für die Ausbildungszeit insgesamt sichergestellt sein.",
+  "key": [
+   "Verbundausbildung",
+   "Verantwortung je Abschnitt",
+   "Verantwortung insgesamt"
+  ],
+  "quote": "Zur Erfüllung der vertraglichen Verpflichtungen der Ausbildenden können mehrere natürliche oder juristische Personen in einem Ausbildungsverbund zusammenwirken, soweit die Verantwortlichkeit für die einzelnen Ausbildungsabschnitte sowie für die Ausbildungszeit insgesamt sichergestellt ist (Verbundausbildung).",
+  "src": "source:gesetze/bbig_2005__par-10.txt",
+  "p": 1,
+  "covers": [
+   "2.6"
+  ]
+ },
+ {
+  "id": "aevo-ueberbetriebliche-ausbildung",
+  "deck": "einstellung",
+  "q": "Was ist „überbetriebliche Berufsausbildung“, und wann kann eine Ausbildungsordnung sie vorsehen?",
+  "a": "Teile der Ausbildung finden in geeigneten Einrichtungen außerhalb der Ausbildungsstätte statt. Das kann vorgesehen werden, wenn und soweit es die Ausbildung erfordert.",
+  "key": [
+   "Teile außerhalb der Ausbildungsstätte",
+   "geeignete Einrichtungen",
+   "wenn erforderlich"
+  ],
+  "quote": "Die Ausbildungsordnung kann vorsehen, […] 7. dass Teile der Berufsausbildung in geeigneten Einrichtungen außerhalb der Ausbildungsstätte durchgeführt werden, wenn und soweit es die Berufsausbildung erfordert (überbetriebliche Berufsausbildung).",
+  "src": "source:gesetze/bbig_2005__par-5.txt",
+  "p": 2,
+  "covers": [
+   "2.6"
+  ]
+ },
+ {
+  "id": "aevo-erstuntersuchung-bedingungen",
+  "deck": "einstellung",
+  "q": "Mika ist 16 und tritt mit seiner Ausbildung in das Berufsleben ein. Welche zwei Bedingungen müssen grundsätzlich erfüllt sein, damit er beschäftigt werden darf?",
+  "a": "Ein Arzt hat ihn innerhalb der letzten vierzehn Monate untersucht, und dem Arbeitgeber liegt die Bescheinigung dieses Arztes vor.",
+  "key": [
+   "Untersuchung in den letzten 14 Monaten",
+   "Bescheinigung beim Arbeitgeber"
+  ],
+  "quote": "Ein Jugendlicher, der in das Berufsleben eintritt, darf nur beschäftigt werden, wenn 1. er innerhalb der letzten vierzehn Monate von einem Arzt untersucht worden ist (Erstuntersuchung) und 2. dem Arbeitgeber eine von diesem Arzt ausgestellte Bescheinigung vorliegt.",
+  "src": "source:gesetze/jarbschg__par-32.txt",
+  "p": 1,
+  "covers": [
+   "2.7"
+  ]
+ },
+ {
+  "id": "aevo-erstuntersuchung-ausnahme",
+  "deck": "einstellung",
+  "q": "Ein 16-Jähriger arbeitet sechs Wochen lang bei leichten Arbeiten, die seiner Gesundheit nicht schaden. Ist dafür die Erstuntersuchung vorgeschrieben?",
+  "a": "Nein. Sie ist nicht nötig bei einer geringfügigen oder höchstens zwei Monate dauernden Beschäftigung mit leichten Arbeiten, von denen keine gesundheitlichen Nachteile zu befürchten sind.",
+  "key": [
+   "nein",
+   "höchstens zwei Monate",
+   "leichte, unschädliche Arbeit"
+  ],
+  "quote": "Ein Jugendlicher, der in das Berufsleben eintritt, darf nur beschäftigt werden, wenn 1. er innerhalb der letzten vierzehn Monate von einem Arzt untersucht worden ist (Erstuntersuchung) und 2. dem Arbeitgeber eine von diesem Arzt ausgestellte Bescheinigung vorliegt. […] Absatz 1 gilt nicht für eine nur geringfügige oder eine nicht länger als zwei Monate dauernde Beschäftigung mit leichten Arbeiten, von denen keine gesundheitlichen Nachteile für den Jugendlichen zu befürchten sind.",
+  "src": "source:gesetze/jarbschg__par-32.txt",
+  "p": 3,
+  "covers": [
+   "2.7"
+  ]
+ },
+ {
+  "id": "aevo-erste-nachuntersuchung",
+  "deck": "einstellung",
+  "q": "Ein Jugendlicher arbeitet seit einem Jahr. Welche Bescheinigung muss sich der Arbeitgeber nun vorlegen lassen, und wie alt darf die Untersuchung höchstens sein?",
+  "a": "Die ärztliche Bescheinigung über die erste Nachuntersuchung. Die Nachuntersuchung darf höchstens drei Monate zurückliegen.",
+  "key": [
+   "erste Nachuntersuchung",
+   "nach einem Jahr",
+   "höchstens drei Monate alt"
+  ],
+  "quote": "Ein Jahr nach Aufnahme der ersten Beschäftigung hat sich der Arbeitgeber die Bescheinigung eines Arztes darüber vorlegen zu lassen, daß der Jugendliche nachuntersucht worden ist (erste Nachuntersuchung). Die Nachuntersuchung darf nicht länger als drei Monate zurückliegen.",
+  "src": "source:gesetze/jarbschg__par-33.txt",
+  "p": 1,
+  "covers": [
+   "2.7"
+  ]
+ },
+ {
+  "id": "aevo-nachuntersuchung-erinnern",
+  "deck": "einstellung",
+  "q": "Wann soll der Arbeitgeber einen Jugendlichen an die erste Nachuntersuchung erinnern?",
+  "a": "Neun Monate nach Aufnahme der ersten Beschäftigung. Er soll nachdrücklich auf den Vorlagetermin hinweisen und zur Untersuchung auffordern.",
+  "key": [
+   "nach neun Monaten",
+   "nachdrücklich hinweisen"
+  ],
+  "quote": "Ein Jahr nach Aufnahme der ersten Beschäftigung hat sich der Arbeitgeber die Bescheinigung eines Arztes darüber vorlegen zu lassen, daß der Jugendliche nachuntersucht worden ist (erste Nachuntersuchung). […] Der Arbeitgeber soll den Jugendlichen neun Monate nach Aufnahme der ersten Beschäftigung nachdrücklich auf den Zeitpunkt, bis zu dem der Jugendliche ihm die ärztliche Bescheinigung nach Satz 1 vorzulegen hat, hinweisen und ihn auffordern, die Nachuntersuchung bis dahin durchführen zu lassen.",
+  "src": "source:gesetze/jarbschg__par-33.txt",
+  "p": 2,
+  "covers": [
+   "2.7"
+  ]
+ },
+ {
+  "id": "aevo-nachuntersuchung-mahnung",
+  "deck": "einstellung",
+  "q": "Nach einem Jahr fehlt die Bescheinigung über die Nachuntersuchung noch. Was muss der Arbeitgeber innerhalb eines Monats tun, und wer bekommt eine Durchschrift?",
+  "a": "Er muss den Jugendlichen schriftlich auffordern, sie vorzulegen, und auf das Beschäftigungsverbot hinweisen. Je eine Durchschrift geht an den Personensorgeberechtigten und an den Betriebs- oder Personalrat.",
+  "key": [
+   "schriftliche Aufforderung",
+   "Hinweis auf Beschäftigungsverbot",
+   "Durchschrift an Personensorgeberechtigte und Betriebsrat"
+  ],
+  "quote": "Ein Jahr nach Aufnahme der ersten Beschäftigung hat sich der Arbeitgeber die Bescheinigung eines Arztes darüber vorlegen zu lassen, daß der Jugendliche nachuntersucht worden ist (erste Nachuntersuchung). […] Legt der Jugendliche die Bescheinigung nicht nach Ablauf eines Jahres vor, hat ihn der Arbeitgeber innerhalb eines Monats unter Hinweis auf das Beschäftigungsverbot nach Absatz 3 schriftlich aufzufordern, ihm die Bescheinigung vorzulegen. Je eine Durchschrift des Aufforderungsschreibens hat der Arbeitgeber dem Personensorgeberechtigten und dem Betriebs- oder Personalrat zuzusenden.",
+  "src": "source:gesetze/jarbschg__par-33.txt",
+  "p": 2,
+  "covers": [
+   "2.7"
+  ]
+ },
+ {
+  "id": "aevo-beschaeftigungsverbot-vierzehn-monate",
+  "deck": "einstellung",
+  "q": "Eine Jugendliche arbeitet seit mehr als 14 Monaten und hat die Bescheinigung über die erste Nachuntersuchung immer noch nicht vorgelegt. Darf sie weiterarbeiten?",
+  "a": "Nein. Nach Ablauf von 14 Monaten seit Aufnahme der ersten Beschäftigung darf sie nicht weiterbeschäftigt werden, solange die Bescheinigung fehlt.",
+  "key": [
+   "nein",
+   "Grenze: 14 Monate",
+   "bis zur Vorlage"
+  ],
+  "quote": "Ein Jahr nach Aufnahme der ersten Beschäftigung hat sich der Arbeitgeber die Bescheinigung eines Arztes darüber vorlegen zu lassen, daß der Jugendliche nachuntersucht worden ist (erste Nachuntersuchung). […] Der Jugendliche darf nach Ablauf von 14 Monaten nach Aufnahme der ersten Beschäftigung nicht weiterbeschäftigt werden, solange er die Bescheinigung nicht vorgelegt hat.",
+  "src": "source:gesetze/jarbschg__par-33.txt",
+  "p": 1,
+  "covers": [
+   "2.7"
+  ]
+ },
+ {
+  "id": "aevo-weitere-nachuntersuchungen",
+  "deck": "einstellung",
+  "q": "Die erste Nachuntersuchung liegt ein Jahr zurück. Ist eine weitere Nachuntersuchung für den Jugendlichen Pflicht oder Angebot?",
+  "a": "Ein Angebot: Er kann sich erneut nachuntersuchen lassen. Der Arbeitgeber soll ihn rechtzeitig auf diese Möglichkeit hinweisen.",
+  "key": [
+   "freiwillig",
+   "Arbeitgeber soll hinweisen"
+  ],
+  "quote": "Nach Ablauf jedes weiteren Jahres nach der ersten Nachuntersuchung kann sich der Jugendliche erneut nachuntersuchen lassen (weitere Nachuntersuchungen). Der Arbeitgeber soll ihn auf diese Möglichkeit rechtzeitig hinweisen und darauf hinwirken, daß der Jugendliche ihm die Bescheinigung über die weitere Nachuntersuchung vorlegt.",
+  "src": "source:gesetze/jarbschg__par-34.txt",
+  "p": 3,
+  "covers": [
+   "2.7"
+  ]
+ },
+ {
+  "id": "aevo-arbeitgeberwechsel-bescheinigung",
+  "deck": "einstellung",
+  "q": "Ein Jugendlicher wechselt nach 15 Monaten Beschäftigung zu einem neuen Arbeitgeber. Welche Bescheinigungen müssen dort vorliegen, bevor er anfangen darf?",
+  "a": "Die Bescheinigung über die Erstuntersuchung und die über die erste Nachuntersuchung, weil seit Aufnahme der Beschäftigung schon ein Jahr vergangen ist.",
+  "key": [
+   "Erstuntersuchung",
+   "erste Nachuntersuchung"
+  ],
+  "quote": "Wechselt der Jugendliche den Arbeitgeber, so darf ihn der neue Arbeitgeber erst beschäftigen, wenn ihm die Bescheinigung über die Erstuntersuchung (§ 32 Abs. 1) und, falls seit der Aufnahme der Beschäftigung ein Jahr vergangen ist, die Bescheinigung über die erste Nachuntersuchung (§ 33) vorliegen.",
+  "src": "source:gesetze/jarbschg__par-36.txt",
+  "p": 2,
+  "covers": [
+   "2.7"
+  ]
+ },
+ {
+  "id": "aevo-gefaehrdungsvermerk",
+  "deck": "einstellung",
+  "q": "Auf der ärztlichen Bescheinigung steht, dass schweres Heben die Gesundheit der Jugendlichen gefährdet. Was bedeutet das für den Betrieb?",
+  "a": "Er darf sie mit solchen Arbeiten grundsätzlich nicht beschäftigen. Die Aufsichtsbehörde kann sie aber im Einvernehmen mit einem Arzt zulassen und das mit Auflagen verbinden.",
+  "key": [
+   "solche Arbeiten verboten",
+   "Ausnahme durch Aufsichtsbehörde"
+  ],
+  "quote": "Enthält die Bescheinigung des Arztes (§ 39 Abs. 2) einen Vermerk über Arbeiten, durch deren Ausführung er die Gesundheit oder die Entwicklung des Jugendlichen für gefährdet hält, so darf der Jugendliche mit solchen Arbeiten nicht beschäftigt werden. […] Die Aufsichtsbehörde kann die Beschäftigung des Jugendlichen mit den in der Bescheinigung des Arztes (§ 39 Abs. 2) vermerkten Arbeiten im Einvernehmen mit einem Arzt zulassen und die Zulassung mit Auflagen verbinden.",
+  "src": "source:gesetze/jarbschg__par-40.txt",
+  "p": 1,
+  "covers": [
+   "2.7"
+  ]
+ },
+ {
+  "id": "aevo-bescheinigung-inhalt-arbeitgeber",
+  "deck": "einstellung",
+  "q": "Erfahren die Personensorgeberechtigten und der Arbeitgeber nach der Untersuchung eines Jugendlichen dasselbe vom Arzt? Nenne, was in der Bescheinigung für den Arbeitgeber steht.",
+  "a": "Nein. Dem Personensorgeberechtigten teilt der Arzt unter anderem das wesentliche Ergebnis mit. Die Bescheinigung für den Arbeitgeber sagt, dass die Untersuchung stattgefunden hat und bei welchen Arbeiten der Arzt die Gesundheit oder die Entwicklung des Jugendlichen für gefährdet hält.",
+  "key": [
+   "Arbeitgeber: Untersuchung fand statt",
+   "Arbeitgeber: gefährdende Arbeiten",
+   "Personensorgeberechtigte: wesentliches Ergebnis"
+  ],
+  "quote": "Der Arzt hat dem Personensorgeberechtigten schriftlich mitzuteilen: 1. das wesentliche Ergebnis der Untersuchung, […] Der Arzt hat eine für den Arbeitgeber bestimmte Bescheinigung darüber auszustellen, daß die Untersuchung stattgefunden hat und darin die Arbeiten zu vermerken, durch deren Ausführung er die Gesundheit oder die Entwicklung des Jugendlichen für gefährdet hält.",
+  "src": "source:gesetze/jarbschg__par-39.txt",
+  "p": 2,
+  "covers": [
+   "2.7"
+  ]
+ },
+ {
+  "id": "aevo-bescheinigung-aufbewahren",
+  "deck": "einstellung",
+  "q": "Wie lange muss der Arbeitgeber die ärztlichen Bescheinigungen aufbewahren, und was passiert damit, wenn der Jugendliche vorher ausscheidet?",
+  "a": "Bis zum Ende der Beschäftigung, längstens bis der Jugendliche 18 wird. Scheidet er aus, muss der Arbeitgeber ihm die Bescheinigungen aushändigen.",
+  "key": [
+   "bis Beschäftigungsende",
+   "längstens bis 18",
+   "beim Ausscheiden aushändigen"
+  ],
+  "quote": "Der Arbeitgeber hat die ärztlichen Bescheinigungen bis zur Beendigung der Beschäftigung, längstens jedoch bis zur Vollendung des 18. Lebensjahrs des Jugendlichen aufzubewahren und der Aufsichtsbehörde sowie der Berufsgenossenschaft auf Verlangen zur Einsicht vorzulegen oder einzusenden. […] Scheidet der Jugendliche aus dem Beschäftigungsverhältnis aus, so hat ihm der Arbeitgeber die Bescheinigungen auszuhändigen.",
+  "src": "source:gesetze/jarbschg__par-41.txt",
+  "p": 2,
+  "covers": [
+   "2.7"
+  ]
+ },
+ {
+  "id": "aevo-untersuchung-freistellung",
+  "deck": "einstellung",
+  "q": "Der Termin für eine ärztliche Untersuchung nach dem Jugendarbeitsschutzgesetz liegt mitten in der Arbeitszeit. Darf der Betrieb dem Jugendlichen dafür Lohn abziehen?",
+  "a": "Nein. Er muss ihn für die Untersuchung freistellen, und dadurch darf kein Entgeltausfall eintreten.",
+  "key": [
+   "Freistellung",
+   "kein Entgeltausfall"
+  ],
+  "quote": "Der Arbeitgeber hat den Jugendlichen für die Durchführung der ärztlichen Untersuchungen nach diesem Abschnitt freizustellen. Ein Entgeltausfall darf hierdurch nicht eintreten.",
+  "src": "source:gesetze/jarbschg__par-43.txt",
+  "p": 1,
+  "covers": [
+   "2.7"
+  ]
+ },
+ {
+  "id": "aevo-untersuchung-kosten",
+  "deck": "einstellung",
+  "q": "Das Jugendarbeitsschutzgesetz sieht für Jugendliche ärztliche Untersuchungen vor, zum Beispiel die Erstuntersuchung vor Beginn der Ausbildung. Wer trägt die Kosten dafür: Eltern, Betrieb oder jemand anderes?",
+  "a": "Das Land.",
+  "key": [
+   "das Land"
+  ],
+  "quote": "Die Kosten der Untersuchungen trägt das Land.",
+  "src": "source:gesetze/jarbschg__par-44.txt",
+  "p": 2,
+  "covers": [
+   "2.7"
+  ]
+ },
+ {
+  "id": "aevo-teilzeit-hoechstens-haelfte",
+  "deck": "einstellung",
+  "q": "In einem Betrieb dauert die volle Ausbildungswoche 40 Stunden. Auf wie viele Stunden kann sie in einer Teilzeitausbildung höchstens gekürzt werden, und wo muss das vereinbart sein?",
+  "a": "Auf 20 Stunden, denn die Kürzung darf nicht mehr als 50 Prozent betragen. Sie muss im Berufsausbildungsvertrag vereinbart sein.",
+  "key": [
+   "höchstens 50 Prozent Kürzung",
+   "im Ausbildungsvertrag"
+  ],
+  "quote": "Die Berufsausbildung kann in Teilzeit durchgeführt werden. Im Berufsausbildungsvertrag ist für die gesamte Ausbildungszeit oder für einen bestimmten Zeitraum der Berufsausbildung die Verkürzung der täglichen oder der wöchentlichen Ausbildungszeit zu vereinbaren. Die Kürzung der täglichen oder der wöchentlichen Ausbildungszeit darf nicht mehr als 50 Prozent betragen.",
+  "src": "source:gesetze/bbig_2005__par-7a.txt",
+  "p": 1,
+  "covers": [
+   "2.8"
+  ]
+ },
+ {
+  "id": "aevo-teilzeit-zeitraum",
+  "deck": "einstellung",
+  "q": "Ein Auszubildender möchte nur im zweiten Ausbildungsjahr Teilzeit machen. Ist das möglich, oder muss die ganze Ausbildung in Teilzeit laufen?",
+  "a": "Es ist möglich. Die Verkürzung der täglichen oder wöchentlichen Zeit kann für die gesamte Ausbildung oder für einen bestimmten Zeitraum vereinbart werden.",
+  "key": [
+   "möglich",
+   "ganze Zeit oder bestimmter Zeitraum"
+  ],
+  "quote": "Im Berufsausbildungsvertrag ist für die gesamte Ausbildungszeit oder für einen bestimmten Zeitraum der Berufsausbildung die Verkürzung der täglichen oder der wöchentlichen Ausbildungszeit zu vereinbaren.",
+  "src": "source:gesetze/bbig_2005__par-7a.txt",
+  "p": 2,
+  "covers": [
+   "2.8"
+  ]
+ },
+ {
+  "id": "aevo-teilzeit-gesamtdauer",
+  "deck": "einstellung",
+  "q": "Eine Ausbildung dauert in Vollzeit laut Ausbildungsordnung drei Jahre. Auf welche Dauer kann sie sich durch Teilzeit nach der Grundregel höchstens verlängern?",
+  "a": "Auf viereinhalb Jahre. Die Dauer verlängert sich entsprechend der Kürzung, höchstens bis zum Eineinhalbfachen der Vollzeitdauer.",
+  "key": [
+   "höchstens das Eineinhalbfache",
+   "hier viereinhalb Jahre"
+  ],
+  "quote": "Die Dauer der Teilzeitberufsausbildung verlängert sich entsprechend, höchstens jedoch bis zum Eineinhalbfachen der Dauer, die in der Ausbildungsordnung für die betreffende Berufsausbildung in Vollzeit festgelegt ist.",
+  "src": "source:gesetze/bbig_2005__par-7a.txt",
+  "p": 1,
+  "covers": [
+   "2.8"
+  ]
+ },
+ {
+  "id": "aevo-verkuerzung-gemeinsamer-antrag",
+  "deck": "einstellung",
+  "q": "Ein Auszubildender möchte seine Ausbildungsdauer verkürzen, sein Betrieb ist einverstanden. Was müssen sie tun, und wann muss die zuständige Stelle kürzen?",
+  "a": "Sie müssen einen gemeinsamen Antrag stellen. Die zuständige Stelle muss kürzen, wenn zu erwarten ist, dass das Ausbildungsziel in der kürzeren Zeit erreicht wird.",
+  "key": [
+   "gemeinsamer Antrag",
+   "Ziel in kürzerer Zeit erreichbar"
+  ],
+  "quote": "Auf gemeinsamen Antrag der Auszubildenden und der Ausbildenden hat die zuständige Stelle die Ausbildungsdauer zu kürzen, wenn zu erwarten ist, dass das Ausbildungsziel in der gekürzten Dauer erreicht wird.",
+  "src": "source:gesetze/bbig_2005__par-8.txt",
+  "p": 1,
+  "covers": [
+   "2.8"
+  ]
+ },
+ {
+  "id": "aevo-anrechnung-antrag",
+  "deck": "einstellung",
+  "q": "Ein Auszubildender möchte seine berufliche Vorbildung auf die Ausbildungsdauer anrechnen lassen. Reicht es, wenn er das allein beantragt?",
+  "a": "Nein. Nötig ist ein gemeinsamer Antrag der Auszubildenden und der Ausbildenden. Er geht an die zuständige Stelle.",
+  "key": [
+   "gemeinsamer Antrag",
+   "an die zuständige Stelle"
+  ],
+  "quote": "Die Anrechnung bedarf des gemeinsamen Antrags der Auszubildenden und der Ausbildenden. Der Antrag ist an die zuständige Stelle zu richten.",
+  "src": "source:gesetze/bbig_2005__par-7.txt",
+  "p": 2,
+  "covers": [
+   "2.8"
+  ]
+ },
+ {
+  "id": "aevo-anrechnung-durch-sechs",
+  "deck": "einstellung",
+  "q": "Ein Auszubildender will acht Monate Vorbildung auf seine Ausbildungsdauer anrechnen lassen. Warum geht genau dieser Zeitraum nicht, und welcher kürzere wäre möglich?",
+  "a": "Der Zeitraum muss in ganzen Monaten durch sechs teilbar sein. Acht ist das nicht, sechs Monate wären es.",
+  "key": [
+   "durch sechs teilbar",
+   "sechs Monate möglich"
+  ],
+  "quote": "Ein Anrechnungszeitraum muss in ganzen Monaten durch sechs teilbar sein.",
+  "src": "source:gesetze/bbig_2005__par-7.txt",
+  "p": 2,
+  "covers": [
+   "2.8"
+  ]
+ },
+ {
+  "id": "aevo-anrechnung-ohne-landesverordnung",
+  "deck": "einstellung",
+  "q": "In einem Bundesland gibt es keine Rechtsverordnung zur Anrechnung beruflicher Vorbildung. Ist eine Anrechnung trotzdem möglich?",
+  "a": "Ja. Dann kann die zuständige Stelle im Einzelfall anrechnen.",
+  "key": [
+   "ja",
+   "zuständige Stelle",
+   "im Einzelfall"
+  ],
+  "quote": "Die Landesregierungen können nach Anhörung des Landesausschusses für Berufsbildung durch Rechtsverordnung bestimmen, dass der Besuch eines Bildungsganges berufsbildender Schulen oder die Berufsausbildung in einer sonstigen Einrichtung ganz oder teilweise auf die Ausbildungsdauer angerechnet wird. […] Ist keine Rechtsverordnung nach Absatz 1 erlassen, kann eine Anrechnung durch die zuständige Stelle im Einzelfall erfolgen.",
+  "src": "source:gesetze/bbig_2005__par-7.txt",
+  "p": 3,
+  "covers": [
+   "2.8"
+  ]
+ },
+ {
+  "id": "aevo-andere-ausbildung-anrechnen",
+  "deck": "einstellung",
+  "q": "Jemand hat schon eine andere Ausbildung abgeschlossen. Die Ausbildungsordnung des neuen Berufs sieht dafür eine Anrechnung vor. Was brauchen Betrieb und Auszubildende noch, und wie viel kann angerechnet werden?",
+  "a": "Sie brauchen eine Vereinbarung als Vertragsparteien. Die Dauer der abgeschlossenen Ausbildung kann ganz oder teilweise angerechnet werden.",
+  "key": [
+   "Vereinbarung der Vertragsparteien",
+   "ganz oder teilweise"
+  ],
+  "quote": "Die Ausbildungsordnung kann vorsehen, […] 5. dass auf die Dauer der durch die Ausbildungsordnung geregelten Berufsausbildung die Dauer einer anderen abgeschlossenen Berufsausbildung ganz oder teilweise anzurechnen ist, […] Im Fall des Satzes 1 Nummer 5 bedarf es der Vereinbarung der Vertragsparteien.",
+  "src": "source:gesetze/bbig_2005__par-5.txt",
+  "p": 3,
+  "covers": [
+   "2.8"
+  ]
+ },
+ {
+  "id": "aevo-agg-auswahl-ausbildungsplatz",
+  "deck": "einstellung",
+  "q": "Ein Betrieb legt Auswahlkriterien fest und vergibt danach Ausbildungsplätze. Gilt das Allgemeine Gleichbehandlungsgesetz schon hier oder erst nach dem Vertragsabschluss?",
+  "a": "Schon hier. Benachteiligungen aus einem in § 1 genannten Grund sind auch bei Auswahlkriterien und Einstellungsbedingungen unzulässig, ebenso beim Zugang zur Berufsausbildung.",
+  "key": [
+   "gilt schon bei der Auswahl",
+   "Auswahlkriterien",
+   "Zugang zur Berufsausbildung"
+  ],
+  "quote": "Benachteiligungen aus einem in § 1 genannten Grund sind nach Maßgabe dieses Gesetzes unzulässig in Bezug auf: 1. die Bedingungen, einschließlich Auswahlkriterien und Einstellungsbedingungen, für den Zugang zu unselbstständiger und selbstständiger Erwerbstätigkeit, unabhängig von Tätigkeitsfeld und beruflicher Position, sowie für den beruflichen Aufstieg, […] 3. den Zugang zu allen Formen und allen Ebenen der Berufsberatung, der Berufsbildung einschließlich der Berufsausbildung, der beruflichen Weiterbildung und der Umschulung sowie der praktischen Berufserfahrung,",
+  "src": "source:gesetze/agg__par-2.txt",
+  "p": 1,
+  "covers": [
+   "2.2"
+  ]
+ },
+ {
+  "id": "aevo-agg-bewerber-geschuetzt",
+  "deck": "einstellung",
+  "q": "Eine Bewerberin wird abgelehnt und war nie im Betrieb beschäftigt. Warum kann sie sich trotzdem auf den Schutz für Beschäftigte im Allgemeinen Gleichbehandlungsgesetz berufen?",
+  "a": "Weil auch Bewerberinnen und Bewerber für ein Beschäftigungsverhältnis als Beschäftigte gelten.",
+  "key": [
+   "Bewerber gelten als Beschäftigte"
+  ],
+  "quote": "Als Beschäftigte gelten auch die Bewerberinnen und Bewerber für ein Beschäftigungsverhältnis sowie die Personen, deren Beschäftigungsverhältnis beendet ist.",
+  "src": "source:gesetze/agg__par-6.txt",
+  "p": 1,
+  "covers": [
+   "2.2"
+  ]
+ },
+ {
+  "id": "aevo-agg-schwangere-ablehnen",
+  "deck": "einstellung",
+  "q": "Ein Betrieb behandelt eine Bewerberin bei der Einstellung (§ 2 Absatz 1 Nummer 1 AGG) schlechter, weil sie schwanger ist. Wie ordnet das Allgemeine Gleichbehandlungsgesetz (AGG) das ein?",
+  "a": "Als unmittelbare Benachteiligung wegen des Geschlechts.",
+  "key": [
+   "unmittelbare Benachteiligung",
+   "wegen des Geschlechts"
+  ],
+  "quote": "Eine unmittelbare Benachteiligung wegen des Geschlechts liegt in Bezug auf § 2 Abs. 1 Nr. 1 bis 4 auch im Falle einer ungünstigeren Behandlung einer Frau wegen Schwangerschaft oder Mutterschaft vor.",
+  "src": "source:gesetze/agg__par-3.txt",
+  "p": 1,
+  "covers": [
+   "2.2"
+  ]
+ },
+ {
+  "id": "aevo-agg-berufliche-anforderung",
+  "deck": "einstellung",
+  "q": "Das Allgemeine Gleichbehandlungsgesetz nennt in § 1 Gründe, aus denen niemand benachteiligt werden soll. Wann darf ein Arbeitgeber wegen eines solchen Grundes trotzdem unterscheiden, weil die Tätigkeit es verlangt?",
+  "a": "Wenn der Grund wegen der Art der Tätigkeit oder ihrer Bedingungen eine wesentliche und entscheidende berufliche Anforderung ist. Außerdem muss der Zweck rechtmäßig und die Anforderung angemessen sein.",
+  "key": [
+   "wesentliche, entscheidende Anforderung",
+   "rechtmäßiger Zweck",
+   "angemessen"
+  ],
+  "quote": "Eine unterschiedliche Behandlung wegen eines in § 1 genannten Grundes ist zulässig, wenn dieser Grund wegen der Art der auszuübenden Tätigkeit oder der Bedingungen ihrer Ausübung eine wesentliche und entscheidende berufliche Anforderung darstellt, sofern der Zweck rechtmäßig und die Anforderung angemessen ist.",
+  "src": "source:gesetze/agg__par-8.txt",
+  "p": 2,
+  "covers": [
+   "2.2"
+  ]
+ },
+ {
+  "id": "aevo-agg-entschaedigung-hoechstens",
+  "deck": "einstellung",
+  "q": "Ein Bewerber wurde bei der Auswahl benachteiligt. Er wäre aber auch bei einer fairen Auswahl nicht eingestellt worden. Wie hoch darf die Entschädigung für den Schaden, der kein Vermögensschaden ist, höchstens sein?",
+  "a": "Höchstens drei Monatsgehälter.",
+  "key": [
+   "höchstens drei Monatsgehälter"
+  ],
+  "quote": "Wegen eines Schadens, der nicht Vermögensschaden ist, kann der oder die Beschäftigte eine angemessene Entschädigung in Geld verlangen. Die Entschädigung darf bei einer Nichteinstellung drei Monatsgehälter nicht übersteigen, wenn der oder die Beschäftigte auch bei benachteiligungsfreier Auswahl nicht eingestellt worden wäre.",
+  "src": "source:gesetze/agg__par-15.txt",
+  "p": 3,
+  "covers": [
+   "2.2"
+  ]
+ },
+ {
+  "id": "aevo-agg-frist-zwei-monate",
+  "deck": "einstellung",
+  "q": "Eine Bewerberin fühlt sich bei der Auswahl benachteiligt und will Schadensersatz oder Entschädigung nach § 15 Absatz 1 oder 2 AGG. Welche Frist und Form gelten grundsätzlich, und ab wann läuft die Frist?",
+  "a": "Sie muss den Anspruch innerhalb von zwei Monaten schriftlich geltend machen. Die Frist beginnt, wenn ihr die Ablehnung zugeht. Die Tarifvertragsparteien können etwas anderes vereinbaren.",
+  "key": [
+   "zwei Monate",
+   "schriftlich",
+   "ab Zugang der Ablehnung"
+  ],
+  "quote": "Ein Anspruch nach Absatz 1 oder 2 muss innerhalb einer Frist von zwei Monaten schriftlich geltend gemacht werden, es sei denn, die Tarifvertragsparteien haben etwas anderes vereinbart. Die Frist beginnt im Falle einer Bewerbung oder eines beruflichen Aufstiegs mit dem Zugang der Ablehnung und in den sonstigen Fällen einer Benachteiligung zu dem Zeitpunkt, in dem der oder die Beschäftigte von der Benachteiligung Kenntnis erlangt.",
+  "src": "source:gesetze/agg__par-15.txt",
+  "p": 2,
+  "covers": [
+   "2.2"
+  ]
+ },
+ {
+  "id": "aevo-agg-kein-anspruch-auf-ausbildungsvertrag",
+  "deck": "einstellung",
+  "q": "Ein Betrieb hat einen Bewerber entgegen dem Benachteiligungsverbot abgelehnt. Kann der Bewerber allein deshalb den Ausbildungsplatz verlangen?",
+  "a": "Nein. Der Verstoß gibt keinen Anspruch auf ein Berufsausbildungsverhältnis, es sei denn, der Anspruch ergibt sich aus einem anderen Rechtsgrund.",
+  "key": [
+   "kein Anspruch auf den Ausbildungsplatz",
+   "außer anderer Rechtsgrund"
+  ],
+  "quote": "Ein Verstoß des Arbeitgebers gegen das Benachteiligungsverbot des § 7 Abs. 1 begründet keinen Anspruch auf Begründung eines Beschäftigungsverhältnisses, Berufsausbildungsverhältnisses oder einen beruflichen Aufstieg, es sei denn, ein solcher ergibt sich aus einem anderen Rechtsgrund.",
+  "src": "source:gesetze/agg__par-15.txt",
+  "p": 3,
+  "covers": [
+   "2.2"
+  ]
+ }
+]

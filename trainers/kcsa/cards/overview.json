@@ -1,0 +1,960 @@
+[
+ {
+  "id": "kcsa-runtime-three-areas",
+  "deck": "overview",
+  "q": "Which three critical areas make up the Runtime lifecycle phase?",
+  "a": "Access, compute, and storage.",
+  "key": [
+   "access",
+   "compute",
+   "storage"
+  ],
+  "quote": "The Runtime phase comprises three critical areas: access, compute, and storage.",
+  "src": "source:kubernetes/docs__concepts__security__cloud-native-security.txt",
+  "p": 1,
+  "covers": [
+   "1.1"
+  ]
+ },
+ {
+  "id": "kcsa-infrastructure-foundation",
+  "deck": "overview",
+  "q": "Your application code is well written, but it runs on a weak cluster. Why does that undermine its security?",
+  "a": "The cluster is the foundation of the applications' runtime environment, and that infrastructure must provide the security guarantees that the higher layers expect.",
+  "key": [
+   "cluster is the foundation",
+   "higher layers rely on its guarantees"
+  ],
+  "quote": "When you deploy Kubernetes, you also set the foundation for your applications' runtime environment: a Kubernetes cluster (or multiple clusters). That infrastructure must provide the security guarantees that higher layers expect.",
+  "src": "source:kubernetes/docs__concepts__security__cloud-native-security.txt",
+  "p": 2,
+  "covers": [
+   "1.1"
+  ]
+ },
+ {
+  "id": "kcsa-below-kubernetes-measures",
+  "deck": "overview",
+  "q": "Name two security measures that sit below the Kubernetes layer.",
+  "a": "Cryptographically measured boot and authenticated distribution of time. The latter helps ensure the fidelity of logs and audit records.",
+  "key": [
+   "measured boot",
+   "authenticated time"
+  ],
+  "quote": "Where appropriate, deploy security measures below the Kubernetes layer, such as cryptographically measured boot or authenticated distribution of time (which helps ensure the fidelity of logs and audit records).",
+  "src": "source:kubernetes/docs__concepts__security__cloud-native-security.txt",
+  "p": 3,
+  "covers": [
+   "1.1"
+  ]
+ },
+ {
+  "id": "kcsa-isolation-and-aggregation",
+  "deck": "overview",
+  "q": "Why does runtime security for containers involve trade-offs?",
+  "a": "Containers do two things at once: they isolate applications from each other, and they combine those isolated applications on the same host computer. You have to find an appropriate balance between isolation and aggregation.",
+  "key": [
+   "isolation",
+   "aggregation on one host",
+   "find a balance"
+  ],
+  "quote": "Containers provide two things: isolation between applications and a mechanism to combine those isolated applications to run on the same host computer. Those two aspects—isolation and aggregation—mean that runtime security involves identifying trade-offs and finding an appropriate balance.",
+  "src": "source:kubernetes/docs__concepts__security__cloud-native-security.txt",
+  "p": 2,
+  "covers": [
+   "1.1"
+  ]
+ },
+ {
+  "id": "kcsa-control-plane-data-plane-layers",
+  "deck": "overview",
+  "q": "What runs in the control plane of a cluster, and what runs in the data plane?",
+  "a": "The control plane runs the Kubernetes software. The data plane consists of worker nodes, where tenant workloads are executed as pods.",
+  "key": [
+   "control plane: Kubernetes software",
+   "data plane: worker nodes with pods"
+  ],
+  "quote": "A Kubernetes cluster consists of a control plane which runs Kubernetes software, and a data plane consisting of worker nodes where tenant workloads are executed as pods.",
+  "src": "source:kubernetes/docs__concepts__security__multi-tenancy.txt",
+  "p": 2,
+  "covers": [
+   "1.1"
+  ]
+ },
+ {
+  "id": "kcsa-encryption-own-vs-control-plane",
+  "deck": "overview",
+  "q": "A team enabled encryption at rest for the data in the Kubernetes control plane. Is the data of its own workloads now encrypted at rest as well?",
+  "a": "Not through this step. Encryption at rest for control plane data is separate from encryption at rest for your own workloads' data.",
+  "key": [
+   "two separate measures"
+  ],
+  "quote": "You can also enable encryption at rest for the data stored within Kubernetes control plane; this is separate from using encryption at rest for your own workloads' data, which might also be a good idea.",
+  "src": "source:kubernetes/docs__concepts__security.txt",
+  "p": 2,
+  "covers": [
+   "1.1"
+  ]
+ },
+ {
+  "id": "kcsa-develop-zero-trust",
+  "deck": "overview",
+  "q": "An application design should also hold up against internal threats. Which kind of architecture fits, and what does it minimize?",
+  "a": "An architecture such as zero trust. It minimizes attack surfaces, even for internal threats.",
+  "key": [
+   "minimize attack surface",
+   "also internal threats",
+   "e.g. zero trust"
+  ],
+  "quote": "Adopt an architecture, such as zero trust, that minimizes attack surfaces, even for internal threats.",
+  "src": "source:kubernetes/docs__concepts__security__cloud-native-security.txt",
+  "p": 2,
+  "covers": [
+   "1.1"
+  ]
+ },
+ {
+  "id": "kcsa-first-line-of-defense",
+  "deck": "overview",
+  "q": "What counts as the first line of defense of a Kubernetes cluster, and why there?",
+  "a": "Controlling and limiting who can access the cluster and which actions they may perform, because Kubernetes is entirely API-driven.",
+  "key": [
+   "limit who and what",
+   "API-driven"
+  ],
+  "quote": "As Kubernetes is entirely API-driven, controlling and limiting who can access the cluster and what actions they are allowed to perform is the first line of defense.",
+  "src": "source:kubernetes/docs__tasks__administer-cluster__securing-a-cluster.txt",
+  "p": 1,
+  "covers": [
+   "1.1"
+  ]
+ },
+ {
+  "id": "kcsa-metadata-api-risk",
+  "deck": "overview",
+  "q": "Why is the cloud provider's metadata service a risk when pods can reach it?",
+  "a": "It can contain cloud credentials for the node or provisioning data such as kubelet credentials. Those credentials can be used to escalate within the cluster or to other cloud services under the same account.",
+  "key": [
+   "node cloud credentials",
+   "kubelet credentials",
+   "escalation"
+  ],
+  "quote": "Cloud platforms (AWS, Azure, GCE, etc.) often expose metadata services locally to instances. By default these APIs are accessible by pods running on an instance and can contain cloud credentials for that node, or provisioning data such as kubelet credentials. These credentials can be used to escalate within the cluster or to other cloud services under the same account.",
+  "src": "source:kubernetes/docs__tasks__administer-cluster__securing-a-cluster.txt",
+  "p": 1,
+  "covers": [
+   "1.2"
+  ]
+ },
+ {
+  "id": "kcsa-metadata-api-mitigation",
+  "deck": "overview",
+  "q": "You run Kubernetes on a cloud platform. Which three measures protect the instance credentials, the metadata API, and your secrets?",
+  "a": "Limit the permissions given to instance credentials, use network policies to restrict pod access to the metadata API, and avoid using provisioning data to deliver secrets.",
+  "key": [
+   "limit instance permissions",
+   "network policies",
+   "no secrets in provisioning data"
+  ],
+  "quote": "When running Kubernetes on a cloud platform, limit permissions given to instance credentials, use network policies to restrict pod access to the metadata API, and avoid using provisioning data to deliver secrets.",
+  "src": "source:kubernetes/docs__tasks__administer-cluster__securing-a-cluster.txt",
+  "p": 1,
+  "covers": [
+   "1.2"
+  ]
+ },
+ {
+  "id": "kcsa-managed-api-public",
+  "deck": "overview",
+  "q": "What should you check about the API server when you use a managed Kubernetes distribution?",
+  "a": "Whether it is exposed publicly: many managed distributions expose the API server publicly by default, although external Internet access to it should be restricted.",
+  "key": [
+   "often public by default",
+   "restrict Internet access"
+  ],
+  "quote": "External Internet access to the Kubernetes API server should be restricted to not expose the API publicly. Be careful, as many managed Kubernetes distributions are publicly exposing the API server by default.",
+  "src": "source:kubernetes/docs__concepts__security__security-checklist.txt",
+  "p": 1,
+  "covers": [
+   "1.2"
+  ]
+ },
+ {
+  "id": "kcsa-bastion-host",
+  "deck": "overview",
+  "q": "External Internet access to the API server has been restricted. What can administrators use to reach it?",
+  "a": "A bastion host.",
+  "key": [
+   "bastion host"
+  ],
+  "quote": "External Internet access to the Kubernetes API server should be restricted to not expose the API publicly. Be careful, as many managed Kubernetes distributions are publicly exposing the API server by default. You can then use a bastion host to access the server.",
+  "src": "source:kubernetes/docs__concepts__security__security-checklist.txt",
+  "p": 2,
+  "covers": [
+   "1.2"
+  ]
+ },
+ {
+  "id": "kcsa-container-os",
+  "deck": "overview",
+  "q": "Why run a container-specific operating system on the nodes?",
+  "a": "It helps isolate system components and presents a reduced attack surface in case of a container escape.",
+  "key": [
+   "isolates system components",
+   "smaller attack surface"
+  ],
+  "quote": "Container-specific operating systems help isolate system components and present a reduced attack surface in case of a container escape.",
+  "src": "source:kubernetes/docs__concepts__security__cloud-native-security.txt",
+  "p": 2,
+  "covers": [
+   "1.2"
+  ]
+ },
+ {
+  "id": "kcsa-container-os-readonly",
+  "deck": "overview",
+  "q": "What is a specialized node operating system for containers typically based on?",
+  "a": "On a read-only operating system (immutable image) that provides only the services essential for running containers.",
+  "key": [
+   "read-only, immutable image",
+   "only essential services"
+  ],
+  "quote": "Run a specialized operating system on your nodes that is designed specifically for running containerized workloads. This is typically based on a read-only operating system (immutable image) that provides only the services essential for running containers.",
+  "src": "source:kubernetes/docs__concepts__security__cloud-native-security.txt",
+  "p": 2,
+  "covers": [
+   "1.2"
+  ]
+ },
+ {
+  "id": "kcsa-hsm-keys",
+  "deck": "overview",
+  "q": "What does a hardware security module offer for encryption keys?",
+  "a": "It can let you perform cryptographic operations without allowing the security key to be copied elsewhere.",
+  "key": [
+   "use key without copying it"
+  ],
+  "quote": "For encryption keys, generating these within specialized hardware provides the best protection against disclosure risks. A hardware security module can let you perform cryptographic operations without allowing the security key to be copied elsewhere.",
+  "src": "source:kubernetes/docs__concepts__security__cloud-native-security.txt",
+  "p": 2,
+  "covers": [
+   "1.2"
+  ]
+ },
+ {
+  "id": "kcsa-public-endpoints",
+  "deck": "overview",
+  "q": "Which three endpoints of a cluster should not be exposed publicly on the Internet?",
+  "a": "The Kubernetes API, the kubelet API, and etcd.",
+  "key": [
+   "Kubernetes API",
+   "kubelet API",
+   "etcd"
+  ],
+  "quote": "[ ] The Kubernetes API, kubelet API and etcd are not exposed publicly on Internet.",
+  "src": "source:kubernetes/docs__concepts__security__security-checklist.txt",
+  "p": 1,
+  "covers": [
+   "1.2"
+  ]
+ },
+ {
+  "id": "kcsa-storage-network-auth",
+  "deck": "overview",
+  "q": "Nodes use network storage. What should happen on the connection between them to protect the storage?",
+  "a": "The connections between the cluster nodes and the network storage should be authenticated.",
+  "key": [
+   "authenticate connections"
+  ],
+  "quote": "To protect storage for your cluster and the applications that run there, you can: […] Authenticate connections between cluster nodes and any network storage they rely upon.",
+  "src": "source:kubernetes/docs__concepts__security__cloud-native-security.txt",
+  "p": 3,
+  "covers": [
+   "1.2"
+  ]
+ },
+ {
+  "id": "kcsa-whitepaper-controls",
+  "deck": "overview",
+  "q": "How does the CNCF white paper on cloud native security organize its security controls and practices?",
+  "a": "By lifecycle phases: it defines controls and practices that are appropriate to different phases.",
+  "key": [
+   "lifecycle phases"
+  ],
+  "quote": "The CNCF white paper on cloud native security defines security controls and practices that are appropriate to different lifecycle phases.",
+  "src": "source:kubernetes/docs__concepts__security__cloud-native-security.txt",
+  "p": 2,
+  "covers": [
+   "1.3"
+  ]
+ },
+ {
+  "id": "kcsa-checklist-limits",
+  "deck": "overview",
+  "q": "A team has ticked every item of a security checklist. Why is that not enough?",
+  "a": "Checklists are not sufficient for a good security posture on their own. Such a posture requires constant attention and improvement; a checklist can be the first step.",
+  "key": [
+   "not sufficient alone",
+   "constant attention",
+   "first step"
+  ],
+  "quote": "Checklists are not sufficient for attaining a good security posture on their own. A good security posture requires constant attention and improvement, but a checklist can be the first step on the never-ending journey towards security preparedness.",
+  "src": "source:kubernetes/docs__concepts__security__security-checklist.txt",
+  "p": 1,
+  "covers": [
+   "1.3"
+  ]
+ },
+ {
+  "id": "kcsa-checklist-evaluate",
+  "deck": "overview",
+  "q": "Why should you not adopt a security checklist unchanged?",
+  "a": "Some recommendations may be too restrictive or too lax for your specific needs. Kubernetes security is not \"one size fits all\", so each category should be evaluated on its merits.",
+  "key": [
+   "too strict or too lax",
+   "evaluate each category"
+  ],
+  "quote": "Some of the recommendations in this checklist may be too restrictive or too lax for your specific security needs. Since Kubernetes security is not \"one size fits all\", each category of checklist items should be evaluated on its merits.",
+  "src": "source:kubernetes/docs__concepts__security__security-checklist.txt",
+  "p": 2,
+  "covers": [
+   "1.3"
+  ]
+ },
+ {
+  "id": "kcsa-threat-model-use",
+  "deck": "overview",
+  "q": "What should a threat model identify, and what do you then use it for?",
+  "a": "It identifies trust boundaries. You then use it to identify risks and determine how to treat them.",
+  "key": [
+   "trust boundaries",
+   "identify risks",
+   "decide treatment"
+  ],
+  "quote": "Build a threat model of your system or application that identifies trust boundaries. Use that threat model to identify risks and determine how to treat them.",
+  "src": "source:kubernetes/docs__concepts__security__cloud-native-security.txt",
+  "p": 1,
+  "covers": [
+   "1.3"
+  ]
+ },
+ {
+  "id": "kcsa-preventative-detective",
+  "deck": "overview",
+  "q": "Which two kinds of controls around Pods, containers, and images can you add with tools from the wider ecosystem?",
+  "a": "Preventative controls and detective controls.",
+  "key": [
+   "preventative",
+   "detective"
+  ],
+  "quote": "You can deploy security controls from the wider ecosystem to implement preventative or detective controls around Pods, their containers, and the images that run in them.",
+  "src": "source:kubernetes/docs__concepts__security.txt",
+  "p": 3,
+  "covers": [
+   "1.3"
+  ]
+ },
+ {
+  "id": "kcsa-native-policy-mechanisms",
+  "deck": "overview",
+  "q": "Name two Kubernetes-native mechanisms for defining security policies and say what each one governs.",
+  "a": "NetworkPolicy gives declarative control over network packet filtering. ValidatingAdmissionPolicy sets declarative restrictions on what changes someone can make using the Kubernetes API.",
+  "key": [
+   "NetworkPolicy: packet filtering",
+   "ValidatingAdmissionPolicy: API changes"
+  ],
+  "quote": "You can define security policies using Kubernetes-native mechanisms, such as NetworkPolicy (declarative control over network packet filtering) or ValidatingAdmissionPolicy (declarative restrictions on what changes someone can make using the Kubernetes API).",
+  "src": "source:kubernetes/docs__concepts__security.txt",
+  "p": 2,
+  "covers": [
+   "1.3"
+  ]
+ },
+ {
+  "id": "kcsa-access-review",
+  "deck": "overview",
+  "q": "According to the Kubernetes security checklist, how often should access be reviewed?",
+  "a": "Periodically, with no more than 24 months between reviews.",
+  "key": [
+   "periodic",
+   "at most 24 months apart"
+  ],
+  "quote": "[ ] A process exists for periodic access review, and reviews occur no more than 24 months apart.",
+  "src": "source:kubernetes/docs__concepts__security__security-checklist.txt",
+  "p": 2,
+  "covers": [
+   "1.3"
+  ]
+ },
+ {
+  "id": "kcsa-certificate-expiry",
+  "deck": "overview",
+  "q": "According to the Kubernetes security checklist, how far in the future may intermediate and leaf certificates expire?",
+  "a": "No more than 3 years.",
+  "key": [
+   "max. 3 years"
+  ],
+  "quote": "[ ] Intermediate and leaf certificates have an expiry date no more than 3 years in the future.",
+  "src": "source:kubernetes/docs__concepts__security__security-checklist.txt",
+  "p": 3,
+  "covers": [
+   "1.3"
+  ]
+ },
+ {
+  "id": "kcsa-short-lived-credentials",
+  "deck": "overview",
+  "q": "Why does rotating credentials frequently and giving them short lifetimes improve security?",
+  "a": "The shorter the lifetime of a secret or credential, the harder it is for an attacker to make use of it.",
+  "key": [
+   "harder to abuse"
+  ],
+  "quote": "The shorter the lifetime of a secret or credential the harder it is for an attacker to make use of that credential. Set short lifetimes on certificates and automate their rotation.",
+  "src": "source:kubernetes/docs__tasks__administer-cluster__securing-a-cluster.txt",
+  "p": 1,
+  "covers": [
+   "1.3"
+  ]
+ },
+ {
+  "id": "kcsa-third-party-permissions",
+  "deck": "overview",
+  "q": "A security integration asks for permission to view all Secrets in the cluster. What does granting this amount to?",
+  "a": "It effectively makes that component a cluster admin. So always review the requested permissions before granting access.",
+  "key": [
+   "effectively cluster admin",
+   "review permissions first"
+  ],
+  "quote": "When enabling an integration, always review the permissions that an extension requests before granting it access. For example, many security integrations may request access to view all secrets on your cluster which is effectively making that component a cluster admin.",
+  "src": "source:kubernetes/docs__tasks__administer-cluster__securing-a-cluster.txt",
+  "p": 2,
+  "covers": [
+   "1.3"
+  ]
+ },
+ {
+  "id": "kcsa-alpha-beta-features",
+  "deck": "overview",
+  "q": "How should you treat alpha and beta features from a security point of view?",
+  "a": "Weigh their value against the possible risk, because they are in active development and may have bugs or limitations that cause vulnerabilities. When in doubt, disable features you do not use.",
+  "key": [
+   "weigh value and risk",
+   "disable unused features"
+  ],
+  "quote": "Alpha and beta Kubernetes features are in active development and may have limitations or bugs that result in security vulnerabilities. Always assess the value an alpha or beta feature may provide against the possible risk to your security posture. When in doubt, disable features you do not use.",
+  "src": "source:kubernetes/docs__tasks__administer-cluster__securing-a-cluster.txt",
+  "p": 2,
+  "covers": [
+   "1.3"
+  ]
+ },
+ {
+  "id": "kcsa-container-vs-vm",
+  "deck": "overview",
+  "q": "Which offers the stronger isolation boundary, a container or a virtual machine, and why?",
+  "a": "The virtual machine. Containers use OS-level virtualization, which is a weaker boundary than the hardware-based virtualization of virtual machines.",
+  "key": [
+   "VM is stronger",
+   "OS-level vs. hardware-based"
+  ],
+  "quote": "Containers utilize OS-level virtualization and hence offer a weaker isolation boundary than virtual machines that utilize hardware-based virtualization.",
+  "src": "source:kubernetes/docs__concepts__security__multi-tenancy.txt",
+  "p": 1,
+  "covers": [
+   "1.4"
+  ]
+ },
+ {
+  "id": "kcsa-sandbox-untrusted-code",
+  "deck": "overview",
+  "q": "Customers may upload and run their own scripts in your cluster. Which isolation technique is often recommended, and how does it typically work?",
+  "a": "Sandboxing. It typically runs each pod in a separate execution environment, such as a virtual machine or a userspace kernel.",
+  "key": [
+   "sandboxing",
+   "VM or userspace kernel"
+  ],
+  "quote": "Sandboxing provides a way to isolate workloads running in a shared cluster. It typically involves running each pod in a separate execution environment such as a virtual machine or a userspace kernel. Sandboxing is often recommended when you are running untrusted code, where workloads are assumed to be malicious.",
+  "src": "source:kubernetes/docs__concepts__security__multi-tenancy.txt",
+  "p": 1,
+  "covers": [
+   "1.4"
+  ]
+ },
+ {
+  "id": "kcsa-hard-soft-tenancy",
+  "deck": "overview",
+  "q": "What do the terms \"hard\" and \"soft\" multi-tenancy imply?",
+  "a": "\"Hard\" implies strong isolation and is often used where tenants do not trust each other. \"Soft\" implies weaker isolation.",
+  "key": [
+   "hard: strong, no trust",
+   "soft: weaker"
+  ],
+  "quote": "The level of isolation offered is sometimes described using terms like “hard” multi-tenancy, which implies strong isolation, and “soft” multi-tenancy, which implies weaker isolation. In particular, \"hard\" multi-tenancy is often used to describe cases where the tenants do not trust each other, often from security and resource sharing perspectives (e.g. guarding against attacks such as data exfiltration or DoS).",
+  "src": "source:kubernetes/docs__concepts__security__multi-tenancy.txt",
+  "p": 2,
+  "covers": [
+   "1.4"
+  ]
+ },
+ {
+  "id": "kcsa-namespace-isolation-scope",
+  "deck": "overview",
+  "q": "What does a Namespace isolate within a cluster?",
+  "a": "Groups of API resources.",
+  "key": [
+   "groups of API resources"
+  ],
+  "quote": "In Kubernetes, a Namespace provides a mechanism for isolating groups of API resources within a single cluster.",
+  "src": "source:kubernetes/docs__concepts__security__multi-tenancy.txt",
+  "p": 1,
+  "covers": [
+   "1.4"
+  ]
+ },
+ {
+  "id": "kcsa-namespace-limits",
+  "deck": "overview",
+  "q": "For which resources does isolation by namespace not work? Give examples.",
+  "a": "For Kubernetes resources that can't be namespaced, such as Custom Resource Definitions, Storage Classes, and Webhooks.",
+  "key": [
+   "non-namespaced resources",
+   "CRDs",
+   "Storage Classes",
+   "Webhooks"
+  ],
+  "quote": "Namespace isolation is well-supported by Kubernetes, has a negligible resource cost, and provides mechanisms to allow tenants to interact appropriately, such as by allowing service-to-service communication. However, it can be difficult to configure, and doesn't apply to Kubernetes resources that can't be namespaced, such as Custom Resource Definitions, Storage Classes, and Webhooks.",
+  "src": "source:kubernetes/docs__concepts__security__multi-tenancy.txt",
+  "p": 2,
+  "covers": [
+   "1.4"
+  ]
+ },
+ {
+  "id": "kcsa-node-isolation-escape",
+  "deck": "overview",
+  "q": "An attacker escapes from a container. What advantage does node isolation between tenants bring?",
+  "a": "The attacker will only have access to the containers and volumes mounted to that node, so the risk of information disclosure is slightly lower.",
+  "key": [
+   "only that node is exposed",
+   "slightly lower risk"
+  ],
+  "quote": "The risk of information disclosure is slightly lower with node isolation because an attacker that manages to escape from a container will only have access to the containers and volumes mounted to that node.",
+  "src": "source:kubernetes/docs__concepts__security__multi-tenancy.txt",
+  "p": 1,
+  "covers": [
+   "1.4"
+  ]
+ },
+ {
+  "id": "kcsa-node-isolation-lateral",
+  "deck": "overview",
+  "q": "Why is node isolation alone no complete protection against a skilled attacker?",
+  "a": "The attacker could use the permissions of the kubelet or of other pods on the node to move laterally in the cluster and reach tenant workloads on other nodes.",
+  "key": [
+   "kubelet permissions",
+   "lateral movement"
+  ],
+  "quote": "A skilled attacker could use the permissions assigned to the kubelet or other pods running on the node to move laterally within the cluster and gain access to tenant workloads running on other nodes.",
+  "src": "source:kubernetes/docs__concepts__security__multi-tenancy.txt",
+  "p": 2,
+  "covers": [
+   "1.4"
+  ]
+ },
+ {
+  "id": "kcsa-virtual-control-plane",
+  "deck": "overview",
+  "q": "When is a virtual control plane per tenant a good option?",
+  "a": "When namespace isolation is insufficient but dedicated clusters are undesirable, for example because of their high maintenance cost.",
+  "key": [
+   "namespaces not enough",
+   "dedicated clusters too costly"
+  ],
+  "quote": "Control plane virtualization allows for isolation of non-namespaced resources at the cost of somewhat higher resource usage and more difficult cross-tenant sharing. It is a good option when namespace isolation is insufficient but dedicated clusters are undesirable, due to the high cost of maintaining them (especially on-prem) or due to their higher overhead and lack of resource sharing.",
+  "src": "source:kubernetes/docs__concepts__security__multi-tenancy.txt",
+  "p": 3,
+  "covers": [
+   "1.4"
+  ]
+ },
+ {
+  "id": "kcsa-virtual-control-plane-gap",
+  "deck": "overview",
+  "q": "Which isolation problems remain when each tenant gets its own virtual control plane?",
+  "a": "Those in the data plane, such as node-level noisy neighbors or security threats. They must still be addressed separately.",
+  "key": [
+   "data plane problems remain"
+  ],
+  "quote": "In addition, per-tenant control planes do not solve isolation problems in the data plane, such as node-level noisy neighbors or security threats. These must still be addressed separately.",
+  "src": "source:kubernetes/docs__concepts__security__multi-tenancy.txt",
+  "p": 3,
+  "covers": [
+   "1.4"
+  ]
+ },
+ {
+  "id": "kcsa-runtimeclass-tradeoff",
+  "deck": "overview",
+  "q": "Part of your workload needs a high level of security assurance. What can RuntimeClass do for it, and what is the price?",
+  "a": "You can schedule those Pods so that they run in a container runtime that uses hardware virtualization. You gain extra isolation at the expense of some additional overhead.",
+  "key": [
+   "runtime with hardware virtualization",
+   "extra isolation",
+   "additional overhead"
+  ],
+  "quote": "You can set a different RuntimeClass between different Pods to provide a balance of performance versus security. For example, if part of your workload deserves a high level of information security assurance, you might choose to schedule those Pods so that they run in a container runtime that uses hardware virtualization. You'd then benefit from the extra isolation of the alternative runtime, at the expense of some additional overhead.",
+  "src": "source:kubernetes/docs__concepts__containers__runtime-class.txt",
+  "p": 2,
+  "covers": [
+   "1.4"
+  ]
+ },
+ {
+  "id": "kcsa-dedicated-cluster",
+  "deck": "overview",
+  "q": "What must the stronger isolation of a dedicated cluster per tenant be weighed against?",
+  "a": "Against the cost and complexity of managing multiple clusters.",
+  "key": [
+   "cost",
+   "complexity"
+  ],
+  "quote": "In more extreme cases, it may be easier or necessary to forgo any cluster-level sharing at all and assign each tenant their dedicated cluster, possibly even running on dedicated hardware if VMs are not considered an adequate security boundary. […] The benefit of stronger tenant isolation must be evaluated against the cost and complexity of managing multiple clusters.",
+  "src": "source:kubernetes/docs__concepts__security__multi-tenancy.txt",
+  "p": 3,
+  "covers": [
+   "1.4"
+  ]
+ },
+ {
+  "id": "kcsa-tag-vs-digest",
+  "deck": "overview",
+  "q": "How does an image digest differ from an image tag when it comes to what the reference points to?",
+  "a": "A digest is a hash of the image's content and is immutable. A tag can be moved to point to different images.",
+  "key": [
+   "digest: hash, immutable",
+   "tag can move"
+  ],
+  "quote": "Digests are a unique identifier for a specific version of an image. Digests are hashes of the image's content, and are immutable. Tags can be moved to point to different images, but digests are fixed.",
+  "src": "source:kubernetes/docs__concepts__containers__images.txt",
+  "p": 1,
+  "covers": [
+   "1.5"
+  ]
+ },
+ {
+  "id": "kcsa-digest-pins-code",
+  "deck": "overview",
+  "q": "Pods of one Deployment suddenly run different code although the image name never changed. What may have happened at the registry, and what prevents it?",
+  "a": "The registry may have changed the code that the tag represents. Specifying the image by digest pins the code, so a change at the registry cannot lead to such a mix.",
+  "key": [
+   "tag content changed",
+   "pin by digest"
+  ],
+  "quote": "When using image tags, if the image registry were to change the code that the tag on that image represents, you might end up with a mix of Pods running the old and new code. An image digest uniquely identifies a specific version of the image, so Kubernetes runs the same code every time it starts a container with that image name and digest specified. Specifying an image by digest pins the code that you run so that a change at the registry cannot lead to that mix of versions.",
+  "src": "source:kubernetes/docs__concepts__containers__images.txt",
+  "p": 2,
+  "covers": [
+   "1.5"
+  ]
+ },
+ {
+  "id": "kcsa-avoid-latest",
+  "deck": "overview",
+  "q": "Why should you avoid the :latest tag in production?",
+  "a": "It is harder to track which version of the image is running and more difficult to roll back properly.",
+  "key": [
+   "version hard to track",
+   "rollback difficult"
+  ],
+  "quote": "You should avoid using the :latest tag when deploying containers in production as it is harder to track which version of the image is running and more difficult to roll back properly.",
+  "src": "source:kubernetes/docs__concepts__containers__images.txt",
+  "p": 2,
+  "covers": [
+   "1.5"
+  ]
+ },
+ {
+  "id": "kcsa-private-registry",
+  "deck": "overview",
+  "q": "How can you restrict access to your container images?",
+  "a": "Place them in a private registry that only allows authorized clients to pull images.",
+  "key": [
+   "private registry",
+   "authorized clients only"
+  ],
+  "quote": "Restrict access to artifacts. Place container images in a private registry that only allows authorized clients to pull images.",
+  "src": "source:kubernetes/docs__concepts__security__cloud-native-security.txt",
+  "p": 1,
+  "covers": [
+   "1.5"
+  ]
+ },
+ {
+  "id": "kcsa-image-scan-time",
+  "deck": "overview",
+  "q": "When should an image be scanned for vulnerabilities, and where is that usually done?",
+  "a": "Before it is deployed to a cluster, usually as part of the deployment process in a CI/CD pipeline.",
+  "key": [
+   "before deployment",
+   "CI/CD pipeline"
+  ],
+  "quote": "Image scanning should be completed before deploying a container image to a cluster and is usually done as part of the deployment process in a CI/CD pipeline.",
+  "src": "source:kubernetes/docs__concepts__security__security-checklist.txt",
+  "p": 2,
+  "covers": [
+   "1.5"
+  ]
+ },
+ {
+  "id": "kcsa-signature-admission",
+  "deck": "overview",
+  "q": "How can a cluster ensure at deploy time that an image is authentic and unmodified?",
+  "a": "An admission controller can automatically verify the image signature to validate its authenticity and integrity.",
+  "key": [
+   "admission controller",
+   "verifies signature"
+  ],
+  "quote": "Image signatures can also be automatically verified with an admission controller at deploy time to validate their authenticity and integrity.",
+  "src": "source:kubernetes/docs__concepts__security__security-checklist.txt",
+  "p": 1,
+  "covers": [
+   "1.5"
+  ]
+ },
+ {
+  "id": "kcsa-imagepullsecrets-namespace",
+  "deck": "overview",
+  "q": "A Secret with registry credentials exists in namespace \"build\", but the Pod runs in \"shop\". Can the Pod use it through imagePullSecrets?",
+  "a": "No. All imagePullSecrets must be Secrets that exist in the same namespace as the Pod.",
+  "key": [
+   "same namespace required"
+  ],
+  "quote": "Kubernetes supports specifying container image registry keys on a Pod. All imagePullSecrets must be Secrets that exist in the same Namespace as the Pod.",
+  "src": "source:kubernetes/docs__concepts__containers__images.txt",
+  "p": 2,
+  "covers": [
+   "1.5"
+  ]
+ },
+ {
+  "id": "kcsa-alwayspullimages-tenants",
+  "deck": "overview",
+  "q": "In a multi-tenant cluster each tenant has its own private registry. Why should the AlwaysPullImages admission controller be active?",
+  "a": "Otherwise, all Pods of all tenants potentially have access to all images.",
+  "key": [
+   "otherwise access to all images"
+  ],
+  "quote": "A multi-tenant cluster where each tenant needs own private registry. - Ensure AlwaysPullImages admission controller is active. Otherwise, all Pods of all tenants potentially have access to all images.",
+  "src": "source:kubernetes/docs__concepts__containers__images.txt",
+  "p": 1,
+  "covers": [
+   "1.5"
+  ]
+ },
+ {
+  "id": "kcsa-no-shell-in-image",
+  "deck": "overview",
+  "q": "Why can production images do without shells and debugging utilities?",
+  "a": "Because an ephemeral debug container can be used for troubleshooting. The image should contain only the bare minimum to run its program.",
+  "key": [
+   "bare minimum",
+   "ephemeral debug container"
+  ],
+  "quote": "Container image should contain the bare minimum to run the program they package. Preferably, only the program and its dependencies, building the image from the minimal possible base. In particular, image used in production should not contain shells or debugging utilities, as an ephemeral debug container can be used for troubleshooting.",
+  "src": "source:kubernetes/docs__concepts__security__security-checklist.txt",
+  "p": 2,
+  "covers": [
+   "1.5"
+  ]
+ },
+ {
+  "id": "kcsa-k8s-artifacts-signed",
+  "deck": "overview",
+  "q": "How does the Kubernetes release process sign its binary artifacts?",
+  "a": "It signs all of them using cosign's keyless signing.",
+  "key": [
+   "cosign",
+   "keyless signing"
+  ],
+  "quote": "The Kubernetes release process signs all binary artifacts (tarballs, SPDX files, standalone binaries) by using cosign's keyless signing.",
+  "src": "source:kubernetes/docs__tasks__administer-cluster__verify-signed-artifacts.txt",
+  "p": 3,
+  "covers": [
+   "1.5"
+  ]
+ },
+ {
+  "id": "kcsa-k8s-provenance-file",
+  "deck": "overview",
+  "q": "What does the provenance.json file of a Kubernetes release record?",
+  "a": "The digest of every binary and release tarball, the builder, and the Kubernetes source commit that the release was built from.",
+  "key": [
+   "digests",
+   "builder",
+   "source commit"
+  ],
+  "quote": "The provenance.json file is a Sigstore bundle signed by the release process. It lists the digest of every binary and release tarball, and records the builder and the Kubernetes source commit that the release was built from.",
+  "src": "source:kubernetes/docs__tasks__administer-cluster__verify-signed-artifacts.txt",
+  "p": 3,
+  "covers": [
+   "1.5"
+  ]
+ },
+ {
+  "id": "kcsa-non-root-app",
+  "deck": "overview",
+  "q": "An application does not need host information and would run as root without problems. Why should its container still be written for a non-root user?",
+  "a": "Because of the privileges associated with the root user.",
+  "key": [
+   "root has privileges"
+  ],
+  "quote": "Generally, most application workloads need limited access to host resources so they can successfully run as a root process (uid 0) without access to host information. However, considering the privileges associated with the root user, you should write application containers to run as a non-root user.",
+  "src": "source:kubernetes/docs__tasks__administer-cluster__securing-a-cluster.txt",
+  "p": 1,
+  "covers": [
+   "1.6"
+  ]
+ },
+ {
+  "id": "kcsa-disable-privilege-escalation",
+  "deck": "overview",
+  "q": "With which setting do you disable privilege escalation for a container?",
+  "a": "allowPrivilegeEscalation: false",
+  "key": [
+   "allowPrivilegeEscalation: false"
+  ],
+  "quote": "[ ] Disable privilege escalations using allowPrivilegeEscalation: false.",
+  "src": "source:kubernetes/docs__concepts__security__application-security-checklist.txt",
+  "p": 1,
+  "covers": [
+   "1.6"
+  ]
+ },
+ {
+  "id": "kcsa-drop-capabilities",
+  "deck": "overview",
+  "q": "Which capabilities should an application's container keep?",
+  "a": "Only the specific ones needed for its operation: drop all capabilities, then add those back.",
+  "key": [
+   "drop all",
+   "add back only what is needed"
+  ],
+  "quote": "[ ] Drop all capabilities from the containers and add back only specific ones that are needed for operation of the container.",
+  "src": "source:kubernetes/docs__concepts__security__application-security-checklist.txt",
+  "p": 1,
+  "covers": [
+   "1.6"
+  ]
+ },
+ {
+  "id": "kcsa-readonly-rootfs",
+  "deck": "overview",
+  "q": "Nothing inside the container should be able to write to its root filesystem. Which setting do you need?",
+  "a": "readOnlyRootFilesystem: true",
+  "key": [
+   "readOnlyRootFilesystem: true"
+  ],
+  "quote": "[ ] Configure the root filesystem to be read-only with readOnlyRootFilesystem: true.",
+  "src": "source:kubernetes/docs__concepts__security__application-security-checklist.txt",
+  "p": 2,
+  "covers": [
+   "1.6"
+  ]
+ },
+ {
+  "id": "kcsa-own-serviceaccount",
+  "deck": "overview",
+  "q": "Which ServiceAccount should a microservice use?",
+  "a": "One created for it. The default ServiceAccount should be avoided, and each workload or microservice should get its own.",
+  "key": [
+   "not the default one",
+   "one per workload"
+  ],
+  "quote": "[ ] Avoid using the default ServiceAccount. Instead, create ServiceAccounts for each workload or microservice.",
+  "src": "source:kubernetes/docs__concepts__security__application-security-checklist.txt",
+  "p": 2,
+  "covers": [
+   "1.6"
+  ]
+ },
+ {
+  "id": "kcsa-automount-token-false",
+  "deck": "overview",
+  "q": "When should automountServiceAccountToken be set to false?",
+  "a": "Always, unless the pod specifically requires access to the Kubernetes API to operate.",
+  "key": [
+   "unless API access is needed"
+  ],
+  "quote": "[ ] automountServiceAccountToken should be set to false unless the pod specifically requires access to the Kubernetes API to operate.",
+  "src": "source:kubernetes/docs__concepts__security__application-security-checklist.txt",
+  "p": 2,
+  "covers": [
+   "1.6"
+  ]
+ },
+ {
+  "id": "kcsa-justified-automation",
+  "deck": "overview",
+  "q": "Name two kinds of advanced security automation. Under what condition should you incorporate them?",
+  "a": "Fuzzing and security chaos engineering. You should incorporate them where it's justified.",
+  "key": [
+   "fuzzing",
+   "security chaos engineering",
+   "where justified"
+  ],
+  "quote": "Incorporate advanced security automation, such as fuzzing and security chaos engineering, where it's justified.",
+  "src": "source:kubernetes/docs__concepts__security__cloud-native-security.txt",
+  "p": 3,
+  "covers": [
+   "1.6"
+  ]
+ },
+ {
+  "id": "kcsa-limits-against-dos",
+  "deck": "overview",
+  "q": "How do memory and CPU limits on a workload contribute to security?",
+  "a": "They restrict the memory and CPU a pod can consume on a node and thereby prevent potential DoS attacks from malicious or breached workloads.",
+  "key": [
+   "restrict consumption",
+   "prevent DoS"
+  ],
+  "quote": "Memory and CPU limits should be set in order to restrict the memory and CPU resources a pod can consume on a node, and therefore prevent potential DoS attacks from malicious or breached workloads.",
+  "src": "source:kubernetes/docs__concepts__security__security-checklist.txt",
+  "p": 1,
+  "covers": [
+   "1.6"
+  ]
+ },
+ {
+  "id": "kcsa-env-secret-leak",
+  "deck": "overview",
+  "q": "An application can get a secret as an environment variable or as a file. Which way is more prone to leakage, and why?",
+  "a": "The environment variable might be more prone, due to crash dumps in logs and because environment variables are non-confidential in Linux. Files have a permission mechanism.",
+  "key": [
+   "environment variable",
+   "crash dumps in logs",
+   "files have permissions"
+  ],
+  "quote": "Please note that the environment variable method might be more prone to leakage due to crash dumps in logs and the non-confidential nature of environment variable in Linux, as opposed to the permission mechanism on files.",
+  "src": "source:kubernetes/docs__concepts__security__security-checklist.txt",
+  "p": 2,
+  "covers": [
+   "1.6"
+  ]
+ },
+ {
+  "id": "kcsa-networkpolicy-assumption",
+  "deck": "overview",
+  "q": "You write an application that users deploy to different clusters. What should you consider about NetworkPolicy?",
+  "a": "Whether you can assume that NetworkPolicy is available and enforced in those clusters.",
+  "key": [
+   "may not be available or enforced"
+  ],
+  "quote": "Make sure that your cluster provides and enforces NetworkPolicy. If you are writing an application that users will deploy to different clusters, consider whether you can assume that NetworkPolicy is available and enforced.",
+  "src": "source:kubernetes/docs__concepts__security__application-security-checklist.txt",
+  "p": 3,
+  "covers": [
+   "1.6"
+  ]
+ }
+]

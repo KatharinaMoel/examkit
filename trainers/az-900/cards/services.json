@@ -1,0 +1,2837 @@
+[
+ {
+  "id": "az9-region-definition",
+  "deck": "services",
+  "q": "What is an Azure region?",
+  "a": "A geographical area that contains at least one, but potentially multiple datacenters that are nearby and networked together with a low-latency network.",
+  "key": [
+   "geographical area",
+   "one or more datacenters",
+   "low-latency network"
+  ],
+  "quote": "A region is a geographical area on the planet that contains at least one, but potentially multiple datacenters that are nearby and networked together with a low-latency network.",
+  "src": "source:ms-learn/wwl-azure__describe-core-architectural-components-of-azure__5-describe-azure-physical-infrastructure.txt",
+  "p": 1,
+  "covers": [
+   "2.1"
+  ]
+ },
+ {
+  "id": "az9-region-service-availability",
+  "deck": "services",
+  "q": "You want a specific virtual machine size. Why does your choice of region matter?",
+  "a": "Because some services or VM features, such as specific VM sizes or storage types, are only available in certain regions.",
+  "key": [
+   "not everything in every region",
+   "VM sizes",
+   "storage types"
+  ],
+  "quote": "Some services or virtual machine (VM) features are only available in certain regions, such as specific VM sizes or storage types.",
+  "src": "source:ms-learn/wwl-azure__describe-core-architectural-components-of-azure__5-describe-azure-physical-infrastructure.txt",
+  "p": 2,
+  "covers": [
+   "2.1"
+  ]
+ },
+ {
+  "id": "az9-region-global-services",
+  "deck": "services",
+  "q": "Name an Azure service that doesn't require you to select a particular region.",
+  "a": "For example Microsoft Entra ID, Azure Traffic Manager or Azure DNS.",
+  "key": [
+   "Microsoft Entra ID",
+   "Azure Traffic Manager",
+   "Azure DNS"
+  ],
+  "quote": "There are also some global Azure services that don't require you to select a particular region, such as Microsoft Entra ID, Azure Traffic Manager, and Azure DNS.",
+  "src": "source:ms-learn/wwl-azure__describe-core-architectural-components-of-azure__5-describe-azure-physical-infrastructure.txt",
+  "p": 3,
+  "covers": [
+   "2.1"
+  ]
+ },
+ {
+  "id": "az9-region-pair-definition",
+  "deck": "services",
+  "q": "Where is the partner region of a paired Azure region typically located?",
+  "a": "Within the same geography (such as US, Europe or Asia), at least 300 miles away.",
+  "key": [
+   "same geography",
+   "at least 300 miles away"
+  ],
+  "quote": "Most Azure regions are paired with another region within the same geography (such as US, Europe, or Asia) at least 300 miles away.",
+  "src": "source:ms-learn/wwl-azure__describe-core-architectural-components-of-azure__5-describe-azure-physical-infrastructure.txt",
+  "p": 1,
+  "covers": [
+   "2.1"
+  ]
+ },
+ {
+  "id": "az9-region-pair-purpose",
+  "deck": "services",
+  "q": "Against what kind of events does replication to a paired region help?",
+  "a": "Events that affect an entire region, such as natural disasters, civil unrest, power outages or physical network outages.",
+  "key": [
+   "events hitting a whole region",
+   "natural disasters",
+   "power or network outages"
+  ],
+  "quote": "Most Azure regions are paired with another region within the same geography (such as US, Europe, or Asia) at least 300 miles away. This approach allows for the replication of resources across a geography that helps reduce the likelihood of interruptions because of events such as natural disasters, civil unrest, power outages, or physical network outages that affect an entire region.",
+  "src": "source:ms-learn/wwl-azure__describe-core-architectural-components-of-azure__5-describe-azure-physical-infrastructure.txt",
+  "p": 1,
+  "covers": [
+   "2.1"
+  ]
+ },
+ {
+  "id": "az9-region-pair-not-automatic",
+  "deck": "services",
+  "q": "Can you rely on every Azure service to replicate its data to another region by itself?",
+  "a": "No. Not all Azure services automatically replicate data or fall back from a failed region. In these scenarios the customer must configure recovery and replication.",
+  "key": [
+   "not all services replicate automatically",
+   "customer must configure it"
+  ],
+  "quote": "Not all Azure services automatically replicate data or automatically fall back from a failed region to cross-replicate to another enabled region. In these scenarios, recovery and replication must be configured by the customer.",
+  "src": "source:ms-learn/wwl-azure__describe-core-architectural-components-of-azure__5-describe-azure-physical-infrastructure.txt",
+  "p": 2,
+  "covers": [
+   "2.1"
+  ]
+ },
+ {
+  "id": "az9-region-pair-updates",
+  "deck": "services",
+  "q": "How are planned Azure updates rolled out to paired regions, and why?",
+  "a": "One region at a time, to minimize downtime and the risk of application outage.",
+  "key": [
+   "one region at a time",
+   "less downtime and outage risk"
+  ],
+  "quote": "Planned Azure updates are rolled out to paired regions one region at a time to minimize downtime and risk of application outage.",
+  "src": "source:ms-learn/wwl-azure__describe-core-architectural-components-of-azure__5-describe-azure-physical-infrastructure.txt",
+  "p": 3,
+  "covers": [
+   "2.1"
+  ]
+ },
+ {
+  "id": "az9-region-pair-priority",
+  "deck": "services",
+  "q": "After an extensive Azure outage, how do region pairs influence recovery?",
+  "a": "One region out of every pair is prioritized, so that at least one is restored as quickly as possible for applications hosted in that pair.",
+  "key": [
+   "one region per pair prioritized"
+  ],
+  "quote": "If an extensive Azure outage occurs, one region out of every pair is prioritized to make sure at least one is restored as quickly as possible for applications hosted in that region pair.",
+  "src": "source:ms-learn/wwl-azure__describe-core-architectural-components-of-azure__5-describe-azure-physical-infrastructure.txt",
+  "p": 3,
+  "covers": [
+   "2.1"
+  ]
+ },
+ {
+  "id": "az9-region-sovereign-purpose",
+  "deck": "services",
+  "q": "What are sovereign regions, and why might you need one?",
+  "a": "Instances of Azure that are isolated from the main instance of Azure. You may need one for compliance or legal purposes.",
+  "key": [
+   "isolated from main Azure",
+   "compliance or legal purposes"
+  ],
+  "quote": "Sovereign regions are instances of Azure that are isolated from the main instance of Azure. You may need to use a sovereign region for compliance or legal purposes.",
+  "src": "source:ms-learn/wwl-azure__describe-core-architectural-components-of-azure__5-describe-azure-physical-infrastructure.txt",
+  "p": 1,
+  "covers": [
+   "2.1"
+  ]
+ },
+ {
+  "id": "az9-region-sovereign-us-gov",
+  "deck": "services",
+  "q": "Who are the US sovereign regions such as US Gov Virginia for, and who operates their datacenters?",
+  "a": "They are for U.S. government agencies and partners; screened U.S. personnel operate the datacenters.",
+  "key": [
+   "U.S. government agencies and partners",
+   "screened U.S. personnel"
+  ],
+  "quote": "Azure sovereign regions include:\n- US DoD Central, US Gov Virginia, US Gov Arizona, and more: These regions are physical and logical network-isolated instances of Azure for U.S. government agencies and partners. These datacenters are operated by screened U.S. personnel and include additional compliance certifications.",
+  "src": "source:ms-learn/wwl-azure__describe-core-architectural-components-of-azure__5-describe-azure-physical-infrastructure.txt",
+  "p": 2,
+  "covers": [
+   "2.1"
+  ]
+ },
+ {
+  "id": "az9-region-one-way-pair",
+  "deck": "services",
+  "q": "Most region pairs back each other up. What is different in a one-direction pairing such as Brazil South?",
+  "a": "The primary region does not provide backup for its secondary region.",
+  "key": [
+   "backup in one direction only"
+  ],
+  "quote": "Most regions are paired in two directions, meaning they are the backup for the region that provides a backup for them (West US and East US back each other up). However, some regions, such as Brazil South, are paired in only one direction. In a one-direction pairing, the Primary region does not provide backup for its secondary region.",
+  "src": "source:ms-learn/wwl-azure__describe-core-architectural-components-of-azure__5-describe-azure-physical-infrastructure.txt",
+  "p": 3,
+  "covers": [
+   "2.1"
+  ]
+ },
+ {
+  "id": "az9-az-definition",
+  "deck": "services",
+  "q": "What is an availability zone made of, and what does it have of its own?",
+  "a": "One or more datacenters within an Azure region, equipped with independent power, cooling and networking.",
+  "key": [
+   "one or more datacenters",
+   "within a region",
+   "independent power, cooling, networking"
+  ],
+  "quote": "Availability zones are physically separate datacenters within an Azure region. Each availability zone is made up of one or more datacenters equipped with independent power, cooling, and networking.",
+  "src": "source:ms-learn/wwl-azure__describe-core-architectural-components-of-azure__5-describe-azure-physical-infrastructure.txt",
+  "p": 1,
+  "covers": [
+   "2.2"
+  ]
+ },
+ {
+  "id": "az9-az-isolation-boundary",
+  "deck": "services",
+  "q": "What happens to the other availability zone when one zone goes down, and why?",
+  "a": "It continues working, because an availability zone is set up to be an isolation boundary.",
+  "key": [
+   "isolation boundary",
+   "other zone keeps working"
+  ],
+  "quote": "An availability zone is set up to be an isolation boundary. If one zone goes down, the other continues working.",
+  "src": "source:ms-learn/wwl-azure__describe-core-architectural-components-of-azure__5-describe-azure-physical-infrastructure.txt",
+  "p": 2,
+  "covers": [
+   "2.2"
+  ]
+ },
+ {
+  "id": "az9-az-minimum-three",
+  "deck": "services",
+  "q": "How many separate availability zones does a region that is enabled for them have, and do all Azure regions have them?",
+  "a": "A minimum of three. Not all Azure regions currently support availability zones.",
+  "key": [
+   "at least three",
+   "not all regions"
+  ],
+  "quote": "To ensure resiliency, a minimum of three separate availability zones are present in all availability zone-enabled regions. However, not all Azure Regions currently support availability zones.",
+  "src": "source:ms-learn/wwl-azure__describe-core-architectural-components-of-azure__5-describe-azure-physical-infrastructure.txt",
+  "p": 1,
+  "covers": [
+   "2.2"
+  ]
+ },
+ {
+  "id": "az9-az-connection",
+  "deck": "services",
+  "q": "How are availability zones connected with each other?",
+  "a": "Through high-speed, private fiber-optic networks.",
+  "key": [
+   "high-speed",
+   "private fiber-optic"
+  ],
+  "quote": "Availability zones are connected through high-speed, private fiber-optic networks.",
+  "src": "source:ms-learn/wwl-azure__describe-core-architectural-components-of-azure__5-describe-azure-physical-infrastructure.txt",
+  "p": 3,
+  "covers": [
+   "2.2"
+  ]
+ },
+ {
+  "id": "az9-az-cost",
+  "deck": "services",
+  "q": "You replicate your resources to other zones in the region. What should you keep in mind about the bill?",
+  "a": "There could be a cost to duplicating your services and transferring data between zones.",
+  "key": [
+   "duplicated services may cost",
+   "data transfer may cost"
+  ],
+  "quote": "You place your VMs, storage, databases, and other resources in one availability zone and replicate them to other zones within the same region. Keep in mind that there could be a cost to duplicating your services and transferring data between zones.",
+  "src": "source:ms-learn/wwl-azure__describe-core-architectural-components-of-azure__5-describe-azure-physical-infrastructure.txt",
+  "p": 3,
+  "covers": [
+   "2.2"
+  ]
+ },
+ {
+  "id": "az9-az-zonal-vs-redundant",
+  "deck": "services",
+  "q": "What is the difference between zonal and zone-redundant services?",
+  "a": "With zonal services you pin the resource to a specific zone. With zone-redundant services the platform replicates automatically across zones.",
+  "key": [
+   "zonal: pinned to one zone",
+   "zone-redundant: automatic replication"
+  ],
+  "quote": "Azure services that support availability zones fall into three categories:\n- Zonal services: You pin the resource to a specific zone (for example, VMs, managed disks, IP addresses).\n- Zone-redundant services: The platform replicates automatically across zones (for example, zone-redundant storage, SQL Database).",
+  "src": "source:ms-learn/wwl-azure__describe-core-architectural-components-of-azure__5-describe-azure-physical-infrastructure.txt",
+  "p": 2,
+  "covers": [
+   "2.2"
+  ]
+ },
+ {
+  "id": "az9-az-not-enough",
+  "deck": "services",
+  "q": "Your workload is spread over availability zones. Why might you still want a region pair?",
+  "a": "Because an event could be so large that it impacts multiple availability zones in a single region; region pairs provide further resilience.",
+  "key": [
+   "event may hit several zones",
+   "region pairs add resilience"
+  ],
+  "quote": "Even with the additional resiliency that availability zones provide, it’s possible that an event could be so large that it impacts multiple availability zones in a single region. To provide even further resilience, Azure has Region Pairs.",
+  "src": "source:ms-learn/wwl-azure__describe-core-architectural-components-of-azure__5-describe-azure-physical-infrastructure.txt",
+  "p": 2,
+  "covers": [
+   "2.2"
+  ]
+ },
+ {
+  "id": "az9-dc-contents",
+  "deck": "services",
+  "q": "What are Azure's datacenters, physically speaking?",
+  "a": "Facilities with servers arranged in racks, with dedicated power, cooling and networking infrastructure.",
+  "key": [
+   "servers in racks",
+   "dedicated power, cooling, networking"
+  ],
+  "quote": "The physical infrastructure for Azure starts with datacenters. These datacenters are facilities with servers arranged in racks, with dedicated power, cooling, and networking infrastructure — similar to an on-premises datacenter, but at a much larger scale.",
+  "src": "source:ms-learn/wwl-azure__describe-core-architectural-components-of-azure__5-describe-azure-physical-infrastructure.txt",
+  "p": 1,
+  "covers": [
+   "2.3"
+  ]
+ },
+ {
+  "id": "az9-dc-vs-on-premises",
+  "deck": "services",
+  "q": "How does an Azure datacenter compare with an on-premises datacenter?",
+  "a": "It is similar, but at a much larger scale.",
+  "key": [
+   "similar",
+   "much larger scale"
+  ],
+  "quote": "The physical infrastructure for Azure starts with datacenters. These datacenters are facilities with servers arranged in racks, with dedicated power, cooling, and networking infrastructure — similar to an on-premises datacenter, but at a much larger scale.",
+  "src": "source:ms-learn/wwl-azure__describe-core-architectural-components-of-azure__5-describe-azure-physical-infrastructure.txt",
+  "p": 3,
+  "covers": [
+   "2.3"
+  ]
+ },
+ {
+  "id": "az9-dc-no-direct-interaction",
+  "deck": "services",
+  "q": "Can you pick an individual Azure datacenter and work with it directly? How are datacenters organized instead?",
+  "a": "No, you don't interact with individual datacenters directly. They are grouped into Azure regions and availability zones.",
+  "key": [
+   "no direct interaction",
+   "grouped into regions and zones"
+  ],
+  "quote": "However, you don't interact with individual datacenters directly. Instead, datacenters are grouped into Azure Regions and Azure Availability Zones that provide resiliency and reliability for your workloads.",
+  "src": "source:ms-learn/wwl-azure__describe-core-architectural-components-of-azure__5-describe-azure-physical-infrastructure.txt",
+  "p": 1,
+  "covers": [
+   "2.3"
+  ]
+ },
+ {
+  "id": "az9-dc-physical-security",
+  "deck": "services",
+  "q": "What is the first line of defense for computing hardware in a datacenter?",
+  "a": "Physically securing access to buildings and controlling access to the hardware within the datacenter.",
+  "key": [
+   "secure building access",
+   "control hardware access"
+  ],
+  "quote": "Physically securing access to buildings and controlling access to computing hardware within the datacenter are the first line of defense.",
+  "src": "source:ms-learn/wwl-azure__describe-azure-identity-access-security__8-describe-defense-depth.txt",
+  "p": 2,
+  "covers": [
+   "2.3"
+  ]
+ },
+ {
+  "id": "az9-dc-china-operator",
+  "deck": "services",
+  "q": "Azure's regions in China are available through a partnership with 21Vianet. What does this mean for the datacenters there?",
+  "a": "Microsoft doesn't directly maintain them.",
+  "key": [
+   "not directly maintained by Microsoft"
+  ],
+  "quote": "Azure sovereign regions include: […] China East, China North, and more: These regions are available through a unique partnership between Microsoft and 21Vianet, whereby Microsoft doesn't directly maintain the datacenters.",
+  "src": "source:ms-learn/wwl-azure__describe-core-architectural-components-of-azure__5-describe-azure-physical-infrastructure.txt",
+  "p": 3,
+  "covers": [
+   "2.3"
+  ]
+ },
+ {
+  "id": "az9-resource-definition",
+  "deck": "services",
+  "q": "What counts as a resource in Azure? Give examples.",
+  "a": "Anything you create, provision or deploy, for example VMs, virtual networks, databases and Azure AI services.",
+  "key": [
+   "anything created, provisioned, deployed",
+   "VMs, virtual networks, databases"
+  ],
+  "quote": "A resource is the basic building block of Azure. Anything you create, provision, or deploy is a resource. VMs, virtual networks, databases, and Azure AI services are all examples of resources.",
+  "src": "source:ms-learn/wwl-azure__describe-core-architectural-components-of-azure__6-describe-azure-management-infrastructure.txt",
+  "p": 1,
+  "covers": [
+   "2.4"
+  ]
+ },
+ {
+  "id": "az9-rg-exactly-one",
+  "deck": "services",
+  "q": "Can a resource sit in two resource groups at once, or in none?",
+  "a": "Neither. Every resource must belong to exactly one resource group and is only associated with one group at a time.",
+  "key": [
+   "exactly one group"
+  ],
+  "quote": "Every resource must belong to exactly one resource group. You can move some resources between groups, but a resource is only associated with one group at a time.",
+  "src": "source:ms-learn/wwl-azure__describe-core-architectural-components-of-azure__6-describe-azure-management-infrastructure.txt",
+  "p": 1,
+  "covers": [
+   "2.4"
+  ]
+ },
+ {
+  "id": "az9-rg-nesting-renaming",
+  "deck": "services",
+  "q": "Why should you choose a clear naming convention for resource groups from the start, and can you put one group inside another?",
+  "a": "They can't be renamed after creation. They also can't be nested.",
+  "key": [
+   "no renaming",
+   "no nesting"
+  ],
+  "quote": "Resource groups can't be nested, and they can't be renamed after creation, so choose a clear naming convention from the start.",
+  "src": "source:ms-learn/wwl-azure__describe-core-architectural-components-of-azure__6-describe-azure-management-infrastructure.txt",
+  "p": 2,
+  "covers": [
+   "2.4"
+  ]
+ },
+ {
+  "id": "az9-rg-delete-effect",
+  "deck": "services",
+  "q": "What happens to the resources when you delete their resource group?",
+  "a": "Everything in the group is deleted.",
+  "key": [
+   "all contents deleted"
+  ],
+  "quote": "Actions you apply to a resource group affect all resources inside it. Deleting a resource group deletes everything in it.",
+  "src": "source:ms-learn/wwl-azure__describe-core-architectural-components-of-azure__6-describe-azure-management-infrastructure.txt",
+  "p": 1,
+  "covers": [
+   "2.4"
+  ]
+ },
+ {
+  "id": "az9-rg-access-effect",
+  "deck": "services",
+  "q": "You grant a colleague access to a resource group. What does this access cover?",
+  "a": "All resources in the group.",
+  "key": [
+   "all resources in the group"
+  ],
+  "quote": "Actions you apply to a resource group affect all resources inside it. Deleting a resource group deletes everything in it. Granting or denying access applies to all its resources.",
+  "src": "source:ms-learn/wwl-azure__describe-core-architectural-components-of-azure__6-describe-azure-management-infrastructure.txt",
+  "p": 2,
+  "covers": [
+   "2.4"
+  ]
+ },
+ {
+  "id": "az9-rg-per-project",
+  "deck": "services",
+  "q": "Several projects run side by side. What is the advantage of giving each one its own resource group?",
+  "a": "Each team only sees and manages its own resources.",
+  "key": [
+   "team sees and manages only its own"
+  ],
+  "quote": "If you're running multiple projects, create a separate resource group for each so each team only sees and manages its own resources.",
+  "src": "source:ms-learn/wwl-azure__describe-core-architectural-components-of-azure__6-describe-azure-management-infrastructure.txt",
+  "p": 3,
+  "covers": [
+   "2.4"
+  ]
+ },
+ {
+  "id": "az9-subscription-purpose",
+  "deck": "services",
+  "q": "Subscriptions in Azure are a unit of what? Name all three aspects.",
+  "a": "Management, billing and scale.",
+  "key": [
+   "management",
+   "billing",
+   "scale"
+  ],
+  "quote": "In Azure, subscriptions are a unit of management, billing, and scale.",
+  "src": "source:ms-learn/wwl-azure__describe-core-architectural-components-of-azure__6-describe-azure-management-infrastructure.txt",
+  "p": 1,
+  "covers": [
+   "2.5"
+  ]
+ },
+ {
+  "id": "az9-subscription-required",
+  "deck": "services",
+  "q": "How many subscriptions does an Azure account need, and how many can it have?",
+  "a": "Only one is required, but an account can have multiple subscriptions.",
+  "key": [
+   "one required",
+   "multiple possible"
+  ],
+  "quote": "An account can have multiple subscriptions, but only one is required.",
+  "src": "source:ms-learn/wwl-azure__describe-core-architectural-components-of-azure__6-describe-azure-management-infrastructure.txt",
+  "p": 1,
+  "covers": [
+   "2.5"
+  ]
+ },
+ {
+  "id": "az9-subscription-boundaries",
+  "deck": "services",
+  "q": "Which two types of subscription boundaries are there, and what does each one do?",
+  "a": "The billing boundary determines how an Azure account is billed. The access control boundary means that Azure applies access-management policies at the subscription level.",
+  "key": [
+   "billing boundary",
+   "access control boundary"
+  ],
+  "quote": "There are two types of subscription boundaries:\n- Billing boundary: Determines how an Azure account is billed. […] Access control boundary: Azure applies access-management policies at the subscription level.",
+  "src": "source:ms-learn/wwl-azure__describe-core-architectural-components-of-azure__6-describe-azure-management-infrastructure.txt",
+  "p": 2,
+  "covers": [
+   "2.5"
+  ]
+ },
+ {
+  "id": "az9-subscription-invoices",
+  "deck": "services",
+  "q": "Your finance team wants separate invoices for two parts of the business. Why can separate subscriptions help?",
+  "a": "Azure generates separate billing reports and invoices for each subscription.",
+  "key": [
+   "separate reports and invoices per subscription"
+  ],
+  "quote": "You can create multiple subscriptions for different billing requirements. Azure generates separate billing reports and invoices for each subscription.",
+  "src": "source:ms-learn/wwl-azure__describe-core-architectural-components-of-azure__6-describe-azure-management-infrastructure.txt",
+  "p": 2,
+  "covers": [
+   "2.5"
+  ]
+ },
+ {
+  "id": "az9-subscription-dev-prod",
+  "deck": "services",
+  "q": "What can differ between a subscription for development and one for production?",
+  "a": "Each can have different spending limits and access rules.",
+  "key": [
+   "spending limits",
+   "access rules"
+  ],
+  "quote": "For example, you might create one subscription for your development work and another for production, each with different spending limits and access rules.",
+  "src": "source:ms-learn/wwl-azure__describe-core-architectural-components-of-azure__6-describe-azure-management-infrastructure.txt",
+  "p": 2,
+  "covers": [
+   "2.5"
+  ]
+ },
+ {
+  "id": "az9-subscription-account-link",
+  "deck": "services",
+  "q": "An Azure subscription links to an Azure account. What is that account?",
+  "a": "An identity in Microsoft Entra ID or in a directory that Microsoft Entra ID trusts.",
+  "key": [
+   "identity",
+   "Microsoft Entra ID",
+   "or a trusted directory"
+  ],
+  "quote": "An Azure subscription links to an Azure account, which is an identity in Microsoft Entra ID or in a directory that Microsoft Entra ID trusts.",
+  "src": "source:ms-learn/wwl-azure__describe-core-architectural-components-of-azure__6-describe-azure-management-infrastructure.txt",
+  "p": 3,
+  "covers": [
+   "2.5"
+  ]
+ },
+ {
+  "id": "az9-mg-why",
+  "deck": "services",
+  "q": "When do resource groups and subscriptions stop being enough, so that management groups become useful?",
+  "a": "When you have many subscriptions across multiple teams or geographies and need to manage access and policies at a higher level.",
+  "key": [
+   "many subscriptions",
+   "access and policies at a higher level"
+  ],
+  "quote": "Resources go into resource groups, and resource groups go into subscriptions. For a small environment, that's enough. But when you have many subscriptions across multiple teams or geographies, you need a way to manage access and policies at a higher level.\nAzure management groups sit above subscriptions.",
+  "src": "source:ms-learn/wwl-azure__describe-core-architectural-components-of-azure__6-describe-azure-management-infrastructure.txt",
+  "p": 1,
+  "covers": [
+   "2.6"
+  ]
+ },
+ {
+  "id": "az9-mg-inheritance",
+  "deck": "services",
+  "q": "You apply an access policy to a management group. Which subscriptions does it affect?",
+  "a": "All subscriptions in the management group; they inherit the conditions automatically.",
+  "key": [
+   "all subscriptions in the group",
+   "automatic inheritance"
+  ],
+  "quote": "You organize subscriptions into management groups and apply governance conditions — like access policies or compliance rules — to the group. All subscriptions in a management group automatically inherit those conditions, just as resources inherit settings from their resource group.",
+  "src": "source:ms-learn/wwl-azure__describe-core-architectural-components-of-azure__6-describe-azure-management-infrastructure.txt",
+  "p": 1,
+  "covers": [
+   "2.6"
+  ]
+ },
+ {
+  "id": "az9-mg-depth",
+  "deck": "services",
+  "q": "How deep can management groups be nested, and which levels don't count?",
+  "a": "Up to six levels deep, not counting the root level or the subscription level.",
+  "key": [
+   "six levels",
+   "root and subscription level not counted"
+  ],
+  "quote": "Management groups can be nested up to six levels deep (not counting the root level or the subscription level), letting you build a hierarchy that mirrors your organization.",
+  "src": "source:ms-learn/wwl-azure__describe-core-architectural-components-of-azure__6-describe-azure-management-infrastructure.txt",
+  "p": 2,
+  "covers": [
+   "2.6"
+  ]
+ },
+ {
+  "id": "az9-mg-root",
+  "deck": "services",
+  "q": "What is the Tenant Root Group good for?",
+  "a": "All other management groups and subscriptions fold up to it, so you can apply governance policies globally.",
+  "key": [
+   "top of everything",
+   "global policies"
+  ],
+  "quote": "Every Microsoft Entra tenant has a single top-level Tenant Root Group. All other management groups and subscriptions fold up to this root group, which lets you apply governance policies globally.",
+  "src": "source:ms-learn/wwl-azure__describe-core-architectural-components-of-azure__6-describe-azure-management-infrastructure.txt",
+  "p": 3,
+  "covers": [
+   "2.6"
+  ]
+ },
+ {
+  "id": "az9-mg-number-limit",
+  "deck": "services",
+  "q": "How many management groups does a single directory support?",
+  "a": "Up to 10,000.",
+  "key": [
+   "10,000"
+  ],
+  "quote": "A single directory supports up to 10,000 management groups.",
+  "src": "source:ms-learn/wwl-azure__describe-core-architectural-components-of-azure__6-describe-azure-management-infrastructure.txt",
+  "p": 3,
+  "covers": [
+   "2.6"
+  ]
+ },
+ {
+  "id": "az9-hierarchy-order",
+  "deck": "services",
+  "q": "Put these in order from the bottom to the top: subscription, management group, resource, resource group.",
+  "a": "Resource, resource group, subscription, management group.",
+  "key": [
+   "resource",
+   "resource group",
+   "subscription",
+   "management group"
+  ],
+  "quote": "Resources go into resource groups, and resource groups go into subscriptions. […] Azure management groups sit above subscriptions.",
+  "src": "source:ms-learn/wwl-azure__describe-core-architectural-components-of-azure__6-describe-azure-management-infrastructure.txt",
+  "p": 1,
+  "covers": [
+   "2.7"
+  ]
+ },
+ {
+  "id": "az9-hierarchy-one-parent",
+  "deck": "services",
+  "q": "Can a subscription belong to two management groups directly?",
+  "a": "No. Each management group and subscription can have only one parent.",
+  "key": [
+   "only one parent"
+  ],
+  "quote": "Each management group and subscription can have only one parent.",
+  "src": "source:ms-learn/wwl-azure__describe-core-architectural-components-of-azure__6-describe-azure-management-infrastructure.txt",
+  "p": 1,
+  "covers": [
+   "2.7"
+  ]
+ },
+ {
+  "id": "az9-hierarchy-owner-override",
+  "deck": "services",
+  "q": "A policy on a management group limits where VMs may be located. Can the owner of a subscription below it lift this limit?",
+  "a": "No. The subscriptions inherit the policy, and the resource or subscription owner can't override it.",
+  "key": [
+   "inherited",
+   "owner can't override"
+  ],
+  "quote": "You could limit VM locations to the US West Region in a group called Production. All subscriptions under that management group inherit the policy, which applies to all VMs in those subscriptions. The resource or subscription owner can't override it, which strengthens governance.",
+  "src": "source:ms-learn/wwl-azure__describe-core-architectural-components-of-azure__6-describe-azure-management-infrastructure.txt",
+  "p": 2,
+  "covers": [
+   "2.7"
+  ]
+ },
+ {
+  "id": "az9-hierarchy-rbac-once",
+  "deck": "services",
+  "q": "A team needs access to many subscriptions. How do you avoid assigning the role in each one?",
+  "a": "Place the subscriptions under a management group and create one Azure RBAC assignment on the group. Everything underneath inherits those permissions.",
+  "key": [
+   "one assignment on the management group",
+   "everything underneath inherits"
+  ],
+  "quote": "By placing subscriptions under a management group, you can create one Azure RBAC assignment on the group. All sub-management groups, subscriptions, resource groups, and resources underneath inherit those permissions — no need to script Azure RBAC across individual subscriptions.",
+  "src": "source:ms-learn/wwl-azure__describe-core-architectural-components-of-azure__6-describe-azure-management-infrastructure.txt",
+  "p": 2,
+  "covers": [
+   "2.7"
+  ]
+ },
+ {
+  "id": "az9-vm-vs-container-os",
+  "deck": "services",
+  "q": "How do virtual machines and containers differ when it comes to the operating system?",
+  "a": "Each virtual machine runs its own operating system that you can connect to and manage. For a container you don't manage the operating system.",
+  "key": [
+   "VM: own OS, you manage it",
+   "container: no OS management"
+  ],
+  "quote": "Unlike virtual machines, you don't manage the operating system for a container. Each virtual machine runs its own operating system that you can connect to and manage.",
+  "src": "source:ms-learn/wwl-azure__describe-azure-compute-networking-services__5-containers.txt",
+  "p": 1,
+  "covers": [
+   "2.8"
+  ]
+ },
+ {
+  "id": "az9-container-when",
+  "deck": "services",
+  "q": "You want to run several instances of an application on a single host machine. Which compute type is an excellent choice?",
+  "a": "Containers.",
+  "key": [
+   "containers"
+  ],
+  "quote": "If you want to run multiple instances of an application on a single host machine, containers are an excellent choice.",
+  "src": "source:ms-learn/wwl-azure__describe-azure-compute-networking-services__5-containers.txt",
+  "p": 2,
+  "covers": [
+   "2.8"
+  ]
+ },
+ {
+  "id": "az9-function-when",
+  "deck": "services",
+  "q": "For which work are functions commonly used? Name the triggers and the duration.",
+  "a": "Work in response to an event, a timer or a message from another Azure service that can be completed quickly, within seconds or less.",
+  "key": [
+   "event, timer or message",
+   "within seconds or less"
+  ],
+  "quote": "Functions are commonly used when you need to perform work in response to an event (often via a REST request), timer, or message from another Azure service, and when that work can be completed quickly, within seconds or less.",
+  "src": "source:ms-learn/wwl-azure__describe-azure-compute-networking-services__6-functions.txt",
+  "p": 1,
+  "covers": [
+   "2.8"
+  ]
+ },
+ {
+  "id": "az9-function-focus-code",
+  "deck": "services",
+  "q": "You only care about the code of your service, not about the platform underneath. Which Azure compute option is ideal?",
+  "a": "Azure Functions.",
+  "key": [
+   "Azure Functions"
+  ],
+  "quote": "Using Azure Functions is ideal when you're only concerned about the code running your service and not about the underlying platform or infrastructure.",
+  "src": "source:ms-learn/wwl-azure__describe-azure-compute-networking-services__6-functions.txt",
+  "p": 1,
+  "covers": [
+   "2.8"
+  ]
+ },
+ {
+  "id": "az9-function-stateful",
+  "deck": "services",
+  "q": "What is the difference between stateless and stateful functions, and which is the default?",
+  "a": "Stateless functions, the default, behave as if they restart every time they respond to an event. For stateful ones (Durable Functions) a context is passed through to track prior activity.",
+  "key": [
+   "stateless: default, like a restart",
+   "stateful: context tracks prior activity"
+  ],
+  "quote": "Functions can be either stateless or stateful. When they're stateless (the default), they behave as if they restart every time they respond to an event. When they're stateful (called Durable Functions), the runtime passes a context through the function to track prior activity.",
+  "src": "source:ms-learn/wwl-azure__describe-azure-compute-networking-services__6-functions.txt",
+  "p": 3,
+  "covers": [
+   "2.8"
+  ]
+ },
+ {
+  "id": "az9-vm-when",
+  "deck": "services",
+  "q": "Which three needs make a virtual machine a good fit?",
+  "a": "Total control over the operating system, the ability to run custom software, and custom hosting configurations.",
+  "key": [
+   "OS control",
+   "custom software",
+   "custom hosting configurations"
+  ],
+  "quote": "VMs are a good fit when you need:\n- Total control over the operating system (OS).\n- The ability to run custom software.\n- To use custom hosting configurations.",
+  "src": "source:ms-learn/wwl-azure__describe-azure-compute-networking-services__2-virtual-machines.txt",
+  "p": 2,
+  "covers": [
+   "2.8"
+  ]
+ },
+ {
+  "id": "az9-container-microservices",
+  "deck": "services",
+  "q": "A website is split into containers for front end, back end and storage. Only the back end reaches its capacity. What can you do?",
+  "a": "Scale the back end separately to improve performance.",
+  "key": [
+   "scale only the back end"
+  ],
+  "quote": "Imagine your website back end reaches capacity, but the front end and storage aren't stressed. With containers, you can scale the back end separately to improve performance.",
+  "src": "source:ms-learn/wwl-azure__describe-azure-compute-networking-services__5-containers.txt",
+  "p": 2,
+  "covers": [
+   "2.8"
+  ]
+ },
+ {
+  "id": "az9-vmss-what",
+  "deck": "services",
+  "q": "What do virtual machine scale sets let you create and manage?",
+  "a": "Groups of identical, load-balanced VMs.",
+  "key": [
+   "identical VMs",
+   "load-balanced"
+  ],
+  "quote": "Virtual machine scale sets let you create and manage groups of identical, load-balanced VMs.",
+  "src": "source:ms-learn/wwl-azure__describe-azure-compute-networking-services__2-virtual-machines.txt",
+  "p": 1,
+  "covers": [
+   "2.9"
+  ]
+ },
+ {
+  "id": "az9-vmss-autoscale",
+  "deck": "services",
+  "q": "On what basis can scale sets automatically change the number of VMs?",
+  "a": "Based on demand or schedules.",
+  "key": [
+   "demand",
+   "schedules"
+  ],
+  "quote": "Scale sets centralize configuration and can automatically scale out or in based on demand or schedules.",
+  "src": "source:ms-learn/wwl-azure__describe-azure-compute-networking-services__2-virtual-machines.txt",
+  "p": 2,
+  "covers": [
+   "2.9"
+  ]
+ },
+ {
+  "id": "az9-avset-purpose",
+  "deck": "services",
+  "q": "Which risk do virtual machine availability sets reduce?",
+  "a": "The chance that all VMs are affected by one maintenance event or hardware failure.",
+  "key": [
+   "one maintenance event",
+   "one hardware failure"
+  ],
+  "quote": "Virtual machine availability sets improve VM resiliency inside a region. They reduce the chance that all VMs are affected by one maintenance event or hardware failure.",
+  "src": "source:ms-learn/wwl-azure__describe-azure-compute-networking-services__2-virtual-machines.txt",
+  "p": 1,
+  "covers": [
+   "2.9"
+  ]
+ },
+ {
+  "id": "az9-avset-domains",
+  "deck": "services",
+  "q": "Availability sets group VMs by update domain and fault domain. What is the difference?",
+  "a": "VMs in an update domain can be rebooted together during planned maintenance. VMs in a fault domain share a potential power or network failure point.",
+  "key": [
+   "update domain: rebooted together",
+   "fault domain: shared failure point"
+  ],
+  "quote": "Availability sets group VMs by:\n- Update domain: VMs that can be rebooted together during planned maintenance.\n- Fault domain: VMs that share a potential power or network failure point.",
+  "src": "source:ms-learn/wwl-azure__describe-azure-compute-networking-services__2-virtual-machines.txt",
+  "p": 1,
+  "covers": [
+   "2.9"
+  ]
+ },
+ {
+  "id": "az9-avset-cost",
+  "deck": "services",
+  "q": "What does an availability set itself add to the bill?",
+  "a": "Nothing. You pay for the VM instances.",
+  "key": [
+   "no added cost",
+   "pay for VM instances"
+  ],
+  "quote": "Availability sets themselves don't add cost; you pay for the VM instances.",
+  "src": "source:ms-learn/wwl-azure__describe-azure-compute-networking-services__2-virtual-machines.txt",
+  "p": 3,
+  "covers": [
+   "2.9"
+  ]
+ },
+ {
+  "id": "az9-avset-vs-zones",
+  "deck": "services",
+  "q": "Your region supports availability zones. Why might a zone-based design be preferred over an availability set?",
+  "a": "Because it provides broader failure isolation.",
+  "key": [
+   "broader failure isolation"
+  ],
+  "quote": "Use availability sets for VM-level redundancy. In regions that support Availability Zones, zone-based designs are often preferred because they provide broader failure isolation.",
+  "src": "source:ms-learn/wwl-azure__describe-azure-compute-networking-services__2-virtual-machines.txt",
+  "p": 2,
+  "covers": [
+   "2.9"
+  ]
+ },
+ {
+  "id": "az9-avd-what",
+  "deck": "services",
+  "q": "What is Azure Virtual Desktop, and what does it let users do?",
+  "a": "A desktop and application virtualization service in Azure. Users can securely access Windows desktops and apps from many device types and locations.",
+  "key": [
+   "desktop and app virtualization",
+   "Windows desktops and apps",
+   "many devices and locations"
+  ],
+  "quote": "Azure Virtual Desktop is a desktop and application virtualization service in Azure. It lets users securely access Windows desktops and apps from many device types and locations.",
+  "src": "source:ms-learn/wwl-azure__describe-azure-compute-networking-services__4-virtual-desktop.txt",
+  "p": 1,
+  "covers": [
+   "2.9"
+  ]
+ },
+ {
+  "id": "az9-avd-data-exposure",
+  "deck": "services",
+  "q": "How does Azure Virtual Desktop help if employees use many different local devices and you worry about data on them?",
+  "a": "It helps reduce data exposure on the devices, because apps and data can remain in Azure-hosted sessions.",
+  "key": [
+   "less data exposure",
+   "apps and data can stay in Azure"
+  ],
+  "quote": "At a fundamentals level, Azure Virtual Desktop is a managed option for remote desktop access where desktops and apps stay in the cloud instead of on local devices. […] It helps reduce data exposure on local devices because apps and data can remain in Azure-hosted sessions.",
+  "src": "source:ms-learn/wwl-azure__describe-azure-compute-networking-services__4-virtual-desktop.txt",
+  "p": 2,
+  "covers": [
+   "2.9"
+  ]
+ },
+ {
+  "id": "az9-vm-provision-choices",
+  "deck": "services",
+  "q": "Which three kinds of resources do you choose when you provision a virtual machine?",
+  "a": "Size, storage disks and networking.",
+  "key": [
+   "size",
+   "storage disks",
+   "networking"
+  ],
+  "quote": "When you provision a VM, you choose resources such as:\n- Size (purpose, number of processor cores, and amount of RAM)\n- Storage disks (hard disk drives, solid state drives, etc.)\n- Networking (virtual network, public IP address, and port configuration)",
+  "src": "source:ms-learn/wwl-azure__describe-azure-compute-networking-services__2-virtual-machines.txt",
+  "p": 1,
+  "covers": [
+   "2.10"
+  ]
+ },
+ {
+  "id": "az9-vm-data-disk-restart",
+  "deck": "services",
+  "q": "Which of these requires a restart of the virtual machine: swapping the OS disk or adding a data disk?",
+  "a": "Swapping the OS disk. A data disk can be added without a restart.",
+  "key": [
+   "OS disk swap: restart",
+   "data disk: no restart"
+  ],
+  "quote": "Swapping the OS disk requires a virtual machine restart. You can add a data disk without having to restart the virtual machine.",
+  "src": "source:ms-learn/wwl-azure__describe-microsoft-azure-resources-management__3-manage-virtual-machines.txt",
+  "p": 3,
+  "covers": [
+   "2.10"
+  ]
+ },
+ {
+  "id": "az9-vm-image",
+  "deck": "services",
+  "q": "What is an image in the context of virtual machines?",
+  "a": "A template that already includes an operating system and tools such as web hosting components.",
+  "key": [
+   "template",
+   "operating system",
+   "tools"
+  ],
+  "quote": "You can deploy VMs quickly from prebuilt images. An image is a template that already includes an operating system and tools such as web hosting components.",
+  "src": "source:ms-learn/wwl-azure__describe-azure-compute-networking-services__2-virtual-machines.txt",
+  "p": 2,
+  "covers": [
+   "2.10"
+  ]
+ },
+ {
+  "id": "az9-vm-size-choice",
+  "deck": "services",
+  "q": "How should you go about choosing a VM size: what do you select first, and what next?",
+  "a": "First select a family that matches the workload behavior, then the size that meets the performance needs. Scale as demand grows.",
+  "key": [
+   "family first",
+   "then size",
+   "scale later"
+  ],
+  "quote": "At a fundamentals level, start by selecting a family that matches workload behavior, then choose the size that meets performance needs and scale as demand grows.",
+  "src": "source:ms-learn/wwl-azure__describe-azure-compute-networking-services__2-virtual-machines.txt",
+  "p": 3,
+  "covers": [
+   "2.10"
+  ]
+ },
+ {
+  "id": "az9-vm-iaas-duties",
+  "deck": "services",
+  "q": "Azure VMs spare you from buying physical servers. Which work inside the VM remains yours?",
+  "a": "Managing patching, updates and configuration.",
+  "key": [
+   "patching",
+   "updates",
+   "configuration"
+  ],
+  "quote": "Azure VMs remove the need to buy and maintain physical server hardware. As an IaaS service, you still manage patching, updates, and configuration inside the VM.",
+  "src": "source:ms-learn/wwl-azure__describe-azure-compute-networking-services__2-virtual-machines.txt",
+  "p": 2,
+  "covers": [
+   "2.10"
+  ]
+ },
+ {
+  "id": "az9-appservice-what",
+  "deck": "services",
+  "q": "What can you build and host with Azure App Service, and what don't you have to manage?",
+  "a": "Web apps, background jobs, mobile back-ends and RESTful APIs, without managing infrastructure.",
+  "key": [
+   "web apps, background jobs",
+   "mobile back-ends, RESTful APIs",
+   "no infrastructure management"
+  ],
+  "quote": "App Service lets you build and host web apps, background jobs, mobile back-ends, and RESTful APIs in the programming language of your choice without managing infrastructure.",
+  "src": "source:ms-learn/wwl-azure__describe-azure-compute-networking-services__7-describe-application-hosting-options.txt",
+  "p": 1,
+  "covers": [
+   "2.11"
+  ]
+ },
+ {
+  "id": "az9-hosting-vm-advantage",
+  "deck": "services",
+  "q": "Why might you host an application on a VM?",
+  "a": "VMs give you maximum control of the hosting environment and let you configure it exactly how you want.",
+  "key": [
+   "maximum control",
+   "configure as you want"
+  ],
+  "quote": "VMs give you maximum control of the hosting environment and allow you to configure it exactly how you want.",
+  "src": "source:ms-learn/wwl-azure__describe-azure-compute-networking-services__7-describe-application-hosting-options.txt",
+  "p": 2,
+  "covers": [
+   "2.11"
+  ]
+ },
+ {
+  "id": "az9-hosting-containers-advantage",
+  "deck": "services",
+  "q": "Which ability makes containers a robust option for hosting an application?",
+  "a": "Isolating and individually managing different aspects of the hosting solution.",
+  "key": [
+   "isolate aspects",
+   "manage them individually"
+  ],
+  "quote": "Containers, with the ability to isolate and individually manage different aspects of the hosting solution, can also be a robust and compelling option.",
+  "src": "source:ms-learn/wwl-azure__describe-azure-compute-networking-services__7-describe-application-hosting-options.txt",
+  "p": 2,
+  "covers": [
+   "2.11"
+  ]
+ },
+ {
+  "id": "az9-appservice-ideal-for",
+  "deck": "services",
+  "q": "For which kind of application is App Service described as the ideal hosting choice?",
+  "a": "Web-oriented applications.",
+  "key": [
+   "web-oriented applications"
+  ],
+  "quote": "This flexibility makes App Service the ideal choice to host web-oriented applications.",
+  "src": "source:ms-learn/wwl-azure__describe-azure-compute-networking-services__7-describe-application-hosting-options.txt",
+  "p": 2,
+  "covers": [
+   "2.11"
+  ]
+ },
+ {
+  "id": "az9-appservice-webjobs",
+  "deck": "services",
+  "q": "Your web app needs a script that runs in the background on a schedule. Which App Service feature is often used for this?",
+  "a": "WebJobs. They can be scheduled or run by a trigger.",
+  "key": [
+   "WebJobs",
+   "schedule or trigger"
+  ],
+  "quote": "With App Service, you can host most common app styles:\n- Web apps\n- API apps\n- WebJobs […] You can use the WebJobs feature to run a program (.exe, Java, PHP, Python, or Node.js) or script (.cmd, .bat, PowerShell, or Bash) in the same context as a web app, API app, or mobile app. They can be scheduled or run by a trigger. WebJobs are often used to run background tasks as part of your application logic.",
+  "src": "source:ms-learn/wwl-azure__describe-azure-compute-networking-services__7-describe-application-hosting-options.txt",
+  "p": 2,
+  "covers": [
+   "2.11"
+  ]
+ },
+ {
+  "id": "az9-appservice-os-deployment",
+  "deck": "services",
+  "q": "Which operating systems does App Service support, and where can automated deployments come from?",
+  "a": "Windows and Linux. Deployments can come from GitHub, Azure DevOps or any Git repo.",
+  "key": [
+   "Windows and Linux",
+   "GitHub, Azure DevOps, any Git repo"
+  ],
+  "quote": "App Service supports Windows and Linux and supports automated deployments from GitHub, Azure DevOps, or any Git repo for continuous deployment.",
+  "src": "source:ms-learn/wwl-azure__describe-azure-compute-networking-services__7-describe-application-hosting-options.txt",
+  "p": 3,
+  "covers": [
+   "2.11"
+  ]
+ },
+ {
+  "id": "az9-hosting-aci",
+  "deck": "services",
+  "q": "What is the fastest and simplest way to run a container in Azure without managing virtual machines?",
+  "a": "Azure Container Instances.",
+  "key": [
+   "Azure Container Instances"
+  ],
+  "quote": "Azure Container Instances offer the fastest and simplest way to run a container in Azure, without managing any virtual machines or adopting extra services.",
+  "src": "source:ms-learn/wwl-azure__describe-azure-compute-networking-services__5-containers.txt",
+  "p": 2,
+  "covers": [
+   "2.11"
+  ]
+ },
+ {
+  "id": "az9-hosting-aks-orchestration",
+  "deck": "services",
+  "q": "You deploy a whole fleet of containers. Which service helps, and what is its role?",
+  "a": "Azure Kubernetes Service (AKS), a container orchestration service that manages the lifecycle of containers.",
+  "key": [
+   "AKS",
+   "orchestration",
+   "container lifecycle"
+  ],
+  "quote": "Azure Kubernetes Service (AKS) is a container orchestration service. An orchestration service manages the lifecycle of containers. When you're deploying a fleet of containers, AKS can make fleet management simpler and more efficient.",
+  "src": "source:ms-learn/wwl-azure__describe-azure-compute-networking-services__5-containers.txt",
+  "p": 2,
+  "covers": [
+   "2.11"
+  ]
+ },
+ {
+  "id": "az9-vnet-purpose",
+  "deck": "services",
+  "q": "With whom can Azure resources communicate thanks to virtual networks and subnets?",
+  "a": "With each other, with users on the internet, and with your on-premises client computers.",
+  "key": [
+   "each other",
+   "internet users",
+   "on-premises computers"
+  ],
+  "quote": "Azure virtual networks and virtual subnets enable Azure resources, such as VMs, web apps, and databases, to communicate with each other, with users on the internet, and with your on-premises client computers.",
+  "src": "source:ms-learn/wwl-azure__describe-azure-networking-services__2-virtual-network.txt",
+  "p": 1,
+  "covers": [
+   "2.12"
+  ]
+ },
+ {
+  "id": "az9-subnet-purpose",
+  "deck": "services",
+  "q": "Why divide a virtual network into subnets?",
+  "a": "To segment it into smaller, more manageable sections, each with its own group of resources and its own security and routing rules.",
+  "key": [
+   "smaller sections",
+   "own security and routing rules"
+  ],
+  "quote": "Subnets are subdivisions within a VNet that allow you to segment the network into smaller, more manageable sections. Each subnet can host a specific group of resources and apply its own security and routing rules.",
+  "src": "source:ms-learn/wwl-azure__describe-microsoft-azure-resources-management__4-manage-virtual-networks.txt",
+  "p": 1,
+  "covers": [
+   "2.12"
+  ]
+ },
+ {
+  "id": "az9-peering-traffic",
+  "deck": "services",
+  "q": "Two virtual networks are peered. Does their traffic cross the public internet?",
+  "a": "No. It is private and travels on the Microsoft backbone network.",
+  "key": [
+   "private",
+   "Microsoft backbone"
+  ],
+  "quote": "Peering allows two virtual networks to connect directly to each other. Network traffic between peered networks is private, and travels on the Microsoft backbone network, never entering the public internet.",
+  "src": "source:ms-learn/wwl-azure__describe-azure-networking-services__2-virtual-network.txt",
+  "p": 1,
+  "covers": [
+   "2.12"
+  ]
+ },
+ {
+  "id": "az9-peering-regions",
+  "deck": "services",
+  "q": "Can you peer virtual networks that are in separate regions?",
+  "a": "Yes, they can be in separate regions, which lets you create a global interconnected network.",
+  "key": [
+   "separate regions possible",
+   "global network"
+  ],
+  "quote": "Peering enables resources in each virtual network to communicate with each other. These virtual networks can be in separate regions, which lets you create a global interconnected network through Azure.",
+  "src": "source:ms-learn/wwl-azure__describe-azure-networking-services__2-virtual-network.txt",
+  "p": 2,
+  "covers": [
+   "2.12"
+  ]
+ },
+ {
+  "id": "az9-nsg-rules",
+  "deck": "services",
+  "q": "What does a network security group do, and on which factors can its rules be based?",
+  "a": "It contains inbound and outbound security rules that allow or block traffic, based on factors such as source and destination IP address, port and protocol.",
+  "key": [
+   "inbound and outbound rules",
+   "allow or block",
+   "IP address, port, protocol"
+  ],
+  "quote": "Network security groups are Azure resources that can contain multiple inbound and outbound security rules. You can define these rules to allow or block traffic, based on factors such as source and destination IP address, port, and protocol.",
+  "src": "source:ms-learn/wwl-azure__describe-azure-networking-services__2-virtual-network.txt",
+  "p": 2,
+  "covers": [
+   "2.12"
+  ]
+ },
+ {
+  "id": "az9-azure-dns-what",
+  "deck": "services",
+  "q": "What is Azure DNS?",
+  "a": "A hosting service for DNS domains that provides name resolution by using Microsoft Azure infrastructure.",
+  "key": [
+   "hosts DNS domains",
+   "name resolution"
+  ],
+  "quote": "Azure DNS is a hosting service for DNS domains that provides name resolution by using Microsoft Azure infrastructure.",
+  "src": "source:ms-learn/wwl-azure__describe-azure-networking-services__5-domain-name-system.txt",
+  "p": 1,
+  "covers": [
+   "2.12"
+  ]
+ },
+ {
+  "id": "az9-azure-dns-buy-domain",
+  "deck": "services",
+  "q": "Can you buy a domain name in Azure DNS? If not, where?",
+  "a": "No. You can buy one through App Service domains or a third-party domain name registrar.",
+  "key": [
+   "not in Azure DNS",
+   "App Service domains",
+   "third-party registrar"
+  ],
+  "quote": "You can't use Azure DNS to buy a domain name. For an annual fee, you can buy a domain name by using App Service domains or a third-party domain name registrar.",
+  "src": "source:ms-learn/wwl-azure__describe-azure-networking-services__5-domain-name-system.txt",
+  "p": 3,
+  "covers": [
+   "2.12"
+  ]
+ },
+ {
+  "id": "az9-vpn-point-vs-site",
+  "deck": "services",
+  "q": "One employee wants to connect a laptop to an Azure virtual network, and a whole datacenter must be connected too. Which VPN connection type fits each?",
+  "a": "The individual device uses a point-to-site connection, the on-premises datacenter a site-to-site connection.",
+  "key": [
+   "laptop: point-to-site",
+   "datacenter: site-to-site"
+  ],
+  "quote": "Azure VPN Gateway instances are deployed in a dedicated subnet of the virtual network and enable the following connectivity:\n- Connect on-premises datacenters to virtual networks through a site-to-site connection.\n- Connect individual devices to virtual networks through a point-to-site connection.",
+  "src": "source:ms-learn/wwl-azure__describe-azure-networking-services__3-virtual-private-networks.txt",
+  "p": 1,
+  "covers": [
+   "2.12"
+  ]
+ },
+ {
+  "id": "az9-vpn-one-gateway",
+  "deck": "services",
+  "q": "How many VPN gateways can a virtual network have, and does this limit you to one connected location?",
+  "a": "Only one VPN gateway per virtual network, but that gateway can connect to multiple locations.",
+  "key": [
+   "one per virtual network",
+   "multiple locations"
+  ],
+  "quote": "You can deploy only one VPN gateway in each virtual network. However, you can use one gateway to connect to multiple locations, which includes other virtual networks or on-premises datacenters.",
+  "src": "source:ms-learn/wwl-azure__describe-azure-networking-services__3-virtual-private-networks.txt",
+  "p": 3,
+  "covers": [
+   "2.12"
+  ]
+ },
+ {
+  "id": "az9-vpn-standby",
+  "deck": "services",
+  "q": "In the default setup, an unplanned disruption hits the active instance of your VPN gateway. What happens?",
+  "a": "The standby instance takes over automatically. Connections are interrupted during this failover, but are typically restored within 90 seconds.",
+  "key": [
+   "standby takes over automatically",
+   "short interruption",
+   "typically within 90 seconds"
+  ],
+  "quote": "By default, VPN gateways are deployed as two instances in an active/standby configuration, even if you only see one VPN gateway resource in Azure. When planned maintenance or unplanned disruption affects the active instance, the standby instance automatically assumes responsibility for connections without any user intervention. Connections are interrupted during this failover, but they're typically restored within a few seconds for planned maintenance and within 90 seconds for unplanned disruptions.",
+  "src": "source:ms-learn/wwl-azure__describe-azure-networking-services__3-virtual-private-networks.txt",
+  "p": 3,
+  "covers": [
+   "2.12"
+  ]
+ },
+ {
+  "id": "az9-expressroute-what",
+  "deck": "services",
+  "q": "How does ExpressRoute connect your on-premises network to the Microsoft cloud?",
+  "a": "Over a private connection, with the help of a connectivity provider.",
+  "key": [
+   "private connection",
+   "connectivity provider"
+  ],
+  "quote": "Azure ExpressRoute lets you extend your on-premises networks into the Microsoft cloud over a private connection, with the help of a connectivity provider.",
+  "src": "source:ms-learn/wwl-azure__describe-azure-networking-services__4-expressroute.txt",
+  "p": 1,
+  "covers": [
+   "2.12"
+  ]
+ },
+ {
+  "id": "az9-expressroute-vs-internet",
+  "deck": "services",
+  "q": "What do ExpressRoute connections offer compared with typical internet connections, and why?",
+  "a": "More reliability, faster speeds, consistent latencies and higher security, because they bypass the public internet.",
+  "key": [
+   "more reliable, faster",
+   "consistent latency",
+   "higher security",
+   "bypasses the internet"
+  ],
+  "quote": "ExpressRoute connections don't go over the public internet. Because they bypass the public internet, ExpressRoute connections offer more reliability, faster speeds, consistent latencies, and higher security than typical internet connections.",
+  "src": "source:ms-learn/wwl-azure__describe-azure-networking-services__4-expressroute.txt",
+  "p": 2,
+  "covers": [
+   "2.12"
+  ]
+ },
+ {
+  "id": "az9-expressroute-still-public",
+  "deck": "services",
+  "q": "You have ExpressRoute. Which requests still go over the public internet?",
+  "a": "DNS queries, certificate revocation list checking and Azure Content Delivery Network requests.",
+  "key": [
+   "DNS queries",
+   "certificate revocation list checks",
+   "CDN requests"
+  ],
+  "quote": "Even if you have an ExpressRoute connection, DNS queries, certificate revocation list checking, and Azure Content Delivery Network requests are still sent over the public internet.",
+  "src": "source:ms-learn/wwl-azure__describe-azure-networking-services__4-expressroute.txt",
+  "p": 3,
+  "covers": [
+   "2.12"
+  ]
+ },
+ {
+  "id": "az9-expressroute-vpn-failover",
+  "deck": "services",
+  "q": "How can a VPN gateway make an ExpressRoute setup more available?",
+  "a": "As a secure failover path: it uses the internet as an alternative method of connectivity if an ExpressRoute circuit has an outage.",
+  "key": [
+   "failover path",
+   "internet as alternative"
+  ],
+  "quote": "Another high-availability option is to configure a VPN gateway as a secure failover path for ExpressRoute connections. […] In high-availability scenarios, where there's risk associated with an outage of an ExpressRoute circuit, you can also provision a VPN gateway that uses the internet as an alternative method of connectivity.",
+  "src": "source:ms-learn/wwl-azure__describe-azure-networking-services__3-virtual-private-networks.txt",
+  "p": 3,
+  "covers": [
+   "2.12"
+  ]
+ },
+ {
+  "id": "az9-endpoint-public",
+  "deck": "services",
+  "q": "From where can a public endpoint be accessed, and what kind of address does it have?",
+  "a": "From anywhere in the world; it has a public IP address.",
+  "key": [
+   "anywhere in the world",
+   "public IP address"
+  ],
+  "quote": "Public endpoints have a public IP address and can be accessed from anywhere in the world.",
+  "src": "source:ms-learn/wwl-azure__describe-azure-networking-services__2-virtual-network.txt",
+  "p": 1,
+  "covers": [
+   "2.13"
+  ]
+ },
+ {
+  "id": "az9-endpoint-private",
+  "deck": "services",
+  "q": "Where does a private endpoint exist, and where does its IP address come from?",
+  "a": "Within a virtual network. Its private IP address comes from the address space of that virtual network.",
+  "key": [
+   "inside a virtual network",
+   "private IP from its address space"
+  ],
+  "quote": "Private endpoints exist within a virtual network and have a private IP address from within the address space of that virtual network.",
+  "src": "source:ms-learn/wwl-azure__describe-azure-networking-services__2-virtual-network.txt",
+  "p": 1,
+  "covers": [
+   "2.13"
+  ]
+ },
+ {
+  "id": "az9-endpoint-service",
+  "deck": "services",
+  "q": "Azure resources should reach an Azure SQL database or storage account securely from your virtual networks. What can connect them, and what are the benefits?",
+  "a": "Service endpoints. They improve security and provide optimal routing between resources.",
+  "key": [
+   "service endpoints",
+   "better security",
+   "optimal routing"
+  ],
+  "quote": "Azure resources can communicate securely with each other in one of two ways: […] Service endpoints can connect to other Azure resource types, such as Azure SQL databases and storage accounts. This approach lets you link multiple Azure resources to virtual networks to improve security and provide optimal routing between resources.",
+  "src": "source:ms-learn/wwl-azure__describe-azure-networking-services__2-virtual-network.txt",
+  "p": 2,
+  "covers": [
+   "2.13"
+  ]
+ },
+ {
+  "id": "az9-endpoint-internet-inbound",
+  "deck": "services",
+  "q": "How can you enable incoming connections from the internet to an Azure resource? Name both ways.",
+  "a": "Assign a public IP address to the resource, or put it behind a public load balancer.",
+  "key": [
+   "public IP address",
+   "public load balancer"
+  ],
+  "quote": "You can enable incoming connections from the internet by assigning a public IP address to an Azure resource, or putting the resource behind a public load balancer.",
+  "src": "source:ms-learn/wwl-azure__describe-azure-networking-services__2-virtual-network.txt",
+  "p": 2,
+  "covers": [
+   "2.13"
+  ]
+ },
+ {
+  "id": "az9-endpoint-storage-account",
+  "deck": "services",
+  "q": "Which two parts form the endpoints of a storage account?",
+  "a": "The unique account name and the Azure Storage service endpoint.",
+  "key": [
+   "account name",
+   "storage service endpoint"
+  ],
+  "quote": "Every storage account must have a unique account name within Azure. The combination of the account name and the Azure Storage service endpoint forms the endpoints for your storage account.",
+  "src": "source:ms-learn/wwl-azure__describe-azure-storage-services__2-accounts.txt",
+  "p": 3,
+  "covers": [
+   "2.17"
+  ]
+ },
+ {
+  "id": "az9-blob-unstructured-objects",
+  "deck": "services",
+  "q": "A media company wants to put huge amounts of video and log files, unstructured data, into Azure. Which storage service is designed for this?",
+  "a": "Azure Blob storage, an unstructured object storage service for large volumes of text or binary data.",
+  "key": [
+   "Azure Blob storage",
+   "unstructured object storage"
+  ],
+  "quote": "Azure Blob storage is an unstructured object storage service for large volumes of text or binary data. It's designed for scenarios such as large uploads, media content, log files, and analytics datasets.",
+  "src": "source:ms-learn/wwl-azure__describe-azure-storage-services__4-describe-azure-storage-services.txt",
+  "p": 1,
+  "covers": [
+   "2.14"
+  ]
+ },
+ {
+  "id": "az9-files-managed-shares-protocols",
+  "deck": "services",
+  "q": "Which two protocols give access to the shares that Azure Files offers, and who can mount them?",
+  "a": "Server Message Block (SMB) or Network File System (NFS). The shares can be mounted concurrently by cloud or on-premises deployments.",
+  "key": [
+   "SMB or NFS",
+   "cloud or on-premises"
+  ],
+  "quote": "Azure Files offers fully managed file shares in the cloud that are accessible via the industry standard Server Message Block (SMB) or Network File System (NFS) protocols. Azure file shares can be mounted concurrently by cloud or on-premises deployments.",
+  "src": "source:ms-learn/wwl-azure__describe-azure-storage-services__4-describe-azure-storage-services.txt",
+  "p": 2,
+  "covers": [
+   "2.14"
+  ]
+ },
+ {
+  "id": "az9-files-smb-versus-nfs-clients",
+  "deck": "services",
+  "q": "You plan an Azure file share for a group of Windows clients. Does it matter whether you choose SMB or NFS?",
+  "a": "Yes. SMB Azure file shares are accessible from Windows, Linux, and macOS clients, while NFS Azure file shares are accessible from Linux or macOS clients.",
+  "key": [
+   "SMB: Windows, Linux, macOS",
+   "NFS: Linux or macOS"
+  ],
+  "quote": "SMB Azure file shares are accessible from Windows, Linux, and macOS clients. NFS Azure file shares are accessible from Linux or macOS clients.",
+  "src": "source:ms-learn/wwl-azure__describe-azure-storage-services__4-describe-azure-storage-services.txt",
+  "p": 2,
+  "covers": [
+   "2.14"
+  ]
+ },
+ {
+  "id": "az9-queue-storage-async-messages",
+  "deck": "services",
+  "q": "Parts of an application should exchange work items without waiting for each other. What does Azure Queue storage offer for this, and how large can one message be?",
+  "a": "It stores large numbers of messages for asynchronous processing. A message can be up to 64 KB.",
+  "key": [
+   "messages for asynchronous processing",
+   "up to 64 KB"
+  ],
+  "quote": "Azure Queue storage stores large numbers of messages for asynchronous processing. Queues are accessed by authenticated HTTP/HTTPS calls, can hold millions of messages, and support messages up to 64 KB.",
+  "src": "source:ms-learn/wwl-azure__describe-azure-storage-services__4-describe-azure-storage-services.txt",
+  "p": 1,
+  "covers": [
+   "2.14"
+  ]
+ },
+ {
+  "id": "az9-disk-storage-for-vms",
+  "deck": "services",
+  "q": "Which Azure storage service supplies the block-level volumes that virtual machines use, and who manages these disks?",
+  "a": "Azure Disk storage (managed disks). The disks are virtualized and managed by Azure.",
+  "key": [
+   "Azure Disk storage",
+   "managed by Azure"
+  ],
+  "quote": "Azure Disk storage (managed disks) provides block-level volumes for Azure VMs. They are virtualized and managed by Azure for improved resiliency and simpler operations.",
+  "src": "source:ms-learn/wwl-azure__describe-azure-storage-services__4-describe-azure-storage-services.txt",
+  "p": 1,
+  "covers": [
+   "2.14"
+  ]
+ },
+ {
+  "id": "az9-table-storage-nosql",
+  "deck": "services",
+  "q": "For what kind of data would you pick Azure Table storage?",
+  "a": "For large amounts of structured, non-relational data. Table storage is a NoSQL store.",
+  "key": [
+   "structured, non-relational",
+   "NoSQL"
+  ],
+  "quote": "Azure Table storage is a NoSQL store for large amounts of structured, non-relational data, accessible through authenticated calls from cloud and hybrid environments.",
+  "src": "source:ms-learn/wwl-azure__describe-azure-storage-services__4-describe-azure-storage-services.txt",
+  "p": 3,
+  "covers": [
+   "2.14"
+  ]
+ },
+ {
+  "id": "az9-hot-tier-frequent-access",
+  "deck": "services",
+  "q": "The images on your public website are loaded all day long. Which blob access tier is optimized for that pattern?",
+  "a": "The hot access tier. It is optimized for storing data that is accessed frequently.",
+  "key": [
+   "hot tier",
+   "frequently accessed"
+  ],
+  "quote": "Hot access tier: Optimized for storing data that is accessed frequently (for example, images for your website).",
+  "src": "source:ms-learn/wwl-azure__describe-azure-storage-services__4-describe-azure-storage-services.txt",
+  "p": 1,
+  "covers": [
+   "2.15"
+  ]
+ },
+ {
+  "id": "az9-cool-versus-cold-days",
+  "deck": "services",
+  "q": "The cool and the cold access tier are both meant for infrequently accessed data. How do they differ in the storage time they are optimized for?",
+  "a": "Cool is for data stored for at least 30 days, cold for data stored for at least 90 days.",
+  "key": [
+   "cool: at least 30 days",
+   "cold: at least 90 days"
+  ],
+  "quote": "Cool access tier: Optimized for data that is infrequently accessed and stored for at least 30 days (for example, invoices for your customers). […] Cold access tier: Optimized for storing data that is infrequently accessed and stored for at least 90 days.",
+  "src": "source:ms-learn/wwl-azure__describe-azure-storage-services__4-describe-azure-storage-services.txt",
+  "p": 1,
+  "covers": [
+   "2.15"
+  ]
+ },
+ {
+  "id": "az9-archive-tier-fit",
+  "deck": "services",
+  "q": "When is the archive access tier appropriate? Name the access pattern, the storage time and the latency condition.",
+  "a": "For data that is rarely accessed, stored for at least 180 days, and has flexible latency requirements, for example long-term backups.",
+  "key": [
+   "rarely accessed",
+   "at least 180 days",
+   "flexible latency"
+  ],
+  "quote": "Archive access tier: Appropriate for data that is rarely accessed and stored for at least 180 days, with flexible latency requirements (for example, long-term backups).",
+  "src": "source:ms-learn/wwl-azure__describe-azure-storage-services__4-describe-azure-storage-services.txt",
+  "p": 1,
+  "covers": [
+   "2.15"
+  ]
+ },
+ {
+  "id": "az9-archive-not-at-account-level",
+  "deck": "services",
+  "q": "An administrator wants to set an access tier for a whole storage account. Which tier cannot be chosen there?",
+  "a": "The archive access tier. Hot, cool, and cold can be set at the account level.",
+  "key": [
+   "archive not at account level"
+  ],
+  "quote": "Hot, cool, and cold access tiers can be set at the account level. The archive access tier isn't available at the account level.",
+  "src": "source:ms-learn/wwl-azure__describe-azure-storage-services__4-describe-azure-storage-services.txt",
+  "p": 2,
+  "covers": [
+   "2.15"
+  ]
+ },
+ {
+  "id": "az9-cool-cold-tradeoff",
+  "deck": "services",
+  "q": "Cool and cold tiers have lower storage costs. What do you accept in return?",
+  "a": "Higher access costs and lower availability SLAs.",
+  "key": [
+   "higher access costs",
+   "lower availability SLAs"
+  ],
+  "quote": "Cool and cold tiers have lower storage costs but higher access costs and lower availability SLAs.",
+  "src": "source:ms-learn/wwl-azure__describe-azure-storage-services__4-describe-azure-storage-services.txt",
+  "p": 2,
+  "covers": [
+   "2.15"
+  ]
+ },
+ {
+  "id": "az9-archive-cheapest-storage-price",
+  "deck": "services",
+  "q": "The archive tier is the cheapest for storing data. Where does it score worst among the tiers?",
+  "a": "It has the highest rehydration latency and the highest access cost.",
+  "key": [
+   "highest rehydration latency",
+   "highest access cost"
+  ],
+  "quote": "Archive tier has the lowest storage cost and highest rehydration latency and access cost.",
+  "src": "source:ms-learn/wwl-azure__describe-azure-storage-services__4-describe-azure-storage-services.txt",
+  "p": 2,
+  "covers": [
+   "2.15"
+  ]
+ },
+ {
+  "id": "az9-primary-region-three-copies",
+  "deck": "services",
+  "q": "How many times is data in Azure Storage replicated in the primary region, and which two options exist there?",
+  "a": "Always three times. The primary-region options are locally redundant storage (LRS) and zone-redundant storage (ZRS).",
+  "key": [
+   "three times",
+   "LRS and ZRS"
+  ],
+  "quote": "Data in Azure Storage is always replicated three times in the primary region. Primary-region options are locally redundant storage (LRS) and zone-redundant storage (ZRS).",
+  "src": "source:ms-learn/wwl-azure__describe-azure-storage-services__3-redundancy.txt",
+  "p": 1,
+  "covers": [
+   "2.16"
+  ]
+ },
+ {
+  "id": "az9-lrs-limits",
+  "deck": "services",
+  "q": "LRS is the lowest-cost redundancy option. Which failures does it cover, and which event can still cost you data?",
+  "a": "It protects against server rack and drive failures in one datacenter. A datacenter-level disaster can still cause data loss, because all replicas stay in that datacenter.",
+  "key": [
+   "covers rack and drive failures",
+   "not a datacenter disaster"
+  ],
+  "quote": "LRS is the lowest-cost option and protects against server rack and drive failures in one datacenter. Because all replicas stay in that datacenter, a datacenter-level disaster can still cause data loss.",
+  "src": "source:ms-learn/wwl-azure__describe-azure-storage-services__3-redundancy.txt",
+  "p": 1,
+  "covers": [
+   "2.16"
+  ]
+ },
+ {
+  "id": "az9-zrs-how-data-is-spread",
+  "deck": "services",
+  "q": "Where does zone-redundant storage (ZRS) place your data, and is the copying synchronous or asynchronous?",
+  "a": "In regions with availability zones: across three Azure availability zones in the primary region, replicated synchronously.",
+  "key": [
+   "three availability zones",
+   "primary region",
+   "synchronous"
+  ],
+  "quote": "For Availability Zone-enabled Regions, zone-redundant storage (ZRS) replicates your Azure Storage data synchronously across three Azure availability zones in the primary region.",
+  "src": "source:ms-learn/wwl-azure__describe-azure-storage-services__3-redundancy.txt",
+  "p": 1,
+  "covers": [
+   "2.16"
+  ]
+ },
+ {
+  "id": "az9-zrs-zone-outage",
+  "deck": "services",
+  "q": "One availability zone fails and your storage account uses ZRS. Can applications still read and write?",
+  "a": "Yes. With ZRS, data stays available for read and write operations even if one zone is unavailable.",
+  "key": [
+   "read and write still work"
+  ],
+  "quote": "With ZRS, data stays available for read and write operations even if one zone is unavailable.",
+  "src": "source:ms-learn/wwl-azure__describe-azure-storage-services__3-redundancy.txt",
+  "p": 2,
+  "covers": [
+   "2.16"
+  ]
+ },
+ {
+  "id": "az9-grs-versus-gzrs",
+  "deck": "services",
+  "q": "GRS and GZRS both replicate to a secondary region. What distinguishes them?",
+  "a": "The primary region: GRS uses LRS there, GZRS uses ZRS. In the secondary region both use LRS.",
+  "key": [
+   "GRS: LRS in both regions",
+   "GZRS: ZRS primary, LRS secondary"
+  ],
+  "quote": "GRS uses LRS in both regions, while GZRS uses ZRS in the primary region and LRS in the secondary region.",
+  "src": "source:ms-learn/wwl-azure__describe-azure-storage-services__3-redundancy.txt",
+  "p": 1,
+  "covers": [
+   "2.16"
+  ]
+ },
+ {
+  "id": "az9-secondary-region-chosen-by-azure",
+  "deck": "services",
+  "q": "You create a storage account with geo-replication. Which region do you pick yourself, and how is the other one determined?",
+  "a": "You choose the primary region. Azure assigns the paired secondary region based on region pairs.",
+  "key": [
+   "you choose the primary",
+   "Azure assigns the secondary"
+  ],
+  "quote": "When you create a storage account, you choose the primary region. Azure assigns the paired secondary region based on region pairs.",
+  "src": "source:ms-learn/wwl-azure__describe-azure-storage-services__3-redundancy.txt",
+  "p": 2,
+  "covers": [
+   "2.16"
+  ]
+ },
+ {
+  "id": "az9-secondary-read-needs-ra",
+  "deck": "services",
+  "q": "An application should read from the secondary region even before any failover. Which redundancy options make that possible?",
+  "a": "Read-access geo-redundant storage (RA-GRS) or read-access geo-zone-redundant storage (RA-GZRS).",
+  "key": [
+   "RA-GRS",
+   "RA-GZRS"
+  ],
+  "quote": "To read secondary-region data before failover, enable read-access geo-redundant storage (RA-GRS) or read-access geo-zone-redundant storage (RA-GZRS).",
+  "src": "source:ms-learn/wwl-azure__describe-azure-storage-services__3-redundancy.txt",
+  "p": 1,
+  "covers": [
+   "2.16"
+  ]
+ },
+ {
+  "id": "az9-async-geo-replication-risk",
+  "deck": "services",
+  "q": "Why can data be lost in a regional failure even though it is replicated to a secondary region?",
+  "a": "Because replication to the secondary region is asynchronous. If the primary region can't be recovered, a failure affecting it may result in data loss.",
+  "key": [
+   "asynchronous replication",
+   "primary can't be recovered"
+  ],
+  "quote": "Because data is replicated to the secondary region asynchronously, a failure that affects the primary region may result in data loss if the primary region can't be recovered.",
+  "src": "source:ms-learn/wwl-azure__describe-azure-storage-services__3-redundancy.txt",
+  "p": 2,
+  "covers": [
+   "2.16"
+  ]
+ },
+ {
+  "id": "az9-rpo-meaning-storage",
+  "deck": "services",
+  "q": "What does the recovery point objective (RPO) tell you, and which value is typical for Azure Storage?",
+  "a": "It indicates the point in time to which data can be recovered. Azure Storage typically has an RPO of less than 15 minutes, although there's currently no SLA on how long replication to the secondary region takes.",
+  "key": [
+   "point in time data can be recovered to",
+   "typically under 15 minutes",
+   "no SLA"
+  ],
+  "quote": "The RPO indicates the point in time to which data can be recovered. Azure Storage typically has an RPO of less than 15 minutes, although there's currently no SLA on how long it takes to replicate data to the secondary region.",
+  "src": "source:ms-learn/wwl-azure__describe-azure-storage-services__3-redundancy.txt",
+  "p": 3,
+  "covers": [
+   "2.16"
+  ]
+ },
+ {
+  "id": "az9-account-unique-namespace",
+  "deck": "services",
+  "q": "What does a storage account give your Azure Storage data, and from where can it be reached?",
+  "a": "A unique namespace that is accessible from anywhere in the world over HTTP or HTTPS.",
+  "key": [
+   "unique namespace",
+   "HTTP or HTTPS"
+  ],
+  "quote": "A storage account provides a unique namespace for your Azure Storage data that's accessible from anywhere in the world over HTTP or HTTPS.",
+  "src": "source:ms-learn/wwl-azure__describe-azure-storage-services__2-accounts.txt",
+  "p": 1,
+  "covers": [
+   "2.17"
+  ]
+ },
+ {
+  "id": "az9-account-name-rules",
+  "deck": "services",
+  "q": "Your colleague wants to call a storage account \"Sales-Data\". Which naming rule does this break?",
+  "a": "Storage account names may contain numbers and lowercase letters only, so capital letters and the hyphen are not allowed. Names must also be between 3 and 24 characters long.",
+  "key": [
+   "numbers and lowercase letters only",
+   "3 to 24 characters"
+  ],
+  "quote": "Storage account names must be between 3 and 24 characters in length and may contain numbers and lowercase letters only.",
+  "src": "source:ms-learn/wwl-azure__describe-azure-storage-services__2-accounts.txt",
+  "p": 2,
+  "covers": [
+   "2.17"
+  ]
+ },
+ {
+  "id": "az9-account-type-consequences",
+  "deck": "services",
+  "q": "Why should you think carefully about the account type when creating a storage account?",
+  "a": "Because the type determines the storage services and redundancy options and has an impact on the use cases.",
+  "key": [
+   "determines services",
+   "determines redundancy options"
+  ],
+  "quote": "When you create your storage account, you’ll start by picking the storage account type. The type of account determines the storage services and redundancy options and has an impact on the use cases.",
+  "src": "source:ms-learn/wwl-azure__describe-azure-storage-services__2-accounts.txt",
+  "p": 2,
+  "covers": [
+   "2.17"
+  ]
+ },
+ {
+  "id": "az9-gpv2-default-choice",
+  "deck": "services",
+  "q": "Which storage account type is recommended for most scenarios, and for which kinds of data is it the standard type?",
+  "a": "Standard general-purpose v2. It is the standard type for blobs, file shares, queues, and tables.",
+  "key": [
+   "standard general-purpose v2",
+   "blobs, file shares, queues, tables"
+  ],
+  "quote": "Standard general-purpose v2 | Blob Storage (including Data Lake Storage), Queue Storage, Table Storage, and Azure Files | LRS, GRS, RA-GRS, ZRS, GZRS, RA-GZRS | Standard storage account type for blobs, file shares, queues, and tables. Recommended for most scenarios using Azure Storage.",
+  "src": "source:ms-learn/wwl-azure__describe-azure-storage-services__2-accounts.txt",
+  "p": 1,
+  "covers": [
+   "2.17"
+  ]
+ },
+ {
+  "id": "az9-nfs-needs-premium-files",
+  "deck": "services",
+  "q": "An application needs a storage account that supports NFS file shares as well as SMB. Which account type should you use?",
+  "a": "Premium file shares.",
+  "key": [
+   "premium file shares"
+  ],
+  "quote": "Premium file shares | Azure Files | LRS, ZRS | Premium storage account type for file shares only. Recommended for high-scale or high-performance applications. Use this account type if you want a storage account that supports both Server Message Block (SMB) and NFS file shares.",
+  "src": "source:ms-learn/wwl-azure__describe-azure-storage-services__2-accounts.txt",
+  "p": 2,
+  "covers": [
+   "2.17"
+  ]
+ },
+ {
+  "id": "az9-premium-block-blobs-when",
+  "deck": "services",
+  "q": "Which workloads are the recommended fit for a premium block blobs account?",
+  "a": "Scenarios with high transaction rates, or that use smaller objects, or that require consistently low storage latency.",
+  "key": [
+   "high transaction rates",
+   "smaller objects",
+   "consistently low latency"
+  ],
+  "quote": "Premium block blobs | Blob Storage (including Data Lake Storage) | LRS, ZRS | Premium storage account type for block blobs and append blobs. Recommended for scenarios with high transaction rates or that use smaller objects or require consistently low storage latency.",
+  "src": "source:ms-learn/wwl-azure__describe-azure-storage-services__2-accounts.txt",
+  "p": 3,
+  "covers": [
+   "2.17"
+  ]
+ },
+ {
+  "id": "az9-two-access-keys-why",
+  "deck": "services",
+  "q": "Why does a storage account come with two access keys instead of one?",
+  "a": "So you can rotate the keys on an alternating basis, which ensures one key is always consistent.",
+  "key": [
+   "alternating rotation",
+   "one key stays consistent"
+  ],
+  "quote": "Access key provides an easy location to manage your storage account access keys. Two access keys are provided, giving you the opportunity to rotate keys on an alternating basis, ensuring one key is always consistent.",
+  "src": "source:ms-learn/wwl-azure__describe-microsoft-azure-resources-management__5-manage-storage.txt",
+  "p": 3,
+  "covers": [
+   "2.17"
+  ]
+ },
+ {
+  "id": "az9-azcopy-what-it-is",
+  "deck": "services",
+  "q": "You want to copy blobs into a storage account from a command line. Which utility is made for this, and can it also copy between two storage accounts?",
+  "a": "AzCopy, a command-line utility for copying blobs or files to or from your storage account. It can also copy files between storage accounts.",
+  "key": [
+   "AzCopy",
+   "command-line utility"
+  ],
+  "quote": "AzCopy is a command-line utility that you can use to copy blobs or files to or from your storage account. With AzCopy, you can upload files, download files, copy files between storage accounts, and even synchronize files.",
+  "src": "source:ms-learn/wwl-azure__describe-azure-storage-services__7-identify-azure-file-movement-options.txt",
+  "p": 1,
+  "covers": [
+   "2.18"
+  ]
+ },
+ {
+  "id": "az9-azcopy-one-direction",
+  "deck": "services",
+  "q": "You synchronize a local folder to Azure with AzCopy, then someone changes a file on the Azure side. Will that synchronization bring the change back?",
+  "a": "No. AzCopy synchronization is one-direction: you designate source and destination, and it copies in that direction.",
+  "key": [
+   "one-direction",
+   "source to destination"
+  ],
+  "quote": "Synchronizing blobs or files with AzCopy is one-direction synchronization. When you synchronize, you designate the source and destination, and AzCopy will copy files or blobs in that direction.",
+  "src": "source:ms-learn/wwl-azure__describe-azure-storage-services__7-identify-azure-file-movement-options.txt",
+  "p": 1,
+  "covers": [
+   "2.18"
+  ]
+ },
+ {
+  "id": "az9-storage-explorer-gui",
+  "deck": "services",
+  "q": "A colleague avoids the command line but must manage files and blobs in a storage account from a Mac. Which tool fits?",
+  "a": "Azure Storage Explorer, a standalone app with a graphical interface. It works on Windows, macOS, and Linux.",
+  "key": [
+   "Azure Storage Explorer",
+   "graphical interface"
+  ],
+  "quote": "Azure Storage Explorer is a standalone app that provides a graphical interface to manage files and blobs in your Azure Storage Account. It works on Windows, macOS, and Linux operating systems and uses AzCopy on the backend to perform all of the file and blob management tasks.",
+  "src": "source:ms-learn/wwl-azure__describe-azure-storage-services__7-identify-azure-file-movement-options.txt",
+  "p": 2,
+  "covers": [
+   "2.18"
+  ]
+ },
+ {
+  "id": "az9-file-sync-purpose",
+  "deck": "services",
+  "q": "A company wants central file shares in Azure Files but does not want to give up what its Windows file server offers. What does Azure File Sync let it keep?",
+  "a": "The flexibility, performance, and compatibility of a Windows file server.",
+  "key": [
+   "flexibility",
+   "performance",
+   "compatibility"
+  ],
+  "quote": "Azure File Sync is a tool that lets you centralize your file shares in Azure Files and keep the flexibility, performance, and compatibility of a Windows file server.",
+  "src": "source:ms-learn/wwl-azure__describe-azure-storage-services__7-identify-azure-file-movement-options.txt",
+  "p": 1,
+  "covers": [
+   "2.18"
+  ]
+ },
+ {
+  "id": "az9-file-sync-both-directions",
+  "deck": "services",
+  "q": "After you install Azure File Sync on a local Windows server, in which direction do files synchronize?",
+  "a": "In both directions. The server automatically stays bi-directionally synced with your files in Azure.",
+  "key": [
+   "bi-directional",
+   "automatic"
+  ],
+  "quote": "Once you install Azure File Sync on your local Windows server, it will automatically stay bi-directionally synced with your files in Azure.",
+  "src": "source:ms-learn/wwl-azure__describe-azure-storage-services__7-identify-azure-file-movement-options.txt",
+  "p": 2,
+  "covers": [
+   "2.18"
+  ]
+ },
+ {
+  "id": "az9-file-sync-cloud-tiering",
+  "deck": "services",
+  "q": "How does cloud tiering in Azure File Sync treat frequently used files compared with rarely used ones?",
+  "a": "The most frequently accessed files are replicated locally. Infrequently accessed files are kept in the cloud until requested.",
+  "key": [
+   "frequent files local",
+   "infrequent files in the cloud"
+  ],
+  "quote": "With Azure File Sync, you can: […] Configure cloud tiering so the most frequently accessed files are replicated locally, while infrequently accessed files are kept in the cloud until requested.",
+  "src": "source:ms-learn/wwl-azure__describe-azure-storage-services__7-identify-azure-file-movement-options.txt",
+  "p": 2,
+  "covers": [
+   "2.18"
+  ]
+ },
+ {
+  "id": "az9-azure-migrate-hub",
+  "deck": "services",
+  "q": "What role does Azure Migrate play when a company moves its on-premises datacenter to Azure?",
+  "a": "It functions as a hub to help manage the assessment and migration of the on-premises datacenter.",
+  "key": [
+   "hub",
+   "assessment and migration"
+  ],
+  "quote": "Azure Migrate is a service that helps you migrate from an on-premises environment to the cloud. Azure Migrate functions as a hub to help you manage the assessment and migration of your on-premises datacenter to Azure.",
+  "src": "source:ms-learn/wwl-azure__describe-azure-storage-services__6-identify-azure-data-migration-options.txt",
+  "p": 1,
+  "covers": [
+   "2.19"
+  ]
+ },
+ {
+  "id": "az9-migrate-versus-data-box",
+  "deck": "services",
+  "q": "Azure Migrate and Azure Data Box both bring things into Azure. Which one works in real time, which asynchronously, and what does each move?",
+  "a": "Azure Migrate supports real-time migration of infrastructure, applications, and data. Azure Data Box supports asynchronous migration of data.",
+  "key": [
+   "Migrate: real-time",
+   "Data Box: asynchronous, data"
+  ],
+  "quote": "Azure supports both real-time migration of infrastructure, applications, and data using Azure Migrate as well as asynchronous migration of data using Azure Data Box.",
+  "src": "source:ms-learn/wwl-azure__describe-azure-storage-services__6-identify-azure-data-migration-options.txt",
+  "p": 2,
+  "covers": [
+   "2.19"
+  ]
+ },
+ {
+  "id": "az9-migrate-integrated-options",
+  "deck": "services",
+  "q": "Besides servers, what else can be migrated with the options integrated in the Azure Migrate hub?",
+  "a": "Databases and web apps. The hub also has integrated options for discovery and assessment.",
+  "key": [
+   "database migration",
+   "web app migration"
+  ],
+  "quote": "In addition to working with tools from ISVs, the Azure Migrate hub includes integrated options for discovery and assessment, server migration, database migration, and web app migration.",
+  "src": "source:ms-learn/wwl-azure__describe-azure-storage-services__6-identify-azure-data-migration-options.txt",
+  "p": 3,
+  "covers": [
+   "2.19"
+  ]
+ },
+ {
+  "id": "az9-data-box-when-suited",
+  "deck": "services",
+  "q": "In which situation is a Data Box ideally suited, in terms of data size and network?",
+  "a": "When very large data sets, often tens of terabytes or more, must be moved and network bandwidth is limited.",
+  "key": [
+   "very large data sets",
+   "limited bandwidth"
+  ],
+  "quote": "Data Box is ideally suited for moving very large data sets (often tens of terabytes or more) when network bandwidth is limited.",
+  "src": "source:ms-learn/wwl-azure__describe-azure-storage-services__6-identify-azure-data-migration-options.txt",
+  "p": 1,
+  "covers": [
+   "2.19"
+  ]
+ },
+ {
+  "id": "az9-data-box-wipe-after-import",
+  "deck": "services",
+  "q": "What happens to the disks of a Data Box after the data of an import order has been uploaded to Azure?",
+  "a": "They are wiped clean in accordance with NIST 800-88r1 standards.",
+  "key": [
+   "disks wiped",
+   "NIST 800-88r1"
+  ],
+  "quote": "Once the data from your import order is uploaded to Azure, the disks on the device are wiped clean in accordance with NIST 800-88r1 standards.",
+  "src": "source:ms-learn/wwl-azure__describe-azure-storage-services__6-identify-azure-data-migration-options.txt",
+  "p": 3,
+  "covers": [
+   "2.19"
+  ]
+ },
+ {
+  "id": "az9-entra-id-what-it-does",
+  "deck": "services",
+  "q": "What kind of service is Microsoft Entra ID, and what does it let you sign in to?",
+  "a": "It is Microsoft's cloud-based identity and access management service. It lets you sign in to Microsoft cloud applications and cloud applications that you develop.",
+  "key": [
+   "cloud-based identity and access management"
+  ],
+  "quote": "Microsoft Entra ID is Microsoft's cloud-based identity and access management service. It lets you sign in and access both Microsoft cloud applications and cloud applications that you develop.",
+  "src": "source:ms-learn/wwl-azure__describe-azure-identity-access-security__2-directory-services.txt",
+  "p": 1,
+  "covers": [
+   "2.20"
+  ]
+ },
+ {
+  "id": "az9-entra-id-who-controls-what",
+  "deck": "services",
+  "q": "An administrator knows on-premises Active Directory. How are tasks split between the customer and Microsoft in Microsoft Entra ID?",
+  "a": "You control the identity accounts, while Microsoft ensures the service is available globally.",
+  "key": [
+   "you: identity accounts",
+   "Microsoft: global availability"
+  ],
+  "quote": "If you've worked with on-premises Active Directory, Microsoft Entra ID will feel familiar. The key difference is that you control the identity accounts while Microsoft ensures the service is available globally.",
+  "src": "source:ms-learn/wwl-azure__describe-azure-identity-access-security__2-directory-services.txt",
+  "p": 3,
+  "covers": [
+   "2.20"
+  ]
+ },
+ {
+  "id": "az9-connect-ad-suspicious-signins",
+  "deck": "services",
+  "q": "Which extra protection do you get when on-premises Active Directory is connected to Microsoft Entra ID?",
+  "a": "Microsoft can detect suspicious sign-in attempts at no extra cost, for example from unexpected locations or unknown devices. On its own, on-premises Active Directory doesn't monitor sign-in behavior.",
+  "key": [
+   "detects suspicious sign-ins",
+   "no extra cost"
+  ],
+  "quote": "On its own, on-premises Active Directory doesn't monitor sign-in behavior. Once connected to Microsoft Entra ID, Microsoft can detect suspicious sign-in attempts at no extra cost — for example, sign-ins from unexpected locations or unknown devices.",
+  "src": "source:ms-learn/wwl-azure__describe-azure-identity-access-security__2-directory-services.txt",
+  "p": 2,
+  "covers": [
+   "2.20"
+  ]
+ },
+ {
+  "id": "az9-entra-connect-sync",
+  "deck": "services",
+  "q": "A company runs Active Directory on-premises and Microsoft Entra ID in the cloud and does not want to maintain two identity sets. What solves this, and how?",
+  "a": "Microsoft Entra Connect. It synchronizes user identities between on-premises Active Directory and Microsoft Entra ID.",
+  "key": [
+   "Microsoft Entra Connect",
+   "synchronizes user identities"
+  ],
+  "quote": "Without a connection, an on-premises Active Directory deployment and a cloud Microsoft Entra ID deployment require you to maintain two separate identity sets. Microsoft Entra Connect bridges that gap. Microsoft Entra Connect synchronizes user identities between on-premises Active Directory and Microsoft Entra ID.",
+  "src": "source:ms-learn/wwl-azure__describe-azure-identity-access-security__2-directory-services.txt",
+  "p": 1,
+  "covers": [
+   "2.20"
+  ]
+ },
+ {
+  "id": "az9-domain-services-functions",
+  "deck": "services",
+  "q": "Microsoft Entra Domain Services saves you from running domain controllers in the cloud yourself. Which domain functions does it provide?",
+  "a": "Domain join, group policy, LDAP, and Kerberos/NTLM authentication, all as managed domain services.",
+  "key": [
+   "domain join",
+   "group policy",
+   "LDAP",
+   "Kerberos/NTLM"
+  ],
+  "quote": "Microsoft Entra Domain Services provides managed domain services — domain join, group policy, LDAP, and Kerberos/NTLM authentication — without requiring you to deploy or maintain domain controllers in the cloud.",
+  "src": "source:ms-learn/wwl-azure__describe-azure-identity-access-security__2-directory-services.txt",
+  "p": 1,
+  "covers": [
+   "2.20"
+  ]
+ },
+ {
+  "id": "az9-domain-services-legacy-apps",
+  "deck": "services",
+  "q": "For which kind of application is Microsoft Entra Domain Services especially useful when moving to the cloud?",
+  "a": "For legacy applications that can't use modern authentication.",
+  "key": [
+   "legacy applications",
+   "no modern authentication"
+  ],
+  "quote": "Microsoft Entra Domain Services provides managed domain services — domain join, group policy, LDAP, and Kerberos/NTLM authentication — without requiring you to deploy or maintain domain controllers in the cloud. This is especially useful for legacy applications that can't use modern authentication.",
+  "src": "source:ms-learn/wwl-azure__describe-azure-identity-access-security__2-directory-services.txt",
+  "p": 2,
+  "covers": [
+   "2.20"
+  ]
+ },
+ {
+  "id": "az9-domain-services-one-way-sync",
+  "deck": "services",
+  "q": "You create a resource directly in a Microsoft Entra Domain Services managed domain. Will it appear in Microsoft Entra ID?",
+  "a": "No. Synchronization is one-way, from Microsoft Entra ID to Microsoft Entra Domain Services. Resources created in the managed domain aren't synchronized back.",
+  "key": [
+   "one-way sync",
+   "from Entra ID to the domain"
+  ],
+  "quote": "A managed domain is configured to perform a one-way synchronization from Microsoft Entra ID to Microsoft Entra Domain Services. You can create resources directly in the managed domain, but they aren't synchronized back to Microsoft Entra ID.",
+  "src": "source:ms-learn/wwl-azure__describe-azure-identity-access-security__2-directory-services.txt",
+  "p": 2,
+  "covers": [
+   "2.20"
+  ]
+ },
+ {
+  "id": "az9-sso-benefit",
+  "deck": "services",
+  "q": "How does single sign-on change the daily sign-in of a user, and why does this lower the risk of incidents?",
+  "a": "The user signs in once and can access multiple trusted applications. SSO reduces password sprawl, which lowers the chance of credential-related incidents.",
+  "key": [
+   "sign in once",
+   "less password sprawl"
+  ],
+  "quote": "Single sign-on (SSO) lets a user sign in once and access multiple trusted applications. SSO reduces password sprawl, which lowers the chance of credential-related incidents and decreases account lockout and reset overhead.",
+  "src": "source:ms-learn/wwl-azure__describe-azure-identity-access-security__3-authentication-methods.txt",
+  "p": 1,
+  "covers": [
+   "2.21"
+  ]
+ },
+ {
+  "id": "az9-sso-weak-point",
+  "deck": "services",
+  "q": "Where does the security of single sign-on stand or fall?",
+  "a": "With the initial authenticator. SSO is only as secure as that first one, because all subsequent connections are based on its security.",
+  "key": [
+   "initial authenticator"
+  ],
+  "quote": "Single sign-on is only as secure as the initial authenticator because the subsequent connections are all based on the security of the initial authenticator.",
+  "src": "source:ms-learn/wwl-azure__describe-azure-identity-access-security__3-authentication-methods.txt",
+  "p": 2,
+  "covers": [
+   "2.21"
+  ]
+ },
+ {
+  "id": "az9-mfa-factor-categories",
+  "deck": "services",
+  "q": "Into which three categories do the factors of multifactor authentication fall? Give an example of each.",
+  "a": "Something the user knows (a password), something the user has (a code sent to a mobile phone), and something the user is (a fingerprint or face scan).",
+  "key": [
+   "knows",
+   "has",
+   "is"
+  ],
+  "quote": "Multifactor authentication (MFA) prompts a user for an extra factor during sign-in, so a compromised password alone isn't enough for access. These factors fall into three categories: - Something the user knows — a password or challenge question. - Something the user has — a code sent to a mobile phone. - Something the user is — a biometric signal such as a fingerprint or face scan.",
+  "src": "source:ms-learn/wwl-azure__describe-azure-identity-access-security__3-authentication-methods.txt",
+  "p": 1,
+  "covers": [
+   "2.21"
+  ]
+ },
+ {
+  "id": "az9-mfa-stolen-password",
+  "deck": "services",
+  "q": "An attacker has obtained a user's password. What still stands in the way if MFA is enabled?",
+  "a": "The attacker still needs the second factor, such as a phone prompt or biometric signal, to complete sign-in.",
+  "key": [
+   "second factor still needed"
+  ],
+  "quote": "With MFA enabled, an attacker who obtains a password still needs the second factor — such as a phone prompt or biometric signal — to complete sign-in.",
+  "src": "source:ms-learn/wwl-azure__describe-azure-identity-access-security__3-authentication-methods.txt",
+  "p": 1,
+  "covers": [
+   "2.21"
+  ]
+ },
+ {
+  "id": "az9-passwordless-replacement",
+  "deck": "services",
+  "q": "What takes the place of the password in passwordless sign-in methods?",
+  "a": "A trusted device plus a biometric signal or PIN.",
+  "key": [
+   "trusted device",
+   "biometric signal or PIN"
+  ],
+  "quote": "Passwordless methods eliminate the password entirely, replacing it with a trusted device plus a biometric signal or PIN.",
+  "src": "source:ms-learn/wwl-azure__describe-azure-identity-access-security__3-authentication-methods.txt",
+  "p": 1,
+  "covers": [
+   "2.21"
+  ]
+ },
+ {
+  "id": "az9-passwordless-three-options",
+  "deck": "services",
+  "q": "Which three passwordless options does Microsoft Entra ID support?",
+  "a": "Windows Hello for Business, the Microsoft Authenticator app, and FIDO2 security keys.",
+  "key": [
+   "Windows Hello for Business",
+   "Microsoft Authenticator app",
+   "FIDO2 security keys"
+  ],
+  "quote": "Microsoft Entra ID supports three passwordless options: - Windows Hello for Business - Microsoft Authenticator app - FIDO2 security keys",
+  "src": "source:ms-learn/wwl-azure__describe-azure-identity-access-security__3-authentication-methods.txt",
+  "p": 2,
+  "covers": [
+   "2.21"
+  ]
+ },
+ {
+  "id": "az9-windows-hello-who-for",
+  "deck": "services",
+  "q": "Which group of users is Windows Hello for Business ideal for, and what are the biometric and PIN credentials tied to?",
+  "a": "Information workers who have their own designated Windows PC. The credentials are directly tied to the user's PC.",
+  "key": [
+   "own designated Windows PC",
+   "credentials tied to the PC"
+  ],
+  "quote": "Windows Hello for Business is ideal for information workers that have their own designated Windows PC. The biometric and PIN credentials are directly tied to the user's PC, which prevents access from anyone other than the owner.",
+  "src": "source:ms-learn/wwl-azure__describe-azure-identity-access-security__3-authentication-methods.txt",
+  "p": 3,
+  "covers": [
+   "2.21"
+  ]
+ },
+ {
+  "id": "az9-external-identity-definition",
+  "deck": "services",
+  "q": "What counts as an external identity in Microsoft Entra? Is it limited to people?",
+  "a": "A person, device, or service that exists outside your tenant. So it is not limited to people.",
+  "key": [
+   "outside your tenant",
+   "person, device, or service"
+  ],
+  "quote": "An external identity is a person, device, or service that exists outside your tenant. Microsoft Entra External ID includes the capabilities used to securely interact with users beyond your tenant boundary.",
+  "src": "source:ms-learn/wwl-azure__describe-azure-identity-access-security__4-external-identities.txt",
+  "p": 1,
+  "covers": [
+   "2.22"
+  ]
+ },
+ {
+  "id": "az9-external-authentication-split",
+  "deck": "services",
+  "q": "A supplier signs in to your application with an external identity. Who handles authentication, and who handles authorization?",
+  "a": "The external identity provider manages authentication. You manage authorization to your applications.",
+  "key": [
+   "provider: authentication",
+   "you: authorization"
+  ],
+  "quote": "The external identity provider manages authentication, and you manage authorization to your applications with Microsoft Entra ID or Azure AD B2C.",
+  "src": "source:ms-learn/wwl-azure__describe-azure-identity-access-security__4-external-identities.txt",
+  "p": 1,
+  "covers": [
+   "2.22"
+  ]
+ },
+ {
+  "id": "az9-bring-own-credentials",
+  "deck": "services",
+  "q": "Why do you not need to create local credentials for each partner or contractor when you use external identities?",
+  "a": "Because those users access approved resources with their existing credentials, while your team still enforces access policies.",
+  "key": [
+   "existing credentials",
+   "your access policies apply"
+  ],
+  "quote": "External identities let those users access approved resources by using their existing credentials, while your team still enforces access policies. For example, a project team can invite a supplier's users into specific collaboration spaces without creating and managing separate local credentials for each guest.",
+  "src": "source:ms-learn/wwl-azure__describe-azure-identity-access-security__4-external-identities.txt",
+  "p": 2,
+  "covers": [
+   "2.22"
+  ]
+ },
+ {
+  "id": "az9-b2b-collaboration-directory",
+  "deck": "services",
+  "q": "How do B2B collaboration users show up in your directory, compared with B2B direct connect users?",
+  "a": "B2B collaboration users are represented in your directory, typically as guest users. B2B direct connect users aren't represented there, but are visible within the Teams shared channel.",
+  "key": [
+   "collaboration: guest users",
+   "direct connect: not in directory"
+  ],
+  "quote": "B2B collaboration users are represented in your directory, typically as guest users. […] B2B direct connect users aren't represented in your directory, but they're visible from within the Teams shared channel and can be monitored in Teams admin center reports.",
+  "src": "source:ms-learn/wwl-azure__describe-azure-identity-access-security__4-external-identities.txt",
+  "p": 2,
+  "covers": [
+   "2.22"
+  ]
+ },
+ {
+  "id": "az9-guest-access-review",
+  "deck": "services",
+  "q": "How can you find out whether guest users still need their access, and who can be asked?",
+  "a": "Through an access review. You can ask the guests themselves or a decision maker to recertify the guests' access.",
+  "key": [
+   "access review",
+   "guests or a decision maker"
+  ],
+  "quote": "You also can easily ensure that guest users have appropriate access. You can ask the guests themselves or a decision maker to participate in an access review and recertify (or attest) to the guests' access.",
+  "src": "source:ms-learn/wwl-azure__describe-azure-identity-access-security__4-external-identities.txt",
+  "p": 3,
+  "covers": [
+   "2.22"
+  ]
+ },
+ {
+  "id": "az9-conditional-access-signals",
+  "deck": "services",
+  "q": "On what basis does Conditional Access allow or deny access to resources?",
+  "a": "On identity signals. These include who the user is, where the user is, and what device the user is requesting access from.",
+  "key": [
+   "who",
+   "where",
+   "which device"
+  ],
+  "quote": "Conditional Access is a tool that Microsoft Entra ID uses to allow (or deny) access to resources based on identity signals. These signals include who the user is, where the user is, and what device the user is requesting access from.",
+  "src": "source:ms-learn/wwl-azure__describe-azure-identity-access-security__5-conditional-access.txt",
+  "p": 1,
+  "covers": [
+   "2.23"
+  ]
+ },
+ {
+  "id": "az9-conditional-access-three-steps",
+  "deck": "services",
+  "q": "Which three steps does Conditional Access go through during a sign-in?",
+  "a": "It collects signals from the user, makes decisions based on them, and enforces the decision by allowing or denying the request or challenging for multifactor authentication.",
+  "key": [
+   "signals",
+   "decision",
+   "enforcement"
+  ],
+  "quote": "During sign-in, Conditional Access collects signals from the user, makes decisions based on those signals, and then enforces that decision by allowing or denying the access request or challenging for a multifactor authentication response.",
+  "src": "source:ms-learn/wwl-azure__describe-azure-identity-access-security__5-conditional-access.txt",
+  "p": 1,
+  "covers": [
+   "2.23"
+  ]
+ },
+ {
+  "id": "az9-conditional-access-granular-mfa",
+  "deck": "services",
+  "q": "With Conditional Access, why might the same user be asked for a second factor on one day and not on another?",
+  "a": "At a known location the user might not be challenged. If the sign-in signals are unusual or the location is unexpected, the user might be challenged.",
+  "key": [
+   "known location: maybe no challenge",
+   "unusual signals: maybe a challenge"
+  ],
+  "quote": "Conditional Access also provides a more granular multifactor authentication experience for users. For example, a user might not be challenged for a second authentication factor if they're at a known location. However, they might be challenged for a second authentication factor if their sign-in signals are unusual or they're at an unexpected location.",
+  "src": "source:ms-learn/wwl-azure__describe-azure-identity-access-security__5-conditional-access.txt",
+  "p": 2,
+  "covers": [
+   "2.23"
+  ]
+ },
+ {
+  "id": "az9-conditional-access-managed-device",
+  "deck": "services",
+  "q": "Users should open an application only from managed devices. Can Conditional Access help, and what makes a device \"managed\"?",
+  "a": "Yes, it is useful for exactly that requirement. A managed device meets your standards for security and compliance.",
+  "key": [
+   "can require managed devices",
+   "meets security and compliance standards"
+  ],
+  "quote": "Conditional Access is useful when you need to: […] Require users to access your application only from managed devices. A managed device is a device that meets your standards for security and compliance.",
+  "src": "source:ms-learn/wwl-azure__describe-azure-identity-access-security__5-conditional-access.txt",
+  "p": 2,
+  "covers": [
+   "2.23"
+  ]
+ },
+ {
+  "id": "az9-conditional-access-mfa-admins",
+  "deck": "services",
+  "q": "Only administrators and people outside trusted networks should have to use MFA. Which tool is useful for such a rule, and on what can the requirement depend?",
+  "a": "Conditional Access. The MFA requirement can depend on the requester's role, location, or network.",
+  "key": [
+   "Conditional Access",
+   "role, location, or network"
+  ],
+  "quote": "Conditional Access is useful when you need to: - Require multifactor authentication (MFA) to access an application depending on the requester’s role, location, or network. For example, you could require MFA for administrators, or for people connecting from outside trusted network locations.",
+  "src": "source:ms-learn/wwl-azure__describe-azure-identity-access-security__5-conditional-access.txt",
+  "p": 2,
+  "covers": [
+   "2.23"
+  ]
+ },
+ {
+  "id": "az9-least-privilege-principle",
+  "deck": "services",
+  "q": "What does the principle of least privilege demand when you grant access?",
+  "a": "Grant access only up to the level needed to complete a task.",
+  "key": [
+   "only the level needed for the task"
+  ],
+  "quote": "The principle of least privilege says you should only grant access up to the level needed to complete a task.",
+  "src": "source:ms-learn/wwl-azure__describe-azure-identity-access-security__6-role-based-access-control.txt",
+  "p": 1,
+  "covers": [
+   "2.24"
+  ]
+ },
+ {
+  "id": "az9-rbac-four-scopes",
+  "deck": "services",
+  "q": "Azure RBAC applies to a scope. Which scopes are there?",
+  "a": "A management group, a single subscription, a resource group, and a single resource.",
+  "key": [
+   "management group",
+   "subscription",
+   "resource group",
+   "resource"
+  ],
+  "quote": "Role-based access control is applied to a scope, which is a resource or set of resources that this access applies to. […] Scopes include: - A management group (a collection of multiple subscriptions). - A single subscription. - A resource group. - A single resource.",
+  "src": "source:ms-learn/wwl-azure__describe-azure-identity-access-security__6-role-based-access-control.txt",
+  "p": 1,
+  "covers": [
+   "2.24"
+  ]
+ },
+ {
+  "id": "az9-rbac-inheritance",
+  "deck": "services",
+  "q": "A group receives the Reader role at the subscription scope. What can its members see, and why?",
+  "a": "They can view every resource group and resource within the subscription. Permissions granted at a parent scope are inherited by all child scopes.",
+  "key": [
+   "inherited by child scopes",
+   "view everything in the subscription"
+  ],
+  "quote": "Azure RBAC is hierarchical, in that when you grant access at a parent scope, those permissions are inherited by all child scopes. […] When you assign the Reader role to a group at the subscription scope, the members of that group can view every resource group and resource within the subscription.",
+  "src": "source:ms-learn/wwl-azure__describe-azure-identity-access-security__6-role-based-access-control.txt",
+  "p": 1,
+  "covers": [
+   "2.24"
+  ]
+ },
+ {
+  "id": "az9-rbac-built-in-and-custom",
+  "deck": "services",
+  "q": "Are you limited to the roles that Azure already provides?",
+  "a": "No. Azure provides built-in roles that describe common access rules, and you can also define your own roles.",
+  "key": [
+   "built-in roles",
+   "own roles possible"
+  ],
+  "quote": "Azure provides built-in roles that describe common access rules for cloud resources. You can also define your own roles.",
+  "src": "source:ms-learn/wwl-azure__describe-azure-identity-access-security__6-role-based-access-control.txt",
+  "p": 2,
+  "covers": [
+   "2.24"
+  ]
+ },
+ {
+  "id": "az9-rbac-allow-model-adds-up",
+  "deck": "services",
+  "q": "One role assignment gives you read permissions on a resource group, another gives you write permissions on it. What is the result?",
+  "a": "You have both read and write permissions on that resource group, because Azure RBAC uses an allow model.",
+  "key": [
+   "allow model",
+   "read and write"
+  ],
+  "quote": "Azure RBAC uses an allow model. When you're assigned a role, Azure RBAC allows you to perform actions within the scope of that role. If one role assignment grants you read permissions to a resource group and a different role assignment grants you write permissions to the same resource group, you have both read and write permissions on that resource group.",
+  "src": "source:ms-learn/wwl-azure__describe-azure-identity-access-security__6-role-based-access-control.txt",
+  "p": 2,
+  "covers": [
+   "2.24"
+  ]
+ },
+ {
+  "id": "az9-rbac-not-inside-application",
+  "deck": "services",
+  "q": "Can you rely on Azure RBAC to control what users may do inside your application?",
+  "a": "No. Azure RBAC doesn't enforce access permissions at the application or data level. Your application must handle application security.",
+  "key": [
+   "not at application or data level"
+  ],
+  "quote": "Azure RBAC doesn't enforce access permissions at the application or data level. Application security must be handled by your application.",
+  "src": "source:ms-learn/wwl-azure__describe-azure-identity-access-security__6-role-based-access-control.txt",
+  "p": 2,
+  "covers": [
+   "2.24"
+  ]
+ },
+ {
+  "id": "az9-zero-trust-starting-assumption",
+  "deck": "services",
+  "q": "From which assumption does Zero Trust start, and how does it therefore treat each request?",
+  "a": "It assumes breach at the outset. It verifies each request as though it came from an uncontrolled network.",
+  "key": [
+   "assumes breach",
+   "verifies each request"
+  ],
+  "quote": "Zero Trust assumes breach at the outset, and then verifies each request as though it originated from an uncontrolled network.",
+  "src": "source:ms-learn/wwl-azure__describe-azure-identity-access-security__7-describe-zero-trust-model.txt",
+  "p": 1,
+  "covers": [
+   "2.25"
+  ]
+ },
+ {
+  "id": "az9-zero-trust-three-principles",
+  "deck": "services",
+  "q": "Name the three guiding principles of the Zero Trust model.",
+  "a": "Verify explicitly, use least privilege access, and assume breach.",
+  "key": [
+   "verify explicitly",
+   "least privilege access",
+   "assume breach"
+  ],
+  "quote": "To address this new world of computing, Microsoft highly recommends the Zero Trust security model, which is based on these guiding principles: - Verify explicitly - Always authenticate and authorize based on all available data points. - Use least privilege access - Limit user access with Just-In-Time and Just-Enough-Access (JIT/JEA), risk-based adaptive policies, and data protection. - Assume breach - Limit the potential impact and segment access.",
+  "src": "source:ms-learn/wwl-azure__describe-azure-identity-access-security__7-describe-zero-trust-model.txt",
+  "p": 1,
+  "covers": [
+   "2.25"
+  ]
+ },
+ {
+  "id": "az9-zero-trust-inside-the-network",
+  "deck": "services",
+  "q": "A device sits inside the trusted company network. Does that make it safe under Zero Trust?",
+  "a": "No. Zero Trust doesn't assume a device is safe because of its network. It requires everyone to authenticate and grants access based on authentication rather than location.",
+  "key": [
+   "everyone authenticates",
+   "not based on location"
+  ],
+  "quote": "The Zero Trust model flips that scenario. Instead of assuming that a device is safe because it’s within a trusted internal network, it requires everyone to authenticate. Then grants access based on authentication rather than location.",
+  "src": "source:ms-learn/wwl-azure__describe-azure-identity-access-security__7-describe-zero-trust-model.txt",
+  "p": 2,
+  "covers": [
+   "2.25"
+  ]
+ },
+ {
+  "id": "az9-perimeter-model-before",
+  "deck": "services",
+  "q": "How were traditional perimeter-based networks generally regarded in terms of safety, and which computers could join them?",
+  "a": "They were generally assumed safe. Only managed computers could join the network.",
+  "key": [
+   "generally assumed safe",
+   "only managed computers"
+  ],
+  "quote": "Traditionally, perimeter-based networks were restricted, protected, and generally assumed safe. Only managed computers could join the network, VPN access was tightly controlled, and personal devices were frequently restricted or blocked.",
+  "src": "source:ms-learn/wwl-azure__describe-azure-identity-access-security__7-describe-zero-trust-model.txt",
+  "p": 3,
+  "covers": [
+   "2.25"
+  ]
+ },
+ {
+  "id": "az9-zero-trust-unmanaged-device",
+  "deck": "services",
+  "q": "Someone signs in from an unmanaged device on a public network. What does a Zero Trust approach evaluate before granting access?",
+  "a": "Identity signals, device state, and risk conditions.",
+  "key": [
+   "identity signals",
+   "device state",
+   "risk conditions"
+  ],
+  "quote": "Suppose a user signs in from an unmanaged device on a public network. A Zero Trust approach still evaluates identity signals, device state, and risk conditions before granting access.",
+  "src": "source:ms-learn/wwl-azure__describe-azure-identity-access-security__7-describe-zero-trust-model.txt",
+  "p": 2,
+  "covers": [
+   "2.25"
+  ]
+ },
+ {
+  "id": "az9-depth-layers-around-data",
+  "deck": "services",
+  "q": "Picture defense-in-depth as layers. What is at the center, and what are the other layers for?",
+  "a": "The data to be secured is at the center. All other layers function to protect that central data layer.",
+  "key": [
+   "data at the center",
+   "other layers protect it"
+  ],
+  "quote": "You can visualize defense-in-depth as a set of layers, with the data to be secured at the center and all the other layers functioning to protect that central data layer.",
+  "src": "source:ms-learn/wwl-azure__describe-azure-identity-access-security__8-describe-defense-depth.txt",
+  "p": 1,
+  "covers": [
+   "2.26"
+  ]
+ },
+ {
+  "id": "az9-depth-one-layer-breached",
+  "deck": "services",
+  "q": "In defense-in-depth, what happens when an attacker breaks through one layer?",
+  "a": "A subsequent layer is already in place to prevent further exposure. The approach does not rely on any single layer.",
+  "key": [
+   "next layer already in place",
+   "no reliance on one layer"
+  ],
+  "quote": "Each layer provides protection so that if one layer is breached, a subsequent layer is already in place to prevent further exposure. This approach removes reliance on any single layer of protection.",
+  "src": "source:ms-learn/wwl-azure__describe-azure-identity-access-security__8-describe-defense-depth.txt",
+  "p": 1,
+  "covers": [
+   "2.26"
+  ]
+ },
+ {
+  "id": "az9-depth-perimeter-layer",
+  "deck": "services",
+  "q": "Which layer of defense-in-depth deals with large-scale DDoS attacks, and how?",
+  "a": "The perimeter layer. It uses DDoS protection to filter large-scale attacks before they can cause a denial of service for users.",
+  "key": [
+   "perimeter layer",
+   "DDoS protection"
+  ],
+  "quote": "You can visualize defense-in-depth as a set of layers, with the data to be secured at the center and all the other layers functioning to protect that central data layer. […] The perimeter layer uses distributed denial of service (DDoS) protection to filter large-scale attacks before they can cause a denial of service for users.",
+  "src": "source:ms-learn/wwl-azure__describe-azure-identity-access-security__8-describe-defense-depth.txt",
+  "p": 2,
+  "covers": [
+   "2.26"
+  ]
+ },
+ {
+  "id": "az9-depth-network-layer",
+  "deck": "services",
+  "q": "Within defense-in-depth, how does the network layer limit communication between resources?",
+  "a": "Through segmentation and access controls.",
+  "key": [
+   "segmentation",
+   "access controls"
+  ],
+  "quote": "You can visualize defense-in-depth as a set of layers, with the data to be secured at the center and all the other layers functioning to protect that central data layer. […] The network layer limits communication between resources through segmentation and access controls.",
+  "src": "source:ms-learn/wwl-azure__describe-azure-identity-access-security__8-describe-defense-depth.txt",
+  "p": 2,
+  "covers": [
+   "2.26"
+  ]
+ },
+ {
+  "id": "az9-depth-application-secrets",
+  "deck": "services",
+  "q": "Where should sensitive application secrets be kept? Give an example service.",
+  "a": "In a secure storage medium, such as Azure Key Vault.",
+  "key": [
+   "secure storage medium",
+   "Azure Key Vault"
+  ],
+  "quote": "Store sensitive application secrets in a secure storage medium, such as Azure Key Vault.",
+  "src": "source:ms-learn/wwl-azure__describe-azure-identity-access-security__8-describe-defense-depth.txt",
+  "p": 2,
+  "covers": [
+   "2.26"
+  ]
+ },
+ {
+  "id": "az9-encryption-rest-versus-transit",
+  "deck": "services",
+  "q": "What is the difference between encryption at rest and encryption in transit?",
+  "a": "Encryption at rest protects data when it is stored. Encryption in transit protects data while it moves between services, applications, and users.",
+  "key": [
+   "at rest: stored",
+   "in transit: moving"
+  ],
+  "quote": "Encryption at rest protects data when it is stored, such as in databases, disks, and storage accounts. […] Encryption in transit protects data while it moves between services, applications, and users.",
+  "src": "source:ms-learn/wwl-azure__describe-azure-identity-access-security__9a-describe-encryption-key-management.txt",
+  "p": 2,
+  "covers": [
+   "2.26"
+  ]
+ },
+ {
+  "id": "az9-defender-two-jobs",
+  "deck": "services",
+  "q": "Which two kinds of service does Microsoft Defender for Cloud combine, and does it look only at Azure?",
+  "a": "Security posture management and threat protection. No, it monitors cloud, on-premises, hybrid, and multicloud resources.",
+  "key": [
+   "posture management",
+   "threat protection",
+   "also on-premises and multicloud"
+  ],
+  "quote": "Defender for Cloud is a security posture management and threat protection service. It monitors cloud, on-premises, hybrid, and multicloud resources and provides recommendations and alerts to improve security posture.",
+  "src": "source:ms-learn/wwl-azure__describe-azure-identity-access-security__9-describe-microsoft-defender-for-cloud.txt",
+  "p": 1,
+  "covers": [
+   "2.27"
+  ]
+ },
+ {
+  "id": "az9-defender-assess-secure-defend",
+  "deck": "services",
+  "q": "Defender for Cloud fills three vital needs. Name each one with what it means.",
+  "a": "Continuously assess: know your security posture and identify vulnerabilities. Secure: harden resources and services. Defend: detect and resolve threats.",
+  "key": [
+   "continuously assess",
+   "secure",
+   "defend"
+  ],
+  "quote": "Defender for Cloud fills three vital needs as you manage the security of your resources and workloads in the cloud and on-premises: - Continuously assess – Know your security posture. Identify and track vulnerabilities. - Secure – Harden resources and services with Microsoft cloud security benchmark (MCSB). - Defend – Detect and resolve threats to resources, workloads, and services.",
+  "src": "source:ms-learn/wwl-azure__describe-azure-identity-access-security__9-describe-microsoft-defender-for-cloud.txt",
+  "p": 2,
+  "covers": [
+   "2.27"
+  ]
+ },
+ {
+  "id": "az9-defender-secure-score",
+  "deck": "services",
+  "q": "What is the secure score in Defender for Cloud good for?",
+  "a": "It lets teams quickly understand their security posture and prioritize improvements.",
+  "key": [
+   "understand posture",
+   "prioritize improvements"
+  ],
+  "quote": "Defender for Cloud groups recommendations into security controls and calculates a secure score so teams can quickly understand posture and prioritize improvements.",
+  "src": "source:ms-learn/wwl-azure__describe-azure-identity-access-security__9-describe-microsoft-defender-for-cloud.txt",
+  "p": 2,
+  "covers": [
+   "2.27"
+  ]
+ },
+ {
+  "id": "az9-defender-on-premises-via-arc",
+  "deck": "services",
+  "q": "What do you need to do to extend Defender for Cloud protection to on-premises machines?",
+  "a": "Deploy Azure Arc and enable Defender for Cloud's enhanced security features.",
+  "key": [
+   "deploy Azure Arc",
+   "enable enhanced security features"
+  ],
+  "quote": "To extend protection to on-premises machines, deploy Azure Arc and enable Defender for Cloud's enhanced security features.",
+  "src": "source:ms-learn/wwl-azure__describe-azure-identity-access-security__9-describe-microsoft-defender-for-cloud.txt",
+  "p": 2,
+  "covers": [
+   "2.27"
+  ]
+ },
+ {
+  "id": "az9-defender-alert-contents",
+  "deck": "services",
+  "q": "Defender for Cloud detects a threat and raises a security alert. What does the alert tell you?",
+  "a": "It describes details of the affected resources and suggests remediation steps. In some cases it also offers an option to trigger a logic app in response.",
+  "key": [
+   "affected resources",
+   "remediation steps",
+   "sometimes a logic app"
+  ],
+  "quote": "When Defender for Cloud detects a threat in any area of your environment, it generates a security alert. Security alerts: - Describe details of the affected resources - Suggest remediation steps - Provide, in some cases, an option to trigger a logic app in response",
+  "src": "source:ms-learn/wwl-azure__describe-azure-identity-access-security__9-describe-microsoft-defender-for-cloud.txt",
+  "p": 3,
+  "covers": [
+   "2.27"
+  ]
+ }
+]

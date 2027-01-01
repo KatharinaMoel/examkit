@@ -1,0 +1,218 @@
+{
+ "exam_code": "KCSA",
+ "source": "https://github.com/cncf/curriculum/blob/master/KCSA_Curriculum.pdf",
+ "fetched": "2027-01-01",
+ "note": "Topics in our own short words after the official description.",
+ "domains": [
+  {
+   "id": "1",
+   "title": "Overview of cloud native security",
+   "weight": "14",
+   "tasks": [
+    {
+     "id": "1.1",
+     "title": "The layers of cloud native security (4Cs)"
+    },
+    {
+     "id": "1.2",
+     "title": "Security of the cloud provider and infrastructure"
+    },
+    {
+     "id": "1.3",
+     "title": "Controls and frameworks"
+    },
+    {
+     "id": "1.4",
+     "title": "Isolation techniques"
+    },
+    {
+     "id": "1.5",
+     "title": "Security of artifact repositories and images"
+    },
+    {
+     "id": "1.6",
+     "title": "Security of workloads and application code"
+    }
+   ]
+  },
+  {
+   "id": "2",
+   "title": "Cluster component security",
+   "weight": "22",
+   "tasks": [
+    {
+     "id": "2.1",
+     "title": "API server"
+    },
+    {
+     "id": "2.2",
+     "title": "Controller manager"
+    },
+    {
+     "id": "2.3",
+     "title": "Scheduler"
+    },
+    {
+     "id": "2.4",
+     "title": "Kubelet"
+    },
+    {
+     "id": "2.5",
+     "title": "Container runtime"
+    },
+    {
+     "id": "2.6",
+     "title": "kube-proxy"
+    },
+    {
+     "id": "2.7",
+     "title": "Pod"
+    },
+    {
+     "id": "2.8",
+     "title": "etcd"
+    },
+    {
+     "id": "2.9",
+     "title": "Container networking"
+    },
+    {
+     "id": "2.10",
+     "title": "Client security"
+    },
+    {
+     "id": "2.11",
+     "title": "Storage"
+    }
+   ]
+  },
+  {
+   "id": "3",
+   "title": "Security fundamentals",
+   "weight": "22",
+   "tasks": [
+    {
+     "id": "3.1",
+     "title": "Pod Security Standards"
+    },
+    {
+     "id": "3.2",
+     "title": "Pod Security Admission"
+    },
+    {
+     "id": "3.3",
+     "title": "Authentication"
+    },
+    {
+     "id": "3.4",
+     "title": "Secrets"
+    },
+    {
+     "id": "3.5",
+     "title": "Isolation and segmentation"
+    },
+    {
+     "id": "3.6",
+     "title": "Audit logging"
+    },
+    {
+     "id": "3.7",
+     "title": "Network policy"
+    }
+   ]
+  },
+  {
+   "id": "4",
+   "title": "Threat model",
+   "weight": "16",
+   "tasks": [
+    {
+     "id": "4.1",
+     "title": "Trust boundaries and data flow"
+    },
+    {
+     "id": "4.2",
+     "title": "Persistence"
+    },
+    {
+     "id": "4.3",
+     "title": "Denial of service"
+    },
+    {
+     "id": "4.4",
+     "title": "Malicious code and compromised applications in containers"
+    },
+    {
+     "id": "4.5",
+     "title": "Attacker on the network"
+    },
+    {
+     "id": "4.6",
+     "title": "Access to sensitive data"
+    },
+    {
+     "id": "4.7",
+     "title": "Privilege escalation"
+    }
+   ]
+  },
+  {
+   "id": "5",
+   "title": "Platform security",
+   "weight": "16",
+   "tasks": [
+    {
+     "id": "5.1",
+     "title": "Supply chain security"
+    },
+    {
+     "id": "5.2",
+     "title": "Image repository"
+    },
+    {
+     "id": "5.3",
+     "title": "Observability"
+    },
+    {
+     "id": "5.4",
+     "title": "Service mesh"
+    },
+    {
+     "id": "5.5",
+     "title": "PKI"
+    },
+    {
+     "id": "5.6",
+     "title": "Connectivity"
+    },
+    {
+     "id": "5.7",
+     "title": "Admission control"
+    }
+   ]
+  },
+  {
+   "id": "6",
+   "title": "Compliance and frameworks",
+   "weight": "10",
+   "tasks": [
+    {
+     "id": "6.1",
+     "title": "Compliance frameworks"
+    },
+    {
+     "id": "6.2",
+     "title": "Threat modelling frameworks"
+    },
+    {
+     "id": "6.3",
+     "title": "Supply chain compliance"
+    },
+    {
+     "id": "6.4",
+     "title": "Automation and tooling"
+    }
+   ]
+  }
+ ]
+}

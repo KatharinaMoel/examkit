@@ -1,0 +1,55 @@
+# Installing GitHub Copilot CLI
+Learn how to install Copilot CLI so that you can use Copilot directly from the command line.
+To find out about Copilot CLI before you install it, see GitHub Copilot CLI.
+## Prerequisites
+- An active GitHub Copilot subscription, unless you use your own model provider or sign in with an eligible Microsoft Entra account. Your model provider may charge separately for usage. Microsoft Entra sign-in is currently supported only on Windows and macOS. For account requirements, see Authenticating GitHub Copilot CLI.
+- (On Windows) PowerShell. Copilot CLI can also use Windows PowerShell 5.1.
+- (On macOS) macOS 14 or later. Startup on macOS Ventura 13.5 and later Ventura releases is best effort. The CLI doesn't start on versions earlier than 13.5.
+- (On Linux) OpenSSL runtime libraries. Install the libssl and libcrypto libraries for OpenSSL 3, or use a matching OpenSSL 1.1.1 pair maintained by your distribution.
+If you have access to GitHub Copilot via your organization or enterprise, you cannot use Copilot CLI if your organization owner or enterprise administrator has disabled it in the organization or enterprise settings. See Managing policies and features for GitHub Copilot in your organization.
+## Installing or updating Copilot CLI
+You can install Copilot CLI using WinGet (Windows), Homebrew (macOS and Linux), npm (all platforms), or an install script (macOS and Linux).
+### Installing with npm (all platforms)
+Prerequisite: Node.js 22 or later.
+    npm install -g @github/copilot
+If you have ignore-scripts=true in your ~/.npmrc file, you must use the command:
+    > npm_config_ignore_scripts=false npm install -g @github/copilot
+To install the prerelease version:
+    npm install -g @github/copilot@prerelease
+### Installing with WinGet (Windows)
+    winget install GitHub.Copilot
+To install the prerelease version:
+    winget install GitHub.Copilot.Prerelease
+### Installing with Homebrew (macOS and Linux)
+    brew install --cask copilot-cli
+To install the prerelease version:
+    brew install --cask copilot-cli@prerelease
+### Installing with the install script (macOS and Linux)
+    curl -fsSL https://gh.io/copilot-install | bash
+Or:
+    wget -qO- https://gh.io/copilot-install | bash
+To run as root and install to /usr/local/bin, use | sudo bash.
+To install to a custom directory, set the PREFIX environment variable. It defaults to /usr/local when run as root or $HOME/.local when run as a non-root user.
+To install a specific version, set the VERSION environment variable. It defaults to the latest version.
+For example, to install version v0.0.369 to a custom directory:
+    curl -fsSL https://gh.io/copilot-install | VERSION="v0.0.369" PREFIX="$HOME/custom" bash
+### Download from GitHub.com
+You can download the executables directly from the copilot-cli repository.
+Download the executable for your platform, unpack it, and run.
+## Authenticating with Copilot CLI
+On first launch, if you're not currently logged in and no custom model provider is configured, you'll be prompted to use the /login slash command. Enter this command and follow the on-screen instructions to authenticate with your GitHub account or your Microsoft Entra account. For more information on the authentication process, see Authenticating GitHub Copilot CLI.
+### Authenticating with a personal access token
+You can also authenticate using a fine-grained personal access token with the "Copilot Requests" permission enabled.
+1. Visit Fine-grained personal access tokens.
+1. Under Resource owner, select your personal account. Do not select an organization. The Copilot Requests permission is only available on user-owned fine-grained personal access tokens.
+1. Under Repository access, select the level of access appropriate for your use case:
+- Public repositories if you only need to work with public repos.
+- All repositories if you need access across all your current and future repos.
+- Only select repositories if you want to restrict access to specific repos.
+1. Under Permissions, select the Account tab.
+1. Click Add permissions and select Copilot Requests.
+1. Click Generate token.
+1. Export the token in your terminal or environment configuration. Use the COPILOT_GITHUB_TOKEN, GH_TOKEN, or GITHUB_TOKEN environment variable (in order of precedence).
+## Next steps
+You can now use Copilot from the command line. See Using GitHub Copilot CLI.
+For a list of commands for Copilot CLI, including the command to update, see GitHub Copilot CLI command reference.

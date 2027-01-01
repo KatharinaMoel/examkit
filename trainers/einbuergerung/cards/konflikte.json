@@ -1,0 +1,910 @@
+[
+ {
+  "id": "einb-konflikt-ohne-gewalt",
+  "deck": "konflikte",
+  "q": "Zwei Nachbarn streiten heftig über laute Musik. Welches Prinzip soll nach dem Rahmencurriculum für die Lösung solcher Konflikte gelten?",
+  "a": "Gewaltlosigkeit.",
+  "key": [
+   "Gewaltlosigkeit"
+  ],
+  "quote": "Lebensweltbezogene Konflikte […] Gewaltlosigkeit als Prinzip der Konfliktlösung",
+  "src": "source:gesetze/einbtestv__anlage-2.txt",
+  "p": 1,
+  "covers": [
+   "3.1"
+  ]
+ },
+ {
+  "id": "einb-konflikt-kompromiss",
+  "deck": "konflikte",
+  "q": "In einer Hausgemeinschaft wird lange diskutiert, und jeder will etwas anderes. Welche Art von Ergebnis nennt das Rahmencurriculum für das Ende eines Diskussionsprozesses?",
+  "a": "Einen Kompromiss.",
+  "key": [
+   "Kompromiss"
+  ],
+  "quote": "Lebensweltbezogene Konflikte […] Kompromisse am Ende eines Diskussionsprozesses",
+  "src": "source:gesetze/einbtestv__anlage-2.txt",
+  "p": 1,
+  "covers": [
+   "3.1"
+  ]
+ },
+ {
+  "id": "einb-konflikt-mehrheit",
+  "deck": "konflikte",
+  "q": "In einem Verein sind sich nicht alle einig, was mit dem Geld passieren soll. Welches Prinzip nennt das Rahmencurriculum für solche Konflikte im Alltag neben Gewaltlosigkeit und Kompromiss?",
+  "a": "Das Mehrheitsprinzip.",
+  "key": [
+   "Mehrheitsprinzip"
+  ],
+  "quote": "Lebensweltbezogene Konflikte […] Gewaltlosigkeit als Prinzip der Konfliktlösung ▪ Kompromisse am Ende eines Diskussionsprozesses ▪ Mehrheitsprinzip",
+  "src": "source:gesetze/einbtestv__anlage-2.txt",
+  "p": 2,
+  "covers": [
+   "3.1"
+  ]
+ },
+ {
+  "id": "einb-konflikt-rahmen-recht",
+  "deck": "konflikte",
+  "q": "Zwei Familien wollen ihren Streit unter sich regeln. Die Lösung, auf die sie sich einigen, verstößt gegen ein Gesetz. Ist das in Ordnung?",
+  "a": "Nein. Konflikte müssen immer im Rahmen von Recht und Gesetz gelöst werden.",
+  "key": [
+   "nein",
+   "immer im Rahmen von Recht und Gesetz"
+  ],
+  "quote": "wissen, dass Konfliktlösungen immer innerhalb des Rahmens von Recht und Gesetz gefunden werden müssen.",
+  "src": "source:gesetze/einbtestv__anlage-2.txt",
+  "p": 1,
+  "covers": [
+   "3.1"
+  ]
+ },
+ {
+  "id": "einb-zusammenleben-grundpfeiler",
+  "deck": "konflikte",
+  "q": "Welche zwei Haltungen gegenüber anderen Menschen nennt das Rahmencurriculum als Grundpfeiler des Zusammenlebens?",
+  "a": "Die Achtung der Menschenwürde und die gegenseitige Toleranz.",
+  "key": [
+   "Achtung der Menschenwürde",
+   "gegenseitige Toleranz"
+  ],
+  "quote": "Achtung der Menschenwürde und gegenseitige Toleranz als Grundpfeiler des Zusammenlebens",
+  "src": "source:gesetze/einbtestv__anlage-2.txt",
+  "p": 1,
+  "covers": [
+   "3.1"
+  ]
+ },
+ {
+  "id": "einb-grundrechte-im-spannungsfeld",
+  "deck": "konflikte",
+  "q": "Die eine will zu Hause laut Musik machen, der andere will Ruhe. Was zeigt das Beispiel Lärmbelästigung über die Grundrechte verschiedener Menschen?",
+  "a": "Grundrechte können in einem Spannungsfeld zueinander stehen.",
+  "key": [
+   "Spannungsfeld zwischen Grundrechten"
+  ],
+  "quote": "Grundrechte im Spannungsfeld zueinander (z. B. Rauchverbot, Lärmbelästigung, Kopftuchdebatte, Definition von Kunst, „Schmähkritik“)",
+  "src": "source:gesetze/einbtestv__anlage-2.txt",
+  "p": 2,
+  "covers": [
+   "3.1"
+  ]
+ },
+ {
+  "id": "einb-gemeinde-selbstverwaltung",
+  "deck": "konflikte",
+  "q": "Eine Gemeinde will eine rein örtliche Angelegenheit selbst regeln. Welches Recht garantiert ihr das Grundgesetz, und welche Grenze gilt?",
+  "a": "Sie darf alle Angelegenheiten der örtlichen Gemeinschaft in eigener Verantwortung regeln. Die Grenze sind die Gesetze.",
+  "key": [
+   "eigene Verantwortung",
+   "örtliche Angelegenheiten",
+   "im Rahmen der Gesetze"
+  ],
+  "quote": "Den Gemeinden muß das Recht gewährleistet sein, alle Angelegenheiten der örtlichen Gemeinschaft im Rahmen der Gesetze in eigener Verantwortung zu regeln.",
+  "src": "source:gesetze/gg__art-28.txt",
+  "p": 1,
+  "covers": [
+   "3.5"
+  ]
+ },
+ {
+  "id": "einb-kommunalwahl-eu-buerger",
+  "deck": "konflikte",
+  "q": "Elena ist Italienerin und wohnt in einer deutschen Gemeinde. Kann sie bei der Gemeindewahl grundsätzlich wählen und gewählt werden?",
+  "a": "Ja, beides. Bei Wahlen in Gemeinden und Kreisen sind auch Bürger anderer Mitgliedstaaten der Europäischen Gemeinschaft wahlberechtigt und wählbar. Die Einzelheiten regelt das europäische Recht.",
+  "key": [
+   "ja, wählen und gewählt werden",
+   "Wahlen in Gemeinden und Kreisen",
+   "nach europäischem Recht"
+  ],
+  "quote": "Bei Wahlen in Kreisen und Gemeinden sind auch Personen, die die Staatsangehörigkeit eines Mitgliedstaates der Europäischen Gemeinschaft besitzen, nach Maßgabe von Recht der Europäischen Gemeinschaft wahlberechtigt und wählbar.",
+  "src": "source:gesetze/gg__art-28.txt",
+  "p": 1,
+  "covers": [
+   "3.5"
+  ]
+ },
+ {
+  "id": "einb-vertretung-land-kreis-gemeinde",
+  "deck": "konflikte",
+  "q": "Auf welchen drei Ebenen unterhalb des Bundes muss das Volk eine gewählte Vertretung haben? Was gilt als Ausnahme für Gemeinden?",
+  "a": "In den Ländern, Kreisen und Gemeinden. In Gemeinden kann statt einer gewählten Vertretung die Gemeindeversammlung treten.",
+  "key": [
+   "Länder, Kreise, Gemeinden",
+   "Ausnahme: Gemeindeversammlung"
+  ],
+  "quote": "In den Ländern, Kreisen und Gemeinden muß das Volk eine Vertretung haben, die aus allgemeinen, unmittelbaren, freien, gleichen und geheimen Wahlen hervorgegangen ist. […] In Gemeinden kann an die Stelle einer gewählten Körperschaft die Gemeindeversammlung treten.",
+  "src": "source:gesetze/gg__art-28.txt",
+  "p": 2,
+  "covers": [
+   "3.5"
+  ]
+ },
+ {
+  "id": "einb-mitarbeit-vor-ort",
+  "deck": "konflikte",
+  "q": "Du willst dich an deinem Wohnort politisch einbringen und mit anderen zusammenarbeiten. In welchen drei Arten von Organisationen geht das?",
+  "a": "In Vereinen, Verbänden und Parteien.",
+  "key": [
+   "Vereine",
+   "Verbände",
+   "Parteien"
+  ],
+  "quote": "Politische Teilhabe auf kommunaler Ebene […] Möglichkeiten der politischen Betätigung im Lebensumfeld: Arbeit in Vereinen, Verbänden, Parteien; Teilnahme an Wahlen; Bürgerantrag, -begehren, -entscheid; sachkundiger Bürger",
+  "src": "source:gesetze/einbtestv__anlage-2.txt",
+  "p": 2,
+  "covers": [
+   "3.5"
+  ]
+ },
+ {
+  "id": "einb-buergerbeteiligung-kommunal",
+  "deck": "konflikte",
+  "q": "Du willst in deiner Gemeinde mehr tun, als nur zu wählen oder in einem Verein mitzuarbeiten. Welche drei Verfahren der Beteiligung nennt das Rahmencurriculum?",
+  "a": "Bürgerantrag, Bürgerbegehren und Bürgerentscheid.",
+  "key": [
+   "Bürgerantrag",
+   "Bürgerbegehren",
+   "Bürgerentscheid"
+  ],
+  "quote": "Politische Teilhabe auf kommunaler Ebene […] Möglichkeiten der politischen Betätigung im Lebensumfeld: Arbeit in Vereinen, Verbänden, Parteien; Teilnahme an Wahlen; Bürgerantrag, -begehren, -entscheid; sachkundiger Bürger",
+  "src": "source:gesetze/einbtestv__anlage-2.txt",
+  "p": 2,
+  "covers": [
+   "3.5"
+  ]
+ },
+ {
+  "id": "einb-volksentscheid-neugliederung",
+  "deck": "konflikte",
+  "q": "Der Bund will per Gesetz die Grenzen der Bundesländer neu ordnen. Reicht dafür nach Artikel 29 Absatz 2 Grundgesetz der Beschluss des Gesetzes?",
+  "a": "Nein. Das Bundesgesetz muss durch einen Volksentscheid bestätigt werden.",
+  "key": [
+   "nein",
+   "Bestätigung durch Volksentscheid"
+  ],
+  "quote": "Maßnahmen zur Neugliederung des Bundesgebietes ergehen durch Bundesgesetz, das der Bestätigung durch Volksentscheid bedarf.",
+  "src": "source:gesetze/gg__art-29.txt",
+  "p": 1,
+  "covers": [
+   "3.6"
+  ]
+ },
+ {
+  "id": "einb-volksentscheid-wo-abgestimmt",
+  "deck": "konflikte",
+  "q": "Aus Teilen zweier Bundesländer soll ein neues Land entstehen. Stimmen beim Volksentscheid nach Artikel 29 Absatz 3 Grundgesetz alle Länder ab?",
+  "a": "Nein. Der Volksentscheid findet in den betroffenen Ländern statt. Das sind die Länder, aus deren Gebieten oder Gebietsteilen das neue Land gebildet werden soll.",
+  "key": [
+   "nein",
+   "in den betroffenen Ländern"
+  ],
+  "quote": "Der Volksentscheid findet in den Ländern statt, aus deren Gebieten oder Gebietsteilen ein neues oder neu umgrenztes Land gebildet werden soll (betroffene Länder).",
+  "src": "source:gesetze/gg__art-29.txt",
+  "p": 2,
+  "covers": [
+   "3.6"
+  ]
+ },
+ {
+  "id": "einb-volksentscheid-quorum",
+  "deck": "konflikte",
+  "q": "Bei einem Volksentscheid über neue Ländergrenzen (Artikel 29 Absatz 6 Grundgesetz) sind 60 Prozent der abgegebenen Stimmen Ja-Stimmen. Was muss zusätzlich erfüllt sein, damit das als Mehrheit gilt?",
+  "a": "Diese Mehrheit muss mindestens ein Viertel aller Menschen umfassen, die zum Bundestag wahlberechtigt sind.",
+  "key": [
+   "mindestens ein Viertel der zum Bundestag Wahlberechtigten"
+  ],
+  "quote": "Mehrheit im Volksentscheid und in der Volksbefragung ist die Mehrheit der abgegebenen Stimmen, wenn sie mindestens ein Viertel der zum Bundestag Wahlberechtigten umfaßt.",
+  "src": "source:gesetze/gg__art-29.txt",
+  "p": 2,
+  "covers": [
+   "3.6"
+  ]
+ },
+ {
+  "id": "einb-volksbegehren-worauf-achten",
+  "deck": "konflikte",
+  "q": "Du willst die Regeln für ein Volksbegehren verstehen. Welche vier Punkte nennt das Rahmencurriculum dafür?",
+  "a": "Die Themen, die Durchführung, die Quoren und die Fristen.",
+  "key": [
+   "Themen",
+   "Durchführung",
+   "Quoren",
+   "Fristen"
+  ],
+  "quote": "Volksbegehren und Volksentscheid […] Themen von Volksbegehren, Durchführung, Quoren, Fristen",
+  "src": "source:gesetze/einbtestv__anlage-2.txt",
+  "p": 2,
+  "covers": [
+   "3.6"
+  ]
+ },
+ {
+  "id": "einb-richter-unabhaengig",
+  "deck": "konflikte",
+  "q": "Eine Ministerin ruft einen Richter an und verlangt ein bestimmtes Urteil. Muss er gehorchen?",
+  "a": "Nein. Richter sind unabhängig und nur dem Gesetz unterworfen.",
+  "key": [
+   "nein",
+   "unabhängig",
+   "nur dem Gesetz unterworfen"
+  ],
+  "quote": "Die Richter sind unabhängig und nur dem Gesetze unterworfen.",
+  "src": "source:gesetze/gg__art-97.txt",
+  "p": 1,
+  "covers": [
+   "3.2"
+  ]
+ },
+ {
+  "id": "einb-rechtliches-gehoer",
+  "deck": "konflikte",
+  "q": "Ein Gericht will über Herrn Osman entscheiden, ohne ihn anzuhören. Welches Recht hat er vor Gericht?",
+  "a": "Das Recht auf rechtliches Gehör. Jedermann hat vor Gericht Anspruch darauf.",
+  "key": [
+   "rechtliches Gehör",
+   "jedermann"
+  ],
+  "quote": "Vor Gericht hat jedermann Anspruch auf rechtliches Gehör.",
+  "src": "source:gesetze/gg__art-103.txt",
+  "p": 1,
+  "covers": [
+   "3.2"
+  ]
+ },
+ {
+  "id": "einb-rechtsweg-gegen-behoerde",
+  "deck": "konflikte",
+  "q": "Eine Behörde verletzt Fatima in ihren Rechten. Kann sie sich grundsätzlich vor Gericht wehren?",
+  "a": "Ja. Wer durch die öffentliche Gewalt in seinen Rechten verletzt wird, dem steht der Rechtsweg offen.",
+  "key": [
+   "ja",
+   "Rechtsweg steht offen"
+  ],
+  "quote": "Wird jemand durch die öffentliche Gewalt in seinen Rechten verletzt, so steht ihm der Rechtsweg offen.",
+  "src": "source:gesetze/gg__art-19.txt",
+  "p": 1,
+  "covers": [
+   "3.2"
+  ]
+ },
+ {
+  "id": "einb-ausnahmegerichte-verboten",
+  "deck": "konflikte",
+  "q": "Die Regierung möchte für einen einzelnen Fall ein eigenes Ausnahmegericht schaffen. Ist das erlaubt?",
+  "a": "Nein. Ausnahmegerichte sind unzulässig. Niemand darf seinem gesetzlichen Richter entzogen werden.",
+  "key": [
+   "nein",
+   "Ausnahmegerichte unzulässig",
+   "gesetzlicher Richter"
+  ],
+  "quote": "Ausnahmegerichte sind unzulässig. Niemand darf seinem gesetzlichen Richter entzogen werden.",
+  "src": "source:gesetze/gg__art-101.txt",
+  "p": 2,
+  "covers": [
+   "3.2"
+  ]
+ },
+ {
+  "id": "einb-gericht-zweifelt-am-gesetz",
+  "deck": "konflikte",
+  "q": "Ein Gericht braucht für sein Urteil ein Gesetz. Es hält dieses Gesetz aber für einen Verstoß gegen das Grundgesetz. Was muss es tun?",
+  "a": "Es muss das Verfahren aussetzen und die Entscheidung des Bundesverfassungsgerichts einholen.",
+  "key": [
+   "Verfahren aussetzen",
+   "Bundesverfassungsgericht entscheidet"
+  ],
+  "quote": "Hält ein Gericht ein Gesetz, auf dessen Gültigkeit es bei der Entscheidung ankommt, für verfassungswidrig, so ist das Verfahren auszusetzen und, wenn es sich um die Verletzung der Verfassung eines Landes handelt, die Entscheidung des für Verfassungsstreitigkeiten zuständigen Gerichtes des Landes, wenn es sich um die Verletzung dieses Grundgesetzes handelt, die Entscheidung des Bundesverfassungsgerichtes einzuholen.",
+  "src": "source:gesetze/gg__art-100.txt",
+  "p": 3,
+  "covers": [
+   "3.2"
+  ]
+ },
+ {
+  "id": "einb-oberste-gerichtshoefe",
+  "deck": "konflikte",
+  "q": "Für welche fünf Gebiete der Gerichtsbarkeit errichtet der Bund oberste Gerichtshöfe?",
+  "a": "Für die ordentliche Gerichtsbarkeit und für die Verwaltungs-, Finanz-, Arbeits- und Sozialgerichtsbarkeit.",
+  "key": [
+   "ordentliche Gerichtsbarkeit",
+   "Verwaltung und Finanzen",
+   "Arbeit",
+   "Soziales"
+  ],
+  "quote": "Für die Gebiete der ordentlichen, der Verwaltungs-, der Finanz-, der Arbeits- und der Sozialgerichtsbarkeit errichtet der Bund als oberste Gerichtshöfe den Bundesgerichtshof, das Bundesverwaltungsgericht, den Bundesfinanzhof, das Bundesarbeitsgericht und das Bundessozialgericht.",
+  "src": "source:gesetze/gg__art-95.txt",
+  "p": 2,
+  "covers": [
+   "3.2"
+  ]
+ },
+ {
+  "id": "einb-fehler-eines-beamten",
+  "deck": "konflikte",
+  "q": "Ein Mitarbeiter des Amtes verletzt bei seiner Arbeit seine Amtspflicht gegenüber Frau Novak. Wer trägt dafür grundsätzlich die Verantwortung?",
+  "a": "Grundsätzlich der Staat oder die Körperschaft, für die er arbeitet.",
+  "key": [
+   "Staat oder Körperschaft, für die er arbeitet"
+  ],
+  "quote": "Verletzt jemand in Ausübung eines ihm anvertrauten öffentlichen Amtes die ihm einem Dritten gegenüber obliegende Amtspflicht, so trifft die Verantwortlichkeit grundsätzlich den Staat oder die Körperschaft, in deren Dienst er steht.",
+  "src": "source:gesetze/gg__art-34.txt",
+  "p": 2,
+  "covers": [
+   "3.2"
+  ]
+ },
+ {
+  "id": "einb-gewaltmonopol-beim-staat",
+  "deck": "konflikte",
+  "q": "Bei wem liegt das Gewaltmonopol, und welche Stellen setzen Recht und Gesetz durch?",
+  "a": "Es liegt allein beim Staat. Ordnungsbehörden, Polizei und Bundespolizei setzen Recht und Gesetz durch.",
+  "key": [
+   "allein beim Staat",
+   "Durchsetzung von Recht und Gesetz",
+   "Polizei und Ordnungsbehörden"
+  ],
+  "quote": "verstehen, warum das Gewaltmonopol allein beim Staate liegen muss. […] Gewaltmonopol des Staates: Durchsetzung von Recht und Gesetz durch Ordnungsbehörden, Polizei und Bundespolizei",
+  "src": "source:gesetze/einbtestv__anlage-2.txt",
+  "p": 1,
+  "covers": [
+   "3.3"
+  ]
+ },
+ {
+  "id": "einb-schulden-mit-gewalt-eintreiben",
+  "deck": "konflikte",
+  "q": "Kemal hat einem Bekannten Geld geliehen und bekommt es nicht zurück. Er will es mit Gewalt holen. Warum geht das nicht?",
+  "a": "Das Gewaltmonopol muss allein beim Staat liegen. Auch Kemal muss eine Lösung im Rahmen von Recht und Gesetz finden.",
+  "key": [
+   "Gewaltmonopol beim Staat",
+   "Lösung nur im Rahmen von Recht und Gesetz"
+  ],
+  "quote": "wissen, dass Konfliktlösungen immer innerhalb des Rahmens von Recht und Gesetz gefunden werden müssen. ▪ verstehen, warum das Gewaltmonopol allein beim Staate liegen muss.",
+  "src": "source:gesetze/einbtestv__anlage-2.txt",
+  "p": 1,
+  "covers": [
+   "3.3"
+  ]
+ },
+ {
+  "id": "einb-polizeigewahrsam-wie-lange",
+  "deck": "konflikte",
+  "q": "Die Polizei nimmt am Montag einen Mann in Gewahrsam. Ein Richter hat nichts entschieden. Bis wann darf sie ihn aus eigener Macht höchstens festhalten?",
+  "a": "Höchstens bis zum Ende des nächsten Tages, also bis Dienstag, 24 Uhr.",
+  "key": [
+   "bis zum Ende des nächsten Tages"
+  ],
+  "quote": "Die Polizei darf aus eigener Machtvollkommenheit niemanden länger als bis zum Ende des Tages nach dem Ergreifen in eigenem Gewahrsam halten.",
+  "src": "source:gesetze/gg__art-104.txt",
+  "p": 2,
+  "covers": [
+   "3.3"
+  ]
+ },
+ {
+  "id": "einb-freiheitsentziehung-nur-richter",
+  "deck": "konflikte",
+  "q": "Wer entscheidet, ob ein Mensch eingesperrt werden oder bleiben darf?",
+  "a": "Nur der Richter. Hat vorher kein Richter entschieden, muss die Entscheidung unverzüglich nachgeholt werden.",
+  "key": [
+   "nur der Richter",
+   "sonst unverzüglich nachholen"
+  ],
+  "quote": "Über die Zulässigkeit und Fortdauer einer Freiheitsentziehung hat nur der Richter zu entscheiden. Bei jeder nicht auf richterlicher Anordnung beruhenden Freiheitsentziehung ist unverzüglich eine richterliche Entscheidung herbeizuführen.",
+  "src": "source:gesetze/gg__art-104.txt",
+  "p": 1,
+  "covers": [
+   "3.3"
+  ]
+ },
+ {
+  "id": "einb-keine-misshandlung-festgehaltener",
+  "deck": "konflikte",
+  "q": "Ein Verdächtiger sitzt auf der Wache und schweigt. Dürfen Polizisten ihn schlagen oder seelisch quälen, damit er redet?",
+  "a": "Nein. Festgehaltene Personen dürfen weder seelisch noch körperlich misshandelt werden.",
+  "key": [
+   "nein",
+   "keine seelische oder körperliche Misshandlung"
+  ],
+  "quote": "Festgehaltene Personen dürfen weder seelisch noch körperlich mißhandelt werden.",
+  "src": "source:gesetze/gg__art-104.txt",
+  "p": 1,
+  "covers": [
+   "3.3"
+  ]
+ },
+ {
+  "id": "einb-angehoerige-informieren",
+  "deck": "konflikte",
+  "q": "Ein Richter ordnet an, dass Herr Lang in Haft kommt. Wer muss unverzüglich davon erfahren?",
+  "a": "Ein Angehöriger von Herrn Lang oder eine Person, der er vertraut.",
+  "key": [
+   "Angehöriger",
+   "oder Person des Vertrauens"
+  ],
+  "quote": "Von jeder richterlichen Entscheidung über die Anordnung oder Fortdauer einer Freiheitsentziehung ist unverzüglich ein Angehöriger des Festgehaltenen oder eine Person seines Vertrauens zu benachrichtigen.",
+  "src": "source:gesetze/gg__art-104.txt",
+  "p": 3,
+  "covers": [
+   "3.3"
+  ]
+ },
+ {
+  "id": "einb-todesstrafe-abgeschafft",
+  "deck": "konflikte",
+  "q": "Kann ein Gericht in Deutschland einen Mörder zum Tod verurteilen?",
+  "a": "Nein. Die Todesstrafe ist abgeschafft.",
+  "key": [
+   "nein",
+   "abgeschafft"
+  ],
+  "quote": "Die Todesstrafe ist abgeschafft.",
+  "src": "source:gesetze/gg__art-102.txt",
+  "p": 1,
+  "covers": [
+   "3.3"
+  ]
+ },
+ {
+  "id": "einb-keine-strafe-ohne-gesetz",
+  "deck": "konflikte",
+  "q": "Im März tut Eva etwas, das noch nicht strafbar ist. Im Mai macht ein neues Gesetz es strafbar. Kann Eva für den März bestraft werden?",
+  "a": "Nein. Eine Tat kann nur bestraft werden, wenn sie schon vorher gesetzlich strafbar war.",
+  "key": [
+   "nein",
+   "Strafbarkeit muss vor der Tat bestimmt sein"
+  ],
+  "quote": "Eine Tat kann nur bestraft werden, wenn die Strafbarkeit gesetzlich bestimmt war, bevor die Tat begangen wurde.",
+  "src": "source:gesetze/gg__art-103.txt",
+  "p": 1,
+  "covers": [
+   "3.3"
+  ]
+ },
+ {
+  "id": "einb-keine-doppelte-strafe",
+  "deck": "konflikte",
+  "q": "Marco hat für einen Diebstahl schon eine Strafe bekommen. Darf ein anderes Gericht ihn nach den allgemeinen Strafgesetzen noch einmal dafür bestrafen?",
+  "a": "Nein. Niemand darf nach diesen Gesetzen wegen derselben Tat mehrmals bestraft werden.",
+  "key": [
+   "nein",
+   "nicht mehrmals für dieselbe Tat"
+  ],
+  "quote": "Niemand darf wegen derselben Tat auf Grund der allgemeinen Strafgesetze mehrmals bestraft werden.",
+  "src": "source:gesetze/gg__art-103.txt",
+  "p": 2,
+  "covers": [
+   "3.3"
+  ]
+ },
+ {
+  "id": "einb-opposition-untersuchungsausschuss",
+  "deck": "konflikte",
+  "q": "Die Opposition hat im Bundestag keine Mehrheit, aber ein Viertel der Mitglieder. Sie will einen möglichen Skandal untersuchen lassen. Was kann sie erreichen?",
+  "a": "Auf ihren Antrag muss der Bundestag einen Untersuchungsausschuss einsetzen. Er erhebt in öffentlicher Verhandlung Beweise. Die Öffentlichkeit kann ausgeschlossen werden.",
+  "key": [
+   "Untersuchungsausschuss",
+   "ein Viertel genügt",
+   "erhebt Beweise"
+  ],
+  "quote": "Der Bundestag hat das Recht und auf Antrag eines Viertels seiner Mitglieder die Pflicht, einen Untersuchungsausschuß einzusetzen, der in öffentlicher Verhandlung die erforderlichen Beweise erhebt. Die Öffentlichkeit kann ausgeschlossen werden.",
+  "src": "source:gesetze/gg__art-44.txt",
+  "p": 2,
+  "covers": [
+   "3.4"
+  ]
+ },
+ {
+  "id": "einb-minderheit-laesst-gesetz-pruefen",
+  "deck": "konflikte",
+  "q": "Eine Minderheit im Bundestag zweifelt, ob ein Bundesgesetz zum Grundgesetz passt. Wo kann sie das prüfen lassen, und wie viele Mitglieder des Bundestages müssen den Antrag stellen?",
+  "a": "Beim Bundesverfassungsgericht. Den Antrag muss ein Viertel der Mitglieder des Bundestages stellen.",
+  "key": [
+   "Bundesverfassungsgericht",
+   "ein Viertel der Mitglieder"
+  ],
+  "quote": "Das Bundesverfassungsgericht entscheidet: […] 2. bei Meinungsverschiedenheiten oder Zweifeln über die förmliche und sachliche Vereinbarkeit von Bundesrecht oder Landesrecht mit diesem Grundgesetz oder die Vereinbarkeit von Landesrecht mit sonstigem Bundesrecht auf Antrag der Bundesregierung, einer Landesregierung oder eines Viertels der Mitglieder des Bundestages;",
+  "src": "source:gesetze/gg__art-94.txt",
+  "p": 2,
+  "covers": [
+   "3.4"
+  ]
+ },
+ {
+  "id": "einb-demonstration-draussen",
+  "deck": "konflikte",
+  "q": "Eine Gruppe trifft sich in einem Saal, eine andere demonstriert draußen auf dem Marktplatz. Für welche Versammlung erlaubt das Grundgesetz ausdrücklich Beschränkungen durch Gesetz?",
+  "a": "Für die Versammlung auf dem Marktplatz. Bei Versammlungen unter freiem Himmel kann das Versammlungsrecht durch Gesetz beschränkt werden.",
+  "key": [
+   "unter freiem Himmel",
+   "durch Gesetz"
+  ],
+  "quote": "Alle Deutschen haben das Recht, sich ohne Anmeldung oder Erlaubnis friedlich und ohne Waffen zu versammeln. (2) Für Versammlungen unter freiem Himmel kann dieses Recht durch Gesetz oder auf Grund eines Gesetzes beschränkt werden.",
+  "src": "source:gesetze/gg__art-8.txt",
+  "p": 2,
+  "covers": [
+   "3.4"
+  ]
+ },
+ {
+  "id": "einb-politisch-beteiligen",
+  "deck": "konflikte",
+  "q": "Du willst in der Politik mitreden, auch zwischen den Wahlen. Welche Möglichkeiten gibt es dafür? Nenne mindestens drei.",
+  "a": "Zum Beispiel Parteien, Bürgerinitiativen, Vereine, Gewerkschaften und Demonstrationen.",
+  "key": [
+   "Parteien",
+   "Bürgerinitiativen",
+   "Vereine oder Gewerkschaften",
+   "Demonstrationen"
+  ],
+  "quote": "Möglichkeiten der Beteiligung: Wahlen, Parteien, Bürgerinitiativen, Verbände, Vereine, politische Stiftungen, Gewerkschaften, Demonstrationen (Vorteile der deutschen Staatsangehörigkeit)",
+  "src": "source:gesetze/einbtestv__anlage-2.txt",
+  "p": 1,
+  "covers": [
+   "3.4"
+  ]
+ },
+ {
+  "id": "einb-wo-politik-diskutiert-wird",
+  "deck": "konflikte",
+  "q": "Über politische Konflikte wird nicht nur in Parlamenten diskutiert. Welche anderen Orte nennt das Rahmencurriculum?",
+  "a": "Parteien, Verbände, Vereine und Medien.",
+  "key": [
+   "Parteien",
+   "Verbände",
+   "Vereine",
+   "Medien"
+  ],
+  "quote": "kennen eine Reihe von Akteuren und Ebenen der Austragung politischer Konflikte im demokratischen Rechtsstaat. […] Diskussionsprozesse in Parlamenten, Parteien, Verbänden, Vereinen und Medien",
+  "src": "source:gesetze/einbtestv__anlage-2.txt",
+  "p": 2,
+  "covers": [
+   "3.4"
+  ]
+ },
+ {
+  "id": "einb-nachbarn-sammeln-beschwerde",
+  "deck": "konflikte",
+  "q": "200 Nachbarn sind gegen eine neue Straße. Müssen sie sich einzeln bei der zuständigen Stelle beschweren, oder geht es auch zusammen?",
+  "a": "Beides geht. Man kann sich einzeln oder gemeinsam mit anderen schriftlich beschweren.",
+  "key": [
+   "einzeln oder gemeinsam",
+   "schriftlich"
+  ],
+  "quote": "Jedermann hat das Recht, sich einzeln oder in Gemeinschaft mit anderen schriftlich mit Bitten oder Beschwerden an die zuständigen Stellen und an die Volksvertretung zu wenden.",
+  "src": "source:gesetze/gg__art-17.txt",
+  "p": 1,
+  "covers": [
+   "3.4"
+  ]
+ },
+ {
+  "id": "einb-rede-im-bundestag-geschuetzt",
+  "deck": "konflikte",
+  "q": "Eine Abgeordnete kritisiert die Regierung im Bundestag sehr scharf. Kann sie dafür vor Gericht kommen?",
+  "a": "Nein. Für eine Äußerung im Bundestag darf sie nicht gerichtlich verfolgt werden. Eine Ausnahme sind verleumderische Beleidigungen.",
+  "key": [
+   "nein",
+   "Ausnahme: verleumderische Beleidigungen"
+  ],
+  "quote": "Ein Abgeordneter darf zu keiner Zeit wegen seiner Abstimmung oder wegen einer Äußerung, die er im Bundestage oder in einem seiner Ausschüsse getan hat, gerichtlich oder dienstlich verfolgt oder sonst außerhalb des Bundestages zur Verantwortung gezogen werden. Dies gilt nicht für verleumderische Beleidigungen.",
+  "src": "source:gesetze/gg__art-46.txt",
+  "p": 2,
+  "covers": [
+   "3.4"
+  ]
+ },
+ {
+  "id": "einb-berichte-aus-dem-bundestag",
+  "deck": "konflikte",
+  "q": "Eine Journalistin berichtet wahrheitsgetreu über einen heftigen Streit in einer öffentlichen Sitzung des Bundestages. Kann man sie dafür zur Verantwortung ziehen?",
+  "a": "Nein. Wahrheitsgetreue Berichte über öffentliche Sitzungen des Bundestages bleiben von jeder Verantwortlichkeit frei.",
+  "key": [
+   "nein",
+   "wahrheitsgetreue Berichte sind frei"
+  ],
+  "quote": "Wahrheitsgetreue Berichte über die öffentlichen Sitzungen des Bundestages und seiner Ausschüsse bleiben von jeder Verantwortlichkeit frei.",
+  "src": "source:gesetze/gg__art-42.txt",
+  "p": 3,
+  "covers": [
+   "3.4"
+  ]
+ },
+ {
+  "id": "einb-ordentliche-gerichte-stufen",
+  "deck": "konflikte",
+  "q": "Die ordentliche Gerichtsbarkeit hat vier Arten von Gerichten. Welche sind das, und welches ist das oberste?",
+  "a": "Amtsgerichte, Landgerichte, Oberlandesgerichte und der Bundesgerichtshof. Der Bundesgerichtshof ist das oberste.",
+  "key": [
+   "Amtsgericht",
+   "Landgericht",
+   "Oberlandesgericht",
+   "Bundesgerichtshof (oberstes)"
+  ],
+  "quote": "Die ordentliche Gerichtsbarkeit wird durch Amtsgerichte, Landgerichte, Oberlandesgerichte und durch den Bundesgerichtshof (den obersten Gerichtshof des Bundes für das Gebiet der ordentlichen Gerichtsbarkeit) ausgeübt.",
+  "src": "source:gesetze/gvg__par-12.txt",
+  "p": 2,
+  "covers": [
+   "3.2"
+  ]
+ },
+ {
+  "id": "einb-mietstreit-amtsgericht",
+  "deck": "konflikte",
+  "q": "Eine Mieterin streitet mit ihrem Vermieter über die Miete für ihre Wohnung. Welches Gericht ist zuständig? Spielt die Höhe des Betrags eine Rolle?",
+  "a": "Das Amtsgericht. Bei Streit über die Miete von Wohnraum ist es zuständig, egal um wie viel Geld es geht.",
+  "key": [
+   "Amtsgericht",
+   "Betrag spielt keine Rolle"
+  ],
+  "quote": "Die Zuständigkeit der Amtsgerichte umfaßt in bürgerlichen Rechtsstreitigkeiten, soweit sie nicht ohne Rücksicht auf den Wert des Streitgegenstandes den Landgerichten zugewiesen sind: […] 2. ohne Rücksicht auf den Wert des Streitgegenstandes: a) Streitigkeiten über Ansprüche aus einem Mietverhältnis über Wohnraum oder über den Bestand eines solchen Mietverhältnisses; diese Zuständigkeit ist ausschließlich;",
+  "src": "source:gesetze/gvg__par-23.txt",
+  "p": 2,
+  "covers": [
+   "3.2"
+  ]
+ },
+ {
+  "id": "einb-verhandlung-oeffentlich",
+  "deck": "konflikte",
+  "q": "Du möchtest bei einem Strafprozess zuschauen und mit dem Handy für das Internet filmen. Was ist grundsätzlich erlaubt und was nicht?",
+  "a": "Zuschauen ist erlaubt, denn die Verhandlung ist grundsätzlich öffentlich. Ton- und Filmaufnahmen zum Veröffentlichen sind nicht erlaubt.",
+  "key": [
+   "Verhandlung ist öffentlich",
+   "keine Aufnahmen zum Veröffentlichen"
+  ],
+  "quote": "(1) Die Verhandlung vor dem erkennenden Gericht einschließlich der Verkündung der Urteile und Beschlüsse ist öffentlich. Ton- und Fernseh-Rundfunkaufnahmen sowie Ton- und Filmaufnahmen zum Zwecke der öffentlichen Vorführung oder Veröffentlichung ihres Inhalts sind unzulässig.",
+  "src": "source:gesetze/gvg__par-169.txt",
+  "p": 1,
+  "covers": [
+   "3.2"
+  ]
+ },
+ {
+  "id": "einb-familiensachen-nicht-oeffentlich",
+  "deck": "konflikte",
+  "q": "Ein Ehepaar streitet vor Gericht über das Sorgerecht, also über eine Familiensache. Können Nachbarn einfach zuhören?",
+  "a": "Nein. Verhandlungen in Familiensachen sind nicht öffentlich. Das Gericht kann Zuhörer zulassen, aber nicht gegen den Willen eines Beteiligten.",
+  "key": [
+   "nicht öffentlich",
+   "Zulassung nicht gegen den Willen Beteiligter"
+  ],
+  "quote": "(1) Verhandlungen, Erörterungen und Anhörungen in Familiensachen sowie in Angelegenheiten der freiwilligen Gerichtsbarkeit sind nicht öffentlich. Das Gericht kann die Öffentlichkeit zulassen, jedoch nicht gegen den Willen eines Beteiligten.",
+  "src": "source:gesetze/gvg__par-170.txt",
+  "p": 3,
+  "covers": [
+   "3.2"
+  ]
+ },
+ {
+  "id": "einb-dolmetscher-vor-gericht",
+  "deck": "konflikte",
+  "q": "An einer Gerichtsverhandlung ist ein Mann beteiligt, der kein Deutsch kann. Der Richter und die anderen Beteiligten verstehen seine Sprache nicht. Was muss das Gericht tun?",
+  "a": "Es muss einen Dolmetscher hinzuziehen.",
+  "key": [
+   "Dolmetscher hinzuziehen"
+  ],
+  "quote": "(1) Wird unter Beteiligung von Personen verhandelt, die der deutschen Sprache nicht mächtig sind, so ist ein Dolmetscher zuzuziehen.",
+  "src": "source:gesetze/gvg__par-185.txt",
+  "p": 1,
+  "covers": [
+   "3.2"
+  ]
+ },
+ {
+  "id": "einb-gesicht-im-gerichtssaal",
+  "deck": "konflikte",
+  "q": "Eine Zeugin nimmt an einer Gerichtsverhandlung teil und möchte ihr Gesicht verhüllen. Ist das erlaubt?",
+  "a": "Grundsätzlich nicht. Beteiligte dürfen ihr Gesicht während der Sitzung weder ganz noch teilweise verhüllen. Der Vorsitzende kann Ausnahmen erlauben, wenn das Gesicht weder für die Identität noch für die Beweise wichtig ist.",
+  "key": [
+   "Gesicht muss frei sein",
+   "Ausnahme durch den Vorsitzenden"
+  ],
+  "quote": "(2) An der Verhandlung beteiligte Personen dürfen ihr Gesicht während der Sitzung weder ganz noch teilweise verhüllen. Der Vorsitzende kann Ausnahmen gestatten, wenn und soweit die Kenntlichmachung des Gesichts weder zur Identitätsfeststellung noch zur Beweiswürdigung notwendig ist.",
+  "src": "source:gesetze/gvg__par-176.txt",
+  "p": 3,
+  "covers": [
+   "3.2"
+  ]
+ },
+ {
+  "id": "einb-notwehr",
+  "deck": "konflikte",
+  "q": "Ein Mann greift dich auf der Straße ohne jedes Recht an. Du stößt ihn weg, weil du dich nur so schützen kannst. Am nächsten Tag schlägst du ihn aus Rache. Was davon ist Notwehr?",
+  "a": "Nur das Wegstoßen. Es ist nicht rechtswidrig. Die Rache ist keine Notwehr, denn der Angriff muss gegenwärtig sein und die Verteidigung erforderlich.",
+  "key": [
+   "Notwehr nur gegen gegenwärtigen Angriff",
+   "Verteidigung muss erforderlich sein"
+  ],
+  "quote": "(1) Wer eine Tat begeht, die durch Notwehr geboten ist, handelt nicht rechtswidrig. (2) Notwehr ist die Verteidigung, die erforderlich ist, um einen gegenwärtigen rechtswidrigen Angriff von sich oder einem anderen abzuwenden.",
+  "src": "source:gesetze/stgb__par-32.txt",
+  "p": 1,
+  "covers": [
+   "3.3"
+  ]
+ },
+ {
+  "id": "einb-widerstand-gegen-polizei",
+  "deck": "konflikte",
+  "q": "Eine Polizistin handelt rechtmäßig und vollstreckt einen Gerichtsbeschluss. Ein Mann wehrt sich dagegen mit Gewalt. Welche Strafe droht ihm grundsätzlich?",
+  "a": "Freiheitsstrafe bis zu drei Jahren oder Geldstrafe. Auch Widerstand durch Drohung mit Gewalt ist strafbar.",
+  "key": [
+   "bis zu drei Jahre Haft oder Geldstrafe",
+   "auch Drohung mit Gewalt"
+  ],
+  "quote": "(1) Wer einem Amtsträger oder Soldaten der Bundeswehr, der zur Vollstreckung von Gesetzen, Rechtsverordnungen, Urteilen, Gerichtsbeschlüssen oder Verfügungen berufen ist, bei der Vornahme einer solchen Diensthandlung mit Gewalt oder durch Drohung mit Gewalt Widerstand leistet, wird mit Freiheitsstrafe bis zu drei Jahren oder mit Geldstrafe bestraft.",
+  "src": "source:gesetze/stgb__par-113.txt",
+  "p": 2,
+  "covers": [
+   "3.3"
+  ]
+ },
+ {
+  "id": "einb-volksverhetzung",
+  "deck": "konflikte",
+  "q": "Jemand ruft auf einem Platz zu Gewalt gegen Menschen einer bestimmten Religion auf. Das kann den öffentlichen Frieden stören. Ist das nur eine Meinung?",
+  "a": "Nein, das ist strafbar. Wer so zu Hass oder Gewalt gegen eine religiöse, nationale oder ethnische Gruppe aufruft, bekommt drei Monate bis fünf Jahre Freiheitsstrafe.",
+  "key": [
+   "strafbar",
+   "Aufruf zu Hass oder Gewalt gegen Gruppen",
+   "drei Monate bis fünf Jahre"
+  ],
+  "quote": "(1) Wer in einer Weise, die geeignet ist, den öffentlichen Frieden zu stören, 1. gegen eine nationale, rassische, religiöse oder durch ihre ethnische Herkunft bestimmte Gruppe, gegen Teile der Bevölkerung oder gegen einen Einzelnen wegen dessen Zugehörigkeit zu einer vorbezeichneten Gruppe oder zu einem Teil der Bevölkerung zum Hass aufstachelt, zu Gewalt- oder Willkürmaßnahmen auffordert oder […] wird mit Freiheitsstrafe von drei Monaten bis zu fünf Jahren bestraft.",
+  "src": "source:gesetze/stgb__par-130.txt",
+  "p": 1,
+  "covers": [
+   "3.3"
+  ]
+ },
+ {
+  "id": "einb-hilfe-leisten-ist-pflicht",
+  "deck": "konflikte",
+  "q": "Vor dir stürzt ein Radfahrer schwer und braucht Hilfe. Du könntest gefahrlos helfen und hast keine wichtigere Pflicht, gehst aber weiter. Ist das erlaubt?",
+  "a": "Nein. Wer bei einem Unglück nicht hilft, obwohl Hilfe nötig und zumutbar ist, macht sich strafbar. Die Strafe ist bis zu ein Jahr Freiheitsstrafe oder Geldstrafe.",
+  "key": [
+   "Pflicht zur Hilfe",
+   "wenn nötig und zumutbar",
+   "sonst strafbar"
+  ],
+  "quote": "(1) Wer bei Unglücksfällen oder gemeiner Gefahr oder Not nicht Hilfe leistet, obwohl dies erforderlich und ihm den Umständen nach zuzumuten, insbesondere ohne erhebliche eigene Gefahr und ohne Verletzung anderer wichtiger Pflichten möglich ist, wird mit Freiheitsstrafe bis zu einem Jahr oder mit Geldstrafe bestraft.",
+  "src": "source:gesetze/stgb__par-323c.txt",
+  "p": 1,
+  "covers": [
+   "3.3"
+  ]
+ },
+ {
+  "id": "einb-streit-bis-10000-euro",
+  "deck": "konflikte",
+  "q": "Ein Kunde und ein Händler streiten vor einem Zivilgericht über 3.000 Euro. Bis zu welchem Betrag ist grundsätzlich das Amtsgericht zuständig?",
+  "a": "Bis zu 10.000 Euro. Also ist hier grundsätzlich das Amtsgericht zuständig.",
+  "key": [
+   "bis 10.000 Euro",
+   "Amtsgericht"
+  ],
+  "quote": "Die Zuständigkeit der Amtsgerichte umfaßt in bürgerlichen Rechtsstreitigkeiten, soweit sie nicht ohne Rücksicht auf den Wert des Streitgegenstandes den Landgerichten zugewiesen sind: 1. Streitigkeiten über Ansprüche, deren Gegenstand an Geld oder Geldeswert die Summe von zehntausend Euro nicht übersteigt;",
+  "src": "source:gesetze/gvg__par-23.txt",
+  "p": 3,
+  "covers": [
+   "3.2"
+  ]
+ },
+ {
+  "id": "einb-gerichtssprache",
+  "deck": "konflikte",
+  "q": "In welcher Sprache arbeiten die Gerichte in Deutschland? Welche Volksgruppe darf in ihrer Heimat auch ihre eigene Sprache vor Gericht sprechen?",
+  "a": "Die Gerichtssprache ist Deutsch. Die Sorben dürfen in ihren Heimatkreisen vor Gericht auch Sorbisch sprechen.",
+  "key": [
+   "Deutsch",
+   "Ausnahme: Sorben in ihren Heimatkreisen"
+  ],
+  "quote": "Die Gerichtssprache ist deutsch. Das Recht der Sorben, in den Heimatkreisen der sorbischen Bevölkerung vor Gericht sorbisch zu sprechen, ist gewährleistet.",
+  "src": "source:gesetze/gvg__par-184.txt",
+  "p": 2,
+  "covers": [
+   "3.2"
+  ]
+ },
+ {
+  "id": "einb-beleidigung-strafbar",
+  "deck": "konflikte",
+  "q": "Ein Mann beleidigt einen Busfahrer laut vor vielen Fahrgästen, also öffentlich. Welche Strafe droht ihm dafür?",
+  "a": "Bis zu zwei Jahre Freiheitsstrafe oder eine Geldstrafe, weil die Beleidigung öffentlich war.",
+  "key": [
+   "öffentlich: bis zwei Jahre Haft oder Geldstrafe"
+  ],
+  "quote": "Die Beleidigung wird mit Freiheitsstrafe bis zu einem Jahr oder mit Geldstrafe und, wenn die Beleidigung öffentlich, in einer Versammlung, durch Verbreiten eines Inhalts (§ 11 Absatz 3) oder mittels einer Tätlichkeit begangen wird, mit Freiheitsstrafe bis zu zwei Jahren oder mit Geldstrafe bestraft.",
+  "src": "source:gesetze/stgb__par-185.txt",
+  "p": 2,
+  "covers": [
+   "3.3"
+  ]
+ },
+ {
+  "id": "einb-hausfriedensbruch",
+  "deck": "konflikte",
+  "q": "Ein Gast hat kein Recht, in deiner Wohnung zu bleiben. Du forderst ihn auf zu gehen, aber er bleibt. Ist das strafbar, und wird die Tat automatisch verfolgt?",
+  "a": "Ja, das ist Hausfriedensbruch. Darauf steht Freiheitsstrafe bis zu einem Jahr oder Geldstrafe. Verfolgt wird die Tat aber nur auf Antrag.",
+  "key": [
+   "strafbar als Hausfriedensbruch",
+   "nur auf Antrag verfolgt"
+  ],
+  "quote": "§ 123 Hausfriedensbruch (1) Wer in die Wohnung, in die Geschäftsräume oder in das befriedete Besitztum eines anderen oder in abgeschlossene Räume, welche zum öffentlichen Dienst oder Verkehr bestimmt sind, widerrechtlich eindringt, oder wer, wenn er ohne Befugnis darin verweilt, auf die Aufforderung des Berechtigten sich nicht entfernt, wird mit Freiheitsstrafe bis zu einem Jahr oder mit Geldstrafe bestraft. (2) Die Tat wird nur auf Antrag verfolgt.",
+  "src": "source:gesetze/stgb__par-123.txt",
+  "p": 3,
+  "covers": [
+   "3.3"
+  ]
+ },
+ {
+  "id": "einb-verbotene-kennzeichen",
+  "deck": "konflikte",
+  "q": "Kennzeichen bestimmter verfassungswidriger Organisationen darf man grundsätzlich nicht öffentlich verwenden. Sind damit nur Fahnen gemeint, und welche Strafe droht?",
+  "a": "Nicht nur Fahnen. Auch Abzeichen, Uniformteile, Parolen, Grußformen und zum Verwechseln ähnliche Zeichen zählen dazu. Es drohen bis zu drei Jahre Freiheitsstrafe oder eine Geldstrafe.",
+  "key": [
+   "auch Abzeichen, Parolen, Grüße",
+   "auch ähnliche Zeichen",
+   "bis drei Jahre Haft oder Geldstrafe"
+  ],
+  "quote": "§ 86a Verwenden von Kennzeichen verfassungswidriger und terroristischer Organisationen (1) Mit Freiheitsstrafe bis zu drei Jahren oder mit Geldstrafe wird bestraft, wer 1. im Inland Kennzeichen einer der in § 86 Abs. 1 Nr. 1, 2 und 4 oder Absatz 2 bezeichneten Parteien oder Vereinigungen verbreitet oder öffentlich, in einer Versammlung oder in einem von ihm verbreiteten Inhalt (§ 11 Absatz 3) verwendet oder […] (2) Kennzeichen im Sinne des Absatzes 1 sind namentlich Fahnen, Abzeichen, Uniformstücke, Parolen und Grußformen. Den in Satz 1 genannten Kennzeichen stehen solche gleich, die ihnen zum Verwechseln ähnlich sind.",
+  "src": "source:gesetze/stgb__par-86a.txt",
+  "p": 2,
+  "covers": [
+   "3.3"
+  ]
+ },
+ {
+  "id": "einb-richterin-strafversetzen",
+  "deck": "konflikte",
+  "q": "Eine fest angestellte, hauptamtliche Richterin hat ein Urteil gefällt, das einem Minister nicht gefällt. Er will sie gegen ihren Willen an ein anderes Gericht versetzen. Kann er das selbst entscheiden?",
+  "a": "Nein. Gegen ihren Willen geht das grundsätzlich nur durch eine richterliche Entscheidung. Außerdem muss ein Grund vorliegen, den ein Gesetz bestimmt.",
+  "key": [
+   "nur durch richterliche Entscheidung",
+   "nur aus gesetzlichen Gründen"
+  ],
+  "quote": "(2) Die hauptamtlich und planmäßig endgültig angestellten Richter können wider ihren Willen nur kraft richterlicher Entscheidung und nur aus Gründen und unter den Formen, welche die Gesetze bestimmen, vor Ablauf ihrer Amtszeit entlassen oder dauernd oder zeitweise ihres Amtes enthoben oder an eine andere Stelle oder in den Ruhestand versetzt werden.",
+  "src": "source:gesetze/gg__art-97.txt",
+  "p": 2,
+  "covers": [
+   "3.2"
+  ]
+ },
+ {
+  "id": "einb-schaden-durch-13-jaehrigen",
+  "deck": "konflikte",
+  "q": "Ein 13-Jähriger zerkratzt absichtlich ein Auto. Für eine Strafe ist er zu jung. Die Sonderregeln für Kinder unter 10 Jahren gelten für ihn nicht mehr. Kann er trotzdem für den Schaden verantwortlich sein?",
+  "a": "Ja, das ist möglich. Es kommt darauf an, ob er seine Verantwortung erkennen konnte. Fehlte ihm bei der Tat die nötige Einsicht, ist er für den Schaden nicht verantwortlich.",
+  "key": [
+   "Verantwortung für Schäden möglich",
+   "es kommt auf die Einsicht an"
+  ],
+  "quote": "(3) Wer das 18. Lebensjahr noch nicht vollendet hat, ist, sofern seine Verantwortlichkeit nicht nach Absatz 1 oder 2 ausgeschlossen ist, für den Schaden, den er einem anderen zufügt, nicht verantwortlich, wenn er bei der Begehung der schädigenden Handlung nicht die zur Erkenntnis der Verantwortlichkeit erforderliche Einsicht hat.",
+  "src": "source:gesetze/bgb__par-828.txt",
+  "p": 1,
+  "covers": [
+   "3.3"
+  ]
+ }
+]

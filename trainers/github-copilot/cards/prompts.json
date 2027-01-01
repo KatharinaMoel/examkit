@@ -1,0 +1,749 @@
+[
+ {
+  "id": "ghc-prompt-what",
+  "deck": "prompts",
+  "q": "Which forms can a prompt to Copilot take, apart from a question?",
+  "a": "A prompt is a request that you make to Copilot. Besides asking a question, you might describe a task or write a code snippet for Copilot to complete.",
+  "key": [
+   "a request",
+   "task description",
+   "code snippet to complete"
+  ],
+  "quote": "A prompt is a request that you make to GitHub Copilot. For example, you might ask a question, describe a task, or write a code snippet for Copilot to complete.",
+  "src": "source:github-docs/copilot__concepts__prompting-and-context__prompt-engineering.txt",
+  "p": 1,
+  "covers": [
+   "4.1"
+  ]
+ },
+ {
+  "id": "ghc-prompt-general-then-specific",
+  "deck": "prompts",
+  "q": "How should you order the content of a prompt: details first or the overall goal first?",
+  "a": "First give a broad description of the goal or scenario, then list any specific requirements.",
+  "key": [
+   "goal first",
+   "then specific requirements"
+  ],
+  "quote": "When writing a prompt for Copilot, first give Copilot a broad description of the goal or scenario. Then list any specific requirements.",
+  "src": "source:github-docs/copilot__concepts__prompting-and-context__prompt-engineering.txt",
+  "p": 1,
+  "covers": [
+   "4.1"
+  ]
+ },
+ {
+  "id": "ghc-prompt-position-weight",
+  "deck": "prompts",
+  "q": "Where in a prompt should your most important requirements stand, and why?",
+  "a": "Put them first. Copilot gives extra weight to instructions at the beginning and the end of a prompt.",
+  "key": [
+   "most important first",
+   "extra weight at beginning and end"
+  ],
+  "quote": "Put your most important requirements first. Copilot gives extra weight to instructions at the beginning and end of a prompt.",
+  "src": "source:github-docs/copilot__concepts__prompting-and-context__prompt-engineering.txt",
+  "p": 2,
+  "covers": [
+   "4.1"
+  ]
+ },
+ {
+  "id": "ghc-prompt-three-qualities",
+  "deck": "prompts",
+  "q": "Name the three qualities of a well-structured prompt for an agent.",
+  "a": "A clear task definition, relevant context provided upfront, and a clear stopping condition.",
+  "key": [
+   "task definition",
+   "context upfront",
+   "stopping condition"
+  ],
+  "quote": "Well-structured prompts have three qualities: - A clear task definition. Instead of \"fix this issue,\" explain what the issue is, where it occurs, and what the expected outcome looks like. - Relevant context provided upfront. […] A clear stopping condition. Tell the agent what \"done\" looks like. Without a stopping point, agents can continue beyond the goal by adding extra commits, refactoring unrelated code, or expanding scope.",
+  "src": "source:github-docs/copilot__tutorials__optimize-ai-usage.txt",
+  "p": 1,
+  "covers": [
+   "4.1"
+  ]
+ },
+ {
+  "id": "ghc-prompt-stopping-condition",
+  "deck": "prompts",
+  "q": "An agent keeps refactoring unrelated code after the actual task is finished. Which part was probably missing from the prompt?",
+  "a": "A clear stopping condition that tells the agent what \"done\" looks like. Without one, agents can go beyond the goal, for example with extra commits or by expanding the scope.",
+  "key": [
+   "stopping condition",
+   "say what \"done\" looks like"
+  ],
+  "quote": "A clear stopping condition. Tell the agent what \"done\" looks like. Without a stopping point, agents can continue beyond the goal by adding extra commits, refactoring unrelated code, or expanding scope.",
+  "src": "source:github-docs/copilot__tutorials__optimize-ai-usage.txt",
+  "p": 1,
+  "covers": [
+   "4.1"
+  ]
+ },
+ {
+  "id": "ghc-prompt-vague-effect",
+  "deck": "prompts",
+  "q": "What does an agent have to do when a prompt is vague, and what does that often lead to?",
+  "a": "It has to infer your intent, explore more context and make judgment calls. This often leads to retries, scope drift and unnecessary token usage.",
+  "key": [
+   "infers intent",
+   "retries",
+   "scope drift",
+   "wasted tokens"
+  ],
+  "quote": "When a prompt is vague, the agent has to infer intent, explore more context, and make judgment calls. That often leads to retries, scope drift, and unnecessary token usage.",
+  "src": "source:github-docs/copilot__tutorials__optimize-ai-usage.txt",
+  "p": 2,
+  "covers": [
+   "4.1"
+  ]
+ },
+ {
+  "id": "ghc-prompt-cloud-agent-content",
+  "deck": "prompts",
+  "q": "You hand a task to Copilot cloud agent. What should the task description contain after you have selected repository and base branch?",
+  "a": "The objective, the acceptance criteria and the relevant files. Attach screenshots or mockups when visual context matters.",
+  "key": [
+   "objective",
+   "acceptance criteria",
+   "relevant files",
+   "screenshots if visual"
+  ],
+  "quote": "Copilot cloud agent: scope the task by selecting the repository and base branch, then describe the objective, acceptance criteria, and relevant files. Attach screenshots or mockups when visual context matters.",
+  "src": "source:github-docs/copilot__concepts__prompting-and-context__prompt-engineering.txt",
+  "p": 2,
+  "covers": [
+   "4.1"
+  ]
+ },
+ {
+  "id": "ghc-context-beyond-prompt",
+  "deck": "prompts",
+  "q": "Besides the text of your prompt, what does Copilot use to generate a response?",
+  "a": "Context such as the code in your current file and your conversation history.",
+  "key": [
+   "current file",
+   "conversation history"
+  ],
+  "quote": "In addition to your prompt, Copilot uses context such as the code in your current file and your conversation history to generate a response.",
+  "src": "source:github-docs/copilot__concepts__prompting-and-context__prompt-engineering.txt",
+  "p": 1,
+  "covers": [
+   "4.2"
+  ]
+ },
+ {
+  "id": "ghc-context-open-files",
+  "deck": "prompts",
+  "q": "Code completions ignore an interface that is defined in another file. What can you do with your editor tabs to help Copilot?",
+  "a": "Open the relevant files and close irrelevant ones, because Copilot uses your open files to understand your request.",
+  "key": [
+   "open relevant files",
+   "close irrelevant files"
+  ],
+  "quote": "Code completions in your IDE: open any relevant files and close irrelevant ones. Copilot uses your open files to understand your request.",
+  "src": "source:github-docs/copilot__concepts__prompting-and-context__prompt-engineering.txt",
+  "p": 1,
+  "covers": [
+   "4.2"
+  ]
+ },
+ {
+  "id": "ghc-context-highlight-attach",
+  "deck": "prompts",
+  "q": "How do you point Copilot in the IDE or on GitHub to exactly the code and items you mean?",
+  "a": "Highlight the code you want it to reference and use keywords to attach context. For example, type @ to attach items such as files, issues, pull requests or repositories.",
+  "key": [
+   "highlight code",
+   "keywords",
+   "@ attaches items"
+  ],
+  "quote": "Copilot in your IDE or on the GitHub website: highlight the code that you want Copilot to reference, and use keywords to attach context. For example, type @ in your prompt to attach items such as files, issues, pull requests, or repositories.",
+  "src": "source:github-docs/copilot__concepts__prompting-and-context__prompt-engineering.txt",
+  "p": 3,
+  "covers": [
+   "4.2"
+  ]
+ },
+ {
+  "id": "ghc-context-cli-reference",
+  "deck": "prompts",
+  "q": "How do you attach a repository file in GitHub Copilot CLI, and how do you reference an issue or pull request?",
+  "a": "Attach a repository file with @path. Reference a GitHub issue or pull request with #number.",
+  "key": [
+   "@path for files",
+   "#number for issues and pull requests"
+  ],
+  "quote": "GitHub Copilot CLI: attach a repository file with @path, or reference a GitHub issue or pull request with #number.",
+  "src": "source:github-docs/copilot__concepts__prompting-and-context__prompt-engineering.txt",
+  "p": 3,
+  "covers": [
+   "4.2"
+  ]
+ },
+ {
+  "id": "ghc-context-window-fill",
+  "deck": "prompts",
+  "q": "Apart from your own messages, what takes up space in the context window?",
+  "a": "System instructions and tool definitions, Copilot's responses, and tool calls with their results.",
+  "key": [
+   "system instructions, tool definitions",
+   "responses",
+   "tool calls and results"
+  ],
+  "quote": "System instructions and tool definitions: The built-in instructions that tell Copilot how to behave, plus the schemas of all available tools. These are always present and take up a fixed portion of the context window. […] Copilot's responses: Everything Copilot says back to you. […] Tool calls and results: When Copilot reads files, runs commands, or searches your codebase, both the request and the output are added to the context. Tool results can be especially large—for example, if a tool reads a long file or runs a command that produces extensive output.",
+  "src": "source:github-docs/copilot__concepts__prompting-and-context__context-management.txt",
+  "p": 2,
+  "covers": [
+   "4.2"
+  ]
+ },
+ {
+  "id": "ghc-context-opening-no-guarantee",
+  "deck": "prompts",
+  "q": "You have opened five files in the editor. Can you rely on all their contents being part of the request?",
+  "a": "No. Copilot can use editor context and retrieve relevant project content, but opening files doesn't guarantee that all their contents are included. Check the supplied context.",
+  "key": [
+   "no guarantee",
+   "check the supplied context"
+  ],
+  "quote": "Copilot can use editor context and retrieve relevant project content, but opening files doesn't guarantee that all their contents are included. Check the supplied context and confirm generated claims against your source.",
+  "src": "source:ms-learn/github__advanced-github-copilot__4-applied-copilot-techniques.txt",
+  "p": 2,
+  "covers": [
+   "4.2"
+  ]
+ },
+ {
+  "id": "ghc-context-semantic-index",
+  "deck": "prompts",
+  "q": "What makes Copilot better at answering natural-language questions about a repository?",
+  "a": "An up-to-date semantic code search index for the repository.",
+  "key": [
+   "semantic code search index",
+   "up to date"
+  ],
+  "quote": "Copilot's ability to answer natural language questions and complete tasks in a repository context is optimized when the semantic code search index for the repository is up to date.",
+  "src": "source:github-docs/copilot__concepts__prompting-and-context__repository-indexing.txt",
+  "p": 1,
+  "covers": [
+   "4.2"
+  ]
+ },
+ {
+  "id": "ghc-context-index-automatic",
+  "deck": "prompts",
+  "q": "Do you have to start the indexing of a repository yourself before you chat about it?",
+  "a": "No. When you start a conversation with Copilot Chat that has a repository context, the repository is automatically indexed.",
+  "key": [
+   "indexed automatically",
+   "when a chat with repository context starts"
+  ],
+  "quote": "When you start a conversation with Copilot Chat that has a repository context, the repository is automatically indexed to improve context-enriched answers to your questions about the code's structure and logic in GitHub and Visual Studio Code.",
+  "src": "source:github-docs/copilot__concepts__prompting-and-context__repository-indexing.txt",
+  "p": 2,
+  "covers": [
+   "4.2"
+  ]
+ },
+ {
+  "id": "ghc-context-lean",
+  "deck": "prompts",
+  "q": "What do open editor tabs and attached files have to do with your token usage?",
+  "a": "Copilot sends the context it has access to as input tokens. Open editor tabs, attached files and the full back-and-forth of a long conversation all count as context.",
+  "key": [
+   "context sent as input tokens",
+   "tabs, files and conversation all count"
+  ],
+  "quote": "Copilot sends the context it has access to as input tokens, and that context adds up: open editor tabs, attached files, and the full back-and-forth of a long conversation all count as context.",
+  "src": "source:github-docs/copilot__tutorials__optimize-ai-usage.txt",
+  "p": 3,
+  "covers": [
+   "4.2"
+  ]
+ },
+ {
+  "id": "ghc-zero-shot-definition",
+  "deck": "prompts",
+  "q": "What does Copilot rely on when it generates code in a zero-shot situation?",
+  "a": "Solely on its foundational training, because it is given no specific examples.",
+  "key": [
+   "no examples",
+   "only foundational training"
+  ],
+  "quote": "Zero-shot learning […] Here, GitHub Copilot generates code without any specific examples, relying solely on its foundational training.",
+  "src": "source:ms-learn/github__introduction-prompt-engineering-with-github-copilot__2-prompt-engineering-foundations-best-practices.txt",
+  "p": 1,
+  "covers": [
+   "4.3"
+  ]
+ },
+ {
+  "id": "ghc-one-shot",
+  "deck": "prompts",
+  "q": "You show Copilot one existing helper function and ask for a similar one. Which approach is this, and what is it good for?",
+  "a": "One-shot learning: a single example helps the model to generate more context-aware responses that follow your patterns and conventions. It is particularly effective for consistent implementations across a codebase.",
+  "key": [
+   "one-shot",
+   "single example",
+   "consistent implementations"
+  ],
+  "quote": "One-shot learning […] With this approach, a single example is given, aiding the model in generating more context-aware responses that follow your specific patterns and conventions. This is particularly effective for creating consistent implementations across your codebase, accelerating feature development while maintaining code standards.",
+  "src": "source:ms-learn/github__introduction-prompt-engineering-with-github-copilot__2-prompt-engineering-foundations-best-practices.txt",
+  "p": 2,
+  "covers": [
+   "4.3"
+  ]
+ },
+ {
+  "id": "ghc-few-shot-definition",
+  "deck": "prompts",
+  "q": "What does few-shot learning give Copilot, and between which two poles does it strike a balance?",
+  "a": "It presents Copilot with several examples. They strike a balance between zero-shot unpredictability and the precision of fine-tuning.",
+  "key": [
+   "several examples",
+   "balance",
+   "zero-shot unpredictability vs. fine-tuning precision"
+  ],
+  "quote": "Few-shot learning […] In this method, Copilot is presented with several examples, which strike a balance between zero-shot unpredictability and the precision of fine-tuning.",
+  "src": "source:ms-learn/github__introduction-prompt-engineering-with-github-copilot__2-prompt-engineering-foundations-best-practices.txt",
+  "p": 1,
+  "covers": [
+   "4.3"
+  ]
+ },
+ {
+  "id": "ghc-few-shot-strength",
+  "deck": "prompts",
+  "q": "When is it worth the effort to give Copilot several examples instead of none?",
+  "a": "When you need sophisticated implementations that handle multiple scenarios and edge cases.",
+  "key": [
+   "sophisticated implementations",
+   "multiple scenarios",
+   "edge cases"
+  ],
+  "quote": "In this method, Copilot is presented with several examples, which strike a balance between zero-shot unpredictability and the precision of fine-tuning. This approach excels at generating sophisticated implementations that handle multiple scenarios and edge cases, reducing the time spent on manual testing and refinement.",
+  "src": "source:ms-learn/github__introduction-prompt-engineering-with-github-copilot__2-prompt-engineering-foundations-best-practices.txt",
+  "p": 2,
+  "covers": [
+   "4.3"
+  ]
+ },
+ {
+  "id": "ghc-examples-kinds",
+  "deck": "prompts",
+  "q": "Which kinds of examples can you put into a prompt so that Copilot understands what you want?",
+  "a": "Example input data, example outputs and example implementations.",
+  "key": [
+   "input data",
+   "outputs",
+   "implementations"
+  ],
+  "quote": "Use examples to help Copilot understand what you want. You can provide example input data, example outputs, and example implementations.",
+  "src": "source:github-docs/copilot__concepts__prompting-and-context__prompt-engineering.txt",
+  "p": 2,
+  "covers": [
+   "4.3"
+  ]
+ },
+ {
+  "id": "ghc-examples-unit-tests",
+  "deck": "prompts",
+  "q": "How can unit tests replace a written description of a function in a prompt?",
+  "a": "Unit tests can serve as examples. Have Copilot write the unit tests for the function first, then ask it to write a function described by those tests.",
+  "key": [
+   "tests as examples",
+   "write tests first",
+   "then the function"
+  ],
+  "quote": "Unit tests can also serve as examples. Before writing your function, use Copilot to write unit tests for the function. Then ask Copilot to write a function described by those unit tests.",
+  "src": "source:github-docs/copilot__concepts__prompting-and-context__prompt-engineering.txt",
+  "p": 2,
+  "covers": [
+   "4.3"
+  ]
+ },
+ {
+  "id": "ghc-practice-break-down",
+  "deck": "prompts",
+  "q": "You need a complete puzzle generator. How should you put such a large task to Copilot?",
+  "a": "Break it into multiple simple, small tasks and ask Copilot to accomplish them one by one.",
+  "key": [
+   "break down",
+   "small simple tasks",
+   "one by one"
+  ],
+  "quote": "If you want Copilot to complete a complex or large task, break the task into multiple simple, small tasks. […] For example, instead of asking Copilot to generate a word search puzzle, break the process down into smaller tasks, and ask Copilot to accomplish them one by one:",
+  "src": "source:github-docs/copilot__concepts__prompting-and-context__prompt-engineering.txt",
+  "p": 1,
+  "covers": [
+   "4.4"
+  ]
+ },
+ {
+  "id": "ghc-practice-ambiguity",
+  "deck": "prompts",
+  "q": "What is wrong with the prompt \"what does this do?\"",
+  "a": "\"This\" is ambiguous: it could be the current file, the last Copilot response or a specific code block. Be specific instead.",
+  "key": [
+   "ambiguous reference",
+   "be specific"
+  ],
+  "quote": "Avoid ambiguous terms. For example, don’t ask \"what does this do\" if \"this\" could be the current file, the last Copilot response, or a specific code block. Instead, be specific:",
+  "src": "source:github-docs/copilot__concepts__prompting-and-context__prompt-engineering.txt",
+  "p": 1,
+  "covers": [
+   "4.4"
+  ]
+ },
+ {
+  "id": "ghc-practice-direct-rules",
+  "deck": "prompts",
+  "q": "Which wording is better, and why: \"Remember to always return JSON\" or \"Return the result as JSON\"?",
+  "a": "\"Return the result as JSON\". State rules and requirements directly rather than as meta-instructions.",
+  "key": [
+   "direct rule",
+   "no meta-instruction"
+  ],
+  "quote": "State rules and requirements directly rather than as meta-instructions. For example, write \"Return the result as JSON\" instead of \"Remember to always return JSON.\"",
+  "src": "source:github-docs/copilot__concepts__prompting-and-context__prompt-engineering.txt",
+  "p": 3,
+  "covers": [
+   "4.4"
+  ]
+ },
+ {
+  "id": "ghc-practice-uncommon-library",
+  "deck": "prompts",
+  "q": "Your project uses a library that hardly anyone knows. What should you add to the prompt?",
+  "a": "A description of what the library does.",
+  "key": [
+   "describe what the library does"
+  ],
+  "quote": "If you are using an uncommon library, describe what the library does.",
+  "src": "source:github-docs/copilot__concepts__prompting-and-context__prompt-engineering.txt",
+  "p": 3,
+  "covers": [
+   "4.4"
+  ]
+ },
+ {
+  "id": "ghc-practice-specific-library",
+  "deck": "prompts",
+  "q": "How can you make sure Copilot knows which library you want it to use?",
+  "a": "Set the import statements at the top of the file or specify the library in the prompt.",
+  "key": [
+   "import statements at the top",
+   "or name the library"
+  ],
+  "quote": "If you want to use a specific library, set the import statements at the top of the file or specify what library you want to use.",
+  "src": "source:github-docs/copilot__concepts__prompting-and-context__prompt-engineering.txt",
+  "p": 2,
+  "covers": [
+   "4.4"
+  ]
+ },
+ {
+  "id": "ghc-practice-iterate",
+  "deck": "prompts",
+  "q": "An inline suggestion is not what you wanted. Which two ways do you have to continue?",
+  "a": "You can delete the suggestion entirely and start over, or keep it and request modifications.",
+  "key": [
+   "delete and start over",
+   "keep and modify"
+  ],
+  "quote": "If you are using Copilot to get suggestions as you code, you can delete the suggestion entirely and start over. Or you can keep the suggestion and request modifications.",
+  "src": "source:github-docs/copilot__concepts__prompting-and-context__prompt-engineering.txt",
+  "p": 2,
+  "covers": [
+   "4.4"
+  ]
+ },
+ {
+  "id": "ghc-practice-good-code",
+  "deck": "prompts",
+  "q": "Copilot's explanations and suggestions for your codebase are poor. What about the existing code should you check?",
+  "a": "That it follows best practices and is easy to read: for example consistent style and patterns, descriptive names, comments, modular components and unit tests.",
+  "key": [
+   "consistent style",
+   "descriptive names",
+   "comments",
+   "modular",
+   "unit tests"
+  ],
+  "quote": "If you aren't getting the responses you want when you ask Copilot for suggestions or explanations in your codebase, make sure that your existing code follows best practices and is easy to read. For example: - Use a consistent code style and patterns. - Use descriptive names for variables and functions. - Comment your code. - Structure your code into modular, scoped components. - Include unit tests.",
+  "src": "source:github-docs/copilot__concepts__prompting-and-context__prompt-engineering.txt",
+  "p": 1,
+  "covers": [
+   "4.4"
+  ]
+ },
+ {
+  "id": "ghc-practice-terminal-output",
+  "deck": "prompts",
+  "q": "You want help with an error in the terminal. What should you give Copilot, and what must not be in it?",
+  "a": "The actual output, attached or pasted with the command and its error text, rather than \"the error I'm seeing\". Remove secrets such as tokens or passwords first.",
+  "key": [
+   "actual output",
+   "command and error text",
+   "remove secrets"
+  ],
+  "quote": "When you need help with a command or an error, give Copilot the actual output rather than referring to \"the error I'm seeing.\" Attach the relevant terminal output if your context picker offers it, or paste the command and its error text into the prompt. Attach the related source and test files, too. Remove secrets, such as tokens or passwords, before you share output.",
+  "src": "source:ms-learn/github__advanced-github-copilot__4-applied-copilot-techniques.txt",
+  "p": 2,
+  "covers": [
+   "4.4"
+  ]
+ },
+ {
+  "id": "ghc-practice-role-prompt",
+  "deck": "prompts",
+  "q": "What is role prompting, and what does it bring?",
+  "a": "You instruct Copilot to act as a specific type of expert. This can significantly improve the quality and relevance of generated code for specialized domains.",
+  "key": [
+   "act as an expert",
+   "better quality and relevance in special domains"
+  ],
+  "quote": "Role prompting involves instructing GitHub Copilot to act as a specific type of expert, which can significantly improve the quality and relevance of generated code for specialized domains.",
+  "src": "source:ms-learn/github__introduction-prompt-engineering-with-github-copilot__2-prompt-engineering-foundations-best-practices.txt",
+  "p": 2,
+  "covers": [
+   "4.4"
+  ]
+ },
+ {
+  "id": "ghc-principles-four-s",
+  "deck": "prompts",
+  "q": "Four prompt principles all begin with the letter S. Name them.",
+  "a": "Single, Specific, Short and Surround.",
+  "key": [
+   "Single",
+   "Specific",
+   "Short",
+   "Surround"
+  ],
+  "quote": "Single: Always focus your prompt on a single, well-defined task or question. This clarity is crucial for eliciting accurate and useful responses from Copilot. - Specific: Ensure that your instructions are explicit and detailed. Specificity leads to more applicable and precise code suggestions. - Short: While being specific, keep prompts concise and to the point. This balance ensures clarity without overloading Copilot or complicating the interaction. - Surround: Utilize descriptive filenames and keep related files open.",
+  "src": "source:ms-learn/github__introduction-prompt-engineering-with-github-copilot__2-prompt-engineering-foundations-best-practices.txt",
+  "p": 1,
+  "covers": [
+   "4.5"
+  ]
+ },
+ {
+  "id": "ghc-principle-single",
+  "deck": "prompts",
+  "q": "A prompt asks Copilot to fix a bug, add a feature and write the docs. Which of the 4 Ss does it break, and why does that matter?",
+  "a": "\"Single\": a prompt should always focus on one well-defined task or question. This clarity is crucial for accurate and useful responses.",
+  "key": [
+   "Single",
+   "one well-defined task",
+   "accurate, useful responses"
+  ],
+  "quote": "Single: Always focus your prompt on a single, well-defined task or question. This clarity is crucial for eliciting accurate and useful responses from Copilot.",
+  "src": "source:ms-learn/github__introduction-prompt-engineering-with-github-copilot__2-prompt-engineering-foundations-best-practices.txt",
+  "p": 1,
+  "covers": [
+   "4.5"
+  ]
+ },
+ {
+  "id": "ghc-principle-specific",
+  "deck": "prompts",
+  "q": "What does the principle \"Specific\" demand of your instructions, and what do you gain?",
+  "a": "Instructions should be explicit and detailed. This leads to more applicable and precise code suggestions.",
+  "key": [
+   "explicit and detailed",
+   "more precise suggestions"
+  ],
+  "quote": "Specific: Ensure that your instructions are explicit and detailed. Specificity leads to more applicable and precise code suggestions.",
+  "src": "source:ms-learn/github__introduction-prompt-engineering-with-github-copilot__2-prompt-engineering-foundations-best-practices.txt",
+  "p": 1,
+  "covers": [
+   "4.5"
+  ]
+ },
+ {
+  "id": "ghc-principle-short",
+  "deck": "prompts",
+  "q": "Prompts should be detailed. Which of the 4 Ss keeps this from getting out of hand, and how?",
+  "a": "\"Short\": while being specific, keep prompts concise and to the point. The balance ensures clarity without overloading Copilot.",
+  "key": [
+   "Short",
+   "concise and to the point",
+   "no overloading"
+  ],
+  "quote": "Short: While being specific, keep prompts concise and to the point. This balance ensures clarity without overloading Copilot or complicating the interaction.",
+  "src": "source:ms-learn/github__introduction-prompt-engineering-with-github-copilot__2-prompt-engineering-foundations-best-practices.txt",
+  "p": 2,
+  "covers": [
+   "4.5"
+  ]
+ },
+ {
+  "id": "ghc-principle-surround",
+  "deck": "prompts",
+  "q": "How do you apply the principle \"Surround\" in your editor?",
+  "a": "Use descriptive filenames and keep related files open, so that Copilot gets rich context.",
+  "key": [
+   "descriptive filenames",
+   "related files open",
+   "rich context"
+  ],
+  "quote": "Surround: Utilize descriptive filenames and keep related files open. This provides Copilot with rich context, leading to more tailored code suggestions.",
+  "src": "source:ms-learn/github__introduction-prompt-engineering-with-github-copilot__2-prompt-engineering-foundations-best-practices.txt",
+  "p": 1,
+  "covers": [
+   "4.5"
+  ]
+ },
+ {
+  "id": "ghc-principle-prompt-engineering",
+  "deck": "prompts",
+  "q": "What is the goal of prompt engineering with GitHub Copilot?",
+  "a": "To craft clear instructions that guide the AI system to generate context-appropriate code tailored to the specific needs of your project.",
+  "key": [
+   "clear instructions",
+   "context-appropriate code",
+   "fits the project"
+  ],
+  "quote": "Prompt engineering is the process of crafting clear instructions to guide AI systems, like GitHub Copilot, to generate context-appropriate code tailored to your project's specific needs.",
+  "src": "source:ms-learn/github__introduction-prompt-engineering-with-github-copilot__2-prompt-engineering-foundations-best-practices.txt",
+  "p": 2,
+  "covers": [
+   "4.5"
+  ]
+ },
+ {
+  "id": "ghc-history-new-task",
+  "deck": "prompts",
+  "q": "You finish one task in a chat and begin a new one. What should you do with the conversation, and why?",
+  "a": "Start a new conversation or session. Conversational surfaces use your conversation history as context, and this way Copilot gets only the relevant history.",
+  "key": [
+   "new conversation per task",
+   "history is used as context"
+  ],
+  "quote": "Conversational surfaces (the GitHub Copilot app, GitHub Copilot CLI, Copilot in your IDE or on GitHub, and the Copilot cloud agent) use your conversation history as context. To give Copilot only the relevant history: - Start a new conversation or session when you begin a new task.",
+  "src": "source:github-docs/copilot__concepts__prompting-and-context__prompt-engineering.txt",
+  "p": 1,
+  "covers": [
+   "4.6"
+  ]
+ },
+ {
+  "id": "ghc-history-continue",
+  "deck": "prompts",
+  "q": "When is it better to stay in the same Copilot Chat conversation?",
+  "a": "When your next prompt depends on earlier messages, for example while you refine code Copilot generated, debug the same error or iterate on one design or test plan.",
+  "key": [
+   "next prompt depends on earlier ones",
+   "refining",
+   "same error",
+   "one design"
+  ],
+  "quote": "Continue the same conversation when your next prompt depends on earlier messages. For example: - You're refining code that Copilot already generated. - You're debugging the same error across multiple prompts. - You're iterating on one design, test plan, or implementation approach.",
+  "src": "source:github-docs/copilot__tutorials__optimize-chat-usage.txt",
+  "p": 1,
+  "covers": [
+   "4.6"
+  ]
+ },
+ {
+  "id": "ghc-history-cost",
+  "deck": "prompts",
+  "q": "Why can a long chat thread use up more AI credits per prompt than a short one?",
+  "a": "Each prompt is processed together with relevant context such as the conversation history. Longer threads can require more context to be processed, which can increase token usage and thus AI credits usage.",
+  "key": [
+   "history processed with each prompt",
+   "more context",
+   "more tokens"
+  ],
+  "quote": "Each prompt in Copilot Chat is processed with your new message and relevant context, such as conversation history, selected files, and tool results. Longer threads can require more context to be processed for each new prompt. More processed context can increase token usage, which can increase AI credits usage.",
+  "src": "source:github-docs/copilot__tutorials__optimize-chat-usage.txt",
+  "p": 1,
+  "covers": [
+   "4.6"
+  ]
+ },
+ {
+  "id": "ghc-history-summarize",
+  "deck": "prompts",
+  "q": "Your conversation with Copilot Chat has become long and inefficient. Name two habits that help.",
+  "a": "Summarize the context, for example \"Based on our previous discussion about user authentication, now add rate limiting\". Use concise references to previous work instead of repeating full implementations.",
+  "key": [
+   "summarize context",
+   "concise references"
+  ],
+  "quote": "While detailed context helps Copilot understand your requirements, maintaining long conversation histories can become inefficient and costly in terms of processing. […] Summarize context when conversations become lengthy: \"Based on our previous discussion about user authentication, now add rate limiting to prevent brute force attacks\" […] Use concise references to previous work instead of repeating full implementations",
+  "src": "source:ms-learn/github__introduction-prompt-engineering-with-github-copilot__2-prompt-engineering-foundations-best-practices.txt",
+  "p": 2,
+  "covers": [
+   "4.6"
+  ]
+ },
+ {
+  "id": "ghc-history-compaction",
+  "deck": "prompts",
+  "q": "What is compaction for, and what does it do with the conversation history?",
+  "a": "It allows Copilot to support long-running sessions without hitting the limits of the context window. The old conversation history is replaced with a summary, along with any original user instructions and the current state of plans or to-do lists.",
+  "key": [
+   "long sessions within the window",
+   "history replaced with summary",
+   "instructions and plans kept"
+  ],
+  "quote": "Compaction is the process that allows Copilot to support long-running sessions without hitting the limits of the context window. […] Replaces the old conversation history with the summary, along with any original user instructions and the current state of any plans or to-do lists.",
+  "src": "source:github-docs/copilot__concepts__prompting-and-context__context-management.txt",
+  "p": 1,
+  "covers": [
+   "4.6"
+  ]
+ },
+ {
+  "id": "ghc-history-compaction-loss",
+  "deck": "prompts",
+  "q": "After compaction, can Copilot still recall the exact wording of your fifth message?",
+  "a": "It may not. The summary captures the key points, but fine-grained details such as the exact wording of every message may not be included.",
+  "key": [
+   "details may be lost",
+   "key points kept"
+  ],
+  "quote": "Compaction is a summarization process, so some detail is inevitably lost. The summary captures the key points, but fine-grained details—such as the exact wording of every message, the full output of every command, or minor decisions made early in a long conversation—may not be included.",
+  "src": "source:github-docs/copilot__concepts__prompting-and-context__context-management.txt",
+  "p": 2,
+  "covers": [
+   "4.6"
+  ]
+ },
+ {
+  "id": "ghc-history-without-compaction",
+  "deck": "prompts",
+  "q": "What would Copilot have to do with a full context window if there were no compaction?",
+  "a": "It would have to drop old messages from the conversation history, removing them without any summary or record.",
+  "key": [
+   "drops old messages",
+   "no summary or record"
+  ],
+  "quote": "Without compaction, once the context window filled up, Copilot would have to fall back to simply dropping old messages from the conversation history—removing them without any summary or record.",
+  "src": "source:github-docs/copilot__concepts__prompting-and-context__context-management.txt",
+  "p": 3,
+  "covers": [
+   "4.6"
+  ]
+ },
+ {
+  "id": "ghc-history-delete-request",
+  "deck": "prompts",
+  "q": "One request in your Copilot Chat conversation is no longer helpful context. And what if none of the conversation is?",
+  "a": "Delete that single request from the conversation. If none of the context is helpful, start a new conversation.",
+  "key": [
+   "delete the request",
+   "or start a new conversation"
+  ],
+  "quote": "In Copilot Chat, if a particular request is no longer helpful context, delete that request from the conversation. Alternatively, if none of the context of a particular conversation is helpful, start a new conversation.",
+  "src": "source:github-docs/copilot__get-started__best-practices.txt",
+  "p": 2,
+  "covers": [
+   "4.6"
+  ]
+ }
+]

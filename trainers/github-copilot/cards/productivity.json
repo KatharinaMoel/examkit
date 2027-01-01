@@ -1,0 +1,782 @@
+[
+ {
+  "id": "ghc-gen-inline-best-for",
+  "deck": "productivity",
+  "q": "For which kinds of work do Copilot's inline suggestions work best?",
+  "a": "Completing snippets, variable names and functions as you write them, generating repetitive code, generating code from natural-language inline comments, and generating tests for test-driven development.",
+  "key": [
+   "completing code",
+   "repetitive code",
+   "code from comments",
+   "tests for TDD"
+  ],
+  "quote": "Inline suggestions work best for: - Completing code snippets, variable names, and functions as you write them - Generating repetitive code - Generating code from inline comments in natural language - Generating tests for test-driven development",
+  "src": "source:github-docs/copilot__get-started__best-practices.txt",
+  "p": 1,
+  "covers": [
+   "5.1"
+  ]
+ },
+ {
+  "id": "ghc-gen-chat-best-for",
+  "deck": "productivity",
+  "q": "You want to generate a large section of code and then keep improving it. Inline suggestions or Copilot Chat?",
+  "a": "Copilot Chat. It is best suited for generating large sections of code and then iterating on that code to meet your needs.",
+  "key": [
+   "Copilot Chat",
+   "large sections",
+   "iterate"
+  ],
+  "quote": "Alternatively, Copilot Chat is best suited for: […] Generating large sections of code, then iterating on that code to meet your needs",
+  "src": "source:github-docs/copilot__get-started__best-practices.txt",
+  "p": 2,
+  "covers": [
+   "5.1"
+  ]
+ },
+ {
+  "id": "ghc-gen-from-comment",
+  "deck": "productivity",
+  "q": "You want a recursive solution from inline suggestions. How can you steer Copilot without opening the chat?",
+  "a": "Write a code comment that describes the code you expect, for example \"use recursion\". Such comments influence the type of algorithm Copilot suggests.",
+  "key": [
+   "code comment",
+   "describes expected code",
+   "influences the algorithm"
+  ],
+  "quote": "Comment-driven code generation: You can guide inline suggestions by writing code comments that describe the code you expect. For example, comments like \"use recursion\" or \"use a singleton pattern\" influence the type of algorithm Copilot suggests.",
+  "src": "source:github-docs/copilot__responsible-use__inline-suggestions.txt",
+  "p": 1,
+  "covers": [
+   "5.1"
+  ]
+ },
+ {
+  "id": "ghc-gen-refactor-review",
+  "deck": "productivity",
+  "q": "You asked Copilot Chat to refactor highlighted code and received a suggestion. Which steps remain?",
+  "a": "Review the suggested changes, accept them or ask Copilot to modify its approach, and then run your tests to verify that the changes work correctly.",
+  "key": [
+   "review",
+   "accept or modify",
+   "run tests"
+  ],
+  "quote": "While working in your IDE, highlight code that needs improvement. 1. Open Copilot Chat in the IDE. 1. Ask Copilot to refactor the code. […] Review the suggested changes. 1. Accept the changes or ask Copilot to modify its approach. 1. Run your tests to verify the changes work correctly.",
+  "src": "source:github-docs/copilot__tutorials__reduce-technical-debt.txt",
+  "p": 2,
+  "covers": [
+   "5.1"
+  ]
+ },
+ {
+  "id": "ghc-gen-readability",
+  "deck": "productivity",
+  "q": "In which ways can Copilot Chat help with code that is hard to read?",
+  "a": "For example by suggesting better variable names, avoiding sequential conditional checks, reducing nested logic and splitting large methods into smaller ones.",
+  "key": [
+   "variable names",
+   "conditional checks",
+   "nested logic",
+   "smaller methods"
+  ],
+  "quote": "Code with poor readability is difficult for other developers to maintain and extend. Copilot Chat can help in a number of ways. For example, by: - Suggesting improvements to variable names - Avoiding sequential conditional checks - Reducing nested logic - Splitting large methods into smaller, more readable ones",
+  "src": "source:github-docs/copilot__tutorials__copilot-cookbook__refactor-code__improve-code-readability.txt",
+  "p": 2,
+  "covers": [
+   "5.1"
+  ]
+ },
+ {
+  "id": "ghc-gen-docs",
+  "deck": "productivity",
+  "q": "Which documentation tasks can Copilot take work off your hands with?",
+  "a": "It can generate inline comments, suggest function descriptions with parameters and return values, assist with README files and help to keep the documentation style consistent.",
+  "key": [
+   "inline comments",
+   "function descriptions",
+   "README",
+   "consistent style"
+  ],
+  "quote": "GitHub Copilot significantly improves the process of writing and maintaining code documentation: […] Inline comments: Generates contextually relevant inline comments explaining complex code sections. - Function descriptions: Automatically suggests function descriptions, including parameter explanations and return value details. - README generation: Assists in creating project README files by suggesting structure and content based on the project's codebase. - Documentation consistency: Helps maintain consistent documentation style across a project.",
+  "src": "source:ms-learn/github__developer-use-cases-for-ai-with-github-copilot__2-boost-developer-productivity.txt",
+  "p": 1,
+  "covers": [
+   "5.1"
+  ]
+ },
+ {
+  "id": "ghc-gen-large-refactoring",
+  "deck": "productivity",
+  "q": "Which kinds of tasks should you hand to Copilot in the cloud?",
+  "a": "Tasks that touch many files, require systematic changes, need careful testing but are straightforward to implement, or would interrupt feature development if done manually.",
+  "key": [
+   "many files",
+   "systematic",
+   "straightforward but needs tests",
+   "would interrupt features"
+  ],
+  "quote": "Use Copilot in the cloud for tasks that: - Touch many files across your codebase - Require systematic changes (like removing old feature flags) - Need careful testing but are straightforward to implement - Would interrupt feature development if done manually",
+  "src": "source:github-docs/copilot__tutorials__reduce-technical-debt.txt",
+  "p": 2,
+  "covers": [
+   "5.1"
+  ]
+ },
+ {
+  "id": "ghc-gen-boilerplate",
+  "deck": "productivity",
+  "q": "What is boilerplate generation with Copilot useful for, and what do you do with the result?",
+  "a": "Copilot can quickly produce code for common functionalities, such as setting up a REST API or creating a class structure. You can then customize it to meet your specific needs.",
+  "key": [
+   "common functionalities",
+   "REST API, class structure",
+   "customize afterwards"
+  ],
+  "quote": "Boilerplate code generation: GitHub Copilot can quickly produce boilerplate code for common functionalities, such as setting up a REST API or creating a class structure. […] You can accelerate your development process by using GitHub Copilot to generate boilerplate code, which can then be customized to meet your specific needs.",
+  "src": "source:ms-learn/github__developer-use-cases-for-ai-with-github-copilot__2-boost-developer-productivity.txt",
+  "p": 3,
+  "covers": [
+   "5.1"
+  ]
+ },
+ {
+  "id": "ghc-learn-new-language",
+  "deck": "productivity",
+  "q": "In which ways can Copilot help a developer who is new to a framework?",
+  "a": "It offers context-aware snippets that illustrate the use of unfamiliar functions and libraries. Its inline suggestions on API usage and parameters reduce the need to consult external documentation.",
+  "key": [
+   "snippets show usage",
+   "API and parameter suggestions",
+   "less external documentation"
+  ],
+  "quote": "Code suggestions: Offers context-aware code snippets suggestions that illustrate the usage of unfamiliar functions and libraries, guiding developers on proper usage and implementation when working with new frameworks. […] Documentation integration: By providing inline suggestions related to API usage and function parameters, GitHub Copilot reduces the need to constantly refer to external documentation.",
+  "src": "source:ms-learn/github__developer-use-cases-for-ai-with-github-copilot__2-boost-developer-productivity.txt",
+  "p": 1,
+  "covers": [
+   "5.2"
+  ]
+ },
+ {
+  "id": "ghc-learn-explain-code",
+  "deck": "productivity",
+  "q": "Copilot generated code in a language you do not know well. How can you use Copilot itself to learn from it?",
+  "a": "Select the code and ask Copilot Chat to explain it.",
+  "key": [
+   "select the code",
+   "ask Chat to explain"
+  ],
+  "quote": "For example, imagine working on a Golang project in a language you're unfamiliar with. GitHub Copilot can generate the code for you. You can then select the code and ask Copilot Chat to explain it, for example: Explain how this code works.",
+  "src": "source:ms-learn/github__developer-use-cases-for-ai-with-github-copilot__2-boost-developer-productivity.txt",
+  "p": 2,
+  "covers": [
+   "5.2"
+  ]
+ },
+ {
+  "id": "ghc-context-switch-cost",
+  "deck": "productivity",
+  "q": "Why is context switching a problem for developers, and how does Copilot counter it?",
+  "a": "It drains productivity, can disrupt the workflow and reduces focus. Copilot provides relevant code suggestions within your current context.",
+  "key": [
+   "productivity drain",
+   "less focus",
+   "suggestions in current context"
+  ],
+  "quote": "Context switching is a significant productivity drain for developers and can disrupt your workflow and reduce focus. GitHub Copilot helps maintain focus by providing relevant code suggestions within your current context, allowing you to concentrate on solving complex problems.",
+  "src": "source:ms-learn/github__developer-use-cases-for-ai-with-github-copilot__2-boost-developer-productivity.txt",
+  "p": 1,
+  "covers": [
+   "5.2"
+  ]
+ },
+ {
+  "id": "ghc-context-switch-inline-chat",
+  "deck": "productivity",
+  "q": "What can you do with inline chat that would otherwise pull you out of the code?",
+  "a": "Request code modifications or explanations directly within the code editor, without switching contexts.",
+  "key": [
+   "changes or explanations",
+   "directly in the editor"
+  ],
+  "quote": "Inline chat enables context-specific conversations with Copilot directly within your code editor. You can use this feature to request code modifications or explanations without switching contexts.",
+  "src": "source:ms-learn/github__introduction-to-github-copilot__3-interacting-with-copilot.txt",
+  "p": 2,
+  "covers": [
+   "5.2"
+  ]
+ },
+ {
+  "id": "ghc-learn-unfamiliar-repo",
+  "deck": "productivity",
+  "q": "You join a project you have never seen. Which questions about the repository could you give Copilot Chat to get an overview?",
+  "a": "For example, ask for an overview of the repository with its purpose, structure, key components and how to run it, or ask for the main entry points and how the key components fit together.",
+  "key": [
+   "purpose, structure, components",
+   "how to run it",
+   "entry points"
+  ],
+  "quote": "The following prompts are examples of the kind of questions you can ask Copilot to help you find out about a codebase. […] Give me an overview of this repository: its purpose, structure, key components, and how to run it. - What are the main entry points and how do the key components fit together?",
+  "src": "source:github-docs/copilot__tutorials__explore-a-codebase.txt",
+  "p": 1,
+  "covers": [
+   "5.2"
+  ]
+ },
+ {
+  "id": "ghc-learn-spaces",
+  "deck": "productivity",
+  "q": "How do Copilot Spaces reduce interruptions and repeated questions in a team?",
+  "a": "You collect what you need for a task in one place and share the knowledge with your team.",
+  "key": [
+   "everything in one place",
+   "shared knowledge"
+  ],
+  "quote": "With Copilot Spaces you can: - Get more relevant, specific answers from Copilot. - Stay in flow by collecting what you need for a task in one place. - Reduce repeated questions by sharing knowledge with your team.",
+  "src": "source:github-docs/copilot__concepts__prompting-and-context__spaces.txt",
+  "p": 2,
+  "covers": [
+   "5.2"
+  ]
+ },
+ {
+  "id": "ghc-learn-tests-onboarding",
+  "deck": "productivity",
+  "q": "How can generated test cases help a new team member to understand a function?",
+  "a": "By looking at them, the new member can understand how the function is expected to behave.",
+  "key": [
+   "tests show expected behavior"
+  ],
+  "quote": "Accelerated onboarding: New team members can use Copilot to understand how a function is expected to behave by looking at the generated test cases.",
+  "src": "source:github-docs/copilot__tutorials__roll-out-at-scale__drive-downstream-impact__increase-test-coverage.txt",
+  "p": 3,
+  "covers": [
+   "5.2"
+  ]
+ },
+ {
+  "id": "ghc-sample-data",
+  "deck": "productivity",
+  "q": "You need believable records to test an import function. What can Copilot do for you, and what does it save?",
+  "a": "It can generate realistic sample data for testing, which saves the time for manual data creation.",
+  "key": [
+   "realistic sample data",
+   "saves manual work"
+  ],
+  "quote": "Sample data creation: When testing, GitHub Copilot can generate realistic sample data, saving time on manual data creation.",
+  "src": "source:ms-learn/github__developer-use-cases-for-ai-with-github-copilot__2-boost-developer-productivity.txt",
+  "p": 1,
+  "covers": [
+   "5.3"
+  ]
+ },
+ {
+  "id": "ghc-sample-data-infrastructure",
+  "deck": "productivity",
+  "q": "Beyond single test records, which helper pieces can Copilot set up for complex testing scenarios?",
+  "a": "Complete testing frameworks including mock data, fixtures and helper functions.",
+  "key": [
+   "mock data",
+   "fixtures",
+   "helper functions"
+  ],
+  "quote": "GitHub Copilot can handle more sophisticated automation tasks that would typically require significant manual effort: […] Test infrastructure: Set up complete testing frameworks including mock data, fixtures, and helper functions for complex testing scenarios.",
+  "src": "source:ms-learn/github__developer-use-cases-for-ai-with-github-copilot__2-boost-developer-productivity.txt",
+  "p": 3,
+  "covers": [
+   "5.3"
+  ]
+ },
+ {
+  "id": "ghc-legacy-understand",
+  "deck": "productivity",
+  "q": "How can Copilot support developers who have to maintain old code they did not write?",
+  "a": "It helps them to understand and work with unfamiliar or legacy code by providing explanations and modern equivalents.",
+  "key": [
+   "explanations",
+   "modern equivalents"
+  ],
+  "quote": "GitHub Copilot proves valuable in ongoing maintenance tasks: […] Legacy code understanding: Help developers understand and work with unfamiliar or legacy code by providing explanations and modern equivalents.",
+  "src": "source:ms-learn/github__developer-use-cases-for-ai-with-github-copilot__4-ai-software-development-lifecycle.txt",
+  "p": 1,
+  "covers": [
+   "5.3"
+  ]
+ },
+ {
+  "id": "ghc-legacy-modern-syntax",
+  "deck": "productivity",
+  "q": "Your JavaScript was written years ago. What can Copilot suggest for languages with evolving syntax?",
+  "a": "Modern language features that may be more concise or performant.",
+  "key": [
+   "modern language features",
+   "more concise or performant"
+  ],
+  "quote": "Modern syntax suggestions: For languages with evolving syntax (like JavaScript ECMAScript), GitHub Copilot can suggest modern language features that may be more concise or performant.",
+  "src": "source:ms-learn/github__developer-use-cases-for-ai-with-github-copilot__3-align-with-developer-preferences.txt",
+  "p": 2,
+  "covers": [
+   "5.3"
+  ]
+ },
+ {
+  "id": "ghc-legacy-translate-why",
+  "deck": "productivity",
+  "q": "Few people in your organization still know Perl, but some Perl scripts are in use. Why might you have Copilot translate them?",
+  "a": "For ease of maintenance: you might want to move the code to a language that is more widely used in your organization, such as Python or JavaScript.",
+  "key": [
+   "easier maintenance",
+   "language more people know"
+  ],
+  "quote": "For ease of maintaining code, you might want to move code to a language that is more widely used in your organization. For example, if few people in your organization know an older language such as Perl, you might want to move any Perl code that's still in use to a more commonly used language such as Python or JavaScript. […] Copilot can help you translate code from one language to another.",
+  "src": "source:github-docs/copilot__tutorials__copilot-cookbook__refactor-code__translate-code.txt",
+  "p": 2,
+  "covers": [
+   "5.3"
+  ]
+ },
+ {
+  "id": "ghc-legacy-regressions",
+  "deck": "productivity",
+  "q": "You are about to refactor legacy code without tests. What can Copilot generate first, and for what purpose?",
+  "a": "Test scaffolding, to prevent regressions.",
+  "key": [
+   "test scaffolding",
+   "prevents regressions"
+  ],
+  "quote": "When refactoring legacy code, Copilot can help generate test scaffolding to prevent regressions.",
+  "src": "source:github-docs/copilot__tutorials__roll-out-at-scale__drive-downstream-impact__increase-test-coverage.txt",
+  "p": 2,
+  "covers": [
+   "5.3"
+  ]
+ },
+ {
+  "id": "ghc-legacy-rewrite-pieces",
+  "deck": "productivity",
+  "q": "A whole app is to be rewritten in a new language, but the team must keep shipping features. What approach do Copilot automations allow?",
+  "a": "They rewrite the app one small, tested piece at a time in the background while the team keeps shipping. People only review the results.",
+  "key": [
+   "one small, tested piece at a time",
+   "in the background",
+   "people review"
+  ],
+  "quote": "In this tutorial, you build a pair of GitHub Copilot automations that rewrite your app in a new language one small, tested piece at a time. The rewrite makes steady progress in the background while your team keeps shipping, and you only review the results.",
+  "src": "source:github-docs/copilot__tutorials__automate-workflows__modernize-legacy-code.txt",
+  "p": 2,
+  "covers": [
+   "5.3"
+  ]
+ },
+ {
+  "id": "ghc-tests-unit-generate",
+  "deck": "productivity",
+  "q": "What can Copilot Chat suggest when you ask it for unit tests, and on what does it base this?",
+  "a": "Possible input parameters, expected output values and assertions, based on the function's signature and body.",
+  "key": [
+   "input parameters",
+   "expected outputs",
+   "assertions",
+   "from signature and body"
+  ],
+  "quote": "GitHub Copilot Chat can help write unit test cases by generating code snippets based on the code open in the editor or a highlighted code snippet. It can suggest possible input parameters, expected output values, and assertions based on the function's signature and body.",
+  "src": "source:github-docs/copilot__responsible-use__chat.txt",
+  "p": 1,
+  "covers": [
+   "5.4"
+  ]
+ },
+ {
+  "id": "ghc-tests-slash-command",
+  "deck": "productivity",
+  "q": "How do you get a full suite of unit tests for a file with a slash command?",
+  "a": "Open the file on the current tab of your IDE and use /tests in Copilot Chat. Copilot then generates unit tests for that file.",
+  "key": [
+   "/tests",
+   "file open in the current tab"
+  ],
+  "quote": "Additionally, you can prompt Copilot to write a full suite of unit tests with the /tests slash command. Ensure that you have the file open on the current tab of your IDE and Copilot will generate unit tests for that file.",
+  "src": "source:github-docs/copilot__tutorials__write-tests.txt",
+  "p": 1,
+  "covers": [
+   "5.4"
+  ]
+ },
+ {
+  "id": "ghc-tests-existing-framework",
+  "deck": "productivity",
+  "q": "Copilot writes tests in a style that does not match your project. How can you show it which testing framework you use?",
+  "a": "Open one or more existing test files in adjacent tabs. Copilot can then see the framework and will be more likely to write tests consistent with your existing ones.",
+  "key": [
+   "open existing test files",
+   "adjacent tabs",
+   "consistent tests"
+  ],
+  "quote": "If you ask Copilot to write tests for a code file that is not already covered by unit tests, you can provide Copilot with useful context by opening one or more existing test files in adjacent tabs in your editor. Copilot will be able to see the testing framework you use and will be more likely to write a test that is consistent with your existing tests.",
+  "src": "source:github-docs/copilot__tutorials__write-tests.txt",
+  "p": 2,
+  "covers": [
+   "5.4"
+  ]
+ },
+ {
+  "id": "ghc-tests-integration-purpose",
+  "deck": "productivity",
+  "q": "What do integration tests check that looks beyond a single component?",
+  "a": "That the various components of a system work correctly when combined.",
+  "key": [
+   "components work correctly together"
+  ],
+  "quote": "Integration tests are essential for ensuring that the various components of your system work correctly when combined.",
+  "src": "source:github-docs/copilot__tutorials__write-tests.txt",
+  "p": 1,
+  "covers": [
+   "5.4"
+  ]
+ },
+ {
+  "id": "ghc-tests-mocks",
+  "deck": "productivity",
+  "q": "An integration test involves an external notification service. Why ask Copilot to use mocks for it?",
+  "a": "Mocks simulate the external system, so the interaction is tested without relying on the actual implementation.",
+  "key": [
+   "simulate external systems",
+   "no real implementation needed"
+  ],
+  "quote": "Prompt: \"Write integration tests for the deposit function in the BankAccount class. Use mocks to simulate the NotificationSystem and verify that it is called correctly after a deposit.\" […] Mocks: It explicitly asks for the use of mocks to simulate the NotificationSystem, ensuring that the interaction with external systems is tested without relying on their actual implementation.",
+  "src": "source:github-docs/copilot__tutorials__write-tests.txt",
+  "p": 1,
+  "covers": [
+   "5.4"
+  ]
+ },
+ {
+  "id": "ghc-tests-isolation",
+  "deck": "productivity",
+  "q": "Why does it matter that unit tests do not call the real database, and how can Copilot Chat help?",
+  "a": "Unit tests should be isolated and not depend on external services. Copilot Chat can help generate the code for mock objects that abstract layers of your application.",
+  "key": [
+   "isolated tests",
+   "no external services",
+   "mock objects"
+  ],
+  "quote": "When creating unit tests, it's important to ensure they're isolated and not depending on external services. One way to achieve this is to create mock objects that abstract layers of your application. Copilot Chat can help you generate the code you need to create these mock objects. […] You want to test the server-side code, but you don't want to make a call to the database.",
+  "src": "source:github-docs/copilot__tutorials__copilot-cookbook__testing-code__create-mock-objects.txt",
+  "p": 2,
+  "covers": [
+   "5.4"
+  ]
+ },
+ {
+  "id": "ghc-tests-e2e",
+  "deck": "productivity",
+  "q": "Why can end-to-end tests for a web page be laborious, and what can Copilot Chat contribute?",
+  "a": "The HTML is generated dynamically, which can make them time-consuming and complex. Copilot Chat can suggest the code to interact with the page and validate the expected results.",
+  "key": [
+   "dynamic HTML",
+   "code to interact",
+   "validate results"
+  ],
+  "quote": "Creating end-to-end tests for a webpage can be time-consuming and complex as the HTML will be generated dynamically. Copilot Chat can help you create end-to-end tests for a webpage by suggesting the necessary code to interact with the webpage and validate the expected results.",
+  "src": "source:github-docs/copilot__tutorials__copilot-cookbook__testing-code__create-end-to-end-tests.txt",
+  "p": 3,
+  "covers": [
+   "5.4"
+  ]
+ },
+ {
+  "id": "ghc-tests-invalid",
+  "deck": "productivity",
+  "q": "Copilot keeps producing invalid tests for a function. What should you add to the request?",
+  "a": "Examples of inputs and outputs for the function. This helps Copilot evaluate its expected behavior.",
+  "key": [
+   "example inputs and outputs",
+   "expected behavior"
+  ],
+  "quote": "If Copilot is producing invalid tests, provide examples of inputs and outputs for the function you want to test. This will help Copilot evaluate the expected behavior of the function.",
+  "src": "source:github-docs/copilot__tutorials__write-tests.txt",
+  "p": 2,
+  "covers": [
+   "5.4"
+  ]
+ },
+ {
+  "id": "ghc-tests-find-missing",
+  "deck": "productivity",
+  "q": "Your test suite works, but you are unsure whether something is missing. How can Copilot help?",
+  "a": "You can prompt it to evaluate code coverage and suggest areas of improvement.",
+  "key": [
+   "evaluate coverage",
+   "suggest improvements"
+  ],
+  "quote": "While the current tests are functional, we can prompt Copilot to evaluate code coverage and suggest areas of improvement.",
+  "src": "source:github-docs/copilot__tutorials__write-tests.txt",
+  "p": 2,
+  "covers": [
+   "5.4"
+  ]
+ },
+ {
+  "id": "ghc-edge-types",
+  "deck": "productivity",
+  "q": "Which edge cases that are easy to miss by hand can Copilot Chat suggest tests for?",
+  "a": "For example error handling, null values or unexpected input types.",
+  "key": [
+   "error handling",
+   "null values",
+   "unexpected input types"
+  ],
+  "quote": "GitHub Copilot Chat can also suggest test cases for edge cases and boundary conditions—such as error handling, null values, or unexpected input types—that might be difficult to identify manually. Generated test cases may not cover all possible scenarios; manual testing and code review are still necessary.",
+  "src": "source:github-docs/copilot__responsible-use__chat.txt",
+  "p": 1,
+  "covers": [
+   "5.5"
+  ]
+ },
+ {
+  "id": "ghc-edge-after-writing",
+  "deck": "productivity",
+  "q": "You have one test for a function. What could you ask Copilot next to cover boundary conditions?",
+  "a": "For example, \"What are some edge cases I should test for this function?\" or \"Write test cases for when the input is null or empty.\" Copilot then suggests additional test cases.",
+  "key": [
+   "ask for edge cases",
+   "null or empty input",
+   "additional tests"
+  ],
+  "quote": "After writing a test, ask Copilot: What are some edge cases I should test for this function? Or: Write test cases for when the input is null or empty. 1. Copilot suggests additional test cases to cover boundary conditions.",
+  "src": "source:github-docs/copilot__tutorials__roll-out-at-scale__drive-downstream-impact__increase-test-coverage.txt",
+  "p": 2,
+  "covers": [
+   "5.5"
+  ]
+ },
+ {
+  "id": "ghc-edge-prompt-wording",
+  "deck": "productivity",
+  "q": "A prompt asks for tests with edge cases, exception handling and data validation. What does each of the three cover?",
+  "a": "Edge cases: boundary conditions. Exception handling: errors that should be raised for invalid actions. Data validation: that inputs are correctly validated and handled by the methods.",
+  "key": [
+   "boundary conditions",
+   "raised errors",
+   "validated inputs"
+  ],
+  "quote": "Edge cases: Tests for boundary conditions (e.g., negative values for deposits or withdrawals, withdrawing more than the available balance). - Exception handling: Tests for errors that should be raised when certain invalid actions occur (e.g., withdrawing more than the available balance, depositing negative amounts). - Data validation: Ensures that inputs are correctly validated and handled by the methods.",
+  "src": "source:github-docs/copilot__tutorials__write-tests.txt",
+  "p": 1,
+  "covers": [
+   "5.5"
+  ]
+ },
+ {
+  "id": "ghc-edge-happy-path",
+  "deck": "productivity",
+  "q": "What do you risk if your tests cover only the \"happy paths\"?",
+  "a": "You risk missing regressions.",
+  "key": [
+   "missed regressions"
+  ],
+  "quote": "Developers should not: […] Skip asserting edge behavior. If you only test \"happy paths,\" you risk missing regressions.",
+  "src": "source:github-docs/copilot__tutorials__roll-out-at-scale__drive-downstream-impact__increase-test-coverage.txt",
+  "p": 1,
+  "covers": [
+   "5.5"
+  ]
+ },
+ {
+  "id": "ghc-edge-assertions",
+  "deck": "productivity",
+  "q": "On what basis does Copilot propose assertions for a test?",
+  "a": "On the expected behavior of the code being tested.",
+  "key": [
+   "expected behavior of the tested code"
+  ],
+  "quote": "GitHub Copilot can significantly streamline the testing process: […] Assertion suggestions: Propose appropriate assertions based on the expected behavior of the code being tested.",
+  "src": "source:ms-learn/github__developer-use-cases-for-ai-with-github-copilot__4-ai-software-development-lifecycle.txt",
+  "p": 2,
+  "covers": [
+   "5.5"
+  ]
+ },
+ {
+  "id": "ghc-edge-branches",
+  "deck": "productivity",
+  "q": "How can Copilot help you find out which conditions in a function still need a test?",
+  "a": "Ask it about the logic coverage, for example: \"What branches or conditions does this function have that should be tested?\"",
+  "key": [
+   "explore logic coverage",
+   "ask for branches and conditions"
+  ],
+  "quote": "Use Copilot to explore logic coverage. For example: What branches or conditions does this function have that should be tested?",
+  "src": "source:github-docs/copilot__tutorials__roll-out-at-scale__drive-downstream-impact__increase-test-coverage.txt",
+  "p": 3,
+  "covers": [
+   "5.5"
+  ]
+ },
+ {
+  "id": "ghc-edge-review-generated",
+  "deck": "productivity",
+  "q": "Copilot wrote a full test suite. Why is your work not finished?",
+  "a": "The generated tests may not cover all scenarios. Always review the generated code and add any tests that may still be necessary.",
+  "key": [
+   "may not cover everything",
+   "review",
+   "add tests"
+  ],
+  "quote": "The tests that Copilot generates may not cover all scenarios, so you should always review the generated code and add any additional tests that may be necessary.",
+  "src": "source:github-docs/copilot__tutorials__write-tests.txt",
+  "p": 1,
+  "covers": [
+   "5.5"
+  ]
+ },
+ {
+  "id": "ghc-edge-business-rules",
+  "deck": "productivity",
+  "q": "A discount rule exists only in people's heads. What should you do before Copilot writes tests for it?",
+  "a": "Provide the context through prompts or comments. Do not rely on Copilot to guess undocumented business rules.",
+  "key": [
+   "provide context",
+   "no guessing of business rules"
+  ],
+  "quote": "Developers should not: […] Rely on Copilot to guess undocumented business rules. Always provide context through prompts or comments.",
+  "src": "source:github-docs/copilot__tutorials__roll-out-at-scale__drive-downstream-impact__increase-test-coverage.txt",
+  "p": 2,
+  "covers": [
+   "5.5"
+  ]
+ },
+ {
+  "id": "ghc-sec-vulnerability-types",
+  "deck": "productivity",
+  "q": "Name typical vulnerabilities behind the vast majority of newly introduced security weaknesses. Can Copilot help with them?",
+  "a": "Vulnerabilities like cross-site scripting (XSS), SQL injection and cross-site request forgery (CSRF). Copilot can help detect and resolve them.",
+  "key": [
+   "XSS",
+   "SQL injection",
+   "CSRF",
+   "Copilot helps detect and fix"
+  ],
+  "quote": "While they may be considered \"common knowledge\" by many developers, the vast majority of newly introduced security weaknesses are due to vulnerabilities like cross-site scripting (XSS), SQL injection, and cross-site request forgery (CSRF). These vulnerabilities can be mitigated by following secure coding practices, such as using parameterized queries, input validation, and avoiding hard-coded sensitive data. GitHub Copilot can help detect and resolve these issues.",
+  "src": "source:github-docs/copilot__tutorials__copilot-cookbook__analyze-security__find-vulnerabilities.txt",
+  "p": 1,
+  "covers": [
+   "5.6"
+  ]
+ },
+ {
+  "id": "ghc-sec-not-comprehensive",
+  "deck": "productivity",
+  "q": "Copilot Chat found no security problem in your file. Is a security analysis now complete?",
+  "a": "No. You should not rely on Copilot for a comprehensive security analysis. Code scanning will more thoroughly ensure that your code is secure.",
+  "key": [
+   "no comprehensive analysis",
+   "use code scanning"
+  ],
+  "quote": "While Copilot Chat can help find some common security vulnerabilities and help you fix them, you should not rely on Copilot for a comprehensive security analysis. Using code scanning will more thoroughly ensure your code is secure.",
+  "src": "source:github-docs/copilot__tutorials__copilot-cookbook__analyze-security__find-vulnerabilities.txt",
+  "p": 1,
+  "covers": [
+   "5.6"
+  ]
+ },
+ {
+  "id": "ghc-sec-autofix",
+  "deck": "productivity",
+  "q": "Code scanning raises an alert. What does Copilot Autofix do with it?",
+  "a": "It analyzes the alert and provides targeted recommendations to resolve it.",
+  "key": [
+   "analyzes the alert",
+   "targeted recommendations"
+  ],
+  "quote": "When code scanning identifies a security alert, Copilot Autofix analyzes it and provides targeted recommendations to resolve it.",
+  "src": "source:github-docs/copilot__tutorials__roll-out-at-scale__drive-downstream-impact__reduce-security-debt.txt",
+  "p": 1,
+  "covers": [
+   "5.6"
+  ]
+ },
+ {
+  "id": "ghc-sec-additional-layer",
+  "deck": "productivity",
+  "q": "How should Copilot fit in with the security scanners a team already uses?",
+  "a": "As an additional layer of security analysis, not as a replacement for dedicated security scanners and practices.",
+  "key": [
+   "additional layer",
+   "no replacement"
+  ],
+  "quote": "Combine Copilot with existing security tools. Use Copilot as an additional layer of security analysis, not as a replacement for dedicated security scanners and practices.",
+  "src": "source:github-docs/copilot__tutorials__roll-out-at-scale__drive-downstream-impact__reduce-security-debt.txt",
+  "p": 2,
+  "covers": [
+   "5.6"
+  ]
+ },
+ {
+  "id": "ghc-sec-prompt-detail",
+  "deck": "productivity",
+  "q": "What should a prompt contain if you want Copilot Chat to check code for vulnerabilities well?",
+  "a": "Clear and specific details, for example the programming language and the specific areas of concern.",
+  "key": [
+   "clear and specific",
+   "language",
+   "areas of concern"
+  ],
+  "quote": "Provide clear and specific prompts to Copilot Chat. The more detailed your request, the better Copilot can analyze the code and suggest relevant fixes. For example, include the programming language and specific areas of concern.",
+  "src": "source:github-docs/copilot__tutorials__roll-out-at-scale__drive-downstream-impact__reduce-security-debt.txt",
+  "p": 2,
+  "covers": [
+   "5.6"
+  ]
+ },
+ {
+  "id": "ghc-perf-refactor",
+  "deck": "productivity",
+  "q": "Working code runs too slowly. What kinds of improvement can Copilot Chat suggest?",
+  "a": "For example optimizing data structures, reducing redundant calculations, improving algorithmic efficiency, caching, or parallelizing operations.",
+  "key": [
+   "data structures",
+   "fewer calculations",
+   "better algorithms",
+   "caching",
+   "parallelizing"
+  ],
+  "quote": "Copilot Chat can identify performance hotspots and suggest refactoring strategies such as optimizing data structures (for example, using hashmaps instead of arrays), reducing redundant calculations, and improving algorithmic efficiency. It can also recommend caching mechanisms or parallelizing operations to improve performance.",
+  "src": "source:github-docs/copilot__tutorials__copilot-cookbook__refactor-code__refactor-for-optimization.txt",
+  "p": 2,
+  "covers": [
+   "5.6"
+  ]
+ },
+ {
+  "id": "ghc-perf-database",
+  "deck": "productivity",
+  "q": "How can Copilot Chat help with database transactions that risk deadlocks?",
+  "a": "It can identify the points in a transaction where locking or deadlocks could occur and suggest best practices, such as adjusting locking strategies or handling deadlock exceptions gracefully.",
+  "key": [
+   "finds locking points",
+   "adjust locking",
+   "handle exceptions"
+  ],
+  "quote": "Copilot Chat can help by identifying points in a transaction where locking or deadlocks could occur, and can suggest best practices for transaction isolation or deadlock resolution, such as adjusting locking strategies or handling deadlock exceptions gracefully.",
+  "src": "source:github-docs/copilot__tutorials__copilot-cookbook__refactor-code__fix-database-deadlocks.txt",
+  "p": 3,
+  "covers": [
+   "5.6"
+  ]
+ },
+ {
+  "id": "ghc-perf-sql-injection",
+  "deck": "productivity",
+  "q": "A query is hardcoded and open to SQL injection. Which change does Copilot suggest for the values in the query?",
+  "a": "To use parameterized queries.",
+  "key": [
+   "parameterized queries"
+  ],
+  "quote": "This Python code connects to a SQLite database, retrieves a user record, and returns the user data. However, it fails to abstract the database connection logic and uses a hardcoded query that's vulnerable to SQL injection. […] Use parameterized queries to prevent SQL injection.",
+  "src": "source:github-docs/copilot__tutorials__copilot-cookbook__refactor-code__refactor-data-access-layers.txt",
+  "p": 3,
+  "covers": [
+   "5.6"
+  ]
+ }
+]

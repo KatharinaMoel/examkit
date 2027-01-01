@@ -1,0 +1,672 @@
+[
+ {
+  "id": "kcsa-supply-beyond-images",
+  "deck": "platform",
+  "q": "A team secures the supply chain of its container images. What else belongs to the supply chain it should secure?",
+  "a": "The cluster and other components that execute the application, for example an external database that the application uses for persistence.",
+  "key": [
+   "cluster",
+   "other components, e.g. external database"
+  ],
+  "quote": "Ensure the security of the supply chain for the cluster and other components that execute your application. For example, this might include an external database that your cloud native application uses for persistence.",
+  "src": "source:kubernetes/docs__concepts__security__cloud-native-security.txt",
+  "p": 1,
+  "covers": [
+   "5.1"
+  ]
+ },
+ {
+  "id": "kcsa-supply-distribution-integrity",
+  "deck": "platform",
+  "q": "What should you ensure when software is distributed, so that it arrives unaltered from the right source?",
+  "a": "Encryption in transit, with a chain of trust for the software source.",
+  "key": [
+   "encryption in transit",
+   "chain of trust"
+  ],
+  "quote": "Ensure that software distribution uses encryption in transit, with a chain of trust for the software source.",
+  "src": "source:kubernetes/docs__concepts__security__cloud-native-security.txt",
+  "p": 1,
+  "covers": [
+   "5.1"
+  ]
+ },
+ {
+  "id": "kcsa-supply-dependency-updates",
+  "deck": "platform",
+  "q": "How should you deal with the dependencies of your software, and when is an update especially important?",
+  "a": "Adopt and follow processes to update dependencies when updates are available, especially in response to security announcements.",
+  "key": [
+   "update process",
+   "security announcements"
+  ],
+  "quote": "Adopt and follow processes to update dependencies when updates are available, especially in response to security announcements.",
+  "src": "source:kubernetes/docs__concepts__security__cloud-native-security.txt",
+  "p": 1,
+  "covers": [
+   "5.1"
+  ]
+ },
+ {
+  "id": "kcsa-supply-admission-signature-check",
+  "deck": "platform",
+  "q": "How can a dynamic admission controller check where an image comes from before it runs?",
+  "a": "It can look up data from OCI registries to validate the signatures and attestations of the container image.",
+  "key": [
+   "data from OCI registry",
+   "signatures and attestations"
+  ],
+  "quote": "A dynamic admission controller can perform complex checks including those that require retrieval of other cluster resources and external data. For example, an image verification check can lookup data from OCI registries to validate the container image signatures and attestations.",
+  "src": "source:kubernetes/docs__concepts__policy.txt",
+  "p": 2,
+  "covers": [
+   "5.1"
+  ]
+ },
+ {
+  "id": "kcsa-supply-digest-mutation",
+  "deck": "platform",
+  "q": "Image tags may change at the registry. How can third-party admission controllers ensure that the whole workload still runs the same code?",
+  "a": "They mutate Pods and Pod templates when these are created, so that the workload is defined by an image digest rather than a tag.",
+  "key": [
+   "mutate Pods at creation",
+   "digest instead of tag"
+  ],
+  "quote": "There are third-party admission controllers that mutate Pods (and PodTemplates) when they are created, so that the running workload is defined based on an image digest rather than a tag. That might be useful if you want to make sure that your entire workload is running the same code no matter what tag changes happen at the registry.",
+  "src": "source:kubernetes/docs__concepts__containers__images.txt",
+  "p": 2,
+  "covers": [
+   "5.1"
+  ]
+ },
+ {
+  "id": "kcsa-supply-tools-trust",
+  "deck": "platform",
+  "q": "You choose between the built-in Pod Security admission controller and a third-party tool. Which supply chain question matters in any case?",
+  "a": "Whether you can trust your supply chain. This trust is crucial when you evaluate any solution.",
+  "key": [
+   "trust of your supply chain"
+  ],
+  "quote": "The decision to go with a built-in solution (e.g. PodSecurity admission controller) versus a third-party tool is entirely dependent on your own situation. When evaluating any solution, trust of your supply chain is crucial.",
+  "src": "source:kubernetes/docs__setup__best-practices__enforcing-pod-security-standards.txt",
+  "p": 3,
+  "covers": [
+   "5.1"
+  ]
+ },
+ {
+  "id": "kcsa-registry-default-tag",
+  "deck": "platform",
+  "q": "A Pod spec names an image without a registry host and without a tag. What does Kubernetes assume?",
+  "a": "The Docker public registry and the tag latest.",
+  "key": [
+   "Docker public registry",
+   "latest"
+  ],
+  "quote": "If you don't specify a registry hostname, Kubernetes assumes that you mean the Docker public registry. […] If you don't specify a tag, Kubernetes assumes you mean the tag latest.",
+  "src": "source:kubernetes/docs__concepts__containers__images.txt",
+  "p": 1,
+  "covers": [
+   "5.2"
+  ]
+ },
+ {
+  "id": "kcsa-registry-pull-secret-type",
+  "deck": "platform",
+  "q": "Of which type must a Secret be so that you can use it as an imagePullSecret?",
+  "a": "kubernetes.io/dockercfg or kubernetes.io/dockerconfigjson.",
+  "key": [
+   "dockercfg or dockerconfigjson"
+  ],
+  "quote": "All imagePullSecrets must be Secrets that exist in the same Namespace as the Pod. These Secrets must be of type kubernetes.io/dockercfg or kubernetes.io/dockerconfigjson.",
+  "src": "source:kubernetes/docs__concepts__containers__images.txt",
+  "p": 3,
+  "covers": [
+   "5.2"
+  ]
+ },
+ {
+  "id": "kcsa-registry-pod-or-node-credentials",
+  "deck": "platform",
+  "q": "Registry credentials can be given to single Pods through imagePullSecrets or configured on the nodes. How do the two ways differ in who can pull private images?",
+  "a": "With imagePullSecrets, only Pods that provide their own keys can access the private registry. With node configuration, all Pods can read any configured private registry.",
+  "key": [
+   "imagePullSecrets: only Pods with keys",
+   "node: all Pods"
+  ],
+  "quote": "Specifying imagePullSecrets when you define a Pod Only Pods which provide their own keys can access the private registry. - Configuring Nodes to Authenticate to a Private Registry - All Pods can read any configured private registries.",
+  "src": "source:kubernetes/docs__concepts__containers__images.txt",
+  "p": 1,
+  "covers": [
+   "5.2"
+  ]
+ },
+ {
+  "id": "kcsa-registry-credential-provider",
+  "deck": "platform",
+  "q": "How can the kubelet obtain registry credentials dynamically instead of from a stored Secret, and why is this useful for static Pods?",
+  "a": "It can invoke a credential provider plugin. Static Pods cannot reference a ServiceAccount or Secret for registry credentials in their specification.",
+  "key": [
+   "kubelet credential provider plugin",
+   "static Pods cannot reference Secrets"
+  ],
+  "quote": "You can configure the kubelet to invoke a plugin binary to dynamically fetch registry credentials for a container image. […] This technique can be especially useful for running static Pods that require container images hosted in a private registry. Using a ServiceAccount or a Secret to provide private registry credentials is not possible in the specification of a static Pod, because it cannot have references to other API resources in its specification.",
+  "src": "source:kubernetes/docs__concepts__containers__images.txt",
+  "p": 2,
+  "covers": [
+   "5.2"
+  ]
+ },
+ {
+  "id": "kcsa-registry-pull-policy-always",
+  "deck": "platform",
+  "q": "imagePullPolicy is Always. Does the container runtime download the full image at every container start?",
+  "a": "No. It contacts the registry, resolves the tag or name to a digest, and downloads only layers that are not already cached locally.",
+  "key": [
+   "resolve to digest",
+   "only missing layers"
+  ],
+  "quote": "Always : every time the kubelet launches a container, the kubelet requests the container runtime to pull the image. The container runtime contacts the registry, resolves the image tag or name to a digest, and downloads any layers that are not already cached locally.",
+  "src": "source:kubernetes/docs__concepts__containers__images.txt",
+  "p": 2,
+  "covers": [
+   "5.2"
+  ]
+ },
+ {
+  "id": "kcsa-registry-image-policy-webhook",
+  "deck": "platform",
+  "q": "You want your own backend to decide which images may be admitted. Which admission controller offers this, and is it active by default?",
+  "a": "ImagePolicyWebhook. It is disabled by default.",
+  "key": [
+   "ImagePolicyWebhook",
+   "disabled by default"
+  ],
+  "quote": "The ImagePolicyWebhook admission controller allows a backend webhook to make admission decisions. This admission controller is disabled by default.",
+  "src": "source:kubernetes/docs__reference__access-authn-authz__admission-controllers.txt",
+  "p": 2,
+  "covers": [
+   "5.2"
+  ]
+ },
+ {
+  "id": "kcsa-observe-three-pillars",
+  "deck": "platform",
+  "q": "Which three signals are called the pillars of observability, and what are they used for?",
+  "a": "Metrics, logs, and traces. They give a better understanding of the internal state, performance, and health of the cluster.",
+  "key": [
+   "metrics",
+   "logs",
+   "traces"
+  ],
+  "quote": "In Kubernetes, observability is the process of collecting and analyzing metrics, logs, and traces—often referred to as the three pillars of observability—in order to obtain a better understanding of the internal state, performance, and health of the cluster.",
+  "src": "source:kubernetes/docs__concepts__cluster-administration__observability.txt",
+  "p": 1,
+  "covers": [
+   "5.3"
+  ]
+ },
+ {
+  "id": "kcsa-observe-metrics-access",
+  "deck": "platform",
+  "q": "The cluster uses RBAC. What does a monitoring system need to read component metrics?",
+  "a": "Authorization via a user, group, or ServiceAccount with a ClusterRole that allows access to /metrics.",
+  "key": [
+   "ClusterRole for /metrics"
+  ],
+  "quote": "If your cluster uses RBAC, reading metrics requires authorization via a user, group or ServiceAccount with a ClusterRole that allows accessing /metrics.",
+  "src": "source:kubernetes/docs__concepts__cluster-administration__system-metrics.txt",
+  "p": 2,
+  "covers": [
+   "5.3"
+  ]
+ },
+ {
+  "id": "kcsa-observe-log-lifecycle",
+  "deck": "platform",
+  "q": "A node dies, and you still want to read the logs of its containers. What does this require of the log storage?",
+  "a": "Logs need a separate storage and lifecycle that is independent of nodes, Pods, and containers. This is called cluster-level logging.",
+  "key": [
+   "separate storage and lifecycle",
+   "cluster-level logging"
+  ],
+  "quote": "For example, you may want to access your application's logs if a container crashes, a pod gets evicted, or a node dies. In a cluster, logs should have a separate storage and lifecycle independent of nodes, pods, or containers. This concept is called cluster-level logging.",
+  "src": "source:kubernetes/docs__concepts__cluster-administration__logging.txt",
+  "p": 1,
+  "covers": [
+   "5.3"
+  ]
+ },
+ {
+  "id": "kcsa-observe-evicted-pod-logs",
+  "deck": "platform",
+  "q": "A suspicious Pod was evicted from its node. What happens to its container logs on the node?",
+  "a": "They are evicted along with the containers.",
+  "key": [
+   "logs are gone with the containers"
+  ],
+  "quote": "If a pod is evicted from the node, all corresponding containers are also evicted, along with their logs.",
+  "src": "source:kubernetes/docs__concepts__cluster-administration__logging.txt",
+  "p": 2,
+  "covers": [
+   "5.3"
+  ]
+ },
+ {
+  "id": "kcsa-observe-log-backend",
+  "deck": "platform",
+  "q": "Does Kubernetes include a storage solution for log data?",
+  "a": "No, it has no native one. Cluster-level logging requires a separate backend to store, analyze, and query logs.",
+  "key": [
+   "no native storage",
+   "separate backend"
+  ],
+  "quote": "Cluster-level logging architectures require a separate backend to store, analyze, and query logs. Kubernetes does not provide a native storage solution for log data.",
+  "src": "source:kubernetes/docs__concepts__cluster-administration__logging.txt",
+  "p": 2,
+  "covers": [
+   "5.3"
+  ]
+ },
+ {
+  "id": "kcsa-observe-log-protection",
+  "deck": "platform",
+  "q": "In a high-assurance environment, what should cryptographic protections ensure for logs?",
+  "a": "That the logs are both tamper-proof and confidential.",
+  "key": [
+   "tamper-proof",
+   "confidential"
+  ],
+  "quote": "For a high-assurance environment, deploy cryptographic protections to ensure that logs are both tamper-proof and confidential.",
+  "src": "source:kubernetes/docs__concepts__security__cloud-native-security.txt",
+  "p": 1,
+  "covers": [
+   "5.3"
+  ]
+ },
+ {
+  "id": "kcsa-mesh-benefits",
+  "deck": "platform",
+  "q": "What can service meshes add to network isolation by namespaces?",
+  "a": "Layer 7 policies based on workload identity, and frequently also encryption using mutual TLS, which protects data even if a node is compromised.",
+  "key": [
+   "Layer 7 policies",
+   "workload identity",
+   "mutual TLS"
+  ],
+  "quote": "More advanced network isolation may be provided by service meshes, which provide OSI Layer 7 policies based on workload identity, in addition to namespaces. These higher-level policies can make it easier to manage namespace-based multi-tenancy, especially when multiple namespaces are dedicated to a single tenant. They frequently also offer encryption using mutual TLS, protecting your data even in the presence of a compromised node, and work across dedicated or virtual clusters.",
+  "src": "source:kubernetes/docs__concepts__security__multi-tenancy.txt",
+  "p": 1,
+  "covers": [
+   "5.4"
+  ]
+ },
+ {
+  "id": "kcsa-mesh-drawback",
+  "deck": "platform",
+  "q": "What speaks against a service mesh for network isolation in some environments?",
+  "a": "It can be significantly more complex to manage and may not be appropriate for all users.",
+  "key": [
+   "more complex to manage"
+  ],
+  "quote": "More advanced network isolation may be provided by service meshes, which provide OSI Layer 7 policies based on workload identity, in addition to namespaces. […] However, they can be significantly more complex to manage and may not be appropriate for all users.",
+  "src": "source:kubernetes/docs__concepts__security__multi-tenancy.txt",
+  "p": 2,
+  "covers": [
+   "5.4"
+  ]
+ },
+ {
+  "id": "kcsa-mesh-istio-code",
+  "deck": "platform",
+  "q": "Do you have to change your application code to introduce Istio, and where does this layer sit?",
+  "a": "No. It is a layer of infrastructure between a service and the network.",
+  "key": [
+   "no code change",
+   "between service and network"
+  ],
+  "quote": "Adding Istio does not require changing application code. It is a layer of infrastructure between a service and the network, which when combined with service deployments, is commonly referred to as a service mesh.",
+  "src": "source:kubernetes/docs__reference__glossary__istio.txt",
+  "p": 2,
+  "covers": [
+   "5.4"
+  ]
+ },
+ {
+  "id": "kcsa-mesh-networkpolicy-gap",
+  "deck": "platform",
+  "q": "For which two network requirements that the NetworkPolicy API does not cover does the documentation suggest a service mesh as an option?",
+  "a": "Forcing internal cluster traffic through a common gateway, and anything related to TLS.",
+  "key": [
+   "common gateway",
+   "TLS"
+  ],
+  "quote": "As of Kubernetes 1.38, the following functionality does not exist in the NetworkPolicy API, but you might be able to implement workarounds using Operating System components (such as SELinux, OpenVSwitch, IPTables, and so on) or Layer 7 technologies (Ingress controllers, Service Mesh implementations) or admission controllers. […] Forcing internal cluster traffic to go through a common gateway (this might be best served with a service mesh or other proxy). - Anything TLS related (use a service mesh or ingress controller for this).",
+  "src": "source:kubernetes/docs__concepts__services-networking__network-policies.txt",
+  "p": 2,
+  "covers": [
+   "5.4"
+  ]
+ },
+ {
+  "id": "kcsa-pki-three-cas",
+  "deck": "platform",
+  "q": "For which three areas does Kubernetes require its own certificate authority when you create a single root CA with intermediates?",
+  "a": "The general Kubernetes CA, a CA for all etcd-related functions, and a CA for the front-end proxy.",
+  "key": [
+   "Kubernetes general CA",
+   "etcd CA",
+   "front-proxy CA"
+  ],
+  "quote": "You can create a single root CA, controlled by an administrator. This root CA can then create multiple intermediate CAs, and delegate all further creation to Kubernetes itself. Required CAs: | Path | Default CN | Description | | ca.crt,key | kubernetes-ca | Kubernetes general CA | | etcd/ca.crt,key | etcd-ca | For all etcd-related functions | | front-proxy-ca.crt,key | kubernetes-front-proxy-ca | For the front-end proxy |",
+  "src": "source:kubernetes/docs__setup__best-practices__certificates.txt",
+  "p": 1,
+  "covers": [
+   "5.5"
+  ]
+ },
+ {
+  "id": "kcsa-pki-csr-approver-checks",
+  "deck": "platform",
+  "q": "Which two things must an approver verify before approving a certificate signing request?",
+  "a": "That the subject controls the private key used to sign the request, and that the subject is authorized to act in the requested context.",
+  "key": [
+   "controls the private key",
+   "authorized for the context"
+  ],
+  "quote": "The subject of the CSR controls the private key used to sign the CSR. […] The subject of the CSR is authorized to act in the requested context. […] If and only if these two requirements are met, the approver should approve the CSR and otherwise should deny the CSR.",
+  "src": "source:kubernetes/docs__tasks__tls__managing-tls-in-a-cluster.txt",
+  "p": 2,
+  "covers": [
+   "5.5"
+  ]
+ },
+ {
+  "id": "kcsa-pki-csr-order",
+  "deck": "platform",
+  "q": "What must happen to a CertificateSigningRequest before it can be signed?",
+  "a": "It must be approved, either automatically by a controller, depending on the signer, or manually.",
+  "key": [
+   "approval first",
+   "automatic or manual"
+  ],
+  "quote": "Once created, a CertificateSigningRequest must be approved before it can be signed. Depending on the signer selected, a CertificateSigningRequest may be automatically approved by a controller. Otherwise, a CertificateSigningRequest must be manually approved either via the REST API (or client-go) or by running kubectl certificate approve.",
+  "src": "source:kubernetes/docs__reference__access-authn-authz__certificate-signing-requests.txt",
+  "p": 2,
+  "covers": [
+   "5.5"
+  ]
+ },
+ {
+  "id": "kcsa-pki-workload-ca",
+  "deck": "platform",
+  "q": "Your workloads need their own TLS certificates. May you use the CA in the ConfigMap kube-root-ca.crt for them?",
+  "a": "No. Use it only to verify internal Kubernetes endpoints. Generate a separate CA for your workloads and distribute its certificate in a ConfigMap.",
+  "key": [
+   "only internal Kubernetes endpoints",
+   "separate CA"
+  ],
+  "quote": "Even though the custom CA certificate may be included in the filesystem (in the ConfigMap kube-root-ca.crt), you should not use that certificate authority for any purpose other than to verify internal Kubernetes endpoints. […] If you want to use a custom certificate authority for your workloads, you should generate that CA separately, and distribute its CA certificate using a ConfigMap that your pods have access to read.",
+  "src": "source:kubernetes/docs__tasks__tls__managing-tls-in-a-cluster.txt",
+  "p": 3,
+  "covers": [
+   "5.5"
+  ]
+ },
+ {
+  "id": "kcsa-pki-ca-rekey",
+  "deck": "platform",
+  "q": "One client certificate must be invalidated before it expires. What has to be done, and what is the risk?",
+  "a": "The certificate authority must be re-keyed, which can introduce availability risks to the cluster.",
+  "key": [
+   "re-key the CA",
+   "availability risk"
+  ],
+  "quote": "If a certificate needs to be invalidated, the certificate authority must be re-keyed, which can introduce availability risks to the cluster.",
+  "src": "source:kubernetes/docs__concepts__security__hardening-guide__authentication-mechanisms.txt",
+  "p": 2,
+  "covers": [
+   "5.5"
+  ]
+ },
+ {
+  "id": "kcsa-conn-ingress-tls-termination",
+  "deck": "platform",
+  "q": "An Ingress is secured with a TLS certificate. Is the traffic from the ingress point to the Pods encrypted too?",
+  "a": "No. The Ingress resource assumes TLS termination at the ingress point, so traffic to the Service and its Pods is in plaintext.",
+  "key": [
+   "termination at ingress",
+   "plaintext behind it"
+  ],
+  "quote": "The Ingress resource only supports a single TLS port, 443, and assumes TLS termination at the ingress point (traffic to the Service and its Pods is in plaintext).",
+  "src": "source:kubernetes/docs__concepts__services-networking__ingress.txt",
+  "p": 1,
+  "covers": [
+   "5.6"
+  ]
+ },
+ {
+  "id": "kcsa-conn-konnectivity",
+  "deck": "platform",
+  "q": "What does the Konnectivity service replace, and how does it carry traffic between the control plane and the nodes?",
+  "a": "It replaces the SSH tunnels. Agents in the nodes network initiate connections to a server in the control plane network, and all control plane to nodes traffic goes through these connections.",
+  "key": [
+   "replaces SSH tunnels",
+   "agents connect to server"
+  ],
+  "quote": "As a replacement to the SSH tunnels, the Konnectivity service provides TCP level proxy for the control plane to cluster communication. The Konnectivity service consists of two parts: the Konnectivity server in the control plane network and the Konnectivity agents in the nodes network. The Konnectivity agents initiate connections to the Konnectivity server and maintain the network connections. After enabling the Konnectivity service, all control plane to nodes traffic goes through these connections.",
+  "src": "source:kubernetes/docs__concepts__architecture__control-plane-node-communication.txt",
+  "p": 2,
+  "covers": [
+   "5.6"
+  ]
+ },
+ {
+  "id": "kcsa-conn-flat-network",
+  "deck": "platform",
+  "q": "Two Pods run on different nodes, and the network has no intentional segmentation. Can they reach each other directly?",
+  "a": "Yes. All Pods can communicate with all other Pods, on the same or on different nodes, without proxies or address translation (NAT).",
+  "key": [
+   "all Pods reach all Pods",
+   "no proxy, no NAT"
+  ],
+  "quote": "The pod network (also called a cluster network) handles communication between pods. It ensures that (barring intentional network segmentation): - All pods can communicate with all other pods, whether they are on the same node or on different nodes. Pods can communicate with each other directly, without the use of proxies or address translation (NAT).",
+  "src": "source:kubernetes/docs__concepts__services-networking.txt",
+  "p": 1,
+  "covers": [
+   "5.6"
+  ]
+ },
+ {
+  "id": "kcsa-admission-two-phases",
+  "deck": "platform",
+  "q": "In which order do mutating and validating admission controllers run, and what happens if one of them rejects the request?",
+  "a": "First the mutating, then the validating ones. If any controller in either phase rejects the request, the entire request is rejected immediately.",
+  "key": [
+   "mutating first",
+   "validating second",
+   "one rejection is enough"
+  ],
+  "quote": "In the first phase, mutating admission controllers are run. In the second phase, validating admission controllers are run. Note again that some of the controllers are both. If any of the controllers in either phase reject the request, the entire request is rejected immediately and an error is returned to the end-user.",
+  "src": "source:kubernetes/docs__reference__access-authn-authz__admission-controllers.txt",
+  "p": 1,
+  "covers": [
+   "5.7"
+  ]
+ },
+ {
+  "id": "kcsa-admission-cel-or-webhook",
+  "deck": "platform",
+  "q": "When should you choose CEL-based admission control instead of a webhook?",
+  "a": "When you want to declare simpler logic without the overhead of running a webhook server. The Kubernetes project recommends CEL-based admission control when possible.",
+  "key": [
+   "simpler logic",
+   "no webhook server",
+   "recommended when possible"
+  ],
+  "quote": "Use built-in CEL-based admission control when you want to declare simpler logic without the overhead of running a webhook server. The Kubernetes project recommends that you use CEL-based admission control when possible.",
+  "src": "source:kubernetes/docs__concepts__cluster-administration__admission-webhooks-good-practices.txt",
+  "p": 1,
+  "covers": [
+   "5.7"
+  ]
+ },
+ {
+  "id": "kcsa-admission-vap-binding",
+  "deck": "platform",
+  "q": "You created a ValidatingAdmissionPolicy, but it has no effect. Which object is probably missing?",
+  "a": "A corresponding ValidatingAdmissionPolicyBinding. At least the policy and a binding must be defined.",
+  "key": [
+   "ValidatingAdmissionPolicyBinding"
+  ],
+  "quote": "At least a ValidatingAdmissionPolicy and a corresponding ValidatingAdmissionPolicyBinding must be defined for a policy to have an effect.",
+  "src": "source:kubernetes/docs__reference__access-authn-authz__validating-admission-policy.txt",
+  "p": 2,
+  "covers": [
+   "5.7"
+  ]
+ },
+ {
+  "id": "kcsa-admission-webhook-failure",
+  "deck": "platform",
+  "q": "An admission webhook with default settings fails, for example because of a timeout. What happens to the request?",
+  "a": "The API server rejects it, because failurePolicy is set to Fail by default.",
+  "key": [
+   "failurePolicy Fail",
+   "request rejected"
+  ],
+  "quote": "Webhook failures might occur because of timeouts or errors in the server logic. By default, admission webhooks set the failurePolicy field to Fail. The API server rejects a request if the webhook fails.",
+  "src": "source:kubernetes/docs__concepts__cluster-administration__admission-webhooks-good-practices.txt",
+  "p": 1,
+  "covers": [
+   "5.7"
+  ]
+ },
+ {
+  "id": "kcsa-admission-fail-open",
+  "deck": "platform",
+  "q": "You want downtime of a mutating webhook not to block compliant requests. How do you configure this and still enforce your policies?",
+  "a": "Set failurePolicy to Ignore, so that the webhook fails open, and use a validating controller to check that requests comply with your policies.",
+  "key": [
+   "failurePolicy Ignore",
+   "validate afterwards"
+  ],
+  "quote": "However, rejecting requests by default might result in compliant requests being rejected during webhook downtime. Let your mutating webhooks \"fail open\" by setting the failurePolicy field to Ignore. Use a validating controller to check the state of requests to ensure that they comply with your policies.",
+  "src": "source:kubernetes/docs__concepts__cluster-administration__admission-webhooks-good-practices.txt",
+  "p": 2,
+  "covers": [
+   "5.7"
+  ]
+ },
+ {
+  "id": "kcsa-admission-validate-mutations",
+  "deck": "platform",
+  "q": "Why should you check the result of a mutating webhook again with a validating admission controller?",
+  "a": "Mutations are not applied in a stable order, so a mutating webhook that runs later could overwrite them.",
+  "key": [
+   "no stable order",
+   "could be overwritten"
+  ],
+  "quote": "There is no stable order in which mutations are applied to objects. As a result, your mutations could get overwritten by a mutating webhook that runs at a later time. Add a validating admission controller like a ValidatingAdmissionWebhook or a ValidatingAdmissionPolicy to your cluster to ensure that your mutations are still present.",
+  "src": "source:kubernetes/docs__concepts__cluster-administration__admission-webhooks-good-practices.txt",
+  "p": 3,
+  "covers": [
+   "5.7"
+  ]
+ },
+ {
+  "id": "kcsa-supply-validation-certificates",
+  "deck": "platform",
+  "q": "Which validation mechanism does the Kubernetes documentation name as an example for supply chain assurance?",
+  "a": "Digital certificates.",
+  "key": [
+   "digital certificates"
+  ],
+  "quote": "Use validation mechanisms such as digital certificates for supply chain assurance.",
+  "src": "source:kubernetes/docs__concepts__security__cloud-native-security.txt",
+  "p": 3,
+  "covers": [
+   "5.1"
+  ]
+ },
+ {
+  "id": "kcsa-mesh-pod-certificates",
+  "deck": "platform",
+  "q": "You want to provide your own identities to Pods. How can a service mesh help?",
+  "a": "A service mesh such as Istio can provide certificates to Pods.",
+  "key": [
+   "certificates for Pods"
+  ],
+  "quote": "Provide your own identities to Pods. […] Use a service mesh such as Istio to provide certificates to Pods.",
+  "src": "source:kubernetes/docs__concepts__security__service-accounts.txt",
+  "p": 2,
+  "covers": [
+   "5.4"
+  ]
+ },
+ {
+  "id": "kcsa-pki-kubeadm-admin-files",
+  "deck": "platform",
+  "q": "kubeadm creates the files admin.conf and super-admin.conf. To which group does each certificate belong?",
+  "a": "admin.conf belongs to kubeadm:cluster-admins, super-admin.conf belongs to system:masters.",
+  "key": [
+   "admin.conf: kubeadm:cluster-admins",
+   "super-admin.conf: system:masters"
+  ],
+  "quote": "kubeadm generates two separate administrator certificates in kubeconfig files. One is in admin.conf and has Subject: O = kubeadm:cluster-admins, CN = kubernetes-admin. […] Another is in super-admin.conf that has Subject: O = system:masters, CN = kubernetes-super-admin.",
+  "src": "source:kubernetes/docs__setup__best-practices__certificates.txt",
+  "p": 3,
+  "covers": [
+   "5.5"
+  ]
+ },
+ {
+  "id": "kcsa-conn-external-visibility",
+  "deck": "platform",
+  "q": "How can you control whether users may make their applications visible outside the cluster through node ports or load balancers?",
+  "a": "Quota and limit ranges can control whether users may request node ports or load-balanced services.",
+  "key": [
+   "quota and limit ranges"
+  ],
+  "quote": "Quota and limit ranges can also be used to control whether users may request node ports or load-balanced services, which on many clusters can control whether those users applications are visible outside of the cluster.",
+  "src": "source:kubernetes/docs__tasks__administer-cluster__securing-a-cluster.txt",
+  "p": 2,
+  "covers": [
+   "5.6"
+  ]
+ },
+ {
+  "id": "kcsa-conn-clusterip-default",
+  "deck": "platform",
+  "q": "You create a Service without stating a type. From where can it be reached?",
+  "a": "Only from within the cluster. The default type ClusterIP exposes the Service on a cluster-internal IP.",
+  "key": [
+   "default ClusterIP",
+   "only inside the cluster"
+  ],
+  "quote": "ClusterIP : Exposes the Service on a cluster-internal IP. Choosing this value makes the Service only reachable from within the cluster. This is the default that is used if you don't explicitly specify a type for a Service.",
+  "src": "source:kubernetes/docs__concepts__services-networking__service.txt",
+  "p": 1,
+  "covers": [
+   "5.6"
+  ]
+ },
+ {
+  "id": "kcsa-conn-isolated-pod",
+  "deck": "platform",
+  "q": "A Pod should have no connection to the pod network at all. Which setting does this, what must be enabled for it, and can its containers still talk to each other?",
+  "a": "Set podNetwork to Isolated. The NetworkIsolatedPods feature gate must be enabled on the kube-apiserver and the kubelet, and the container runtime must support such Pods. The containers can still communicate using localhost.",
+  "key": [
+   "podNetwork: Isolated",
+   "NetworkIsolatedPods feature gate",
+   "runtime support",
+   "localhost still works"
+  ],
+  "quote": "To run a Pod that is not attached to the pod network, set podNetwork to Isolated: […] The containers in the Pod still share the network namespace and can communicate with each other using localhost, but the Pod has no Pod IP addresses: .status.podIP and .status.podIPs stay empty. […] To run network isolated Pods, the NetworkIsolatedPods feature gate must be enabled on the kube-apiserver and on the kubelet, and the container runtime of the node must support Pods that are not attached to the pod network.",
+  "src": "source:kubernetes/docs__concepts__workloads__pods.txt",
+  "p": 3,
+  "covers": [
+   "5.6"
+  ]
+ }
+]

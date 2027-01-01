@@ -1,0 +1,19 @@
+2/1/21
+AC 107-2A possibility of a failure, to determine whether the small unmanned aircraft would go over or strike a person who is not directly participating in the flight operation.
+8.3.1 Minimum Distances from a Person. Part 107 does not impose a specific stand-off distance requirement from people when operating a small unmanned aircraft. The remote pilot may elect to observe a minimum stand-off distance to ensure the safety of the operation. When determining an appropriate stand-off distance, the remote pilot should consider the following factors: •
+The small unmanned aircraft’s performance, to include course, speed, trajectory, and maneuverability.
+•
+Environmental conditions such as wind, including gusts, precipitation, and visibility.
+•
+Operational area conditions such as the location and movement of people, vessels, or vehicles, as well as terrain features, including structures or any other item that could affect the operational area where the small unmanned aircraft is being maneuvered.
+•
+Probable failures and the ability to perform emergency maneuvers, including emergency landings.
+•
+The remote pilot’s familiarity with and ability to maneuver the small unmanned aircraft.
+Note: When conducting the small unmanned aircraft operation, the remote pilot should evaluate and make adjustments to this minimum distance from people as conditions change. 8.3.2 Operations Over Open-Air Assemblies of Persons. Remote pilots are prohibited from operating a small unmanned aircraft as a Category 1, 2, or 4 operation in sustained flight over open-air assemblies, unless the operation meets the requirements of § 89.110 or § 89.115(a). This prohibition is subject to waiver. 8.3.2.1
+“Sustained flight” over an open-air assembly of persons in a Category 1, 2, or 4 operation does not include a brief, one-time transiting over a portion of the assembled gathering where the transit is merely incidental to a point-to-point operation unrelated to the assembly.
+8.3.2.2
+Category 3 operations are not allowed over an open-air assembly of persons.
+8.3.3 Operations Over Moving Vehicles. Part 107 allows small unmanned aircraft operations over people inside moving vehicles with a small unmanned aircraft that meets the eligibility requirements for a Category 1, 2, 3, or 4 operation subject to one of the following conditions: 8.3.3.1
+For Categories 1, 2, and 3 small unmanned aircraft, the operation must be conducted within or over a closed- or restricted-access site. Any person located inside a moving vehicle within the closed- or restricted-access site must be on notice that a small unmanned aircraft may fly over them; or
+8-2

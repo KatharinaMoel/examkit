@@ -1,0 +1,1312 @@
+[
+ {
+  "id": "gha-env-branch-restriction",
+  "deck": "secure",
+  "q": "Only the branches whose names start with \"releases/\" should be able to deploy to an environment. Which setting do you use?",
+  "a": "Deployment branches and tags, with the option \"Selected branches and tags\": only those that match your name patterns can deploy.",
+  "key": [
+   "deployment branches and tags",
+   "selected",
+   "name patterns"
+  ],
+  "quote": "Use deployment branches and tags to restrict which branches and tags can deploy to the environment. […] - Selected branches and tags: Only branches and tags that match your specified name patterns can deploy to the environment.",
+  "src": "source:github-docs/actions__reference__workflows-and-actions__deployments-and-environments.txt",
+  "p": 1,
+  "covers": [
+   "5.1"
+  ]
+ },
+ {
+  "id": "gha-env-admin-bypass",
+  "deck": "secure",
+  "q": "Can administrators skip the protection rules of an environment?",
+  "a": "Yes, by default they can bypass the rules and force deployments. You can configure the environment to disallow bypassing for all deployments to it.",
+  "key": [
+   "default: bypass possible",
+   "can be disallowed"
+  ],
+  "quote": "By default, administrators can bypass the protection rules and force deployments to specific environments. […] Alternatively, you can configure environments to disallow bypassing the protection rules for all deployments to the environment.",
+  "src": "source:github-docs/actions__reference__workflows-and-actions__deployments-and-environments.txt",
+  "p": 2,
+  "covers": [
+   "5.1"
+  ]
+ },
+ {
+  "id": "gha-env-job-rejected",
+  "deck": "secure",
+  "q": "A reviewer rejects a job that waits for a deployment review. What happens to the workflow?",
+  "a": "It will fail.",
+  "key": [
+   "workflow fails"
+  ],
+  "quote": "- To reject the job, click Reject. If a job is rejected, the workflow will fail.",
+  "src": "source:github-docs/actions__how-tos__deploy__configure-and-manage-deployments__review-deployments.txt",
+  "p": 2,
+  "covers": [
+   "5.1"
+  ]
+ },
+ {
+  "id": "gha-env-nonexistent-created",
+  "deck": "secure",
+  "q": "A workflow refers to an environment that does not exist. What happens?",
+  "a": "An environment with the referenced name is created. Only repository admins can then configure it.",
+  "key": [
+   "created automatically",
+   "only admins configure it"
+  ],
+  "quote": "Running a workflow that references an environment that does not exist will create an environment with the referenced name. […] Anyone that can edit workflows in the repository can create environments via a workflow file, but only repository admins can configure the environment.",
+  "src": "source:github-docs/actions__how-tos__deploy__configure-and-manage-deployments__manage-environments.txt",
+  "p": 3,
+  "covers": [
+   "5.1"
+  ]
+ },
+ {
+  "id": "gha-verified-creator-limits",
+  "deck": "secure",
+  "q": "An action carries the \"Verified creator\" badge. What does the badge confirm, and which risk remains if you use a tag?",
+  "a": "GitHub has verified the identity of the team that wrote the action. A tag can still be moved or deleted if a bad actor gains access to the repository storing the action.",
+  "key": [
+   "identity verified",
+   "tag can be moved or deleted"
+  ],
+  "quote": "The ‘Verified creator’ badge on GitHub Marketplace is a useful signal, as it indicates that the action was written by a team whose identity has been verified by GitHub. Note that there is risk to this approach even if you trust the author, because a tag can be moved or deleted if a bad actor gains access to the repository storing the action.",
+  "src": "source:github-docs/actions__reference__security__secure-use.txt",
+  "p": 1,
+  "covers": [
+   "5.2"
+  ]
+ },
+ {
+  "id": "gha-third-party-compromise-impact",
+  "deck": "secure",
+  "q": "Why is a single compromised action in a workflow so serious?",
+  "a": "It would have access to all secrets configured on your repository and may be able to use the GITHUB_TOKEN to write to the repository.",
+  "key": [
+   "access to all secrets",
+   "may write with GITHUB_TOKEN"
+  ],
+  "quote": "This means that a compromise of a single action within a workflow can be very significant, as that compromised action would have access to all secrets configured on your repository, and may be able to use the GITHUB_TOKEN to write to the repository.",
+  "src": "source:github-docs/actions__reference__security__secure-use.txt",
+  "p": 1,
+  "covers": [
+   "5.2"
+  ]
+ },
+ {
+  "id": "gha-third-party-audit-code",
+  "deck": "secure",
+  "q": "What should you look for when you audit the source code of a third-party action?",
+  "a": "Whether it handles the content of your repository and your secrets as expected, for example that secrets are not sent to unintended hosts or inadvertently logged.",
+  "key": [
+   "handling of repository content and secrets",
+   "no leaks to hosts or logs"
+  ],
+  "quote": "Regardless of your measures, always audit the source code of the action. Ensure that the action is handling the content of your repository and secrets as expected. For example, check that secrets are not sent to unintended hosts, or are not inadvertently logged.",
+  "src": "source:github-docs/actions__reference__security__secure-use.txt",
+  "p": 1,
+  "covers": [
+   "5.2"
+  ]
+ },
+ {
+  "id": "gha-advisory-database-actions",
+  "deck": "secure",
+  "q": "Where can you look up whether a Marketplace action you use has known vulnerabilities, and what else do you find there?",
+  "a": "In the GitHub Advisory Database. It also has instructions for how to fix them.",
+  "key": [
+   "GitHub Advisory Database",
+   "fix instructions"
+  ],
+  "quote": "For actions available on the marketplace, GitHub reviews related security advisories and then adds those advisories to the GitHub Advisory Database. You can search the database for actions that you use to find information about existing vulnerabilities and instructions for how to fix them.",
+  "src": "source:github-docs/actions__reference__security__secure-use.txt",
+  "p": 2,
+  "covers": [
+   "5.2"
+  ]
+ },
+ {
+  "id": "gha-dependabot-alert-action",
+  "deck": "secure",
+  "q": "How can you be told when an action in your workflows has a reported vulnerability, and which branch is scanned?",
+  "a": "Enable Dependabot alerts. Dependabot scans the default branch of the repositories where it is enabled.",
+  "key": [
+   "Dependabot alerts",
+   "default branch"
+  ],
+  "quote": "You can use Dependabot to monitor the actions in your workflows and enable Dependabot alerts to notify you when an action you use has a reported vulnerability. Dependabot performs a scan of the default branch of the repositories where it is enabled to detect insecure dependencies.",
+  "src": "source:github-docs/actions__reference__security__secure-use.txt",
+  "p": 2,
+  "covers": [
+   "5.2"
+  ]
+ },
+ {
+  "id": "gha-dependabot-no-alert-sha",
+  "deck": "secure",
+  "q": "You pinned a vulnerable action to a SHA and receive no Dependabot alert. Why?",
+  "a": "Dependabot only creates alerts for vulnerable actions that use semantic versioning, not for actions pinned to SHA values.",
+  "key": [
+   "alerts only for semantic versioning",
+   "none for SHA"
+  ],
+  "quote": "Dependabot only creates alerts for vulnerable actions that use semantic versioning and will not create alerts for actions pinned to SHA values.",
+  "src": "source:github-docs/actions__reference__security__secure-use.txt",
+  "p": 2,
+  "covers": [
+   "5.2",
+   "5.6"
+  ]
+ },
+ {
+  "id": "gha-dependency-review-workflow-change",
+  "deck": "secure",
+  "q": "A pull request changes the actions used in a workflow. Which GitHub feature helps you judge the security impact before the merge?",
+  "a": "Dependency review. It helps you understand dependency changes and their security impact at every pull request.",
+  "key": [
+   "dependency review",
+   "at every pull request"
+  ],
+  "quote": "When you open pull requests to update your workflows, it is good practice to use dependency review to understand the security impact of changes you've made to the actions you use. Dependency review helps you understand dependency changes and the security impact of these changes at every pull request.",
+  "src": "source:github-docs/actions__reference__security__secure-use.txt",
+  "p": 2,
+  "covers": [
+   "5.2"
+  ]
+ },
+ {
+  "id": "gha-scorecards-checks",
+  "deck": "secure",
+  "q": "What does the security tool Scorecards flag, and what are examples of its checks?",
+  "a": "It flags risky supply chain practices. Its checks include script injection attacks, token permissions and pinned actions.",
+  "key": [
+   "risky supply chain practices",
+   "injection, permissions, pinning"
+  ],
+  "quote": "Scorecards is an automated security tool that flags risky supply chain practices. […] The Scorecards project runs a number of checks, including script injection attacks, token permissions, and pinned actions.",
+  "src": "source:github-docs/actions__reference__security__secure-use.txt",
+  "p": 3,
+  "covers": [
+   "5.2"
+  ]
+ },
+ {
+  "id": "gha-injection-how-it-happens",
+  "deck": "secure",
+  "q": "A \"run\" step contains a ${{ }} expression with the title of a pull request. Why is this open to script injection?",
+  "a": "The expression is evaluated and replaced with its value before the temporary shell script runs. The title therefore becomes part of the script.",
+  "key": [
+   "substituted before the script runs",
+   "value becomes code"
+  ],
+  "quote": "This example is vulnerable to script injection because the run command executes within a temporary shell script on the runner. Before the shell script is run, the expressions inside ${{ }} are evaluated and then substituted with the resulting values, which can make it vulnerable to shell command injection.",
+  "src": "source:github-docs/actions__concepts__security__script-injections.txt",
+  "p": 1,
+  "covers": [
+   "5.3"
+  ]
+ },
+ {
+  "id": "gha-injection-risky-context-fields",
+  "deck": "secure",
+  "q": "Which values of the github context should you treat with suspicion, and why?",
+  "a": "Attackers can add malicious content to it, so treat it as potentially untrusted input. Typical are values that end with, for example, title, body, label, message or head_ref.",
+  "key": [
+   "github context untrusted",
+   "title, body, label, head_ref"
+  ],
+  "quote": "Attackers can add their own malicious content to the github context, which should be treated as potentially untrusted input. These contexts typically end with body, default_branch, email, head_ref, label, message, name, page_name,ref, and title. For example: github.event.issue.title, or github.event.pull_request.body.",
+  "src": "source:github-docs/actions__concepts__security__script-injections.txt",
+  "p": 1,
+  "covers": [
+   "5.3"
+  ]
+ },
+ {
+  "id": "gha-injection-js-action-argument",
+  "deck": "secure",
+  "q": "Why does an action that receives a context value as an argument protect against script injection?",
+  "a": "The value is not used to generate a shell script, but is passed to the action as an argument.",
+  "key": [
+   "value as argument",
+   "no generated shell script"
+  ],
+  "quote": "The recommended approach is to create a JavaScript action that processes the context value as an argument. This approach is not vulnerable to the injection attack, since the context value is not used to generate a shell script, but is instead passed to the action as an argument:",
+  "src": "source:github-docs/actions__reference__security__secure-use.txt",
+  "p": 1,
+  "covers": [
+   "5.3"
+  ]
+ },
+ {
+  "id": "gha-injection-env-variable",
+  "deck": "secure",
+  "q": "You need an untrusted pull request title in an inline script. What is the preferred way, and why does it help?",
+  "a": "Set the expression as the value of an intermediate environment variable. It is then stored in memory and used as a variable, and doesn't interact with the script generation.",
+  "key": [
+   "intermediate environment variable",
+   "no part in script generation"
+  ],
+  "quote": "For inline scripts, the preferred approach to handling untrusted input is to set the value of the expression to an intermediate environment variable. […] With this approach, the value of the ${{ github.event.pull_request.title }} expression is stored in memory and used as a variable, and doesn't interact with the script generation process.",
+  "src": "source:github-docs/actions__reference__security__secure-use.txt",
+  "p": 1,
+  "covers": [
+   "5.3"
+  ]
+ },
+ {
+  "id": "gha-injection-branch-name",
+  "deck": "secure",
+  "q": "Why can even a branch name be a danger for your workflow?",
+  "a": "Branch names are a less obvious source of potentially untrusted input, because they can be quite flexible in terms of their permitted content.",
+  "key": [
+   "untrusted input",
+   "flexible content"
+  ],
+  "quote": "In addition, there are other less obvious sources of potentially untrusted input, such as branch names and email addresses, which can be quite flexible in terms of their permitted content.",
+  "src": "source:github-docs/actions__concepts__security__script-injections.txt",
+  "p": 2,
+  "covers": [
+   "5.3"
+  ]
+ },
+ {
+  "id": "gha-injection-untrusted-checkout",
+  "deck": "secure",
+  "q": "What must a workflow with the trigger pull_request_target or workflow_run not do?",
+  "a": "It must not explicitly check out untrusted code, including from pull request forks or from repositories that are not under your control.",
+  "key": [
+   "no checkout of untrusted code",
+   "forks included"
+  ],
+  "quote": "- Avoid using the pull_request_target and workflow_run workflow triggers with untrusted pull requests or code content. Workflows that use these triggers must not explicitly check out untrusted code, including from pull request forks or from repositories that are not under your control.",
+  "src": "source:github-docs/actions__reference__security__secure-use.txt",
+  "p": 2,
+  "covers": [
+   "5.3"
+  ]
+ },
+ {
+  "id": "gha-injection-privileged-triggers",
+  "deck": "secure",
+  "q": "What makes the triggers pull_request_target and workflow_run dangerous when an untrusted pull request is checked out?",
+  "a": "The workflows are privileged: they share the cache of the main branch with other privileged triggers and may have repository write access and access to referenced secrets.",
+  "key": [
+   "privileged",
+   "shared cache",
+   "write access and secrets possible"
+  ],
+  "quote": "The pull_request_target and workflow_run workflow triggers, when used with the checkout of an untrusted pull request, expose the repository to security compromises. These workflows are privileged, which means they share the same cache of the main branch with other privileged workflow triggers, and may have repository write access and access to referenced secrets.",
+  "src": "source:github-docs/actions__reference__security__secure-use.txt",
+  "p": 2,
+  "covers": [
+   "5.3"
+  ]
+ },
+ {
+  "id": "gha-injection-code-scanning",
+  "deck": "secure",
+  "q": "Which GitHub feature can find common vulnerable patterns in your workflows for you?",
+  "a": "Code scanning. It can detect them automatically and suggest improvements.",
+  "key": [
+   "code scanning",
+   "detects and suggests"
+  ],
+  "quote": "Code scanning can automatically detect and suggest improvements for common vulnerable patterns used in GitHub Actions workflows.",
+  "src": "source:github-docs/actions__reference__security__secure-use.txt",
+  "p": 3,
+  "covers": [
+   "5.3"
+  ]
+ },
+ {
+  "id": "gha-token-lifetime",
+  "deck": "secure",
+  "q": "When is the GITHUB_TOKEN created, and when does it stop working?",
+  "a": "GitHub creates a unique one at the start of each workflow job. It expires when the job finishes or after its effective maximum lifetime.",
+  "key": [
+   "created per job",
+   "expires at the end or maximum lifetime"
+  ],
+  "quote": "At the start of each workflow job, GitHub automatically creates a unique GITHUB_TOKEN secret to use in your workflow. […] The GITHUB_TOKEN expires when the job finishes or after its effective maximum lifetime.",
+  "src": "source:github-docs/actions__concepts__security__github_token.txt",
+  "p": 1,
+  "covers": [
+   "5.4"
+  ]
+ },
+ {
+  "id": "gha-token-more-permissions",
+  "deck": "secure",
+  "q": "A workflow needs a permission that the GITHUB_TOKEN does not offer. Which two ways are there?",
+  "a": "Create a GitHub App and generate an installation access token within the workflow, or create a personal access token and store it as a secret in the repository.",
+  "key": [
+   "GitHub App installation token",
+   "PAT stored as secret"
+  ],
+  "quote": "If you need a token that requires permissions that aren't available in the GITHUB_TOKEN, create a GitHub App and generate an installation access token within your workflow. […] Alternatively, you can create a personal access token, store it as a secret in your repository, and use the token in your workflow with the ${{ secrets.SECRET_NAME }} syntax.",
+  "src": "source:github-docs/actions__tutorials__authenticate-with-github_token.txt",
+  "p": 1,
+  "covers": [
+   "5.4"
+  ]
+ },
+ {
+  "id": "gha-token-scope-one-repo",
+  "deck": "secure",
+  "q": "Which repositories can a workflow reach with its GITHUB_TOKEN?",
+  "a": "Only the one that contains the workflow, because the token's permissions are limited to it.",
+  "key": [
+   "only the workflow's own repository"
+  ],
+  "quote": "The GITHUB_TOKEN secret is a GitHub App installation access token. […] The token's permissions are limited to the repository that contains your workflow.",
+  "src": "source:github-docs/actions__concepts__security__github_token.txt",
+  "p": 1,
+  "covers": [
+   "5.4"
+  ]
+ },
+ {
+  "id": "gha-token-long-job-self-hosted",
+  "deck": "secure",
+  "q": "A job on a self-hosted runner takes 30 hours. Why is the GITHUB_TOKEN not enough, and what should you use?",
+  "a": "It can only be refreshed for up to 24 hours. For longer jobs use a personal access token or another authentication method.",
+  "key": [
+   "24 hours maximum",
+   "PAT or other method"
+  ],
+  "quote": "- Self-hosted runners The maximum job execution time is 5 days. However, because the GITHUB_TOKEN is an installation access token, it can only be refreshed for up to 24 hours. If your job runs longer than 24 hours, use a personal access token or other authentication method instead.",
+  "src": "source:github-docs/actions__concepts__security__github_token.txt",
+  "p": 2,
+  "covers": [
+   "5.4"
+  ]
+ },
+ {
+  "id": "gha-token-implicit-access",
+  "deck": "secure",
+  "q": "You do not pass the GITHUB_TOKEN to an action. Is it then out of the action's reach?",
+  "a": "No. An action can access it through the github.token context. That is why you should limit the permissions granted to the token.",
+  "key": [
+   "access through github.token",
+   "limit permissions"
+  ],
+  "quote": "An action can access the GITHUB_TOKEN through the github.token context even if the workflow does not explicitly pass the GITHUB_TOKEN to the action. As a good security practice, you should always make sure that actions only have the minimum access they require by limiting the permissions granted to the GITHUB_TOKEN.",
+  "src": "source:github-docs/actions__tutorials__authenticate-with-github_token.txt",
+  "p": 2,
+  "covers": [
+   "5.4"
+  ]
+ },
+ {
+  "id": "gha-app-vs-pat-user-leaves",
+  "deck": "secure",
+  "q": "What is an advantage of a GitHub App over a personal access token if a colleague leaves the organization?",
+  "a": "The app is not tied to a user, so the workflow will continue to work even if the user who installed it leaves.",
+  "key": [
+   "not tied to a user",
+   "workflow keeps working"
+  ],
+  "quote": "Instead of using a personal access token, consider using a GitHub App, which uses fine-grained permissions and short lived tokens, similar to a fine-grained personal access token. Unlike a personal access token, a GitHub App is not tied to a user, so the workflow will continue to work even if the user who installed the app leaves your organization.",
+  "src": "source:github-docs/actions__concepts__security__secrets.txt",
+  "p": 2,
+  "covers": [
+   "5.4"
+  ]
+ },
+ {
+  "id": "gha-pat-classic-never",
+  "deck": "secure",
+  "q": "Why should a workflow never use a personal access token (classic)?",
+  "a": "It grants access to all repositories in the organizations you have access to, plus all your personal repositories. This indirectly gives broad access to all write-access users of the workflow's repository.",
+  "key": [
+   "access far too broad",
+   "passed on to write-access users"
+  ],
+  "quote": "- You should never use a personal access token (classic). These tokens grant access to all repositories within the organizations that you have access to, as well as all personal repositories in your personal account. This indirectly grants broad access to all write-access users of the repository the workflow is in.",
+  "src": "source:github-docs/actions__concepts__security__compromised-runners.txt",
+  "p": 2,
+  "covers": [
+   "5.4"
+  ]
+ },
+ {
+  "id": "gha-oidc-secret-drawbacks",
+  "deck": "secure",
+  "q": "What speaks against storing cloud credentials as hardcoded secrets in GitHub?",
+  "a": "It is another credential to manage, it can make the credential more widely accessible than you would like, and you may have to duplicate credentials across the cloud provider and GitHub.",
+  "key": [
+   "more to manage",
+   "wider access",
+   "duplicates"
+  ],
+  "quote": "These credentials are often stored as a secret in GitHub. However, using hardcoded secrets gives you another credential to manage, can make the credential more widely accessible than you would like, and may require duplicating credentials across a cloud provider and GitHub.",
+  "src": "source:github-docs/actions__concepts__security__openid-connect.txt",
+  "p": 1,
+  "covers": [
+   "5.5"
+  ]
+ },
+ {
+  "id": "gha-oidc-token-duration",
+  "deck": "secure",
+  "q": "How long is the access token valid that a cloud provider issues through OIDC?",
+  "a": "Only for a single job. Then it expires automatically.",
+  "key": [
+   "single job",
+   "automatic expiry"
+  ],
+  "quote": "- Rotating credentials: With OIDC, your cloud provider issues a short-lived access token that is only valid for a single job, and then automatically expires.",
+  "src": "source:github-docs/actions__concepts__security__openid-connect.txt",
+  "p": 1,
+  "covers": [
+   "5.5"
+  ]
+ },
+ {
+  "id": "gha-oidc-id-token-write",
+  "deck": "secure",
+  "q": "A workflow is to log in with OIDC. Which permission does it need, and does that let it change resources?",
+  "a": "It needs id-token: write. This does not let it modify or write to any resources, it only allows the workflow to request and use an OIDC token.",
+  "key": [
+   "id-token: write",
+   "only request and use the token"
+  ],
+  "quote": "The job or workflow run requires a permissions setting with id-token: write to allow GitHub's OIDC provider to create a JSON Web Token for every run. […] Setting id-token: write in the workflow’s permissions does not give the workflow permission to modify or write to any resources. Instead, it only allows the workflow to request (fetch) and use (set) an OIDC token for an action or step.",
+  "src": "source:github-docs/actions__how-tos__secure-your-work__security-harden-deployments__oidc-in-cloud-providers.txt",
+  "p": 1,
+  "covers": [
+   "5.5"
+  ]
+ },
+ {
+  "id": "gha-oidc-claims-check",
+  "deck": "secure",
+  "q": "How does the cloud provider decide whether an OIDC token is accepted?",
+  "a": "It checks if the token's subject and other claims match the conditions that were preconfigured on the cloud role's OIDC trust definition.",
+  "key": [
+   "subject and claims",
+   "match with trust conditions"
+  ],
+  "quote": "When the job runs, the OIDC token is presented to the cloud provider. To validate the token, the cloud provider checks if the OIDC token's subject and other claims are a match for the conditions that were preconfigured on the cloud role's OIDC trust definition.",
+  "src": "source:github-docs/actions__concepts__security__openid-connect.txt",
+  "p": 1,
+  "covers": [
+   "5.5"
+  ]
+ },
+ {
+  "id": "gha-oidc-trust-condition",
+  "deck": "secure",
+  "q": "Why must you define at least one condition for how your cloud provider issues access tokens?",
+  "a": "So that untrusted repositories can't request access tokens for your cloud resources.",
+  "key": [
+   "keeps untrusted repositories out"
+  ],
+  "quote": "To control how your cloud provider issues access tokens, you must define at least one condition, so that untrusted repositories can’t request access tokens for your cloud resources.",
+  "src": "source:github-docs/actions__how-tos__secure-your-work__security-harden-deployments__oidc-in-cloud-providers.txt",
+  "p": 2,
+  "covers": [
+   "5.5"
+  ]
+ },
+ {
+  "id": "gha-oidc-workflow-changes",
+  "deck": "secure",
+  "q": "Which two changes does a workflow file need for OIDC?",
+  "a": "Add permissions settings for the token, and use the cloud provider's official action to exchange the OIDC token (JWT) for a cloud access token.",
+  "key": [
+   "permissions settings",
+   "official action of the provider"
+  ],
+  "quote": "To update your workflows for OIDC, you will need to make two changes to your YAML: 1. Add permissions settings for the token. 1. Use the official action from your cloud provider to exchange the OIDC token (JWT) for a cloud access token.",
+  "src": "source:github-docs/actions__how-tos__secure-your-work__security-harden-deployments__oidc-in-cloud-providers.txt",
+  "p": 2,
+  "covers": [
+   "5.5"
+  ]
+ },
+ {
+  "id": "gha-oidc-subject-environment",
+  "deck": "secure",
+  "q": "When does the subject claim of an OIDC token contain the branch name?",
+  "a": "Only if the job doesn't reference an environment and the workflow is not triggered by a pull request event.",
+  "key": [
+   "no environment",
+   "no pull request event"
+  ],
+  "quote": "The subject claim includes the branch name of the workflow, but only if the job doesn't reference an environment, and if the workflow is not triggered by a pull request event.",
+  "src": "source:github-docs/actions__reference__security__oidc.txt",
+  "p": 3,
+  "covers": [
+   "5.5"
+  ]
+ },
+ {
+  "id": "gha-sha-backdoor-protection",
+  "deck": "secure",
+  "q": "Which risk does pinning an action to a commit SHA reduce, and what would an attacker have to achieve?",
+  "a": "The risk that a bad actor adds a backdoor to the action's repository. The attacker would need to generate a SHA-1 collision for a valid Git object payload.",
+  "key": [
+   "backdoor in the repository",
+   "SHA-1 collision needed"
+  ],
+  "quote": "Pin references to actions to a commit SHA in your workflow files. This helps mitigate the risk of a bad actor adding a backdoor to the action's repository, as they would need to generate a SHA-1 collision for a valid Git object payload.",
+  "src": "source:github-docs/actions__reference__security__secure-use.txt",
+  "p": 1,
+  "covers": [
+   "5.6"
+  ]
+ },
+ {
+  "id": "gha-sha-not-from-fork",
+  "deck": "secure",
+  "q": "You copy a commit SHA to pin an action. What should you verify?",
+  "a": "That the SHA is from the action's repository and not from a fork of it.",
+  "key": [
+   "from the action's repository",
+   "not a fork"
+  ],
+  "quote": "Pin references to actions to a commit SHA in your workflow files. […] When selecting a SHA, you should verify it is from the action's repository and not a repository fork.",
+  "src": "source:github-docs/actions__reference__security__secure-use.txt",
+  "p": 2,
+  "covers": [
+   "5.6"
+  ]
+ },
+ {
+  "id": "gha-sha-full-not-short",
+  "deck": "secure",
+  "q": "Why is a commit SHA more reliable than a tag for an action, and is the short form of the SHA enough?",
+  "a": "SHAs are immutable. You must use the full SHA value, not an abbreviated one.",
+  "key": [
+   "immutable",
+   "full value only"
+  ],
+  "quote": "SHAs are immutable and therefore more reliable than tags or branches. […] You must use a commit's full SHA value, and not an abbreviated value.",
+  "src": "source:github-docs/actions__how-tos__write-workflows__choose-what-workflows-do__find-and-customize-actions.txt",
+  "p": 1,
+  "covers": [
+   "5.6"
+  ]
+ },
+ {
+  "id": "gha-lockfile-stronger-than-sha",
+  "deck": "secure",
+  "q": "Which measure protects workflow dependencies more strongly than SHA pinning, and what does it record?",
+  "a": "A lockfile. It records the exact commit for every action your workflows depend on, including transitive dependencies.",
+  "key": [
+   "lockfile",
+   "exact commits",
+   "transitive too"
+  ],
+  "quote": "The best measure is to lock your workflow dependencies with a lockfile. This records the exact commit for every action your workflows depend on, including transitive dependencies, and verifies the identity of each source repository at run time. This is the strongest protection available, and supersedes SHA pinning for repositories that adopt it.",
+  "src": "source:github-docs/actions__reference__security__secure-use.txt",
+  "p": 2,
+  "covers": [
+   "5.6"
+  ]
+ },
+ {
+  "id": "gha-lockfile-location-generation",
+  "deck": "secure",
+  "q": "Where is the workflow dependency lockfile, and how is it created?",
+  "a": "At .github/workflows/actions.lock. It is generated by gh actions-lock, a GitHub CLI extension, and should never be edited by hand.",
+  "key": [
+   ".github/workflows/actions.lock",
+   "gh actions-lock",
+   "no manual edits"
+  ],
+  "quote": "The lockfile is defined in a repository at .github/workflows/actions.lock. It's generated by gh actions-lock, a GitHub CLI extension, and should never be edited by hand.",
+  "src": "source:github-docs/actions__concepts__security__workflow-dependency-lockfiles.txt",
+  "p": 3,
+  "covers": [
+   "5.6"
+  ]
+ },
+ {
+  "id": "gha-sha-dependabot-updates",
+  "deck": "secure",
+  "q": "How can an action pinned to a commit still be kept up to date?",
+  "a": "With Dependabot version updates. They open pull requests to update actions to the latest version, and the form actions/checkout@<commit> is supported.",
+  "key": [
+   "Dependabot version updates",
+   "pull requests",
+   "commit form supported"
+  ],
+  "quote": "- Dependabot version updates open pull requests to update actions to the latest version when a new version is released. […] - Dependabot only supports updates to GitHub Actions using the GitHub repository syntax, such as actions/checkout@v6 or actions/checkout@<commit> .",
+  "src": "source:github-docs/actions__reference__security__secure-use.txt",
+  "p": 2,
+  "covers": [
+   "5.6"
+  ]
+ },
+ {
+  "id": "gha-sha-policy-reusable-exception",
+  "deck": "secure",
+  "q": "An organization requires actions to be pinned to a full-length commit SHA. Does that apply to its own actions and to reusable workflows?",
+  "a": "To its own actions yes, and also to those authored by GitHub. Reusable workflows can still be referenced by tag.",
+  "key": [
+   "own and GitHub actions: yes",
+   "reusable workflows: tag allowed"
+  ],
+  "quote": "When you enable Require actions to be pinned to a full-length commit SHA, all actions must be pinned to a full-length commit SHA to be used. This includes actions from your organization and actions authored by GitHub. Reusable workflows can still be referenced by tag.",
+  "src": "source:github-docs/organizations__managing-organization-settings__disabling-or-limiting-github-actions-for-your-organization.txt",
+  "p": 2,
+  "covers": [
+   "5.6",
+   "5.7"
+  ]
+ },
+ {
+  "id": "gha-policy-select-non-enterprise",
+  "deck": "secure",
+  "q": "An enterprise wants to allow its own actions plus a few others. Which additional groups can it allow?",
+  "a": "Actions created by GitHub, Marketplace actions by verified creators, and individually specified actions and reusable workflows.",
+  "key": [
+   "GitHub",
+   "verified creators",
+   "specified ones"
+  ],
+  "quote": "If you choose this option, actions and reusable workflows within your enterprise are allowed, and you'll have the following options for allowing other actions and reusable workflows: - Allow actions created by GitHub: Allows all actions created by GitHub, located in the actions and github organizations. - Allow Marketplace actions by verified creators: Allows all GitHub Marketplace actions created by verified creators, labeled with The verified badge. - Allow or block specified actions and reusable workflows: Allows actions and reusable workflows that you specify. You can specify individual actions and reusable workflows or entire organizations and repositories.",
+  "src": "source:github-docs/admin__enforcing-policies__enforcing-policies-for-your-enterprise__enforcing-policies-for-github-actions-in-your-enterprise.txt",
+  "p": 1,
+  "covers": [
+   "5.7"
+  ]
+ },
+ {
+  "id": "gha-policy-block-pattern",
+  "deck": "secure",
+  "q": "You want to allow all actions of the organization space-org except space-org/action. What do you enter?",
+  "a": "space-org/*, !space-org/action@*. The prefix ! blocks a pattern.",
+  "key": [
+   "! prefix",
+   "space-org/*, !space-org/action@*"
+  ],
+  "quote": "Use the ! prefix to block patterns. For example, to allow all actions and reusable workflows from the space-org organization, but block a specific action like space-org/action, you can specify space-org/*, !space-org/action@*.",
+  "src": "source:github-docs/organizations__managing-organization-settings__disabling-or-limiting-github-actions-for-your-organization.txt",
+  "p": 2,
+  "covers": [
+   "5.7"
+  ]
+ },
+ {
+  "id": "gha-policy-pattern-single-version",
+  "deck": "secure",
+  "q": "How can the policy allow only one specific version of an action?",
+  "a": "Use the same syntax as in the workflow, with a tag or commit SHA: OWNER/REPOSITORY@TAG-OR-SHA.",
+  "key": [
+   "OWNER/REPOSITORY@TAG-OR-SHA"
+  ],
+  "quote": "To restrict access to specific tags or commit SHAs of an action or reusable workflow, use the same syntax used in the workflow to select the action or reusable workflow. […] - For an action, the syntax is OWNER/REPOSITORY@TAG-OR-SHA. For example, use actions/javascript-action@v1.0.1 to select a tag or actions/javascript-action@a824008085750b8e136effc585c3cd6082bd575f to select a SHA.",
+  "src": "source:github-docs/organizations__managing-organization-settings__disabling-or-limiting-github-actions-for-your-organization.txt",
+  "p": 2,
+  "covers": [
+   "5.7"
+  ]
+ },
+ {
+  "id": "gha-policy-local-actions-free",
+  "deck": "secure",
+  "q": "Can a policy block a local action whose uses path starts with \"./\"?",
+  "a": "No. Policies never restrict access to local actions on the runner filesystem.",
+  "key": [
+   "local actions never restricted"
+  ],
+  "quote": "Policies never restrict access to local actions on the runner filesystem (where the uses: path start with ./).",
+  "src": "source:github-docs/admin__enforcing-policies__enforcing-policies-for-your-enterprise__enforcing-policies-for-github-actions-in-your-enterprise.txt",
+  "p": 2,
+  "covers": [
+   "5.7"
+  ]
+ },
+ {
+  "id": "gha-policy-list-default-and-all-but",
+  "deck": "secure",
+  "q": "You enter a single action in the list of specified actions. What happens to all others, and how would you allow everything except one?",
+  "a": "By default, only what is specified in the list is allowed. To allow everything else, use a pattern such as *, !space-org/action@*.",
+  "key": [
+   "default: only the list",
+   "* plus ! pattern"
+  ],
+  "quote": "- By default, only actions and reusable workflows specified in the list will be allowed. To allow all actions and reusable workflows while also blocking specific actions, use *, !space-org/action@*.",
+  "src": "source:github-docs/admin__enforcing-policies__enforcing-policies-for-your-enterprise__enforcing-policies-for-github-actions-in-your-enterprise.txt",
+  "p": 3,
+  "covers": [
+   "5.7"
+  ]
+ },
+ {
+  "id": "gha-attestation-purpose",
+  "deck": "secure",
+  "q": "What do artifact attestations give the people who consume your software?",
+  "a": "They can verify where and how the software was built, based on unfalsifiable provenance and integrity guarantees.",
+  "key": [
+   "verify where and how built",
+   "provenance and integrity"
+  ],
+  "quote": "Artifact attestations enable you to create unfalsifiable provenance and integrity guarantees for the software you build. In turn, people who consume your software can verify where and how your software was built.",
+  "src": "source:github-docs/actions__concepts__security__artifact-attestations.txt",
+  "p": 1,
+  "covers": [
+   "5.8"
+  ]
+ },
+ {
+  "id": "gha-attestation-no-security-guarantee",
+  "deck": "secure",
+  "q": "An artifact has a valid attestation. Is it therefore secure?",
+  "a": "No, attestations are not a guarantee of that. They link you to the source code and the build instructions that produced the artifact.",
+  "key": [
+   "no guarantee",
+   "link to source and build instructions"
+  ],
+  "quote": "It is important to remember that artifact attestations are not a guarantee that an artifact is secure. Instead, artifact attestations link you to the source code and the build instructions that produced them.",
+  "src": "source:github-docs/actions__concepts__security__artifact-attestations.txt",
+  "p": 1,
+  "covers": [
+   "5.8"
+  ]
+ },
+ {
+  "id": "gha-attestation-must-verify",
+  "deck": "secure",
+  "q": "A team generates attestations for each release, but nobody checks them. What is the security benefit?",
+  "a": "There is none. The attestations must be verified for the benefit to be realized.",
+  "key": [
+   "no benefit without verification"
+  ],
+  "quote": "Generating attestations alone doesn't provide any security benefit, the attestations must be verified for the benefit to be realized.",
+  "src": "source:github-docs/actions__concepts__security__artifact-attestations.txt",
+  "p": 1,
+  "covers": [
+   "5.8"
+  ]
+ },
+ {
+  "id": "gha-attestation-permissions",
+  "deck": "secure",
+  "q": "Which permissions does a workflow need to attest a binary that it builds?",
+  "a": "id-token: write, contents: read and attestations: write.",
+  "key": [
+   "id-token: write",
+   "contents: read",
+   "attestations: write"
+  ],
+  "quote": "In the workflow that builds the binary you would like to attest, add the following permissions. […] permissions: id-token: write contents: read attestations: write",
+  "src": "source:github-docs/actions__how-tos__secure-your-work__use-artifact-attestations__use-artifact-attestations.txt",
+  "p": 2,
+  "covers": [
+   "5.8"
+  ]
+ },
+ {
+  "id": "gha-attestation-slsa-level",
+  "deck": "secure",
+  "q": "Which SLSA v1.0 Build Level do attestations alone provide, and how can you reach the next one?",
+  "a": "Level 2. Level 3 can be met by building in a reusable workflow, which can isolate the build process from the calling workflow.",
+  "key": [
+   "alone: Level 2",
+   "reusable workflow: Level 3"
+  ],
+  "quote": "Artifact attestations by itself provides SLSA v1.0 Build Level 2. […] A great way to do this is to have your build take place in a reusable workflow that many repositories across your organization share. Reusable workflows can provide isolation between the build process and the calling workflow, to meet SLSA v1.0 Build Level 3.",
+  "src": "source:github-docs/actions__concepts__security__artifact-attestations.txt",
+  "p": 2,
+  "covers": [
+   "5.8"
+  ]
+ },
+ {
+  "id": "gha-attestation-not-for",
+  "deck": "secure",
+  "q": "For which outputs should you not generate attestations?",
+  "a": "Frequent builds that are just for automated testing, and individual files such as source code, documentation files or embedded images.",
+  "key": [
+   "test builds",
+   "individual files"
+  ],
+  "quote": "Generating attestations alone doesn't provide any security benefit, the attestations must be verified for the benefit to be realized. Here are some guidelines for how to think about what to sign and how often: […] You should not sign: - Frequent builds that are just for automated testing. - Individual files like source code, documentation files, or embedded images.",
+  "src": "source:github-docs/actions__concepts__security__artifact-attestations.txt",
+  "p": 3,
+  "covers": [
+   "5.8"
+  ]
+ },
+ {
+  "id": "gha-attestation-sbom",
+  "deck": "secure",
+  "q": "What does it bring to include an SBOM in an attestation?",
+  "a": "It associates the build with a list of the open source dependencies used in it. This provides transparency and enables consumers to comply with data protection standards.",
+  "key": [
+   "list of open source dependencies",
+   "transparency"
+  ],
+  "quote": "You can also generate artifact attestations that include an associated software bill of materials (SBOM). Associating your builds with a list of the open source dependencies used in them provides transparency and enables consumers to comply with data protection standards.",
+  "src": "source:github-docs/actions__concepts__security__artifact-attestations.txt",
+  "p": 2,
+  "covers": [
+   "5.8"
+  ]
+ },
+ {
+  "id": "gha-attestation-verify-tool",
+  "deck": "secure",
+  "q": "With which tool can you validate artifact attestations, and for which kinds of artifacts?",
+  "a": "With the GitHub CLI, for binaries and container images. It can validate SBOM attestations as well.",
+  "key": [
+   "GitHub CLI",
+   "binaries, container images, SBOM"
+  ],
+  "quote": "You can validate artifact attestations for binaries and container images and validate SBOM attestations using the GitHub CLI.",
+  "src": "source:github-docs/actions__how-tos__secure-your-work__use-artifact-attestations__use-artifact-attestations.txt",
+  "p": 2,
+  "covers": [
+   "5.8"
+  ]
+ },
+ {
+  "id": "gha-cache-pull-request-scope",
+  "deck": "secure",
+  "q": "A workflow run triggered on a pull request creates a cache. Who can restore it?",
+  "a": "Only re-runs of that pull request, not the base branch or other pull requests targeting that base branch.",
+  "key": [
+   "only re-runs of the pull request"
+  ],
+  "quote": "When a cache is created by a workflow run triggered on a pull request, the cache is created for the merge ref (refs/pull/.../merge). Because of this, the cache will have a limited scope and can only be restored by re-runs of the pull request. It cannot be restored by the base branch or other pull requests targeting that base branch.",
+  "src": "source:github-docs/actions__reference__workflows-and-actions__dependency-caching.txt",
+  "p": 3,
+  "covers": [
+   "5.9"
+  ]
+ },
+ {
+  "id": "gha-retention-max-by-visibility",
+  "deck": "secure",
+  "q": "For a public and a private repository the retention period is to be as long as possible. Which values can you set?",
+  "a": "Public repositories: at most 90 days. Private repositories: at most 400 days.",
+  "key": [
+   "public: 90",
+   "private: 400"
+  ],
+  "quote": "You can adjust the retention period, depending on the type of repository: - For public repositories: you can change this retention period to anywhere between 1 day or 90 days. - For private repositories: you can change this retention period to anywhere between 1 day or 400 days.",
+  "src": "source:github-docs/organizations__managing-organization-settings__configuring-the-retention-period-for-github-actions-artifacts-and-logs-in-your-organization.txt",
+  "p": 2,
+  "covers": [
+   "5.9"
+  ]
+ },
+ {
+  "id": "gha-concurrency-why-disable",
+  "deck": "secure",
+  "q": "Why might you not want to let workflow runs execute at the same time?",
+  "a": "They could cause conflicts or consume more runner compute and storage than expected. One example is preventing multiple deployments from running at the same time.",
+  "key": [
+   "conflicts",
+   "resource use",
+   "deployments"
+  ],
+  "quote": "GitHub Actions also allows you to disable concurrent execution. This can be useful for controlling your account’s or organization’s resources in situations where running multiple workflows or jobs at the same time could cause conflicts or consume more runner compute and storage than expected. For example, you might want to prevent multiple deployments from running at the same time, or cancel linters checking outdated commits.",
+  "src": "source:github-docs/actions__concepts__workflows-and-actions__concurrency.txt",
+  "p": 1,
+  "covers": [
+   "5.10"
+  ]
+ },
+ {
+  "id": "gha-concurrency-pending-default",
+  "deck": "secure",
+  "q": "One run is active in a concurrency group and another is pending. By default, what happens if a third one arrives, and what can you do about it?",
+  "a": "It cancels the pending one, because only one run can be pending. You can opt in to queuing, so that multiple runs wait and execute in order.",
+  "key": [
+   "pending run is canceled",
+   "queuing as an option"
+  ],
+  "quote": "When you limit concurrency, by default only one run can be pending in a concurrency group—any additional pending runs cancel the previous one. If you need runs to execute sequentially without being canceled, you can opt in to queuing, which allows multiple runs to wait in line and execute in order.",
+  "src": "source:github-docs/actions__concepts__workflows-and-actions__concurrency.txt",
+  "p": 2,
+  "covers": [
+   "5.10"
+  ]
+ },
+ {
+  "id": "gha-concurrency-cancel-running",
+  "deck": "secure",
+  "q": "New commits arrive while a run in the same concurrency group is still active. How do you get the older run canceled?",
+  "a": "Specify cancel-in-progress: true.",
+  "key": [
+   "cancel-in-progress: true"
+  ],
+  "quote": "To also cancel any currently running job or workflow in the same concurrency group, specify cancel-in-progress: true.",
+  "src": "source:github-docs/actions__reference__workflows-and-actions__workflow-syntax.txt",
+  "p": 1,
+  "covers": [
+   "5.10"
+  ]
+ },
+ {
+  "id": "gha-cache-why-hosted-slow",
+  "deck": "secure",
+  "q": "Why can caching speed up jobs on GitHub-hosted runners?",
+  "a": "These runners start in a clean image and must download dependencies each time, which increases network use, runtime and cost. Caching files you use frequently helps to recreate them faster.",
+  "key": [
+   "clean image each time",
+   "downloads avoided"
+  ],
+  "quote": "Jobs on GitHub-hosted runners start in a clean runner image and must download dependencies each time, causing increased network utilization, longer runtime, and increased cost. To help speed up the time it takes to recreate files like dependencies, GitHub can cache files you frequently use in workflows.",
+  "src": "source:github-docs/actions__concepts__workflows-and-actions__dependency-caching.txt",
+  "p": 1,
+  "covers": [
+   "5.10"
+  ]
+ },
+ {
+  "id": "gha-job-time-limits",
+  "deck": "secure",
+  "q": "How long can one job run on a self-hosted runner and on a GitHub-hosted runner?",
+  "a": "Up to 5 days on self-hosted runners, up to 6 hours on GitHub-hosted ones. At the limit the job is terminated and fails.",
+  "key": [
+   "self-hosted: 5 days",
+   "GitHub-hosted: 6 hours"
+  ],
+  "quote": "| Self-hosted | Job execution time | 5 days | Each job in a workflow can run for up to 5 days of execution time. If a job reaches this limit, the job is terminated and fails. | No | […] | All GitHub-hosted runners | Job execution time | 6 hours | Each job in a workflow can run for up to 6 hours of execution time. If a job reaches this limit, the job is terminated and fails. | No |",
+  "src": "source:github-docs/actions__reference__limits.txt",
+  "p": 2,
+  "covers": [
+   "5.10"
+  ]
+ },
+ {
+  "id": "gha-workflow-file-size",
+  "deck": "secure",
+  "q": "Your workflow file has grown beyond 500 KB. What is the consequence, and what helps?",
+  "a": "It no longer triggers a run, because files must be 500 KB or smaller. Move shared logic into a reusable workflow or a composite action.",
+  "key": [
+   "no run above 500 KB",
+   "split into reusable parts"
+  ],
+  "quote": "Each workflow file in the .github/workflows directory must be 500 KB or smaller to trigger a run. To reduce the size of a workflow file, move shared logic into a reusable workflow or a composite action.",
+  "src": "source:github-docs/actions__reference__limits.txt",
+  "p": 3,
+  "covers": [
+   "5.10"
+  ]
+ },
+ {
+  "id": "gha-autoscaling-benefit",
+  "deck": "secure",
+  "q": "What do you gain by autoscaling your self-hosted runners?",
+  "a": "The number of runners follows the demand. This helps ensure enough capacity at peak times and reduces costs during periods of low activity.",
+  "key": [
+   "capacity at peaks",
+   "lower costs when quiet"
+  ],
+  "quote": "Autoscaling allows you to dynamically adjust the number of self-hosted runners based on demand. This helps optimize resource utilization and ensures sufficient runner capacity during peak times while reducing costs during periods of low activity.",
+  "src": "source:github-docs/actions__reference__runners__self-hosted-runners.txt",
+  "p": 2,
+  "covers": [
+   "5.10"
+  ]
+ },
+ {
+  "id": "gha-autoscaling-arc",
+  "deck": "secure",
+  "q": "Which solution does GitHub recommend to scale self-hosted runners on Kubernetes?",
+  "a": "Actions Runner Controller (ARC), the reference implementation of GitHub's scale set APIs.",
+  "key": [
+   "Actions Runner Controller"
+  ],
+  "quote": "Actions Runner Controller (ARC) is the reference implementation of GitHub's scale set APIs and the recommended Kubernetes-based solution for autoscaling self-hosted runners.",
+  "src": "source:github-docs/actions__reference__runners__self-hosted-runners.txt",
+  "p": 3,
+  "covers": [
+   "5.10"
+  ]
+ },
+ {
+  "id": "gha-performance-metrics-bottleneck",
+  "deck": "secure",
+  "q": "Your pipelines feel slow. Which GitHub Actions metrics help you find the bottleneck, and what do they show?",
+  "a": "The performance metrics. They show key indicators like job run times, queue times and failure rates.",
+  "key": [
+   "performance metrics",
+   "run time, queue time, failure rate"
+  ],
+  "quote": "- GitHub Actions performance metrics: Performance metrics focus on the efficiency and reliability of your workflows and jobs. With performance metrics, you can monitor key indicators like job run times, queue times, and failure rates to identify bottlenecks, slow-running jobs, or frequently failing workflows.",
+  "src": "source:github-docs/actions__concepts__metrics.txt",
+  "p": 2,
+  "covers": [
+   "5.10"
+  ]
+ },
+ {
+  "id": "gha-env-reviewer-rules",
+  "deck": "secure",
+  "q": "You want to put a group of people in front of a production deployment. How many reviewers can an environment list, and what access do they need?",
+  "a": "Up to six users or teams. They must have at least read access to the repository.",
+  "key": [
+   "up to six users or teams",
+   "at least read access"
+  ],
+  "quote": "Use required reviewers to require a specific person or team to approve workflow jobs that reference the environment. You can list up to six users or teams as reviewers. The reviewers must have at least read access to the repository.",
+  "src": "source:github-docs/actions__reference__workflows-and-actions__deployments-and-environments.txt",
+  "p": 1,
+  "covers": [
+   "5.1"
+  ]
+ },
+ {
+  "id": "gha-env-secret-scope",
+  "deck": "secure",
+  "q": "You store a deployment key as an environment secret. Which jobs can use it?",
+  "a": "Only workflow jobs that reference the environment.",
+  "key": [
+   "only jobs that reference the environment"
+  ],
+  "quote": "Secrets stored in an environment are only available to workflow jobs that reference the environment.",
+  "src": "source:github-docs/actions__reference__workflows-and-actions__deployments-and-environments.txt",
+  "p": 1,
+  "covers": [
+   "5.1"
+  ]
+ },
+ {
+  "id": "gha-env-approval-time-limit",
+  "deck": "secure",
+  "q": "Nobody reacts to a pending environment approval. How long can the workflow wait?",
+  "a": "Up to 30 days.",
+  "key": [
+   "30 days"
+  ],
+  "quote": "| Workflow execution limit | Gate approval time | 30 days | A workflow may wait for up to 30 days on environment approvals. | No |",
+  "src": "source:github-docs/actions__reference__limits.txt",
+  "p": 2,
+  "covers": [
+   "5.1"
+  ]
+ },
+ {
+  "id": "gha-env-custom-protection-rule",
+  "deck": "secure",
+  "q": "How can an external tool such as Datadog or ServiceNow take part in the decision about a deployment?",
+  "a": "Through custom protection rules. They gate deployments with third-party services, which can provide automated approvals. This feature is currently in public preview.",
+  "key": [
+   "custom protection rules",
+   "automated approvals"
+  ],
+  "quote": "Custom deployment protection rules are currently in public preview and subject to change. You can enable your own custom protection rules to gate deployments with third-party services. For example, you can use services such as Datadog, Honeycomb, and ServiceNow to provide automated approvals for deployments to GitHub.",
+  "src": "source:github-docs/actions__reference__workflows-and-actions__deployments-and-environments.txt",
+  "p": 3,
+  "covers": [
+   "5.1"
+  ]
+ },
+ {
+  "id": "gha-token-dispatch-exception",
+  "deck": "secure",
+  "q": "Events triggered by the GITHUB_TOKEN normally start no new workflow run. Which two events always do?",
+  "a": "workflow_dispatch and repository_dispatch.",
+  "key": [
+   "workflow_dispatch",
+   "repository_dispatch"
+  ],
+  "quote": "When you use the repository's GITHUB_TOKEN to perform tasks, events triggered by the GITHUB_TOKEN will not create a new workflow run, with the following exceptions: - workflow_dispatch and repository_dispatch events always create workflow runs.",
+  "src": "source:github-docs/actions__concepts__security__github_token.txt",
+  "p": 2,
+  "covers": [
+   "5.4"
+  ]
+ },
+ {
+  "id": "gha-token-pr-without-approval",
+  "deck": "secure",
+  "q": "A workflow creates pull requests, and their workflow runs wait for approval. How can you avoid that wait?",
+  "a": "Create or update the pull request with a GitHub App installation access token or a personal access token instead of the GITHUB_TOKEN.",
+  "key": [
+   "GitHub App token or PAT"
+  ],
+  "quote": "If you need workflow runs from workflow-created pull requests to execute without requiring approval, use a GitHub App installation access token or a personal access token instead of GITHUB_TOKEN when creating or updating the pull request.",
+  "src": "source:github-docs/actions__concepts__security__github_token.txt",
+  "p": 2,
+  "covers": [
+   "5.4"
+  ]
+ },
+ {
+  "id": "gha-token-prefer-github-token",
+  "deck": "secure",
+  "q": "Why is the GITHUB_TOKEN the first choice for access to repository data in a workflow?",
+  "a": "It is scoped to the single repository that invoked the workflow, and it expires when the job is finished. It should be used whenever possible.",
+  "key": [
+   "single repository",
+   "expires after the job"
+  ],
+  "quote": "- This token is intentionally scoped to the single repository that invoked the workflow, and can have the same level of access as a write-access user on the repository. The token is created before each job begins and expires when the job is finished. […] - The GITHUB_TOKEN should be used whenever possible.",
+  "src": "source:github-docs/actions__concepts__security__compromised-runners.txt",
+  "p": 1,
+  "covers": [
+   "5.4"
+  ]
+ },
+ {
+  "id": "gha-deploy-key-limits",
+  "deck": "secure",
+  "q": "A workflow needs access to one other repository. What can a deploy key do there, and what not?",
+  "a": "It grants read or write access to a single repository and can clone and push using Git. It cannot be used with the REST or GraphQL API.",
+  "key": [
+   "single repository",
+   "Git only",
+   "no API"
+  ],
+  "quote": "- Deploy keys are one of the only credential types that grant read or write access to a single repository, and can be used to interact with another repository within a workflow. […] - Note that deploy keys can only clone and push to the repository using Git, and cannot be used to interact with the REST or GraphQL API, so they may not be appropriate for your requirements.",
+  "src": "source:github-docs/actions__concepts__security__compromised-runners.txt",
+  "p": 3,
+  "covers": [
+   "5.4"
+  ]
+ },
+ {
+  "id": "gha-policy-lockfile-tag-entry",
+  "deck": "secure",
+  "q": "Your allowlist contains actions/checkout@v6, and a workflow is covered by a dependency lockfile. Why doesn't the entry match, and what do you enter instead?",
+  "a": "For such workflows the policy checks the commit SHA, not the tag. Use a wildcard such as actions/checkout@* or the full commit SHA.",
+  "key": [
+   "SHA is checked",
+   "wildcard or full SHA"
+  ],
+  "quote": "For workflows covered by a dependency lockfile, this policy checks each locked dependency by its commit SHA instead of the tag or branch in the workflow file. […] - Allowlist entries pinned to a tag or branch, such as actions/checkout@v6, don't match, even when the workflow uses actions/checkout@v6. […] To allow a locked dependency, use a wildcard such as actions/checkout@* or actions/*, or the full commit SHA.",
+  "src": "source:github-docs/organizations__managing-organization-settings__disabling-or-limiting-github-actions-for-your-organization.txt",
+  "p": 3,
+  "covers": [
+   "5.7"
+  ]
+ },
+ {
+  "id": "gha-cache-untrusted-input",
+  "deck": "secure",
+  "q": "Why can a restored cache be a security risk for a workflow run?",
+  "a": "Cache contents are not signed or verified. Extracted caches may modify files that are executed later in the run, leading to malicious code execution.",
+  "key": [
+   "not signed or verified",
+   "may change executed files"
+  ],
+  "quote": "Cache contents are not signed or verified, and any workflow run that can read a cache may extract its contents. Extracted caches may modify files that are subsequently executed in a workflow run, leading to malicious code execution.",
+  "src": "source:github-docs/actions__reference__workflows-and-actions__dependency-caching.txt",
+  "p": 1,
+  "covers": [
+   "5.9"
+  ]
+ },
+ {
+  "id": "gha-cache-trusted-triggers",
+  "deck": "secure",
+  "q": "Which workflows should be able to write to the cache?",
+  "a": "Only those triggered by trusted actors, typically people with write access to the repository.",
+  "key": [
+   "trusted triggers only"
+  ],
+  "quote": "Follow these practices to reduce the security risk of using caches. […] - Save caches from trusted triggers. Restrict cache writes to workflows triggered by trusted actors (typically those with write access to the repository).",
+  "src": "source:github-docs/actions__reference__workflows-and-actions__dependency-caching.txt",
+  "p": 2,
+  "covers": [
+   "5.9"
+  ]
+ },
+ {
+  "id": "gha-cache-low-trust-read-only",
+  "deck": "secure",
+  "q": "How does GitHub limit the risk that a poisoned cache leads to code execution in a trusted workflow?",
+  "a": "Workflows that run in response to low-trust triggers get read-only access to caches in the default branch's scope. Explicitly declaring a write-capable cache-mode overrides this.",
+  "key": [
+   "low-trust triggers: read-only",
+   "write-capable cache-mode overrides it"
+  ],
+  "quote": "Poisoned caches can lead to code execution in trusted workflows. To limit the risk of cache poisoning, GitHub gives workflows that run in response to low-trust triggers read-only access to caches in the default branch's scope. A workflow or job can override this read-only restriction by explicitly declaring a write-capable cache-mode, which reintroduces the cache-poisoning risk for that workflow.",
+  "src": "source:github-docs/actions__concepts__workflows-and-actions__dependency-caching.txt",
+  "p": 2,
+  "covers": [
+   "5.9"
+  ]
+ },
+ {
+  "id": "gha-cache-limit-billing",
+  "deck": "secure",
+  "q": "Is the number of caches in a repository limited, or their size? What costs extra?",
+  "a": "Only the total size is limited, by default to 10 GB per repository. Admins and owners can increase the limit, but usage beyond 10 GB is billed.",
+  "key": [
+   "total size",
+   "10 GB default",
+   "more is billed"
+  ],
+  "quote": "There is no limit on the number of caches you can store, but the total size of all caches in a repository is limited. By default, the limit is 10 GB per repository, but this limit can be increased by enterprise owners, organization owners, or repository administrators. Any usage beyond 10 GB is billed to your account.",
+  "src": "source:github-docs/actions__reference__workflows-and-actions__dependency-caching.txt",
+  "p": 1,
+  "covers": [
+   "5.9"
+  ]
+ },
+ {
+  "id": "gha-cache-thrashing",
+  "deck": "secure",
+  "q": "Caches in your repository are created and deleted all the time. What is a likely cause, and what can you do?",
+  "a": "The caches exceed the size limit, so GitHub evicts some of them, which may cause cache thrashing. Remove caching from specific workflows or increase the cache size.",
+  "key": [
+   "over the limit",
+   "fewer caches or more space"
+  ],
+  "quote": "If you exceed the limit, GitHub will save the new cache but will begin evicting caches until the total size is less than the repository limit. The cache eviction process may cause cache thrashing, where caches are created and deleted at a high frequency. To reduce this, you can review the caches for a repository and take corrective steps, such as removing caching from specific workflows or increasing your cache size.",
+  "src": "source:github-docs/actions__reference__workflows-and-actions__dependency-caching.txt",
+  "p": 3,
+  "covers": [
+   "5.9"
+  ]
+ },
+ {
+  "id": "gha-retention-upper-limit",
+  "deck": "secure",
+  "q": "Your organization is managed by an enterprise. Can you choose any maximum retention period?",
+  "a": "No, it cannot exceed the limit set by the managing organization or enterprise.",
+  "key": [
+   "limit of the managing level applies"
+  ],
+  "quote": "For managed repositories and organizations, the maximum retention period cannot exceed the limit set by the managing organization or enterprise.",
+  "src": "source:github-docs/organizations__managing-organization-settings__configuring-the-retention-period-for-github-actions-artifacts-and-logs-in-your-organization.txt",
+  "p": 3,
+  "covers": [
+   "5.9"
+  ]
+ },
+ {
+  "id": "gha-env-prevent-self-review",
+  "deck": "secure",
+  "q": "How do you make sure that nobody releases their own deployment to a protected environment?",
+  "a": "Enable the setting that prevents self-reviews. Then users who initiate a deployment cannot approve the deployment job, even if they are a required reviewer.",
+  "key": [
+   "prevent self-reviews",
+   "also for required reviewers"
+  ],
+  "quote": "You also have the option to prevent self-reviews for deployments to protected environments. If you enable this setting, users who initiate a deployment cannot approve the deployment job, even if they are a required reviewer. This ensures that deployments to protected environments are always reviewed by more than one person.",
+  "src": "source:github-docs/actions__reference__workflows-and-actions__deployments-and-environments.txt",
+  "p": 1,
+  "covers": [
+   "5.1"
+  ]
+ },
+ {
+  "id": "gha-cache-sensitive-data",
+  "deck": "secure",
+  "q": "Why should you never write a token to a cached path?",
+  "a": "Anyone who can open a pull request against your repository can read the contents of caches in the base branch.",
+  "key": [
+   "caches readable through pull requests"
+  ],
+  "quote": "- Don't store sensitive information in a cache. Anyone who can open a pull request against your repository can read the contents of caches in the base branch. Don't write secrets, tokens, or credentials to a cached path.",
+  "src": "source:github-docs/actions__reference__workflows-and-actions__dependency-caching.txt",
+  "p": 1,
+  "covers": [
+   "5.9"
+  ]
+ }
+]

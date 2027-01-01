@@ -26,7 +26,7 @@ LICENSES = ("CC BY 4.0", "Apache-2.0", "MIT",
             "US government work, public domain (17 U.S.C. § 105)", "Amtliches Werk, gemeinfrei (§ 5 Abs. 1 UrhG)")
 MIN_PART, MAX_QUOTE, MAX_SAME_QUOTE, MAX_PARTS = 12, 700, 3, 3
 # a token that may precede a passage inside its line: bullet, number, letter in brackets, heading mark, table bar
-LEAD_RE = re.compile(r"^(?:[-•|]|#{1,6}|\(?[0-9]{1,3}[a-z]?[.)]|\(?[a-z]{1,4}[.)]|\([0-9ivxA-Z]{1,5}\))$")
+LEAD_RE = re.compile(r"^(?:[-•▪ο|]|#{1,6}|\(?[0-9]{1,3}[a-z]?[.)]|\(?[a-z]{1,4}[.)]|\([0-9ivxA-Z]{1,5}\))$")
 END_RE = re.compile(r"[.!?:;][\"'”’»“)\]]*$")
 
 

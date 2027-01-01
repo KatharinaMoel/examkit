@@ -1,0 +1,192 @@
+{
+ "exam_code": "AEVO",
+ "source": "https://www.gesetze-im-internet.de/ausbeignv_2009/",
+ "fetched": "2027-01-01",
+ "note": "Themen in eigenen Worten: der rechtliche Teil der vier Handlungsfelder der Ausbilder-Eignungsverordnung.",
+ "domains": [
+  {
+   "id": "1",
+   "title": "Voraussetzungen prüfen und Ausbildung planen",
+   "tasks": [
+    {
+     "id": "1.1",
+     "title": "Ziele und Begriffe der Berufsbildung"
+    },
+    {
+     "id": "1.2",
+     "title": "Ausbildungsberufe und Ausbildungsordnung"
+    },
+    {
+     "id": "1.3",
+     "title": "Eignung der Ausbildungsstätte"
+    },
+    {
+     "id": "1.4",
+     "title": "Persönliche und fachliche Eignung der Ausbildenden"
+    },
+    {
+     "id": "1.5",
+     "title": "Aufgaben der Kammer: Beratung, Überwachung, Untersagung"
+    },
+    {
+     "id": "1.6",
+     "title": "Betriebsrat und Berufsbildung"
+    },
+    {
+     "id": "1.7",
+     "title": "Jugend- und Auszubildendenvertretung"
+    },
+    {
+     "id": "1.8",
+     "title": "Vorbereitung auf eine Ausbildung (Berufsausbildungsvorbereitung)"
+    }
+   ]
+  },
+  {
+   "id": "2",
+   "title": "Ausbildung vorbereiten und einstellen",
+   "tasks": [
+    {
+     "id": "2.1",
+     "title": "Ausbildungsplan und Gliederung der Ausbildung"
+    },
+    {
+     "id": "2.2",
+     "title": "Auswahl ohne Benachteiligung, Rechte des Betriebsrats bei der Einstellung"
+    },
+    {
+     "id": "2.3",
+     "title": "Ausbildungsvertrag: Abschluss und Mindestinhalt"
+    },
+    {
+     "id": "2.4",
+     "title": "Nichtige Vereinbarungen im Ausbildungsvertrag"
+    },
+    {
+     "id": "2.5",
+     "title": "Eintragung in das Verzeichnis der Ausbildungsverhältnisse"
+    },
+    {
+     "id": "2.6",
+     "title": "Lernorte, Verbund und Ausbildung im Ausland"
+    },
+    {
+     "id": "2.7",
+     "title": "Ärztliche Untersuchungen für Jugendliche"
+    },
+    {
+     "id": "2.8",
+     "title": "Teilzeit, Anrechnung und Verkürzung der Ausbildung"
+    }
+   ]
+  },
+  {
+   "id": "3",
+   "title": "Ausbildung durchführen",
+   "tasks": [
+    {
+     "id": "3.1",
+     "title": "Pflichten der Ausbildenden"
+    },
+    {
+     "id": "3.2",
+     "title": "Pflichten der Auszubildenden"
+    },
+    {
+     "id": "3.3",
+     "title": "Ausbildungsnachweis (Berichtsheft)"
+    },
+    {
+     "id": "3.4",
+     "title": "Freistellung für Berufsschule und Prüfungen"
+    },
+    {
+     "id": "3.5",
+     "title": "Vergütung"
+    },
+    {
+     "id": "3.6",
+     "title": "Probezeit"
+    },
+    {
+     "id": "3.7",
+     "title": "Jugendliche: Arbeitszeit, Pausen und Ruhezeit"
+    },
+    {
+     "id": "3.8",
+     "title": "Jugendliche: Nacht, Wochenende, Berufsschule und Urlaub"
+    },
+    {
+     "id": "3.9",
+     "title": "Jugendliche: verbotene Arbeiten, Unterweisung und Schutz"
+    },
+    {
+     "id": "3.10",
+     "title": "Arbeitsschutz im Betrieb"
+    },
+    {
+     "id": "3.11",
+     "title": "Arbeitszeit und Urlaub für Erwachsene"
+    },
+    {
+     "id": "3.12",
+     "title": "Krankheit und Entgeltfortzahlung"
+    },
+    {
+     "id": "3.13",
+     "title": "Mutterschutz in der Ausbildung"
+    },
+    {
+     "id": "3.14",
+     "title": "Schutz vor Benachteiligung und Belästigung"
+    },
+    {
+     "id": "3.15",
+     "title": "Ausbildung von Menschen mit Behinderung"
+    }
+   ]
+  },
+  {
+   "id": "4",
+   "title": "Ausbildung abschließen",
+   "tasks": [
+    {
+     "id": "4.1",
+     "title": "Zwischenprüfung und gestreckte Abschlussprüfung"
+    },
+    {
+     "id": "4.2",
+     "title": "Zulassung zur Abschlussprüfung"
+    },
+    {
+     "id": "4.3",
+     "title": "Prüfungsausschuss und Prüfungsablauf"
+    },
+    {
+     "id": "4.4",
+     "title": "Ende, Wiederholung und Verlängerung"
+    },
+    {
+     "id": "4.5",
+     "title": "Kündigung während der Ausbildung"
+    },
+    {
+     "id": "4.6",
+     "title": "Zeugnis"
+    },
+    {
+     "id": "4.7",
+     "title": "Übernahme und Weiterarbeit nach der Ausbildung"
+    },
+    {
+     "id": "4.8",
+     "title": "Berufliche Fortbildung und Umschulung"
+    },
+    {
+     "id": "4.9",
+     "title": "Ordnungswidrigkeiten und Bußgeld"
+    }
+   ]
+  }
+ ]
+}

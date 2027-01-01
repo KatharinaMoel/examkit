@@ -1,0 +1,35 @@
+# Feature availability when GitHub Copilot policies conflict in organizations
+Delegating Copilot policy decisions to organizations affects users granted a license by organizations with different policies.
+## About delegating policy decisions to organizations
+Policies can be defined for a whole enterprise, or set at the organization level. See GitHub Copilot policies for enterprises and organizations.
+When an enterprise owner delegates control of a policy to organization owners by setting "No policy," some organizations may enable a feature while others disable it. Users may be granted a Copilot license by organizations with different policies for the same feature.
+## How availability is determined
+Feature, model, and privacy settings for users are set according to the least restrictive or the most restrictive policy defined by any of the organizations where they are granted a Copilot license.
+- Least restrictive: if any of the organizations has enabled a feature, this feature is enabled for the user everywhere. This applies to all but the more sensitive Copilot features.
+- Most restrictive: if any of the organizations has disabled a feature, this feature is disabled for the user in all their organizations. This applies only to the most sensitive Copilot features, for example: access to Copilot metrics using the API.
+## Availability for members with Copilot from multiple organizations
+| Policy | Availability matches | More information |
+| Copilot Metrics API | Most restrictive organization | Not applicable |
+| Semantic indexing for non-GitHub repositories | Most restrictive organization (only available when all organizations explicitly set Enabled; Unconfigured behaves as disabled) | Indexing repositories for GitHub Copilot |
+| Suggestions matching public code (privacy policy) | Most restrictive organization | GitHub Copilot in IDEs |
+| Allow members without a Copilot license to use Copilot code review in GitHub.com | Most restrictive organization | Application card: GitHub Copilot Agents |
+| Copilot can search the web | Least restrictive organization | Application card: GitHub Copilot Chat |
+| Copilot in the cloud | Least restrictive organization | GitHub Copilot on GitHub.com and GitHub Mobile |
+| Copilot in GitHub Mobile | Least restrictive organization, when both the Copilot in the cloud and mobile policies allow access. An enterprise-level restriction takes precedence. | Managing GitHub Copilot in the cloud for your organization |
+| Copilot Chat in the IDE | Least restrictive organization | Application card: GitHub Copilot Chat |
+| Copilot Agent Mode in IDE Chat | Least restrictive organization | Application card: GitHub Copilot Chat |
+| Copilot code review | Least restrictive organization | Application card: GitHub Copilot Agents |
+| Spark | Least restrictive organization | Application card: GitHub Copilot Agents |
+| Copilot in GitHub Desktop | Least restrictive organization | Application card: GitHub Copilot Chat |
+| Copilot CLI | Least restrictive organization | Application card: GitHub Copilot Agents |
+| The GitHub Copilot app | Least restrictive organization | GitHub Copilot app |
+| Editor preview features | Least restrictive organization | ⟦?⟧ |
+| MCP servers in Copilot | Least restrictive organization | Configure MCP servers for your repository |
+| Copilot-generated commit messages | Least restrictive organization | Application card: GitHub Copilot Chat |
+## Availability for members with Copilot from multiple enterprises
+If a user receives a license from multiple different enterprises, the most restrictive policy usually applies. The exceptions are:
+- AI credit paid usage (this applies to each enterprise, not the user)
+- GitHub Spark
+## Next steps
+- Managing policies and features for GitHub Copilot in your organization
+- Managing policies and features for GitHub Copilot in your enterprise

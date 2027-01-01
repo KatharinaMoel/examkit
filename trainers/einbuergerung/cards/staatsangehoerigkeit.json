@@ -1,0 +1,633 @@
+[
+ {
+  "id": "einb-test-aufbau",
+  "deck": "staatsangehoerigkeit",
+  "q": "Wie viele Fragen hat ein Fragebogen im Einbürgerungstest, und wie beantwortest du sie?",
+  "a": "33 Fragen. Zu jeder Frage gibt es vier mögliche Antworten, von denen du die richtige auswählen musst.",
+  "key": [
+   "33 Fragen",
+   "vier mögliche Antworten",
+   "die richtige wählen"
+  ],
+  "quote": "Der bundeseinheitliche Einbürgerungstest wird mittels Fragebögen durchgeführt, bei denen jeweils aus vier möglichen Antworten die richtige gewählt werden muss. (2) Die aus dem Fragenkatalog in Anlage 1 erstellten 100 Fragebögen enthalten 33 Fragen, darunter jeweils drei aus den Fragen, die sich auf das Bundesland beziehen, in dem der Prüfungsteilnehmer wohnt.",
+  "src": "source:gesetze/einbtestv__par-1.txt",
+  "p": 1,
+  "covers": [
+   "6.3"
+  ]
+ },
+ {
+  "id": "einb-test-fragen-zum-bundesland",
+  "deck": "staatsangehoerigkeit",
+  "q": "Mina wohnt in Hessen und macht den Einbürgerungstest. Wie viele ihrer Fragen beziehen sich auf ein Bundesland, und auf welches?",
+  "a": "Drei Fragen. Sie beziehen sich auf Hessen, weil Mina dort wohnt.",
+  "key": [
+   "drei Fragen",
+   "Bundesland des Wohnorts"
+  ],
+  "quote": "Die aus dem Fragenkatalog in Anlage 1 erstellten 100 Fragebögen enthalten 33 Fragen, darunter jeweils drei aus den Fragen, die sich auf das Bundesland beziehen, in dem der Prüfungsteilnehmer wohnt.",
+  "src": "source:gesetze/einbtestv__par-1.txt",
+  "p": 1,
+  "covers": [
+   "6.3"
+  ]
+ },
+ {
+  "id": "einb-test-bestehen",
+  "deck": "staatsangehoerigkeit",
+  "q": "Wann hast du den Einbürgerungstest bestanden?",
+  "a": "Wenn du unter Aufsicht innerhalb von 60 Minuten mindestens 17 der 33 Fragen richtig beantwortest.",
+  "key": [
+   "mindestens 17 von 33",
+   "60 Minuten",
+   "unter Aufsicht"
+  ],
+  "quote": "Der Einbürgerungstest ist bestanden, wenn unter Aufsicht innerhalb von 60 Minuten mindestens 17 der 33 Fragen eines Fragebogens richtig beantwortet worden sind.",
+  "src": "source:gesetze/einbtestv__par-1.txt",
+  "p": 1,
+  "covers": [
+   "6.3"
+  ]
+ },
+ {
+  "id": "einb-test-bescheinigung-umzug",
+  "deck": "staatsangehoerigkeit",
+  "q": "Du bestehst den Einbürgerungstest und ziehst danach in eine andere Stadt. Gilt deine Bescheinigung bei der neuen Behörde noch?",
+  "a": "Ja. Die Bescheinigung über das Bestehen gilt nach einem Umzug auch bei der dann zuständigen Behörde.",
+  "key": [
+   "ja",
+   "gilt auch bei der neuen Behörde"
+  ],
+  "quote": "Über das Bestehen wird eine Bescheinigung nach einheitlichem Vordruck ausgestellt. Sie gilt bei Wohnsitzwechsel auch gegenüber der dann zuständigen Behörde fort.",
+  "src": "source:gesetze/einbtestv__par-1.txt",
+  "p": 2,
+  "covers": [
+   "6.3"
+  ]
+ },
+ {
+  "id": "einb-test-termin",
+  "deck": "staatsangehoerigkeit",
+  "q": "Du meldest dich selbst zum Einbürgerungstest an. Er läuft über eine Prüfstelle des Bundesamtes. Mit wem vereinbarst du den Termin, und wer nennt dir diese Stelle?",
+  "a": "Du vereinbarst den Termin mit der Prüfstelle. Welche das ist, sagt dir die zuständige Einbürgerungsbehörde.",
+  "key": [
+   "Termin mit der Prüfstelle",
+   "Einbürgerungsbehörde nennt sie"
+  ],
+  "quote": "§ 2 Verfahren des Einbürgerungstests unter Mitnutzung von Prüfstellen des Bundesamtes […] Im Verfahren nach Absatz 1 vereinbart die Person, die den Einbürgerungstest ablegen möchte, mit einer ihr von der zuständigen Einbürgerungsbehörde benannten Prüfstelle einen Prüfungstermin unter Angabe der in § 4 Satz 1 genannten Daten.",
+  "src": "source:gesetze/einbtestv__par-2.txt",
+  "p": 2,
+  "covers": [
+   "6.3"
+  ]
+ },
+ {
+  "id": "einb-test-ausweis",
+  "deck": "staatsangehoerigkeit",
+  "q": "Warum solltest du zum Einbürgerungstest ein amtliches Ausweisdokument mitbringen?",
+  "a": "Weil damit geprüft wird, wer du bist. Die Identität der Teilnehmer ist anhand eines amtlichen Identitätspapiers zu prüfen.",
+  "key": [
+   "Prüfung der Identität",
+   "amtliches Identitätspapier"
+  ],
+  "quote": "Die Identität des Prüfungsteilnehmers ist anhand eines amtlichen Identitätspapiers zu prüfen.",
+  "src": "source:gesetze/einbtestv__par-2.txt",
+  "p": 2,
+  "covers": [
+   "6.3"
+  ]
+ },
+ {
+  "id": "einb-test-verschiedene-fragebogen",
+  "deck": "staatsangehoerigkeit",
+  "q": "Zwei Freunde machen den Einbürgerungstest in derselben Prüfstelle zum selben Termin. Bekommen sie den gleichen Fragebogen?",
+  "a": "Nein. Der Fragebogen eines Teilnehmers ist nicht identisch mit denen der anderen Teilnehmer desselben Termins.",
+  "key": [
+   "nein",
+   "verschiedene Fragebögen am selben Termin"
+  ],
+  "quote": "Die Prüfstelle erhält für jeden Prüfungsteilnehmer einen der nach § 1 Abs. 2 Satz 1 zugelassenen Fragebögen, der nicht mit denen anderer Prüfungsteilnehmer desselben Prüfungstermins identisch ist.",
+  "src": "source:gesetze/einbtestv__par-2.txt",
+  "p": 3,
+  "covers": [
+   "6.3"
+  ]
+ },
+ {
+  "id": "einb-wege-zum-deutschen-pass",
+  "deck": "staatsangehoerigkeit",
+  "q": "Einbürgerung ist nicht der einzige Weg zur deutschen Staatsangehörigkeit. Nenne mindestens zwei andere Wege.",
+  "a": "Man kann sie auch durch Geburt, durch Erklärung oder durch Annahme als Kind (Adoption) erwerben. Ein weiterer Weg ist die Bescheinigung nach dem Bundesvertriebenengesetz.",
+  "key": [
+   "Geburt",
+   "Erklärung",
+   "Adoption",
+   "Bescheinigung nach dem Vertriebenengesetz"
+  ],
+  "quote": "(1) Die deutsche Staatsangehörigkeit wird erworben 1. durch Geburt (§ 4), 2. durch Erklärung (§ 5), 3. durch Annahme als Kind (§ 6), 4. durch Ausstellung der Bescheinigung nach § 15 Absatz 1 oder 2 des Bundesvertriebenengesetzes (§ 7), 5. durch Einbürgerung (§§ 8 bis 16 und 40a).",
+  "src": "source:gesetze/stag__par-3.txt",
+  "p": 1,
+  "covers": [
+   "6.1"
+  ]
+ },
+ {
+  "id": "einb-geburt-deutsche-mutter",
+  "deck": "staatsangehoerigkeit",
+  "q": "Lina wird in Deutschland geboren. Ihre Mutter ist Deutsche, ihr Vater ist Brasilianer. Ist Lina Deutsche, oder müssen beide Eltern Deutsche sein?",
+  "a": "Lina ist Deutsche. Es reicht, wenn ein Elternteil die deutsche Staatsangehörigkeit besitzt.",
+  "key": [
+   "ein deutscher Elternteil reicht"
+  ],
+  "quote": "(1) Durch die Geburt erwirbt ein Kind die deutsche Staatsangehörigkeit, wenn ein Elternteil die deutsche Staatsangehörigkeit besitzt.",
+  "src": "source:gesetze/stag__par-4.txt",
+  "p": 1,
+  "covers": [
+   "6.1"
+  ]
+ },
+ {
+  "id": "einb-geburt-auslaendische-eltern",
+  "deck": "staatsangehoerigkeit",
+  "q": "Ein Kind wird in Deutschland geboren. Beide Eltern sind Ausländer. Der Vater lebt seit sechs Jahren rechtmäßig hier und hat ein unbefristetes Aufenthaltsrecht. Ist das Kind von Geburt an deutsch?",
+  "a": "Ja. Dafür muss ein Elternteil seit fünf Jahren rechtmäßig hier leben und ein unbefristetes Aufenthaltsrecht haben. Für Schweizer und ihre Familien reicht auch eine bestimmte Aufenthaltserlaubnis.",
+  "key": [
+   "ein Elternteil fünf Jahre rechtmäßig hier",
+   "unbefristetes Aufenthaltsrecht"
+  ],
+  "quote": "(3) Durch die Geburt im Inland erwirbt ein Kind ausländischer Eltern die deutsche Staatsangehörigkeit, wenn ein Elternteil 1. seit fünf Jahren rechtmäßig seinen gewöhnlichen Aufenthalt im Inland hat und 2. ein unbefristetes Aufenthaltsrecht oder als Staatsangehöriger der Schweiz oder dessen Familienangehöriger eine Aufenthaltserlaubnis auf Grund des Abkommens vom 21. Juni 1999 zwischen der Europäischen Gemeinschaft und ihren Mitgliedstaaten einerseits und der Schweizerischen Eidgenossenschaft andererseits über die Freizügigkeit (BGBl. 2001 II S. 810) besitzt.",
+  "src": "source:gesetze/stag__par-4.txt",
+  "p": 1,
+  "covers": [
+   "6.1"
+  ]
+ },
+ {
+  "id": "einb-adoption-vor-18",
+  "deck": "staatsangehoerigkeit",
+  "q": "Ein deutsches Paar hat den Antrag gestellt, den zehnjährigen Amir aus Marokko nach deutschem Recht zu adoptieren. Die Adoption wird wirksam. Welche Folge hat das für seine Staatsangehörigkeit?",
+  "a": "Amir wird Deutscher. Das gilt für Kinder, die beim Antrag auf Adoption noch keine 18 Jahre alt sind.",
+  "key": [
+   "Kind wird deutsch",
+   "beim Antrag unter 18"
+  ],
+  "quote": "Mit der nach den deutschen Gesetzen wirksamen Annahme als Kind durch einen Deutschen erwirbt das Kind, das im Zeitpunkt des Annahmeantrags das achtzehnte Lebensjahr noch nicht vollendet hat, die deutsche Staatsangehörigkeit.",
+  "src": "source:gesetze/stag__par-6.txt",
+  "p": 2,
+  "covers": [
+   "6.1"
+  ]
+ },
+ {
+  "id": "einb-findelkind",
+  "deck": "staatsangehoerigkeit",
+  "q": "In Deutschland wird ein Baby gefunden. Niemand kennt seine Eltern. Wie wird das Kind bei der Staatsangehörigkeit behandelt?",
+  "a": "Es gilt als Kind eines Deutschen, bis das Gegenteil bewiesen ist.",
+  "key": [
+   "gilt als Kind eines Deutschen",
+   "bis zum Beweis des Gegenteils"
+  ],
+  "quote": "(2) Ein Kind, das im Inland aufgefunden wird (Findelkind), gilt bis zum Beweis des Gegenteils als Kind eines Deutschen.",
+  "src": "source:gesetze/stag__par-4.txt",
+  "p": 3,
+  "covers": [
+   "6.1"
+  ]
+ },
+ {
+  "id": "einb-spaetaussiedler-werden-deutsch",
+  "deck": "staatsangehoerigkeit",
+  "q": "Wodurch bekommen Spätaussiedler die deutsche Staatsangehörigkeit? Gilt das auch für ihre Familie?",
+  "a": "Sie erwerben sie, wenn ihre Bescheinigung nach dem Bundesvertriebenengesetz ausgestellt wird. Das gilt auch für Familienangehörige, die in den Aufnahmebescheid einbezogen sind.",
+  "key": [
+   "mit Ausstellung der Bescheinigung",
+   "auch einbezogene Familie"
+  ],
+  "quote": "Spätaussiedler und die in den Aufnahmebescheid einbezogenen Familienangehörigen erwerben mit der Ausstellung der Bescheinigung nach § 15 Abs. 1 oder Abs. 2 des Bundesvertriebenengesetzes die deutsche Staatsangehörigkeit.",
+  "src": "source:gesetze/stag__par-7.txt",
+  "p": 2,
+  "covers": [
+   "6.1"
+  ]
+ },
+ {
+  "id": "einb-irrtum-zwoelf-jahre",
+  "deck": "staatsangehoerigkeit",
+  "q": "Seit 13 Jahren behandeln deutsche Behörden Frau Silva als Deutsche, sie hat auch einen Personalausweis. Jetzt zeigt sich: Das war ein Irrtum, für den sie nichts kann. Welche Staatsangehörigkeit hat sie?",
+  "a": "Die deutsche. Wer seit zwölf Jahren von deutschen Stellen als Deutscher behandelt wird und das nicht verschuldet hat, erwirbt die Staatsangehörigkeit.",
+  "key": [
+   "deutsch",
+   "zwölf Jahre",
+   "nicht selbst verschuldet"
+  ],
+  "quote": "(2) Die Staatsangehörigkeit erwirbt auch, wer seit zwölf Jahren von deutschen Stellen als deutscher Staatsangehöriger behandelt worden ist und dies nicht zu vertreten hat. Als deutscher Staatsangehöriger wird insbesondere behandelt, wem ein Staatsangehörigkeitsausweis, Reisepass oder Personalausweis ausgestellt wurde.",
+  "src": "source:gesetze/stag__par-3.txt",
+  "p": 3,
+  "covers": [
+   "6.1"
+  ]
+ },
+ {
+  "id": "einb-geburt-im-ausland-zweite-generation",
+  "deck": "staatsangehoerigkeit",
+  "q": "Eine Deutsche wurde 2002 in Kanada geboren und lebt dort. Sie bekommt dort ein Kind, der Vater ist Kanadier. Das Kind wäre nicht staatenlos. Was müssen die Eltern grundsätzlich tun, damit es die deutsche Staatsangehörigkeit durch die Geburt bekommt?",
+  "a": "Sie müssen innerhalb eines Jahres nach der Geburt beantragen, dass die Geburt im Geburtenregister beurkundet wird. Sonst erwirbt das Kind die deutsche Staatsangehörigkeit grundsätzlich nicht durch die Geburt.",
+  "key": [
+   "Antrag innerhalb eines Jahres",
+   "Geburt im Geburtenregister beurkunden"
+  ],
+  "quote": "(4) Die deutsche Staatsangehörigkeit wird nicht nach Absatz 1 erworben bei Geburt im Ausland, wenn der deutsche Elternteil nach dem 31. Dezember 1999 im Ausland geboren wurde und dort seinen gewöhnlichen Aufenthalt hat, es sei denn, das Kind würde sonst staatenlos. Die Rechtsfolge nach Satz 1 tritt nicht ein, wenn innerhalb eines Jahres nach der Geburt des Kindes ein Antrag nach § 36 des Personenstandsgesetzes auf Beurkundung der Geburt im Geburtenregister gestellt wird; zur Fristwahrung genügt es auch, wenn der Antrag in dieser Frist bei der zuständigen Auslandsvertretung eingeht.",
+  "src": "source:gesetze/stag__par-4.txt",
+  "p": 3,
+  "covers": [
+   "6.1"
+  ]
+ },
+ {
+  "id": "einb-einbuergerung-wirksam-mit-urkunde",
+  "deck": "staatsangehoerigkeit",
+  "q": "Das Amt ruft an: „Ihr Antrag auf Einbürgerung ist genehmigt.“ Bist du jetzt schon Deutscher?",
+  "a": "Noch nicht. Die Einbürgerung wird erst wirksam, wenn dir die Einbürgerungsurkunde ausgehändigt wird.",
+  "key": [
+   "erst mit Aushändigung der Urkunde"
+  ],
+  "quote": "Die Einbürgerung wird wirksam mit der Aushändigung der von der zuständigen Staatsangehörigkeitsbehörde ausgefertigten Einbürgerungsurkunde.",
+  "src": "source:gesetze/stag__par-16.txt",
+  "p": 1,
+  "covers": [
+   "6.1"
+  ]
+ },
+ {
+  "id": "einb-feierliches-bekenntnis",
+  "deck": "staatsangehoerigkeit",
+  "q": "Bevor du die Einbürgerungsurkunde bekommst, gibst du ein feierliches Bekenntnis ab. Was versprichst du darin?",
+  "a": "Dass du das Grundgesetz und die Gesetze der Bundesrepublik Deutschland achtest und alles unterlässt, was ihr schaden könnte.",
+  "key": [
+   "Grundgesetz und Gesetze achten",
+   "Deutschland nicht schaden"
+  ],
+  "quote": "Die Einbürgerung wird wirksam mit der Aushändigung der von der zuständigen Staatsangehörigkeitsbehörde ausgefertigten Einbürgerungsurkunde. Vor der Aushändigung ist folgendes feierliches Bekenntnis abzugeben: \"Ich erkläre feierlich, dass ich das Grundgesetz und die Gesetze der Bundesrepublik Deutschland achten und alles unterlassen werde, was ihr schaden könnte.\"; § 10 Abs. 1 Satz 2 gilt entsprechend.",
+  "src": "source:gesetze/stag__par-16.txt",
+  "p": 1,
+  "covers": [
+   "6.1"
+  ]
+ },
+ {
+  "id": "einb-fuenf-jahre-aufenthalt",
+  "deck": "staatsangehoerigkeit",
+  "q": "Wie viele Jahre muss ein Ausländer für die Einbürgerung nach § 10 StAG in der Regel rechtmäßig in Deutschland leben? Was muss außerdem geklärt sein?",
+  "a": "Fünf Jahre. Außerdem müssen seine Identität und Staatsangehörigkeit geklärt sein. Danach folgen im Gesetz noch weitere Voraussetzungen.",
+  "key": [
+   "fünf Jahre rechtmäßig hier",
+   "Identität geklärt"
+  ],
+  "quote": "(1) Ein Ausländer, der seit fünf Jahren rechtmäßig seinen gewöhnlichen Aufenthalt im Inland hat und handlungsfähig nach § 34 Satz 1 oder gesetzlich vertreten ist, ist auf Antrag einzubürgern, wenn seine Identität und Staatsangehörigkeit geklärt sind und er",
+  "src": "source:gesetze/stag__par-10.txt",
+  "p": 1,
+  "covers": [
+   "6.2"
+  ]
+ },
+ {
+  "id": "einb-bekenntnis-historische-verantwortung",
+  "deck": "staatsangehoerigkeit",
+  "q": "Wer nach § 10 StAG eingebürgert werden will, muss sich auch zu einer besonderen historischen Verantwortung Deutschlands bekennen. Wofür, und was soll dabei besonders geschützt werden?",
+  "a": "Für die nationalsozialistische Unrechtsherrschaft und ihre Folgen. Besonders geht es um den Schutz jüdischen Lebens. Man bekennt sich auch zum friedlichen Zusammenleben der Völker und zum Verbot von Angriffskriegen.",
+  "key": [
+   "Verantwortung für die NS-Herrschaft",
+   "Schutz jüdischen Lebens"
+  ],
+  "quote": "(1) Ein Ausländer, der seit fünf Jahren rechtmäßig seinen gewöhnlichen Aufenthalt im Inland hat und handlungsfähig nach § 34 Satz 1 oder gesetzlich vertreten ist, ist auf Antrag einzubürgern, wenn seine Identität und Staatsangehörigkeit geklärt sind und er […] 1a. sich zur besonderen historischen Verantwortung Deutschlands für die nationalsozialistische Unrechtsherrschaft und ihre Folgen, insbesondere für den Schutz jüdischen Lebens, sowie zum friedlichen Zusammenleben der Völker und dem Verbot der Führung eines Angriffskrieges bekennt,",
+  "src": "source:gesetze/stag__par-10.txt",
+  "p": 1,
+  "covers": [
+   "6.2"
+  ]
+ },
+ {
+  "id": "einb-lebensunterhalt-selbst-bestreiten",
+  "deck": "staatsangehoerigkeit",
+  "q": "Was verlangt das Gesetz beim Thema Geld, wenn du eingebürgert werden willst? Gibt es Ausnahmen?",
+  "a": "Du musst den Lebensunterhalt für dich und deine unterhaltsberechtigte Familie ohne Leistungen nach dem Zweiten oder Zwölften Buch Sozialgesetzbuch bezahlen können. In bestimmten Fällen wird davon abgesehen.",
+  "key": [
+   "Lebensunterhalt selbst sichern",
+   "ohne diese Sozialleistungen",
+   "Ausnahmen möglich"
+  ],
+  "quote": "(1) Ein Ausländer, der seit fünf Jahren rechtmäßig seinen gewöhnlichen Aufenthalt im Inland hat und handlungsfähig nach § 34 Satz 1 oder gesetzlich vertreten ist, ist auf Antrag einzubürgern, wenn seine Identität und Staatsangehörigkeit geklärt sind und er […] 3. den Lebensunterhalt für sich und seine unterhaltsberechtigten Familienangehörigen ohne Inanspruchnahme von Leistungen nach dem Zweiten oder Zwölften Buch Sozialgesetzbuch bestreiten kann; von dieser Voraussetzung wird abgesehen, wenn der Ausländer",
+  "src": "source:gesetze/stag__par-10.txt",
+  "p": 1,
+  "covers": [
+   "6.2"
+  ]
+ },
+ {
+  "id": "einb-vollzeit-ausnahme-lebensunterhalt",
+  "deck": "staatsangehoerigkeit",
+  "q": "Herr Ahmadi arbeitet seit zwei Jahren ohne Pause in Vollzeit. Der Lohn reicht für die große Familie nicht, deshalb bekommt sie zusätzlich Leistungen nach dem Zweiten Buch Sozialgesetzbuch. Scheitert seine Einbürgerung an dieser Geldfrage?",
+  "a": "Nein. Von dieser Voraussetzung wird abgesehen, wenn jemand in Vollzeit arbeitet und das in den letzten 24 Monaten mindestens 20 Monate lang getan hat.",
+  "key": [
+   "nein",
+   "Vollzeit",
+   "20 der letzten 24 Monate"
+  ],
+  "quote": "(1) Ein Ausländer, der seit fünf Jahren rechtmäßig seinen gewöhnlichen Aufenthalt im Inland hat und handlungsfähig nach § 34 Satz 1 oder gesetzlich vertreten ist, ist auf Antrag einzubürgern, wenn seine Identität und Staatsangehörigkeit geklärt sind und er […] 3. den Lebensunterhalt für sich und seine unterhaltsberechtigten Familienangehörigen ohne Inanspruchnahme von Leistungen nach dem Zweiten oder Zwölften Buch Sozialgesetzbuch bestreiten kann; von dieser Voraussetzung wird abgesehen, wenn der Ausländer […] b) in Vollzeit erwerbstätig ist und dies innerhalb der letzten 24 Monate mindestens 20 Monate war oder",
+  "src": "source:gesetze/stag__par-10.txt",
+  "p": 2,
+  "covers": [
+   "6.2"
+  ]
+ },
+ {
+  "id": "einb-sprachniveau-b1",
+  "deck": "staatsangehoerigkeit",
+  "q": "Welches Sprachniveau in Deutsch brauchst du grundsätzlich für die Einbürgerung?",
+  "a": "Stufe B1. Du musst die Anforderungen einer Sprachprüfung auf dieser Stufe erfüllen.",
+  "key": [
+   "B1"
+  ],
+  "quote": "(1) Ein Ausländer, der seit fünf Jahren rechtmäßig seinen gewöhnlichen Aufenthalt im Inland hat und handlungsfähig nach § 34 Satz 1 oder gesetzlich vertreten ist, ist auf Antrag einzubürgern, wenn seine Identität und Staatsangehörigkeit geklärt sind und er […] 6. über ausreichende Kenntnisse der deutschen Sprache verfügt und […] (4) Die Voraussetzungen des Absatzes 1 Satz 1 Nr. 6 liegen vor, wenn der Ausländer die Anforderungen einer Sprachprüfung der Stufe B 1 des Gemeinsamen Europäischen Referenzrahmens für Sprachen erfüllt.",
+  "src": "source:gesetze/stag__par-10.txt",
+  "p": 1,
+  "covers": [
+   "6.2"
+  ]
+ },
+ {
+  "id": "einb-sprache-kind-unter-16",
+  "deck": "staatsangehoerigkeit",
+  "q": "Die zwölfjährige Sofia soll eingebürgert werden. Muss sie für die Sprachkenntnisse eine B1-Prüfung schaffen?",
+  "a": "Nein. Bei Kindern, die bei der Einbürgerung noch keine 16 Jahre alt sind, genügt eine Sprachentwicklung, die zum Alter passt.",
+  "key": [
+   "nein",
+   "altersgemäße Sprachentwicklung"
+  ],
+  "quote": "6. über ausreichende Kenntnisse der deutschen Sprache verfügt und […] Bei einem minderjährigen Kind, das im Zeitpunkt der Einbürgerung das 16. Lebensjahr noch nicht vollendet hat, sind die Voraussetzungen des Absatzes 1 Satz 1 Nr. 6 bei einer altersgemäßen Sprachentwicklung erfüllt.",
+  "src": "source:gesetze/stag__par-10.txt",
+  "p": 3,
+  "covers": [
+   "6.2"
+  ]
+ },
+ {
+  "id": "einb-einbuergerungskurs-freiwillig",
+  "deck": "staatsangehoerigkeit",
+  "q": "Zur Vorbereitung auf den Einbürgerungstest gibt es Kurse. Musst du einen besuchen, und was weist der bestandene Test in der Regel nach?",
+  "a": "Der Kurs ist freiwillig. Der Test weist in der Regel nach, dass du die Rechts- und Gesellschaftsordnung und die Lebensverhältnisse in Deutschland kennst.",
+  "key": [
+   "Kurs freiwillig",
+   "Test zeigt Wissen über Recht, Gesellschaft und Leben"
+  ],
+  "quote": "7. über Kenntnisse der Rechts- und Gesellschaftsordnung und der Lebensverhältnisse in Deutschland verfügt. […] (5) Die Voraussetzungen des Absatzes 1 Satz 1 Nr. 7 sind in der Regel durch einen erfolgreichen Einbürgerungstest nachgewiesen. Zur Vorbereitung darauf werden Einbürgerungskurse angeboten; die Teilnahme daran ist nicht verpflichtend.",
+  "src": "source:gesetze/stag__par-10.txt",
+  "p": 2,
+  "covers": [
+   "6.2"
+  ]
+ },
+ {
+  "id": "einb-ausnahme-krankheit-alter",
+  "deck": "staatsangehoerigkeit",
+  "q": "Ein alter Mann kann wegen einer schweren Krankheit weder die Sprachkenntnisse noch das Wissen für den Test erwerben. Ist die Einbürgerung für ihn deshalb ausgeschlossen?",
+  "a": "Nein. Auf diese beiden Voraussetzungen wird verzichtet, wenn jemand sie wegen Krankheit, Behinderung oder aus Altersgründen nicht erfüllen kann.",
+  "key": [
+   "nein",
+   "Ausnahme bei Krankheit, Behinderung, Alter"
+  ],
+  "quote": "6. über ausreichende Kenntnisse der deutschen Sprache verfügt und 7. über Kenntnisse der Rechts- und Gesellschaftsordnung und der Lebensverhältnisse in Deutschland verfügt. […] (6) Von den Voraussetzungen des Absatzes 1 Satz 1 Nr. 6 und 7 wird abgesehen, wenn der Ausländer sie wegen einer körperlichen, geistigen oder seelischen Krankheit oder Behinderung oder altersbedingt nicht erfüllen kann.",
+  "src": "source:gesetze/stag__par-10.txt",
+  "p": 2,
+  "covers": [
+   "6.2"
+  ]
+ },
+ {
+  "id": "einb-kleine-geldstrafe",
+  "deck": "staatsangehoerigkeit",
+  "q": "Bora wurde einmal zu einer Geldstrafe von 40 Tagessätzen verurteilt, weil er etwas gestohlen hatte. Andere Strafen hat er nicht. Steht das seiner Einbürgerung im Weg?",
+  "a": "Nein. Geldstrafen bis zu 90 Tagessätzen bleiben außer Betracht. Das gilt aber nicht, wenn das Urteil ein antisemitisches, rassistisches oder anderes menschenverachtendes Motiv festgestellt hat.",
+  "key": [
+   "bis 90 Tagessätze unschädlich",
+   "nicht bei menschenverachtender Tat"
+  ],
+  "quote": "(1) Bei der Einbürgerung bleiben außer Betracht: […] 2. Verurteilungen zu Geldstrafe bis zu 90 Tagessätzen und […] Satz 1 findet keine Anwendung, wenn der Ausländer wegen einer rechtswidrigen antisemitischen, rassistischen oder sonstigen menschenverachtenden Tat im Sinne von § 46 Absatz 2 Satz 2 des Strafgesetzbuches zu einer Freiheits-, Geld- oder Jugendstrafe verurteilt und ein solcher Beweggrund im Rahmen des Urteils festgestellt worden ist.",
+  "src": "source:gesetze/stag__par-12a.txt",
+  "p": 2,
+  "covers": [
+   "6.2"
+  ]
+ },
+ {
+  "id": "einb-laufendes-strafverfahren",
+  "deck": "staatsangehoerigkeit",
+  "q": "Jemand hat die Einbürgerung beantragt. Dann wird wegen des Verdachts einer Straftat gegen ihn ermittelt. Was passiert mit seinem Antrag?",
+  "a": "Die Entscheidung wird ausgesetzt, bis das Verfahren abgeschlossen ist. Bei einer Verurteilung wartet das Amt, bis das Urteil rechtskräftig ist.",
+  "key": [
+   "Entscheidung wartet",
+   "bis das Verfahren beendet ist"
+  ],
+  "quote": "(3) Wird gegen einen Ausländer, der die Einbürgerung beantragt hat, wegen des Verdachts einer Straftat ermittelt, ist die Entscheidung über die Einbürgerung bis zum Abschluss des Verfahrens, im Falle der Verurteilung bis zum Eintritt der Rechtskraft des Urteils auszusetzen.",
+  "src": "source:gesetze/stag__par-12a.txt",
+  "p": 3,
+  "covers": [
+   "6.2"
+  ]
+ },
+ {
+  "id": "einb-ehe-mit-deutschen",
+  "deck": "staatsangehoerigkeit",
+  "q": "Aylin ist mit einem Deutschen verheiratet und will eingebürgert werden. Wie lange soll sie dafür rechtmäßig in Deutschland leben, und wie lange soll die Ehe bestehen?",
+  "a": "Drei Jahre Aufenthalt und zwei Jahre Ehe. Auch die übrigen Voraussetzungen der Einbürgerung gelten für sie.",
+  "key": [
+   "drei Jahre Aufenthalt",
+   "zwei Jahre Ehe"
+  ],
+  "quote": "(1) Ehegatten oder eingetragene Lebenspartner Deutscher sollen unter den Voraussetzungen des § 10 Absatz 1 eingebürgert werden, wenn sie seit drei Jahren ihren rechtmäßigen gewöhnlichen Aufenthalt im Inland haben und die Ehe oder eingetragene Lebenspartnerschaft seit zwei Jahren besteht.",
+  "src": "source:gesetze/stag__par-9.txt",
+  "p": 1,
+  "covers": [
+   "6.2"
+  ]
+ },
+ {
+  "id": "einb-familie-mit-einbuergern",
+  "deck": "staatsangehoerigkeit",
+  "q": "Herr Tran erfüllt alle Bedingungen und wird eingebürgert. Seine Frau und seine kleine Tochter leben erst seit zwei Jahren rechtmäßig hier. Müssen sie auf jeden Fall warten, bis sie fünf Jahre hier sind?",
+  "a": "Nein. Ehegatten und minderjährige Kinder können mit eingebürgert werden, auch wenn sie noch keine fünf Jahre rechtmäßig hier leben.",
+  "key": [
+   "können mit eingebürgert werden",
+   "auch vor fünf Jahren"
+  ],
+  "quote": "(2) Der Ehegatte oder eingetragene Lebenspartner und die minderjährigen Kinder des Ausländers können nach Maßgabe des Absatzes 1 mit eingebürgert werden, auch wenn sie sich noch nicht seit fünf Jahren rechtmäßig im Inland aufhalten.",
+  "src": "source:gesetze/stag__par-10.txt",
+  "p": 2,
+  "covers": [
+   "6.2"
+  ]
+ },
+ {
+  "id": "einb-ausschluss-mehrehe-gleichberechtigung",
+  "deck": "staatsangehoerigkeit",
+  "q": "Ein Bewerber zeigt durch sein Verhalten, dass er Frauen nicht als gleichberechtigt achtet. Ein anderer ist gleichzeitig mit zwei Frauen verheiratet. Können sie eingebürgert werden?",
+  "a": "Nein. In beiden Fällen ist die Einbürgerung ausgeschlossen.",
+  "key": [
+   "nein, ausgeschlossen",
+   "Missachtung der Gleichberechtigung",
+   "Ehe mit mehreren"
+  ],
+  "quote": "Die Einbürgerung ist ausgeschlossen, wenn […] 3. der Ausländer a) gleichzeitig mit mehreren Ehegatten verheiratet ist oder b) durch sein Verhalten zeigt, dass er die im Grundgesetz festgelegte Gleichberechtigung von Mann und Frau missachtet.",
+  "src": "source:gesetze/stag__par-11.txt",
+  "p": 1,
+  "covers": [
+   "6.2"
+  ]
+ },
+ {
+  "id": "einb-auslandsreise-sechs-monate",
+  "deck": "staatsangehoerigkeit",
+  "q": "Priya lebt in Deutschland und pflegt vier Monate lang ihre Mutter in Indien. Seit sie hier lebt, war sie sonst nie im Ausland. Beginnt die Zeit, die sie für die Einbürgerung braucht, deshalb neu?",
+  "a": "Nein. Auslandsaufenthalte bis zu sechs Monaten unterbrechen den gewöhnlichen Aufenthalt nicht. Sind Auslandszeiten länger als die Hälfte der nötigen Aufenthaltsdauer, gilt das in der Regel nicht mehr.",
+  "key": [
+   "nein",
+   "bis sechs Monate keine Unterbrechung"
+  ],
+  "quote": "(1) Der gewöhnliche Aufenthalt im Inland wird durch Aufenthalte bis zu sechs Monaten im Ausland nicht unterbrochen. […] Der gewöhnliche Aufenthalt im Inland besteht abweichend von den Sätzen 1 bis 4 in der Regel nicht mehr fort, wenn die Auslandsaufenthalte die Hälfte der Aufenthaltsdauer, die im Fall des § 4 Absatz 3 Satz 1 Nummer 1 oder für eine Einbürgerung jeweils erforderlich ist, überschreiten.",
+  "src": "source:gesetze/stag__par-12b.txt",
+  "p": 3,
+  "covers": [
+   "6.2"
+  ]
+ },
+ {
+  "id": "einb-antrag-ab-16",
+  "deck": "staatsangehoerigkeit",
+  "q": "Ab welchem Alter kannst du im Verfahren zur Staatsangehörigkeit grundsätzlich selbst handeln, zum Beispiel einen Antrag stellen?",
+  "a": "Ab 16 Jahren. Ausnahmen gelten für Menschen, die geschäftsunfähig sind oder in dieser Sache einen Betreuer mit Einwilligungsvorbehalt haben.",
+  "key": [
+   "ab 16 Jahren"
+  ],
+  "quote": "Fähig zur Vornahme von Verfahrenshandlungen nach diesem Gesetz ist, wer das 16. Lebensjahr vollendet hat, sofern er nicht nach Maßgabe des Bürgerlichen Gesetzbuches geschäftsunfähig ist oder für ihn in dieser Angelegenheit ein Betreuer bestellt und ein Einwilligungsvorbehalt nach § 1825 des Bürgerlichen Gesetzbuches angeordnet ist.",
+  "src": "source:gesetze/stag__par-34.txt",
+  "p": 2,
+  "covers": [
+   "6.2"
+  ]
+ },
+ {
+  "id": "einb-gebuehr-einbuergerung",
+  "deck": "staatsangehoerigkeit",
+  "q": "Was kostet die Einbürgerung grundsätzlich an Gebühr? Und was kostet sie grundsätzlich für ein minderjähriges Kind ohne eigene Einkünfte, das mit eingebürgert wird?",
+  "a": "255 Euro. Für das Kind sind es 51 Euro.",
+  "key": [
+   "255 Euro",
+   "Kind 51 Euro"
+  ],
+  "quote": "(2) Gebühren werden erhoben für: | 1. | die Einbürgerung in Höhe von | 255 Euro […] Die Gebühr ermäßigt sich für ein minderjähriges Kind, das miteingebürgert wird und das keine eigenen Einkünfte im Sinne des Einkommensteuergesetzes hat, auf 51 Euro.",
+  "src": "source:gesetze/stag__par-38.txt",
+  "p": 2,
+  "covers": [
+   "6.2"
+  ]
+ },
+ {
+  "id": "einb-gruende-fuer-verlust",
+  "deck": "staatsangehoerigkeit",
+  "q": "Die deutsche Staatsangehörigkeit kann verloren gehen. Nenne zwei der Gründe aus § 17 Absatz 1 StAG.",
+  "a": "Verzicht, Eintritt in die Streitkräfte eines ausländischen Staates, Beteiligung an Kämpfen einer Terrorgruppe im Ausland oder die Rücknahme einer rechtswidrigen Entscheidung.",
+  "key": [
+   "Verzicht",
+   "fremde Armee",
+   "Terrorkampf im Ausland",
+   "Rücknahme"
+  ],
+  "quote": "(1) Die deutsche Staatsangehörigkeit geht verloren 1. durch Verzicht (§ 26), 2. durch Eintritt in die Streitkräfte oder einen vergleichbaren bewaffneten Verband eines ausländischen Staates oder durch konkrete Beteiligung an Kampfhandlungen einer terroristischen Vereinigung im Ausland (§ 28) oder 3. durch Rücknahme eines rechtswidrigen Verwaltungsaktes (§ 35).",
+  "src": "source:gesetze/stag__par-17.txt",
+  "p": 1,
+  "covers": [
+   "6.4"
+  ]
+ },
+ {
+  "id": "einb-verzicht-nur-bei-mehreren",
+  "deck": "staatsangehoerigkeit",
+  "q": "Karim hat nur die deutsche Staatsangehörigkeit und möchte auf sie verzichten. Kann er das?",
+  "a": "Nein. Verzichten kann ein Deutscher nur, wenn er mehrere Staatsangehörigkeiten hat. Dann muss er den Verzicht schriftlich erklären, und die Behörde muss ihn genehmigen.",
+  "key": [
+   "nur mit mehreren Staatsangehörigkeiten",
+   "schriftlich",
+   "mit Genehmigung"
+  ],
+  "quote": "(1) Ein Deutscher kann auf seine Staatsangehörigkeit verzichten, wenn er mehrere Staatsangehörigkeiten besitzt. Der Verzicht ist schriftlich zu erklären. (2) Die Verzichtserklärung bedarf der Genehmigung der zuständigen Staatsangehörigkeitsbehörde.",
+  "src": "source:gesetze/stag__par-26.txt",
+  "p": 2,
+  "covers": [
+   "6.4"
+  ]
+ },
+ {
+  "id": "einb-fremde-armee",
+  "deck": "staatsangehoerigkeit",
+  "q": "Ein Erwachsener ist Deutscher und hat noch eine zweite Staatsangehörigkeit. Er geht freiwillig zur Armee des anderen Staates. Das Verteidigungsministerium hat nicht zugestimmt, und kein Vertrag erlaubt es ihm. Welche Folge droht?",
+  "a": "Er verliert die deutsche Staatsangehörigkeit, außer er würde dadurch staatenlos. Für Minderjährige gilt das nicht.",
+  "key": [
+   "Verlust der Staatsangehörigkeit",
+   "nicht bei Staatenlosigkeit"
+  ],
+  "quote": "(1) Ein Deutscher, der 1. auf Grund freiwilliger Verpflichtung ohne eine Zustimmung des Bundesministeriums der Verteidigung oder der von ihm bezeichneten Stelle in die Streitkräfte oder einen vergleichbaren bewaffneten Verband eines ausländischen Staates, dessen Staatsangehörigkeit er besitzt, eintritt oder 2. sich an Kampfhandlungen einer terroristischen Vereinigung im Ausland konkret beteiligt, verliert die deutsche Staatsangehörigkeit, es sei denn, er würde sonst staatenlos. (2) Der Verlust nach Absatz 1 tritt nicht ein, 1. wenn der Deutsche noch minderjährig ist oder,",
+  "src": "source:gesetze/stag__par-28.txt",
+  "p": 2,
+  "covers": [
+   "6.4"
+  ]
+ },
+ {
+  "id": "einb-ruecknahme-nach-taeuschung",
+  "deck": "staatsangehoerigkeit",
+  "q": "Jemand hat beim Antrag absichtlich über wichtige Dinge gelogen und wurde nur deshalb eingebürgert. Kann ihm die Einbürgerung wieder genommen werden? Wie lange?",
+  "a": "Ja. Eine rechtswidrige Einbürgerung kann nach einer solchen Täuschung zurückgenommen werden. Das geht nur bis zehn Jahre nach der Bekanntgabe der Einbürgerung.",
+  "key": [
+   "ja, Rücknahme möglich",
+   "bis zehn Jahre danach"
+  ],
+  "quote": "(1) Eine rechtswidrige Einbürgerung kann nur zurückgenommen werden, wenn der Verwaltungsakt durch arglistige Täuschung, Drohung oder Bestechung oder durch vorsätzlich unrichtige oder unvollständige Angaben, die wesentlich für seinen Erlass gewesen sind, erwirkt worden ist. […] (3) Die Rücknahme darf nur bis zum Ablauf von zehn Jahren nach der Bekanntgabe der Einbürgerung erfolgen.",
+  "src": "source:gesetze/stag__par-35.txt",
+  "p": 1,
+  "covers": [
+   "6.4"
+  ]
+ },
+ {
+  "id": "einb-sperrfrist-zehn-jahre",
+  "deck": "staatsangehoerigkeit",
+  "q": "Das Amt stellt im Verfahren fest, dass ein Bewerber absichtlich falsche Angaben zu wichtigen Voraussetzungen gemacht hat. Kann er es im nächsten Jahr einfach neu versuchen?",
+  "a": "Nein. Die Einbürgerung ist dann für zehn Jahre ausgeschlossen.",
+  "key": [
+   "nein",
+   "zehn Jahre Sperre"
+  ],
+  "quote": "Die Einbürgerung ist für die Dauer von zehn Jahren ausgeschlossen, wenn […] 2. die zuständige Staatsangehörigkeitsbehörde im Einbürgerungsverfahren feststellt, dass ein Antragsteller, um für sich oder einen anderen eine Einbürgerung zu erwirken, arglistig getäuscht, gedroht oder bestochen hat oder vorsätzlich unrichtige oder unvollständige Angaben zu wesentlichen Voraussetzungen der Einbürgerung gemacht oder benutzt hat.",
+  "src": "source:gesetze/stag__par-35a.txt",
+  "p": 2,
+  "covers": [
+   "6.4"
+  ]
+ },
+ {
+  "id": "einb-falsche-angaben-strafbar",
+  "deck": "staatsangehoerigkeit",
+  "q": "Eine Frau macht falsche Angaben zu wesentlichen Voraussetzungen, um die Einbürgerung zu erschleichen. Welche Strafe droht ihr? Wäre es anders, wenn die Angaben nur unvollständig wären?",
+  "a": "Es drohen bis zu fünf Jahre Freiheitsstrafe oder eine Geldstrafe. Für unvollständige Angaben gilt das Gleiche.",
+  "key": [
+   "bis fünf Jahre Haft oder Geldstrafe",
+   "auch bei unvollständigen Angaben"
+  ],
+  "quote": "Mit Freiheitsstrafe bis zu fünf Jahren oder mit Geldstrafe wird bestraft, wer unrichtige oder unvollständige Angaben zu wesentlichen Voraussetzungen der Einbürgerung macht oder benutzt, um für sich oder einen anderen eine Einbürgerung zu erschleichen.",
+  "src": "source:gesetze/stag__par-42.txt",
+  "p": 2,
+  "covers": [
+   "6.4"
+  ]
+ }
+]

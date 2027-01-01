@@ -1,0 +1,138 @@
+{
+ "exam_code": "AI-901",
+ "source": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ai-901",
+ "fetched": "2027-01-01",
+ "note": "Topics in our own short words after the official description.",
+ "domains": [
+  {
+   "id": "1",
+   "title": "AI concepts and capabilities",
+   "weight": "40–45",
+   "tasks": [
+    {
+     "id": "1.1",
+     "title": "Fairness"
+    },
+    {
+     "id": "1.2",
+     "title": "Reliability and safety"
+    },
+    {
+     "id": "1.3",
+     "title": "Privacy and security"
+    },
+    {
+     "id": "1.4",
+     "title": "Inclusiveness"
+    },
+    {
+     "id": "1.5",
+     "title": "Transparency"
+    },
+    {
+     "id": "1.6",
+     "title": "Accountability"
+    },
+    {
+     "id": "1.7",
+     "title": "How generative AI models work"
+    },
+    {
+     "id": "1.8",
+     "title": "Choosing a model by its capabilities"
+    },
+    {
+     "id": "1.9",
+     "title": "Deployment options and configuration parameters"
+    },
+    {
+     "id": "1.10",
+     "title": "Scenarios for common AI workloads"
+    },
+    {
+     "id": "1.11",
+     "title": "Text analysis: key terms, entities, sentiment, summaries"
+    },
+    {
+     "id": "1.12",
+     "title": "Speech recognition and speech synthesis"
+    },
+    {
+     "id": "1.13",
+     "title": "Computer vision and image generation"
+    },
+    {
+     "id": "1.14",
+     "title": "Extracting information from text, images, audio and video"
+    }
+   ]
+  },
+  {
+   "id": "2",
+   "title": "AI solutions with Microsoft Foundry",
+   "weight": "55–60",
+   "tasks": [
+    {
+     "id": "2.1",
+     "title": "System prompts and user prompts"
+    },
+    {
+     "id": "2.2",
+     "title": "Deploying a model and using it in the Foundry portal"
+    },
+    {
+     "id": "2.3",
+     "title": "A small chat client with the Foundry SDK"
+    },
+    {
+     "id": "2.4",
+     "title": "Building and testing a single agent in the portal"
+    },
+    {
+     "id": "2.5",
+     "title": "A small client application for an agent"
+    },
+    {
+     "id": "2.6",
+     "title": "A small application with text analysis"
+    },
+    {
+     "id": "2.7",
+     "title": "Answering spoken prompts with a multimodal model"
+    },
+    {
+     "id": "2.8",
+     "title": "A small application with Azure Speech"
+    },
+    {
+     "id": "2.9",
+     "title": "Interpreting images in prompts with a multimodal model"
+    },
+    {
+     "id": "2.10",
+     "title": "Creating images and video with generative models"
+    },
+    {
+     "id": "2.11",
+     "title": "A small application with vision"
+    },
+    {
+     "id": "2.12",
+     "title": "Documents and forms with Content Understanding"
+    },
+    {
+     "id": "2.13",
+     "title": "Images with Content Understanding"
+    },
+    {
+     "id": "2.14",
+     "title": "Audio and video with Content Understanding"
+    },
+    {
+     "id": "2.15",
+     "title": "A small information-extraction application"
+    }
+   ]
+  }
+ ]
+}

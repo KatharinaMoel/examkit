@@ -1,0 +1,747 @@
+{
+ "exam_code": "Part 107",
+ "source": "https://www.faa.gov/training_testing/testing/acs/uas_acs.pdf",
+ "fetched": "2027-01-01",
+ "note": "Codes and topics of the Airman Certification Standards FAA-S-ACS-10B (US government work).",
+ "domains": [
+  {
+   "id": "I",
+   "title": "Regulations",
+   "weight": "15–25",
+   "tasks": [
+    {
+     "id": "I.A.K1",
+     "title": "Applicability of 14 CFR part 107 to small unmanned aircraft operations"
+    },
+    {
+     "id": "I.A.K2",
+     "title": "Definitions used in 14 CFR part 107"
+    },
+    {
+     "id": "I.A.K3",
+     "title": "The ramifications of falsification, reproduction, or alteration of a certificate, rating, authorization, record, or report"
+    },
+    {
+     "id": "I.A.K4",
+     "title": "Accident reporting"
+    },
+    {
+     "id": "I.A.K5",
+     "title": "Inspection, testing, and demonstration of compliance"
+    },
+    {
+     "id": "I.A.K6",
+     "title": "Multiple category sUAS"
+    },
+    {
+     "id": "I.A.K7",
+     "title": "Record retention"
+    },
+    {
+     "id": "I.A.K8",
+     "title": "Previously manufactured sUAS"
+    },
+    {
+     "id": "I.B.K1",
+     "title": "Registration requirements for sUAS"
+    },
+    {
+     "id": "I.B.K2",
+     "title": "Requirement for the sUAS to be in a condition for safe operation"
+    },
+    {
+     "id": "I.B.K3",
+     "title": "Medical condition(s) that would interfere with safe operation of an sUAS"
+    },
+    {
+     "id": "I.B.K4",
+     "title": "Responsibility and authority of the remote PIC"
+    },
+    {
+     "id": "I.B.K4a",
+     "title": "Responsibility and authority of the remote PIC: Allowing a person other than the remote PIC to manipulate the flight controls"
+    },
+    {
+     "id": "I.B.K5",
+     "title": "Regulatory deviation and reporting requirements for in-flight emergencies"
+    },
+    {
+     "id": "I.B.K6",
+     "title": "Hazardous operations"
+    },
+    {
+     "id": "I.B.K6a",
+     "title": "Hazardous operations: Careless or reckless"
+    },
+    {
+     "id": "I.B.K6b",
+     "title": "Hazardous operations: Dropping an object"
+    },
+    {
+     "id": "I.B.K7",
+     "title": "Operating from a moving aircraft or moving land- or water-borne vehicle"
+    },
+    {
+     "id": "I.B.K8",
+     "title": "Alcohol or drugs and the provisions on prohibition of use"
+    },
+    {
+     "id": "I.B.K9",
+     "title": "Daylight operations"
+    },
+    {
+     "id": "I.B.K10",
+     "title": "Visual line of sight (VLOS) aircraft operations"
+    },
+    {
+     "id": "I.B.K11",
+     "title": "Requirements when a visual observer is used"
+    },
+    {
+     "id": "I.B.K12",
+     "title": "Prohibition of operating multiple sUAS"
+    },
+    {
+     "id": "I.B.K13",
+     "title": "Prohibition of carrying hazardous material"
+    },
+    {
+     "id": "I.B.K14",
+     "title": "Staying safely away from other aircraft and right-of-way rules"
+    },
+    {
+     "id": "I.B.K14a",
+     "title": "Staying safely away from other aircraft and right-of-way rules: See and avoid other aircraft and other potential hazard considerations of the remote PIC"
+    },
+    {
+     "id": "I.B.K15",
+     "title": "Operations over human beings (Refer to Area of Operation I, Task E)"
+    },
+    {
+     "id": "I.B.K16",
+     "title": "Prior authorization required for operation in certain airspace"
+    },
+    {
+     "id": "I.B.K17",
+     "title": "Operating in the vicinity of airports"
+    },
+    {
+     "id": "I.B.K18",
+     "title": "Operating in prohibited or restricted areas"
+    },
+    {
+     "id": "I.B.K19",
+     "title": "Flight restrictions in the proximity of certain areas designated by notice to airmen (NOTAM)"
+    },
+    {
+     "id": "I.B.K20",
+     "title": "Preflight familiarization, inspection, and actions for aircraft operations"
+    },
+    {
+     "id": "I.B.K21",
+     "title": "Operating limitations for sUAS"
+    },
+    {
+     "id": "I.B.K21a",
+     "title": "Operating limitations for sUAS: Maximum groundspeed"
+    },
+    {
+     "id": "I.B.K21b",
+     "title": "Operating limitations for sUAS: Altitude limitations"
+    },
+    {
+     "id": "I.B.K21c",
+     "title": "Operating limitations for sUAS: Minimum visibility"
+    },
+    {
+     "id": "I.B.K21d",
+     "title": "Operating limitations for sUAS: Cloud clearance requirements"
+    },
+    {
+     "id": "I.B.K22",
+     "title": "Requirements for a Remote Pilot Certificate with an sUAS rating"
+    },
+    {
+     "id": "I.B.K23",
+     "title": "Automated operations"
+    },
+    {
+     "id": "I.B.K24",
+     "title": "Civil twilight operations"
+    },
+    {
+     "id": "I.B.K25",
+     "title": "Night operations"
+    },
+    {
+     "id": "I.B.K26",
+     "title": "Transportation of property"
+    },
+    {
+     "id": "I.B.K27",
+     "title": "ATC transponder equipment prohibition"
+    },
+    {
+     "id": "I.B.K28",
+     "title": "ADS-B Out prohibition"
+    },
+    {
+     "id": "I.C.K1",
+     "title": "Offenses involving alcohol or drugs"
+    },
+    {
+     "id": "I.C.K2",
+     "title": "The consequences of refusing to submit to a drug or alcohol test or to furnish test results"
+    },
+    {
+     "id": "I.C.K3",
+     "title": "The eligibility requirements for a Remote Pilot Certificate with an sUAS rating"
+    },
+    {
+     "id": "I.C.K4",
+     "title": "Aeronautical knowledge recency"
+    },
+    {
+     "id": "I.D.K1",
+     "title": "Waiver policy and requirements"
+    },
+    {
+     "id": "I.E.K1",
+     "title": "Remote pilot responsibilities when operating over people"
+    },
+    {
+     "id": "I.E.K2",
+     "title": "Operations over people at night"
+    },
+    {
+     "id": "I.E.K3",
+     "title": "Category of operations, including"
+    },
+    {
+     "id": "I.E.K3a",
+     "title": "Category of operations: Category 1"
+    },
+    {
+     "id": "I.E.K3b",
+     "title": "Category of operations: Category 2"
+    },
+    {
+     "id": "I.E.K3c",
+     "title": "Category of operations: Category 3"
+    },
+    {
+     "id": "I.E.K3d",
+     "title": "Category of operations: Category 4"
+    },
+    {
+     "id": "I.E.K4",
+     "title": "Selecting an operational area"
+    },
+    {
+     "id": "I.E.K5",
+     "title": "Minimum distances from a person"
+    },
+    {
+     "id": "I.E.K6",
+     "title": "Operations over moving vehicles"
+    },
+    {
+     "id": "I.E.K7",
+     "title": "Modifications to an sUAS"
+    },
+    {
+     "id": "I.E.K8",
+     "title": "Closed and restricted access sites"
+    },
+    {
+     "id": "I.E.K9",
+     "title": "Remote Pilot operating instructions"
+    },
+    {
+     "id": "I.E.K10",
+     "title": "Required components and Category declaration"
+    },
+    {
+     "id": "I.E.K11",
+     "title": "Optional components"
+    },
+    {
+     "id": "I.E.K12",
+     "title": "Applicant produced, designed, or modified sUAS for operations over people"
+    },
+    {
+     "id": "I.E.K13",
+     "title": "Declaration of Compliance (DoC)"
+    },
+    {
+     "id": "I.E.K14",
+     "title": "Maintenance of an sUAS that is eligible for operations over people"
+    },
+    {
+     "id": "I.E.K15",
+     "title": "Means of Compliance (MoC)"
+    },
+    {
+     "id": "I.E.K16",
+     "title": "Impact kinetic energy"
+    },
+    {
+     "id": "I.E.K17",
+     "title": "Exposed rotating parts"
+    },
+    {
+     "id": "I.F.K1",
+     "title": "Standard remote identification"
+    },
+    {
+     "id": "I.F.K2",
+     "title": "Alternative remote identification"
+    },
+    {
+     "id": "I.F.K3",
+     "title": "Operations for aeronautical research"
+    },
+    {
+     "id": "I.F.K4",
+     "title": "ADS-B Out"
+    },
+    {
+     "id": "I.F.K5",
+     "title": "Confirmation of identification"
+    },
+    {
+     "id": "I.F.K6",
+     "title": "Minimum message elements broadcast for remote identification"
+    },
+    {
+     "id": "I.F.K7",
+     "title": "Product labeling"
+    }
+   ]
+  },
+  {
+   "id": "II",
+   "title": "Airspace and requirements",
+   "weight": "15–25",
+   "tasks": [
+    {
+     "id": "II.A.K1",
+     "title": "General airspace"
+    },
+    {
+     "id": "II.A.K1a",
+     "title": "General airspace: Class B controlled airspace"
+    },
+    {
+     "id": "II.A.K1b",
+     "title": "General airspace: Class C controlled airspace"
+    },
+    {
+     "id": "II.A.K1c",
+     "title": "General airspace: Class D controlled airspace"
+    },
+    {
+     "id": "II.A.K1d",
+     "title": "General airspace: Class E controlled airspace"
+    },
+    {
+     "id": "II.A.K1e",
+     "title": "General airspace: Class G uncontrolled airspace"
+    },
+    {
+     "id": "II.A.K2",
+     "title": "Special-use airspace, such as prohibited, restricted, warning areas, military operation areas, alert areas, and controlled firing areas"
+    },
+    {
+     "id": "II.A.K3",
+     "title": "Other airspace areas, such as Airport Advisory Services, Military Training Routes (MTRs), Temporary Flight Restrictions (TFRs), Parachute Jump Operations, Terminal Radar Service Areas (TRSAs), National Security Areas (NSA) and Visual Flight Rules (VFR) routes"
+    },
+    {
+     "id": "II.A.K4",
+     "title": "Air Traffic Control (ATC) and the NAS"
+    },
+    {
+     "id": "II.B.K1",
+     "title": "Basic weather minimums"
+    },
+    {
+     "id": "II.B.K2",
+     "title": "ATC authorizations and related operating limitations"
+    },
+    {
+     "id": "II.B.K3",
+     "title": "Operations near airports"
+    },
+    {
+     "id": "II.B.K4",
+     "title": "Potential flight hazards"
+    },
+    {
+     "id": "II.B.K4a",
+     "title": "Potential flight hazards: Common aircraft accident causal factors"
+    },
+    {
+     "id": "II.B.K4b",
+     "title": "Potential flight hazards: Avoid flight beneath unmanned balloons"
+    },
+    {
+     "id": "II.B.K4c",
+     "title": "Potential flight hazards: Emergency airborne inspection of other aircraft"
+    },
+    {
+     "id": "II.B.K4d",
+     "title": "Potential flight hazards: Precipitation static"
+    },
+    {
+     "id": "II.B.K4e",
+     "title": "Potential flight hazards: Light amplification by stimulated emission of radiation (laser) operations and reporting illumination of aircraft"
+    },
+    {
+     "id": "II.B.K4f",
+     "title": "Potential flight hazards: Avoiding flight in the vicinity of thermal plumes such as smoke stacks and cooling towers"
+    },
+    {
+     "id": "II.B.K4g",
+     "title": "Potential flight hazards: Flying in the wire environment"
+    },
+    {
+     "id": "II.B.K5",
+     "title": "The NOTAM system, including how to obtain an established NOTAM through Flight Service"
+    },
+    {
+     "id": "II.B.K6",
+     "title": "Operator equipment for night flight"
+    },
+    {
+     "id": "II.B.K7",
+     "title": "Ground structures and ground structure lighting"
+    },
+    {
+     "id": "II.B.K8",
+     "title": "Hazards on the ground that do not have lighting"
+    },
+    {
+     "id": "II.B.K9",
+     "title": "Manned aircraft lighting"
+    },
+    {
+     "id": "II.B.K10",
+     "title": "sUAS lighting requirements"
+    }
+   ]
+  },
+  {
+   "id": "III",
+   "title": "Weather",
+   "weight": "11–16",
+   "tasks": [
+    {
+     "id": "III.A.K1",
+     "title": "Internet weather briefing and sources of weather available for flight planning purposes"
+    },
+    {
+     "id": "III.A.K2",
+     "title": "Aviation routine weather reports (METAR)"
+    },
+    {
+     "id": "III.A.K3",
+     "title": "Terminal aerodrome forecasts (TAF)"
+    },
+    {
+     "id": "III.A.K4",
+     "title": "Weather charts"
+    },
+    {
+     "id": "III.A.K5",
+     "title": "Automated surface observing systems (ASOS) and automated weather observing systems (AWOS)"
+    },
+    {
+     "id": "III.B.K1",
+     "title": "Weather factors and their effects on performance"
+    },
+    {
+     "id": "III.B.K1a",
+     "title": "Weather factors and their effects on performance: Density altitude"
+    },
+    {
+     "id": "III.B.K1b",
+     "title": "Weather factors and their effects on performance: Wind and currents"
+    },
+    {
+     "id": "III.B.K1c",
+     "title": "Weather factors and their effects on performance: Atmospheric stability, pressure, and temperature"
+    },
+    {
+     "id": "III.B.K1d",
+     "title": "Weather factors and their effects on performance: Air masses and fronts"
+    },
+    {
+     "id": "III.B.K1e",
+     "title": "Weather factors and their effects on performance: Thunderstorms and microbursts"
+    },
+    {
+     "id": "III.B.K1f",
+     "title": "Weather factors and their effects on performance: Tornadoes"
+    },
+    {
+     "id": "III.B.K1g",
+     "title": "Weather factors and their effects on performance: Icing"
+    },
+    {
+     "id": "III.B.K1h",
+     "title": "Weather factors and their effects on performance: Hail"
+    },
+    {
+     "id": "III.B.K1i",
+     "title": "Weather factors and their effects on performance: Fog"
+    },
+    {
+     "id": "III.B.K1j",
+     "title": "Weather factors and their effects on performance: Ceiling and visibility"
+    },
+    {
+     "id": "III.B.K1k",
+     "title": "Weather factors and their effects on performance: Lightning"
+    }
+   ]
+  },
+  {
+   "id": "IV",
+   "title": "Loading and performance",
+   "weight": "7–11",
+   "tasks": [
+    {
+     "id": "IV.A.K1",
+     "title": "General loading and performance, including"
+    },
+    {
+     "id": "IV.A.K1a",
+     "title": "General loading and performance: Effects of loading changes"
+    },
+    {
+     "id": "IV.A.K1b",
+     "title": "General loading and performance: Balance, stability, and center of gravity"
+    },
+    {
+     "id": "IV.A.K2",
+     "title": "Importance and use of performance data to calculate the effect on the aircraft’s performance of an sUAS"
+    }
+   ]
+  },
+  {
+   "id": "V",
+   "title": "Operations",
+   "weight": "35–45",
+   "tasks": [
+    {
+     "id": "V.A.K1",
+     "title": "Airport operations with and without an operating control tower"
+    },
+    {
+     "id": "V.A.K2",
+     "title": "The description and use of a Common Traffic Advisory Frequency (CTAF) to monitor manned aircraft communications"
+    },
+    {
+     "id": "V.A.K3",
+     "title": "Recommended traffic advisory procedures used by manned aircraft pilots such as self-announcing of position and intentions"
+    },
+    {
+     "id": "V.A.K4",
+     "title": "Aeronautical advisory communication station (UNICOM) and associated communication procedures used by manned aircraft pilots"
+    },
+    {
+     "id": "V.A.K5",
+     "title": "Automatic Terminal Information Service (ATIS)"
+    },
+    {
+     "id": "V.A.K6",
+     "title": "Aircraft call signs and registration numbers"
+    },
+    {
+     "id": "V.A.K7",
+     "title": "The phonetic alphabet"
+    },
+    {
+     "id": "V.A.K8",
+     "title": "Phraseology: altitudes, directions, speed, and time"
+    },
+    {
+     "id": "V.B.K1",
+     "title": "Types of airports such as towered, uncontrolled towered, heliport, and seaplane bases"
+    },
+    {
+     "id": "V.B.K2",
+     "title": "ATC towers, such as ensuring the remote pilot can monitor and interpret ATC communications to improve situational awareness"
+    },
+    {
+     "id": "V.B.K3",
+     "title": "Runway markings and signage"
+    },
+    {
+     "id": "V.B.K4",
+     "title": "Traffic patterns used by manned aircraft pilots"
+    },
+    {
+     "id": "V.B.K5",
+     "title": "Security Identification Display Areas (SIDA)"
+    },
+    {
+     "id": "V.B.K6",
+     "title": "Sources for airport data"
+    },
+    {
+     "id": "V.B.K6a",
+     "title": "Sources for airport data: Aeronautical charts"
+    },
+    {
+     "id": "V.B.K6b",
+     "title": "Sources for airport data: Chart Supplements"
+    },
+    {
+     "id": "V.B.K7",
+     "title": "Avoiding bird and wildlife hazards and reporting collisions between aircraft and wildlife"
+    },
+    {
+     "id": "V.B.K8",
+     "title": "Airport and seaplane base lighting"
+    },
+    {
+     "id": "V.C.K1",
+     "title": "Emergency planning and communication"
+    },
+    {
+     "id": "V.C.K2",
+     "title": "Characteristics and potential hazards of lithium batteries"
+    },
+    {
+     "id": "V.C.K2a",
+     "title": "Characteristics and potential hazards of lithium batteries: Safe transportation such as proper inspection and handling"
+    },
+    {
+     "id": "V.C.K2b",
+     "title": "Characteristics and potential hazards of lithium batteries: Safe charging"
+    },
+    {
+     "id": "V.C.K2c",
+     "title": "Characteristics and potential hazards of lithium batteries: Safe usage"
+    },
+    {
+     "id": "V.C.K2d",
+     "title": "Characteristics and potential hazards of lithium batteries: Risks of fires involving lithium batteries"
+    },
+    {
+     "id": "V.C.K3",
+     "title": "Loss of aircraft control link and fly-aways"
+    },
+    {
+     "id": "V.C.K4",
+     "title": "Loss of Global Positioning System (GPS) signal during flight and potential consequences"
+    },
+    {
+     "id": "V.C.K5",
+     "title": "Frequency spectrums and associated limitations"
+    },
+    {
+     "id": "V.C.K6",
+     "title": "Procedures for operations over people"
+    },
+    {
+     "id": "V.C.K7",
+     "title": "Procedures for operations at night"
+    },
+    {
+     "id": "V.D.K1",
+     "title": "Aeronautical decision-making (ADM)"
+    },
+    {
+     "id": "V.D.K1a",
+     "title": "Aeronautical decision-making (ADM): Effective team communication"
+    },
+    {
+     "id": "V.D.K1b",
+     "title": "Aeronautical decision-making (ADM): Task management"
+    },
+    {
+     "id": "V.D.K2",
+     "title": "Crew Resource Management (CRM)"
+    },
+    {
+     "id": "V.D.K3",
+     "title": "Situational awareness"
+    },
+    {
+     "id": "V.D.K4",
+     "title": "Hazardous attitudes"
+    },
+    {
+     "id": "V.D.K5",
+     "title": "Hazard identification and risk assessment"
+    },
+    {
+     "id": "V.E.K1",
+     "title": "Physiological considerations and their effects on safety such as dehydration and heatstroke"
+    },
+    {
+     "id": "V.E.K2",
+     "title": "Drug and alcohol use"
+    },
+    {
+     "id": "V.E.K3",
+     "title": "Prescription and over-the-counter medication"
+    },
+    {
+     "id": "V.E.K4",
+     "title": "Hyperventilation"
+    },
+    {
+     "id": "V.E.K5",
+     "title": "Stress and fatigue"
+    },
+    {
+     "id": "V.E.K6",
+     "title": "Factors affecting vision"
+    },
+    {
+     "id": "V.E.K7",
+     "title": "Fitness for flight"
+    },
+    {
+     "id": "V.E.K8",
+     "title": "Physiological aspects of night operation"
+    },
+    {
+     "id": "V.E.K9",
+     "title": "Night illusions"
+    },
+    {
+     "id": "V.F.K1",
+     "title": "Basic maintenance"
+    },
+    {
+     "id": "V.F.K2",
+     "title": "Preflight inspection"
+    },
+    {
+     "id": "V.F.K3",
+     "title": "Techniques to mitigate mechanical failures of all elements used in sUAS operations such as the battery and any device(s) used to operate the sUAS"
+    },
+    {
+     "id": "V.F.K4",
+     "title": "Appropriate record keeping"
+    },
+    {
+     "id": "V.F.K5",
+     "title": "Persons that may perform maintenance on an sUAS"
+    },
+    {
+     "id": "V.F.K6",
+     "title": "Preflight inspection for night operations"
+    },
+    {
+     "id": "V.F.K7",
+     "title": "Manufacturer's Declaration of Compliance for Category 2 and 3 operations"
+    }
+   ]
+  }
+ ]
+}

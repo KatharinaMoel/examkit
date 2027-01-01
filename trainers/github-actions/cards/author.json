@@ -1,0 +1,1739 @@
+[
+ {
+  "id": "gha-cron-timezone",
+  "deck": "author",
+  "q": "A nightly job with the cron line \"30 2 * * *\" starts at an unexpected local hour. Which time zone applies if you set nothing, and how can you change it?",
+  "a": "By default, scheduled workflows run in UTC. You can optionally give a timezone as an IANA timezone string.",
+  "key": [
+   "UTC by default",
+   "optional IANA timezone"
+  ],
+  "quote": "By default, scheduled workflows run in UTC. You can optionally specify a timezone using an IANA timezone string for timezone-aware scheduling.",
+  "src": "source:github-docs/actions__reference__workflows-and-actions__events-that-trigger-workflows.txt",
+  "p": 1,
+  "covers": [
+   "1.1"
+  ]
+ },
+ {
+  "id": "gha-cron-interval-and-commit",
+  "deck": "author",
+  "q": "How often can a scheduled workflow run at most, and which commit does it use?",
+  "a": "At most once every 5 minutes. It runs on the latest commit on the default branch.",
+  "key": [
+   "every 5 minutes at most",
+   "latest commit",
+   "default branch"
+  ],
+  "quote": "Scheduled workflows run on the latest commit on the default branch. The shortest interval you can run scheduled workflows is once every 5 minutes.",
+  "src": "source:github-docs/actions__reference__workflows-and-actions__events-that-trigger-workflows.txt",
+  "p": 1,
+  "covers": [
+   "1.1"
+  ]
+ },
+ {
+  "id": "gha-cron-delay-full-hour",
+  "deck": "author",
+  "q": "Your workflow is scheduled for exactly 06:00 and often starts late. Why, and what reduces the risk?",
+  "a": "The schedule event can be delayed during periods of high load, and the start of every hour is such a time. Schedule the workflow at a different time of the hour.",
+  "key": [
+   "high load",
+   "start of every hour",
+   "pick another minute"
+  ],
+  "quote": "The schedule event can be delayed during periods of high loads of GitHub Actions workflow runs. High load times include the start of every hour. If the load is sufficiently high enough, some queued jobs may be dropped. To decrease the chance of delay, schedule your workflow to run at a different time of the hour.",
+  "src": "source:github-docs/actions__reference__workflows-and-actions__events-that-trigger-workflows.txt",
+  "p": 2,
+  "covers": [
+   "1.1"
+  ]
+ },
+ {
+  "id": "gha-cron-step-value",
+  "deck": "author",
+  "q": "Read the cron line \"20/15 * * * *\". At which minutes of each hour does it fire?",
+  "a": "At minutes 20, 35 and 50: every 15 minutes, starting from minute 20 through 59.",
+  "key": [
+   "step of 15",
+   "starts at minute 20",
+   "20, 35, 50"
+  ],
+  "quote": "| / | Step values | 20/15 * * * * runs every 15 minutes starting from minute 20 through 59 (minutes 20, 35, and 50). |",
+  "src": "source:github-docs/actions__reference__workflows-and-actions__events-that-trigger-workflows.txt",
+  "p": 3,
+  "covers": [
+   "1.1"
+  ]
+ },
+ {
+  "id": "gha-dispatch-button-requirement",
+  "deck": "author",
+  "q": "You added workflow_dispatch to a workflow on a feature branch, but there is no \"Run workflow\" button. What is missing?",
+  "a": "The workflow file on the default branch. The button is present if the workflow file exists there.",
+  "key": [
+   "file on the default branch"
+  ],
+  "quote": "To enable a workflow to be triggered manually, you need to configure the workflow_dispatch event. On the GitHub UI, the \"Run workflow\" button will be present if the workflow file exists on the default branch.",
+  "src": "source:github-docs/actions__reference__workflows-and-actions__events-that-trigger-workflows.txt",
+  "p": 1,
+  "covers": [
+   "1.1"
+  ]
+ },
+ {
+  "id": "gha-repository-dispatch-purpose",
+  "deck": "author",
+  "q": "An external system outside GitHub should start one of your workflows. Which event is made for this, and how is it fired?",
+  "a": "repository_dispatch. You use the GitHub API to trigger this webhook event.",
+  "key": [
+   "repository_dispatch",
+   "via the GitHub API"
+  ],
+  "quote": "You can use the GitHub API to trigger a webhook event called repository_dispatch when you want to trigger a workflow for activity that happens outside of GitHub.",
+  "src": "source:github-docs/actions__reference__workflows-and-actions__events-that-trigger-workflows.txt",
+  "p": 1,
+  "covers": [
+   "1.1"
+  ]
+ },
+ {
+  "id": "gha-repository-dispatch-payload",
+  "deck": "author",
+  "q": "With repository_dispatch, which field names the activity type, and where does your workflow find extra data that was sent along?",
+  "a": "event_type describes the activity type. Data sent through client_payload is available in the github.event context.",
+  "key": [
+   "event_type",
+   "client_payload",
+   "github.event context"
+  ],
+  "quote": "When you make a request to create a repository_dispatch event, you must specify an event_type to describe the activity type. […] Any data that you send through the client_payload parameter will be available in the github.event context in your workflow.",
+  "src": "source:github-docs/actions__reference__workflows-and-actions__events-that-trigger-workflows.txt",
+  "p": 2,
+  "covers": [
+   "1.1"
+  ]
+ },
+ {
+  "id": "gha-pull-request-default-types",
+  "deck": "author",
+  "q": "You write \"on: pull_request\" without activity types. For which activity types does the workflow run?",
+  "a": "Only for opened, synchronize and reopened. For other activity types you use the types keyword.",
+  "key": [
+   "opened",
+   "synchronize",
+   "reopened",
+   "else: types"
+  ],
+  "quote": "By default, a workflow only runs when a pull_request event's activity type is opened, synchronize, or reopened. To trigger workflows by different activity types, use the types keyword.",
+  "src": "source:github-docs/actions__reference__workflows-and-actions__events-that-trigger-workflows.txt",
+  "p": 1,
+  "covers": [
+   "1.1"
+  ]
+ },
+ {
+  "id": "gha-workflow-run-chain",
+  "deck": "author",
+  "q": "Which event lets you start a workflow based on another workflow, and when does it occur?",
+  "a": "workflow_run. It occurs when a workflow run is requested or completed.",
+  "key": [
+   "workflow_run",
+   "requested",
+   "completed"
+  ],
+  "quote": "## workflow_run […] This event occurs when a workflow run is requested or completed. It allows you to execute a workflow based on execution or completion of another workflow.",
+  "src": "source:github-docs/actions__reference__workflows-and-actions__events-that-trigger-workflows.txt",
+  "p": 2,
+  "covers": [
+   "1.1"
+  ]
+ },
+ {
+  "id": "gha-permissions-calculation-order",
+  "deck": "author",
+  "q": "How are the GITHUB_TOKEN permissions of a job calculated, and what can still change at the end for a pull request from a fork?",
+  "a": "First the default setting of the enterprise, organization or repository applies, then the configuration at workflow level, then at job level. For a pull request event other than pull_request_target from a fork, write permissions finally become read only, unless \"Send write tokens to workflows from pull requests\" is selected.",
+  "key": [
+   "default setting",
+   "workflow level",
+   "job level",
+   "fork: write becomes read only"
+  ],
+  "quote": "The permissions for the GITHUB_TOKEN are initially set to the default setting for the enterprise, organization, or repository. […] The permissions are then adjusted based on any configuration within the workflow file, first at the workflow level and then at the job level. Finally, if the workflow was triggered by a pull request event other than pull_request_target from a forked repository, and the Send write tokens to workflows from pull requests setting is not selected, the permissions are adjusted to change any write permissions to read only.",
+  "src": "source:github-docs/actions__reference__workflows-and-actions__workflow-syntax.txt",
+  "p": 2,
+  "covers": [
+   "1.2"
+  ]
+ },
+ {
+  "id": "gha-branches-both-filters",
+  "deck": "author",
+  "q": "You need to include some branches and exclude others for the same event. Why not combine branches and branches-ignore, and what do you use instead?",
+  "a": "You cannot use both filters for the same event in a single workflow. Use the branches filter with the ! character for the branches to exclude.",
+  "key": [
+   "not both",
+   "branches plus !"
+  ],
+  "quote": "You cannot use branches and branches-ignore to filter the same event in a single workflow. If you want to both include and exclude branch patterns for a single event, use the branches filter along with the ! character to indicate which branches should be excluded.",
+  "src": "source:github-docs/actions__reference__workflows-and-actions__workflow-syntax.txt",
+  "p": 1,
+  "covers": [
+   "1.2"
+  ]
+ },
+ {
+  "id": "gha-branch-and-path-filter",
+  "deck": "author",
+  "q": "A workflow defines both a branches filter and a paths filter. A push hits the right branch but no matching file. Does it run?",
+  "a": "No. When both filters are defined, the workflow only runs when both are satisfied.",
+  "key": [
+   "both must be satisfied"
+  ],
+  "quote": "If you define both branches/branches-ignore and paths/paths-ignore, the workflow will only run when both filters are satisfied.",
+  "src": "source:github-docs/actions__reference__workflows-and-actions__workflow-syntax.txt",
+  "p": 1,
+  "covers": [
+   "1.2"
+  ]
+ },
+ {
+  "id": "gha-paths-ignore-mixed-commit",
+  "deck": "author",
+  "q": "paths-ignore lists \"docs/**\". A commit changes one file in docs and one source file. Does the workflow run?",
+  "a": "Yes. If any path does not match the paths-ignore patterns, the workflow runs, even if others match. It only stays out when all paths match.",
+  "key": [
+   "runs if any path does not match",
+   "skipped only if all match"
+  ],
+  "quote": "When all the path names match patterns in paths-ignore, the workflow will not run. If any path names do not match patterns in paths-ignore, even if some path names match the patterns, the workflow will run.",
+  "src": "source:github-docs/actions__reference__workflows-and-actions__workflow-syntax.txt",
+  "p": 2,
+  "covers": [
+   "1.2"
+  ]
+ },
+ {
+  "id": "gha-only-tags-filter",
+  "deck": "author",
+  "q": "A push trigger has only a tags filter. What happens when someone pushes to a branch?",
+  "a": "The workflow won't run. With only tags defined, it does not run for events affecting the undefined Git ref.",
+  "key": [
+   "no run for the undefined ref"
+  ],
+  "quote": "If you define only tags/tags-ignore or only branches/branches-ignore, the workflow won't run for events affecting the undefined Git ref.",
+  "src": "source:github-docs/actions__reference__workflows-and-actions__workflow-syntax.txt",
+  "p": 2,
+  "covers": [
+   "1.2"
+  ]
+ },
+ {
+  "id": "gha-pull-request-target-context",
+  "deck": "author",
+  "q": "In which context does pull_request_target run, compared with pull_request, and when should you avoid it?",
+  "a": "It runs in the context of the default branch of the base repository, not of the merge commit. Avoid it if you need to build or run code from the pull request.",
+  "key": [
+   "default branch of base repository",
+   "not the merge commit",
+   "not for building or running PR code"
+  ],
+  "quote": "## pull_request_target […] This event runs in the context of the default branch of the base repository, rather than in the context of the merge commit, as the pull_request event does. This prevents execution of unsafe code from the head of the pull request that could alter your repository or steal any secrets you use in your workflow. […] Avoid using this event if you need to build or run code from the pull request.",
+  "src": "source:github-docs/actions__reference__workflows-and-actions__events-that-trigger-workflows.txt",
+  "p": 1,
+  "covers": [
+   "1.2"
+  ]
+ },
+ {
+  "id": "gha-fork-permissions-write",
+  "deck": "author",
+  "q": "Can you use the permissions key to give a pull request workflow from a fork write access? Name the exception.",
+  "a": "Typically not, you can only add and remove read permissions. The exception: an admin has selected \"Send write tokens to workflows from pull requests\" in the settings.",
+  "key": [
+   "only read permissions",
+   "exception: admin setting"
+  ],
+  "quote": "You can use the permissions key to add and remove read permissions for forked repositories, but typically you can't grant write access. The exception to this behavior is where an admin user has selected the Send write tokens to workflows from pull requests option in the GitHub Actions settings.",
+  "src": "source:github-docs/actions__reference__workflows-and-actions__workflow-syntax.txt",
+  "p": 2,
+  "covers": [
+   "1.2"
+  ]
+ },
+ {
+  "id": "gha-dispatch-input-types",
+  "deck": "author",
+  "q": "Which data types can an input of a manually started workflow have?",
+  "a": "boolean, choice, number, environment or string.",
+  "key": [
+   "boolean",
+   "choice",
+   "number",
+   "environment",
+   "string"
+  ],
+  "quote": "## on.workflow_dispatch.inputs.<input_id>.type […] The value of this parameter is a string specifying the data type of the input. This must be one of: boolean, choice, number, environment or string.",
+  "src": "source:github-docs/actions__reference__workflows-and-actions__workflow-syntax.txt",
+  "p": 2,
+  "covers": [
+   "1.3"
+  ]
+ },
+ {
+  "id": "gha-call-input-types",
+  "deck": "author",
+  "q": "For a reusable workflow, what must you state for every input under workflow_call, and which values are allowed?",
+  "a": "The type. It must be boolean, number or string.",
+  "key": [
+   "type is required",
+   "boolean, number, string"
+  ],
+  "quote": "Required if input is defined for the on.workflow_call keyword. The value of this parameter is a string specifying the data type of the input. This must be one of: boolean, number, or string.",
+  "src": "source:github-docs/actions__reference__workflows-and-actions__workflow-syntax.txt",
+  "p": 1,
+  "covers": [
+   "1.3"
+  ]
+ },
+ {
+  "id": "gha-call-input-default-values",
+  "deck": "author",
+  "q": "An optional workflow_call input has no default and the caller leaves it out. Which value does the called workflow see for each type?",
+  "a": "false for a boolean, 0 for a number and \"\" for a string.",
+  "key": [
+   "false",
+   "0",
+   "empty string"
+  ],
+  "quote": "When using the workflow_call keyword, you can optionally specify inputs that are passed to the called workflow from the caller workflow. […] If a default parameter is not set, the default value of the input is false for a boolean, 0 for a number, and \"\" for a string.",
+  "src": "source:github-docs/actions__reference__workflows-and-actions__workflow-syntax.txt",
+  "p": 2,
+  "covers": [
+   "1.3"
+  ]
+ },
+ {
+  "id": "gha-inputs-versus-event-inputs",
+  "deck": "author",
+  "q": "In a manually started workflow, a check on a boolean input via github.event.inputs behaves oddly. How does the inputs context differ?",
+  "a": "In github.event.inputs all input values are strings. In the inputs context, boolean inputs are Booleans.",
+  "key": [
+   "event.inputs: strings",
+   "inputs: Booleans kept"
+  ],
+  "quote": "For workflow_dispatch, the workflow also receives the inputs in the github.event.inputs context, where all input values are strings. In the inputs context, boolean inputs are Booleans, and all other declared types, including number, are strings.",
+  "src": "source:github-docs/actions__reference__workflows-and-actions__workflow-syntax.txt",
+  "p": 2,
+  "covers": [
+   "1.3"
+  ]
+ },
+ {
+  "id": "gha-pass-with-and-secrets",
+  "deck": "author",
+  "q": "Which two keywords in the calling job hand named values to a reusable workflow?",
+  "a": "with passes named inputs, secrets passes named secrets.",
+  "key": [
+   "with: inputs",
+   "secrets: secrets"
+  ],
+  "quote": "To pass named inputs to a called workflow, use the with keyword in a job. Use the secrets keyword to pass named secrets.",
+  "src": "source:github-docs/actions__how-tos__reuse-automations__reuse-workflows.txt",
+  "p": 1,
+  "covers": [
+   "1.3"
+  ]
+ },
+ {
+  "id": "gha-secrets-inherit",
+  "deck": "author",
+  "q": "What does \"secrets: inherit\" on a calling job do, and which secret levels does it include?",
+  "a": "It passes all the calling workflow's secrets to the called workflow. That covers the organization, repository and environment secrets the caller has access to.",
+  "key": [
+   "passes all caller secrets",
+   "organization, repository, environment"
+  ],
+  "quote": "Use the inherit keyword to pass all the calling workflow's secrets to the called workflow. This includes all secrets the calling workflow has access to, namely organization, repository, and environment secrets.",
+  "src": "source:github-docs/actions__reference__workflows-and-actions__workflow-syntax.txt",
+  "p": 1,
+  "covers": [
+   "1.3"
+  ]
+ },
+ {
+  "id": "gha-nested-secret-chain",
+  "deck": "author",
+  "q": "Workflow A calls B, and B calls C. A hands a secret to B. Does C receive it automatically?",
+  "a": "No. Secrets are only passed to the directly called workflow. C gets it only if B passes it on to C.",
+  "key": [
+   "only directly called",
+   "pass on again"
+  ],
+  "quote": "Secrets are only passed to directly called workflow, so in the workflow chain A > B > C, workflow C will only receive secrets from A if they have been passed from A to B, and then from B to C.",
+  "src": "source:github-docs/actions__how-tos__reuse-automations__reuse-workflows.txt",
+  "p": 2,
+  "covers": [
+   "1.3"
+  ]
+ },
+ {
+  "id": "gha-reusable-inputs-not-env",
+  "deck": "author",
+  "q": "Inside a reusable workflow you look for a passed input as an environment variable and find nothing. Why, and how do you read it?",
+  "a": "Inputs passed with jobs.<job_id>.with are not available as environment variables in the called workflow. You reference them through the inputs context.",
+  "key": [
+   "no environment variables",
+   "inputs context"
+  ],
+  "quote": "Unlike jobs.<job_id>.steps[*].with, the inputs you pass with jobs.<job_id>.with are not available as environment variables in the called workflow. Instead, you can reference the inputs by using the inputs context.",
+  "src": "source:github-docs/actions__reference__workflows-and-actions__workflow-syntax.txt",
+  "p": 2,
+  "covers": [
+   "1.3"
+  ]
+ },
+ {
+  "id": "gha-step-own-process",
+  "deck": "author",
+  "q": "You run \"export COLOR=blue\" in one step. The next step does not see the variable. Why?",
+  "a": "Each step runs in its own process, so changes to environment variables are not preserved between steps.",
+  "key": [
+   "own process per step",
+   "changes not preserved"
+  ],
+  "quote": "Each step runs in its own process in the runner environment and has access to the workspace and filesystem. Because steps run in their own process, changes to environment variables are not preserved between steps.",
+  "src": "source:github-docs/actions__reference__workflows-and-actions__workflow-syntax.txt",
+  "p": 1,
+  "covers": [
+   "1.4"
+  ]
+ },
+ {
+  "id": "gha-default-success-check",
+  "deck": "author",
+  "q": "Your if condition contains no status check function. Which check does GitHub add on its own?",
+  "a": "success() is applied by default, unless you include one of the status check functions.",
+  "key": [
+   "success() by default"
+  ],
+  "quote": "You can use the following status check functions as expressions in if conditionals. A default status check of success() is applied unless you include one of these functions.",
+  "src": "source:github-docs/actions__reference__workflows-and-actions__expressions.txt",
+  "p": 1,
+  "covers": [
+   "1.4"
+  ]
+ },
+ {
+  "id": "gha-failure-with-condition",
+  "deck": "author",
+  "q": "A step should run only after a failure and only under an extra condition. Why is the extra condition alone not enough?",
+  "a": "You must still include failure() to override the default status check success(), which is applied automatically to if conditions without a status check function.",
+  "key": [
+   "include failure()",
+   "overrides success()"
+  ],
+  "quote": "You can include extra conditions for a step to run after a failure, but you must still include failure() to override the default status check of success() that is automatically applied to if conditions that don't contain a status check function.",
+  "src": "source:github-docs/actions__reference__workflows-and-actions__expressions.txt",
+  "p": 2,
+  "covers": [
+   "1.4"
+  ]
+ },
+ {
+  "id": "gha-skipped-job-status",
+  "deck": "author",
+  "q": "A required check is skipped by its job-level if. Is the pull request blocked from merging?",
+  "a": "No. A job that is skipped reports its status as \"Success\" and does not prevent merging, even if it is a required check.",
+  "key": [
+   "reported as Success",
+   "merge not blocked"
+  ],
+  "quote": "A job that is skipped will report its status as \"Success\". It will not prevent a pull request from merging, even if it is a required check.",
+  "src": "source:github-docs/actions__how-tos__write-workflows__choose-when-workflows-run__control-jobs-with-conditions.txt",
+  "p": 1,
+  "covers": [
+   "1.4"
+  ]
+ },
+ {
+  "id": "gha-if-exclamation-mark",
+  "deck": "author",
+  "q": "In an if you may usually leave out the ${{ }} syntax. Why does this fail for a condition that starts with an exclamation mark?",
+  "a": "Because ! is reserved notation in YAML. You must use ${{ }} or escape the expression with '', \"\" or ().",
+  "key": [
+   "! reserved in YAML",
+   "use ${{ }} or escape"
+  ],
+  "quote": "You must always use the ${{ }} expression syntax or escape with '', \"\", or () when the expression starts with !, since ! is reserved notation in YAML format.",
+  "src": "source:github-docs/actions__reference__workflows-and-actions__workflow-syntax.txt",
+  "p": 2,
+  "covers": [
+   "1.4"
+  ]
+ },
+ {
+  "id": "gha-step-continue-on-error",
+  "deck": "author",
+  "q": "An optional lint step fails now and then. Which step setting keeps the whole job from failing?",
+  "a": "continue-on-error set to true. The job can then pass when this step fails.",
+  "key": [
+   "continue-on-error: true"
+  ],
+  "quote": "## jobs.<job_id>.steps[*].continue-on-error Prevents a job from failing when a step fails. Set to true to allow a job to pass when this step fails.",
+  "src": "source:github-docs/actions__reference__workflows-and-actions__workflow-syntax.txt",
+  "p": 1,
+  "covers": [
+   "1.4"
+  ]
+ },
+ {
+  "id": "gha-job-timeout-default",
+  "deck": "author",
+  "q": "A job hangs and you never set a timeout. After how many minutes does GitHub cancel it by default, and which key changes that?",
+  "a": "After 360 minutes. jobs.<job_id>.timeout-minutes sets another maximum.",
+  "key": [
+   "360 minutes",
+   "timeout-minutes"
+  ],
+  "quote": "## jobs.<job_id>.timeout-minutes The maximum number of minutes to let a job run before GitHub automatically cancels it. Default: 360",
+  "src": "source:github-docs/actions__reference__workflows-and-actions__workflow-syntax.txt",
+  "p": 2,
+  "covers": [
+   "1.4"
+  ]
+ },
+ {
+  "id": "gha-always-versus-not-cancelled",
+  "deck": "author",
+  "q": "You want a job to run regardless of success or failure. Which condition is recommended instead of always(), and what is the danger of always()?",
+  "a": "Use if: ${{ !cancelled() }}. With always(), a task that suffers a critical failure may make the workflow hang until it times out.",
+  "key": [
+   "!cancelled() recommended",
+   "always() may hang"
+  ],
+  "quote": "Avoid using always for any task that could suffer from a critical failure, for example: getting sources, otherwise the workflow may hang until it times out. If you want to run a job or step regardless of its success or failure, use the recommended alternative: if: ${{ !cancelled() }}",
+  "src": "source:github-docs/actions__reference__workflows-and-actions__expressions.txt",
+  "p": 2,
+  "covers": [
+   "1.4"
+  ]
+ },
+ {
+  "id": "gha-needs-purpose",
+  "deck": "author",
+  "q": "Your jobs build and deploy start at the same time. Why, and how do you make them run one after the other?",
+  "a": "Jobs run in parallel by default. To run them sequentially, define a dependency on the other job with jobs.<job_id>.needs.",
+  "key": [
+   "parallel by default",
+   "needs makes it sequential"
+  ],
+  "quote": "A workflow run is made up of one or more jobs, which run in parallel by default. To run jobs sequentially, you can define dependencies on other jobs using the jobs.<job_id>.needs keyword.",
+  "src": "source:github-docs/actions__reference__workflows-and-actions__workflow-syntax.txt",
+  "p": 1,
+  "covers": [
+   "1.5"
+  ]
+ },
+ {
+  "id": "gha-needs-failed-job",
+  "deck": "author",
+  "q": "Job B needs job A, and A fails. What happens to B?",
+  "a": "B is skipped, unless it uses a conditional expression that causes it to continue. The same applies if A is skipped.",
+  "key": [
+   "B skipped",
+   "also if A is skipped",
+   "unless conditional"
+  ],
+  "quote": "If a job fails or is skipped, all jobs that need it are skipped unless the jobs use a conditional expression that causes the job to continue.",
+  "src": "source:github-docs/actions__reference__workflows-and-actions__workflow-syntax.txt",
+  "p": 1,
+  "covers": [
+   "1.5"
+  ]
+ },
+ {
+  "id": "gha-needs-chain",
+  "deck": "author",
+  "q": "Four jobs depend on each other in a row, and the second one fails. How far does the effect reach?",
+  "a": "The failure applies to all jobs in the dependency chain from the point of failure onwards.",
+  "key": [
+   "whole chain from the failure onwards"
+  ],
+  "quote": "If a run contains a series of jobs that need each other, a failure or skip applies to all jobs in the dependency chain from the point of failure or skip onwards.",
+  "src": "source:github-docs/actions__reference__workflows-and-actions__workflow-syntax.txt",
+  "p": 2,
+  "covers": [
+   "1.5"
+  ]
+ },
+ {
+  "id": "gha-needs-always",
+  "deck": "author",
+  "q": "A cleanup job needs the test job, but it should run even when the tests did not succeed. What do you add?",
+  "a": "The always() conditional expression in the cleanup job's if.",
+  "key": [
+   "always() in jobs.<job_id>.if"
+  ],
+  "quote": "If you would like a job to run even if a job it is dependent on did not succeed, use the always() conditional expression in jobs.<job_id>.if.",
+  "src": "source:github-docs/actions__reference__workflows-and-actions__workflow-syntax.txt",
+  "p": 1,
+  "covers": [
+   "1.5"
+  ]
+ },
+ {
+  "id": "gha-failure-ancestor",
+  "deck": "author",
+  "q": "In a chain of dependent jobs, a job uses failure(). Does a failed job further up the chain count, or only the direct predecessor?",
+  "a": "Any ancestor counts: failure() returns true if any ancestor job fails.",
+  "key": [
+   "any ancestor job"
+  ],
+  "quote": "Returns true when any previous step of a job fails. If you have a chain of dependent jobs, failure() returns true if any ancestor job fails.",
+  "src": "source:github-docs/actions__reference__workflows-and-actions__expressions.txt",
+  "p": 2,
+  "covers": [
+   "1.5"
+  ]
+ },
+ {
+  "id": "gha-github-env-visibility",
+  "deck": "author",
+  "q": "A step writes VERSION=2.0 to the GITHUB_ENV file and reads it right away. Who can see the new value?",
+  "a": "Not the step that writes it. All subsequent steps in the job have access.",
+  "key": [
+   "not the writing step",
+   "all later steps of the job"
+  ],
+  "quote": "You can make an environment variable available to any subsequent steps in a workflow job by defining or updating the environment variable and writing this to the GITHUB_ENV environment file. The step that creates or updates the environment variable does not have access to the new value, but all subsequent steps in a job will have access.",
+  "src": "source:github-docs/actions__reference__workflows-and-actions__workflow-commands.txt",
+  "p": 1,
+  "covers": [
+   "1.6"
+  ]
+ },
+ {
+  "id": "gha-env-most-specific",
+  "deck": "author",
+  "q": "The variable REGION is set at workflow, job and step level with different values. Which one does the step use?",
+  "a": "The one from the step. GitHub uses the most specific variable, so a step variable overrides job and workflow variables while the step executes.",
+  "key": [
+   "most specific wins",
+   "step over job over workflow"
+  ],
+  "quote": "When more than one environment variable is defined with the same name, GitHub uses the most specific variable. For example, an environment variable defined in a step will override job and workflow environment variables with the same name, while the step executes.",
+  "src": "source:github-docs/actions__reference__workflows-and-actions__workflow-syntax.txt",
+  "p": 1,
+  "covers": [
+   "1.6"
+  ]
+ },
+ {
+  "id": "gha-reserved-default-variables",
+  "deck": "author",
+  "q": "Which default environment variables can you not overwrite, and which one can you currently overwrite?",
+  "a": "You can't overwrite the variables named GITHUB_* and RUNNER_*. Currently you can overwrite CI, but this is not guaranteed to stay possible.",
+  "key": [
+   "GITHUB_* and RUNNER_* fixed",
+   "CI currently possible"
+  ],
+  "quote": "You can't overwrite the value of the default environment variables named GITHUB_* and RUNNER_*. Currently you can overwrite the value of the CI variable. However, it's not guaranteed that this will always be possible.",
+  "src": "source:github-docs/actions__reference__workflows-and-actions__workflow-commands.txt",
+  "p": 2,
+  "covers": [
+   "1.6"
+  ]
+ },
+ {
+  "id": "gha-command-mechanics",
+  "deck": "author",
+  "q": "In which two ways do you issue workflow commands from a shell step?",
+  "a": "Most use the echo command in a specific format. Others are invoked by writing to a file.",
+  "key": [
+   "echo in a specific format",
+   "writing to a file"
+  ],
+  "quote": "Most workflow commands use the echo command in a specific format, while others are invoked by writing to a file.",
+  "src": "source:github-docs/actions__reference__workflows-and-actions__workflow-commands.txt",
+  "p": 1,
+  "covers": [
+   "1.6"
+  ]
+ },
+ {
+  "id": "gha-error-annotation",
+  "deck": "author",
+  "q": "A script finds a problem in app.js. What does the error command give you beyond a plain echo in the log?",
+  "a": "It also creates an annotation, which can associate the message with a particular file in the repository and, optionally, with a position in that file.",
+  "key": [
+   "annotation",
+   "linked to a file",
+   "optional position"
+  ],
+  "quote": "Creates an error message and prints the message to the log. This message will create an annotation, which can associate the message with a particular file in your repository. Optionally, your message can specify a position within the file.",
+  "src": "source:github-docs/actions__reference__workflows-and-actions__workflow-commands.txt",
+  "p": 2,
+  "covers": [
+   "1.6"
+  ]
+ },
+ {
+  "id": "gha-group-log-lines",
+  "deck": "author",
+  "q": "A step prints hundreds of lines. How can workflow commands make the log easier to scan?",
+  "a": "Use the group command with a title. Everything printed between group and endgroup is nested inside an expandable entry.",
+  "key": [
+   "group and endgroup",
+   "expandable entry"
+  ],
+  "quote": "Creates an expandable group in the log. To create a group, use the group command and specify a title. Anything you print to the log between the group and endgroup commands is nested inside an expandable entry in the log.",
+  "src": "source:github-docs/actions__reference__workflows-and-actions__workflow-commands.txt",
+  "p": 2,
+  "covers": [
+   "1.6"
+  ]
+ },
+ {
+  "id": "gha-service-lifecycle",
+  "deck": "author",
+  "q": "Does a database in a service container keep its data for the next job?",
+  "a": "No. GitHub creates a fresh Docker container for each configured service and destroys it when the job completes.",
+  "key": [
+   "fresh container",
+   "destroyed when the job completes"
+  ],
+  "quote": "You can configure service containers for each job in a workflow. GitHub creates a fresh Docker container for each service configured in the workflow, and destroys the service container when the job completes.",
+  "src": "source:github-docs/actions__tutorials__use-containerized-services__use-docker-service-containers.txt",
+  "p": 1,
+  "covers": [
+   "1.7"
+  ]
+ },
+ {
+  "id": "gha-service-runner-os",
+  "deck": "author",
+  "q": "On which runners can a job with service containers run, GitHub-hosted and self-hosted?",
+  "a": "You must use a Linux runner. GitHub-hosted it must be an Ubuntu runner. Self-hosted it must be a Linux machine with Docker installed.",
+  "key": [
+   "Ubuntu if GitHub-hosted",
+   "Linux plus Docker if self-hosted"
+  ],
+  "quote": "If your workflows use Docker container actions, job containers, or service containers, then you must use a Linux runner: […] If you are using GitHub-hosted runners, you must use an Ubuntu runner. […] If you are using self-hosted runners, you must use a Linux machine as your runner and Docker must be installed.",
+  "src": "source:github-docs/actions__reference__workflows-and-actions__workflow-syntax.txt",
+  "p": 1,
+  "covers": [
+   "1.7"
+  ]
+ },
+ {
+  "id": "gha-service-hostname-in-container",
+  "deck": "author",
+  "q": "Job and service both run in containers. Under which hostname do you reach a service labelled redis?",
+  "a": "Under redis. The hostname of the service container is automatically mapped to the label name.",
+  "key": [
+   "label name is the hostname"
+  ],
+  "quote": "Running the job and services in a container simplifies network access. You can access a service container using the label you configure in the workflow. The hostname of the service container is automatically mapped to the label name. For example, if you create a service container with the label redis, the hostname of the service container is redis.",
+  "src": "source:github-docs/actions__tutorials__use-containerized-services__use-docker-service-containers.txt",
+  "p": 1,
+  "covers": [
+   "1.7"
+  ]
+ },
+ {
+  "id": "gha-service-ports-on-runner",
+  "deck": "author",
+  "q": "Your job runs directly on the runner machine and cannot reach the service container. What do you have to configure?",
+  "a": "You need to map ports on the service container to the Docker host. By default the service does not expose its ports to the job on the runner.",
+  "key": [
+   "map ports to the Docker host",
+   "not exposed by default"
+  ],
+  "quote": "When a job runs directly on a runner machine, the service running in the Docker container does not expose its ports to the job on the runner by default. You need to map ports on the service container to the Docker host.",
+  "src": "source:github-docs/actions__tutorials__use-containerized-services__use-docker-service-containers.txt",
+  "p": 1,
+  "covers": [
+   "1.7"
+  ]
+ },
+ {
+  "id": "gha-service-ports-in-container",
+  "deck": "author",
+  "q": "Why is no port mapping needed when the job itself runs in a container?",
+  "a": "All containers in the same Docker network expose all ports to each other by default. No ports are exposed outside that network.",
+  "key": [
+   "same Docker network",
+   "all ports open to each other"
+  ],
+  "quote": "When you run jobs in a container, GitHub connects service containers to the job using Docker's user-defined bridge networks. […] You don't need to configure any ports for service containers. By default, all containers that are part of the same Docker network expose all ports to each other, and no ports are exposed outside of the Docker network.",
+  "src": "source:github-docs/actions__tutorials__use-containerized-services__use-docker-service-containers.txt",
+  "p": 2,
+  "covers": [
+   "1.7"
+  ]
+ },
+ {
+  "id": "gha-service-random-port",
+  "deck": "author",
+  "q": "You give only the container port of a service, not the host port. Which host port is used, and where can you read it?",
+  "a": "A free port on the host, assigned at random. GitHub stores it in the job.services.<service_name>.ports context.",
+  "key": [
+   "random free port",
+   "job.services context"
+  ],
+  "quote": "When you specify the container port but not the host port, the container port is randomly assigned to a free port on the host. GitHub sets the assigned host port in the ${{job.services.<service_name>.ports}} context.",
+  "src": "source:github-docs/actions__reference__workflows-and-actions__workflow-syntax.txt",
+  "p": 2,
+  "covers": [
+   "1.7"
+  ]
+ },
+ {
+  "id": "gha-service-health-check",
+  "deck": "author",
+  "q": "The documentation's PostgreSQL service example adds health check options. What are they for?",
+  "a": "They make sure the service is running.",
+  "key": [
+   "make sure the service is running"
+  ],
+  "quote": "This example uses the postgres container image, provides the default PostgreSQL password, and includes health check options to make sure the service is running.",
+  "src": "source:github-docs/actions__tutorials__use-containerized-services__create-postgresql-service-containers.txt",
+  "p": 2,
+  "covers": [
+   "1.7"
+  ]
+ },
+ {
+  "id": "gha-service-command-key",
+  "deck": "author",
+  "q": "You only want to pass extra flags to a database service, without building your own image. Which key is usually enough, and what does it override?",
+  "a": "command. It overrides the image's default command (CMD), while the image already has the right entrypoint.",
+  "key": [
+   "command",
+   "overrides CMD"
+  ],
+  "quote": "The command key overrides the image's default command (CMD). Most scenarios only need command—the image already has the right entrypoint, you just need to pass flags:",
+  "src": "source:github-docs/actions__tutorials__use-containerized-services__use-docker-service-containers.txt",
+  "p": 3,
+  "covers": [
+   "1.7"
+  ]
+ },
+ {
+  "id": "gha-matrix-combinations",
+  "deck": "author",
+  "q": "A matrix lists two operating systems and three Node.js versions. How many jobs run, and why?",
+  "a": "Six. A job runs for each possible combination of the variables.",
+  "key": [
+   "six jobs",
+   "one per combination"
+  ],
+  "quote": "A job will run for each possible combination of the variables. […] Two operating systems specified in the os variable - Three Node.js versions specified in the version variable The workflow will run six jobs, one for each combination of the os and version variables.",
+  "src": "source:github-docs/actions__reference__workflows-and-actions__workflow-syntax.txt",
+  "p": 1,
+  "covers": [
+   "1.8"
+  ]
+ },
+ {
+  "id": "gha-matrix-include-rule",
+  "deck": "author",
+  "q": "An include entry in a matrix would overwrite original matrix values in every combination. What does GitHub do with it?",
+  "a": "It creates a new matrix combination, because original matrix values are never overwritten. An entry is only added to combinations where nothing original is overwritten.",
+  "key": [
+   "new combination",
+   "original values stay"
+  ],
+  "quote": "For each object in the include list, the key:value pairs in the object will be added to each of the matrix combinations if none of the key:value pairs overwrite any of the original matrix values. If the object cannot be added to any of the matrix combinations, a new matrix combination will be created instead. Note that the original matrix values will not be overwritten, but added matrix values can be overwritten.",
+  "src": "source:github-docs/actions__reference__workflows-and-actions__workflow-syntax.txt",
+  "p": 2,
+  "covers": [
+   "1.8"
+  ]
+ },
+ {
+  "id": "gha-matrix-exclude-partial",
+  "deck": "author",
+  "q": "A matrix has os, version and environment. Your exclude entry names only os and version. Does it remove anything?",
+  "a": "Yes. An excluded configuration only has to be a partial match.",
+  "key": [
+   "partial match is enough"
+  ],
+  "quote": "## jobs.<job_id>.strategy.matrix.exclude An excluded configuration only has to be a partial match for it to be excluded.",
+  "src": "source:github-docs/actions__reference__workflows-and-actions__workflow-syntax.txt",
+  "p": 1,
+  "covers": [
+   "1.8"
+  ]
+ },
+ {
+  "id": "gha-matrix-include-after-exclude",
+  "deck": "author",
+  "q": "You exclude a whole group from a matrix but need one of its combinations after all. Why does an include entry work here?",
+  "a": "All include combinations are processed after exclude, so include can add back combinations that were excluded before.",
+  "key": [
+   "include runs after exclude",
+   "adds back"
+  ],
+  "quote": "All include combinations are processed after exclude. This allows you to use include to add back combinations that were previously excluded.",
+  "src": "source:github-docs/actions__reference__workflows-and-actions__workflow-syntax.txt",
+  "p": 2,
+  "covers": [
+   "1.8"
+  ]
+ },
+ {
+  "id": "gha-matrix-fail-fast",
+  "deck": "author",
+  "q": "One of ten matrix jobs fails. What happens to the others if you configured nothing, and which setting is responsible?",
+  "a": "All in-progress and queued jobs of the matrix are cancelled. The setting is strategy.fail-fast, which defaults to true.",
+  "key": [
+   "fail-fast",
+   "default true",
+   "cancels in-progress and queued"
+  ],
+  "quote": "jobs.<job_id>.strategy.fail-fast applies to the entire matrix. If jobs.<job_id>.strategy.fail-fast is set to true or its expression evaluates to true, GitHub will cancel all in-progress and queued jobs in the matrix if any job in the matrix fails. This property defaults to true.",
+  "src": "source:github-docs/actions__reference__workflows-and-actions__workflow-syntax.txt",
+  "p": 1,
+  "covers": [
+   "1.8"
+  ]
+ },
+ {
+  "id": "gha-matrix-max-parallel",
+  "deck": "author",
+  "q": "Your matrix jobs overload a shared test server. Which setting limits how many of them run at the same time?",
+  "a": "jobs.<job_id>.strategy.max-parallel.",
+  "key": [
+   "strategy.max-parallel"
+  ],
+  "quote": "To set the maximum number of jobs that can run simultaneously when using a matrix job strategy, use jobs.<job_id>.strategy.max-parallel.",
+  "src": "source:github-docs/actions__how-tos__write-workflows__choose-what-workflows-do__run-job-variations.txt",
+  "p": 1,
+  "covers": [
+   "1.8"
+  ]
+ },
+ {
+  "id": "gha-anchor-and-alias-signs",
+  "deck": "author",
+  "q": "In a workflow file you see & before one name and * before another. What does each of them do?",
+  "a": "& marks an anchor, which identifies a piece of content you want to reuse. * marks an alias, which repeats that content in another location.",
+  "key": [
+   "& anchor: names content",
+   "* alias: repeats it"
+  ],
+  "quote": "You can use YAML anchors and aliases to reduce repetition in your workflows. An anchor (marked with &) identifies a piece of content that you want to reuse, while an alias (marked with *) repeats that content in another location.",
+  "src": "source:github-docs/actions__reference__workflows-and-actions__reusing-workflow-configurations.txt",
+  "p": 1,
+  "covers": [
+   "1.9"
+  ]
+ },
+ {
+  "id": "gha-anchor-template-picture",
+  "deck": "author",
+  "q": "With which simple picture can you explain anchors and aliases to a colleague, and when are they particularly useful?",
+  "a": "An anchor is like creating a named template, an alias is like using it. This is particularly useful when jobs or steps share common configurations.",
+  "key": [
+   "anchor: named template",
+   "alias: use of it",
+   "shared configurations"
+  ],
+  "quote": "Think of an anchor as creating a named template and an alias as using that template. This is particularly useful when you have jobs or steps that share common configurations.",
+  "src": "source:github-docs/actions__concepts__workflows-and-actions__reusing-workflow-configurations.txt",
+  "p": 2,
+  "covers": [
+   "1.9"
+  ]
+ },
+ {
+  "id": "gha-anchor-env-placement",
+  "deck": "author",
+  "q": "Two jobs need the same environment variables. Where do you put the anchor and where the alias?",
+  "a": "The anchor goes on the env of the first job, where the variables are defined (env: &env_vars). The second job reuses them with the alias (env: *env_vars).",
+  "key": [
+   "anchor at first use",
+   "alias in the second job"
+  ],
+  "quote": "job1: env: &env_vars # Define the anchor on first use […] job2: env: *env_vars # Reuse the environment variables",
+  "src": "source:github-docs/actions__reference__workflows-and-actions__reusing-workflow-configurations.txt",
+  "p": 1,
+  "covers": [
+   "1.9"
+  ]
+ },
+ {
+  "id": "gha-anchor-whole-job",
+  "deck": "author",
+  "q": "Are anchors limited to small pieces such as a list of variables?",
+  "a": "No. You can also use them for more complex configurations, such as reusing an entire job configuration.",
+  "key": [
+   "also an entire job configuration"
+  ],
+  "quote": "You can also use anchors for more complex configurations, such as reusing an entire job configuration:",
+  "src": "source:github-docs/actions__reference__workflows-and-actions__reusing-workflow-configurations.txt",
+  "p": 2,
+  "covers": [
+   "1.9"
+  ]
+ },
+ {
+  "id": "gha-anchors-or-matrix",
+  "deck": "author",
+  "q": "A team moves from CircleCI, where it reused YAML with anchors. Which two features of GitHub Actions can take over that role?",
+  "a": "YAML anchors and aliases for reusability, and matrices for running jobs with different configurations.",
+  "key": [
+   "anchors and aliases",
+   "matrices"
+  ],
+  "quote": "CircleCI can reuse pieces of workflows with YAML anchors and aliases. GitHub Actions supports YAML anchors and aliases for reusability, and also provides matrices for running jobs with different configurations.",
+  "src": "source:github-docs/actions__tutorials__migrate-to-github-actions__manual-migrations__migrate-from-circleci.txt",
+  "p": 3,
+  "covers": [
+   "1.9"
+  ]
+ },
+ {
+  "id": "gha-env-versus-vars",
+  "deck": "author",
+  "q": "Both the env context and the vars context hold variables. Where were the variables of each one set?",
+  "a": "env: in a workflow, job or step. vars: at the repository, organization or environment level.",
+  "key": [
+   "env: in the workflow file levels",
+   "vars: repository, organization, environment"
+  ],
+  "quote": "| env | object | Contains variables set in a workflow, job, or step. For more information, see env context. | | vars | object | Contains variables set at the repository, organization, or environment levels. For more information, see vars context. |",
+  "src": "source:github-docs/actions__reference__workflows-and-actions__contexts.txt",
+  "p": 1,
+  "covers": [
+   "1.10"
+  ]
+ },
+ {
+  "id": "gha-missing-property",
+  "deck": "author",
+  "q": "You mistype a property name in a context. Do you get an error message from the expression?",
+  "a": "No, it evaluates to an empty string.",
+  "key": [
+   "empty string"
+  ],
+  "quote": "If you attempt to dereference a nonexistent property, it will evaluate to an empty string.",
+  "src": "source:github-docs/actions__reference__workflows-and-actions__contexts.txt",
+  "p": 2,
+  "covers": [
+   "1.10"
+  ]
+ },
+ {
+  "id": "gha-steps-context-needs-id",
+  "deck": "author",
+  "q": "The steps context shows nothing about one of your steps. Which two conditions must a step meet to appear there?",
+  "a": "It must have an id specified, and it must already have run in the current job.",
+  "key": [
+   "id specified",
+   "already run",
+   "same job"
+  ],
+  "quote": "The steps context contains information about the steps in the current job that have an id specified and have already run.",
+  "src": "source:github-docs/actions__reference__workflows-and-actions__contexts.txt",
+  "p": 1,
+  "covers": [
+   "1.10"
+  ]
+ },
+ {
+  "id": "gha-outcome-versus-conclusion",
+  "deck": "author",
+  "q": "A step with continue-on-error fails. Which values do its outcome and its conclusion have?",
+  "a": "outcome is failure, conclusion is success. outcome is the result before continue-on-error is applied.",
+  "key": [
+   "outcome: failure",
+   "conclusion: success"
+  ],
+  "quote": "| steps.<step_id>.outcome | string | The result of a completed step before continue-on-error is applied. Possible values are success, failure, cancelled, or skipped. When a continue-on-error step fails, the outcome is failure, but the final conclusion is success. |",
+  "src": "source:github-docs/actions__reference__workflows-and-actions__contexts.txt",
+  "p": 2,
+  "covers": [
+   "1.10"
+  ]
+ },
+ {
+  "id": "gha-run-number-versus-attempt",
+  "deck": "author",
+  "q": "You re-run a workflow run. Which of github.run_number and github.run_attempt changes?",
+  "a": "run_attempt increments with each re-run. run_number does not change.",
+  "key": [
+   "run_attempt increments",
+   "run_number stays"
+  ],
+  "quote": "| github.run_number | string | A unique number for each run of a particular workflow in a repository. This number begins at 1 for the workflow's first run, and increments with each new run. This number does not change if you re-run the workflow run. | | github.run_attempt | string | A unique number for each attempt of a particular workflow run in a repository. This number begins at 1 for the workflow run's first attempt, and increments with each re-run. |",
+  "src": "source:github-docs/actions__reference__workflows-and-actions__contexts.txt",
+  "p": 2,
+  "covers": [
+   "1.10"
+  ]
+ },
+ {
+  "id": "gha-head-ref-availability",
+  "deck": "author",
+  "q": "A workflow for push reads github.head_ref and gets nothing. Why?",
+  "a": "The property is only available when the triggering event is pull_request or pull_request_target.",
+  "key": [
+   "only pull_request and pull_request_target"
+  ],
+  "quote": "| github.head_ref | string | The head_ref or source branch of the pull request in a workflow run. This property is only available when the event that triggers a workflow run is either pull_request or pull_request_target. |",
+  "src": "source:github-docs/actions__reference__workflows-and-actions__contexts.txt",
+  "p": 2,
+  "covers": [
+   "1.10"
+  ]
+ },
+ {
+  "id": "gha-secrets-context-composite",
+  "deck": "author",
+  "q": "A composite action needs a secret. Can it read the secrets context, and what do you do?",
+  "a": "No, the secrets context is not available for composite actions, for security reasons. Pass the secret explicitly as an input.",
+  "key": [
+   "not available",
+   "pass as input"
+  ],
+  "quote": "The secrets context is not available for composite actions due to security reasons. If you want to pass a secret to a composite action, you need to do it explicitly as an input.",
+  "src": "source:github-docs/actions__reference__workflows-and-actions__contexts.txt",
+  "p": 2,
+  "covers": [
+   "1.10"
+  ]
+ },
+ {
+  "id": "gha-github-context-in-logs",
+  "deck": "author",
+  "q": "Why should you be careful about printing the whole github context for debugging?",
+  "a": "It includes sensitive information such as github.token. GitHub masks secrets printed to the console, but you should still be cautious.",
+  "key": [
+   "contains github.token",
+   "be cautious"
+  ],
+  "quote": "When using the whole github context, be mindful that it includes sensitive information such as github.token. GitHub masks secrets when they are printed to the console, but you should be cautious when exporting or printing the context.",
+  "src": "source:github-docs/actions__reference__workflows-and-actions__contexts.txt",
+  "p": 1,
+  "covers": [
+   "1.10"
+  ]
+ },
+ {
+  "id": "gha-expression-time-in-run",
+  "deck": "author",
+  "q": "In a run step you can write ${{ env.NAME }} or $NAME. When is each of them replaced by its value?",
+  "a": "The context is replaced by a string before the job is sent to a runner. Runner environment variables are interpolated after the job has reached the runner.",
+  "key": [
+   "context: before sending",
+   "shell variable: on the runner"
+  ],
+  "quote": "Because runner environment variable interpolation is done after a workflow job is sent to a runner machine, you must use the appropriate syntax for the shell that's used on the runner. […] In most cases you can also use contexts, with the syntax ${{ CONTEXT.PROPERTY }}, to access the same value. The difference is that the context will be interpolated and replaced by a string before the job is sent to a runner.",
+  "src": "source:github-docs/actions__how-tos__write-workflows__choose-what-workflows-do__use-variables.txt",
+  "p": 1,
+  "covers": [
+   "1.11"
+  ]
+ },
+ {
+  "id": "gha-if-processed-by-github",
+  "deck": "author",
+  "q": "Why must an if conditional read a variable through a context and not as a runner environment variable?",
+  "a": "An if conditional is always processed by GitHub Actions and is not sent to the runner. Runner environment variables cannot be used there.",
+  "key": [
+   "processed by GitHub Actions",
+   "not on the runner"
+  ],
+  "quote": "However, you cannot use runner environment variables in parts of a workflow that are processed by GitHub Actions and are not sent to the runner. Instead, you must use contexts. For example, an if conditional, which determines whether a job or step is sent to the runner, is always processed by GitHub Actions.",
+  "src": "source:github-docs/actions__how-tos__write-workflows__choose-what-workflows-do__use-variables.txt",
+  "p": 2,
+  "covers": [
+   "1.11"
+  ]
+ },
+ {
+  "id": "gha-redaction-not-guaranteed",
+  "deck": "author",
+  "q": "GitHub redacts secrets in logs automatically. Give two reasons why you still cannot rely on this alone.",
+  "a": "A secret value can be transformed in many ways, so redaction is not guaranteed. And the runner can only redact secrets used within the current job.",
+  "key": [
+   "transformed values",
+   "only secrets of the current job"
+  ],
+  "quote": "GitHub Actions automatically redacts the contents of all GitHub secrets that are printed to workflow logs. […] Because there are multiple ways a secret value can be transformed, this redaction is not guaranteed. Additionally, the runner can only redact secrets used within the current job.",
+  "src": "source:github-docs/actions__concepts__security__secrets.txt",
+  "p": 1,
+  "covers": [
+   "1.11"
+  ]
+ },
+ {
+  "id": "gha-structured-secret",
+  "deck": "author",
+  "q": "Why should you not store a whole JSON block as one secret?",
+  "a": "Redaction largely relies on finding an exact match of the secret value, so structured data can make it fail. Create individual secrets for each sensitive value.",
+  "key": [
+   "exact match needed",
+   "one secret per value"
+  ],
+  "quote": "Structured data can cause secret redaction within logs to fail, because redaction largely relies on finding an exact match for the specific secret value. For example, do not use a blob of JSON, XML, or YAML (or similar) to encapsulate a secret value, as this significantly reduces the probability the secrets will be properly redacted. Instead, create individual secrets for each sensitive value.",
+  "src": "source:github-docs/actions__reference__security__secure-use.txt",
+  "p": 2,
+  "covers": [
+   "1.11"
+  ]
+ },
+ {
+  "id": "gha-fromjson-conversion",
+  "deck": "author",
+  "q": "An environment variable holds the text \"true\", but a key needs a Boolean. Which function converts it?",
+  "a": "fromJSON(). It can convert such a variable from a string to a Boolean or an integer.",
+  "key": [
+   "fromJSON",
+   "string to Boolean or integer"
+  ],
+  "quote": "This workflow uses fromJSON to convert environment variables from a string to a Boolean or integer.",
+  "src": "source:github-docs/actions__reference__workflows-and-actions__expressions.txt",
+  "p": 3,
+  "covers": [
+   "1.11"
+  ]
+ },
+ {
+  "id": "gha-mask-blocks-output",
+  "deck": "author",
+  "q": "You mask a value with the workflow command and then set it as an output of the step. Why does this not work?",
+  "a": "A masked value is treated as a secret and redacted on the runner. After masking you can't set that value as an output.",
+  "key": [
+   "treated as secret",
+   "no output possible"
+  ],
+  "quote": "When you mask a value, it is treated as a secret and will be redacted on the runner. For example, after you mask a value, you won't be able to set that value as an output.",
+  "src": "source:github-docs/actions__reference__workflows-and-actions__workflow-commands.txt",
+  "p": 2,
+  "covers": [
+   "1.11"
+  ]
+ },
+ {
+  "id": "gha-derived-secret-registration",
+  "deck": "author",
+  "q": "A workflow uses a private key from the secrets to sign a JWT. Is the JWT redacted in the log as well?",
+  "a": "Not by itself. A sensitive value generated from a secret must be registered as a secret too, otherwise it is not redacted.",
+  "key": [
+   "register generated values",
+   "otherwise visible"
+  ],
+  "quote": "If a secret is used to generate another sensitive value within a workflow, that generated value should be formally registered as a secret, so that it will be redacted if it ever appears in the logs. For example, if using a private key to generate a signed JWT to access a web API, be sure to register that JWT as a secret or else it won’t be redacted if it ever enters the log output.",
+  "src": "source:github-docs/actions__reference__security__secure-use.txt",
+  "p": 1,
+  "covers": [
+   "1.11"
+  ]
+ },
+ {
+  "id": "gha-editor-action-search",
+  "deck": "author",
+  "q": "You are editing a workflow on GitHub and need a fitting action. What can you do in the sidebar without leaving the editor?",
+  "a": "Search for a specific action, view featured actions and browse featured categories.",
+  "key": [
+   "search",
+   "featured actions",
+   "featured categories"
+  ],
+  "quote": "You can search and browse actions directly in your repository's workflow editor. From the sidebar, you can search for a specific action, view featured actions, and browse featured categories.",
+  "src": "source:github-docs/actions__how-tos__write-workflows__choose-what-workflows-do__find-and-customize-actions.txt",
+  "p": 1,
+  "covers": [
+   "1.12"
+  ]
+ },
+ {
+  "id": "gha-editor-marketplace-syntax",
+  "deck": "author",
+  "q": "You found an action on the Marketplace. Where do you get the exact syntax for your workflow, and where does it go?",
+  "a": "Under \"Installation\" you copy the workflow syntax to the clipboard. Then you paste it as a new step in your workflow.",
+  "key": [
+   "Installation: copy",
+   "paste as new step"
+  ],
+  "quote": "Under \"Installation\", click Copy to clipboard to copy the workflow syntax. 1. Paste the syntax as a new step in your workflow.",
+  "src": "source:github-docs/actions__how-tos__write-workflows__choose-what-workflows-do__find-and-customize-actions.txt",
+  "p": 2,
+  "covers": [
+   "1.12"
+  ]
+ },
+ {
+  "id": "gha-editor-new-file-path",
+  "deck": "author",
+  "q": "Your repository has no .github/workflows directory. How do you create it on GitHub together with the first workflow file?",
+  "a": "Click Add file, then Create new file, and give the whole path as the name, for example .github/workflows/github-actions-demo.yml. This creates directories and file in a single step.",
+  "key": [
+   "Create new file",
+   "full path as name",
+   "one step"
+  ],
+  "quote": "If your repository doesn't have a .github/workflows directory, go to the main page of the repository on GitHub, click Add file, then click Create new file, and name the file .github/workflows/github-actions-demo.yml. This creates the .github and workflows directories and the github-actions-demo.yml file in a single step.",
+  "src": "source:github-docs/actions__get-started__quickstart.txt",
+  "p": 2,
+  "covers": [
+   "1.12"
+  ]
+ },
+ {
+  "id": "gha-retention-only-new",
+  "deck": "author",
+  "q": "You shorten the retention period in the repository settings. Do old artifacts disappear sooner?",
+  "a": "No. The change only applies to new artifacts and log files, not to existing objects.",
+  "key": [
+   "only new objects"
+  ],
+  "quote": "You can change the default artifact and log retention period for your repository, organization, or enterprise account. Keep in mind that changing the retention period only applies to new artifacts and log files. It doesn't apply to existing objects.",
+  "src": "source:ms-learn/github__github-actions-cd__2b-manage-workflow-runs.txt",
+  "p": 2,
+  "covers": [
+   "1.13"
+  ]
+ },
+ {
+  "id": "gha-cache-immutable",
+  "deck": "author",
+  "q": "The cached files are outdated. Can you update the contents of the existing cache?",
+  "a": "No, you cannot change the contents of an existing cache. You create a new cache with a new key.",
+  "key": [
+   "not changeable",
+   "new key"
+  ],
+  "quote": "You cannot change the contents of an existing cache. Instead, you can create a new cache with a new key.",
+  "src": "source:github-docs/actions__reference__workflows-and-actions__dependency-caching.txt",
+  "p": 2,
+  "covers": [
+   "1.13"
+  ]
+ },
+ {
+  "id": "gha-cache-restore-keys",
+  "deck": "author",
+  "q": "No cache matches the key exactly. What are restore-keys for, and in which order should you list them?",
+  "a": "They are alternate keys used when there is a cache miss on key. You can order them from the most specific to the least specific; they are searched in sequence.",
+  "key": [
+   "alternatives on a miss",
+   "most specific first"
+  ],
+  "quote": "restore-keys allows you to specify a list of alternate restore keys to use when there is a cache miss on key. You can create multiple restore keys ordered from the most specific to least specific. The cache action searches the restore-keys in sequential order.",
+  "src": "source:github-docs/actions__reference__workflows-and-actions__dependency-caching.txt",
+  "p": 2,
+  "covers": [
+   "1.13"
+  ]
+ },
+ {
+  "id": "gha-cache-branch-scope",
+  "deck": "author",
+  "q": "A cache was created on branch feature-a. Can a run on its sibling branch feature-c restore it, and which caches can runs restore?",
+  "a": "No, caches of child or sibling branches cannot be restored. Runs can restore caches of the current branch or the default branch, and runs triggered for a pull request also those of the base branch.",
+  "key": [
+   "not from siblings",
+   "current or default branch",
+   "pull request: also base branch"
+  ],
+  "quote": "Workflow runs can restore caches created in either the current branch or the default branch (usually main). If a workflow run is triggered for a pull request, it can also restore caches created in the base branch, including base branches of forked repositories. […] Workflow runs cannot restore caches created for child branches or sibling branches.",
+  "src": "source:github-docs/actions__reference__workflows-and-actions__dependency-caching.txt",
+  "p": 2,
+  "covers": [
+   "1.13"
+  ]
+ },
+ {
+  "id": "gha-cache-miss-creates",
+  "deck": "author",
+  "q": "The cache action finds no cache for your key. Do you need an extra step to save one for the next run?",
+  "a": "No. On a cache miss, a new cache is created automatically if the job completes successfully.",
+  "key": [
+   "automatic",
+   "only if the job succeeds"
+  ],
+  "quote": "When key doesn't match an existing cache, it's called a cache miss, and a new cache is automatically created if the job completes successfully.",
+  "src": "source:github-docs/actions__reference__workflows-and-actions__dependency-caching.txt",
+  "p": 1,
+  "covers": [
+   "1.13"
+  ]
+ },
+ {
+  "id": "gha-cache-setup-actions",
+  "deck": "author",
+  "q": "What is an easier way to cache dependencies of common package managers than configuring the cache action yourself?",
+  "a": "Use the respective setup-* action. It requires minimal configuration and creates and restores dependency caches for you.",
+  "key": [
+   "setup-* actions",
+   "minimal configuration"
+  ],
+  "quote": "If you are caching the package managers listed below, using their respective setup-* actions requires minimal configuration and will create and restore dependency caches for you.",
+  "src": "source:github-docs/actions__reference__workflows-and-actions__dependency-caching.txt",
+  "p": 2,
+  "covers": [
+   "1.13"
+  ]
+ },
+ {
+  "id": "gha-cache-optional-by-design",
+  "deck": "author",
+  "q": "May a job rely on its dependency cache always being there?",
+  "a": "No. A job should always be able to download or regenerate the files again if a cache isn't available.",
+  "key": [
+   "must work without the cache"
+  ],
+  "quote": "Caching these files can speed up your workflow runs, though a job should always be able to re-download or regenerate these files if a cache isn't available.",
+  "src": "source:github-docs/actions__concepts__workflows-and-actions__dependency-caching.txt",
+  "p": 1,
+  "covers": [
+   "1.13"
+  ]
+ },
+ {
+  "id": "gha-step-output-id",
+  "deck": "author",
+  "q": "A step sets an output parameter. What does the step need so that later steps can retrieve it?",
+  "a": "An id.",
+  "key": [
+   "step id"
+  ],
+  "quote": "Sets a step's output parameter. Note that the step will need an id to be defined to later retrieve the output value.",
+  "src": "source:github-docs/actions__reference__workflows-and-actions__workflow-commands.txt",
+  "p": 1,
+  "covers": [
+   "1.14"
+  ]
+ },
+ {
+  "id": "gha-value-between-jobs",
+  "deck": "author",
+  "q": "A later step needs a computed value. When is the GITHUB_ENV file enough, and when do you need a job output?",
+  "a": "GITHUB_ENV is enough for subsequent steps of the same job. For a step in another job you define the value as a job output.",
+  "key": [
+   "same job: GITHUB_ENV",
+   "other job: job output"
+  ],
+  "quote": "If you generate a value in one step of a job, you can use the value in subsequent steps of the same job by assigning the value to an existing or new environment variable and then writing this to the GITHUB_ENV environment file. […] If you want to pass a value from a step in one job in a workflow to a step in another job in the workflow, you can define the value as a job output.",
+  "src": "source:github-docs/actions__how-tos__write-workflows__choose-what-workflows-do__use-variables.txt",
+  "p": 1,
+  "covers": [
+   "1.14"
+  ]
+ },
+ {
+  "id": "gha-read-job-output",
+  "deck": "author",
+  "q": "Which jobs can read the outputs of a job, and through which context?",
+  "a": "All downstream jobs that depend on it. They use the needs context.",
+  "key": [
+   "dependent downstream jobs",
+   "needs context"
+  ],
+  "quote": "Job outputs are available to all downstream jobs that depend on this job. […] To use job outputs in a dependent job, you can use the needs context.",
+  "src": "source:github-docs/actions__reference__workflows-and-actions__workflow-syntax.txt",
+  "p": 1,
+  "covers": [
+   "1.14"
+  ]
+ },
+ {
+  "id": "gha-secret-in-job-output",
+  "deck": "author",
+  "q": "You pass a job output to the next job, but it arrives empty and a warning mentions a secret. What happened?",
+  "a": "Outputs containing secrets are redacted on the runner and not sent to GitHub Actions, so the output was skipped.",
+  "key": [
+   "redacted on the runner",
+   "not sent",
+   "output skipped"
+  ],
+  "quote": "Outputs containing secrets are redacted on the runner and not sent to GitHub Actions. […] If an output is skipped because it may contain a secret, you will see this warning message, where OUTPUT-NAME is the name of the output: Skip output 'OUTPUT-NAME' since it may contain secret.",
+  "src": "source:github-docs/actions__reference__workflows-and-actions__workflow-syntax.txt",
+  "p": 2,
+  "covers": [
+   "1.14"
+  ]
+ },
+ {
+  "id": "gha-reusable-output-mapping",
+  "deck": "author",
+  "q": "A step inside a reusable workflow produces a value the caller needs. Why can you not publish it directly as a workflow output?",
+  "a": "The value of a workflow output must come from a job-level output. Step-level outputs must first be mapped to job-level outputs.",
+  "key": [
+   "step to job output first",
+   "then workflow output"
+  ],
+  "quote": "A reusable workflow may generate data that you want to use in the caller workflow. To use these outputs, you must specify them as the outputs of the reusable workflow. […] The value must be set to the value of a job-level output within the called workflow. Step-level outputs must first be mapped to job-level outputs as shown below.",
+  "src": "source:github-docs/actions__how-tos__reuse-automations__reuse-workflows.txt",
+  "p": 2,
+  "covers": [
+   "1.14"
+  ]
+ },
+ {
+  "id": "gha-matrix-output-overwrite",
+  "deck": "author",
+  "q": "All jobs of a matrix set an output with the same name. Which value do you get, and what should you do?",
+  "a": "The last matrix job that runs and sets the output overrides the value, and the order is not guaranteed. Make the output name unique.",
+  "key": [
+   "last job wins",
+   "order not guaranteed",
+   "unique names"
+  ],
+  "quote": "GitHub Actions does not guarantee the order that matrix jobs will run in. Ensure that the output name is unique, otherwise the last matrix job that runs and sets the output will override the output value.",
+  "src": "source:github-docs/actions__reference__workflows-and-actions__workflow-syntax.txt",
+  "p": 2,
+  "covers": [
+   "1.14"
+  ]
+ },
+ {
+  "id": "gha-files-between-jobs",
+  "deck": "author",
+  "q": "Job 2 needs a file that job 1 created. Which two actions move it, and what must job 2 wait for?",
+  "a": "upload-artifact in the first job and download-artifact in the second. Job 2 must wait for job 1 to complete successfully.",
+  "key": [
+   "upload-artifact",
+   "download-artifact",
+   "wait for success"
+  ],
+  "quote": "You can use the upload-artifact and download-artifact actions to share data between jobs in a workflow. […] Jobs that are dependent on a previous job's artifacts must wait for the dependent job to complete successfully.",
+  "src": "source:github-docs/actions__tutorials__store-and-share-data.txt",
+  "p": 1,
+  "covers": [
+   "1.14"
+  ]
+ },
+ {
+  "id": "gha-caller-env-not-propagated",
+  "deck": "author",
+  "q": "The caller defines env at workflow level. Does the reusable workflow see these variables, and how do you share variables across workflows?",
+  "a": "No, they are not propagated to the called workflow. Set the variables at organization, repository or environment level and reference them with the vars context.",
+  "key": [
+   "not propagated",
+   "use the vars context"
+  ],
+  "quote": "Any environment variables set in an env context defined at the workflow level in the caller workflow are not propagated to the called workflow. […] To reuse variables in multiple workflows, set them at the organization, repository, or environment levels and reference them using the vars context.",
+  "src": "source:github-docs/actions__reference__workflows-and-actions__reusing-workflow-configurations.txt",
+  "p": 2,
+  "covers": [
+   "1.14"
+  ]
+ },
+ {
+  "id": "gha-summary-purpose",
+  "deck": "author",
+  "q": "Your testers do not want to dig through logs. How does a job summary help, and where does it appear?",
+  "a": "It shows custom Markdown, such as a test result summary, on the summary page of the workflow run. Viewers don't need to go into the logs for important information.",
+  "key": [
+   "custom Markdown",
+   "run summary page",
+   "no log reading"
+  ],
+  "quote": "You can set some custom Markdown for each job so that it will be displayed on the summary page of a workflow run. You can use job summaries to display and group unique content, such as test result summaries, so that someone viewing the result of a workflow run doesn't need to go into the logs to see important information related to the run, such as failures.",
+  "src": "source:github-docs/actions__reference__workflows-and-actions__workflow-commands.txt",
+  "p": 1,
+  "covers": [
+   "1.15"
+  ]
+ },
+ {
+  "id": "gha-summary-file",
+  "deck": "author",
+  "q": "To which environment file do you write a job summary, and in which format?",
+  "a": "To GITHUB_STEP_SUMMARY, in GitHub flavored Markdown.",
+  "key": [
+   "GITHUB_STEP_SUMMARY",
+   "GitHub flavored Markdown"
+  ],
+  "quote": "Job summaries support GitHub flavored Markdown, and you can add your Markdown content for a step to the GITHUB_STEP_SUMMARY environment file.",
+  "src": "source:github-docs/actions__reference__workflows-and-actions__workflow-commands.txt",
+  "p": 1,
+  "covers": [
+   "1.15"
+  ]
+ },
+ {
+  "id": "gha-summary-order",
+  "deck": "author",
+  "q": "Three steps of one job and two other jobs write summaries. How are they arranged on the page?",
+  "a": "The summaries of all steps in a job are grouped into a single job summary. The job summaries are ordered by job completion time.",
+  "key": [
+   "one summary per job",
+   "ordered by completion time"
+  ],
+  "quote": "When a job finishes, the summaries for all steps in a job are grouped together into a single job summary and are shown on the workflow run summary page. If multiple jobs generate summaries, the job summaries are ordered by job completion time.",
+  "src": "source:github-docs/actions__reference__workflows-and-actions__workflow-commands.txt",
+  "p": 2,
+  "covers": [
+   "1.15"
+  ]
+ },
+ {
+  "id": "gha-summary-too-large",
+  "deck": "author",
+  "q": "A step writes 3 MiB to its job summary. What happens to the summary and to the job result?",
+  "a": "More than 1 MiB per step makes the upload fail, with an error annotation. The overall status of the step or job is not affected.",
+  "key": [
+   "limit 1 MiB",
+   "upload fails",
+   "status unaffected"
+  ],
+  "quote": "If more than 1MiB of content is added for a step, then the upload for the step will fail and an error annotation will be created. Upload failures for job summaries do not affect the overall status of a step or a job.",
+  "src": "source:github-docs/actions__reference__workflows-and-actions__workflow-commands.txt",
+  "p": 2,
+  "covers": [
+   "1.15"
+  ]
+ },
+ {
+  "id": "gha-summary-later-change",
+  "deck": "author",
+  "q": "Can a later step correct the summary text of an earlier step?",
+  "a": "No. After a step has completed, its summary is uploaded, and subsequent steps cannot modify it.",
+  "key": [
+   "uploaded after the step",
+   "not modifiable"
+  ],
+  "quote": "After a step has completed, job summaries are uploaded and subsequent steps cannot modify previously uploaded Markdown content.",
+  "src": "source:github-docs/actions__reference__workflows-and-actions__workflow-commands.txt",
+  "p": 2,
+  "covers": [
+   "1.15"
+  ]
+ },
+ {
+  "id": "gha-summary-sensitive-data",
+  "deck": "author",
+  "q": "Confidential data ended up in a job summary. How can you get rid of it?",
+  "a": "Delete the entire workflow run. This removes all its job summaries.",
+  "key": [
+   "delete the workflow run"
+  ],
+  "quote": "If a job summary contains sensitive information that must be deleted, you can delete the entire workflow run to remove all its job summaries.",
+  "src": "source:github-docs/actions__reference__workflows-and-actions__workflow-commands.txt",
+  "p": 3,
+  "covers": [
+   "1.15"
+  ]
+ },
+ {
+  "id": "gha-badge-default-branch",
+  "deck": "author",
+  "q": "A status badge without parameters is in your README. Which branch's status does it show?",
+  "a": "By default that of the default branch. If there are no runs there, it shows the most recent run across all branches.",
+  "key": [
+   "default branch",
+   "else most recent run"
+  ],
+  "quote": "By default, badges display the status of your default branch. If there are no workflow runs on your default branch, it will display the status of the most recent run across all branches.",
+  "src": "source:github-docs/actions__how-tos__monitor-workflows__add-a-status-badge.txt",
+  "p": 1,
+  "covers": [
+   "1.16"
+  ]
+ },
+ {
+  "id": "gha-badge-branch-event",
+  "deck": "author",
+  "q": "The badge should show only one branch, or only runs of a certain event. How do you achieve this?",
+  "a": "With the branch and event query parameters in the badge URL.",
+  "key": [
+   "branch parameter",
+   "event parameter"
+  ],
+  "quote": "You can display the status of a workflow run for a specific branch or event using the branch and event query parameters in the URL.",
+  "src": "source:github-docs/actions__how-tos__monitor-workflows__add-a-status-badge.txt",
+  "p": 2,
+  "covers": [
+   "1.16"
+  ]
+ },
+ {
+  "id": "gha-badge-private-repo",
+  "deck": "author",
+  "q": "You want to show the badge of a private repository on your public website. Does this work?",
+  "a": "No. Workflow badges in a private repository are not accessible externally, so you can't embed or link them from an external site.",
+  "key": [
+   "not accessible externally"
+  ],
+  "quote": "Workflow badges in a private repository are not accessible externally, so you won't be able to embed them or link to them from an external site.",
+  "src": "source:github-docs/actions__how-tos__monitor-workflows__add-a-status-badge.txt",
+  "p": 2,
+  "covers": [
+   "1.16"
+  ]
+ },
+ {
+  "id": "gha-protection-before-runner",
+  "deck": "author",
+  "q": "A job references the environment production. What must happen before it reaches a runner, and when can it read the environment's secrets?",
+  "a": "Any protection rules of the environment must pass first. The job can access the secrets only after it is sent to a runner.",
+  "key": [
+   "rules pass first",
+   "secrets only on the runner"
+  ],
+  "quote": "Any protection rules configured for the environment must pass before a job referencing the environment is sent to a runner. The job can access the environment's secrets only after the job is sent to a runner.",
+  "src": "source:github-docs/actions__concepts__workflows-and-actions__deployment-environments.txt",
+  "p": 1,
+  "covers": [
+   "1.16"
+  ]
+ },
+ {
+  "id": "gha-badge-create-in-ui",
+  "deck": "author",
+  "q": "What three parts can you use to create a status badge directly in the GitHub interface?",
+  "a": "The workflow file name, the branch parameter and the event parameter.",
+  "key": [
+   "file name",
+   "branch",
+   "event"
+  ],
+  "quote": "You can create a workflow status badge directly on the UI using the workflow file name, branch parameter, and event parameter.",
+  "src": "source:github-docs/actions__how-tos__monitor-workflows__add-a-status-badge.txt",
+  "p": 3,
+  "covers": [
+   "1.16"
+  ]
+ },
+ {
+  "id": "gha-environment-per-job",
+  "deck": "author",
+  "q": "Can one job reference staging and production at the same time?",
+  "a": "No. Each job in a workflow can reference a single environment.",
+  "key": [
+   "one environment per job"
+  ],
+  "quote": "Each job in a workflow can reference a single environment.",
+  "src": "source:github-docs/actions__concepts__workflows-and-actions__deployment-environments.txt",
+  "p": 2,
+  "covers": [
+   "1.16"
+  ]
+ },
+ {
+  "id": "gha-environment-uses",
+  "deck": "author",
+  "q": "Name four things for which you can use a deployment environment in a workflow.",
+  "a": "Require approval for a job, restrict which branches can trigger a workflow, gate deployments with custom protection rules, and limit access to secrets.",
+  "key": [
+   "approval",
+   "branch restriction",
+   "custom protection rules",
+   "secret access"
+  ],
+  "quote": "You can use environments to require approval for a job to proceed, restrict which branches can trigger a workflow, gate deployments with custom deployment protection rules, or limit access to secrets.",
+  "src": "source:github-docs/actions__concepts__workflows-and-actions__deployment-environments.txt",
+  "p": 1,
+  "covers": [
+   "1.16"
+  ]
+ }
+]

@@ -1,0 +1,693 @@
+[
+ {
+  "id": "kcsa-trust-admission-position",
+  "deck": "threats",
+  "q": "At which point in the processing of an API request does an admission controller act?",
+  "a": "After the request is authenticated and authorized, but before the resource is persisted.",
+  "key": [
+   "after authentication and authorization",
+   "before persistence"
+  ],
+  "quote": "An admission controller is a piece of code that intercepts requests to the Kubernetes API server prior to persistence of the resource, but after the request is authenticated and authorized.",
+  "src": "source:kubernetes/docs__reference__access-authn-authz__admission-controllers.txt",
+  "p": 1,
+  "covers": [
+   "4.1"
+  ]
+ },
+ {
+  "id": "kcsa-trust-node-to-control-plane",
+  "deck": "threats",
+  "q": "Worker nodes talk to the control plane over an untrusted network. Is the default operating mode of these connections good enough?",
+  "a": "Yes. Connections from the nodes and their Pods to the control plane are secured by default and can run over untrusted or public networks.",
+  "key": [
+   "secured by default",
+   "untrusted networks possible"
+  ],
+  "quote": "As a result, the default operating mode for connections from the nodes and pod running on the nodes to the control plane is secured by default and can run over untrusted and/or public networks.",
+  "src": "source:kubernetes/docs__concepts__architecture__control-plane-node-communication.txt",
+  "p": 2,
+  "covers": [
+   "4.1"
+  ]
+ },
+ {
+  "id": "kcsa-trust-data-plane-surface",
+  "deck": "threats",
+  "q": "Tenants in a shared cluster do not trust each other. Why does the data plane often need extra attention, and may you neglect the control plane?",
+  "a": "Data planes typically have much larger attack surfaces. Control plane isolation still remains critical.",
+  "key": [
+   "data plane: larger attack surface",
+   "control plane stays critical"
+  ],
+  "quote": "Since data planes typically have much larger attack surfaces, \"hard\" multi-tenancy often requires extra attention to isolating the data-plane, though control plane isolation also remains critical.",
+  "src": "source:kubernetes/docs__concepts__security__multi-tenancy.txt",
+  "p": 2,
+  "covers": [
+   "4.1"
+  ]
+ },
+ {
+  "id": "kcsa-persist-static-pod",
+  "deck": "threats",
+  "q": "An attacker has write access to the directory from which a kubelet loads static Pod manifests. What can they do?",
+  "a": "Modify the configuration of the static Pods loaded from there, or introduce new static Pods. The API server does not manage these Pods.",
+  "key": [
+   "modify static Pods",
+   "introduce new ones"
+  ],
+  "quote": "The kubelet on each node loads and directly manages any manifests that are stored in a named directory or fetched from a specific URL as static Pods in your cluster. The API server doesn't manage these static Pods. An attacker with write access to this location could modify the configuration of static pods loaded from that source, or could introduce new static Pods.",
+  "src": "source:kubernetes/docs__concepts__security__api-server-bypass-risks.txt",
+  "p": 1,
+  "covers": [
+   "4.2"
+  ]
+ },
+ {
+  "id": "kcsa-persist-deleted-user",
+  "deck": "threats",
+  "q": "A user was deleted, but their role bindings stayed. How could an attacker make use of this?",
+  "a": "By creating a user account with the same name as the deleted user. It automatically inherits all the rights of the deleted user.",
+  "key": [
+   "same user name",
+   "inherits the old rights"
+  ],
+  "quote": "It is vital to periodically review the Kubernetes RBAC settings for redundant entries and possible privilege escalations. If an attacker is able to create a user account with the same name as a deleted user, they can automatically inherit all the rights of the deleted user, especially the rights assigned to that user.",
+  "src": "source:kubernetes/docs__concepts__security__rbac-good-practices.txt",
+  "p": 1,
+  "covers": [
+   "4.2"
+  ]
+ },
+ {
+  "id": "kcsa-persist-token-secret",
+  "deck": "threats",
+  "q": "An attacker copied a service account token that was created as a long-lived Secret. How long can it be used?",
+  "a": "It cannot be set with an expiry and remains valid until the associated service account is deleted.",
+  "key": [
+   "no expiry",
+   "until service account is deleted"
+  ],
+  "quote": "Service account secrets are available as an option to allow workloads running in the cluster to authenticate to the API server. […] They cannot be set with an expiry and will remain valid until the associated service account is deleted.",
+  "src": "source:kubernetes/docs__concepts__security__hardening-guide__authentication-mechanisms.txt",
+  "p": 1,
+  "covers": [
+   "4.2"
+  ]
+ },
+ {
+  "id": "kcsa-persist-system-masters",
+  "deck": "threats",
+  "q": "You remove all RoleBindings and ClusterRoleBindings of a user who belongs to system:masters. Is their access gone?",
+  "a": "No. Members of this group bypass all RBAC rights checks and always have unrestricted superuser access, which cannot be revoked by removing bindings.",
+  "key": [
+   "bypasses RBAC",
+   "not revocable through bindings"
+  ],
+  "quote": "Avoid adding users to the system:masters group. Any user who is a member of this group bypasses all RBAC rights checks and will always have unrestricted superuser access, which cannot be revoked by removing RoleBindings or ClusterRoleBindings.",
+  "src": "source:kubernetes/docs__concepts__security__rbac-good-practices.txt",
+  "p": 2,
+  "covers": [
+   "4.2"
+  ]
+ },
+ {
+  "id": "kcsa-dos-fork-bomb",
+  "deck": "threats",
+  "q": "A container starts new processes without end. Which limit helps against this, and where can you configure it?",
+  "a": "A limit on the number of process IDs (PIDs) per Pod, which you can configure on the kubelet. It helps to prevent simple fork bombs from affecting the entire cluster.",
+  "key": [
+   "PID limit per Pod",
+   "kubelet"
+  ],
+  "quote": "You can configure a kubelet to limit the number of PIDs a given Pod can consume. […] This kind of resource limiting helps to prevent simple fork bombs from affecting operation of an entire cluster.",
+  "src": "source:kubernetes/docs__concepts__policy__pid-limiting.txt",
+  "p": 1,
+  "covers": [
+   "4.3"
+  ]
+ },
+ {
+  "id": "kcsa-dos-many-objects",
+  "deck": "threats",
+  "q": "How can a user who may only create objects cause a denial of service, and how can you mitigate it?",
+  "a": "By creating a large number of objects or very large objects. Resource quotas can limit the quantity of objects that can be created.",
+  "key": [
+   "number or size of objects",
+   "resource quotas"
+  ],
+  "quote": "Users who have rights to create objects in a cluster may be able to create sufficient large objects to create a denial of service condition either based on the size or number of objects, as discussed in etcd used by Kubernetes is vulnerable to OOM attack. […] One option for mitigation of this issue would be to use resource quotas to limit the quantity of objects which can be created.",
+  "src": "source:kubernetes/docs__concepts__security__rbac-good-practices.txt",
+  "p": 1,
+  "covers": [
+   "4.3"
+  ]
+ },
+ {
+  "id": "kcsa-dos-no-default-limit",
+  "deck": "threats",
+  "q": "How much CPU and memory may a container use by default, without any quota or limit?",
+  "a": "By default, containers run with unbounded compute resources.",
+  "key": [
+   "unbounded by default"
+  ],
+  "quote": "By default, containers run with unbounded compute resources on a Kubernetes cluster.",
+  "src": "source:kubernetes/docs__concepts__policy__limit-range.txt",
+  "p": 1,
+  "covers": [
+   "4.3"
+  ]
+ },
+ {
+  "id": "kcsa-dos-limitrange-vs-quota",
+  "deck": "threats",
+  "q": "A namespace already has a ResourceQuota. Which risk remains inside the namespace, and which kind of policy constrains the allocation for each Pod?",
+  "a": "A single object could monopolize all available resources within the namespace. A LimitRange constrains the resource allocations for each applicable object kind, such as Pod.",
+  "key": [
+   "one object takes everything",
+   "LimitRange"
+  ],
+  "quote": "As a cluster operator, or as a namespace-level administrator, you might also be concerned about making sure that a single object cannot monopolize all available resources within a namespace. […] A LimitRange is a policy to constrain the resource allocations (limits and requests) that you can specify for each applicable object kind (such as Pod or PersistentVolumeClaim) in a namespace.",
+  "src": "source:kubernetes/docs__concepts__policy__limit-range.txt",
+  "p": 2,
+  "covers": [
+   "4.3"
+  ]
+ },
+ {
+  "id": "kcsa-dos-api-fairness",
+  "deck": "threats",
+  "q": "One badly behaved controller floods the API server with requests. How does API Priority and Fairness protect the other clients?",
+  "a": "It dispatches requests from queues with a fair queuing technique, so that the controller need not starve others, even at the same priority level.",
+  "key": [
+   "fair queuing",
+   "others are not starved"
+  ],
+  "quote": "The API Priority and Fairness feature (APF) is an alternative that improves upon aforementioned max-inflight limitations. APF classifies and isolates requests in a more fine-grained way. It also introduces a limited amount of queuing, so that no requests are rejected in cases of very brief bursts. Requests are dispatched from queues using a fair queuing technique so that, for example, a poorly-behaved controller need not starve others (even at the same priority level).",
+  "src": "source:kubernetes/docs__concepts__cluster-administration__flow-control.txt",
+  "p": 2,
+  "covers": [
+   "4.3"
+  ]
+ },
+ {
+  "id": "kcsa-dos-event-flood",
+  "deck": "threats",
+  "q": "The API server is flooded by requests to store new Events. Which admission controller mitigates this, and is it active by default?",
+  "a": "EventRateLimit. It is disabled by default.",
+  "key": [
+   "EventRateLimit",
+   "disabled by default"
+  ],
+  "quote": "This admission controller mitigates the problem where the API server gets flooded by requests to store new Events. The cluster admin can specify event rate limits by: - Enabling the EventRateLimit admission controller; […] This admission controller is disabled by default.",
+  "src": "source:kubernetes/docs__reference__access-authn-authz__admission-controllers.txt",
+  "p": 3,
+  "covers": [
+   "4.3"
+  ]
+ },
+ {
+  "id": "kcsa-dos-pod-priority",
+  "deck": "threats",
+  "q": "How can a malicious user push other Pods out of the cluster through Pod priority, and what prevents it?",
+  "a": "By creating Pods at the highest possible priorities, which causes other Pods to be evicted or not scheduled. An administrator can prevent this with ResourceQuota.",
+  "key": [
+   "highest priority evicts others",
+   "ResourceQuota"
+  ],
+  "quote": "In a cluster where not all users are trusted, a malicious user could create Pods at the highest possible priorities, causing other Pods to be evicted/not get scheduled. An administrator can use ResourceQuota to prevent users from creating pods at high priorities.",
+  "src": "source:kubernetes/docs__concepts__scheduling-eviction__pod-priority-preemption.txt",
+  "p": 2,
+  "covers": [
+   "4.3"
+  ]
+ },
+ {
+  "id": "kcsa-code-seccomp-benefit",
+  "deck": "threats",
+  "q": "How does seccomp make it harder for malicious code in a container to attack the node?",
+  "a": "It reduces the Linux kernel syscall attack surface available inside containers.",
+  "key": [
+   "fewer system calls available"
+  ],
+  "quote": "Seccomp can improve the security of your workloads by reducing the Linux kernel syscall attack surface available inside containers.",
+  "src": "source:kubernetes/docs__concepts__security__security-checklist.txt",
+  "p": 2,
+  "covers": [
+   "4.4"
+  ]
+ },
+ {
+  "id": "kcsa-code-kernel-modules",
+  "deck": "threats",
+  "q": "How can even an unprivileged process in a container cause a kernel module to be loaded, and why is this dangerous?",
+  "a": "By creating a socket of the appropriate type. An attacker may then exploit a security hole in a module that the administrator assumed was not in use.",
+  "key": [
+   "socket creation loads module",
+   "hole in unused module"
+  ],
+  "quote": "Of particular relevance to Kubernetes, even unprivileged processes can cause certain network-protocol-related kernel modules to be loaded, just by creating a socket of the appropriate type. This may allow an attacker to exploit a security hole in a kernel module that the administrator assumed was not in use.",
+  "src": "source:kubernetes/docs__tasks__administer-cluster__securing-a-cluster.txt",
+  "p": 3,
+  "covers": [
+   "4.4"
+  ]
+ },
+ {
+  "id": "kcsa-code-minimal-images",
+  "deck": "threats",
+  "q": "What does a distroless image offer for security, and what makes troubleshooting harder?",
+  "a": "It reduces the attack surface and the exposure to bugs and vulnerabilities. It contains no shell or debugging utilities, which makes troubleshooting with kubectl exec alone difficult.",
+  "key": [
+   "smaller attack surface",
+   "no shell or debugging tools"
+  ],
+  "quote": "In particular, distroless images enable you to deploy minimal container images that reduce attack surface and exposure to bugs and vulnerabilities. Since distroless images do not include a shell or any debugging utilities, it's difficult to troubleshoot distroless images using kubectl exec alone.",
+  "src": "source:kubernetes/docs__concepts__workloads__pods__ephemeral-containers.txt",
+  "p": 2,
+  "covers": [
+   "4.4"
+  ]
+ },
+ {
+  "id": "kcsa-trust-api-traffic-tls",
+  "deck": "threats",
+  "q": "Does Kubernetes expect API communication inside the cluster to be encrypted, and where could unsecured traffic still occur?",
+  "a": "Yes, all API communication is expected to be encrypted by default with TLS. Some components and installation methods may enable local ports over HTTP.",
+  "key": [
+   "TLS by default",
+   "local HTTP ports possible"
+  ],
+  "quote": "Kubernetes expects that all API communication in the cluster is encrypted by default with TLS, and the majority of installation methods will allow the necessary certificates to be created and distributed to the cluster components. Note that some components and installation methods may enable local ports over HTTP and administrators should familiarize themselves with the settings of each component to identify potentially unsecured traffic.",
+  "src": "source:kubernetes/docs__tasks__administer-cluster__securing-a-cluster.txt",
+  "p": 1,
+  "covers": [
+   "4.1"
+  ]
+ },
+ {
+  "id": "kcsa-trust-webhook-client-identity",
+  "deck": "threats",
+  "q": "The example admission webhook server leaves its ClientAuth field empty. What does it therefore not verify?",
+  "a": "The identity of its clients, which are supposedly API servers.",
+  "key": [
+   "identity of the clients"
+  ],
+  "quote": "The example admission webhook server leaves the ClientAuth field empty, which defaults to NoClientCert. This means that the webhook server does not authenticate the identity of the clients, supposedly API servers.",
+  "src": "source:kubernetes/docs__reference__access-authn-authz__extensible-admission-controllers.txt",
+  "p": 3,
+  "covers": [
+   "4.1"
+  ]
+ },
+ {
+  "id": "kcsa-persist-static-pod-restrict",
+  "deck": "threats",
+  "q": "How do you limit the risk that someone plants static Pods on a node? Name two measures.",
+  "a": "Only enable the static Pod manifest functionality if the node requires it. If it is used, restrict file system access to the manifest directory or URL to users who need it.",
+  "key": [
+   "enable only if required",
+   "restrict access to manifest location"
+  ],
+  "quote": "Only enable the kubelet static Pod manifest functionality if required by the node. - If a node uses the static Pod functionality, restrict filesystem access to the static Pod manifest directory or URL to users who need the access.",
+  "src": "source:kubernetes/docs__concepts__security__api-server-bypass-risks.txt",
+  "p": 2,
+  "covers": [
+   "4.2"
+  ]
+ },
+ {
+  "id": "kcsa-code-signer-container",
+  "deck": "threats",
+  "q": "A web application with complex logic must sign messages with a private key. How can you split it so that a file reading exploit in the web part does not expose the key?",
+  "a": "Use two containers. The frontend handles user interaction and business logic but cannot see the key. A signer container sees the key and answers simple signing requests.",
+  "key": [
+   "frontend without key",
+   "signer container with key"
+  ],
+  "quote": "Because it has complex application logic, there might be an unnoticed remote file reading exploit in the server, which could expose the private key to an attacker. […] This could be divided into two processes in two containers: a frontend container which handles user interaction and business logic, but which cannot see the private key; and a signer container that can see the private key, and responds to simple signing requests from the frontend (for example, over localhost networking).",
+  "src": "source:kubernetes/docs__concepts__configuration__secret.txt",
+  "p": 2,
+  "covers": [
+   "4.4"
+  ]
+ },
+ {
+  "id": "kcsa-code-block-kernel-modules",
+  "deck": "threats",
+  "q": "How can you generically prevent the kernel from loading modules for containers?",
+  "a": "Use a Linux Security Module such as SELinux to completely deny the module_request permission to containers.",
+  "key": [
+   "Linux Security Module",
+   "deny module_request"
+  ],
+  "quote": "To block module loading more generically, you can use a Linux Security Module (such as SELinux) to completely deny the module_request permission to containers, preventing the kernel from loading modules for containers under any circumstances. (Pods would still be able to use modules that had been loaded manually, or modules that were loaded by the kernel on behalf of some more-privileged process.)",
+  "src": "source:kubernetes/docs__tasks__administer-cluster__securing-a-cluster.txt",
+  "p": 3,
+  "covers": [
+   "4.4"
+  ]
+ },
+ {
+  "id": "kcsa-code-powerful-pods-placement",
+  "deck": "threats",
+  "q": "A Pod needs powerful permissions, and a publicly exposed Pod runs in the same cluster. What should you consider when placing them?",
+  "a": "Avoid running powerful Pods alongside untrusted or publicly exposed ones. Taints and tolerations, NodeAffinity, or PodAntiAffinity can ensure this.",
+  "key": [
+   "not alongside untrusted Pods",
+   "taints, NodeAffinity, PodAntiAffinity"
+  ],
+  "quote": "Avoid running powerful pods alongside untrusted or publicly-exposed ones. Consider using Taints and Toleration, NodeAffinity, or PodAntiAffinity to ensure pods don't run alongside untrusted or less-trusted Pods.",
+  "src": "source:kubernetes/docs__concepts__security__rbac-good-practices.txt",
+  "p": 1,
+  "covers": [
+   "4.4"
+  ]
+ },
+ {
+  "id": "kcsa-net-default-unencrypted",
+  "deck": "threats",
+  "q": "An attacker controls one workload on a compromised node. What can this workload do with the network traffic of other Pods if nothing was configured, and why?",
+  "a": "It can intercept traffic. By default, all network traffic between Pods is unencrypted.",
+  "key": [
+   "interception",
+   "unencrypted by default"
+  ],
+  "quote": "By default, all pods in a Kubernetes cluster are allowed to communicate with each other, and all network traffic is unencrypted. This can lead to security vulnerabilities where traffic is accidentally or maliciously sent to an unintended destination, or is intercepted by a workload on a compromised node.",
+  "src": "source:kubernetes/docs__concepts__security__multi-tenancy.txt",
+  "p": 1,
+  "covers": [
+   "4.5"
+  ]
+ },
+ {
+  "id": "kcsa-net-kubelet-port",
+  "deck": "threats",
+  "q": "Who should be able to reach the kubelet port over the network?",
+  "a": "Only specified and trusted IP address ranges.",
+  "key": [
+   "trusted IP ranges only"
+  ],
+  "quote": "Restrict access to the kubelet port. Only allow specified and trusted IP address ranges to access the port.",
+  "src": "source:kubernetes/docs__concepts__security__api-server-bypass-risks.txt",
+  "p": 1,
+  "covers": [
+   "4.5"
+  ]
+ },
+ {
+  "id": "kcsa-net-external-ips",
+  "deck": "threats",
+  "q": "Why is the Service field externalIPs risky, and which admission controller rejects its new use?",
+  "a": "It allows network traffic interception and is not well controlled by policy. DenyServiceExternalIPs rejects all net-new usage of the field.",
+  "key": [
+   "traffic interception",
+   "DenyServiceExternalIPs"
+  ],
+  "quote": "DenyServiceExternalIPs Type: Validating. This admission controller rejects all net-new usage of the Service field externalIPs. This feature is very powerful (allows network traffic interception) and not well controlled by policy.",
+  "src": "source:kubernetes/docs__reference__access-authn-authz__admission-controllers.txt",
+  "p": 2,
+  "covers": [
+   "4.5"
+  ]
+ },
+ {
+  "id": "kcsa-net-auth-proxy-tls",
+  "deck": "threats",
+  "q": "An authenticating proxy passes user names to the API server in headers. Which two attacks must you prevent?",
+  "a": "Interception or sniffing of traffic between proxy and API server, which needs securely configured TLS, and modification of the headers, which could give unauthorized access.",
+  "key": [
+   "interception: TLS",
+   "header tampering"
+  ],
+  "quote": "Firstly, securely configured TLS must be used between the proxy and Kubernetes API server to mitigate the risk of traffic interception or sniffing attacks. […] Secondly, it is important to be aware that an attacker who is able to modify the headers of the request may be able to gain unauthorized access to Kubernetes resources.",
+  "src": "source:kubernetes/docs__concepts__security__hardening-guide__authentication-mechanisms.txt",
+  "p": 2,
+  "covers": [
+   "4.5"
+  ]
+ },
+ {
+  "id": "kcsa-data-etcd-backup",
+  "deck": "threats",
+  "q": "A backup of etcd falls into the wrong hands. What does encryption at rest in the Kubernetes API achieve in this case?",
+  "a": "The API server writes an encrypted representation of the objects, so that even someone with access to the etcd backup data cannot view their content.",
+  "key": [
+   "encrypted objects",
+   "backup not readable"
+  ],
+  "quote": "This lets you ensure that when Kubernetes stores data for objects (for example, Secret or ConfigMap objects), the API server writes an encrypted representation of the object. That encryption means that even someone who has access to etcd backup data is unable to view the content of those objects.",
+  "src": "source:kubernetes/docs__tasks__administer-cluster__securing-a-cluster.txt",
+  "p": 1,
+  "covers": [
+   "4.6"
+  ]
+ },
+ {
+  "id": "kcsa-data-privileged-node-secrets",
+  "deck": "threats",
+  "q": "Which Secrets can a container with privileged: true access on its node?",
+  "a": "All Secrets used on that node.",
+  "key": [
+   "all Secrets on the node"
+  ],
+  "quote": "Any containers that run with privileged: true on a node can access all Secrets used on that node.",
+  "src": "source:kubernetes/docs__concepts__configuration__secret.txt",
+  "p": 2,
+  "covers": [
+   "4.6"
+  ]
+ },
+ {
+  "id": "kcsa-data-app-logging",
+  "deck": "threats",
+  "q": "An application has read a Secret from a volume. Which two mistakes must it avoid afterwards?",
+  "a": "Logging the secret data in the clear, and transmitting it to an untrusted party.",
+  "key": [
+   "no logging in the clear",
+   "no untrusted recipients"
+  ],
+  "quote": "Applications still need to protect the value of confidential information after reading it from an environment variable or volume. For example, your application must avoid logging the secret data in the clear or transmitting it to an untrusted party.",
+  "src": "source:kubernetes/docs__concepts__security__secrets-good-practices.txt",
+  "p": 2,
+  "covers": [
+   "4.6"
+  ]
+ },
+ {
+  "id": "kcsa-data-etcd-disposal",
+  "deck": "threats",
+  "q": "The disks of an old etcd instance are no longer needed. What should you consider?",
+  "a": "Wiping or shredding the durable storage that etcd used.",
+  "key": [
+   "wipe or shred"
+  ],
+  "quote": "Consider wiping or shredding the durable storage used by etcd once it is no longer in use.",
+  "src": "source:kubernetes/docs__concepts__security__secrets-good-practices.txt",
+  "p": 3,
+  "covers": [
+   "4.6"
+  ]
+ },
+ {
+  "id": "kcsa-privesc-escalate-verb",
+  "deck": "threats",
+  "q": "Normally, a user cannot create a ClusterRole with more rights than they have themselves. Which verb is the exception?",
+  "a": "The escalate verb. Users with this right can effectively escalate their privileges.",
+  "key": [
+   "escalate"
+  ],
+  "quote": "Generally, the RBAC system prevents users from creating clusterroles with more rights than the user possesses. The exception to this is the escalate verb. As noted in the RBAC documentation, users with this right can effectively escalate their privileges.",
+  "src": "source:kubernetes/docs__concepts__security__rbac-good-practices.txt",
+  "p": 1,
+  "covers": [
+   "4.7"
+  ]
+ },
+ {
+  "id": "kcsa-privesc-bind-verb",
+  "deck": "threats",
+  "q": "What does the bind verb allow that Kubernetes otherwise prevents?",
+  "a": "Creating bindings to roles with rights that the user does not already have.",
+  "key": [
+   "binding to roles with more rights"
+  ],
+  "quote": "Bind verb Similar to the escalate verb, granting users this right allows for the bypass of Kubernetes in-built protections against privilege escalation, allowing users to create bindings to roles with rights they do not already have.",
+  "src": "source:kubernetes/docs__concepts__security__rbac-good-practices.txt",
+  "p": 2,
+  "covers": [
+   "4.7"
+  ]
+ },
+ {
+  "id": "kcsa-privesc-impersonate-verb",
+  "deck": "threats",
+  "q": "Why is care needed when granting the impersonate verb?",
+  "a": "It allows users to gain the rights of other users in the cluster, so excessive permissions could be gained through an impersonated account.",
+  "key": [
+   "rights of other users"
+  ],
+  "quote": "Impersonate verb This verb allows users to impersonate and gain the rights of other users in the cluster. Care should be taken when granting it, to ensure that excessive permissions cannot be gained via one of the impersonated accounts.",
+  "src": "source:kubernetes/docs__concepts__security__rbac-good-practices.txt",
+  "p": 2,
+  "covers": [
+   "4.7"
+  ]
+ },
+ {
+  "id": "kcsa-privesc-workload-serviceaccount",
+  "deck": "threats",
+  "q": "A user with few rights may create Pods in a namespace that also holds a powerful service account. What rights does the user gain implicitly?",
+  "a": "The API access levels of any service account in that namespace, since Pods can run as any ServiceAccount.",
+  "key": [
+   "rights of every service account there"
+  ],
+  "quote": "Additionally, since Pods can run as any ServiceAccount, granting permission to create workloads also implicitly grants the API access levels of any service account in that namespace.",
+  "src": "source:kubernetes/docs__concepts__security__rbac-good-practices.txt",
+  "p": 1,
+  "covers": [
+   "4.7"
+  ]
+ },
+ {
+  "id": "kcsa-privesc-csr-approval",
+  "deck": "threats",
+  "q": "A user may create certificate signing requests and also approve them for the signer kubernetes.io/kube-apiserver-client. Why is this an escalation risk?",
+  "a": "They can create client certificates that authenticate to the cluster, with arbitrary names including duplicates of Kubernetes system components.",
+  "key": [
+   "own client certificates",
+   "names of system components"
+  ],
+  "quote": "The CSR API allows for users with create rights to CSRs and update rights on certificatesigningrequests/approval where the signer is kubernetes.io/kube-apiserver-client to create new client certificates which allow users to authenticate to the cluster. Those client certificates can have arbitrary names including duplicates of Kubernetes system components. This will effectively allow for privilege escalation.",
+  "src": "source:kubernetes/docs__concepts__security__rbac-good-practices.txt",
+  "p": 2,
+  "covers": [
+   "4.7"
+  ]
+ },
+ {
+  "id": "kcsa-privesc-namespace-labels",
+  "deck": "threats",
+  "q": "A team may patch its own Namespace object. How can it weaken Pod Security Admission with this?",
+  "a": "By modifying the labels of the namespace, which may configure a more permissive policy than the administrators intended.",
+  "key": [
+   "change namespace labels",
+   "more permissive policy"
+  ],
+  "quote": "Users who can perform patch operations on Namespace objects (through a namespaced RoleBinding to a Role with that access) can modify labels on that namespace. In clusters where Pod Security Admission is used, this may allow a user to configure the namespace for a more permissive policy than intended by the administrators.",
+  "src": "source:kubernetes/docs__concepts__security__rbac-good-practices.txt",
+  "p": 2,
+  "covers": [
+   "4.7"
+  ]
+ },
+ {
+  "id": "kcsa-privesc-wildcards",
+  "deck": "threats",
+  "q": "Why are wildcard permissions in RBAC risky even if all current resource types are harmless?",
+  "a": "They give rights not only to the object types that exist now, but also to all object types created in the future.",
+  "key": [
+   "also future object types"
+  ],
+  "quote": "Avoid providing wildcard permissions when possible, especially to all resources. As Kubernetes is an extensible system, providing wildcard access gives rights not just to all object types that currently exist in the cluster, but also to all object types which are created in the future.",
+  "src": "source:kubernetes/docs__concepts__security__rbac-good-practices.txt",
+  "p": 1,
+  "covers": [
+   "4.7"
+  ]
+ },
+ {
+  "id": "kcsa-privesc-setuid-default",
+  "deck": "threats",
+  "q": "A container spec says nothing about allowPrivilegeEscalation. Can a process in it gain more privileges than its parent process?",
+  "a": "Yes, this is allowed, because the setting defaults to true if it is not defined.",
+  "key": [
+   "default is true"
+  ],
+  "quote": "allowPrivilegeEscalation: Controls whether a process can gain more privileges than its parent process, for example, by executing a setuid binary. […] If allowPrivilegeEscalation is not defined in the securityContext field of a container specification, then it will default to true.",
+  "src": "source:kubernetes/docs__tasks__configure-pod-container__security-context.txt",
+  "p": 1,
+  "covers": [
+   "4.7"
+  ]
+ },
+ {
+  "id": "kcsa-net-ssh-known-hosts",
+  "deck": "threats",
+  "q": "You store an SSH private key in a Secret. Is the connection to the server now safe from man-in-the-middle attacks?",
+  "a": "No. SSH private keys do not establish trusted communication on their own. A secondary means of trust is needed, such as a known_hosts file added to a ConfigMap.",
+  "key": [
+   "key alone is not enough",
+   "known_hosts file"
+  ],
+  "quote": "SSH private keys do not establish trusted communication between an SSH client and host server on their own. A secondary means of establishing trust is needed to mitigate \"man in the middle\" attacks, such as a known_hosts file added to a ConfigMap.",
+  "src": "source:kubernetes/docs__concepts__configuration__secret.txt",
+  "p": 3,
+  "covers": [
+   "4.5"
+  ]
+ },
+ {
+  "id": "kcsa-net-unauthenticated-group",
+  "deck": "threats",
+  "q": "Why should you review the bindings of the group system:unauthenticated and remove them where possible?",
+  "a": "They give access to anyone who can contact the API server at a network level.",
+  "key": [
+   "access for anyone on the network"
+  ],
+  "quote": "Review bindings for the system:unauthenticated group and remove them where possible, as this gives access to anyone who can contact the API server at a network level.",
+  "src": "source:kubernetes/docs__concepts__security__rbac-good-practices.txt",
+  "p": 1,
+  "covers": [
+   "4.5"
+  ]
+ },
+ {
+  "id": "kcsa-data-etcd-client-key",
+  "deck": "threats",
+  "q": "An attacker can read the private key of the API server's etcd client certificate. What can they gain, and how?",
+  "a": "Cluster admin rights, by accessing cluster secrets or modifying access rules.",
+  "key": [
+   "cluster admin rights",
+   "secrets or access rules"
+  ],
+  "quote": "An attacker who has read access to the API server's etcd client certificate private key (or can create a new trusted client certificate) can gain cluster admin rights by accessing cluster secrets or modifying access rules.",
+  "src": "source:kubernetes/docs__concepts__security__api-server-bypass-risks.txt",
+  "p": 1,
+  "covers": [
+   "4.6"
+  ]
+ },
+ {
+  "id": "kcsa-data-configmap",
+  "deck": "threats",
+  "q": "A database password was put into a ConfigMap. What does the security checklist say about this?",
+  "a": "Secrets that Pods need should be stored in Kubernetes Secrets, not in alternatives such as ConfigMap. Secrets stored in etcd should be encrypted at rest.",
+  "key": [
+   "not in ConfigMaps",
+   "Secrets, encrypted at rest"
+  ],
+  "quote": "Secrets required for pods should be stored within Kubernetes Secrets as opposed to alternatives such as ConfigMap. Secret resources stored within etcd should be encrypted at rest.",
+  "src": "source:kubernetes/docs__concepts__security__security-checklist.txt",
+  "p": 1,
+  "covers": [
+   "4.6"
+  ]
+ },
+ {
+  "id": "kcsa-data-external-store",
+  "deck": "threats",
+  "q": "You want to keep confidential data outside the cluster. How can Pods still get it?",
+  "a": "Use a third-party Secrets store provider. The Secrets Store CSI Driver lets the kubelet retrieve Secrets from external stores and mount them as a volume into Pods that you authorize.",
+  "key": [
+   "external Secrets store",
+   "Secrets Store CSI Driver"
+  ],
+  "quote": "You can use third-party Secrets store providers to keep your confidential data outside your cluster and then configure Pods to access that information. The Kubernetes Secrets Store CSI Driver is a DaemonSet that lets the kubelet retrieve Secrets from external stores, and mount the Secrets as a volume into specific Pods that you authorize to access the data.",
+  "src": "source:kubernetes/docs__concepts__security__secrets-good-practices.txt",
+  "p": 2,
+  "covers": [
+   "4.6"
+  ]
+ }
+]

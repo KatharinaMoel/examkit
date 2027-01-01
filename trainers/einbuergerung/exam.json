@@ -1,0 +1,34 @@
+{
+  "id": "einbuergerung",
+  "title": "Einbürgerungstest: die Themen verstehen",
+  "exam_code": "Einbürgerungstest",
+  "description": "Democracy, rights, history and society for the German naturalisation test.",
+  "description_de": "Demokratie, Rechte, Geschichte und Gesellschaft, belegt mit Gesetzen.",
+  "guide": {
+    "url": "https://www.gesetze-im-internet.de/einbtestv/anlage_2.html",
+    "fetched": "2027-01-01",
+    "version": "Rahmencurriculum, Anlage 2 EinbTestV"
+  },
+  "languages": [
+    "de"
+  ],
+  "ui_language": "de",
+  "decks": {
+    "staat": "Demokratie und Staat",
+    "rechte": "Rechte und Pflichten",
+    "konflikte": "Konflikte friedlich lösen",
+    "geschichte": "Geschichte und Verantwortung",
+    "gesellschaft": "Mensch und Gesellschaft",
+    "staatsangehoerigkeit": "Einbürgerung und Staatsangehörigkeit"
+  },
+  "priorities": {
+    "1": "Kern",
+    "2": "Vertiefung",
+    "3": "Hintergrund"
+  },
+  "notes_dir": "notes",
+  "storage_key": "examkit-einbuergerung-v1",
+  "grading_prompt": "Du bewertest eine Antwort auf eine Lernkarte für den {exam_code} ({title}).",
+  "quotes": "required",
+  "notice": "Inoffizielle Lernhilfe, nicht verbunden mit dem Bundesamt für Migration und Flüchtlinge oder einer anderen Behörde. Alle Fragen sind selbst geschrieben. Sie stammen nicht aus dem amtlichen Fragenkatalog und ersetzen ihn nicht: Übe die echten Fragen zusätzlich auf der Seite des Bundesamts."
+}

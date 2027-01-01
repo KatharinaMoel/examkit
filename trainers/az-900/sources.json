@@ -1,0 +1,506 @@
+{
+ "ms-learn/wwl-azure__describe-azure-compute-networking-services__2-virtual-machines.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/wwl-azure/describe-azure-compute-networking-services/includes/2-virtual-machines.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "Describe Azure virtual machines (module: Describe Azure compute services)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/describe-azure-compute-networking-services/2-virtual-machines"
+ },
+ "ms-learn/wwl-azure__describe-azure-compute-networking-services__4-virtual-desktop.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/wwl-azure/describe-azure-compute-networking-services/includes/4-virtual-desktop.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "Describe Azure virtual desktop (module: Describe Azure compute services)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/describe-azure-compute-networking-services/4-virtual-desktop"
+ },
+ "ms-learn/wwl-azure__describe-azure-compute-networking-services__5-containers.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/wwl-azure/describe-azure-compute-networking-services/includes/5-containers.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "Describe Azure containers (module: Describe Azure compute services)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/describe-azure-compute-networking-services/5-containers"
+ },
+ "ms-learn/wwl-azure__describe-azure-compute-networking-services__6-functions.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/wwl-azure/describe-azure-compute-networking-services/includes/6-functions.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "Describe Azure functions (module: Describe Azure compute services)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/describe-azure-compute-networking-services/6-functions"
+ },
+ "ms-learn/wwl-azure__describe-azure-compute-networking-services__7-describe-application-hosting-options.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/wwl-azure/describe-azure-compute-networking-services/includes/7-describe-application-hosting-options.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "Describe application hosting options (module: Describe Azure compute services)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/describe-azure-compute-networking-services/7-describe-application-hosting-options"
+ },
+ "ms-learn/wwl-azure__describe-azure-identity-access-security__2-directory-services.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/wwl-azure/describe-azure-identity-access-security/includes/2-directory-services.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "Describe Azure directory services (module: Describe Azure identity, access, and security)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/describe-azure-identity-access-security/2-directory-services"
+ },
+ "ms-learn/wwl-azure__describe-azure-identity-access-security__3-authentication-methods.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/wwl-azure/describe-azure-identity-access-security/includes/3-authentication-methods.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "Describe Azure authentication methods (module: Describe Azure identity, access, and security)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/describe-azure-identity-access-security/3-authentication-methods"
+ },
+ "ms-learn/wwl-azure__describe-azure-identity-access-security__4-external-identities.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/wwl-azure/describe-azure-identity-access-security/includes/4-external-identities.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "Describe Azure external identities (module: Describe Azure identity, access, and security)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/describe-azure-identity-access-security/4-external-identities"
+ },
+ "ms-learn/wwl-azure__describe-azure-identity-access-security__5-conditional-access.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/wwl-azure/describe-azure-identity-access-security/includes/5-conditional-access.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "Describe Azure conditional access (module: Describe Azure identity, access, and security)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/describe-azure-identity-access-security/5-conditional-access"
+ },
+ "ms-learn/wwl-azure__describe-azure-identity-access-security__6-role-based-access-control.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/wwl-azure/describe-azure-identity-access-security/includes/6-role-based-access-control.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "Describe Azure role-based access control (module: Describe Azure identity, access, and security)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/describe-azure-identity-access-security/6-role-based-access-control"
+ },
+ "ms-learn/wwl-azure__describe-azure-identity-access-security__7-describe-zero-trust-model.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/wwl-azure/describe-azure-identity-access-security/includes/7-describe-zero-trust-model.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "Describe Zero Trust model (module: Describe Azure identity, access, and security)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/describe-azure-identity-access-security/7-describe-zero-trust-model"
+ },
+ "ms-learn/wwl-azure__describe-azure-identity-access-security__8-describe-defense-depth.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/wwl-azure/describe-azure-identity-access-security/includes/8-describe-defense-depth.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "Describe defense-in-depth (module: Describe Azure identity, access, and security)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/describe-azure-identity-access-security/8-describe-defense-depth"
+ },
+ "ms-learn/wwl-azure__describe-azure-identity-access-security__9-describe-microsoft-defender-for-cloud.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/wwl-azure/describe-azure-identity-access-security/includes/9-describe-microsoft-defender-for-cloud.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "Describe Microsoft Defender for Cloud (module: Describe Azure identity, access, and security)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/describe-azure-identity-access-security/9-describe-microsoft-defender-for-cloud"
+ },
+ "ms-learn/wwl-azure__describe-azure-identity-access-security__9a-describe-encryption-key-management.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/wwl-azure/describe-azure-identity-access-security/includes/9a-describe-encryption-key-management.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "Describe encryption and key management in Azure (module: Describe Azure identity, access, and security)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/describe-azure-identity-access-security/9a-describe-encryption-key-management"
+ },
+ "ms-learn/wwl-azure__describe-azure-networking-services__2-virtual-network.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/wwl-azure/describe-azure-networking-services/includes/2-virtual-network.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "Describe Azure virtual networking (module: Describe Azure networking services)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/describe-azure-networking-services/2-virtual-network"
+ },
+ "ms-learn/wwl-azure__describe-azure-networking-services__3-virtual-private-networks.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/wwl-azure/describe-azure-networking-services/includes/3-virtual-private-networks.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "Describe Azure virtual private networks (module: Describe Azure networking services)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/describe-azure-networking-services/3-virtual-private-networks"
+ },
+ "ms-learn/wwl-azure__describe-azure-networking-services__4-expressroute.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/wwl-azure/describe-azure-networking-services/includes/4-expressroute.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "Describe Azure ExpressRoute (module: Describe Azure networking services)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/describe-azure-networking-services/4-expressroute"
+ },
+ "ms-learn/wwl-azure__describe-azure-networking-services__5-domain-name-system.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/wwl-azure/describe-azure-networking-services/includes/5-domain-name-system.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "Describe Azure DNS (module: Describe Azure networking services)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/describe-azure-networking-services/5-domain-name-system"
+ },
+ "ms-learn/wwl-azure__describe-azure-storage-services__2-accounts.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/wwl-azure/describe-azure-storage-services/includes/2-accounts.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "Describe Azure storage accounts (module: Describe Azure storage services)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/describe-azure-storage-services/2-accounts"
+ },
+ "ms-learn/wwl-azure__describe-azure-storage-services__3-redundancy.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/wwl-azure/describe-azure-storage-services/includes/3-redundancy.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "Describe Azure storage redundancy (module: Describe Azure storage services)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/describe-azure-storage-services/3-redundancy"
+ },
+ "ms-learn/wwl-azure__describe-azure-storage-services__4-describe-azure-storage-services.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/wwl-azure/describe-azure-storage-services/includes/4-describe-azure-storage-services.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "Describe Azure storage services (module: Describe Azure storage services)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/describe-azure-storage-services/4-describe-azure-storage-services"
+ },
+ "ms-learn/wwl-azure__describe-azure-storage-services__6-identify-azure-data-migration-options.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/wwl-azure/describe-azure-storage-services/includes/6-identify-azure-data-migration-options.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "Identify Azure data migration options (module: Describe Azure storage services)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/describe-azure-storage-services/6-identify-azure-data-migration-options"
+ },
+ "ms-learn/wwl-azure__describe-azure-storage-services__7-identify-azure-file-movement-options.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/wwl-azure/describe-azure-storage-services/includes/7-identify-azure-file-movement-options.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "Identify Azure file movement options (module: Describe Azure storage services)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/describe-azure-storage-services/7-identify-azure-file-movement-options"
+ },
+ "ms-learn/wwl-azure__describe-basics-azure-business__3-understand-cloud-economics.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/wwl-azure/describe-basics-azure-business/includes/3-understand-cloud-economics.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "Understand cloud economics (module: Describe the basics of Azure for business)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/describe-basics-azure-business/3-understand-cloud-economics"
+ },
+ "ms-learn/wwl-azure__describe-benefits-use-cloud-services__2-high-availability-scalability-cloud.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/wwl-azure/describe-benefits-use-cloud-services/includes/2-high-availability-scalability-cloud.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "Describe the benefits of high availability and scalability in the cloud (module: Describe the benefits of using cloud services)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/describe-benefits-use-cloud-services/2-high-availability-scalability-cloud"
+ },
+ "ms-learn/wwl-azure__describe-benefits-use-cloud-services__3-reliability-predictability-cloud.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/wwl-azure/describe-benefits-use-cloud-services/includes/3-reliability-predictability-cloud.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "Describe the benefits of reliability and predictability in the cloud (module: Describe the benefits of using cloud services)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/describe-benefits-use-cloud-services/3-reliability-predictability-cloud"
+ },
+ "ms-learn/wwl-azure__describe-benefits-use-cloud-services__4-security-governance-cloud.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/wwl-azure/describe-benefits-use-cloud-services/includes/4-security-governance-cloud.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "Describe the benefits of security and governance in the cloud (module: Describe the benefits of using cloud services)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/describe-benefits-use-cloud-services/4-security-governance-cloud"
+ },
+ "ms-learn/wwl-azure__describe-benefits-use-cloud-services__5-manageability-cloud.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/wwl-azure/describe-benefits-use-cloud-services/includes/5-manageability-cloud.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "Describe the benefits of manageability in the cloud (module: Describe the benefits of using cloud services)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/describe-benefits-use-cloud-services/5-manageability-cloud"
+ },
+ "ms-learn/wwl-azure__describe-business-benefits-azure__5-operate-effectively-across-globe.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/wwl-azure/describe-business-benefits-azure/includes/5-operate-effectively-across-globe.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "Operate effectively across the globe (module: Describe the business benefits of Azure)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/describe-business-benefits-azure/5-operate-effectively-across-globe"
+ },
+ "ms-learn/wwl-azure__describe-cloud-business-case-analysis__4-explain-non-financial-operational-benefits.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/wwl-azure/describe-cloud-business-case-analysis/includes/4-explain-non-financial-operational-benefits.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "Explain non-financial operational benefits (NFOs) (module: Describe Cloud Business Case Analysis)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/describe-cloud-business-case-analysis/4-explain-non-financial-operational-benefits"
+ },
+ "ms-learn/wwl-azure__describe-cloud-compute__3-what-cloud-compute.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/wwl-azure/describe-cloud-compute/includes/3-what-cloud-compute.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "What is cloud computing (module: Describe cloud computing)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/describe-cloud-compute/3-what-cloud-compute"
+ },
+ "ms-learn/wwl-azure__describe-cloud-compute__4-describe-shared-responsibility-model.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/wwl-azure/describe-cloud-compute/includes/4-describe-shared-responsibility-model.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "Describe the shared responsibility model (module: Describe cloud computing)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/describe-cloud-compute/4-describe-shared-responsibility-model"
+ },
+ "ms-learn/wwl-azure__describe-cloud-compute__5-define-cloud-models.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/wwl-azure/describe-cloud-compute/includes/5-define-cloud-models.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "Define cloud models (module: Describe cloud computing)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/describe-cloud-compute/5-define-cloud-models"
+ },
+ "ms-learn/wwl-azure__describe-cloud-compute__6-describe-consumption-based-model.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/wwl-azure/describe-cloud-compute/includes/6-describe-consumption-based-model.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "Describe the consumption-based model (module: Describe cloud computing)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/describe-cloud-compute/6-describe-consumption-based-model"
+ },
+ "ms-learn/wwl-azure__describe-cloud-service-types__2-describe-infrastructure-service.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/wwl-azure/describe-cloud-service-types/includes/2-describe-infrastructure-service.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "Describe Infrastructure as a Service (module: Describe cloud service types)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/describe-cloud-service-types/2-describe-infrastructure-service"
+ },
+ "ms-learn/wwl-azure__describe-cloud-service-types__3-describe-platform-service.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/wwl-azure/describe-cloud-service-types/includes/3-describe-platform-service.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "Describe Platform as a Service (module: Describe cloud service types)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/describe-cloud-service-types/3-describe-platform-service"
+ },
+ "ms-learn/wwl-azure__describe-cloud-service-types__4-describe-software-service.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/wwl-azure/describe-cloud-service-types/includes/4-describe-software-service.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "Describe Software as a Service (module: Describe cloud service types)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/describe-cloud-service-types/4-describe-software-service"
+ },
+ "ms-learn/wwl-azure__describe-core-architectural-components-of-azure__5-describe-azure-physical-infrastructure.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/wwl-azure/describe-core-architectural-components-of-azure/includes/5-describe-azure-physical-infrastructure.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "Describe Azure physical infrastructure (module: Describe the core architectural components of Azure)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/describe-core-architectural-components-of-azure/5-describe-azure-physical-infrastructure"
+ },
+ "ms-learn/wwl-azure__describe-core-architectural-components-of-azure__6-describe-azure-management-infrastructure.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/wwl-azure/describe-core-architectural-components-of-azure/includes/6-describe-azure-management-infrastructure.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "Describe Azure management infrastructure (module: Describe the core architectural components of Azure)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/describe-core-architectural-components-of-azure/6-describe-azure-management-infrastructure"
+ },
+ "ms-learn/wwl-azure__describe-cost-management-azure__2-describe-factors-affect-costs-azure.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/wwl-azure/describe-cost-management-azure/includes/2-describe-factors-affect-costs-azure.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "Describe factors that can affect costs in Azure (module: Describe cost management in Azure)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/describe-cost-management-azure/2-describe-factors-affect-costs-azure"
+ },
+ "ms-learn/wwl-azure__describe-cost-management-azure__3-compare-pricing-total-cost-of-ownership-calculators.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/wwl-azure/describe-cost-management-azure/includes/3-compare-pricing-total-cost-of-ownership-calculators.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "Explore the pricing calculator (module: Describe cost management in Azure)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/describe-cost-management-azure/3-compare-pricing-total-cost-of-ownership-calculators"
+ },
+ "ms-learn/wwl-azure__describe-cost-management-azure__6-describe-azure-tool.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/wwl-azure/describe-cost-management-azure/includes/6-describe-azure-tool.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "Describe the Microsoft Cost Management tool (module: Describe cost management in Azure)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/describe-cost-management-azure/6-describe-azure-tool"
+ },
+ "ms-learn/wwl-azure__describe-cost-management-azure__7-describe-purpose-of-tags.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/wwl-azure/describe-cost-management-azure/includes/7-describe-purpose-of-tags.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "Describe the purpose of tags (module: Describe cost management in Azure)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/describe-cost-management-azure/7-describe-purpose-of-tags"
+ },
+ "ms-learn/wwl-azure__describe-cost-management-azure__7a-describe-cost-optimization-options.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/wwl-azure/describe-cost-management-azure/includes/7a-describe-cost-optimization-options.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "Describe cost optimization options in Azure (module: Describe cost management in Azure)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/describe-cost-management-azure/7a-describe-cost-optimization-options"
+ },
+ "ms-learn/wwl-azure__describe-features-tools-azure-for-governance-compliance__2-describe-purpose-microsoft-purview.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/wwl-azure/describe-features-tools-azure-for-governance-compliance/includes/2-describe-purpose-microsoft-purview.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "Describe the purpose of Microsoft Purview (module: Describe features and tools in Azure for governance and compliance)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/describe-features-tools-azure-for-governance-compliance/2-describe-purpose-microsoft-purview"
+ },
+ "ms-learn/wwl-azure__describe-features-tools-azure-for-governance-compliance__3-describe-purpose-azure-policy.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/wwl-azure/describe-features-tools-azure-for-governance-compliance/includes/3-describe-purpose-azure-policy.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "Describe the purpose of Azure Policy (module: Describe features and tools in Azure for governance and compliance)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/describe-features-tools-azure-for-governance-compliance/3-describe-purpose-azure-policy"
+ },
+ "ms-learn/wwl-azure__describe-features-tools-azure-for-governance-compliance__4-describe-purpose-resource-locks.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/wwl-azure/describe-features-tools-azure-for-governance-compliance/includes/4-describe-purpose-resource-locks.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "Describe the purpose of resource locks (module: Describe features and tools in Azure for governance and compliance)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/describe-features-tools-azure-for-governance-compliance/4-describe-purpose-resource-locks"
+ },
+ "ms-learn/wwl-azure__describe-features-tools-manage-deploy-azure-resources__2-describe-interacting-azure.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/wwl-azure/describe-features-tools-manage-deploy-azure-resources/includes/2-describe-interacting-azure.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "Describe tools for interacting with Azure (module: Describe features and tools for managing and deploying Azure resources)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/describe-features-tools-manage-deploy-azure-resources/2-describe-interacting-azure"
+ },
+ "ms-learn/wwl-azure__describe-features-tools-manage-deploy-azure-resources__3-describe-purpose-of-azure-arc.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/wwl-azure/describe-features-tools-manage-deploy-azure-resources/includes/3-describe-purpose-of-azure-arc.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "Describe the purpose of Azure Arc (module: Describe features and tools for managing and deploying Azure resources)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/describe-features-tools-manage-deploy-azure-resources/3-describe-purpose-of-azure-arc"
+ },
+ "ms-learn/wwl-azure__describe-features-tools-manage-deploy-azure-resources__4-describe-azure-resource-manager-azure-arm-templates.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/wwl-azure/describe-features-tools-manage-deploy-azure-resources/includes/4-describe-azure-resource-manager-azure-arm-templates.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "Describe Azure Resource Manager and Azure ARM templates (module: Describe features and tools for managing and deploying Azure resources)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/describe-features-tools-manage-deploy-azure-resources/4-describe-azure-resource-manager-azure-arm-templates"
+ },
+ "ms-learn/wwl-azure__describe-microsoft-azure-resources-management__3-manage-virtual-machines.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/wwl-azure/describe-microsoft-azure-resources-management/includes/3-manage-virtual-machines.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "Manage virtual machines (module: Describe Microsoft Azure resources management)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/describe-microsoft-azure-resources-management/3-manage-virtual-machines"
+ },
+ "ms-learn/wwl-azure__describe-microsoft-azure-resources-management__4-manage-virtual-networks.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/wwl-azure/describe-microsoft-azure-resources-management/includes/4-manage-virtual-networks.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "Manage virtual networks (module: Describe Microsoft Azure resources management)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/describe-microsoft-azure-resources-management/4-manage-virtual-networks"
+ },
+ "ms-learn/wwl-azure__describe-microsoft-azure-resources-management__5-manage-storage.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/wwl-azure/describe-microsoft-azure-resources-management/includes/5-manage-storage.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "Manage storage (module: Describe Microsoft Azure resources management)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/describe-microsoft-azure-resources-management/5-manage-storage"
+ },
+ "ms-learn/wwl-azure__describe-monitoring-tools-azure__2-describe-purpose-of-azure-advisor.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/wwl-azure/describe-monitoring-tools-azure/includes/2-describe-purpose-of-azure-advisor.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "Describe the purpose of Azure Advisor (module: Describe monitoring tools in Azure)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/describe-monitoring-tools-azure/2-describe-purpose-of-azure-advisor"
+ },
+ "ms-learn/wwl-azure__describe-monitoring-tools-azure__3-describe-azure-service-health.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/wwl-azure/describe-monitoring-tools-azure/includes/3-describe-azure-service-health.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "Describe Azure Service Health (module: Describe monitoring tools in Azure)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/describe-monitoring-tools-azure/3-describe-azure-service-health"
+ },
+ "ms-learn/wwl-azure__describe-monitoring-tools-azure__4-describe-azure-monitor.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/wwl-azure/describe-monitoring-tools-azure/includes/4-describe-azure-monitor.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "Describe Azure Monitor (module: Describe monitoring tools in Azure)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/describe-monitoring-tools-azure/4-describe-azure-monitor"
+ }
+}

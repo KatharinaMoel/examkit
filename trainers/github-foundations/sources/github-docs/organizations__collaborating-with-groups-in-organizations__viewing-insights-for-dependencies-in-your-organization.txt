@@ -1,0 +1,21 @@
+# Viewing insights for dependencies in your organization
+Organization dependency insights provide data about your organization dependencies.
+Dependency insights is in maintenance mode. It won't receive new features or improvements, and it may show incomplete data for organizations that use dependency submission. For dependency analysis across your organization, GitHub recommends the GitHub SBOM Toolkit.
+Dependency insights can help you track, report, and act on your organization's open source usage.
+To view organization dependency insights, your organization must use GitHub Enterprise Cloud. For more information about how you can try GitHub Enterprise Cloud for free, see Setting up a trial of GitHub Enterprise Cloud.
+On GHE.com, organization-level dependency insights is not currently available. The dependency graph itself remains available at the repository level. See Feature overview for GitHub Enterprise Cloud with data residency.
+## Viewing organization dependency insights
+Please make sure you have enabled the dependency graph.
+With dependency insights you can view vulnerabilities, licenses, and other important information for the open source projects your organization depends on.
+Dependency insights don't include information for private dependencies.
+1. In the upper-right corner of GitHub, click your profile picture, then click organization Organizations.
+1. Click the name of your organization.
+1. Under your organization name, click graph Insights.
+1. Optionally, to view dependency insights for all your organizations, click My organizations.
+1. To filter by a vulnerability status, a license, or a combination of the two, click the results in the Open security advisories and Licenses graphs.
+1. To see which dependents in your organization are using each library, next to a vulnerability, click package X dependents.
+## Further reading
+- About organizations
+- Exploring the dependencies of a repository
+- Changing the visibility of your organization's dependency insights
+- Enforcing policies for code security and analysis for your enterprise

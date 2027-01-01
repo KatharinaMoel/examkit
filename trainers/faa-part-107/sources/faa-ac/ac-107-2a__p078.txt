@@ -1,0 +1,13 @@
+2/1/21
+AC 107-2A
+Category 3 Required Components 1) The [small unmanned aircraft make and model] Airframe 2) Transmitter and Ground Station 3) USB to Micro USB Cable 4) USB Interface/Programmer 5) 5600mAh 11.1V LiPo Battery 6) 11.1V LiPo Balance Connector Charge Lead 7) AC to DC Adapter/Power Supply 8) 16GB microSD Card w/Adapter 9) CAT 3 Rotor Blades & Guards
+OPTIONAL COMPONENTS The [small unmanned aircraft make and model] is already equipped with a high-definition camera. If you intend to conduct operations over people in accordance with Category 2 or Category 3, you may replace the camera only with a pre-approved camera listed in the remote pilot operating instructions, which may be found on the [manufacturer’s] website. Additionally, for operations over people in accordance with Category 2 or Category 3, you may not affix any other payload to the [small unmanned aircraft make and model] unless it is listed in the remote pilot operating instructions, which may be found on the [manufacturer’s] website. Any permissible payload you affix to the small unmanned aircraft must be securely attached throughout the duration of all operations that occur in accordance with Category 2 or Category 3. Failure to adhere to these requirements will result in the ineligibility of the [small unmanned aircraft make and model] to operate over people in accordance with Category 2 or Category 3. 8.12.2.3
+Additional Information. Part 107 currently requires remote pilots to conduct a preflight inspection and ensure that the small unmanned aircraft is in a condition for safe operation. These requirements do not change for operations over people. In fact, a preflight assessment for operations over people should be more complex to account for the additional risk inherent in those operations. For example, the remote PIC should consider: •
+The location of the people over whom the small unmanned aircraft would fly.
+•
+The weather and other factors that may play a role in the performance of the small unmanned aircraft.
+•
+The environment and airspace in which the operation is being conducted.
+•
+The remote pilot operating instructions to consider the characteristics of small unmanned aircraft, for example, the expected battery life of the small unmanned aircraft.
+8-34

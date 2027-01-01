@@ -1,0 +1,12 @@
+# Restricting repository visibility changes in your organization
+To protect your organization''s data, you can configure permissions for changing repository visibility in your organization.
+You can restrict who has the ability to change the visibility of repositories in your organization, such as changing a repository from private to public. For more information about repository visibility, see About repositories.
+Restricting who has the ability to change the visibility of repositories in your organization helps prevent sensitive information from being exposed. For more information, see Best practices for preventing data leaks in your organization.
+You can restrict the ability to change repository visibility to organization owners only, or you can allow anyone with admin access to a repository to change visibility.
+If this setting is enabled, individuals or GitHub Apps with admin access can modify the visibility of an existing repository even if the ability to create a repository with that specific visibility has been disabled. For more information about restricting the visibility of repositories during creation, see Restricting repository creation in your organization.
+1. In the upper-right corner of GitHub, click your profile picture, then click organization Organizations.
+1. Select an organization by clicking it.
+1. Under your organization name, click gear Settings. If you cannot see the "Settings" tab, select the More dropdown menu, then click Settings.
+1. In the "Access" section of the sidebar, click people Member privileges.
+1. Under "Repository visibility change", deselect Allow members to change repository visibilities for this organization.
+1. Click Save.

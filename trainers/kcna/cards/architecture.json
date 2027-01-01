@@ -1,0 +1,773 @@
+[
+ {
+  "id": "kcna-obs-three-pillars",
+  "deck": "architecture",
+  "q": "What are the three pillars of observability, and what are they collected for?",
+  "a": "Metrics, logs and traces. They are collected and analyzed to better understand the internal state, performance and health of the cluster.",
+  "key": [
+   "metrics",
+   "logs",
+   "traces"
+  ],
+  "quote": "In Kubernetes, observability is the process of collecting and analyzing metrics, logs, and traces—often referred to as the three pillars of observability—in order to obtain a better understanding of the internal state, performance, and health of the cluster.",
+  "src": "source:kubernetes/docs__concepts__cluster-administration__observability.txt",
+  "p": 1,
+  "covers": [
+   "4.1"
+  ]
+ },
+ {
+  "id": "kcna-obs-prometheus-format",
+  "deck": "architecture",
+  "q": "In which format do Kubernetes components emit metrics, and how do these typically end up in a monitoring system?",
+  "a": "In Prometheus format from their /metrics endpoints. A metrics pipeline periodically scrapes the endpoints and stores the samples in a time series database.",
+  "key": [
+   "Prometheus format",
+   "/metrics endpoints",
+   "scraped periodically"
+  ],
+  "quote": "Kubernetes components emit metrics in Prometheus format from their /metrics endpoints, including: […] A typical Kubernetes metrics pipeline periodically scrapes these endpoints and stores the samples in a time series database (for example with Prometheus).",
+  "src": "source:kubernetes/docs__concepts__cluster-administration__observability.txt",
+  "p": 1,
+  "covers": [
+   "4.1"
+  ]
+ },
+ {
+  "id": "kcna-obs-metrics-server",
+  "deck": "architecture",
+  "q": "Which add-on collects resource metrics from every kubelet, and who uses this data?",
+  "a": "metrics-server. Through the Metrics API the data is used by the HPA, the VPA and the \"kubectl top\" command.",
+  "key": [
+   "metrics-server",
+   "Metrics API",
+   "HPA, VPA, kubectl top"
+  ],
+  "quote": "metrics-server: Cluster addon component that collects and aggregates resource metrics pulled from each kubelet. The API server serves Metrics API for use by HPA, VPA, and by the kubectl top command. Metrics Server is a reference implementation of the Metrics API.",
+  "src": "source:kubernetes/docs__tasks__debug__debug-cluster__resource-metrics-pipeline.txt",
+  "p": 1,
+  "covers": [
+   "4.1"
+  ]
+ },
+ {
+  "id": "kcna-obs-metrics-api-limits",
+  "deck": "architecture",
+  "q": "Can you replace your monitoring system with the Metrics API?",
+  "a": "No. It intentionally provides only the resource metrics needed for autoscaling and basic inspection and does not replace a full monitoring pipeline.",
+  "key": [
+   "only basic resource metrics",
+   "no full monitoring"
+  ],
+  "quote": "Your cluster must run Metrics Server or another implementation that provides the API. The Metrics API intentionally provides only the resource metrics needed for autoscaling and basic inspection; it is not a replacement for a full monitoring pipeline.",
+  "src": "source:kubernetes/docs__concepts__cluster-administration__observability.txt",
+  "p": 2,
+  "covers": [
+   "4.1"
+  ]
+ },
+ {
+  "id": "kcna-obs-kube-state-metrics",
+  "deck": "architecture",
+  "q": "You want metrics about the state of Kubernetes objects, such as the phase a Pod is in, not about CPU usage. Which add-on provides them, and from where does it get the data?",
+  "a": "kube-state-metrics. It connects to the Kubernetes API server and generates metrics from the state of the objects.",
+  "key": [
+   "kube-state-metrics",
+   "object state",
+   "Kubernetes API server"
+  ],
+  "quote": "The state of Kubernetes objects in the Kubernetes API can be exposed as metrics. An add-on agent called kube-state-metrics can connect to the Kubernetes API server and expose a HTTP endpoint with metrics generated from the state of individual objects in the cluster. It exposes various information about the state of objects like labels and annotations, startup and termination times, status or the phase the object currently is in.",
+  "src": "source:kubernetes/docs__concepts__cluster-administration__kube-state-metrics.txt",
+  "p": 2,
+  "covers": [
+   "4.1"
+  ]
+ },
+ {
+  "id": "kcna-obs-stdout-logging",
+  "deck": "architecture",
+  "q": "How should a containerized application write its logs in the easiest and most common way?",
+  "a": "To the standard output and standard error streams.",
+  "key": [
+   "stdout",
+   "stderr"
+  ],
+  "quote": "The easiest and most adopted logging method for containerized applications is writing to standard output and standard error streams.",
+  "src": "source:kubernetes/docs__concepts__cluster-administration__logging.txt",
+  "p": 1,
+  "covers": [
+   "4.1"
+  ]
+ },
+ {
+  "id": "kcna-obs-cluster-level-logging",
+  "deck": "architecture",
+  "q": "Why is it not enough to keep logs only inside Pods or on nodes, and what is the alternative called?",
+  "a": "You may still need the logs when a container crashes, a Pod is evicted or a node dies. Cluster-level logging gives logs a storage and lifecycle independent of nodes, Pods and containers.",
+  "key": [
+   "crash, eviction, dead node",
+   "cluster-level logging",
+   "independent storage"
+  ],
+  "quote": "For example, you may want to access your application's logs if a container crashes, a pod gets evicted, or a node dies. […] In a cluster, logs should have a separate storage and lifecycle independent of nodes, pods, or containers. This concept is called cluster-level logging.",
+  "src": "source:kubernetes/docs__concepts__cluster-administration__logging.txt",
+  "p": 1,
+  "covers": [
+   "4.1"
+  ]
+ },
+ {
+  "id": "kcna-obs-no-native-log-storage",
+  "deck": "architecture",
+  "q": "Does Kubernetes come with its own storage for cluster-level logs?",
+  "a": "No. Kubernetes has no native storage solution for log data. You need a separate backend; many logging solutions integrate with Kubernetes.",
+  "key": [
+   "no native storage",
+   "separate backend"
+  ],
+  "quote": "Cluster-level logging architectures require a separate backend to store, analyze, and query logs. Kubernetes does not provide a native storage solution for log data. Instead, there are many logging solutions that integrate with Kubernetes.",
+  "src": "source:kubernetes/docs__concepts__cluster-administration__logging.txt",
+  "p": 2,
+  "covers": [
+   "4.1"
+  ]
+ },
+ {
+  "id": "kcna-obs-logging-agent-daemonset",
+  "deck": "architecture",
+  "q": "A logging agent should collect the logs of all applications. As which workload is it recommended to run, and do the applications have to be changed?",
+  "a": "As a DaemonSet, because the agent must run on every node. The applications do not need any changes.",
+  "key": [
+   "DaemonSet",
+   "one agent per node",
+   "no application changes"
+  ],
+  "quote": "Because the logging agent must run on every node, it is recommended to run the agent as a DaemonSet. […] Node-level logging creates only one agent per node and doesn't require any changes to the applications running on the node.",
+  "src": "source:kubernetes/docs__concepts__cluster-administration__logging.txt",
+  "p": 2,
+  "covers": [
+   "4.1"
+  ]
+ },
+ {
+  "id": "kcna-obs-sidecar-agent-cost",
+  "deck": "architecture",
+  "q": "What are two disadvantages of running a logging agent as a sidecar container in each Pod?",
+  "a": "It can lead to significant resource consumption, and you cannot access those logs with kubectl logs.",
+  "key": [
+   "resource consumption",
+   "not visible in kubectl logs"
+  ],
+  "quote": "Using a logging agent in a sidecar container can lead to significant resource consumption. Moreover, you won't be able to access those logs using kubectl logs because they are not controlled by the kubelet.",
+  "src": "source:kubernetes/docs__concepts__cluster-administration__logging.txt",
+  "p": 3,
+  "covers": [
+   "4.1"
+  ]
+ },
+ {
+  "id": "kcna-obs-kubectl-logs-rotation",
+  "deck": "architecture",
+  "q": "A Pod has written 40 MiB of logs, and the kubelet rotates logs after 10 MiB. How much can \"kubectl logs\" show you at most?",
+  "a": "At most 10 MiB, because only the contents of the latest log file are available through kubectl logs.",
+  "key": [
+   "10 MiB",
+   "only the latest log file"
+  ],
+  "quote": "Only the contents of the latest log file are available through kubectl logs. […] For example, if a Pod writes 40 MiB of logs and the kubelet rotates logs after 10 MiB, running kubectl logs returns at most 10MiB of data.",
+  "src": "source:kubernetes/docs__concepts__cluster-administration__logging.txt",
+  "p": 3,
+  "covers": [
+   "4.1"
+  ]
+ },
+ {
+  "id": "kcna-obs-traces-purpose",
+  "deck": "architecture",
+  "q": "A request is slow, and you do not know which component causes the delay. Which kind of signal helps you here, and what does it show?",
+  "a": "Traces. They capture how requests move across components and applications, so you can see the end-to-end flow and find bottlenecks.",
+  "key": [
+   "traces",
+   "end-to-end request flow",
+   "bottlenecks"
+  ],
+  "quote": "Traces capture how requests moves across Kubernetes components and applications, linking latency, timing and relationships between operations.By collecting traces, you can visualize end-to-end request flow, diagnose performance issues, and identify bottlenecks or unexpected interactions in the control plane, add-ons, or applications.",
+  "src": "source:kubernetes/docs__concepts__cluster-administration__observability.txt",
+  "p": 1,
+  "covers": [
+   "4.1"
+  ]
+ },
+ {
+  "id": "kcna-obs-otel-collector",
+  "deck": "architecture",
+  "q": "What role does the OpenTelemetry Collector play between applications and a tracing backend?",
+  "a": "It receives spans, processes them, for example by sampling or redaction, and forwards them to the backend.",
+  "key": [
+   "receives",
+   "processes",
+   "forwards"
+  ],
+  "quote": "The OpenTelemetry Collector receives spans from components and applications, processes them (for example by applying sampling or redaction), and forwards them to a tracing backend for storage and analysis.",
+  "src": "source:kubernetes/docs__concepts__cluster-administration__observability.txt",
+  "p": 2,
+  "covers": [
+   "4.1"
+  ]
+ },
+ {
+  "id": "kcna-obs-tools-match",
+  "deck": "architecture",
+  "q": "Match the tools Prometheus, Fluent Bit and Jaeger to their signals: metrics, logs, traces.",
+  "a": "Prometheus scrapes and stores metrics. Fluent Bit collects and forwards logs. Jaeger captures and visualizes distributed traces.",
+  "key": [
+   "Prometheus: metrics",
+   "Fluent Bit: logs",
+   "Jaeger: traces"
+  ],
+  "quote": "Prometheus is the monitoring system that scrapes and stores metrics from Kubernetes components. […] Fluent Bit collects and forwards container and node logs with a low resource footprint. […] Jaeger captures and visualizes distributed traces for microservices.",
+  "src": "source:kubernetes/docs__concepts__cluster-administration__observability.txt",
+  "p": 2,
+  "covers": [
+   "4.1"
+  ]
+ },
+ {
+  "id": "kcna-obs-events-best-effort",
+  "deck": "architecture",
+  "q": "Can you build a reliable long-term history of your cluster from Kubernetes Events?",
+  "a": "No. Events describe notable occurrences but have a limited retention time and should be treated as best-effort, supplemental data.",
+  "key": [
+   "limited retention",
+   "best-effort"
+  ],
+  "quote": "A Kubernetes object that describes state changes or notable occurrences in the cluster. […] Events have a limited retention time and triggers and messages may evolve with time. […] Events should be treated as informative, best-effort, supplemental data.",
+  "src": "source:kubernetes/docs__reference__glossary__event.txt",
+  "p": 3,
+  "covers": [
+   "4.1"
+  ]
+ },
+ {
+  "id": "kcna-obs-audit-records",
+  "deck": "architecture",
+  "q": "After a security incident you want to know who did what in the cluster. Which Kubernetes feature records this, and whose activities does it cover?",
+  "a": "Auditing. It is a chronological set of records of the activities of users, of applications that use the Kubernetes API, and of the control plane itself.",
+  "key": [
+   "auditing",
+   "users, applications, control plane"
+  ],
+  "quote": "Kubernetes auditing provides a security-relevant, chronological set of records documenting the sequence of actions in a cluster. The cluster audits the activities generated by users, by applications that use the Kubernetes API, and by the control plane itself.",
+  "src": "source:kubernetes/docs__tasks__debug__debug-cluster__audit.txt",
+  "p": 2,
+  "covers": [
+   "4.1"
+  ]
+ },
+ {
+  "id": "kcna-obs-openmetrics",
+  "deck": "architecture",
+  "q": "Is there one metrics pipeline that Kubernetes recommends? Which metrics standard is it designed to work with?",
+  "a": "No, Kubernetes does not recommend any specific metrics pipeline. It is designed to work with OpenMetrics, a CNCF project built upon the Prometheus format.",
+  "key": [
+   "no specific pipeline",
+   "OpenMetrics"
+  ],
+  "quote": "Kubernetes is designed to work with OpenMetrics, which is one of the CNCF Observability and Analysis - Monitoring Projects, built upon and carefully extending Prometheus exposition format in almost 100% backwards-compatible ways. […] Kubernetes does not recommend any specific metrics pipeline; many options are available.",
+  "src": "source:kubernetes/docs__tasks__debug__debug-cluster__resource-usage-monitoring.txt",
+  "p": 3,
+  "covers": [
+   "4.1"
+  ]
+ },
+ {
+  "id": "kcna-cn-immutable-infrastructure",
+  "deck": "architecture",
+  "q": "Why are containers a good example of immutable infrastructure?",
+  "a": "Immutable infrastructure cannot be changed once deployed. Persistent changes to containers can only be made with a new version or by recreating the container from its image.",
+  "key": [
+   "not changed once deployed",
+   "new version or recreation"
+  ],
+  "quote": "Immutable Infrastructure refers to computer infrastructure (virtual machines, containers, network appliances) that cannot be changed once deployed. […] Containers are a good example of immutable infrastructure because persistent changes to containers can only be made by creating a new version of the container or recreating the existing container from its image.",
+  "src": "source:kubernetes/docs__reference__glossary__immutable-infrastructure.txt",
+  "p": 1,
+  "covers": [
+   "4.2"
+  ]
+ },
+ {
+  "id": "kcna-cn-infrastructure-as-code",
+  "deck": "architecture",
+  "q": "What do you gain when immutable infrastructure is combined with infrastructure as code in version control?",
+  "a": "A durable audit log of every authorized change to the system.",
+  "key": [
+   "durable audit log",
+   "every authorized change"
+  ],
+  "quote": "Immutable infrastructure goes hand-in-hand with infrastructure as code where all automation needed to create infrastructure is stored in version control (such as Git). This combination of immutability and version control means that there is a durable audit log of every authorized change to a system.",
+  "src": "source:kubernetes/docs__reference__glossary__immutable-infrastructure.txt",
+  "p": 2,
+  "covers": [
+   "4.2"
+  ]
+ },
+ {
+  "id": "kcna-cn-microservices",
+  "deck": "architecture",
+  "q": "How does a microservices application differ from a monolith?",
+  "a": "It is broken into smaller, independent pieces that can be deployed and managed dynamically, not one monolithic stack on one big machine.",
+  "key": [
+   "small, independent pieces",
+   "deployed dynamically",
+   "no monolithic stack"
+  ],
+  "quote": "Loosely coupled, distributed, elastic, liberated micro-services: applications are broken into smaller, independent pieces and can be deployed and managed dynamically – not a monolithic stack running on one big single-purpose machine.",
+  "src": "source:kubernetes/docs__concepts__overview.txt",
+  "p": 1,
+  "covers": [
+   "4.2"
+  ]
+ },
+ {
+  "id": "kcna-cn-loose-coupling",
+  "deck": "architecture",
+  "q": "Should an application store its own data in custom resources of the Kubernetes API? Which cloud native principle speaks for or against it?",
+  "a": "No, avoid it. Cloud native architectures favor loose coupling between components, and such a design is typically too closely coupled.",
+  "key": [
+   "avoid it",
+   "loose coupling"
+  ],
+  "quote": "Avoid using a Custom Resource as data storage for application, end user, or monitoring data: architecture designs that store application data within the Kubernetes API typically represent a design that is too closely coupled. […] Architecturally, cloud native application architectures favor loose coupling between components.",
+  "src": "source:kubernetes/docs__concepts__extend-kubernetes__api-extension__custom-resources.txt",
+  "p": 2,
+  "covers": [
+   "4.2"
+  ]
+ },
+ {
+  "id": "kcna-cn-control-loops-vs-orchestration",
+  "deck": "architecture",
+  "q": "Orchestration in the strict sense runs a fixed workflow: first A, then B, then C. What does Kubernetes do instead?",
+  "a": "Independent, composable control processes continuously drive the current state towards the desired state. How you get from A to C should not matter.",
+  "key": [
+   "control processes",
+   "current state to desired state"
+  ],
+  "quote": "Additionally, Kubernetes is not a mere orchestration system. In fact, it eliminates the need for orchestration. The technical definition of orchestration is execution of a defined workflow: first do A, then B, then C. In contrast, Kubernetes comprises a set of independent, composable control processes that continuously drive the current state towards the provided desired state. It shouldn't matter how you get from A to C. Centralized control is also not required. This results in a system that is easier to use and more powerful, robust, resilient, and extensible.",
+  "src": "source:kubernetes/docs__concepts__overview.txt",
+  "p": 3,
+  "covers": [
+   "4.2"
+  ]
+ },
+ {
+  "id": "kcna-cn-config-separate-from-code",
+  "deck": "architecture",
+  "q": "Why does cloud native practice keep configuration separate from the application code?",
+  "a": "The same application code can then be deployed in different contexts, for example the exact same image in tests and in production.",
+  "key": [
+   "same code, different contexts",
+   "same image in test and production"
+  ],
+  "quote": "Kubernetes provides ways to separate configuration from code. This is a common practice that aligns with DevOps as a practice, and with cloud native architecture. […] If you have a container image that allows separate configuration, you can deploy the same application code in different contexts. For example, you can run tests against the built image, and then run that exact same image in a production context.",
+  "src": "source:kubernetes/docs__concepts__configuration.txt",
+  "p": 2,
+  "covers": [
+   "4.2"
+  ]
+ },
+ {
+  "id": "kcna-cn-not-a-paas",
+  "deck": "architecture",
+  "q": "Is Kubernetes a ready-made PaaS that prescribes how you log and monitor?",
+  "a": "No. It is not a traditional, all-inclusive PaaS. It offers some common features such as deployment, scaling and load balancing but does not dictate logging, monitoring or alerting solutions.",
+  "key": [
+   "no all-inclusive PaaS",
+   "free choice of logging and monitoring"
+  ],
+  "quote": "Kubernetes is not a traditional, all-inclusive PaaS (Platform as a Service) system. Since Kubernetes operates at the container level rather than at the hardware level, it provides some generally applicable features common to PaaS offerings, such as deployment, scaling, load balancing, and lets users integrate their logging, monitoring, and alerting solutions. […] Does not dictate logging, monitoring, or alerting solutions.",
+  "src": "source:kubernetes/docs__concepts__overview.txt",
+  "p": 2,
+  "covers": [
+   "4.2"
+  ]
+ },
+ {
+  "id": "kcna-cn-service-mesh",
+  "deck": "architecture",
+  "q": "Your microservices need uniform traffic management and policies, but you do not want to change their code. What kind of infrastructure layer helps, and what is one example?",
+  "a": "A service mesh, such as Istio. It is a layer between a service and the network.",
+  "key": [
+   "service mesh",
+   "Istio",
+   "layer between service and network"
+  ],
+  "quote": "An open platform (not Kubernetes-specific) that provides a uniform way to integrate microservices, manage traffic flow, enforce policies, and aggregate telemetry data. […] Adding Istio does not require changing application code. It is a layer of infrastructure between a service and the network, which when combined with service deployments, is commonly referred to as a service mesh.",
+  "src": "source:kubernetes/docs__reference__glossary__istio.txt",
+  "p": 2,
+  "covers": [
+   "4.2"
+  ]
+ },
+ {
+  "id": "kcna-cn-crd-purpose",
+  "deck": "architecture",
+  "q": "The built-in Kubernetes resources do not fit your needs. How can you add your own API kind without building a complete API server?",
+  "a": "With a CustomResourceDefinition. It defines a new custom API to add to the Kubernetes API server.",
+  "key": [
+   "CustomResourceDefinition",
+   "extends the Kubernetes API"
+  ],
+  "quote": "A kind of API object that defines a new custom API to add to your Kubernetes API server, without building a complete custom server. […] CustomResourceDefinitions let you extend the Kubernetes API for your environment if the built-in API resources can't meet your needs.",
+  "src": "source:kubernetes/docs__reference__glossary__customresourcedefinition.txt",
+  "p": 2,
+  "covers": [
+   "4.2"
+  ]
+ },
+ {
+  "id": "kcna-cn-operator-aim",
+  "deck": "architecture",
+  "q": "What does the operator pattern try to capture, and what do operators build on?",
+  "a": "The key aim of a human operator who manages a service or set of services. Operators are software extensions that use custom resources to manage applications and their components.",
+  "key": [
+   "human operator's key aim",
+   "custom resources"
+  ],
+  "quote": "Operators are software extensions to Kubernetes that make use of custom resources to manage applications and their components. […] The operator pattern aims to capture the key aim of a human operator who is managing a service or set of services.",
+  "src": "source:kubernetes/docs__concepts__extend-kubernetes__operator.txt",
+  "p": 2,
+  "covers": [
+   "4.2"
+  ]
+ },
+ {
+  "id": "kcna-cn-oci-runtimes",
+  "deck": "architecture",
+  "q": "What is the relation between CRI-O, the CRI and the Open Container Initiative (OCI)?",
+  "a": "CRI-O implements the CRI so that container runtimes compatible with the OCI runtime spec can be used.",
+  "key": [
+   "implements the CRI",
+   "OCI-compatible runtimes"
+  ],
+  "quote": "CRI-O is an implementation of the Container Runtime Interface (CRI) to enable using container runtimes that are compatible with the Open Container Initiative (OCI) runtime spec.",
+  "src": "source:kubernetes/docs__reference__glossary__cri-o.txt",
+  "p": 3,
+  "covers": [
+   "4.2"
+  ]
+ },
+ {
+  "id": "kcna-cn-managed-kubernetes",
+  "deck": "architecture",
+  "q": "You use managed Kubernetes from a cloud provider. What is the provider responsible for?",
+  "a": "For the Kubernetes control plane as well as the nodes and the infrastructure they rely on, such as networking and storage.",
+  "key": [
+   "control plane",
+   "nodes",
+   "networking and storage"
+  ],
+  "quote": "With managed Kubernetes, your cloud provider is responsible for the Kubernetes control plane as well as the nodes and the infrastructure they rely on: networking, storage, and possibly other elements such as load balancers.",
+  "src": "source:kubernetes/docs__reference__glossary__cloud-provider.txt",
+  "p": 1,
+  "covers": [
+   "4.2"
+  ]
+ },
+ {
+  "id": "kcna-com-cncf-mission",
+  "deck": "architecture",
+  "q": "What is the CNCF, to which organization does it belong, and what is its mission?",
+  "a": "The Cloud Native Computing Foundation is a sub-foundation of the Linux Foundation. Its mission is to make cloud native computing ubiquitous.",
+  "key": [
+   "Cloud Native Computing Foundation",
+   "Linux Foundation",
+   "make cloud native ubiquitous"
+  ],
+  "quote": "The Cloud Native Computing Foundation (CNCF) builds sustainable ecosystems and fosters a community around projects that orchestrate containers as part of a microservices architecture. […] The CNCF is a sub-foundation of the Linux Foundation. Its mission is to make cloud native computing ubiquitous.",
+  "src": "source:kubernetes/docs__reference__glossary__cncf.txt",
+  "p": 1,
+  "covers": [
+   "4.3"
+  ]
+ },
+ {
+  "id": "kcna-com-cncf-maturity-example",
+  "deck": "architecture",
+  "q": "CNCF projects have a level. At which level are the networking projects Antrea and Cilium according to the Kubernetes documentation?",
+  "a": "Antrea is at the Sandbox level, Cilium at the Graduated level.",
+  "key": [
+   "Antrea: Sandbox",
+   "Cilium: Graduated"
+  ],
+  "quote": "Antrea operates at Layer 3/4 to provide networking and security services for Kubernetes, leveraging Open vSwitch as the networking data plane. Antrea is a CNCF project at the Sandbox level. […] Cilium is a CNCF project at the Graduated level.",
+  "src": "source:kubernetes/docs__concepts__cluster-administration__addons.txt",
+  "p": 3,
+  "covers": [
+   "4.3"
+  ]
+ },
+ {
+  "id": "kcna-com-sig",
+  "deck": "architecture",
+  "q": "Who takes care of a specific area such as documentation in the Kubernetes project over the long term?",
+  "a": "A Special Interest Group (SIG): community members who collectively manage an ongoing piece or aspect of the project and share an interest in that area.",
+  "key": [
+   "SIG",
+   "ongoing aspect of the project",
+   "shared interest"
+  ],
+  "quote": "Community members who collectively manage an ongoing piece or aspect of the larger Kubernetes open source project. […] Members within a SIG have a shared interest in advancing a specific area, such as architecture, API machinery, or documentation.",
+  "src": "source:kubernetes/docs__reference__glossary__sig.txt",
+  "p": 1,
+  "covers": [
+   "4.3"
+  ]
+ },
+ {
+  "id": "kcna-com-sig-rules",
+  "deck": "architecture",
+  "q": "How much freedom does a SIG have in organizing its own work?",
+  "a": "It must follow the SIG governance guidelines but can have its own contribution policy and channels of communication.",
+  "key": [
+   "governance guidelines are binding",
+   "own contribution policy",
+   "own channels"
+  ],
+  "quote": "SIGs must follow the SIG governance guidelines, but can have their own contribution policy and channels of communication.",
+  "src": "source:kubernetes/docs__reference__glossary__sig.txt",
+  "p": 3,
+  "covers": [
+   "4.3"
+  ]
+ },
+ {
+  "id": "kcna-com-working-group",
+  "deck": "architecture",
+  "q": "A narrow task affects several SIGs and will be finished soon. Which form of organization does Kubernetes have for this?",
+  "a": "A working group. It serves a short-lived, narrow or decoupled project, also across SIGs, to accomplish a discrete task.",
+  "key": [
+   "working group",
+   "short-lived",
+   "discrete task"
+  ],
+  "quote": "Facilitates the discussion and/or implementation of a short-lived, narrow, or decoupled project for a committee, SIG, or cross-SIG effort. […] Working groups are a way of organizing people to accomplish a discrete task.",
+  "src": "source:kubernetes/docs__reference__glossary__wg.txt",
+  "p": 2,
+  "covers": [
+   "4.3"
+  ]
+ },
+ {
+  "id": "kcna-com-reviewer-vs-approver",
+  "deck": "architecture",
+  "q": "Code review and approval are two separate steps in the Kubernetes project. What does each of them focus on?",
+  "a": "Review focuses on code quality and correctness, approval on the holistic acceptance of a contribution.",
+  "key": [
+   "review: quality and correctness",
+   "approval: holistic acceptance"
+  ],
+  "quote": "While code review is focused on code quality and correctness, approval is focused on the holistic acceptance of a contribution.",
+  "src": "source:kubernetes/docs__reference__glossary__approver.txt",
+  "p": 1,
+  "covers": [
+   "4.3"
+  ]
+ },
+ {
+  "id": "kcna-com-approver-scope",
+  "deck": "architecture",
+  "q": "May an approver approve any change anywhere in Kubernetes?",
+  "a": "No. The status is scoped to a part of the codebase.",
+  "key": [
+   "only a part of the codebase"
+  ],
+  "quote": "A person who can review and approve Kubernetes code contributions. […] Approver status is scoped to a part of the codebase.",
+  "src": "source:kubernetes/docs__reference__glossary__approver.txt",
+  "p": 3,
+  "covers": [
+   "4.3"
+  ]
+ },
+ {
+  "id": "kcna-com-contribution-kinds",
+  "deck": "architecture",
+  "q": "Someone cannot program but wants to contribute to Kubernetes. Is that possible? Give examples.",
+  "a": "Yes. Contributors can also donate documentation or time. Examples are issues, feedback, taking part in special interest groups, or organizing community events.",
+  "key": [
+   "documentation or time",
+   "issues and feedback",
+   "SIGs and events"
+  ],
+  "quote": "Someone who donates code, documentation, or their time to help the Kubernetes project or community. […] Contributions include pull requests (PRs), issues, feedback, special interest groups (SIG) participation, or organizing community events.",
+  "src": "source:kubernetes/docs__reference__glossary__contributor.txt",
+  "p": 1,
+  "covers": [
+   "4.3"
+  ]
+ },
+ {
+  "id": "kcna-com-member",
+  "deck": "architecture",
+  "q": "What distinguishes a member from an occasional contributor in the Kubernetes community, and what can members have assigned to them?",
+  "a": "A member is a continuously active contributor and is expected to remain active. Issues and pull requests can be assigned to members.",
+  "key": [
+   "continuously active",
+   "issues and PRs assigned"
+  ],
+  "quote": "A continuously active contributor in the K8s community. […] Members can have issues and PRs assigned to them and participate in special interest groups (SIGs) through GitHub teams. Pre-submit tests are automatically run for members' PRs. A member is expected to remain an active contributor to the community.",
+  "src": "source:kubernetes/docs__reference__glossary__member.txt",
+  "p": 2,
+  "covers": [
+   "4.3"
+  ]
+ },
+ {
+  "id": "kcna-com-cla",
+  "deck": "architecture",
+  "q": "Why do open source projects ask contributors to accept a contributor license agreement (CLA)?",
+  "a": "With it a contributor grants the project a license for the contributions. It helps resolve legal disputes about contributed material and intellectual property.",
+  "key": [
+   "license for contributions",
+   "helps in legal disputes"
+  ],
+  "quote": "Terms under which a contributor grants a license to an open source project for their contributions. […] CLAs help resolve legal disputes involving contributed material and intellectual property (IP).",
+  "src": "source:kubernetes/docs__reference__glossary__cla.txt",
+  "p": 2,
+  "covers": [
+   "4.3"
+  ]
+ },
+ {
+  "id": "kcna-com-upstream",
+  "deck": "architecture",
+  "q": "A community member suggests moving a feature of a plugin \"upstream\". What does that mean?",
+  "a": "The feature should become part of the core Kubernetes codebase instead of staying in a plugin or third-party tool.",
+  "key": [
+   "into the core codebase"
+  ],
+  "quote": "In the Kubernetes Community: Conversations often use upstream to mean the core Kubernetes codebase, which the general ecosystem, other code, or third-party tools rely upon. For example, community members may suggest that a feature is moved upstream so that it is in the core codebase instead of in a plugin or third-party tool.",
+  "src": "source:kubernetes/docs__reference__glossary__upstream.txt",
+  "p": 2,
+  "covers": [
+   "4.3"
+  ]
+ },
+ {
+  "id": "kcna-com-downstream-fork",
+  "deck": "architecture",
+  "q": "You fork a repository on GitHub. Which of the two repositories is called downstream?",
+  "a": "The forked repo. The source repo is considered upstream.",
+  "key": [
+   "fork: downstream",
+   "source: upstream"
+  ],
+  "quote": "In GitHub or git: The convention is to refer to a forked repo as downstream, whereas the source repo is considered upstream.",
+  "src": "source:kubernetes/docs__reference__glossary__downstream.txt",
+  "p": 3,
+  "covers": [
+   "4.3"
+  ]
+ },
+ {
+  "id": "kcna-com-report-bug",
+  "deck": "architecture",
+  "q": "You think you have found a bug in Kubernetes. Where do you report it, and what do you do before and in the report?",
+  "a": "In the GitHub issue tracking system. First search the existing issues, then include detailed information on how to reproduce the problem.",
+  "key": [
+   "GitHub issues",
+   "search first",
+   "steps to reproduce"
+  ],
+  "quote": "If you have what looks like a bug, or you would like to make a feature request, please use the GitHub issue tracking system. […] Before you file an issue, please search existing issues to see if your issue is already covered. […] If filing a bug, please include detailed information about how to reproduce the problem, such as:",
+  "src": "source:kubernetes/docs__tasks__debug.txt",
+  "p": 2,
+  "covers": [
+   "4.3"
+  ]
+ },
+ {
+  "id": "kcna-com-ask-slack",
+  "deck": "architecture",
+  "q": "You have a question about Kubernetes and want to chat with other users. Where do many community members meet, and who may join?",
+  "a": "On Kubernetes Slack in the #kubernetes-users channel. Registration is open to everyone.",
+  "key": [
+   "Kubernetes Slack",
+   "#kubernetes-users",
+   "open to everyone"
+  ],
+  "quote": "Many people from the Kubernetes community hang out on Kubernetes Slack in the #kubernetes-users channel. Slack requires registration; you can request an invitation, and registration is open to everyone).",
+  "src": "source:kubernetes/docs__tasks__debug.txt",
+  "p": 3,
+  "covers": [
+   "4.3"
+  ]
+ },
+ {
+  "id": "kcna-cn-constant-change",
+  "deck": "architecture",
+  "q": "Is a healthy Kubernetes cluster always in a stable state that no longer changes?",
+  "a": "Not necessarily. Kubernetes can handle constant change: work happens and control loops automatically fix failures, so the cluster potentially never reaches a stable state.",
+  "key": [
+   "constant change",
+   "control loops fix failures",
+   "maybe never stable"
+  ],
+  "quote": "Kubernetes takes a cloud-native view of systems, and is able to handle constant change. […] Your cluster could be changing at any point as work happens and control loops automatically fix failures. This means that, potentially, your cluster never reaches a stable state.",
+  "src": "source:kubernetes/docs__concepts__architecture__controller.txt",
+  "p": 2,
+  "covers": [
+   "4.2"
+  ]
+ },
+ {
+  "id": "kcna-cn-iaas-vs-managed",
+  "deck": "architecture",
+  "q": "You rent only managed infrastructure (IaaS) from a cloud provider. Who takes care of running your Kubernetes cluster, and what does the provider do?",
+  "a": "You run the cluster yourself as a layer on top. The provider is responsible for servers, storage and networking.",
+  "key": [
+   "you: the Kubernetes cluster",
+   "provider: servers, storage, networking"
+  ],
+  "quote": "Many cloud providers offer managed infrastructure (also called Infrastructure as a Service or IaaS). With managed infrastructure the cloud provider is responsible for servers, storage, and networking while you manage layers on top of that such as running a Kubernetes cluster.",
+  "src": "source:kubernetes/docs__reference__glossary__cloud-provider.txt",
+  "p": 1,
+  "covers": [
+   "4.2"
+  ]
+ },
+ {
+  "id": "kcna-cn-resilient-design",
+  "deck": "architecture",
+  "q": "Which cloud native design principle does the Kubernetes project recommend in view of sudden restarts, and what does it achieve?",
+  "a": "Resilient design that accounts for unannounced or arbitrary restarts. It helps the overall workload stay available despite partial failure.",
+  "key": [
+   "resilient design",
+   "expect arbitrary restarts",
+   "available despite partial failure"
+  ],
+  "quote": "The Kubernetes project recommends following cloud-native principles, including resilient design that accounts for unannounced or arbitrary restarts. You can achieve this either by failing the Pod and relying on automatic replacement, or you can design for container-level resilience. Either approach helps to ensure that your overall workload remains available despite partial failure.",
+  "src": "source:kubernetes/docs__concepts__workloads__pods__pod-lifecycle.txt",
+  "p": 1,
+  "covers": [
+   "4.2"
+  ]
+ },
+ {
+  "id": "kcna-cn-environment-consistency",
+  "deck": "architecture",
+  "q": "Name two advantages of containers that help you develop on a laptop and later run the application elsewhere.",
+  "a": "Consistency: the application runs the same on a laptop as in the cloud. Portability: it runs on different operating systems, on-premises and on major public clouds.",
+  "key": [
+   "same on laptop and in the cloud",
+   "portable across OS and clouds"
+  ],
+  "quote": "Containers have become popular because they provide extra benefits, such as: […] Environmental consistency across development, testing, and production: runs the same on a laptop as it does in the cloud. […] Cloud and OS distribution portability: runs on Ubuntu, RHEL, CoreOS, on-premises, on major public clouds, and anywhere else.",
+  "src": "source:kubernetes/docs__concepts__overview.txt",
+  "p": 1,
+  "covers": [
+   "4.2"
+  ]
+ }
+]

@@ -1,0 +1,8 @@
+# Deleting a workflow run
+You can delete a workflow run that has been completed, or is more than two weeks old.
+Write access to the repository is required to perform these steps.
+1. On GitHub, navigate to the main page of the repository.
+1. Under your repository name, click play Actions.
+1. In the left sidebar, click the workflow you want to see.
+1. To delete a workflow run, select Show options, then click Delete workflow run.
+1. Review the confirmation prompt and click Yes, delete this workflow run.

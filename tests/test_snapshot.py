@@ -59,3 +59,14 @@ def test_law_sections_become_lines(tmp_path):
     n = next(s.gii_norms(f, {"id": "bbig_2005", "abbr": "BBiG", "full": "Berufsbildungsgesetz"}))
     assert n["text"].splitlines() == ["# § 14 Pflichten", "(1) Ausbildende haben", "1. dafür zu sorgen,", "2. selbst auszubilden.", "(2) Zweiter Absatz."]
     assert n["url"] == "https://www.gesetze-im-internet.de/bbig_2005/__14.html"
+
+
+def test_gii_keeps_rulings_that_change_a_section(tmp_path):
+    f = tmp_path / "l.xml"
+    f.write_text("""<dokumente><norm><metadaten><enbez>§ 4</enbez><titel>Sitze</titel></metadaten><textdaten>
+<text><Content><P>(1) Alte Regel.</P></Content></text>
+<fussnoten><Content><P>§ 4 Abs. 1: Nichtig gem. X; unvereinbar gem. BVerfGE v. 1.1.2024.</P><P>(+++ § 4: Zur Anwendung vgl. § 9 +++)</P></Content></fussnoten>
+</textdaten></norm></dokumente>""", encoding="utf-8")
+    n = next(s.gii_norms(f, {"id": "x", "abbr": "X", "full": "X-Gesetz"}))
+    assert n["text"].splitlines() == ["# § 4 Sitze", "(1) Alte Regel.",
+                                      "Amtliche Fußnote: § 4 Abs. 1: Nichtig gem. X; unvereinbar gem. BVerfGE v. 1.1.2024."]

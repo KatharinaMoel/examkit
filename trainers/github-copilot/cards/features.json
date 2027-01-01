@@ -1,0 +1,2097 @@
+[
+ {
+  "id": "ghc-vscode-auto-extensions",
+  "deck": "features",
+  "q": "Which extensions do you have to download by hand the first time you set up Copilot in Visual Studio Code?",
+  "a": "None. The required extensions are installed automatically during setup.",
+  "key": [
+   "none",
+   "installed automatically"
+  ],
+  "quote": "When you set up GitHub Copilot in Visual Studio Code for the first time, the required extensions are installed automatically. You don't need to download or install them manually.",
+  "src": "source:github-docs/copilot__how-tos__copilot-in-your-ide__set-up-copilot__install-copilot-extension.txt",
+  "p": 1,
+  "covers": [
+   "2.1"
+  ]
+ },
+ {
+  "id": "ghc-visual-studio-built-in",
+  "deck": "features",
+  "q": "From which Visual Studio version on is the unified Copilot and Copilot Chat extension a built-in component by default?",
+  "a": "Visual Studio 2022 version 17.10.",
+  "key": [
+   "Visual Studio 2022",
+   "17.10"
+  ],
+  "quote": "Starting from Visual Studio 2022 Version 17.10, the unified Copilot and GitHub Copilot Chat extension is included by default as a built-in component.",
+  "src": "source:github-docs/copilot__how-tos__copilot-in-your-ide__set-up-copilot__install-copilot-extension.txt",
+  "p": 2,
+  "covers": [
+   "2.1"
+  ]
+ },
+ {
+  "id": "ghc-jetbrains-plugin-install",
+  "deck": "features",
+  "q": "How do you get Copilot into a JetBrains IDE?",
+  "a": "Open the Plugins settings, search the Marketplace for the GitHub Copilot plugin, and click Install.",
+  "key": [
+   "Plugins settings",
+   "Marketplace",
+   "GitHub Copilot plugin"
+  ],
+  "quote": "In your JetBrains IDE, open the Plugins settings, search the Marketplace for the GitHub Copilot plugin, then click Install.",
+  "src": "source:github-docs/copilot__how-tos__copilot-in-your-ide__set-up-copilot__install-copilot-extension.txt",
+  "p": 1,
+  "covers": [
+   "2.1"
+  ]
+ },
+ {
+  "id": "ghc-ide-access-needed",
+  "deck": "features",
+  "q": "What kind of access do you need before Copilot works in your IDE, and how do the two options differ?",
+  "a": "Either Copilot Free, which gives limited access, or a paid Copilot plan for full access.",
+  "key": [
+   "Copilot Free: limited",
+   "paid plan: full"
+  ],
+  "quote": "To use Copilot in your IDE, you need either limited access through Copilot Free or a paid Copilot plan for full access.",
+  "src": "source:github-docs/copilot__how-tos__copilot-in-your-ide__set-up-copilot__install-copilot-extension.txt",
+  "p": 1,
+  "covers": [
+   "2.1"
+  ]
+ },
+ {
+  "id": "ghc-jetbrains-disable-scope",
+  "deck": "features",
+  "q": "You switch Copilot off in a JetBrains IDE through its status icon. Which choice will you be asked to make?",
+  "a": "Whether to disable it globally or only for the language of the file you are currently editing.",
+  "key": [
+   "globally",
+   "or for the current language"
+  ],
+  "quote": "To enable or disable GitHub Copilot, click the status icon in the bottom panel on the right of the JetBrains window. 1. If you are disabling GitHub Copilot, you will be asked whether you want to disable it globally, or for the language of the file you are currently editing.",
+  "src": "source:github-docs/copilot__how-tos__copilot-in-your-ide__set-up-copilot__configure-in-ide.txt",
+  "p": 2,
+  "covers": [
+   "2.1"
+  ]
+ },
+ {
+  "id": "ghc-jetbrains-default-languages",
+  "deck": "features",
+  "q": "For which languages is Copilot active right after you install the extension in a JetBrains IDE, and can you change that?",
+  "a": "By default, for all languages. In the advanced settings of the IDE you can manage which languages you want to enable or disable for Copilot.",
+  "key": [
+   "all languages by default",
+   "can be changed in advanced settings"
+  ],
+  "quote": "You can manage advanced settings for GitHub Copilot in your JetBrains IDE, such as how your IDE displays inline suggestions, and which languages you want to enable or disable for GitHub Copilot. […] By default, when you install the GitHub Copilot extension, GitHub Copilot is activated for all languages.",
+  "src": "source:github-docs/copilot__how-tos__copilot-in-your-ide__set-up-copilot__configure-in-ide.txt",
+  "p": 3,
+  "covers": [
+   "2.1"
+  ]
+ },
+ {
+  "id": "ghc-vscode-toggle-suggestions",
+  "deck": "features",
+  "q": "You want to stop inline suggestions in VS Code but keep Copilot installed. Which menu entry and which dialog option do you use?",
+  "a": "Click the arrow next to the chat icon in the title bar and select \"Configure Inline Suggestions\". In the dialog, select \"Disable Completions\".",
+  "key": [
+   "arrow next to the chat icon",
+   "Configure Inline Suggestions",
+   "Disable Completions"
+  ],
+  "quote": "To configure inline suggestions, click the arrow next to the chat icon in the title bar of Visual Studio Code, then select Configure Inline Suggestions.\n1. In the \"Configure Copilot Completions\" dialog, select Enable Completions or Disable Completions.",
+  "src": "source:github-docs/copilot__how-tos__copilot-in-your-ide__set-up-copilot__configure-in-ide.txt",
+  "p": 2,
+  "covers": [
+   "2.1"
+  ]
+ },
+ {
+  "id": "ghc-setup-proxy-allowlist",
+  "deck": "features",
+  "q": "Members of an organization work behind a firewall or an HTTP proxy. What has to be prepared so that they can use Copilot?",
+  "a": "The required URLs must be added to the allowlist.",
+  "key": [
+   "add required URLs to allowlist"
+  ],
+  "quote": "# Setting up GitHub Copilot for your organization […] If your organization members connect through an HTTP proxy server or firewall, add the required URLs to the allowlist.",
+  "src": "source:github-docs/copilot__how-tos__copilot-on-github__set-up-copilot__enable-copilot__set-up-for-organization.txt",
+  "p": 2,
+  "covers": [
+   "2.1"
+  ]
+ },
+ {
+  "id": "ghc-agent-mode-division-of-work",
+  "deck": "features",
+  "q": "In agent mode, what do you do and what does Copilot do?",
+  "a": "You describe what you want. Copilot decides which files to change, makes the edits, and runs commands with your approval.",
+  "key": [
+   "you describe",
+   "Copilot picks files and edits",
+   "commands with approval"
+  ],
+  "quote": "In agent mode, you describe what you want, and Copilot decides which files to change, makes the edits, and runs commands with your approval.",
+  "src": "source:github-docs/copilot__get-started__quickstart-for-using-github-copilot-in-your-ide.txt",
+  "p": 1,
+  "covers": [
+   "2.2"
+  ]
+ },
+ {
+  "id": "ghc-surface-terminal",
+  "deck": "features",
+  "q": "Your work happens in the terminal, with complex commands and parallel tasks. Which Copilot surface is recommended?",
+  "a": "GitHub Copilot CLI.",
+  "key": [
+   "GitHub Copilot CLI"
+  ],
+  "quote": "Running commands: Use GitHub Copilot CLI when you want to work in the terminal, run complex terminal commands, and execute tasks in parallel.",
+  "src": "source:github-docs/copilot__get-started__where-to-use-github-copilot.txt",
+  "p": 1,
+  "covers": [
+   "2.2"
+  ]
+ },
+ {
+  "id": "ghc-surface-no-install",
+  "deck": "features",
+  "q": "You are not sure where to start with Copilot and don't want to install anything. Which surface is suggested, and what can you ask about there?",
+  "a": "Copilot on the GitHub website. You can ask about a repository, issue or pull request you already have open.",
+  "key": [
+   "GitHub website",
+   "repository, issue or pull request"
+  ],
+  "quote": "If you are not sure where to start, use Copilot on the GitHub website. There is nothing to install, and you can ask questions about a repository, issue, or pull request you already have open.",
+  "src": "source:github-docs/copilot__get-started__where-to-use-github-copilot.txt",
+  "p": 2,
+  "covers": [
+   "2.2"
+  ]
+ },
+ {
+  "id": "ghc-surface-app",
+  "deck": "features",
+  "q": "For what way of working is the GitHub Copilot app the recommended surface?",
+  "a": "When you want one place to coordinate agent work, manage parallel workstreams, work across multiple repositories, and keep browser, terminal and pull request lifecycle connected.",
+  "key": [
+   "coordinate agent work",
+   "parallel workstreams",
+   "multiple repositories"
+  ],
+  "quote": "Coordinating agent work: Use the GitHub Copilot app when you want one place to coordinate agent work, manage parallel workstreams, work across multiple repositories, and keep the browser, terminal, and pull request lifecycle connected.",
+  "src": "source:github-docs/copilot__get-started__where-to-use-github-copilot.txt",
+  "p": 2,
+  "covers": [
+   "2.2"
+  ]
+ },
+ {
+  "id": "ghc-partial-acceptance",
+  "deck": "features",
+  "q": "An inline suggestion starts well but then drifts off. Do you have to take all of it?",
+  "a": "No. You can accept just the next word or the next line of the suggestion.",
+  "key": [
+   "next word",
+   "next line"
+  ],
+  "quote": "If you don't want to accept an entire suggestion from GitHub Copilot, you can accept the next word or the next line of a suggestion.",
+  "src": "source:github-docs/copilot__how-tos__copilot-in-your-ide__copilot-for-common-tasks__get-ide-code-suggestions.txt",
+  "p": 3,
+  "covers": [
+   "2.2"
+  ]
+ },
+ {
+  "id": "ghc-exclusion-not-a-boundary",
+  "deck": "features",
+  "q": "Copilot works with a third-party MCP server. Can you count on that server respecting your content exclusions?",
+  "a": "No, that is not guaranteed. Content exclusion is a guardrail for the tools that GitHub controls.",
+  "key": [
+   "not guaranteed for third-party MCP servers",
+   "guardrail for tools GitHub controls"
+  ],
+  "quote": "Content exclusion is not a filesystem security boundary and cannot guarantee prevention of every form of file access. It is a guardrail for the tools that GitHub controls, and is not guaranteed to be respected by third-party MCP servers or clients.",
+  "src": "source:github-docs/copilot__concepts__security-governance-and-network-settings__content-exclusion.txt",
+  "p": 1,
+  "covers": [
+   "2.3"
+  ]
+ },
+ {
+  "id": "ghc-exclusion-plans",
+  "deck": "features",
+  "q": "On a Copilot Business or Enterprise plan, how far does content exclusion go in Xcode and Eclipse?",
+  "a": "It is supported for inline suggestions, but not for chat and agents.",
+  "key": [
+   "inline suggestions: supported",
+   "chat and agents: not supported"
+  ],
+  "quote": "The Copilot Business and Copilot Enterprise plans provide the following level of support for content exclusion.\n| Tool | Inline suggestions support | Chat and agent support | […] | Xcode | Supported | Not supported |\n| Eclipse | Supported | Not supported |",
+  "src": "source:github-docs/copilot__concepts__security-governance-and-network-settings__content-exclusion.txt",
+  "p": 2,
+  "covers": [
+   "2.3"
+  ]
+ },
+ {
+  "id": "ghc-cli-purpose",
+  "deck": "features",
+  "q": "What does the GitHub Copilot CLI let you do?",
+  "a": "Use Copilot directly from your terminal: answer questions, write and debug code, and interact with GitHub.com.",
+  "key": [
+   "Copilot in the terminal",
+   "questions, code, GitHub.com"
+  ],
+  "quote": "The command-line interface (CLI) for GitHub Copilot allows you to use Copilot directly from your terminal. You can use it to answer questions, write and debug code, and interact with GitHub.com.",
+  "src": "source:github-docs/copilot__concepts__copilot-surfaces__copilot-cli.txt",
+  "p": 1,
+  "covers": [
+   "2.4"
+  ]
+ },
+ {
+  "id": "ghc-cli-two-interfaces",
+  "deck": "features",
+  "q": "Which two user interfaces does Copilot CLI have?",
+  "a": "An interactive one and a programmatic one.",
+  "key": [
+   "interactive",
+   "programmatic"
+  ],
+  "quote": "GitHub Copilot CLI has two user interfaces: interactive and programmatic.",
+  "src": "source:github-docs/copilot__concepts__copilot-surfaces__copilot-cli.txt",
+  "p": 1,
+  "covers": [
+   "2.4"
+  ]
+ },
+ {
+  "id": "ghc-cli-operating-systems",
+  "deck": "features",
+  "q": "On which operating systems is Copilot CLI supported, and what is special on Windows?",
+  "a": "Linux, macOS and Windows. On Windows it is supported from within PowerShell and Windows Subsystem for Linux (WSL).",
+  "key": [
+   "Linux, macOS, Windows",
+   "PowerShell or WSL"
+  ],
+  "quote": "# GitHub Copilot CLI […] ## Supported operating systems - Linux - macOS - Windows from within PowerShell and Windows Subsystem for Linux (WSL)",
+  "src": "source:github-docs/copilot__concepts__copilot-surfaces__copilot-cli.txt",
+  "p": 2,
+  "covers": [
+   "2.4"
+  ]
+ },
+ {
+  "id": "ghc-cli-github-mcp-built-in",
+  "deck": "features",
+  "q": "Why can Copilot CLI merge a pull request on GitHub.com without any extra MCP setup?",
+  "a": "It comes with the GitHub MCP server already configured, which allows you to interact with resources on GitHub.com.",
+  "key": [
+   "GitHub MCP server preconfigured"
+  ],
+  "quote": "Copilot CLI comes with the GitHub MCP server already configured. This MCP server allows you to interact with resources on GitHub.com—for example, allowing you to merge pull requests from the CLI.",
+  "src": "source:github-docs/copilot__how-tos__copilot-cli__use-copilot-cli__overview.txt",
+  "p": 2,
+  "covers": [
+   "2.4"
+  ]
+ },
+ {
+  "id": "ghc-cli-pr-author",
+  "deck": "features",
+  "q": "You ask Copilot CLI to create a pull request. Who appears as its author on GitHub.com?",
+  "a": "You. Copilot creates it on your behalf and you are marked as the pull request author.",
+  "key": [
+   "you are the author"
+  ],
+  "quote": "Copilot creates a pull request on GitHub.com, on your behalf. You are marked as the pull request author.",
+  "src": "source:github-docs/copilot__concepts__copilot-surfaces__copilot-cli.txt",
+  "p": 2,
+  "covers": [
+   "2.4"
+  ]
+ },
+ {
+  "id": "ghc-cli-command-help",
+  "deck": "features",
+  "q": "You know what you want to achieve in the shell but not which command does it. How can Copilot CLI help?",
+  "a": "It can suggest commands for the task and explain unfamiliar commands in natural language.",
+  "key": [
+   "suggests commands",
+   "explains commands"
+  ],
+  "quote": "Finding the right command (CLI): Copilot CLI can suggest commands to perform tasks you're trying to complete, and explain unfamiliar commands in natural language.",
+  "src": "source:github-docs/copilot__responsible-use__agents.txt",
+  "p": 2,
+  "covers": [
+   "2.4"
+  ]
+ },
+ {
+  "id": "ghc-cli-in-ide-terminal",
+  "deck": "features",
+  "q": "Do you have to leave your IDE to work with Copilot CLI?",
+  "a": "No. You can run it in an IDE's integrated terminal if the terminal environment meets the requirements for Copilot CLI.",
+  "key": [
+   "integrated terminal",
+   "requirements must be met"
+  ],
+  "quote": "You can also run GitHub Copilot CLI in an IDE's integrated terminal if the terminal environment meets the requirements for Copilot CLI.",
+  "src": "source:github-docs/copilot__concepts__copilot-surfaces__copilot-in-ides.txt",
+  "p": 3,
+  "covers": [
+   "2.4"
+  ]
+ },
+ {
+  "id": "ghc-cli-usage-cost",
+  "deck": "features",
+  "q": "What does a prompt in Copilot CLI consume, and what makes the amount vary?",
+  "a": "AI credits, based on the number of tokens processed. The amount per interaction varies depending on the model used.",
+  "key": [
+   "AI credits",
+   "tokens processed",
+   "depends on model"
+  ],
+  "quote": "Each time you interact with Copilot in Copilot CLI's interactive interface, or use Copilot CLI programmatically, AI credits are consumed based on the number of tokens processed. The amount consumed per interaction varies depending on the model used.",
+  "src": "source:github-docs/copilot__concepts__copilot-surfaces__copilot-cli.txt",
+  "p": 2,
+  "covers": [
+   "2.4"
+  ]
+ },
+ {
+  "id": "ghc-cli-install-npm",
+  "deck": "features",
+  "q": "Which installation method for Copilot CLI works on all platforms, and what does it require?",
+  "a": "npm. The prerequisite is Node.js 22 or later.",
+  "key": [
+   "npm",
+   "Node.js 22 or later"
+  ],
+  "quote": "# Installing GitHub Copilot CLI […] ### Installing with npm (all platforms) Prerequisite: Node.js 22 or later.",
+  "src": "source:github-docs/copilot__how-tos__copilot-cli__set-up-copilot-cli__install-copilot-cli.txt",
+  "p": 1,
+  "covers": [
+   "2.5"
+  ]
+ },
+ {
+  "id": "ghc-cli-install-options",
+  "deck": "features",
+  "q": "Besides npm, how can you install Copilot CLI on macOS or Linux, and how on Windows?",
+  "a": "On macOS and Linux with Homebrew or an install script, on Windows with WinGet.",
+  "key": [
+   "Homebrew",
+   "install script",
+   "WinGet"
+  ],
+  "quote": "You can install Copilot CLI using WinGet (Windows), Homebrew (macOS and Linux), npm (all platforms), or an install script (macOS and Linux).",
+  "src": "source:github-docs/copilot__how-tos__copilot-cli__set-up-copilot-cli__install-copilot-cli.txt",
+  "p": 1,
+  "covers": [
+   "2.5"
+  ]
+ },
+ {
+  "id": "ghc-cli-org-disabled",
+  "deck": "features",
+  "q": "Your Copilot access comes from your organization, yet you cannot use Copilot CLI. What is a likely cause?",
+  "a": "An organization owner or enterprise administrator has disabled Copilot CLI in the organization or enterprise settings.",
+  "key": [
+   "disabled by organization or enterprise"
+  ],
+  "quote": "If you have access to GitHub Copilot via your organization or enterprise, you cannot use Copilot CLI if your organization owner or enterprise administrator has disabled it in the organization or enterprise settings.",
+  "src": "source:github-docs/copilot__how-tos__copilot-cli__set-up-copilot-cli__install-copilot-cli.txt",
+  "p": 1,
+  "covers": [
+   "2.5"
+  ]
+ },
+ {
+  "id": "ghc-cli-first-login",
+  "deck": "features",
+  "q": "You start Copilot CLI for the first time without being logged in and without a custom model provider. Which slash command are you prompted to use?",
+  "a": "/login",
+  "key": [
+   "/login"
+  ],
+  "quote": "## Authenticating with Copilot CLI […] On first launch, if you're not currently logged in and no custom model provider is configured, you'll be prompted to use the /login slash command.",
+  "src": "source:github-docs/copilot__how-tos__copilot-cli__set-up-copilot-cli__install-copilot-cli.txt",
+  "p": 1,
+  "covers": [
+   "2.5"
+  ]
+ },
+ {
+  "id": "ghc-cli-token-permission",
+  "deck": "features",
+  "q": "You want Copilot CLI to authenticate with a token instead of an interactive login. Which kind of token and which permission do you need?",
+  "a": "A fine-grained personal access token with the \"Copilot Requests\" permission enabled.",
+  "key": [
+   "fine-grained personal access token",
+   "Copilot Requests"
+  ],
+  "quote": "## Authenticating with Copilot CLI […] You can also authenticate using a fine-grained personal access token with the \"Copilot Requests\" permission enabled.",
+  "src": "source:github-docs/copilot__how-tos__copilot-cli__set-up-copilot-cli__install-copilot-cli.txt",
+  "p": 2,
+  "covers": [
+   "2.5"
+  ]
+ },
+ {
+  "id": "ghc-cli-token-owner",
+  "deck": "features",
+  "q": "While creating a token for Copilot CLI, you cannot find the Copilot Requests permission. Which resource owner should be selected, and why?",
+  "a": "Your personal account, not an organization. The permission is only available on user-owned fine-grained personal access tokens.",
+  "key": [
+   "personal account",
+   "only user-owned tokens"
+  ],
+  "quote": "## Authenticating with Copilot CLI […] Under Resource owner, select your personal account. Do not select an organization. The Copilot Requests permission is only available on user-owned fine-grained personal access tokens.",
+  "src": "source:github-docs/copilot__how-tos__copilot-cli__set-up-copilot-cli__install-copilot-cli.txt",
+  "p": 3,
+  "covers": [
+   "2.5"
+  ]
+ },
+ {
+  "id": "ghc-cli-token-variable-order",
+  "deck": "features",
+  "q": "Several environment variables hold a token for Copilot CLI. In which order are they considered?",
+  "a": "COPILOT_GITHUB_TOKEN first, then GH_TOKEN, then GITHUB_TOKEN.",
+  "key": [
+   "COPILOT_GITHUB_TOKEN",
+   "GH_TOKEN",
+   "GITHUB_TOKEN"
+  ],
+  "quote": "## Authenticating with Copilot CLI […] Export the token in your terminal or environment configuration. Use the COPILOT_GITHUB_TOKEN, GH_TOKEN, or GITHUB_TOKEN environment variable (in order of precedence).",
+  "src": "source:github-docs/copilot__how-tos__copilot-cli__set-up-copilot-cli__install-copilot-cli.txt",
+  "p": 2,
+  "covers": [
+   "2.5"
+  ]
+ },
+ {
+  "id": "ghc-cli-install-version",
+  "deck": "features",
+  "q": "You use the install script for Copilot CLI. How do you pin a version, and what happens if you don't?",
+  "a": "Set the VERSION environment variable. It defaults to the latest version.",
+  "key": [
+   "VERSION variable",
+   "default: latest"
+  ],
+  "quote": "# Installing GitHub Copilot CLI […] ### Installing with the install script (macOS and Linux) […] To install a specific version, set the VERSION environment variable. It defaults to the latest version.",
+  "src": "source:github-docs/copilot__how-tos__copilot-cli__set-up-copilot-cli__install-copilot-cli.txt",
+  "p": 3,
+  "covers": [
+   "2.5"
+  ]
+ },
+ {
+  "id": "ghc-cli-subscription-exception",
+  "deck": "features",
+  "q": "In which two cases can you use Copilot CLI without an active GitHub Copilot subscription?",
+  "a": "When you use your own model provider, or when you sign in with an eligible Microsoft Entra account.",
+  "key": [
+   "own model provider",
+   "eligible Microsoft Entra account"
+  ],
+  "quote": "# Installing GitHub Copilot CLI […] An active GitHub Copilot subscription, unless you use your own model provider or sign in with an eligible Microsoft Entra account.",
+  "src": "source:github-docs/copilot__how-tos__copilot-cli__set-up-copilot-cli__install-copilot-cli.txt",
+  "p": 2,
+  "covers": [
+   "2.5"
+  ]
+ },
+ {
+  "id": "ghc-cli-plan-mode",
+  "deck": "features",
+  "q": "What does Copilot CLI do with your request in plan mode before it writes any code?",
+  "a": "It analyzes the request, asks clarifying questions to understand scope and requirements, and builds a plan.",
+  "key": [
+   "analyzes the request",
+   "clarifying questions",
+   "builds a plan"
+  ],
+  "quote": "# GitHub Copilot CLI […] In plan mode, Copilot analyzes your request, asks clarifying questions to understand scope and requirements, and builds a plan before writing any code.",
+  "src": "source:github-docs/copilot__concepts__copilot-surfaces__copilot-cli.txt",
+  "p": 1,
+  "covers": [
+   "2.6"
+  ]
+ },
+ {
+  "id": "ghc-cli-delegate-versus-autopilot",
+  "deck": "features",
+  "q": "In Copilot CLI you can hand off a task with autopilot mode or with /delegate. Where does the work run in each case?",
+  "a": "Autopilot mode runs locally in your CLI session. /delegate pushes the task to Copilot cloud agent on GitHub, where it runs remotely.",
+  "key": [
+   "autopilot: local",
+   "/delegate: cloud agent, remote"
+  ],
+  "quote": "Autopilot mode runs locally in your CLI session. […] /delegate pushes the task to Copilot cloud agent on GitHub. The work runs remotely: Copilot creates a branch, opens a draft pull request, and works in the background.",
+  "src": "source:github-docs/copilot__how-tos__copilot-cli__use-copilot-cli__delegate-tasks-to-cca.txt",
+  "p": 1,
+  "covers": [
+   "2.6"
+  ]
+ },
+ {
+  "id": "ghc-cli-delegate-shutdown",
+  "deck": "features",
+  "q": "You must shut down your computer, but Copilot should keep working on the task you started in the CLI. Which command fits?",
+  "a": "/delegate. It is meant for handing off a task entirely so that it continues running even if you shut down your local machine.",
+  "key": [
+   "/delegate"
+  ],
+  "quote": "Copilot CLI offers two ways to have Copilot work autonomously: autopilot mode and the /delegate command. […] Use /delegate when you want to hand off a task entirely and continue running even if you shut down your local machine.",
+  "src": "source:github-docs/copilot__how-tos__copilot-cli__use-copilot-cli__delegate-tasks-to-cca.txt",
+  "p": 2,
+  "covers": [
+   "2.6"
+  ]
+ },
+ {
+  "id": "ghc-cli-model-switch",
+  "deck": "features",
+  "q": "Name the two ways to change the model that Copilot CLI uses.",
+  "a": "The /model slash command and the --model command-line option.",
+  "key": [
+   "/model",
+   "--model"
+  ],
+  "quote": "You can change the model used by GitHub Copilot CLI by using the /model slash command or the --model command-line option.",
+  "src": "source:github-docs/copilot__concepts__copilot-surfaces__copilot-cli.txt",
+  "p": 2,
+  "covers": [
+   "2.6"
+  ]
+ },
+ {
+  "id": "ghc-cli-context-commands",
+  "deck": "features",
+  "q": "In Copilot CLI, which command shows how full your context window is, and which one frees up space?",
+  "a": "/context gives a visual overview of your current token usage. /compact manually compresses the conversation history to free up context space.",
+  "key": [
+   "/context: overview",
+   "/compact: free space"
+  ],
+  "quote": "Copilot CLI provides several slash commands to help you monitor and manage your context window: […] /context: Provides a visual overview of your current token usage - /compact: Manually compresses your conversation history to free up context space",
+  "src": "source:github-docs/copilot__how-tos__copilot-cli__use-copilot-cli__overview.txt",
+  "p": 1,
+  "covers": [
+   "2.6"
+  ]
+ },
+ {
+  "id": "ghc-cli-shell-prefix",
+  "deck": "features",
+  "q": "How do you run a shell command directly from the Copilot CLI prompt without calling the model?",
+  "a": "Prepend the input with an exclamation mark (!).",
+  "key": [
+   "prefix !",
+   "no call to the model"
+  ],
+  "quote": "# Using GitHub Copilot CLI […] You can prepend your input with ! to directly run shell commands, without making a call to the model.",
+  "src": "source:github-docs/copilot__how-tos__copilot-cli__use-copilot-cli__overview.txt",
+  "p": 2,
+  "covers": [
+   "2.6"
+  ]
+ },
+ {
+  "id": "ghc-cli-review-command",
+  "deck": "features",
+  "q": "Which slash command in Copilot CLI has your changes analyzed by the code review agent?",
+  "a": "/review",
+  "key": [
+   "/review"
+  ],
+  "quote": "# GitHub Copilot CLI command reference […] | /review [PROMPT] | Run the code review agent to analyze changes.",
+  "src": "source:github-docs/copilot__reference__copilot-cli-reference__cli-command-reference.txt",
+  "p": 2,
+  "covers": [
+   "2.6"
+  ]
+ },
+ {
+  "id": "ghc-cli-init-command",
+  "deck": "features",
+  "q": "You start using Copilot CLI in a repository that has no custom instructions. Which slash command sets them up?",
+  "a": "/init. It initializes Copilot custom instructions and agentic features for the repository.",
+  "key": [
+   "/init"
+  ],
+  "quote": "# GitHub Copilot CLI command reference […] | /init [suppress\\|INSTRUCTIONS] | Initialize Copilot custom instructions and agentic features for this repository.",
+  "src": "source:github-docs/copilot__reference__copilot-cli-reference__cli-command-reference.txt",
+  "p": 3,
+  "covers": [
+   "2.6"
+  ]
+ },
+ {
+  "id": "ghc-cli-custom-agent-ways",
+  "deck": "features",
+  "q": "How can you bring a custom agent into play in Copilot CLI? Name the three ways.",
+  "a": "Select it with the /agent slash command, call it directly in a prompt, or specify it with a command-line option.",
+  "key": [
+   "/agent",
+   "name it in the prompt",
+   "command-line option"
+  ],
+  "quote": "Custom agents can be used in three ways: - Using the slash command in the CLI's interactive interface to select from the list of available custom agents: /agent - Calling out to custom agent directly in a prompt: […] Specifying the custom agent you want to use with the command-line option.",
+  "src": "source:github-docs/copilot__how-tos__copilot-cli__use-copilot-cli__overview.txt",
+  "p": 2,
+  "covers": [
+   "2.6"
+  ]
+ },
+ {
+  "id": "ghc-cli-extend-hooks-skills",
+  "deck": "features",
+  "q": "You want your own shell commands to run at key points while an agent in Copilot CLI works, for example for logging. Skills or hooks?",
+  "a": "Hooks. They execute custom shell commands at key points during agent execution, which lets you add validation, logging, security scanning or workflow automation.",
+  "key": [
+   "hooks",
+   "shell commands at key points"
+  ],
+  "quote": "You can customize GitHub Copilot CLI in a number of ways: […] Hooks: Hooks allow you to execute custom shell commands at key points during agent execution, enabling you to add validation, logging, security scanning, or workflow automation.",
+  "src": "source:github-docs/copilot__concepts__copilot-surfaces__copilot-cli.txt",
+  "p": 3,
+  "covers": [
+   "2.6"
+  ]
+ },
+ {
+  "id": "ghc-cli-session-content",
+  "deck": "features",
+  "q": "A Copilot CLI session is more than a list of your prompts. What else does it include? Name three things.",
+  "a": "For example: Copilot's responses, the conversation context sent to the model, and tool activity such as files accessed and commands run.",
+  "key": [
+   "responses",
+   "conversation context",
+   "tool activity"
+  ],
+  "quote": "# Working with multiple GitHub Copilot CLI sessions […] You can think of a session as a conversation between you and GitHub Copilot, which includes: - Your prompts: What you've asked Copilot to do, and any replies you made when Copilot asked you questions. - Copilot's responses: Answers, explanations, commands, code changes, and so on. - Conversation context: Information sent to the large language model to allow it to respond to your prompts appropriately. - Tool activity: Files Copilot has accessed, commands it has run, searches it has performed.",
+  "src": "source:github-docs/copilot__how-tos__copilot-cli__use-copilot-cli__work-with-multiple-sessions.txt",
+  "p": 2,
+  "covers": [
+   "2.7"
+  ]
+ },
+ {
+  "id": "ghc-cli-continue-versus-resume",
+  "deck": "features",
+  "q": "From the command line, how do you return to a recent Copilot CLI session, and how do you choose from a list instead?",
+  "a": "Run copilot --continue to resume a recent session, or copilot --resume to open the session picker.",
+  "key": [
+   "copilot --continue",
+   "copilot --resume"
+  ],
+  "quote": "# Using GitHub Copilot CLI session data […] From the command line, run copilot --continue to resume a recent session. […] If you want to choose from a list of sessions, run copilot --resume to open the session picker.",
+  "src": "source:github-docs/copilot__how-tos__copilot-cli__use-copilot-cli__chronicle.txt",
+  "p": 1,
+  "covers": [
+   "2.7"
+  ]
+ },
+ {
+  "id": "ghc-cli-steer-or-queue",
+  "deck": "features",
+  "q": "Copilot CLI is still thinking. What is the difference between sending a plain prompt with Enter and pressing Ctrl+Enter?",
+  "a": "A plain prompt is by default treated as steering and considered in the context of the current task. With Ctrl+Enter the message is queued: it waits until the current task finishes and then runs as the next turn.",
+  "key": [
+   "Enter: steering the current task",
+   "Ctrl+Enter: queued for the next turn"
+  ],
+  "quote": "# Steering agents in GitHub Copilot CLI […] By default, a plain prompt you send while Copilot is thinking is treated as steering and is considered in the context of the current task. […] You can also queue a message instead of steering with it, by pressing Ctrl+Enter (or Ctrl+Q) instead of Enter. A queued message waits until the current task finishes, then runs as the next turn, instead of being folded into the task that's in progress.",
+  "src": "source:github-docs/copilot__how-tos__copilot-cli__use-copilot-cli__steer-agents.txt",
+  "p": 1,
+  "covers": [
+   "2.7"
+  ]
+ },
+ {
+  "id": "ghc-cli-ctrl-c-cancel",
+  "deck": "features",
+  "q": "You press Ctrl+C while Copilot CLI is in the middle of writing a file. What happens to that file and to the remaining work?",
+  "a": "The active operation is canceled and queued prompts are cleared. A file write already in progress will complete; the remaining planned changes are abandoned.",
+  "key": [
+   "operation canceled, queue cleared",
+   "current write completes",
+   "rest abandoned"
+  ],
+  "quote": "# Canceling operations and rolling back changes in GitHub Copilot CLI […] A single Ctrl+C immediately cancels the active operation and clears any queued prompts. Any file write that is already in progress will complete—files are not left corrupted mid-write—but any remaining planned changes are abandoned.",
+  "src": "source:github-docs/copilot__how-tos__copilot-cli__use-copilot-cli__roll-back-changes.txt",
+  "p": 2,
+  "covers": [
+   "2.7"
+  ]
+ },
+ {
+  "id": "ghc-cli-rewind-choice",
+  "deck": "features",
+  "q": "You roll back a Copilot CLI session. What can you choose between, and can the step be undone?",
+  "a": "You can rewind only the conversation or also restore files that Copilot changed. Rewinding cannot be undone.",
+  "key": [
+   "conversation only",
+   "or also changed files",
+   "cannot be undone"
+  ],
+  "quote": "# Canceling operations and rolling back changes in GitHub Copilot CLI […] When you roll back, you can choose whether to rewind only the conversation or also restore files that Copilot changed. […] Rewinding cannot be undone. Once you roll back, later session history is permanently removed.",
+  "src": "source:github-docs/copilot__how-tos__copilot-cli__use-copilot-cli__roll-back-changes.txt",
+  "p": 2,
+  "covers": [
+   "2.7"
+  ]
+ },
+ {
+  "id": "ghc-cli-approve-for-session",
+  "deck": "features",
+  "q": "Copilot CLI asks to run \"rm ./this-file.txt\" and you approve the tool for the rest of the session. Why is that riskier than it looks?",
+  "a": "You approve the tool, not just this command. Copilot can then run any rm command during the current run of the session without asking for your approval.",
+  "key": [
+   "approves the tool, not one command",
+   "any rm command without asking"
+  ],
+  "quote": "# GitHub Copilot CLI […] Option 2 allows Copilot to use this tool again, without asking you for permission, for the duration of the session. […] For example, if Copilot asks you to allow it to run the command rm ./this-file.txt, and you choose option 2, then Copilot can run any rm command (for example, rm -rf ./*) during the current run of this session, without asking for your approval.",
+  "src": "source:github-docs/copilot__concepts__copilot-surfaces__copilot-cli.txt",
+  "p": 1,
+  "covers": [
+   "2.7"
+  ]
+ },
+ {
+  "id": "ghc-cli-trust-folder-prompt",
+  "deck": "features",
+  "q": "You start an interactive Copilot CLI session in a directory that isn't trusted yet. What does it ask you to confirm?",
+  "a": "That you trust the files in, and below, that directory.",
+  "key": [
+   "trust files in and below the directory"
+  ],
+  "quote": "When you start an interactive GitHub Copilot CLI session in a directory that isn't already trusted, you'll be asked to confirm that you trust the files in, and below, that directory.",
+  "src": "source:github-docs/copilot__concepts__copilot-surfaces__copilot-cli.txt",
+  "p": 1,
+  "covers": [
+   "2.7"
+  ]
+ },
+ {
+  "id": "ghc-cli-side-question",
+  "deck": "features",
+  "q": "During a Copilot CLI session you want to ask something quick without adding it to the conversation. Which command helps, and what can't Copilot use to answer it?",
+  "a": "/ask. The question and answer are not added to the conversation history, and Copilot cannot use tools to answer.",
+  "key": [
+   "/ask",
+   "not in the history",
+   "no tools"
+  ],
+  "quote": "During an interactive Copilot CLI session, you can use the /ask slash command to ask a quick side question and see the answer in a separate dialog. Copilot uses the current conversation as context when it is available, but cannot use tools to answer the question. […] The question and answer are not added to the conversation history, so you should use a normal prompt instead if you want them to become part of the conversation.",
+  "src": "source:github-docs/copilot__how-tos__copilot-cli__use-copilot-cli__ask-a-side-question.txt",
+  "p": 3,
+  "covers": [
+   "2.7"
+  ]
+ },
+ {
+  "id": "ghc-cli-reject-feedback",
+  "deck": "features",
+  "q": "You don't want to grant a tool permission request in Copilot CLI, but the task should go on. What can you do?",
+  "a": "Reject it and give inline feedback about the rejection, so that Copilot can adapt its approach without stopping entirely.",
+  "key": [
+   "reject",
+   "inline feedback"
+  ],
+  "quote": "# GitHub Copilot CLI […] Inline feedback on rejection: When you reject a tool permission request, you can give Copilot inline feedback about the rejection so it can adapt its approach without stopping entirely.",
+  "src": "source:github-docs/copilot__concepts__copilot-surfaces__copilot-cli.txt",
+  "p": 2,
+  "covers": [
+   "2.7"
+  ]
+ },
+ {
+  "id": "ghc-cli-single-prompt",
+  "deck": "features",
+  "q": "How do you hand Copilot CLI one prompt from a script without entering an interactive session? Name two ways.",
+  "a": "Use the copilot command with -p or --prompt followed by the prompt, or pipe a prompt to the copilot command.",
+  "key": [
+   "-p or --prompt",
+   "pipe to copilot"
+  ],
+  "quote": "To use Copilot CLI programmatically you can do either of the following. - Use the copilot command with the -p or --prompt command-line option, followed by your prompt: […] Pipe a prompt to the copilot command:",
+  "src": "source:github-docs/copilot__how-tos__copilot-cli__automate-copilot-cli__run-cli-programmatically.txt",
+  "p": 1,
+  "covers": [
+   "2.8"
+  ]
+ },
+ {
+  "id": "ghc-cli-pipe-and-p",
+  "deck": "features",
+  "q": "A script pipes text into copilot and also passes -p. What happens to the piped text?",
+  "a": "It is ignored, because a prompt was provided with -p.",
+  "key": [
+   "piped input ignored"
+  ],
+  "quote": "# Running GitHub Copilot CLI programmatically […] Piped input is ignored if you also provide a prompt with the -p or --prompt option.",
+  "src": "source:github-docs/copilot__how-tos__copilot-cli__automate-copilot-cli__run-cli-programmatically.txt",
+  "p": 3,
+  "covers": [
+   "2.8"
+  ]
+ },
+ {
+  "id": "ghc-cli-silent-output",
+  "deck": "features",
+  "q": "A script should store only Copilot's answer in a variable. Which option of Copilot CLI helps, and why?",
+  "a": "-s (silent). It suppresses session metadata, so you get clean text.",
+  "key": [
+   "-s",
+   "no session metadata"
+  ],
+  "quote": "## Tips for using Copilot CLI programmatically […] Use -s (silent) when capturing output. This suppresses session metadata so you get clean text.",
+  "src": "source:github-docs/copilot__how-tos__copilot-cli__automate-copilot-cli__run-cli-programmatically.txt",
+  "p": 1,
+  "covers": [
+   "2.8"
+  ]
+ },
+ {
+  "id": "ghc-cli-minimal-permissions",
+  "deck": "features",
+  "q": "Which permissions should you give Copilot CLI in an automated run, and when is --allow-all acceptable?",
+  "a": "Only the tools and access necessary to complete the task, for example with --allow-tool and --allow-url. Avoid --allow-all unless you are working in a sandbox environment.",
+  "key": [
+   "minimal permissions",
+   "--allow-tool, --allow-url",
+   "--allow-all only in a sandbox"
+  ],
+  "quote": "## Tips for using Copilot CLI programmatically […] Always give minimal permissions — use the --allow-tool=[TOOLS...] and --allow-url=[URLs...] command-line options to give Copilot permission to use only the tools and access that are necessary to complete the task. Avoid using overly permissive options (such as --allow-all) unless you are working in a sandbox environment.",
+  "src": "source:github-docs/copilot__how-tos__copilot-cli__automate-copilot-cli__run-cli-programmatically.txt",
+  "p": 1,
+  "covers": [
+   "2.8"
+  ]
+ },
+ {
+  "id": "ghc-cli-no-ask-user",
+  "deck": "features",
+  "q": "Nobody is present to answer questions when your pipeline runs Copilot CLI. Which option turns off the clarifying-question prompt?",
+  "a": "--no-ask-user",
+  "key": [
+   "--no-ask-user"
+  ],
+  "quote": "## Tips for using Copilot CLI programmatically […] Use --no-ask-user to turn off the interactive clarifying-question prompt, since there's no user available to respond to it in an automated run.",
+  "src": "source:github-docs/copilot__how-tos__copilot-cli__automate-copilot-cli__run-cli-programmatically.txt",
+  "p": 2,
+  "covers": [
+   "2.8"
+  ]
+ },
+ {
+  "id": "ghc-cli-deny-wins",
+  "deck": "features",
+  "q": "You start Copilot CLI with --allow-all-tools and with --deny-tool for one tool. May Copilot use that tool?",
+  "a": "No. --deny-tool takes precedence over --allow-all-tools and --allow-tool.",
+  "key": [
+   "--deny-tool takes precedence"
+  ],
+  "quote": "# GitHub Copilot CLI […] --deny-tool Prevents Copilot from using a specific tool. This option takes precedence over the --allow-all-tools and --allow-tool options.",
+  "src": "source:github-docs/copilot__concepts__copilot-surfaces__copilot-cli.txt",
+  "p": 1,
+  "covers": [
+   "2.8"
+  ]
+ },
+ {
+  "id": "ghc-cli-allow-write",
+  "deck": "features",
+  "q": "What may Copilot CLI do without your individual approval when it runs with --allow-tool='write'?",
+  "a": "Edit files. The write argument covers tools, other than shell commands, that modify files.",
+  "key": [
+   "edit files",
+   "not shell commands"
+  ],
+  "quote": "# GitHub Copilot CLI […] This argument allows or denies tools—other than shell commands—permission to modify files. For example, copilot --allow-tool='write' allows Copilot to edit files without your individual approval.",
+  "src": "source:github-docs/copilot__concepts__copilot-surfaces__copilot-cli.txt",
+  "p": 2,
+  "covers": [
+   "2.8"
+  ]
+ },
+ {
+  "id": "ghc-cli-json-output",
+  "deck": "features",
+  "q": "A script has to parse the output of Copilot CLI. Which option gives a machine-readable format, and what does it look like?",
+  "a": "--output-format=json. The CLI then emits JSONL, one JSON object per line.",
+  "key": [
+   "--output-format json",
+   "JSONL"
+  ],
+  "quote": "# GitHub Copilot CLI programmatic reference […] | --output-format=FORMAT | Set the output format: text (the default) or json. With json, the CLI emits JSONL (one JSON object per line), which is convenient for parsing the agent's output in scripts. |",
+  "src": "source:github-docs/copilot__reference__copilot-cli-reference__cli-programmatic-reference.txt",
+  "p": 3,
+  "covers": [
+   "2.8"
+  ]
+ },
+ {
+  "id": "ghc-cli-share-transcript",
+  "deck": "features",
+  "q": "You need a record of what Copilot CLI did in an automated run. Which option writes it to a file, and what should you watch out for?",
+  "a": "--share=PATH exports the session transcript to a Markdown file. The transcript may contain sensitive information.",
+  "key": [
+   "--share",
+   "may contain sensitive information"
+  ],
+  "quote": "# GitHub Copilot CLI programmatic reference […] | --share=PATH | Export the session transcript to a markdown file after non-interactive completion (defaults to ./copilot-session-<ID>.md). Useful for auditing or archiving what the agent did. Note that session transcripts may contain sensitive information. |",
+  "src": "source:github-docs/copilot__reference__copilot-cli-reference__cli-programmatic-reference.txt",
+  "p": 2,
+  "covers": [
+   "2.8"
+  ]
+ },
+ {
+  "id": "ghc-cli-actions-token",
+  "deck": "features",
+  "q": "Copilot CLI should run in GitHub Actions in an organization-owned repository. Which authentication is recommended for automations, and what is its advantage?",
+  "a": "GITHUB_TOKEN. Each workflow run receives a short-lived, scoped token, so no long-lived credentials need to be stored or rotated.",
+  "key": [
+   "GITHUB_TOKEN",
+   "short-lived, scoped",
+   "nothing to store or rotate"
+  ],
+  "quote": "Using GITHUB_TOKEN in an organization-owned repository is the recommended approach for automations. Each workflow run receives a short-lived, scoped token generated by GitHub Actions, so no long-lived credentials need to be stored or rotated.",
+  "src": "source:github-docs/copilot__concepts__agent-capabilities__agent-powered-workflows-and-operations__copilot-cli-in-github-actions.txt",
+  "p": 2,
+  "covers": [
+   "2.8"
+  ]
+ },
+ {
+  "id": "ghc-agent-mode-when",
+  "deck": "features",
+  "q": "For which kinds of tasks is agent mode best suited? Name three signs.",
+  "a": "The task is complex with multiple steps, iterations and error handling; you want Copilot to determine the necessary steps; or it requires integration with external applications, such as an MCP server.",
+  "key": [
+   "complex, multiple steps",
+   "Copilot determines the steps",
+   "external applications"
+  ],
+  "quote": "Agent mode is best suited to use cases where: - Your task is complex, and involves multiple steps, iterations, and error handling. - You want Copilot to determine the necessary steps to take to complete the task. - The task requires Copilot to integrate with external applications, such as an MCP server.",
+  "src": "source:github-docs/copilot__how-tos__copilot-in-your-ide__use-copilot-agents__use-agent-mode.txt",
+  "p": 1,
+  "covers": [
+   "2.9"
+  ]
+ },
+ {
+  "id": "ghc-agent-mode-control",
+  "deck": "features",
+  "q": "Agent mode runs commands on its own initiative. How do you stay in control by default?",
+  "a": "You review the changes and approve commands before they run.",
+  "key": [
+   "review changes",
+   "approve commands"
+  ],
+  "quote": "In agent mode, Copilot takes a high-level task, decides which files to change, makes the edits, and runs commands as needed, iterating until the task is done. You stay in control: you review the changes, and by default you approve commands before they run.",
+  "src": "source:github-docs/copilot__how-tos__copilot-in-your-ide__use-copilot-agents__use-agent-mode.txt",
+  "p": 1,
+  "covers": [
+   "2.9"
+  ]
+ },
+ {
+  "id": "ghc-agent-mode-plan-first",
+  "deck": "features",
+  "q": "A task for agent mode is large or ambiguous. What should you consider doing first?",
+  "a": "Drafting an implementation plan.",
+  "key": [
+   "implementation plan first"
+  ],
+  "quote": "Agent mode is interactive. […] If a task is large or ambiguous, consider drafting an implementation plan first.",
+  "src": "source:github-docs/copilot__how-tos__copilot-in-your-ide__use-copilot-agents__use-agent-mode.txt",
+  "p": 2,
+  "covers": [
+   "2.9"
+  ]
+ },
+ {
+  "id": "ghc-mcp-meaning",
+  "deck": "features",
+  "q": "What does the Model Context Protocol standardize?",
+  "a": "How applications share context with large language models. It is an open standard for connecting AI models to different data sources and tools.",
+  "key": [
+   "open standard",
+   "context for LLMs",
+   "data sources and tools"
+  ],
+  "quote": "The Model Context Protocol (MCP) is an open standard that defines how applications share context with large language models (LLMs). MCP provides a standardized way to connect AI models to different data sources and tools, enabling them to work together more effectively.",
+  "src": "source:github-docs/copilot__concepts__customizations__mcp.txt",
+  "p": 1,
+  "covers": [
+   "2.9"
+  ]
+ },
+ {
+  "id": "ghc-mcp-policy-default",
+  "deck": "features",
+  "q": "A member of an organization cannot use MCP servers with Copilot, although nobody has turned them off. What is the likely reason?",
+  "a": "The \"MCP servers in Copilot\" policy is disabled by default. The organization or enterprise has to enable it.",
+  "key": [
+   "policy disabled by default",
+   "organization or enterprise enables it"
+  ],
+  "quote": "Enterprises and organizations can choose to enable or disable use of MCP for members of their organization or enterprise with the MCP servers in Copilot policy. The policy is disabled by default.",
+  "src": "source:github-docs/copilot__concepts__customizations__mcp.txt",
+  "p": 2,
+  "covers": [
+   "2.9"
+  ]
+ },
+ {
+  "id": "ghc-mcp-versus-instructions",
+  "deck": "features",
+  "q": "Do MCP servers make custom instructions and good prompts unnecessary?",
+  "a": "No. MCP complements them: it adds connections to tools and data, rather than replacing guidance about how the agent should work.",
+  "key": [
+   "complements",
+   "tools and data",
+   "no replacement for guidance"
+  ],
+  "quote": "MCP complements the context you provide through prompts, files, and instructions. It adds connections to tools and data, rather than replacing guidance about how the agent should work.",
+  "src": "source:github-docs/copilot__concepts__customizations__mcp.txt",
+  "p": 2,
+  "covers": [
+   "2.9"
+  ]
+ },
+ {
+  "id": "ghc-subagent-context",
+  "deck": "features",
+  "q": "What is a subagent in Copilot's IDE chat, and what reaches the main session in the end?",
+  "a": "An isolated agent with its own context window that works on a delegated task independently. It returns the final result to the main chat session.",
+  "key": [
+   "isolated agent",
+   "own context window",
+   "returns the result"
+  ],
+  "quote": "# Using subagents in your IDE […] You can use subagents to delegate tasks to an isolated agent with its own context window within your chat session. The subagent operates independently without pausing for user feedback and returns the final result to the main chat session.",
+  "src": "source:github-docs/copilot__how-tos__copilot-in-your-ide__use-copilot-agents__use-subagents.txt",
+  "p": 1,
+  "covers": [
+   "2.9"
+  ]
+ },
+ {
+  "id": "ghc-subagent-limits",
+  "deck": "features",
+  "q": "Which tools and model does a subagent in the IDE use, and can it start further subagents?",
+  "a": "It uses the same tools and AI model as the main session, and it cannot create other subagents.",
+  "key": [
+   "same tools and model",
+   "no further subagents"
+  ],
+  "quote": "# Using subagents in your IDE […] Subagents use the same tools and AI model as the main session, but they cannot create other subagents.",
+  "src": "source:github-docs/copilot__how-tos__copilot-in-your-ide__use-copilot-agents__use-subagents.txt",
+  "p": 2,
+  "covers": [
+   "2.9"
+  ]
+ },
+ {
+  "id": "ghc-agent-versus-assistant",
+  "deck": "features",
+  "q": "What can an agent do that an assistant that only returns a response cannot?",
+  "a": "Plan a task, use tools to take action, inspect the results, and adjust its approach.",
+  "key": [
+   "plan",
+   "use tools",
+   "inspect",
+   "adjust"
+  ],
+  "quote": "An agent is an AI system that can complete a goal on your behalf. Unlike an assistant that only returns a response, an agent can plan a task, use tools to take action, inspect the results, and adjust its approach.",
+  "src": "source:github-docs/copilot__concepts__agent-capabilities__about-agents__about-github-copilot-agents.txt",
+  "p": 1,
+  "covers": [
+   "2.9"
+  ]
+ },
+ {
+  "id": "ghc-agent-session-logs",
+  "deck": "features",
+  "q": "A Copilot agent changed something and you don't understand why. What can its session log tell you?",
+  "a": "Copilot's internal reasoning and the tools it used to understand the repository, make changes, and validate its work.",
+  "key": [
+   "internal reasoning",
+   "tools used"
+  ],
+  "quote": "Session logs show Copilot's internal reasoning and the tools it used to understand your repository, make changes, and validate its work.",
+  "src": "source:github-docs/copilot__how-tos__copilot-on-github__use-copilot-agents__manage-and-track-agents.txt",
+  "p": 2,
+  "covers": [
+   "2.9"
+  ]
+ },
+ {
+  "id": "ghc-agent-session-steer",
+  "deck": "features",
+  "q": "You notice mid-session that your prompt for a Copilot agent was wrong. Do you have to stop and restart?",
+  "a": "No. You can redirect it with a follow-up without stopping the session. Each steering message consumes AI credits.",
+  "key": [
+   "redirect without stopping",
+   "consumes AI credits"
+  ],
+  "quote": "If Copilot is heading in the wrong direction, or you realize your original prompt needs adjusting, you can redirect it without stopping the session. […] Each steering message consumes AI credits.",
+  "src": "source:github-docs/copilot__how-tos__copilot-on-github__use-copilot-agents__manage-and-track-agents.txt",
+  "p": 2,
+  "covers": [
+   "2.9"
+  ]
+ },
+ {
+  "id": "ghc-parallel-agents-sequential",
+  "deck": "features",
+  "q": "Why may splitting a job among several subagents with /fleet bring no benefit, and what may it cost?",
+  "a": "If the request is inherently sequential, it may not provide any benefit. It may also cause more AI credits to be consumed, because each agent interacts with a model independently.",
+  "key": [
+   "sequential work: no benefit",
+   "possibly more AI credits"
+  ],
+  "quote": "Increased usage: Each agent interacts with an AI model independently, so splitting work up into smaller tasks that are run by subagents may result in more LLM interactions than if the work was handled by the main agent. Using /fleet in a prompt may therefore cause more GitHub AI Credits to be consumed. […] If your request is inherently sequential, using /fleet may not provide any benefit.",
+  "src": "source:github-docs/copilot__concepts__agent-capabilities__choosing-and-delegating-agent-work__delegating-and-parallelizing-work-with-agents.txt",
+  "p": 3,
+  "covers": [
+   "2.9"
+  ]
+ },
+ {
+  "id": "ghc-edit-mode-control",
+  "deck": "features",
+  "q": "Visual Studio Code and JetBrains IDEs are the only IDEs with Copilot's edit mode. What do you decide yourself in this mode?",
+  "a": "You choose which files Copilot can change, provide context with each iteration, and decide after each turn whether to accept the suggested edits.",
+  "key": [
+   "choose the files",
+   "context with each iteration",
+   "accept or reject after each turn"
+  ],
+  "quote": "Edit mode is only available in Visual Studio Code and JetBrains IDEs.\nUse edit mode when you want more granular control over the edits that Copilot proposes. In edit mode, you choose which files Copilot can make changes to, provide context to Copilot with each iteration, and decide whether or not to accept the suggested edits after each turn.",
+  "src": "source:github-docs/copilot__how-tos__copilot-in-your-ide__chat-with-copilot__chat-in-ide.txt",
+  "p": 2,
+  "covers": [
+   "2.9"
+  ]
+ },
+ {
+  "id": "ghc-review-comment-not-approve",
+  "deck": "features",
+  "q": "Copilot has reviewed your pull request. By default, does its review count toward the required approvals?",
+  "a": "No. By default, Copilot leaves a \"Comment\" review, not an \"Approve\" or \"Request changes\" review.",
+  "key": [
+   "no",
+   "Comment review by default"
+  ],
+  "quote": "By default, Copilot leaves a \"Comment\" review, not an \"Approve\" review or a \"Request changes\" review. This means that, by default, Copilot's reviews do not count toward required approvals for the pull request.",
+  "src": "source:github-docs/copilot__how-tos__use-copilot-agents__use-code-review.txt",
+  "p": 1,
+  "covers": [
+   "2.10"
+  ]
+ },
+ {
+  "id": "ghc-review-again-after-push",
+  "deck": "features",
+  "q": "You push new commits to a pull request that Copilot has already reviewed. Will it look at them on its own?",
+  "a": "No, unless you've configured it to review new pushes after enabling automatic reviews.",
+  "key": [
+   "not automatically",
+   "unless new pushes are configured"
+  ],
+  "quote": "When you push changes to a pull request that Copilot has reviewed, it won't automatically re-review your changes unless you've configured it to review new pushes after enabling automatic reviews.",
+  "src": "source:github-docs/copilot__how-tos__use-copilot-agents__use-code-review.txt",
+  "p": 1,
+  "covers": [
+   "2.10"
+  ]
+ },
+ {
+  "id": "ghc-review-effort-max",
+  "deck": "features",
+  "q": "Lite and Max are two review effort levels of Copilot code review. When would you choose Lite, and when Max?",
+  "a": "Lite for routine changes where fast feedback matters more than exhaustive analysis. Max for high-risk or release-critical pull requests that need the most thorough review.",
+  "key": [
+   "Lite: routine, fast",
+   "Max: high-risk, release-critical"
+  ],
+  "quote": "Copilot code review offers several review effort levels: […] Use Max for high-risk or release-critical pull requests that need the most thorough review. […] Use Lite for routine changes where fast feedback is more important than exhaustive analysis.",
+  "src": "source:github-docs/copilot__concepts__agent-capabilities__agent-powered-workflows-and-operations__code-review.txt",
+  "p": 2,
+  "covers": [
+   "2.10"
+  ]
+ },
+ {
+  "id": "ghc-review-human-supplement",
+  "deck": "features",
+  "q": "Copilot code review finds no problems. Is the pull request therefore safe to merge without a human review?",
+  "a": "No. Copilot is not guaranteed to spot all problems and sometimes makes mistakes. Its feedback should be supplemented with a human review.",
+  "key": [
+   "not guaranteed to spot everything",
+   "add a human review"
+  ],
+  "quote": "Copilot is not guaranteed to spot all problems or issues in a pull request. Sometimes it will make mistakes. Always validate Copilot's feedback carefully. Supplement Copilot's feedback with a human review.",
+  "src": "source:github-docs/copilot__concepts__agent-capabilities__agent-powered-workflows-and-operations__code-review.txt",
+  "p": 1,
+  "covers": [
+   "2.10"
+  ]
+ },
+ {
+  "id": "ghc-review-local-command",
+  "deck": "features",
+  "q": "You want Copilot to review your code changes before you commit them. How do you start that?",
+  "a": "With the /review slash command, for example in Copilot CLI or in your IDE.",
+  "key": [
+   "/review",
+   "before the commit"
+  ],
+  "quote": "You can ask Copilot to review your local code changes before you commit them or open a pull request. You can start a local review in the surfaces below, using the /review slash command. - Copilot CLI: Reviews your code changes. […] In your IDE: Reviews the changes in your current session.",
+  "src": "source:github-docs/copilot__concepts__agent-capabilities__agent-powered-workflows-and-operations__code-review.txt",
+  "p": 2,
+  "covers": [
+   "2.10"
+  ]
+ },
+ {
+  "id": "ghc-review-excluded-types",
+  "deck": "features",
+  "q": "Which kinds of files does Copilot code review skip? Name three examples.",
+  "a": "Some dependency management files such as Gemfile.lock, log files, and SVG files.",
+  "key": [
+   "dependency files such as Gemfile.lock",
+   "log files",
+   "SVG files"
+  ],
+  "quote": "Some file types are excluded from Copilot code review: - Some dependency management files, such as Gemfile.lock - Log files - SVG files",
+  "src": "source:github-docs/copilot__concepts__agent-capabilities__agent-powered-workflows-and-operations__code-review.txt",
+  "p": 2,
+  "covers": [
+   "2.10"
+  ]
+ },
+ {
+  "id": "ghc-review-reply-not-seen",
+  "deck": "features",
+  "q": "You reply to one of Copilot's review comments to argue your case. Who will react?",
+  "a": "Possibly your human colleagues, for whom it is visible. Copilot doesn't see your comment and won't reply.",
+  "key": [
+   "visible to humans",
+   "not visible to Copilot, no reply"
+  ],
+  "quote": "Any comments you add to Copilot's review comments will be visible to humans, but they won't be visible to Copilot, and Copilot won't reply.",
+  "src": "source:github-docs/copilot__how-tos__use-copilot-agents__use-code-review.txt",
+  "p": 3,
+  "covers": [
+   "2.10"
+  ]
+ },
+ {
+  "id": "ghc-review-who-automates",
+  "deck": "features",
+  "q": "By default Copilot reviews a pull request only when it is assigned. For which pull requests can a repository owner set up automatic reviews?",
+  "a": "For all pull requests in the repository that are created by people with access to Copilot.",
+  "key": [
+   "all pull requests in the repository",
+   "creators with Copilot access"
+  ],
+  "quote": "By default, Copilot only reviews a pull request if you assign it to the pull request. However, you can configure automatic reviews. […] Repository owners can configure Copilot to automatically review all pull requests in the repository that are created by people with access to Copilot.",
+  "src": "source:github-docs/copilot__concepts__agent-capabilities__agent-powered-workflows-and-operations__code-review.txt",
+  "p": 2,
+  "covers": [
+   "2.10"
+  ]
+ },
+ {
+  "id": "ghc-review-two-costs",
+  "deck": "features",
+  "q": "Which two components make up the cost of a Copilot code review?",
+  "a": "AI credits for the model interaction, and GitHub Actions minutes for the agentic capabilities.",
+  "key": [
+   "AI credits",
+   "GitHub Actions minutes"
+  ],
+  "quote": "Code reviews have two cost components: AI credits for the model interaction (the review itself), and GitHub Actions minutes for the agentic capabilities (context gathering and tool use).",
+  "src": "source:github-docs/copilot__concepts__agent-capabilities__agent-powered-workflows-and-operations__code-review.txt",
+  "p": 3,
+  "covers": [
+   "2.10"
+  ]
+ },
+ {
+  "id": "ghc-spaces-purpose",
+  "deck": "features",
+  "q": "What are Copilot Spaces for?",
+  "a": "They let you organize the context that Copilot uses to answer your questions, for example repositories, code, issues, notes and file uploads.",
+  "key": [
+   "organize context",
+   "repositories, issues, notes, files"
+  ],
+  "quote": "Copilot Spaces let you organize the context that Copilot uses to answer your questions. Spaces can include repositories, code, pull requests, issues, free-text content like transcripts or notes, images, and file uploads.",
+  "src": "source:github-docs/copilot__concepts__prompting-and-context__spaces.txt",
+  "p": 1,
+  "covers": [
+   "2.11"
+  ]
+ },
+ {
+  "id": "ghc-spaces-stay-current",
+  "deck": "features",
+  "q": "A file on GitHub that you added to a Copilot Space changes. Do you have to add it again?",
+  "a": "No. GitHub files and other GitHub-based sources added to a space are automatically updated as they change.",
+  "key": [
+   "updated automatically"
+  ],
+  "quote": "GitHub files and other GitHub-based sources added to a space are automatically updated as they change, making Copilot an evergreen expert in your project.",
+  "src": "source:github-docs/copilot__concepts__prompting-and-context__spaces.txt",
+  "p": 2,
+  "covers": [
+   "2.11"
+  ]
+ },
+ {
+  "id": "ghc-spaces-repository-or-file",
+  "deck": "features",
+  "q": "In a Copilot Space, what is the difference between attaching a whole repository and attaching a single file?",
+  "a": "A repository is searched and only the most relevant content for your question is retrieved. A file's full contents are loaded into the context window and considered for every query.",
+  "key": [
+   "repository: searched, relevant parts",
+   "file: full contents, every query"
+  ],
+  "quote": "When you attach a repository, Copilot doesn't load the entire project into memory. Instead, it searches the repository and retrieves only the most relevant content for your question. […] When you attach a file, its full contents are loaded into Copilot's context window and considered for every query in that space.",
+  "src": "source:github-docs/copilot__how-tos__copilot-on-github__customize-copilot__copilot-spaces__create-copilot-spaces.txt",
+  "p": 2,
+  "covers": [
+   "2.11"
+  ]
+ },
+ {
+  "id": "ghc-spaces-no-new-access",
+  "deck": "features",
+  "q": "You share a Space that links to a private repository with a colleague who has no access to that repository. What will they see of it?",
+  "a": "Nothing of the private material in answers. A Space doesn't grant new access; only users with the appropriate repository permissions see it.",
+  "key": [
+   "no new access",
+   "repository permissions decide"
+  ],
+  "quote": "A Space doesn't grant new access; it only surfaces content that viewers are already entitled to see. If a Space links to private repositories, issues, or pull requests, only users with the appropriate repo permissions see that material reflected in answers.",
+  "src": "source:ms-learn/github__introduction-copilot-spaces__3-share-discover-govern.txt",
+  "p": 1,
+  "covers": [
+   "2.11"
+  ]
+ },
+ {
+  "id": "ghc-spaces-editor-role",
+  "deck": "features",
+  "q": "What can an editor of a shared Copilot Space change, and what is left to admins?",
+  "a": "Editors can update attachments, description, name and instructions. They can't update sharing settings or delete the space; admins can.",
+  "key": [
+   "editor: content and instructions",
+   "admin: sharing and deletion"
+  ],
+  "quote": "Editors can update the space's attachments, description, name, and instructions, in addition to having all the permissions of viewers. However, editors can't update sharing settings or delete the space. - Admins can update sharing settings or delete the space, in addition to having all the permissions of viewers and editors.",
+  "src": "source:github-docs/copilot__how-tos__copilot-on-github__customize-copilot__copilot-spaces__collaborate-with-others.txt",
+  "p": 3,
+  "covers": [
+   "2.11"
+  ]
+ },
+ {
+  "id": "ghc-pr-summary-content",
+  "deck": "features",
+  "q": "What does a pull request summary from Copilot consist of?",
+  "a": "A prose paragraph giving an overview of the changes, followed by a bulleted list of key changes linked to the respective lines of code.",
+  "key": [
+   "overview paragraph",
+   "bulleted key changes with links"
+  ],
+  "quote": "Pull request summaries (GitHub.com): When a user requests a summary, a workflow uses the code diffs from files to build a prompt and requests Copilot to generate an overall summary. The output consists of a prose paragraph giving an overview of the changes, followed by a bulleted list of key changes linked to the respective lines of code.",
+  "src": "source:github-docs/copilot__responsible-use__chat.txt",
+  "p": 1,
+  "covers": [
+   "2.11"
+  ]
+ },
+ {
+  "id": "ghc-pr-summary-blank-start",
+  "deck": "features",
+  "q": "You already typed a few notes in a pull request description. Why is it better to start blank when Copilot writes the summary?",
+  "a": "Copilot does not take into account any existing content in the pull request description.",
+  "key": [
+   "existing content is ignored"
+  ],
+  "quote": "GitHub Copilot does not take into account any existing content in the pull request description, so start with a blank description for best results.",
+  "src": "source:github-docs/copilot__how-tos__copilot-on-github__copilot-for-github-tasks__create-a-pr-summary.txt",
+  "p": 2,
+  "covers": [
+   "2.11"
+  ]
+ },
+ {
+  "id": "ghc-pr-summary-outdated",
+  "deck": "features",
+  "q": "You push more changes after Copilot wrote a pull request summary. Is the summary still up to date?",
+  "a": "Not automatically. Summaries are only created when requested manually and are not refreshed when the pull request changes. You can request a new one.",
+  "key": [
+   "no automatic refresh",
+   "request a new one"
+  ],
+  "quote": "PR summaries are not auto-updated (GitHub.com): Pull request summaries are only created when users request them manually. When updates or changes are made to the pull request, the summary is not automatically refreshed. Users can request a new summary, but should carefully review the updated output—it carries the same risks of inaccuracy as the original.",
+  "src": "source:github-docs/copilot__responsible-use__chat.txt",
+  "p": 1,
+  "covers": [
+   "2.11"
+  ]
+ },
+ {
+  "id": "ghc-review-instructions-files",
+  "deck": "features",
+  "q": "Your review guidance should apply to the whole repository, except for special rules for one subsystem. Which two kinds of files do you use for Copilot code review?",
+  "a": ".github/copilot-instructions.md for the repository-wide guidance, and .github/instructions/**/*.instructions.md files for the path-specific rules.",
+  "key": [
+   "copilot-instructions.md: repository-wide",
+   "*.instructions.md: path-specific"
+  ],
+  "quote": "Use .github/copilot-instructions.md for repository-wide review guidance that should apply across the entire codebase. […] Use .github/instructions/**/*.instructions.md files for path-specific instructions that only apply when reviewing matching files.",
+  "src": "source:github-docs/copilot__how-tos__use-copilot-agents__use-code-review.txt",
+  "p": 1,
+  "covers": [
+   "2.11"
+  ]
+ },
+ {
+  "id": "ghc-review-instructions-length",
+  "deck": "features",
+  "q": "Your instruction file for Copilot code review keeps growing. What can go wrong when it gets very long?",
+  "a": "Some instructions may be overlooked.",
+  "key": [
+   "some instructions overlooked"
+  ],
+  "quote": "When reviewing a pull request, Copilot reads your instruction files and uses them to guide its analysis. However, like any AI system, it has limitations: […] Context limits: Very long instruction files may result in some instructions being overlooked.",
+  "src": "source:github-docs/copilot__tutorials__customize-code-review.txt",
+  "p": 2,
+  "covers": [
+   "2.11"
+  ]
+ },
+ {
+  "id": "ghc-review-instructions-branch",
+  "deck": "features",
+  "q": "You change the review instructions in a feature branch. Do they only take effect after the merge into main?",
+  "a": "No. Copilot reads instructions from the head branch, the one with your changes, so you can test them in the same pull request.",
+  "key": [
+   "read from the head branch",
+   "testable before merging"
+  ],
+  "quote": "When reviewing a pull request, Copilot reads repository custom instructions, agent instructions, and agent skills from the head branch (the branch with your changes), not the base branch. For example, when merging my-feature-branch into main, Copilot uses the instructions and skills in my-feature-branch, so you can test changes to them in the same pull request without merging them first.",
+  "src": "source:github-docs/copilot__how-tos__use-copilot-agents__use-code-review.txt",
+  "p": 3,
+  "covers": [
+   "2.11"
+  ]
+ },
+ {
+  "id": "ghc-spark-policy-conflict",
+  "deck": "features",
+  "q": "Several organizations in an enterprise gave you a Copilot license, and only one of them enables Spark. Can you use it?",
+  "a": "Yes. For Spark the least restrictive organization counts: if any of the organizations has enabled a feature, it is enabled for the user everywhere.",
+  "key": [
+   "least restrictive organization",
+   "one enabling organization is enough"
+  ],
+  "quote": "Least restrictive: if any of the organizations has enabled a feature, this feature is enabled for the user everywhere. […] | Spark | Least restrictive organization |",
+  "src": "source:github-docs/copilot__reference__enterprise-administrators__policy-conflicts.txt",
+  "p": 3,
+  "covers": [
+   "2.11",
+   "2.13"
+  ]
+ },
+ {
+  "id": "ghc-chat-three-modes",
+  "deck": "features",
+  "q": "Copilot Chat in the IDE offers ask, agent and plan mode. What is each one for?",
+  "a": "Ask mode answers coding questions and provides code suggestions. Agent mode lets Copilot accomplish a set task autonomously. Plan mode creates detailed implementation plans.",
+  "key": [
+   "ask: answers",
+   "agent: autonomous task",
+   "plan: implementation plan"
+  ],
+  "quote": "You can use Copilot Chat in the following modes: - Ask mode: to get answers to coding questions and get Copilot to provide code suggestions. - Agent mode: to get Copilot to autonomously accomplish a set task. See Using agent mode in your IDE. - Plan mode: to get Copilot to create detailed implementation plans to ensure all requirements are met.",
+  "src": "source:github-docs/copilot__how-tos__copilot-in-your-ide__chat-with-copilot__chat-in-ide.txt",
+  "p": 1,
+  "covers": [
+   "2.12"
+  ]
+ },
+ {
+  "id": "ghc-chat-slash-why",
+  "deck": "features",
+  "q": "What is the advantage of a slash command in Copilot Chat over a written-out request?",
+  "a": "You avoid writing complex prompts for common scenarios.",
+  "key": [
+   "no complex prompts for common scenarios"
+  ],
+  "quote": "Use slash commands to avoid writing complex prompts for common scenarios. To use a slash command, type / in the chat prompt box, followed by the command name.",
+  "src": "source:github-docs/copilot__reference__chat-cheat-sheet.txt",
+  "p": 1,
+  "covers": [
+   "2.12"
+  ]
+ },
+ {
+  "id": "ghc-chat-slash-fix-tests",
+  "deck": "features",
+  "q": "You select code in the editor and open Copilot Chat in VS Code. Which slash command proposes a fix, and which one generates unit tests?",
+  "a": "/fix proposes a fix for problems in the selected code. /tests generates unit tests for it.",
+  "key": [
+   "/fix",
+   "/tests"
+  ],
+  "quote": "This version of this article is for Copilot in Visual Studio Code. […] | /fix | Propose a fix for problems in the selected code. | […] | /tests | Generate unit tests for the selected code. |",
+  "src": "source:github-docs/copilot__reference__chat-cheat-sheet.txt",
+  "p": 1,
+  "covers": [
+   "2.12"
+  ]
+ },
+ {
+  "id": "ghc-chat-participants",
+  "deck": "features",
+  "q": "What is a chat participant in Copilot Chat, and how do you address one?",
+  "a": "It is like a domain expert with a specialty. You type @ in the chat prompt box, followed by the participant's name.",
+  "key": [
+   "like a domain expert",
+   "@ plus name"
+  ],
+  "quote": "Chat participants are like domain experts who have a specialty that they can help you with. You can specify a chat participant by typing @ in the chat prompt box, followed by a chat participant name.",
+  "src": "source:github-docs/copilot__reference__chat-cheat-sheet.txt",
+  "p": 2,
+  "covers": [
+   "2.12"
+  ]
+ },
+ {
+  "id": "ghc-chat-variables",
+  "deck": "features",
+  "q": "How do you include specific context, such as a certain piece of your project, in a Copilot Chat prompt with a keyword?",
+  "a": "With a chat variable: type # in the chat prompt box, followed by the variable.",
+  "key": [
+   "chat variable",
+   "# symbol"
+  ],
+  "quote": "Use chat variables to include specific context in your prompt. To use a chat variable, type # in the chat prompt box, followed by a chat variable.",
+  "src": "source:github-docs/copilot__how-tos__copilot-in-your-ide__chat-with-copilot__chat-in-ide.txt",
+  "p": 2,
+  "covers": [
+   "2.12"
+  ]
+ },
+ {
+  "id": "ghc-chat-feedback-thumbs",
+  "deck": "features",
+  "q": "A response from Copilot Chat was useless. How do you report that directly in the chat?",
+  "a": "Use the thumbs down icon that appears next to the response.",
+  "key": [
+   "thumbs down icon"
+  ],
+  "quote": "# Asking GitHub Copilot questions in your IDE […] To indicate whether a response was helpful, use the thumbs up and thumbs down icons that appear next to the response.",
+  "src": "source:github-docs/copilot__how-tos__copilot-in-your-ide__chat-with-copilot__chat-in-ide.txt",
+  "p": 2,
+  "covers": [
+   "2.12"
+  ]
+ },
+ {
+  "id": "ghc-prompt-file-purpose",
+  "deck": "features",
+  "q": "Your team repeats the same kind of request to Copilot again and again. What can a prompt file do for you?",
+  "a": "It is a reusable Markdown template for focused Copilot interactions. It can include input variables and context, so you can reuse a prompt with different inputs.",
+  "key": [
+   "reusable Markdown template",
+   "input variables"
+  ],
+  "quote": "Prompt files are reusable, standalone Markdown templates for focused Copilot interactions. They can include input variables and additional context so you can reuse a prompt with different inputs.",
+  "src": "source:github-docs/copilot__concepts__prompting-and-context__prompt-files.txt",
+  "p": 1,
+  "covers": [
+   "2.12"
+  ]
+ },
+ {
+  "id": "ghc-prompt-file-versus-instructions",
+  "deck": "features",
+  "q": "How does the use of a prompt file differ from that of custom instructions?",
+  "a": "Custom instructions automatically provide context within their defined scope. Prompt files are invoked for a specific interaction.",
+  "key": [
+   "instructions: automatic",
+   "prompt file: invoked"
+  ],
+  "quote": "Unlike custom instructions, which automatically provide context within their defined scope, prompt files are invoked for a specific interaction.",
+  "src": "source:github-docs/copilot__concepts__prompting-and-context__prompt-files.txt",
+  "p": 1,
+  "covers": [
+   "2.12"
+  ]
+ },
+ {
+  "id": "ghc-prompt-file-location",
+  "deck": "features",
+  "q": "Where are repository prompt files typically stored, and which file extension do they use?",
+  "a": "In .github/prompts/, with the extension .prompt.md.",
+  "key": [
+   ".github/prompts/",
+   ".prompt.md"
+  ],
+  "quote": "Repository prompt files use the .prompt.md extension and are typically stored in .github/prompts/.",
+  "src": "source:github-docs/copilot__concepts__prompting-and-context__prompt-files.txt",
+  "p": 2,
+  "covers": [
+   "2.12"
+  ]
+ },
+ {
+  "id": "ghc-chat-disabled-by-org",
+  "deck": "features",
+  "q": "You receive Copilot from your organization, but Copilot Chat does not work in your IDE. What may be the reason?",
+  "a": "The organization owner has disabled chat.",
+  "key": [
+   "disabled by organization owner"
+  ],
+  "quote": "If you have access to GitHub Copilot via your organization, you won't be able to use GitHub Copilot Chat if your organization owner has disabled chat.",
+  "src": "source:github-docs/copilot__how-tos__copilot-in-your-ide__chat-with-copilot__chat-in-ide.txt",
+  "p": 3,
+  "covers": [
+   "2.12"
+  ]
+ },
+ {
+  "id": "ghc-policy-purpose",
+  "deck": "features",
+  "q": "What can an organization or enterprise control with Copilot policies?",
+  "a": "Which Copilot features, agents and models its users can access, and how they can use those features.",
+  "key": [
+   "features, agents, models",
+   "how features are used"
+  ],
+  "quote": "You will find policies for GitHub Copilot on your enterprise's copilot AI controls tab or in your organization's settings. Policies control which GitHub Copilot features, agents, and models your users can access, and how they can use those features.",
+  "src": "source:github-docs/copilot__concepts__enterprise__policies.txt",
+  "p": 1,
+  "covers": [
+   "2.13"
+  ]
+ },
+ {
+  "id": "ghc-policy-enterprise-wins",
+  "deck": "features",
+  "q": "Your enterprise owner has disabled a Copilot feature everywhere. Can you, as an organization owner, switch it on for your organization?",
+  "a": "No. You cannot override that setting at the organization level.",
+  "key": [
+   "no override at organization level"
+  ],
+  "quote": "If your enterprise owner has selected a specific policy, such as enabling a feature everywhere, disabling it everywhere, or enabling it for selected organizations only, you cannot override that setting at the organization level.",
+  "src": "source:github-docs/copilot__how-tos__administer-copilot__manage-for-organization__manage-policies.txt",
+  "p": 1,
+  "covers": [
+   "2.13"
+  ]
+ },
+ {
+  "id": "ghc-policy-most-restrictive",
+  "deck": "features",
+  "q": "Two organizations in one enterprise gave you a Copilot license. One allows suggestions matching public code, the other blocks them. Which setting counts for you?",
+  "a": "The most restrictive one: if any of the organizations has disabled it, it is disabled for you in all of them.",
+  "key": [
+   "most restrictive organization"
+  ],
+  "quote": "Most restrictive: if any of the organizations has disabled a feature, this feature is disabled for the user in all their organizations. […] | Suggestions matching public code (privacy policy) | Most restrictive organization |",
+  "src": "source:github-docs/copilot__reference__enterprise-administrators__policy-conflicts.txt",
+  "p": 2,
+  "covers": [
+   "2.13"
+  ]
+ },
+ {
+  "id": "ghc-policy-two-enterprises",
+  "deck": "features",
+  "q": "A consultant holds Copilot licenses from two different enterprises, and one of them disables Copilot Chat in GitHub. Can the consultant use it?",
+  "a": "No. Across enterprises the most restrictive policy almost always applies, so the feature is disabled for that user.",
+  "key": [
+   "most restrictive across enterprises",
+   "disabled"
+  ],
+  "quote": "More rarely, if a user receives a license from multiple different enterprises, the most restrictive policy across enterprises almost always applies. For example, if any enterprise disables Copilot Chat in GitHub, that feature is disabled for the user.",
+  "src": "source:github-docs/copilot__concepts__enterprise__policies.txt",
+  "p": 2,
+  "covers": [
+   "2.13"
+  ]
+ },
+ {
+  "id": "ghc-policy-personal-plan",
+  "deck": "features",
+  "q": "Why can your personal Copilot policies not conflict with those of your employer?",
+  "a": "Your individual plan is cancelled when you are added to a Copilot Business or Copilot Enterprise plan.",
+  "key": [
+   "individual plan is cancelled"
+  ],
+  "quote": "A user's individual plan is cancelled when they are added to a Copilot Business or Copilot Enterprise plan, so a user's personal policies cannot conflict with an enterprise's or organization's.",
+  "src": "source:github-docs/copilot__concepts__enterprise__policies.txt",
+  "p": 2,
+  "covers": [
+   "2.13"
+  ]
+ },
+ {
+  "id": "ghc-policy-default-new-features",
+  "deck": "features",
+  "q": "GitHub releases a new, generally available Copilot feature that your enterprise has not configured. Which policy decides whether it is enabled by default, and does that policy also cover previews?",
+  "a": "The \"Default policy for new features and clients\" policy. It does not apply to features in preview.",
+  "key": [
+   "Default policy for new features and clients",
+   "not for previews"
+  ],
+  "quote": "For enterprises with Copilot Business or Copilot Enterprise plans, two separate policies control whether unconfigured generally available (GA) features and models default to enabled or disabled. […] The Default policy for new features and clients policy applies to any new or existing GA feature that you have not explicitly configured. […] The policy does not apply to features in preview.",
+  "src": "source:github-docs/copilot__concepts__enterprise__default-availability.txt",
+  "p": 2,
+  "covers": [
+   "2.13"
+  ]
+ },
+ {
+  "id": "ghc-policy-preview-opt-in",
+  "deck": "features",
+  "q": "An organization opts in to preview features of Copilot. What does it gain, and what should it be aware of?",
+  "a": "Users can test new features that are not yet generally available. Previews may have flaws, and the features may be changed or discontinued at any time.",
+  "key": [
+   "test unreleased features",
+   "may have flaws",
+   "may change or end"
+  ],
+  "quote": "# Managing policies and features for GitHub Copilot in your organization […] Opt in to preview features: If enabled, users can test new Copilot features that are not yet generally available. Be aware that previews of features may have flaws, and the features may be changed or discontinued at any time.",
+  "src": "source:github-docs/copilot__how-tos__administer-copilot__manage-for-organization__manage-policies.txt",
+  "p": 3,
+  "covers": [
+   "2.13"
+  ]
+ },
+ {
+  "id": "ghc-policy-surfaces",
+  "deck": "features",
+  "q": "You set a Copilot policy for your organization. Does it automatically apply in IDEs, on the GitHub website and in Copilot CLI alike?",
+  "a": "Not necessarily. Policies can apply to any surface where users authenticate to Copilot, but not all policies apply to every surface.",
+  "key": [
+   "can apply to any surface",
+   "not all apply everywhere"
+  ],
+  "quote": "Policies can apply to any surface where users authenticate to Copilot, including IDEs, the GitHub website, and Copilot CLI. However, not all policies apply to every surface.",
+  "src": "source:github-docs/copilot__concepts__enterprise__policies.txt",
+  "p": 2,
+  "covers": [
+   "2.13"
+  ]
+ },
+ {
+  "id": "ghc-policy-who-is-governed",
+  "deck": "features",
+  "q": "Whose Copilot policies apply to a user with a Copilot Business or Copilot Enterprise license?",
+  "a": "Those of the enterprise or organization where the user receives the license.",
+  "key": [
+   "enterprise or organization giving the license"
+  ],
+  "quote": "A user is governed by the policies of the enterprise or organization where they receive a Copilot Business or Copilot Enterprise license.",
+  "src": "source:github-docs/copilot__concepts__enterprise__policies.txt",
+  "p": 1,
+  "covers": [
+   "2.13"
+  ]
+ },
+ {
+  "id": "ghc-audit-what-recorded",
+  "deck": "features",
+  "q": "Which two kinds of Copilot records does the enterprise audit log include?",
+  "a": "Changes to your Copilot plan, such as changed settings and policies or licenses gained and lost, and agent activity on the GitHub website.",
+  "key": [
+   "changes to the Copilot plan",
+   "agent activity on GitHub"
+  ],
+  "quote": "You can use the audit log to review actions taken in your enterprise. The audit log includes a record of: - Changes to your Copilot plan, such as changes to settings and policies or a user losing or receiving a license - Agent activity on the GitHub website",
+  "src": "source:github-docs/copilot__how-tos__administer-copilot__manage-for-enterprise__review-audit-logs.txt",
+  "p": 1,
+  "covers": [
+   "2.14"
+  ]
+ },
+ {
+  "id": "ghc-audit-no-prompts",
+  "deck": "features",
+  "q": "Management wants to read in the audit log which prompts developers send to Copilot locally. Is that possible?",
+  "a": "No. The audit log does not include client session data such as those prompts. A custom solution is required, for example custom hooks that send events to an own logging service.",
+  "key": [
+   "no client session data",
+   "custom solution, such as hooks"
+  ],
+  "quote": "The audit log does not include client session data, such as the prompts a user sends to Copilot locally. A custom solution is required to access this data: for example, some companies use custom hooks to send Copilot CLI events to their own logging service.",
+  "src": "source:github-docs/copilot__how-tos__administer-copilot__manage-for-enterprise__review-audit-logs.txt",
+  "p": 1,
+  "covers": [
+   "2.14"
+  ]
+ },
+ {
+  "id": "ghc-audit-search-copilot",
+  "deck": "features",
+  "q": "Which search term shows all audit log events related to your Copilot plan?",
+  "a": "action:copilot",
+  "key": [
+   "action:copilot"
+  ],
+  "quote": "Use the action:copilot search term to view all events related to your Copilot plan.",
+  "src": "source:github-docs/copilot__how-tos__administer-copilot__manage-for-enterprise__review-audit-logs.txt",
+  "p": 1,
+  "covers": [
+   "2.14"
+  ]
+ },
+ {
+  "id": "ghc-audit-search-agents",
+  "deck": "features",
+  "q": "You want to see only what Copilot agents did. Which audit log search term do you use?",
+  "a": "actor:Copilot",
+  "key": [
+   "actor:Copilot"
+  ],
+  "quote": "To view a record of agent activity, use the actor:Copilot search term.",
+  "src": "source:github-docs/copilot__how-tos__administer-copilot__manage-for-enterprise__review-audit-logs.txt",
+  "p": 1,
+  "covers": [
+   "2.14"
+  ]
+ },
+ {
+  "id": "ghc-audit-retention",
+  "deck": "features",
+  "q": "An investigation needs Copilot audit events from a year ago. Why can the audit log itself fall short, and what should have been set up?",
+  "a": "It retains events for the last 180 days. Streaming the log to a SIEM platform is recommended to view long-term history.",
+  "key": [
+   "180 days",
+   "stream to a SIEM platform"
+  ],
+  "quote": "The audit log retains events for the last 180 days. We recommend streaming the audit log to a Security Information and Event Management (SIEM) platform, where you can view long-term history and set up alerts for anomalous activity.",
+  "src": "source:github-docs/copilot__how-tos__administer-copilot__manage-for-enterprise__review-audit-logs.txt",
+  "p": 2,
+  "covers": [
+   "2.14"
+  ]
+ },
+ {
+  "id": "ghc-audit-agent-session-field",
+  "deck": "features",
+  "q": "An audit log event shows that an agent created a pull request. Which fields tell you who initiated it and from which session it came?",
+  "a": "The user field names the person who initiated the event. agent_session_id links to the agent session that generated it.",
+  "key": [
+   "user",
+   "agent_session_id"
+  ],
+  "quote": "The following key fields can help you interpret agentic events: […] | agent_session_id | A unique identifier linking to the specific agent session that generated the event. This field only appears when the event is the result of an agent session. | […] | user | The person who initiated the agentic event. |",
+  "src": "source:github-docs/copilot__reference__enterprise-administrators__agentic-audit-log-events.txt",
+  "p": 2,
+  "covers": [
+   "2.14"
+  ]
+ },
+ {
+  "id": "ghc-audit-seat-event",
+  "deck": "features",
+  "q": "What does the audit log event copilot.cfb_seat_assignment_created tell you?",
+  "a": "That a license was assigned to a new user.",
+  "key": [
+   "license assigned to a new user"
+  ],
+  "quote": "For example, action:copilot.cfb_seat_assignment_created returns events related to a license being assigned to a new user.",
+  "src": "source:github-docs/copilot__how-tos__administer-copilot__manage-for-enterprise__review-audit-logs.txt",
+  "p": 3,
+  "covers": [
+   "2.14"
+  ]
+ },
+ {
+  "id": "ghc-audit-memory-content",
+  "deck": "features",
+  "q": "Can an administrator read the content of a Copilot memory in the audit log?",
+  "a": "No. The entries record that an event happened, with metadata such as who performed the action and when. They never contain the content of a memory.",
+  "key": [
+   "event and metadata only",
+   "never the content"
+  ],
+  "quote": "Memory lifecycle entries are added to your organization or enterprise's audit log when a memory is created or deleted. […] Audit log entries record that an event happened, along with metadata such as who performed the action and when. They never contain the content of a memory, its citations, or the reason it was created or deleted.",
+  "src": "source:github-docs/copilot__how-tos__use-copilot-agents__copilot-memory__manage-as-administrator.txt",
+  "p": 3,
+  "covers": [
+   "2.14"
+  ]
+ },
+ {
+  "id": "ghc-api-grant-access",
+  "deck": "features",
+  "q": "To whom in an organization can you grant access to Copilot through GitHub's REST API?",
+  "a": "To teams or to specific users.",
+  "key": [
+   "teams",
+   "specific users"
+  ],
+  "quote": "You can use GitHub's REST API to grant access to GitHub Copilot for teams, or specific users, in your organization.",
+  "src": "source:github-docs/copilot__how-tos__administer-copilot__manage-for-organization__manage-access__grant-access.txt",
+  "p": 1,
+  "covers": [
+   "2.15"
+  ]
+ },
+ {
+  "id": "ghc-api-revoke-unused",
+  "deck": "features",
+  "q": "Many Copilot seats in your organization sit unused. How could the REST API help you to clean up?",
+  "a": "You can write a script that automatically revokes seats for members who have not been using Copilot.",
+  "key": [
+   "script revokes unused seats"
+  ],
+  "quote": "You can use GitHub's REST API to revoke access to Copilot for teams, or specific users, in your organization. For example, you might want to write a script to automatically revoke seats for organization members who have not been using Copilot.",
+  "src": "source:github-docs/copilot__how-tos__administer-copilot__manage-for-organization__manage-access__revoke-access.txt",
+  "p": 1,
+  "covers": [
+   "2.15"
+  ]
+ },
+ {
+  "id": "ghc-api-find-inactive",
+  "deck": "features",
+  "q": "Which API endpoint helps you to find out when each licensed user in an organization last used Copilot?",
+  "a": "\"List all Copilot seat assignments for an organization\". It lets you find the last activity date for each user with an assigned license.",
+  "key": [
+   "List all Copilot seat assignments for an organization",
+   "last activity date"
+  ],
+  "quote": "You can use the List all Copilot seat assignments for an organization API endpoint to find the last activity date for each user who is assigned a license in an organization.",
+  "src": "source:github-docs/copilot__tutorials__roll-out-at-scale__assign-licenses__remind-inactive-users.txt",
+  "p": 1,
+  "covers": [
+   "2.15"
+  ]
+ },
+ {
+  "id": "ghc-api-metrics-versus-seats",
+  "deck": "features",
+  "q": "You need reliable data on who holds a Copilot license. Should you use the usage metrics reports or the Copilot user management API?",
+  "a": "The Copilot user management API. It is the source of truth for license and seat information; usage metrics reports don't include that data.",
+  "key": [
+   "user management API",
+   "source of truth",
+   "not in usage metrics"
+  ],
+  "quote": "License and seat management data aren't included in usage metrics reports. To view or manage license assignments, use the Copilot user management API, which is the source of truth for license and seat information.",
+  "src": "source:github-docs/copilot__reference__copilot-usage-metrics__usage-metrics-coverage.txt",
+  "p": 2,
+  "covers": [
+   "2.15"
+  ]
+ },
+ {
+  "id": "ghc-api-self-serve-instant",
+  "deck": "features",
+  "q": "What does a self-serve license process built on GitHub's API offer that the built-in \"request access\" feature does not?",
+  "a": "Users get instant access. The \"request access\" feature requires explicit approvals from an administrator.",
+  "key": [
+   "instant access",
+   "request access needs administrator approval"
+  ],
+  "quote": "GitHub's request access feature for Copilot Business, which requires no setup but does require explicit approvals from an administrator\n- Your own integration with GitHub's API, which allows you to create your own process with instant access",
+  "src": "source:github-docs/copilot__tutorials__roll-out-at-scale__assign-licenses__set-up-self-serve-licenses.txt",
+  "p": 2,
+  "covers": [
+   "2.15"
+  ]
+ },
+ {
+  "id": "ghc-api-org-or-enterprise-endpoint",
+  "deck": "features",
+  "q": "You assign Copilot licenses directly to users at the enterprise level. Which API endpoint do you use instead of the organization one, and for which plan is this available?",
+  "a": "\"Add users to the Copilot subscription for an enterprise\". Direct assignment at the enterprise level is available for Copilot Business only.",
+  "key": [
+   "enterprise endpoint",
+   "Copilot Business only"
+  ],
+  "quote": "For direct user assignment at the enterprise level (available for Copilot Business only), use the Add users to the Copilot subscription for an enterprise endpoint.",
+  "src": "source:github-docs/copilot__tutorials__roll-out-at-scale__assign-licenses__set-up-self-serve-licenses.txt",
+  "p": 3,
+  "covers": [
+   "2.15"
+  ]
+ },
+ {
+  "id": "ghc-api-token-read-seats",
+  "deck": "features",
+  "q": "A script should list all Copilot seat assignments of an organization. Which organization permission can you give its fine-grained token?",
+  "a": "GitHub Copilot Business, read-only.",
+  "key": [
+   "GitHub Copilot Business",
+   "read-only"
+  ],
+  "quote": "Create a personal access token with permission to call the List all Copilot seat assignments for an organization API endpoint. For example, create a fine-grained token with the following details: - Resource owner: The organization where you're looking for inactive users. - Organization permissions: GitHub Copilot Business (read-only).",
+  "src": "source:github-docs/copilot__tutorials__roll-out-at-scale__assign-licenses__remind-inactive-users.txt",
+  "p": 3,
+  "covers": [
+   "2.15"
+  ]
+ },
+ {
+  "id": "ghc-api-last-activity-nil",
+  "deck": "features",
+  "q": "The last_activity_at value of a Copilot user is nil although the person used Copilot in the past. What is a possible explanation?",
+  "a": "There has been no new activity for 90 days. After that period the value is set to nil.",
+  "key": [
+   "retention period 90 days",
+   "then nil"
+  ],
+  "quote": "The retention period for last_activity_at data is 90 days. This cannot be modified. - After 90 days of no new activity, a user's last_activity_at value is set to nil.",
+  "src": "source:github-docs/copilot__reference__metrics-data.txt",
+  "p": 2,
+  "covers": [
+   "2.15"
+  ]
+ },
+ {
+  "id": "ghc-api-last-activity-delay",
+  "deck": "features",
+  "q": "A colleague used Copilot this morning, but the API still shows an old last_activity_at date. What should you do first, and what if nothing changes?",
+  "a": "Wait 24 hours and check again. If the usage is still missing, have the user check that telemetry is enabled in their IDE settings.",
+  "key": [
+   "wait 24 hours",
+   "check telemetry in the IDE"
+  ],
+  "quote": "If you believe a user's last_activity_at date should be more recent than shown in the CSV or API report, wait 24 hours and check again. If their recent Copilot usage is still not reflected in their last_activity_at date, have the user check that telemetry is enabled in their IDE settings.",
+  "src": "source:github-docs/copilot__how-tos__administer-copilot__manage-for-organization__review-activity__review-user-activity-data.txt",
+  "p": 2,
+  "covers": [
+   "2.15"
+  ]
+ }
+]
