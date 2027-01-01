@@ -158,7 +158,7 @@ dialog.sheet::backdrop{background:var(--shade)}
 #stage{display:flex;flex-direction:column;gap:12px;min-height:calc(100vh - 24px);min-height:calc(100svh - 24px);overflow-anchor:none}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
 .card.turn{cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
-.card.turn:active{border-color:var(--accent)}
+.card.turn:not(.swipe):active{border-color:var(--accent)}
 @media (hover:hover){.card.turn:hover{border-color:var(--edge)}}
 .card-head{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 16px 0;font-size:13.5px;color:var(--muted)}
 .card-head>:first-child{flex:1}
@@ -270,15 +270,17 @@ details.cov .covnotes button{font:inherit;font-size:13px;border:1px solid var(--
 .pstand{font-size:13px;color:var(--muted)}
 /* Swipe to grade (touch only, switched on under "More"). Vertical movement stays with the browser: scrolling a long solution */
 .card.swipe{touch-action:pan-y;touch-action:pan-y pinch-zoom}
-.swiping{overflow-x:clip}
+/* A card moved to the right must not make the page wider: Safari would scroll sideways and cancel the swipe */
+#stage:has(>.back>.card.swipe){overflow-x:clip;margin-inline:-16px;padding-inline:16px}
 .swiping .grade{box-shadow:0 0 0 100vmax var(--ground);clip-path:inset(0 -100vmax)}
 .swiping .card{user-select:none;-webkit-user-select:none}
 .swtag{position:fixed;z-index:5;top:38%;left:50%;transform:translate(-50%,-50%);padding:10px 22px;border-radius:999px;border:2px solid currentColor;background:var(--pop);font-size:20px;font-weight:700;opacity:.55;pointer-events:none}
 .swtag.on{opacity:1}
 .swtag.g-bad{color:var(--bad)}.swtag.g-ok{color:var(--ok)}
-.ghost{position:fixed;z-index:4;margin:0;pointer-events:none;transition:transform .2s ease-in,opacity .2s ease-in}
-.swipes .g-bad::before{content:"\2190\00a0" / ""}
-.swipes .g-ok::after{content:"\00a0\2192" / ""}
+.ghostbox{position:fixed;inset:0;z-index:4;overflow:hidden;pointer-events:none}
+.ghost{position:absolute;margin:0;pointer-events:none;transition:transform .2s ease-in,opacity .2s ease-in}
+.swipes .g-ok::before{content:"\2190\00a0" / ""}
+.swipes .g-bad::after{content:"\00a0\2192" / ""}
 .undobar{position:sticky;bottom:0;z-index:2;margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--ground);padding:10px 0 calc(10px + env(safe-area-inset-bottom,0px))}
 .mswitch{display:flex;align-items:center;gap:12px}
 .mswitch[hidden]{display:none}
@@ -751,7 +753,7 @@ function next(){
 // True while the learner is typing or dictating an answer: late runtime events must not rebuild the card then
 const answering = ()=>{ const a = $('ans'); return !!a && (a.value.trim()!=='' || document.activeElement===a); };
 
-function render(){ draw(); undoBar(); }
+function render(){ dragEnd(); draw(); undoBar(); }
 function draw(){
   counts();
   const c = ui.cur, s = $('stage');
@@ -793,9 +795,7 @@ function draw(){
     }
     html += `<div class="solution" tabindex="-1">${solutionHTML(c, speakIcon('a:'+c.id, ansLang(c)))}</div></article>
       <div class="grade${swipeOn ? ' swipes' : ''}">
-        <button class="btn g-bad ${v&&v.urteil==='falsch'?'sug':''}" data-g="0">${T('grade_0')}</button>
-        <button class="btn g-mid ${v&&v.urteil==='teilweise'?'sug':''}" data-g="1">${T('grade_1')}</button>
-        <button class="btn g-ok ${v&&v.urteil==='richtig'?'sug':''}" data-g="2">${T('grade_2')}</button>
+        ${(swipeOn ? [2,1,0] : [0,1,2]).map(g=>`<button class="btn ${['g-bad','g-mid','g-ok'][g]} ${v&&v.urteil===['falsch','teilweise','richtig'][g]?'sug':''}" data-g="${g}">${GNAME[g]}</button>`).join('')}
       </div>
       <div class="tagrow"><span>${T('relevance')}</span><button type="button" class="tag" data-u="hoch" aria-pressed="${S.u==='hoch'}">${T('tag_high')}</button><button type="button" class="tag" data-u="niedrig" aria-pressed="${S.u==='niedrig'}">${T('tag_low')}</button></div>
       ${reportBlock(c)}</div>`;
@@ -1332,8 +1332,10 @@ function regrade(i, g){
   state.cards[h.id] = S; saveLocal(); persist(h.id, S);
   h.g = g; h.m = Date.now(); saveHist(); renderHist(); render();   // the card front names the last grade
 }
-// Swipe to grade: right = known, left = wrong, only on a turned card and only by finger. "Partly" has no direction,
-// because up and down scroll a long solution. The buttons always stay (WCAG 2.5.1, 2.5.7). Off until switched on.
+// Swipe to grade: left = known, right = wrong, only on a turned card and only by finger; the buttons then stand in the
+// same order. "Partly" has no direction, because up and down scroll a long solution. The buttons always stay (WCAG 2.5.1,
+// 2.5.7). Off until switched on. Touch events, not pointer events: only preventDefault() on the first touchmove keeps
+// Safari from scrolling the page itself and cancelling the swipe (seen on a real iPhone, 2027-01-01).
 $('swipe').hidden = !matchMedia('(any-pointer:coarse)').matches;
 if($('swipe').hidden) swipeOn = false;
 $('swipe').setAttribute('aria-checked', String(swipeOn));
@@ -1343,55 +1345,59 @@ $('swipe').onclick = ()=>{
   if(ui.cur && ui.revealed) render();
 };
 let drag = null, swiped = 0;
-const swipeNeed = ()=>Math.min(110, window.innerWidth * .3);
+const swipeNeed = ()=>Math.min(90, window.innerWidth * .25);
 function dragEnd(){
   if(!drag) return;
   const d = drag; drag = null; document.documentElement.classList.remove('swiping');
   if(d.tag) d.tag.remove();
   d.card.style.transform = '';
 }
-$('stage').addEventListener('pointerdown', e=>{
-  if(drag){ dragEnd(); return; }              // a second finger: zooming, not grading
+$('stage').addEventListener('touchstart', e=>{
+  dragEnd();                                  // also for a second finger: zooming, not grading
   const card = e.target.closest('.card.swipe');
-  if(!card || e.pointerType!=='touch' || !e.isPrimary || String(getSelection())) return;
-  if(e.clientX<24 || e.clientX>window.innerWidth-24) return;    // the edges belong to the browser's back gesture
+  if(!card || e.touches.length!==1 || String(getSelection())) return;
   for(let n = e.target; n!==card; n = n.parentElement) if(n.scrollWidth>n.clientWidth+1 && /auto|scroll/.test(getComputedStyle(n).overflowX)) return;   // a wide formula or table scrolls
-  drag = {id: e.pointerId, x: e.clientX, y: e.clientY, card, c: ui.cur, on: false, dx: 0, tag: null};
-});
-document.addEventListener('pointermove', e=>{
-  if(!drag || e.pointerId!==drag.id) return;
-  const dx = e.clientX-drag.x, dy = e.clientY-drag.y;
-  if(!drag.card.isConnected || (!drag.on && String(getSelection()))){ dragEnd(); return; }
+  const p = e.touches[0];
+  drag = {x: p.clientX, y: p.clientY, card, c: ui.cur, on: false, dx: 0, tag: null};
+}, {passive: true});
+$('stage').addEventListener('touchmove', e=>{
+  if(!drag) return;
+  const dx = e.touches[0].clientX-drag.x, dy = e.touches[0].clientY-drag.y;
   if(!drag.on){
-    if(Math.abs(dy)>12 && Math.abs(dy)*1.5>Math.abs(dx)){ dragEnd(); return; }
-    if(Math.abs(dx)<12) return;
+    if(Math.abs(dx)<4 && Math.abs(dy)<4) return;
+    // The first real movement decides: sideways belongs to the card, everything else stays with the browser
+    if(Math.abs(dx)<=Math.abs(dy) || !e.cancelable || String(getSelection())){ dragEnd(); return; }
     drag.on = true; document.documentElement.classList.add('swiping');
-    drag.tag = document.createElement('div'); drag.tag.setAttribute('aria-hidden', 'true'); document.body.append(drag.tag);
   }
-  drag.dx = dx; swiped = Date.now();
-  const g = dx>0 ? 2 : 0;
-  drag.card.style.transform = `translateX(${dx}px)`;
+  if(e.cancelable) e.preventDefault();
+  drag.dx = dx; drag.card.style.transform = `translateX(${dx}px)`;
+  if(Math.abs(dx)<12 && !drag.tag) return;
+  if(!drag.tag){ drag.tag = document.createElement('div'); drag.tag.setAttribute('aria-hidden', 'true'); document.body.append(drag.tag); }
+  swiped = Date.now();
+  const g = dx<0 ? 2 : 0;
   drag.tag.textContent = GNAME[g]; drag.tag.className = `swtag ${g ? 'g-ok' : 'g-bad'}${Math.abs(dx)>=swipeNeed() ? ' on' : ''}`;
-});
-document.addEventListener('pointerup', e=>{
-  if(!drag || e.pointerId!==drag.id) return;
-  const {card, c, dx, on} = drag, go = on && Math.abs(dx)>=swipeNeed() && card.isConnected && ui.cur===c && ui.revealed;
-  if(on) swiped = Date.now();
+}, {passive: false});
+$('stage').addEventListener('touchend', e=>{
+  if(!drag) return;
+  const {card, c, dx, on, tag} = drag, go = on && Math.abs(dx)>=swipeNeed() && ui.cur===c && ui.revealed;
+  if(tag) swiped = Date.now();
   if(!go){ dragEnd(); return; }
+  if(e.cancelable) e.preventDefault();
   // The card leaves as a picture while the next one is already there: no waiting, no second grade for the same card
-  let ghost = null;
+  let box = null, ghost = null;
   if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
-    const r = card.getBoundingClientRect(); ghost = card.cloneNode(true); ghost.inert = true; ghost.classList.add('ghost');
+    const r = card.getBoundingClientRect(); ghost = card.cloneNode(true); ghost.classList.add('ghost');
     ghost.style.cssText = `left:${r.left-dx}px;top:${r.top}px;width:${r.width}px;transform:translateX(${dx}px)`;
+    box = document.createElement('div'); box.className = 'ghostbox'; box.inert = true; box.append(ghost);
   }
-  dragEnd(); swipeGrade(c, dx>0 ? 2 : 0);
-  if(ghost){
-    document.documentElement.classList.add('swiping'); document.body.append(ghost); ghost.getBoundingClientRect();
+  dragEnd(); swipeGrade(c, dx<0 ? 2 : 0);
+  if(box){
+    document.body.append(box); ghost.getBoundingClientRect();
     ghost.style.transform = `translateX(${Math.sign(dx)*window.innerWidth}px)`; ghost.style.opacity = '0';
-    setTimeout(()=>{ ghost.remove(); if(!drag) document.documentElement.classList.remove('swiping'); }, 260);
+    setTimeout(()=>box.remove(), 260);
   }
-});
-document.addEventListener('pointercancel', e=>{ if(drag && e.pointerId===drag.id) dragEnd(); });   // the browser scrolls
+}, {passive: false});
+$('stage').addEventListener('touchcancel', dragEnd);   // the browser took over
 // The click a browser may send after a swipe must not turn the card
 $('stage').addEventListener('click', e=>{ if(e.detail && Date.now()-swiped<350){ e.stopPropagation(); e.preventDefault(); } }, true);
 

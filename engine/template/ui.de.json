@@ -171,7 +171,7 @@
   "tts_off": "Die Claude-Stimme ist für dieses Artefakt ausgeschaltet (Berechtigungen des Artefakts).",
   "tts_fallback": "Claude-Stimme gerade nicht verfügbar – ich lese mit der Gerätestimme.",
   "swipe": "Karten wischen",
-  "swipe_hint": "Nach dem Umdrehen: rechts = Gewusst, links = Falsch",
+  "swipe_hint": "Nach dem Umdrehen: links = Gewusst, rechts = Falsch",
   "swiped": "Gewischt: {g}",
   "voice": "Vorlesestimme",
   "voice_for": "{lang}",

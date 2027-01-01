@@ -17,13 +17,14 @@ TOUCH = ("<script>const mm = matchMedia.bind(window); window.matchMedia = q => q
 JS = """
 const S = s => document.querySelector('#stage ' + s), LS = CONFIG.storage_key;
 const cards = () => JSON.parse(localStorage.getItem(LS) || '{"cards":{}}').cards, sum = () => Object.values(cards()).map(c => [c.b, c.r, c.w].join('')).join();
-const pe = (el, type, x, y, kind, more) => el.dispatchEvent(new PointerEvent(type, {bubbles: true, pointerId: 7, isPrimary: true, pointerType: kind || 'touch', clientX: x, clientY: y, ...more}));
+const te = (el, type, x, y, n) => { const e = new Event(type, {bubbles: true, cancelable: true}); e.touches = type === 'touchend' ? [] : Array(n || 1).fill({clientX: x, clientY: y}); el.dispatchEvent(e); return e.defaultPrevented; };
 function swipe(dx, dy, o = {}){
-  const el = S(o.on || '.card .a') || S('.q'), x = o.x ?? 200;
-  pe(el, 'pointerdown', x, 300, o.kind);
-  for(let i = 1; i <= 5; i++) pe(el, 'pointermove', x + dx*i/5, 300 + (dy||0)*i/5, o.kind);
-  if(o.back) pe(el, 'pointermove', x + 20, 300, o.kind);
-  pe(el, o.end || 'pointerup', x + (o.back ? 20 : dx), 300 + (dy||0), o.kind);
+  const el = S(o.on || '.card .a') || S('.q'), x = 200, held = [];
+  te(el, 'touchstart', x, 300);
+  for(let i = 1; i <= 5; i++) held.push(te(el, 'touchmove', x + dx*i/5, 300 + (dy||0)*i/5));
+  if(o.back) te(el, 'touchmove', x + 20, 300);
+  te(el, o.end || 'touchend', x, 300);
+  return held;
 }
 const on = () => document.getElementById('swipe').click(), flip = () => document.getElementById('flip').click();
 """
@@ -59,30 +60,32 @@ def test_browser_swipe_grades_only_what_was_meant(tmp_path):
       flip();
       swipe(60); n(); swipe(180, 0, {back: true}); n();       // too short, moved back
       swipe(60, 200); n(); swipe(180, 0, {end: 'pointercancel'}); n();   // scrolling
-      swipe(180, 0, {kind: 'mouse'}); n(); swipe(180, 0, {x: 5}); n();   // mouse, screen edge
-      const el = S('.card .a'); pe(el, 'pointerdown', 200, 300); pe(el, 'pointermove', 300, 300);
-      pe(el, 'pointerdown', 250, 300, 'touch', {pointerId: 8, isPrimary: false}); pe(el, 'pointerup', 380, 300); n();   // second finger
+      const el = S('.card .a'); te(el, 'touchstart', 200, 300); te(el, 'touchmove', 300, 300);
+      te(el, 'touchstart', 250, 300, 2); te(el, 'touchmove', 380, 300, 2); te(el, 'touchend'); n();   // second finger
+      d.dataset.held = [swipe(60).every(Boolean), swipe(20, 200).some(Boolean)].join();   // sideways is ours from the first move, up and down never
       d.dataset.none = log.join(''); d.dataset.clean = [S('.card').style.transform === '', !document.querySelector('.swtag'), !!S('.card .solution')].join();
-      swipe(180); d.dataset.right = sum();
-      flip(); swipe(-180); d.dataset.left = sum();
+      d.dataset.order = [...document.querySelectorAll('#stage [data-g]')].map(b => b.dataset.g).join('');
+      swipe(-180); d.dataset.left = sum();
+      flip(); swipe(180); d.dataset.right = sum();
       flip(); S('[data-g="1"]').click(); d.dataset.button = sum();
     """)
-    assert got["stored"] == "1" and got["none"] == "0" * 8 and got["clean"] == "true,true,true"
-    assert got["right"] == "210" and sorted(got["left"].split(",")) == ["101", "210"]
+    assert got["stored"] == "1" and got["none"] == "0" * 6 and got["clean"] == "true,true,true"
+    assert got["held"] == "true,false" and got["order"] == "210"
+    assert got["left"] == "210" and sorted(got["right"].split(",")) == ["101", "210"]
     assert len(got["button"].split(",")) == 3
 
 
 @needs_chrome
 def test_browser_swipe_can_be_taken_back(tmp_path):
     got = run(tmp_path, """
-      on(); flip(); const q = S('.q').textContent; swipe(-180);
+      on(); flip(); const q = S('.q').textContent; swipe(180);
       d.dataset.bar = S('.undobar').textContent; document.getElementById('undo').click();
       const c = Object.values(cards())[0], H = () => JSON.parse(localStorage.getItem(LS + '-verlauf'));
       d.dataset.same = [S('.q').textContent === q, !!S('.card .solution'), !S('.undobar')].join();
       d.dataset.card = [c.b, c.r, c.w, c.k, c.dn].join(); d.dataset.hist = String(H()[0].x);
       document.getElementById('histbtn').click(); d.dataset.items = String(document.querySelectorAll('#hist .hitem').length);
       const clock = Date.now; Date.now = () => clock() + 50;      // grades are ordered by time; the test clock stands still
-      swipe(180); d.dataset.again = sum(); d.dataset.itemsb = String(document.querySelectorAll('#hist .hitem').length);
+      swipe(-180); d.dataset.again = sum(); d.dataset.itemsb = String(document.querySelectorAll('#hist .hitem').length);
       flip(); S('[data-g="2"]').click(); d.dataset.plain = String(!!S('.undobar'));
     """)
     assert got["bar"] == "Swiped: WrongUndo" and got["same"] == "true,true,true"
