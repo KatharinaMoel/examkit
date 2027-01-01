@@ -10,7 +10,8 @@ certification prep (AWS), shared in case it is useful.
   sources live in `exams/<id>/`, which never enters this repository.
 - **Every card is sourced**: `build.py` refuses a card whose `src` does not
   resolve to a guide item, a note heading or a source file; source folders
-  can carry trust tiers (see Source tiers below).
+  can carry trust tiers (see Source tiers below), and a card can quote the
+  sentence behind its answer (see Quotes below).
 - **Model knowledge is visible**: cards that rest on an LLM's memory are
   marked as such, on the card and in the build summary.
 - **Explain-then-run**: the build prints each step with a one-line explanation.
@@ -66,7 +67,7 @@ error). Without the key the page is built exactly as before.
   (`https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js`) and no stylesheet, so the
   page still loads scripts only from cdnjs and stylesheets only from Google Fonts. TeX extensions that
   MathJax autoloads come from the same cdnjs folder. Offline, the TeX source stays visible.
-- Where: card front and back (question, answer, context, conflict, source), the AI verdict, the history,
+- Where: card front and back (question, answer, quote, context, conflict, source), the AI verdict, the history,
   the Notes tab (navigation and text), the Coverage tab and the Plan tab. A changed region is typeset
   again after every re-render; a hidden tab is typeset when it is shown (`engine/template/math.html`).
 - Notes: before Markdown runs, every formula outside code is swapped for a placeholder and put back
@@ -102,6 +103,34 @@ A card may then carry `origin` (one of these keys) and `origin_detail` (short fr
   older states without it load as "Any origin", and the reset box names the active origin filter.
 - Without `origins` the page is built exactly as before: the origin code (`engine/template/origin.html`
   and the `/*ORIGIN_...*/` hooks in the template) and the `origin_*` UI strings are left out.
+
+## Quotes
+
+Optional: show the sentence of the source behind an answer. `exam.json` names the quoted source:
+
+    "quotes": {"label": "Example Docs by Example Inc.", "folder": "docs", "licence": "CC BY 4.0",
+               "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+               "version": "abc1234", "checked": "2027-01-01", "required": true}
+
+A card may then carry `quote` and `quote_url` (an `https://` link to the passage) next to a `source:` src:
+
+    {"id": "...", "src": "source:docs/branches.md", "quote": "A branch is a parallel version of a repository.",
+     "quote_url": "https://example.org/branches", ...}
+
+- Validation: the quote must stand word for word in the source file, inside one paragraph, list item, table row,
+  heading or code block, and have at least 4 words. The source is read as a reader sees it (Markdown links, emphasis, code marks,
+  escapes, comments and line breaks do not count); the quote is compared exactly as the page shows it, so write it
+  without markup. Letter case and punctuation count, and it must not start or end inside a word or number.
+- `label` (work and author) and `licence` are mandatory, the other keys optional. The page shows them for every
+  quote, so all quoted files must come from this one source; `folder` enforces that (`sources/<folder>/`).
+  `required: true` makes a card without `quote` or `quote_url` a build error. Use it for licences such as CC BY that
+  ask for a link.
+- Page: the solution shows the quote with link, licence, version and the date of your copy of the source (`checked`,
+  written by hand in `exam.json`), and says that it is an excerpt without formatting.
+- Build summary and `build.json` (`quotes`) count the cards with and without a quote.
+- **Limit:** the build shows that the words exist in your copy of the source. It cannot tell if they support the
+  answer or if the quote stops before an important "only if …", and it does not open the link. Text hidden in
+  HTML attributes of the source is not recognised as hidden. Let someone who did not write the cards read them.
 
 ## Guided tour
 
@@ -189,6 +218,7 @@ Math (2026-10-23): optional MathJax formulas (`exam.json` `math`), protected in 
 Origins (2026-10-23): optional card origin (`exam.json` `origins`, card `origin`/`origin_detail`): badge, filter, counts.
 Demo tour (2026-12-01): public demo `demo/` ("Cloud Basics (Demo)", 21 cards, 3 notes, plan with print-pack download)
 and an optional guided tour (`exam.json` `tour`).
+Quotes (2027-01-01): optional word-for-word quotes (`exam.json` `quotes`, card `quote`/`quote_url`), checked against the source file.
 Contrast and colour scheme (2026-12-01): `--edge` token for controls (WCAG 3:1), darker dark ground, switch Auto/Light/Dark,
 tour pop-up with accent border and arrow.
 Cards tab header (2026-12-01): one row with filter button, listen mode and "⋯"; filter and More sheets (`<dialog>`),

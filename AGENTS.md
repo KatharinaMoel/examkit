@@ -10,6 +10,9 @@ Read this first; it replaces a hand-over. Project rules in short:
 - **Source tiers.** Optional `exam.json.source_tiers` maps each `sources/<folder>` to
   `primary`, `official` or `hypothesis`; when set, a `source:` src must sit in a listed
   folder and a `hypothesis` folder can never back a card (`engine/validate.py`).
+- **Quotes.** Optional `exam.json.quotes`: a card's `quote` must stand word for word in one paragraph of its
+  `source:` file (`quote_in_text` in `engine/validate.py`). The build cannot tell if the quote supports the answer:
+  a reader who did not write the cards has to judge that before an exam is published.
 - **Agents may commit, push only on request.** Commit only the files of the current
   task, after the tests pass. Push only when the owner has said yes for that push.
   No other state-changing git commands (rebase, reset, branch deletion) without asking.
@@ -22,7 +25,7 @@ Read this first; it replaces a hand-over. Project rules in short:
 
 | Path | What |
 |---|---|
-| `engine/validate.py` | card validation (fields, decks, priorities, languages, covers, resolvable src, source tiers, origins) |
+| `engine/validate.py` | card validation (fields, decks, priorities, languages, covers, resolvable src, source tiers, origins, quotes) |
 | `engine/build.py` | `python3 engine/build.py <exam_dir> [--check]` → `<exam_dir>/build/index.html` + `build.json`; prints a coverage summary |
 | `engine/notes.py` | frontmatter, Markdown → HTML (python-markdown), Mermaid kept for the browser, TeX spans protected when `exam.json.math` is set (also holds the MathJax URL), note list from `exam.json.notes` |
 | `engine/coverage.py` | cards (`covers`) and notes (frontmatter `covers`) per guide item; green/yellow/red |
@@ -81,7 +84,8 @@ is gone, the pressed "Mistakes only" chip is red). Decks can be mixed (`ui.decks
 stored as before in `ui.deck`, a mix as `ui.decks` array next to `deck: "alle"` (new field in the local `ui`
 object, like `ui.origin`; old pages fall back to all decks). "Mistakes only" (`isWeak`) = `w>0 && b<2` and not
 tagged low, so a card leaves it once answered right after the mistake; empty state with "turn off". Origin chips now
-follow `#chips` (`origin.html`). Demo tour: `#filterbtn` step "Decks" plus a `#qfilters` step. Repo `KatharinaMoel/examkit`,
+follow `#chips` (`origin.html`). Demo tour: `#filterbtn` step "Decks" plus a `#qfilters` step. Checked quotes (2027-01-01): optional `exam.quotes` with card `quote`/`quote_url`; only the source is rendered before the
+comparison, the quote is compared as shown; `tests/test_quotes.py`. Repo `KatharinaMoel/examkit`,
 demo live at <https://katharinamoel.github.io/examkit/> (first workflow run 2026-10-07 passed). Install:
 `python3 -m pip install --user -r requirements.txt`.
 First exam `exams/aws-clf-c02` is live as a private claude.ai artifact (coverage + notes tabs).

@@ -17,10 +17,17 @@ Optional origins (``exam.origins``) name where a card's content comes from, e.g.
 lecture, exercise or literature: an ordered object {"<key>": "<label>"}. A card may
 then carry ``origin`` (one of those keys) and ``origin_detail`` (a short free text such
 as "lecture 19.10."). Without ``exam.origins`` a card's ``origin`` is an error.
+
+Optional quotes (``exam.quotes``) back a card with a sentence of its source: the card's ``quote`` must
+stand word for word in the file its ``source:`` src names (see ``quote_in_text``). The check shows that the
+sentence exists, not that it supports the answer; that needs a reader.
 """
+import datetime
+import functools
 import json
 import pathlib
 import re
+import unicodedata
 
 REQUIRED = ("id", "deck", "q", "a", "key", "src", "p", "ctx", "ctx_src")
 CTX_SRC = {"note", "source", "guide", "model"}
@@ -28,6 +35,9 @@ SRC_RE = re.compile(r"^(guide|note|source):(.+)$")
 TIERS = ("primary", "official", "hypothesis")
 CARD_TIERS = {"primary", "official"}
 ORIGIN_KEY_RE = re.compile(r"^[a-z0-9][a-z0-9_-]*$")
+HTTPS_RE = re.compile(r"https://(?:(?![<>\"'])[!-~])+")
+QUOTES_KEYS = {"required", "label", "licence", "licence_url", "folder", "version", "checked"}
+QUOTE_MIN_WORDS = 4   # a shorter quote is found almost anywhere and proves nothing
 
 
 def load_cards(cards_dir: pathlib.Path) -> list[dict]:
@@ -112,6 +122,176 @@ def _origin_errors(c, origins) -> list[str]:
             errors.append("origin_detail must be a non-empty string")
         elif "origin" not in c:
             errors.append("origin_detail needs origin")
+    return errors
+
+
+def check_quotes(quotes) -> list[str]:
+    """Schema check for exam.quotes (None means: not configured)."""
+    if quotes is None:
+        return []
+    if not isinstance(quotes, dict):
+        return ['exam.quotes: must be an object that names the quoted source, e.g. '
+                '{"label": "Example Docs", "licence": "CC BY 4.0", "required": true}']
+    errors = []
+    unknown = sorted(set(quotes) - QUOTES_KEYS)
+    if unknown:
+        errors.append(f"exam.quotes: unknown key(s) {', '.join(unknown)} (allowed: {', '.join(sorted(QUOTES_KEYS))})")
+    if not isinstance(quotes.get("required", False), bool):
+        errors.append("exam.quotes: 'required' must be true or false")
+    for key in ("label", "licence"):
+        if not _is_text(quotes.get(key)):
+            errors.append(f"exam.quotes: '{key}' must be a non-empty string (shown next to every quote)")
+    if "version" in quotes and not _is_text(quotes["version"]):
+        errors.append("exam.quotes: 'version' must be a non-empty string, e.g. the commit of the source")
+    if "licence_url" in quotes and not _is_https(quotes["licence_url"]):
+        errors.append("exam.quotes: 'licence_url' must be an https:// address")
+    if "folder" in quotes and (not _is_text(quotes["folder"]) or "/" in quotes["folder"] or quotes["folder"] in (".", "..")):
+        errors.append("exam.quotes: 'folder' must be a first-level folder name of sources/ (no '/')")
+    if "checked" in quotes and not _is_date(quotes["checked"]):
+        errors.append("exam.quotes: 'checked' must be a date like 2027-01-31")
+    return errors
+
+
+def _is_text(value) -> bool:
+    return isinstance(value, str) and bool(value.strip())
+
+
+def _is_https(value) -> bool:
+    return isinstance(value, str) and bool(HTTPS_RE.fullmatch(value))
+
+
+def _is_date(value) -> bool:
+    try:
+        return datetime.date.fromisoformat(value).isoformat() == value
+    except (TypeError, ValueError):
+        return False
+
+
+def _squeeze(text) -> str:
+    return " ".join(unicodedata.normalize("NFC", text).split())
+
+
+BLOCK_START_RE = re.compile(r"\s*(?:[*+-]|\d+[.)])\s|\s*\|")           # list item or table row
+# [text](target) or ![image](target); text and target may hold one more pair of brackets
+LINK_RE = re.compile(r"(!?)\[((?:[^\[\]]|\[[^\[\]]*\])*)\]\((?:[^()]|\([^()]*\))*\)")
+# *text*, **text**, _text_ ...; not 2*3 and not snake_case
+EMPHASIS_RE = re.compile(r"(\*{1,3})(?=\S)(.+?)(?<=\S)\1|(?<!\w)(_{1,3})(?=\S)(.+?)(?<=\S)\3(?!\w)")
+
+
+# an HTML comment; code spans are matched first and kept, because `<!--` inside one is text
+COMMENT_RE = re.compile(r"(?<!`)(`+)(?!`)[^\n]*?(?<!`)\1(?!`)|<!--.*?-->", re.S)
+
+
+def _blocks(markdown):
+    """Yield (raw text, is code) for every paragraph, list item, table row, heading and fenced code block."""
+    block, fence, quoted = [], "", False
+    for line in COMMENT_RE.sub(lambda m: m.group(0) if m.group(1) else "", markdown).splitlines():
+        was_quoted, quoted = quoted, bool(re.match(r"\s*>", line))
+        line = re.sub(r"^\s*(?:>\s?)+", "", line)   # quoted line, GitHub's [!NOTE] boxes
+        mark = re.match(r"\s*(`{3,}|~{3,})", line)
+        if fence:   # blank lines, '#' and '-' inside a code block are content
+            if mark and mark.group(1).startswith(fence):
+                yield "\n".join(block), True
+                block, fence = [], ""
+            else:
+                block.append(line)
+            continue
+        heading = re.match(r"\s*#{1,6}\s", line)
+        if block and (heading or mark or not line.strip() or BLOCK_START_RE.match(line) or quoted and not was_quoted):
+            yield "\n".join(block), False
+            block = []
+        if mark:
+            fence = mark.group(1)
+        elif heading:
+            yield line, False
+        elif line.strip():
+            block.append(line)
+    if block:
+        yield "\n".join(block), bool(fence)
+
+
+def _rendered(block) -> str:
+    """One Markdown block as a reader sees it. Covers what documentation uses, not all of Markdown.
+
+    Unknown syntax stays in the text. Mostly that refuses an honest quote, but text in an HTML attribute
+    or a link definition can be quoted although no reader sees it. Two footnote asterisks in one block
+    ("5 GB*, 10 GB*") are taken for emphasis.
+    """
+    kept = []
+
+    def keep(text):   # code and escaped characters are content: hide them from the rules below
+        kept.append(text)
+        return f"\ue000{len(kept) - 1}\ue001"
+
+    text = re.sub("[\ue000\ue001]", "", block)
+    text = re.sub(r"(?<![\\`])(`+)(?!`)(.+?)(?<!`)\1(?!`)", lambda m: keep(m.group(2).strip()), text, flags=re.S)
+    text = re.sub(r"\\([!-/:-@\[-`{-~])", lambda m: keep(m.group(1)), text)
+    text = re.sub(r"\*\*<svg\b(?:(?!</svg>).)*</svg>\*\*|<svg\b.*?</svg>\s*", "", text, flags=re.S)   # icons
+    text = LINK_RE.sub(lambda m: "" if m.group(1) else m.group(2), text)
+    text = _squeeze(text)
+    for _ in range(3):   # bold inside italics and the like
+        text = EMPHASIS_RE.sub(lambda m: (m.group(2) or m.group(4)).strip(), text)
+    return _squeeze(re.sub("\ue000(\\d+)\ue001", lambda m: kept[int(m.group(1))], text))
+
+
+@functools.lru_cache(maxsize=64)   # many cards quote the same file
+def _passages(markdown) -> tuple[str, ...]:
+    return tuple(_squeeze(text) if is_code else _rendered(text) for text, is_code in _blocks(markdown))
+
+
+def quote_in_text(quote, markdown) -> bool:
+    """True when ``quote`` stands word for word inside one paragraph, list item, table row, heading or code block.
+
+    Only the source is stripped of its Markdown. The quote is compared as the page shows it, else a
+    learner could see text the comparison never saw (e.g. inside a link target). Letter case and
+    punctuation count. Two blocks never join, else two list items would pass as one sentence. The
+    quote must not start or end inside a word or number: "able to push" is not in "unable to push".
+    """
+    want = re.compile(r"(?<![\w*-])(?<!\w['’])(?<!\d[.,])" + re.escape(_squeeze(quote))
+                      + r"(?![\w*])(?!-\w)(?!['’]\w)(?![.,]\d)")
+    return any(want.search(passage) for passage in _passages(markdown))
+
+
+def _in_folder(src, folder, sources_dir) -> bool:
+    """Does the file really lie in sources/<folder>/? A link into another folder does not."""
+    root = pathlib.Path(sources_dir).resolve()
+    return isinstance(folder, str) and (root / src.removeprefix("source:")).resolve().is_relative_to(root / folder)
+
+
+def _quote_errors(c, quotes, sources_dir, src_ok) -> list[str]:
+    """Card fields quote / quote_url against exam.quotes (None = not configured, {} = broken config).
+
+    The source file is only read when its src has passed every check (``src_ok``)."""
+    if "quote" not in c:
+        errors = ["quote missing (exam.quotes.required is true)"] if quotes and quotes.get("required") is True else []
+        return errors + (["quote_url needs quote"] if "quote_url" in c else [])
+    if quotes is None:
+        return ["quote needs exam.quotes in exam.json (label and licence of the quoted source)"]
+    errors = []
+    if "quote_url" not in c:
+        if quotes.get("required") is True:
+            errors.append("quote_url missing (exam.quotes.required is true)")
+    elif not _is_https(c["quote_url"]):
+        errors.append(f"quote_url '{c['quote_url']}' must be an https:// address")
+    quote, src = c["quote"], c.get("src")
+    if not _is_text(quote):
+        errors.append("quote must be a non-empty string")
+    elif len(quote.split()) < QUOTE_MIN_WORDS:
+        errors.append(f"quote '{quote}' must have at least {QUOTE_MIN_WORDS} words")
+    elif src_ok and not src.startswith("source:"):
+        errors.append(f"quote needs a source:<path> src (got '{src}'): a note or a guide item is not the original text")
+    elif src_ok and "folder" in quotes and not _in_folder(src, quotes["folder"], sources_dir):
+        # the page shows one label and licence for every quote
+        errors.append(f"quote must come from sources/{quotes['folder']}/ (exam.quotes.folder), got '{src}'")
+    elif src_ok:
+        try:
+            text = (pathlib.Path(sources_dir) / src.removeprefix("source:")).read_text(encoding="utf-8")
+        except UnicodeDecodeError:
+            return errors + [f"quote cannot be checked: '{src}' is not a UTF-8 text file"]
+        except OSError as e:
+            return errors + [f"quote cannot be checked: '{src}' cannot be read ({e.strerror})"]
+        if not quote_in_text(quote, text):
+            errors.append(f"quote not found word for word in one paragraph of '{src}' (write it without markup): \"{quote}\"")
     return errors
 
 
@@ -226,6 +406,10 @@ def validate(cards, exam, coverage, notes_dir, sources_dir) -> list[str]:
     errors += check_origins(origins)
     if origins is not None and not isinstance(origins, dict):
         origins = {}  # a broken origins config accepts no card origin (fail closed)
+    quotes = exam.get("quotes")
+    errors += check_quotes(quotes)
+    if quotes is not None and not isinstance(quotes, dict):
+        quotes = {}  # the config error is enough; the cards' quotes are still checked
     for n, c in enumerate(cards, 1):
         if not isinstance(c, dict):
             errors.append(f"card #{n} in ? is not an object")
@@ -270,6 +454,7 @@ def validate(cards, exam, coverage, notes_dir, sources_dir) -> list[str]:
                 for cv in c["covers"]:
                     if cv not in cov_ids:
                         errors.append(f"{label}: covers '{cv}' is not an id in coverage.json")
+        src_ok = False
         if "src" in c:
             if not isinstance(c["src"], str):
                 errors.append(f"{label}: src '{c['src']}' must be guide:<id>, note:<slug>#<heading> or source:<path>")
@@ -277,4 +462,6 @@ def validate(cards, exam, coverage, notes_dir, sources_dir) -> list[str]:
                 msg = resolve_src(c["src"], cov_ids, notes_dir, sources_dir, source_tiers=tiers)
                 if msg:
                     errors.append(f"{label}: {msg}")
+                src_ok = not msg
+        errors += [f"{label}: {m}" for m in _quote_errors(c, quotes, sources_dir, src_ok)]
     return errors

@@ -290,7 +290,7 @@ def main():
         except ValueError:
             say("   note: previous build.json unreadable, id check skipped")
 
-    say(f"2. validate           {len(cards)} cards: fields, decks, priorities, languages, resolvable src, source tiers; ids against card-ids.json, the previous build and retired.json")
+    say(f"2. validate           {len(cards)} cards: fields, decks, priorities, languages, resolvable src, source tiers, quotes; ids against card-ids.json, the previous build and retired.json")
     errors = exam_errors + v.validate(cards, exam, coverage, notes_dir, sources_dir) + check_retired(ex, cards, previous)
     say(f"3. notes + coverage   render notes from {notes_dir}; count cards and notes per guide item")
     notes, note_errors = notes_mod.load_notes(notes_dir, exam)
@@ -317,6 +317,10 @@ def main():
         by_origin, no_origin = origin_counts(cards, origins)
         say("   origins: " + ", ".join([f"{origins[k]} ({k}) {n}" for k, n in by_origin.items()]
                                        + [f"without origin {no_origin}"]))
+    quotes = exam.get("quotes")
+    if quotes:
+        with_quote = sum("quote" in c for c in cards)
+        say(f"   quotes: {with_quote} card(s) with a quote found in its source, {len(cards) - with_quote} without")
     for line in cov_mod.summary_lines(report):
         say(line)
     speech = suggest_lang.hints(cards, exam.get("languages"))
@@ -340,6 +344,8 @@ def main():
     }
     if origins:
         manifest["by_origin"], manifest["no_origin"] = by_origin, no_origin
+    if quotes:
+        manifest["quotes"] = {"with": with_quote, "without": len(cards) - with_quote}
     say("4. render             embed config, UI strings, cards, plan, coverage, notes and manifest into template"
         + ("; MathJax loader for formulas (exam.math)" if math_block(exam) else "")
         + ("; origin badge and filter (exam.origins)" if origins else "")
