@@ -268,6 +268,21 @@ details.cov .covnotes button{font:inherit;font-size:13px;border:1px solid var(--
 .plinks{display:flex;flex-wrap:wrap;gap:6px;margin-top:5px}
 .plinks a,.plinks button{font:inherit;font-size:13.5px;border:1px solid var(--edge);border-radius:999px;padding:4px 10px;color:var(--accent);background:var(--card);text-decoration:none;cursor:pointer}
 .pstand{font-size:13px;color:var(--muted)}
+/* Swipe to grade (touch only, switched on under "More"). Vertical movement stays with the browser: scrolling a long solution */
+.card.swipe{touch-action:pan-y;touch-action:pan-y pinch-zoom}
+.swiping{overflow-x:clip}
+.swiping .grade{box-shadow:0 0 0 100vmax var(--ground);clip-path:inset(0 -100vmax)}
+.swiping .card{user-select:none;-webkit-user-select:none}
+.swtag{position:fixed;z-index:5;top:38%;left:50%;transform:translate(-50%,-50%);padding:10px 22px;border-radius:999px;border:2px solid currentColor;background:var(--pop);font-size:20px;font-weight:700;opacity:.55;pointer-events:none}
+.swtag.on{opacity:1}
+.swtag.g-bad{color:var(--bad)}.swtag.g-ok{color:var(--ok)}
+.ghost{position:fixed;z-index:4;margin:0;pointer-events:none;transition:transform .2s ease-in,opacity .2s ease-in}
+.swipes .g-bad::before{content:"\2190\00a0" / ""}
+.swipes .g-ok::after{content:"\00a0\2192" / ""}
+.undobar{position:sticky;bottom:0;z-index:2;margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--ground);padding:10px 0 calc(10px + env(safe-area-inset-bottom,0px))}
+.mswitch{display:flex;align-items:center;gap:12px}
+.mswitch[hidden]{display:none}
+.mswitch small{display:block;font-size:13px;color:var(--muted)}
 /* Motion only when something really changes (render() sets data-move): a new card, or the solution unfolding */
 @media (prefers-reduced-motion:no-preference){
   [data-move="new"]>.card{animation:in .2s ease-out}
@@ -371,6 +386,7 @@ details.cov .covnotes button{font:inherit;font-size:13px;border:1px solid var(--
         <button id="import" class="mitem" type="button" data-ui="import_btn"></button>
         <input id="importfile" type="file" accept="application/json,.json" hidden>
         <span id="importstate" aria-live="polite"></span>
+        <button class="mitem switch mswitch" id="swipe" type="button" role="switch" aria-checked="false" hidden><span class="track" aria-hidden="true"><span class="knob"></span></span><span><span data-ui="swipe"></span><small data-ui="swipe_hint"></small></span></button>
         <details class="voices mitem-d" id="voices" hidden><summary data-ui="voice"></summary><div id="voicelist"></div></details>
         <details class="help mitem-d"><summary data-ui="help"></summary>
           <p data-ui="foot_repeat"></p>
@@ -597,6 +613,8 @@ const TEIL = 50;      // "Teilweise" (partly): its own, longer interval
 const NEU_JE = 2;     // while there are new cards: 2 new, then 1 repetition
 const LATER = 30;
 const LS = CONFIG.storage_key;
+const LSW = LS + '-wischen';   // swipe to grade, this device only
+let swipeOn = false; try{ swipeOn = localStorage.getItem(LSW)==='1'; }catch(e){}
 
 let state = {cards:{}};          // id -> {b, r, w, t, k, dn}
 let db = null, docRef = null, docExists = false, dirty = false, writeChain = Promise.resolve();
@@ -733,7 +751,8 @@ function next(){
 // True while the learner is typing or dictating an answer: late runtime events must not rebuild the card then
 const answering = ()=>{ const a = $('ans'); return !!a && (a.value.trim()!=='' || document.activeElement===a); };
 
-function render(){
+function render(){ draw(); undoBar(); }
+function draw(){
   counts();
   const c = ui.cur, s = $('stage');
   const old = $('ans'), keep = old && c && old.dataset.cid===c.id ? {v: old.value, f: document.activeElement===old, a: old.selectionStart, b: old.selectionEnd} : null;
@@ -755,7 +774,7 @@ function render(){
   }
   const S = st(c.id);
   const fach = S.b===0 ? T('box_0') : S.b>=3 ? T('box_3') : T('box_n', {n: S.b});
-  const turn = !ui.revealed || (!ui.verdict && !hoer.on), card = `<article class="card${turn ? ' turn' : ''}" tabindex="-1"><div class="card-head"><span>${esc(DECKS[c.deck]||c.deck)}${prio(c)===1 ? T('prio1') : prio(c)===3 ? T('prio3') : ''}${S.u ? T('own_choice') : ''}</span><span>${fach}${S.w ? T('wrong_times', {n: S.w}) : ''}</span>${speakIcon('q:'+c.id, cardLang(c), 'speak')}</div>/*ORIGIN_BADGE*/
+  const turn = !ui.revealed || (!ui.verdict && !hoer.on), card = `<article class="card${turn ? ' turn' : ''}${swipeOn && ui.revealed && !hoer.on ? ' swipe' : ''}" tabindex="-1"><div class="card-head"><span>${esc(DECKS[c.deck]||c.deck)}${prio(c)===1 ? T('prio1') : prio(c)===3 ? T('prio3') : ''}${S.u ? T('own_choice') : ''}</span><span>${fach}${S.w ? T('wrong_times', {n: S.w}) : ''}</span>${speakIcon('q:'+c.id, cardLang(c), 'speak')}</div>/*ORIGIN_BADGE*/
     <div class="q" lang="${esc(cardLang(c))}">${esc(c.q)}</div>`;
   let html;
   if(!ui.revealed){
@@ -773,7 +792,7 @@ function render(){
       else html += `<div class="verdict ${v.urteil}"><b>${esc(T(`verdict_${v.urteil}`))}</b>${v.fehlt? ' · '+esc(v.fehlt):''}</div>`;
     }
     html += `<div class="solution" tabindex="-1">${solutionHTML(c, speakIcon('a:'+c.id, ansLang(c)))}</div></article>
-      <div class="grade">
+      <div class="grade${swipeOn ? ' swipes' : ''}">
         <button class="btn g-bad ${v&&v.urteil==='falsch'?'sug':''}" data-g="0">${T('grade_0')}</button>
         <button class="btn g-mid ${v&&v.urteil==='teilweise'?'sug':''}" data-g="1">${T('grade_1')}</button>
         <button class="btn g-ok ${v&&v.urteil==='richtig'?'sug':''}" data-g="2">${T('grade_2')}</button>
@@ -829,7 +848,7 @@ function solutionHTML(c, spk){
 // Collapsed answer of the card graded last in this session, on the front of the next card (memory only, never stored)
 function prevBlock(c){
   const L = ui.lastGraded; if(!L || L.id===c.id) return '';
-  const h = hist.find(x=>x.id===L.id && x.t===L.t), p = BYID[L.id]; if(!h || !p) return '';
+  const h = hist.find(x=>x.id===L.id && x.t===L.t && !x.x), p = BYID[L.id]; if(!h || !p) return '';
   return `<details class="report prev"><summary>${T('prev_summary', {g: GNAME[h.g]})}</summary>
         <div class="pq">${esc(p.q)}</div><div class="solution flat">${solutionHTML(p)}</div></details>`;
 }
@@ -1296,12 +1315,12 @@ function mergeHist(remote){
 function logHist(id, g, prev){ hist.unshift({id, g, prev, t: Date.now()}); hist = hist.slice(0, HMAX); saveHist(); if(!$('hist').hidden) renderHist(); }
 function renderHist(){
   const box = $('hist');
-  if(!hist.length){ box.innerHTML = `<span class="none">${T('hist_empty')}</span>`; return; }
+  if(!hist.some(h=>!h.x)){ box.innerHTML = `<span class="none">${T('hist_empty')}</span>`; return; }
   const latest = new Set(), seenId = new Set();
-  hist.forEach((h,i)=>{ if(!seenId.has(h.id)){ seenId.add(h.id); latest.add(i); } });
+  hist.forEach((h,i)=>{ if(!h.x && !seenId.has(h.id)){ seenId.add(h.id); latest.add(i); } });
   // Entries the learner has folded out stay open when the list is rebuilt (re-grade, new grade, sync)
   const open = new Set([...box.querySelectorAll('details.hsol[open]')].map(d=>d.dataset.hk));
-  box.innerHTML = `<span class="hhint">${T('hist_hint')}</span>` + hist.map((h,i)=>{ const c = BYID[h.id]; if(!c) return '';
+  box.innerHTML = `<span class="hhint">${T('hist_hint')}</span>` + hist.map((h,i)=>{ const c = BYID[h.id]; if(!c || h.x) return '';   // x: taken back
     const zeit = new Date(h.t).toLocaleTimeString(T('locale'),{hour:'2-digit',minute:'2-digit'}), hk = h.id+'@'+h.t;
     const knoepfe = latest.has(i) ? GNAME.map((n,g)=>`<button type="button" class="tag" data-hi="${i}" data-hg="${g}" aria-pressed="${h.g===g}">${n}</button>`).join('') : `<span class="none">${T('hist_regraded')}</span>`;
     return `<div class="hitem"><details class="hsol" data-hk="${esc(hk)}"${open.has(hk)?' open':''}><summary><span class="hq">${zeit} · ${esc(c.q)}</span></summary><div class="solution flat">${solutionHTML(c)}</div></details><div class="tagrow">${knoepfe}</div></div>`; }).join('');
@@ -1312,6 +1331,92 @@ function regrade(i, g){
   const S = applyGrade(h.prev, g);
   state.cards[h.id] = S; saveLocal(); persist(h.id, S);
   h.g = g; h.m = Date.now(); saveHist(); renderHist(); render();   // the card front names the last grade
+}
+// Swipe to grade: right = known, left = wrong, only on a turned card and only by finger. "Partly" has no direction,
+// because up and down scroll a long solution. The buttons always stay (WCAG 2.5.1, 2.5.7). Off until switched on.
+$('swipe').hidden = !matchMedia('(any-pointer:coarse)').matches;
+if($('swipe').hidden) swipeOn = false;
+$('swipe').setAttribute('aria-checked', String(swipeOn));
+$('swipe').onclick = ()=>{
+  swipeOn = !swipeOn; $('swipe').setAttribute('aria-checked', String(swipeOn));
+  try{ localStorage.setItem(LSW, swipeOn ? '1' : '0'); }catch(e){}
+  if(ui.cur && ui.revealed) render();
+};
+let drag = null, swiped = 0;
+const swipeNeed = ()=>Math.min(110, window.innerWidth * .3);
+function dragEnd(){
+  if(!drag) return;
+  const d = drag; drag = null; document.documentElement.classList.remove('swiping');
+  if(d.tag) d.tag.remove();
+  d.card.style.transform = '';
+}
+$('stage').addEventListener('pointerdown', e=>{
+  if(drag){ dragEnd(); return; }              // a second finger: zooming, not grading
+  const card = e.target.closest('.card.swipe');
+  if(!card || e.pointerType!=='touch' || !e.isPrimary || String(getSelection())) return;
+  if(e.clientX<24 || e.clientX>window.innerWidth-24) return;    // the edges belong to the browser's back gesture
+  for(let n = e.target; n!==card; n = n.parentElement) if(n.scrollWidth>n.clientWidth+1 && /auto|scroll/.test(getComputedStyle(n).overflowX)) return;   // a wide formula or table scrolls
+  drag = {id: e.pointerId, x: e.clientX, y: e.clientY, card, c: ui.cur, on: false, dx: 0, tag: null};
+});
+document.addEventListener('pointermove', e=>{
+  if(!drag || e.pointerId!==drag.id) return;
+  const dx = e.clientX-drag.x, dy = e.clientY-drag.y;
+  if(!drag.card.isConnected || (!drag.on && String(getSelection()))){ dragEnd(); return; }
+  if(!drag.on){
+    if(Math.abs(dy)>12 && Math.abs(dy)*1.5>Math.abs(dx)){ dragEnd(); return; }
+    if(Math.abs(dx)<12) return;
+    drag.on = true; document.documentElement.classList.add('swiping');
+    drag.tag = document.createElement('div'); drag.tag.setAttribute('aria-hidden', 'true'); document.body.append(drag.tag);
+  }
+  drag.dx = dx; swiped = Date.now();
+  const g = dx>0 ? 2 : 0;
+  drag.card.style.transform = `translateX(${dx}px)`;
+  drag.tag.textContent = GNAME[g]; drag.tag.className = `swtag ${g ? 'g-ok' : 'g-bad'}${Math.abs(dx)>=swipeNeed() ? ' on' : ''}`;
+});
+document.addEventListener('pointerup', e=>{
+  if(!drag || e.pointerId!==drag.id) return;
+  const {card, c, dx, on} = drag, go = on && Math.abs(dx)>=swipeNeed() && card.isConnected && ui.cur===c && ui.revealed;
+  if(on) swiped = Date.now();
+  if(!go){ dragEnd(); return; }
+  // The card leaves as a picture while the next one is already there: no waiting, no second grade for the same card
+  let ghost = null;
+  if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
+    const r = card.getBoundingClientRect(); ghost = card.cloneNode(true); ghost.inert = true; ghost.classList.add('ghost');
+    ghost.style.cssText = `left:${r.left-dx}px;top:${r.top}px;width:${r.width}px;transform:translateX(${dx}px)`;
+  }
+  dragEnd(); swipeGrade(c, dx>0 ? 2 : 0);
+  if(ghost){
+    document.documentElement.classList.add('swiping'); document.body.append(ghost); ghost.getBoundingClientRect();
+    ghost.style.transform = `translateX(${Math.sign(dx)*window.innerWidth}px)`; ghost.style.opacity = '0';
+    setTimeout(()=>{ ghost.remove(); if(!drag) document.documentElement.classList.remove('swiping'); }, 260);
+  }
+});
+document.addEventListener('pointercancel', e=>{ if(drag && e.pointerId===drag.id) dragEnd(); });   // the browser scrolls
+// The click a browser may send after a swipe must not turn the card
+$('stage').addEventListener('click', e=>{ if(e.detail && Date.now()-swiped<350){ e.stopPropagation(); e.preventDefault(); } }, true);
+
+// Taking a swipe back: offered on the next card until it is turned or another card comes
+function swipeGrade(c, g){
+  const was = {prev: Object.assign({}, st(c.id)), last: ui.last.slice(), newRun: ui.newRun, graded: ui.lastGraded};
+  grade(c, g);
+  ui.undo = {...was, c, g, t: st(c.id).t, h: ui.lastGraded.t, next: ui.cur}; undoBar();
+}
+function undoBar(){
+  const u = ui.undo, old = document.querySelector('#stage .undobar'); if(old) old.remove();
+  if(!u) return;
+  if(ui.revealed || hoer.on || ui.cur!==u.next || st(u.c.id).t!==u.t){ ui.undo = null; return; }
+  $('stage').insertAdjacentHTML('beforeend', `<div class="undobar"><span>${T('swiped', {g: GNAME[u.g]})}</span><button class="btn" type="button" id="undo">${T('undo')}</button></div>`);
+  $('undo').onclick = undoSwipe;
+}
+function undoSwipe(){
+  const u = ui.undo; ui.undo = null; if(!u) return;
+  pullLocal(); if(st(u.c.id).t!==u.t){ render(); return; }        // graded again in another tab: keep that
+  // Every field is written out, because the database merges fields: a missing one would keep the value of the swipe
+  const p = u.prev, S = {...p, k: p.k||0, dn: dueAt(u.c.id, p), t: Math.max(Date.now(), u.t+1)};
+  state.cards[u.c.id] = S; saveLocal(); persist(u.c.id, S);
+  const h = hist.find(x=>x.id===u.c.id && x.t===u.h); if(h){ h.x = 1; h.m = Math.max(Date.now(), h.t+1); saveHist(); if(!$('hist').hidden) renderHist(); }
+  ui.last = u.last; ui.newRun = u.newRun; ui.lastGraded = u.graded; ui.fachSeen.delete(u.c.id);
+  ui.cur = u.c; ui.revealed = true; ui.verdict = null; render(); toCard();
 }
 $('histbtn').onclick = ()=>{ const box = $('hist'); box.hidden = !box.hidden; if(!box.hidden) renderHist(); };
 

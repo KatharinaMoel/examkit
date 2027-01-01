@@ -107,6 +107,11 @@ question turns it back (not after an AI verdict, not in listen mode); `#flip` is
 `overflow-anchor:none`, so the next card starts where the last one did; `.grade` is sticky at the bottom; `data-move` on the stage limits motion to a new card
 or an unfolding solution. The boxes start folded (`#boxbar`). Long notices never stand open: the trainer notice opens from `.noticebtn`. Tests `tests/test_card_view.py`.
 
+Swipe to grade (2027-01-01): switch `#swipe` in the "More" sheet, off by default, shown only with `any-pointer: coarse`, stored under the NEW suffix `-wischen` (this
+device only, not part of the frozen protocol). Right = known, left = wrong, only on a turned card, only `pointerType` touch, never from the screen edge, in listen mode or
+on something that scrolls sideways; the buttons always stay. `undoSwipe()` writes every field (`k`, `dn` too), because the database merges fields, and marks the history
+entry with `x: 1` instead of deleting it, because histories are merged. Tests `tests/test_swipe.py`.
+
 Public trainers (2027-01-01): ten trainers in `trainers/` (GitHub Foundations, Actions, Copilot; KCNA, KCSA; AZ-900, AI-901; FAA Part 107; `aevo-recht` = legal
 part of the Ausbildereignungsprüfung; `einbuergerung`), every card with a verbatim quote, link and licence, all official topics covered. AI agents wrote the cards, and a
 second agent that had not written it read each card (no human review yet); the result of the independent sample is in `trainers/<id>/review.json` and on the overview page. The cards of `einbuergerung`
