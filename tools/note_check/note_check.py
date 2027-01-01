@@ -2,11 +2,18 @@
 """Check random statements from public study notes against the official docs.
 
 Popular study notes can go out of date, and learners cannot see where. This tool prepares the work of two
-independent checkers and counts what they found. It chooses repositories by a fixed rule, draws statements
-with a fixed seed, writes one sheet per checker, proves every quote, and writes a report without names.
-It only reads from GitHub, sends nothing and asks no AI: the checkers are people or agent sessions that fill in files.
+independent checkers and counts what they found.
 
-Each command does one step and leaves files in a run folder outside of every git working tree.
+It chooses repositories by a fixed rule, draws statements with a fixed seed, writes one sheet per checker and
+checks that each quote stands in the saved document. The results are report.md without names, and private files
+that name repositories: owner-review.md and lists/. It only reads from GitHub, sends nothing and asks no AI: the
+checkers are people or agent sessions that fill in files.
+
+The second checker also gets control statements. Their right verdict is known before, so they show how well this
+checker works. Nobody tells the checkers about them. In the code and the files they are called "known".
+
+Each command does one step. All files go to the run folder or to the folder of the second checker, both outside of
+every git working tree.
 README.md next to this file has the rules, the file formats and the order of the steps.
 
 Usage: python3 tools/note_check/note_check.py <command> <folder> [options]
@@ -35,12 +42,13 @@ sys.path.insert(0, str(ROOT))
 from engine.validate import QUOTE_MIN_WORDS, quote_in_text  # noqa: E402  (used only in quote_error)
 
 # The rule for repositories. README.md explains it; change both together, and never after a run has started.
-# "docs" is the path of a page that counts as a proof, see is_current_doc(). "(...)?+" takes the language if there is one and
-# never gives it back: else the language could pass as the first part of the path behind it.
+# "docs" is the path of a page that counts as a proof, see is_current_doc(). It can start with a language such as /en/.
+# "?+" keeps the language once it has matched and never tries again without it. With a plain "?", "/en/enterprise/..." would
+# pass: "en" would count as the first folder, and only the first folder is checked.
 TOPICS = {
     "kubernetes": {"search": ("kubernetes notes", "kubernetes study", "kubernetes cheatsheet", "cka", "ckad"),
                    "name": r"kubernetes|k8s|cka|ckad|cks|kcna", "host": "kubernetes.io",
-                   "docs": r"(?:/[a-z]{2}(?:-[a-z]{2})?)?/docs/(?!reference/generated/kubernetes-api/).+"},
+                   "docs": r"(?:/[a-z]{2}(?:-[a-z]{2})?)?/(?:docs/(?!reference/generated/kubernetes-api/)|releases/).+"},
     "github": {"search": ("github notes", "github study", "github cheatsheet", "github foundations",
                           "github certification"),
                "name": r"github(?!\.io)|gh-?[0-9]{3}", "host": "docs.github.com",
@@ -297,7 +305,7 @@ class _Unpacked:
 
 
 class _Member(tarfile.TarInfo):
-    """tarfile takes a broken header for the end of the archive. Then files would be missing without a word."""
+    """tarfile takes a broken header for the end of the archive. Then files would be missing without an error."""
 
     @classmethod
     def fromtarfile(cls, tar):
@@ -377,7 +385,9 @@ def _shown(text, limit):
 
 
 def _html_end(text, position, one_line):
-    """Where the HTML that starts here ends: with its line or at the next empty line, but never inside a comment or a tag."""
+    """Where the HTML that starts here ends. With ``one_line`` it ends with its line, else at the next empty line.
+
+    A comment or a tag that is still open there is first followed to its own end. Without an end it hides the rest."""
     stop = re.compile(rf"{'\\n' if one_line else '\\n[ \\t]*\\n'}|{OPEN_RE.pattern}", re.I)
     while found := stop.search(text, position):
         if found.group()[0] == "\n":
@@ -398,6 +408,8 @@ def _blocks(markdown):
     start = 0
     if lines[0].strip() == "---" and "---" in (x.strip() for x in lines[1:]):   # front matter
         start = [x.strip() for x in lines].index("---", 1) + 1
+    # fence: the signs that opened the current code block. quoted: the line before belongs to a quote. item: the block is a
+    # list item. html_end: where the HTML that is skipped ends in the file.
     heading, fence, quoted, item, block, html_end, next_line = "", "", False, False, [], 0, 0
     for number, line in enumerate(lines, 1):
         position, next_line = next_line, next_line + len(line) + 1   # where this line and the next one start in the file
@@ -410,8 +422,15 @@ def _blocks(markdown):
             if mark and mark.group().startswith(fence) and not text.strip(fence[0]):
                 fence = ""
             continue
-        if block and re.fullmatch(r"=+|-+", text):   # the line under a heading
+        underline, separator = re.fullmatch(r"=+|-+", text), re.fullmatch(r"([*_-])(?:\s*\1){2,}", text)
+        if block and underline:   # the line under a heading
             heading, block = _shown(" ".join(t for _, t in block), MAX_HEADING), []
+            continue
+        if underline or separator:
+            if block:
+                yield heading, item, block
+                block = []
+            quoted = quoted and not separator   # "===" does not end a quote
             continue
         inside = text[re.match(r"(?:(?:>|(?:[*+-]|\d+[.)])\s)\s*)*", text).end():]   # without the signs of lists and quotes
         html = inside.startswith("<")
@@ -514,7 +533,9 @@ def quote_error(quote, text):
 
 
 def is_current_doc(topic, url):
-    """Is this the address of a page in the current product docs? Old versions, blogs and user questions prove nothing."""
+    """Does the address look like a page of the current product docs? Old versions, blogs and user questions prove nothing.
+
+    This checks only the host and the path. A person must check "?view=" and the text of the page."""
     try:
         parts = urllib.parse.urlsplit(url)
     except ValueError:
@@ -591,7 +612,10 @@ def _same_text(text):
 
 
 def read_known(run, drawn):
-    """The control statements, each with its expected verdict. Stop when one has no proof, looks different or stands twice."""
+    """The control statements, called "known", each with its expected verdict.
+
+    Stop when a field or one of the two expected verdicts is missing, or when a statement has no proof, could not come from
+    the draw, stands twice or is also a drawn one."""
     known = read_json(run, "known/known.json")
     if problem := _shape_error(known, (*GIVEN, "quote", "doc", "url", "expected")):
         raise Stop(f"known.json {problem}")
@@ -630,6 +654,7 @@ def cmd_sheets(a):
     blank = dict.fromkeys(ANSWER, "")
     mixed = sorted([(s["id"], s) for s in drawn["statements"]] + [(f"k{i:03d}", e) for i, e in enumerate(known, 1)],
                    key=lambda x: rank(drawn["seed"], "second", x[1]["text"], x[0]))
+    # New number -> old one, for example q001 -> k003. The old numbers would show which statements are controls.
     key = {f"q{i:03d}": original for i, (original, _) in enumerate(mixed, 1)}
     written = []
     try:

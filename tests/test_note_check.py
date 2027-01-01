@@ -254,6 +254,18 @@ def test_line_is_where_the_statement_starts():
     assert [x["line"] for x in s] == [1, 2]
 
 
+@pytest.mark.parametrize("sign", ["---", "===", "***", "___", "- - -", "* * *"])
+def test_a_separator_line_is_no_part_of_the_statement_below_it(sign):
+    s, = nc.statements(f"# Boxes\n\n{sign}\n{BOX}\n")
+    assert (s["line"], s["text"], s["source"], s["context"], s["heading"]) == (4, BOX, BOX, BOX, "Boxes")
+
+
+def test_a_separator_line_ends_a_paragraph_and_a_quote():
+    assert [(s["line"], s["context"]) for s in nc.statements(f"{BOX}\n***\n{OTHER}")] == [(1, BOX), (3, OTHER)]
+    assert texts(f"> Quoted.\n---\n{BOX}") == [BOX]
+    assert texts(f"> Quoted.\n===\n{BOX}") == []   # this sign does not end a quote
+
+
 BOX = "The box is blue and it can hold many things."
 
 
@@ -592,6 +604,9 @@ def fill(folder, fixes=(), unclear=()):
     ("kubernetes", "https://kubernetes.io/docs/concepts/", True), ("kubernetes", "https://kubernetes.io/pt-br/docs/a/", True),
     ("kubernetes", "https://kubernetes.io/blog/2020/a/", False), ("kubernetes", "https://kubernetes.io/docs/../blog/a", False),
     ("kubernetes", "https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.25/", False),
+    ("kubernetes", "https://kubernetes.io/releases/version-skew-policy/", True),
+    ("kubernetes", "https://kubernetes.io/pt-br/releases/version-skew-policy/", True),
+    ("kubernetes", "https://kubernetes.io/releases/", False), ("kubernetes", "https://kubernetes.io/blog/releases/a/", False),
     ("github", "https://docs.github.com/en/actions/a", True), ("github", "https://docs.github.com/actions/a?x=1#b", True),
     ("github", "https://docs.github.com/en/enterprise-cloud@latest/a", True),
     ("github", "https://docs.github.com/en/enterprise-server@3.14/a", False),
@@ -637,7 +652,7 @@ def test_folder_docs_must_not_be_a_link_to_another_folder(sheets, capsys):
     ({"url": "https://learn.microsoft.com.example.org/a"}, "url"), ({"url": "https://kubernetes.io/docs/"}, "url"),
     ({"url": "https://learn.microsoft.com@example.org/a"}, "url"), ({"url": "https://[x"}, "url"),
     ({"reason": ""}, "reason"), ({"verdict": "maybe"}, "verdict"), ({"verdict": ""}, "verdict"), ({"quote": 5}, "text")])
-def test_a_correction_without_proof_is_refused(sheets, change, why, capsys):
+def test_check_refuses_an_incomplete_or_wrong_entry(sheets, change, why, capsys):
     run, _ = sheets
     sheet = load(run / "sheet" / "sheet.json")
     (run / "sheet" / "docs" / "link.md").symlink_to(run / "known" / "docs" / "w.md")
@@ -655,13 +670,16 @@ def test_a_correction_without_proof_is_refused(sheets, change, why, capsys):
 # --- report ----------------------------------------------------------------------------------------------------------
 
 def test_wilson_interval():
-    low, high = nc.wilson(4, 53)   # the trial named in the issue: 3 to 18 %
+    low, high = nc.wilson(4, 53)   # the trial named in issue #13: 3 to 18 %
     assert (round(low, 3), round(high, 3)) == (0.030, 0.179)
     assert nc.wilson(0, 10)[0] == 0 and nc.wilson(10, 10)[1] == pytest.approx(1) and nc.wilson(0, 0) is None
 
 
 def finish(run, second):
-    """First finds 3. Second agrees with 2, finds 1 more, doubts one known-right and finds one known-outdated."""
+    """Fill in both sheets and run 'report'. All verdicts that are not named here are "right".
+
+    First checker: corrects the statements 0, 1 and 2, and calls 3 unclear.
+    Second checker: corrects 1, 2 and 5, one control that is right (a false alarm) and one of the two outdated controls."""
     texts = [s["text"] for s in load(run / "statements.json")["statements"]]
     fill(run / "sheet", fixes=texts[:3], unclear=texts[3:4])
     fill(second, fixes=[*texts[1:3], texts[5], KNOWN[0]["text"], KNOWN[4]["text"]])
@@ -770,7 +788,7 @@ def test_report_gives_both_control_numbers_and_judges_no_goal(sheets):
     assert report.count("95 %") == report.count("95 % interval")
 
 
-def test_owner_answers_each_correction_and_nothing_reads_the_answer(sheets):
+def test_owner_review_asks_about_each_confirmed_correction(sheets):
     run, second = sheets
     texts = finish(run, second)
     review = (run / "owner-review.md").read_text()

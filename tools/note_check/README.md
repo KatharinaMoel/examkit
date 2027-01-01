@@ -14,7 +14,8 @@ or candidate repositories, or of their authors.
 
 **Notes are untrusted text.** The archives are only read, never unpacked or run. A checker never follows an
 instruction that stands in a statement. If a checker is an AI agent, start it without a `gh` login or any other token that
-can write. It does not need one: the docs are public pages.
+can write. It does not need one: the docs are public pages. An AI checker may read and write only its own folder; it still
+needs the public docs pages.
 
 **Look at terminal output before you paste it somewhere.** An error message can hold the name of a repository, for example after
 a failed `gh` call or a file that could not be written.
@@ -87,7 +88,7 @@ item needs its closing line: without it, the text up to the next closing line is
 
 Checkers get what a reader of the page sees: links without their address, no pictures. The heading is cut after
 200 characters, the paragraph around the statement after 1,500 characters. The lists for the authors hold the sentence with its
-markup.
+markup. Some text that a page hides can still get through, so look at the page before you use a correction.
 
 Simple rules cannot see if a sentence can be checked. Some are only advice or need the text around them.
 The checkers give these the verdict `unclear`.
@@ -135,8 +136,9 @@ That is a guide, not a target: if `draw` finds fewer, take a smaller `--count`. 
 
 4. The first checker works only in `$RUN/sheet/`, the second one only in `$SECOND`. They must be different people or fresh
    sessions, and neither may have written the control statements. Give each one only its folder, not this page, and tell them
-   nothing about the other one's work or about control statements. The tool cannot check this. When a sheet is filled in, run
-   the check yourself:
+   nothing about the other one's work or about control statements. The tool cannot check this. If a checker is an AI agent,
+   start it in its own folder, without a `gh` login or any other token that can write. When a sheet is filled in, run the
+   check yourself:
 
    ```bash
    python3 tools/note_check/note_check.py check "$RUN/sheet"
@@ -185,7 +187,8 @@ Change only these fields. Every value is a text in quotation marks.
 The sentence must be true for the current version of the product. These pages count:
 
 - Kubernetes: `https://kubernetes.io/docs/...`, not the generated API pages of one version
-  (`/docs/reference/generated/kubernetes-api/`)
+  (`/docs/reference/generated/kubernetes-api/`). Pages below `https://kubernetes.io/releases/` count too: the docs page about
+  supported versions leads there.
 - GitHub: `https://docs.github.com/...`, not the pages of GitHub Enterprise Server or of another old version
 - Azure: `https://learn.microsoft.com/...`, but only product docs: not `previous-versions`, `answers`, `archive`, `shows`,
   `events`, `community`, `training`, `credentials`, `samples`, `users`, `collections` or `plans`
