@@ -30,5 +30,5 @@
   "storage_key": "examkit-einbuergerung-v1",
   "grading_prompt": "Du bewertest eine Antwort auf eine Lernkarte für den {exam_code} ({title}).",
   "quotes": "required",
-  "notice": "Inoffizielle Lernhilfe, nicht verbunden mit dem Bundesamt für Migration und Flüchtlinge oder einer anderen Behörde. Alle Fragen sind selbst geschrieben. Sie stammen nicht aus dem amtlichen Fragenkatalog und ersetzen ihn nicht: Übe die echten Fragen zusätzlich auf der Seite des Bundesamts."
+  "notice": "Inoffizielle Lernhilfe, nicht verbunden mit dem Bundesamt für Migration und Flüchtlinge oder einer anderen Behörde. Fragen und Antworten sind mit KI geschrieben und geprüft. Sie stammen nicht aus dem amtlichen Fragenkatalog und ersetzen ihn nicht; einzelne Themen kommen in beiden vor. Übe die echten Fragen zusätzlich auf der Seite des Bundesamts."
 }

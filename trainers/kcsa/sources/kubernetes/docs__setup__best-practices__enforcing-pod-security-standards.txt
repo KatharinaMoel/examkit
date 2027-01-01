@@ -1,6 +1,7 @@
 # Enforcing Pod Security Standards
 This page provides an overview of best practices when it comes to enforcing Pod Security Standards.
 ## Using the built-in Pod Security Admission Controller
+FEATURE STATE: Kubernetes v1.25 [stable]
 The Pod Security Admission Controller intends to replace the deprecated PodSecurityPolicies.
 ### Configure all cluster namespaces
 Namespaces that lack any configuration at all should be considered significant gaps in your cluster security model. We recommend taking the time to analyze the types of workloads occurring in each namespace, and by referencing the Pod Security Standards, decide on an appropriate level for each of them. Unlabeled namespaces should only indicate that they've yet to be evaluated.

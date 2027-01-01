@@ -1,4 +1,5 @@
 # Automatic Cleanup for Finished Jobs
+FEATURE STATE: Kubernetes v1.23 [stable]
 When your Job has finished, it's useful to keep that Job in the API (and not immediately delete the Job) so that you can tell whether the Job succeeded or failed.
 Kubernetes' TTL-after-finished controller provides a TTL (time to live) mechanism to limit the lifetime of Job objects that have finished execution.
 ## Cleanup for finished Jobs

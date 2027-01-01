@@ -539,6 +539,15 @@
   "title": "kube-scheduler",
   "url": "https://kubernetes.io/docs/reference/command-line-tools-reference/kube-scheduler/"
  },
+ "kubernetes/docs__reference__command-line-tools-reference__kubelet.txt": {
+  "attribution": "The Kubernetes Authors",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/en/docs/reference/command-line-tools-reference/kubelet.md",
+  "revision": "kubernetes/website@03dcb4c7f68c",
+  "title": "kubelet",
+  "url": "https://kubernetes.io/docs/reference/command-line-tools-reference/kubelet/"
+ },
  "kubernetes/docs__reference__glossary__istio.txt": {
   "attribution": "The Kubernetes Authors",
   "license": "CC BY 4.0",

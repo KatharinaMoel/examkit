@@ -1,4 +1,5 @@
 # Process ID Limits And Reservations
+FEATURE STATE: Kubernetes v1.20 [stable]
 Kubernetes allow you to limit the number of process IDs (PIDs) that a Pod can use. You can also reserve a number of allocatable PIDs for each node for use by the operating system and daemons (rather than by Pods).
 Process IDs (PIDs) are a fundamental resource on nodes. It is trivial to hit the task limit without hitting any other resource limits, which can then cause instability to a host machine.
 Cluster administrators require mechanisms to ensure that Pods running in the cluster cannot induce PID exhaustion that prevents host daemons (such as the kubelet or kube-proxy, and potentially also the container runtime) from running. In addition, it is important to ensure that PIDs are limited among Pods in order to ensure they have limited impact on other workloads on the same node.
@@ -13,6 +14,7 @@ Kubernetes allows you to reserve a number of process IDs for the system use. To 
 ## Pod PID limits
 Kubernetes allows you to limit the number of processes running in a Pod. You set this limit at the node level, and each Node can have a different PID limit. To configure the limit, you can specify the command line parameter --pod-max-pids to the kubelet, or set PodPidsLimit in the kubelet configuration file.
 ## Per-pod PID limits
+FEATURE STATE: Kubernetes v1.38 [alpha]
 In addition to the node-level limit set by the kubelet, you can set a PID limit for an individual Pod using spec.resources.limits.pids. All containers in the Pod share this limit, which the kubelet applies to the Pod's cgroup.
 Per-pod PID limits require the PerPodPIDLimit feature gate to be enabled on the API server and on the kubelet, and the node must use cgroup v2.
 When the node has a positive podPidsLimit, the kubelet enforces the lower of the two limits:

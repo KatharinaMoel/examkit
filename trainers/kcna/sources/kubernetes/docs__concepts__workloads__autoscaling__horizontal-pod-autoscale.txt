@@ -73,6 +73,7 @@ Any HPA target can be scaled based on the resource usage of the pods in the scal
 With this metric the HPA controller will keep the average utilization of the pods in the scaling target at 60%. Utilization is the ratio between the current usage of resource to the requested resources of the pod. See Algorithm for more details about how the utilization is calculated and averaged.
 Since the resource usages of all the containers are summed up the total pod utilization may not accurately represent the individual container resource usage. This could lead to situations where a single container might be running with high usage and the HPA will not scale out because the overall pod usage is still within acceptable limits.
 ### Container resource metrics
+FEATURE STATE: Kubernetes v1.30 [stable]
 The HorizontalPodAutoscaler API also supports a container metric source where the HPA can track the resource usage of individual containers across a set of Pods, in order to scale the target resource. This lets you configure scaling thresholds for the containers that matter most in a particular Pod. For example, if you have a web application and a sidecar container that provides logging, you can scale based on the resource use of the web application, ignoring the sidecar container and its resource use.
 If you revise the target resource to have a new Pod specification with a different set of containers, you should revise the HPA spec if that newly added container should also be used for scaling. If the specified container in the metric source is not present or only present in a subset of the pods then those pods are ignored and the recommendation is recalculated. See Algorithm for more details about the calculation. To use container resources for autoscaling define a metric source as follows:
     type: ContainerResource
@@ -86,10 +87,12 @@ In the above example the HPA controller scales the target such that the average 
 If you change the name of a container that a HorizontalPodAutoscaler is tracking, you can make that change in a specific order to ensure scaling remains available and effective whilst the change is being applied. Before you update the resource that defines the container (such as a Deployment), you should update the associated HPA to track both the new and old container names. This way, the HPA is able to calculate a scaling recommendation throughout the update process.
 Once you have rolled out the container name change to the workload resource, tidy up by removing the old container name from the HPA specification.
 ## Scaling on custom metrics
+FEATURE STATE: Kubernetes v1.23 [stable]
 (the autoscaling/v2beta2 API version previously provided this ability as a beta feature)
 Provided that you use the autoscaling/v2 API version, you can configure a HorizontalPodAutoscaler to scale based on a custom metric (that is not built in to Kubernetes or any Kubernetes component). The HorizontalPodAutoscaler controller then queries for these custom metrics from the Kubernetes API.
 See Support for metrics APIs for the requirements.
 ## Scaling on multiple metrics
+FEATURE STATE: Kubernetes v1.23 [stable]
 (the autoscaling/v2beta2 API version previously provided this ability as a beta feature)
 Provided that you use the autoscaling/v2 API version, you can specify multiple metrics for a HorizontalPodAutoscaler to scale on. Then, the HorizontalPodAutoscaler controller evaluates each metric, and proposes a new scale based on that metric. The HorizontalPodAutoscaler takes the maximum scale recommended for each metric and sets the workload to that size (provided that this isn't larger than the overall maximum that you configured).
 ## Support for metrics APIs
@@ -103,6 +106,7 @@ The HorizontalPodAutoscaler currently supports the metrics.k8s.io/v1beta1 API fo
 For more information on these different metrics paths and how they differ please see the relevant design proposals for the HPA V2, custom.metrics.k8s.io and external.metrics.k8s.io.
 For examples of how to use them see the walkthrough for using custom metrics and the walkthrough for using external metrics.
 ## Configurable scaling behavior
+FEATURE STATE: Kubernetes v1.23 [stable]
 (the autoscaling/v2beta2 API version previously provided this ability as a beta feature)
 If you use the v2 HorizontalPodAutoscaler API, you can use the behavior field (see the API reference) to configure separate scale-up and scale-down behaviors. You specify these behaviors by setting scaleUp and / or scaleDown under the behavior field.
 Scaling policies let you control the rate of change of replicas while scaling. Also two settings can be used to prevent flapping: you can specify a stabilization window for smoothing replica counts, and a tolerance to ignore minor metric fluctuations below a specified threshold.
@@ -129,6 +133,7 @@ For example, in the following example snippet, a stabilization window is specifi
 When the metrics indicate that the target should be scaled down the algorithm looks into previously computed desired states, and uses the highest value from the specified interval. In the above example, all desired states from the past 5 minutes will be considered.
 This approximates a rolling maximum, and avoids having the scaling algorithm frequently remove Pods only to trigger recreating an equivalent Pod just moments later.
 ### Tolerance
+FEATURE STATE: Kubernetes v1.37 [stable]
 The tolerance field configures a threshold for metric variations, preventing the autoscaler from scaling for changes below that value.
 This tolerance is defined as the amount of variation around the desired metric value under which no scaling will occur. For example, consider a HorizontalPodAutoscaler configured with a target memory consumption of 100MiB and a scale-up tolerance of 5%:
     behavior:
@@ -189,6 +194,7 @@ The selectPolicy value of Disabled turns off scaling the given direction. So to 
 HorizontalPodAutoscaler, like every API resource, is supported in a standard way by kubectl. You can create a new autoscaler using kubectl create command. You can list autoscalers by kubectl get hpa or get detailed description by kubectl describe hpa. Finally, you can delete an autoscaler using kubectl delete hpa.
 In addition, there is a special kubectl autoscale command for creating a HorizontalPodAutoscaler object. For instance, executing kubectl autoscale rs foo --min=2 --max=5 --cpu=80% will create an autoscaler for ReplicaSet foo, with target CPU utilization set to 80% and the number of replicas between 2 and 5.
 ## Scaling to and from zero
+FEATURE STATE: Kubernetes v1.37 [beta]
 For HorizontalPodAutoscalers that scale on custom (object) or external metrics, you can set spec.minReplicas to 0. The workload is then scaled all the way down to zero replicas when there is no load, and scaled back up when the metric indicates that at least one replica is needed. This is useful for workloads that are idle for long periods and expensive to keep running, such as consumers of an occasionally used queue or jobs that require dedicated hardware like GPUs.
 Scaling to zero is only supported for object and external metrics. It is not available for resource metrics (such as CPU or memory utilization), because those can only be measured on running Pods. Setting minReplicas: 0 requires at least one object or external metric to be configured; the API server rejects the HorizontalPodAutoscaler otherwise.
 This behavior is controlled by the HPAScaleToZero feature gate, which is enabled by default. The feature gate must be enabled on both the kube-apiserver (which allows minReplicas: 0) and the kube-controller-manager (which performs the scaling).

@@ -85,6 +85,7 @@ failureThreshold : After a probe fails failureThreshold times in a row, Kubernet
 terminationGracePeriodSeconds : configure a grace period for the kubelet to wait between triggering a shut down of the failed container, and then forcing the container runtime to stop that container. The default is to inherit the Pod-level value for terminationGracePeriodSeconds (30 seconds if not specified), and the minimum value is 1. See probe-level terminationGracePeriodSeconds for more detail.
 Incorrect implementation of readiness probes may result in an ever growing number of processes in the container, and resource starvation if this is left unchecked.
 ### Probe-level terminationGracePeriodSeconds
+FEATURE STATE: Kubernetes v1.28 [stable]
 In 1.25 and above, users can specify a probe-level terminationGracePeriodSeconds as part of the probe specification. When both a pod- and probe-level terminationGracePeriodSeconds are set, the kubelet will use the probe-level value.
 When setting the terminationGracePeriodSeconds, note the following:
 - The kubelet always honors the probe-level terminationGracePeriodSeconds field if it is present on a Pod.
@@ -146,6 +147,7 @@ You can also remove these two headers by defining them with an empty value.
         httpHeaders:
           - name: User-Agent
             value: ""
+FEATURE STATE: Kubernetes v1.38 [beta]
 You can configure an HTTP probe to use HTTP/2 cleartext (h2c) by setting the protocol field to HTTP2. When protocol is set to HTTP2, the kubelet uses h2c (HTTP/2 over plain TCP) instead of HTTP/1.1. The default protocol is HTTP1. Setting protocol: HTTP2 requires scheme: HTTP (the default); the API server rejects the combination of protocol: HTTP2 with scheme: HTTPS. For more details, see Use HTTP/2 cleartext (h2c) with HTTP probes.
 #### Redirect handling
 When the kubelet probes a container using HTTP, it follows redirects only if the redirect is to the same host. This includes redirects that change the protocol from HTTP to HTTPS, even if the probe is configured with scheme: HTTP.
@@ -166,11 +168,13 @@ For reliable httpGet probes, it is strongly recommended to use dedicated health 
 ### TCP probes
 For a TCP probe, the kubelet makes the probe connection at the node, not in the Pod, which means that you can not use a service name in the host parameter since the kubelet is unable to resolve it.
 ### gRPC probes
+FEATURE STATE: Kubernetes v1.27 [stable]
 If your application implements the gRPC Health Checking Protocol, you can configure Kubernetes to use it for application startup, liveness or readiness checks.
 Here is an example manifest:
 To use a gRPC probe, port must be configured. If you want to distinguish probes of different types and probes for different features you can use the service field. You can set service to the value liveness and make your gRPC Health Checking endpoint respond to this request differently than when you set service set to readiness. This lets you use the same endpoint for different kinds of container health check rather than listening on two different ports. If you want to specify your own custom service name and also specify a probe type, the Kubernetes project recommends that you use a name that concatenates those. For example: myservice-liveness (using - as a separator).
 Unlike HTTP or TCP probes, you cannot specify the health check port by name, and you cannot configure a custom hostname.
 Configuration problems (for example: incorrect port or service, unimplemented health checking protocol) are considered a probe failure, similar to HTTP and TCP probes.
+FEATURE STATE: Kubernetes v1.38 [beta]
 You can configure a gRPC probe to connect over TLS by setting the mode field to TLS. When mode is set to TLS, the kubelet uses TLS with InsecureSkipVerify (it does not verify the server certificate). The default mode is Plaintext. For more details, see Use TLS with gRPC probes.
 ## What's next
 - Learn how to Configure Liveness, Readiness and Startup Probes.

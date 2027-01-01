@@ -1105,11 +1105,12 @@
  {
   "id": "kcna-not-namespaced-resources",
   "deck": "core",
-  "q": "Which of these are not in any namespace: Pods, Services, Nodes, PersistentVolumes?",
-  "a": "Nodes and PersistentVolumes. Most resources, such as Pods and Services, are in a namespace.",
+  "q": "Most Kubernetes resources live in a namespace. Which ones do not? Give two examples of low-level resources.",
+  "a": "Low-level resources such as Nodes and PersistentVolumes are not in any namespace. Namespace resources are not in a namespace themselves either.",
   "key": [
    "Nodes",
-   "PersistentVolumes"
+   "PersistentVolumes",
+   "Namespaces themselves"
   ],
   "quote": "Most Kubernetes resources (e.g. Pods, Services, Deployments, and others) are in some namespaces. However namespace resources are not themselves in a namespace. And low-level resources, such as Nodes and PersistentVolumes, are not in any namespace.",
   "src": "source:kubernetes/docs__concepts__overview__working-with-objects__namespaces.txt",
@@ -1264,14 +1265,14 @@
  {
   "id": "kcna-secret-unencrypted-default",
   "deck": "core",
-  "q": "How are Secrets stored in etcd by default, and who can retrieve them?",
-  "a": "Unencrypted. Anyone with access to etcd can retrieve them, and so can anyone with API access.",
+  "q": "How are Secrets stored in etcd by default, and what should you configure?",
+  "a": "Unencrypted. You should configure encryption of your Secret data in etcd.",
   "key": [
    "unencrypted by default",
-   "etcd or API access"
+   "configure encryption"
   ],
-  "quote": "Kubernetes Secrets are, by default, stored unencrypted in the API server's underlying data store (etcd). Anyone with API access can retrieve or modify a Secret, and so can anyone with access to etcd.",
-  "src": "source:kubernetes/docs__concepts__configuration__secret.txt",
+  "quote": "By default, Secret objects are stored unencrypted in etcd. You should configure encryption of your Secret data in etcd.",
+  "src": "source:kubernetes/docs__concepts__security__secrets-good-practices.txt",
   "p": 1,
   "covers": [
    "1.3"
@@ -2544,14 +2545,15 @@
  {
   "id": "kcna-readiness-failure-service",
   "deck": "core",
-  "q": "A Pod fails its readiness probe. What changes in the EndpointSlices of the Services that match this Pod?",
-  "a": "The EndpointSlice controller removes the Pod's IP address from all of them.",
+  "q": "A container fails its readiness probe. What does the kubelet do, and what does this mean for traffic from Services?",
+  "a": "The kubelet marks the container as not ready, and the Pod stops receiving traffic from matching Services.",
   "key": [
-   "IP removed from EndpointSlices"
+   "container marked not ready",
+   "no traffic from matching Services"
   ],
-  "quote": "If the readiness probe returns a failed state, the EndpointSlice controller removes the Pod's IP address from the EndpointSlices of all Services that match the Pod.",
+  "quote": "Failure : The container failed the diagnostic. […] For readiness probes, the kubelet marks the container as not ready, and the Pod stops receiving traffic from matching Services.",
   "src": "source:kubernetes/docs__concepts__workloads__pods__probes.txt",
-  "p": 3,
+  "p": 1,
   "covers": [
    "1.6"
   ]

@@ -2,6 +2,7 @@
 Kubernetes certificate and trust bundle APIs enable automation of X.509 credential provisioning by providing a programmatic interface for clients of the Kubernetes API to request and obtain X.509 certificates from a Certificate Authority (CA).
 There is also support for distributing trust bundles.
 ## Certificate signing requests
+FEATURE STATE: Kubernetes v1.19 [stable]
 A CertificateSigningRequest (CSR) resource is used to request that a certificate be signed by a denoted signer, after which the request may be approved or denied before finally being signed.
 ### Request signing process
 The CertificateSigningRequest resource type allows a client to ask for an X.509 certificate be issued, based on a signing request. The CertificateSigningRequest object includes a PEM-encoded PKCS#10 signing request in the spec.request field. The CertificateSigningRequest denotes the signer (the recipient that the request is being made to) using the spec.signerName field. Note that spec.signerName is a required key after API version certificates.k8s.io/v1. In Kubernetes v1.22 and later, clients may optionally set the spec.expirationSeconds field to request a particular lifetime for the issued certificate. The minimum valid value for this field is 600, i.e. ten minutes.
@@ -71,7 +72,7 @@ Kubernetes provides built-in signers that each have a well-known signerName:
 1. Expiration/certificate lifetime - for the kube-controller-manager implementation of this signer, set to the minimum of the --cluster-signing-duration option or, if specified, the spec.expirationSeconds field of the CSR object.
 1. CA bit allowed/disallowed - not allowed.
 1. kubernetes.io/kube-apiserver-serving: signs certificates that can be used to verify kube-apiserver serving certificates. Signing and approval are handled outside kube-controller-manager.
--
+- FEATURE STATE: Kubernetes v1.37 [stable]
 1. Trust distribution: signed certificates are used by the kube-apiserver for TLS server authentication. The CA bundle is distributed using a ClusterTrustBundle object identifiable by the kubernetes.io/kube-apiserver-serving signer name.
 1. Permitted subjects - "Subject" itself is deprecated for TLS server authentication by RFC2818. However, it should still follow the same rules on DNS/IP SANs from the "Permitted x509 extensions" section below.
 1. Permitted x509 extensions - honors subjectAltName and key usage extensions. At least one DNS or IP subjectAltName must be present. The SAN DNS/IP of the certificates must resolve/point to kube-apiserver's hostname/IP.
@@ -84,7 +85,7 @@ Any trust outside of the above described cases is strictly coincidental. For ins
 #### PodCertificate signers
 PodCertificate signers described in this section are built-in signers that will sign certificates for Pods that request podCertificate volume.
 1. kubernetes.io/service-serving: signs serving certificates for Pod and Service FQDNs
-1.
+1. FEATURE STATE: Kubernetes v1.38 [alpha]
 1. Trust distribution: uses ClusterTrustBundle identified by the signer name.
 1. Subject: none
 1. X509 Extensions: uses DNS SANs determined from Pod's podCertificate.userAnnotations projected volume annotations
@@ -175,6 +176,7 @@ When encoded in JSON or YAML, this field is base-64 encoded. After a Certificate
     status:
       certificate: "LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JS..."
 ## PodCertificateRequests
+FEATURE STATE: Kubernetes v1.37 [stable]
 PodCertificateRequests are API objects tailored to provisioning certificates to workloads running as Pods within a cluster. The user typically does not interact with PodCertificateRequests directly, but uses podCertificate projected volume sources, which are a kubelet feature that handles secure key provisioning and automatic certificate refresh. The application inside the pod only needs to know how to read the certificates from the filesystem.
 PodCertificateRequests are similar to CertificateSigningRequests, but have a simpler format enabled by their narrower use case.
 A PodCertificateRequest has the following spec fields:
@@ -203,6 +205,7 @@ All of these conditions are mutually-exclusive, and must have status "True". No 
 Like all conditions, the status.conditions[].reason field is meant to contain a machine-readable code describing the condition in TitleCase. The status.conditions[].message field is meant for a free-form explanation for human consumption.
 To ensure that terminal PodCertificateRequests do not build up in the cluster, a kube-controller-manager controller deletes all PodCertificateRequests older than 15 minutes. All certificate issuance flows are expected to complete within this 15-minute limit.
 ## Cluster trust bundles
+FEATURE STATE: Kubernetes v1.37 [stable]
 A ClusterTrustBundles is a cluster-scoped object for distributing X.509 trust anchors (root certificates) to workloads within the cluster. They're designed to work well with the signer concept from CertificateSigningRequests.
 ClusterTrustBundles can be used in two modes: signer-linked and signer-unlinked.
 ### Common properties and validation
@@ -237,6 +240,7 @@ They are primarily intended for cluster configuration use cases. Each signer-unl
 Signer-unlinked ClusterTrustBundles have no attest verb requirement. Instead, you control access to them directly using the usual mechanisms, such as role-based access control.
 To distinguish them from signer-linked ClusterTrustBundles, the names of signer-unlinked ClusterTrustBundles must not contain a colon (:).
 ### Accessing ClusterTrustBundles from pods
+FEATURE STATE: Kubernetes v1.37 [stable]
 The contents of ClusterTrustBundles can be injected into the container filesystem, similar to ConfigMaps and Secrets. See the clusterTrustBundle projected volume source for more details.
 ## What's next
 - Read Manage TLS Certificates in a Cluster

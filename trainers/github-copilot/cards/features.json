@@ -210,22 +210,6 @@
   ]
  },
  {
-  "id": "ghc-exclusion-not-a-boundary",
-  "deck": "features",
-  "q": "Copilot works with a third-party MCP server. Can you count on that server respecting your content exclusions?",
-  "a": "No, that is not guaranteed. Content exclusion is a guardrail for the tools that GitHub controls.",
-  "key": [
-   "not guaranteed for third-party MCP servers",
-   "guardrail for tools GitHub controls"
-  ],
-  "quote": "Content exclusion is not a filesystem security boundary and cannot guarantee prevention of every form of file access. It is a guardrail for the tools that GitHub controls, and is not guaranteed to be respected by third-party MCP servers or clients.",
-  "src": "source:github-docs/copilot__concepts__security-governance-and-network-settings__content-exclusion.txt",
-  "p": 1,
-  "covers": [
-   "2.3"
-  ]
- },
- {
   "id": "ghc-exclusion-plans",
   "deck": "features",
   "q": "On a Copilot Business or Enterprise plan, how far does content exclusion go in Xcode and Eclipse?",
@@ -603,21 +587,6 @@
   ],
   "quote": "# Using GitHub Copilot CLI […] You can prepend your input with ! to directly run shell commands, without making a call to the model.",
   "src": "source:github-docs/copilot__how-tos__copilot-cli__use-copilot-cli__overview.txt",
-  "p": 2,
-  "covers": [
-   "2.6"
-  ]
- },
- {
-  "id": "ghc-cli-review-command",
-  "deck": "features",
-  "q": "Which slash command in Copilot CLI has your changes analyzed by the code review agent?",
-  "a": "/review",
-  "key": [
-   "/review"
-  ],
-  "quote": "# GitHub Copilot CLI command reference […] | /review [PROMPT] | Run the code review agent to analyze changes.",
-  "src": "source:github-docs/copilot__reference__copilot-cli-reference__cli-command-reference.txt",
   "p": 2,
   "covers": [
    "2.6"
@@ -1268,7 +1237,8 @@
   "src": "source:github-docs/copilot__concepts__agent-capabilities__agent-powered-workflows-and-operations__code-review.txt",
   "p": 2,
   "covers": [
-   "2.10"
+   "2.10",
+   "2.6"
   ]
  },
  {

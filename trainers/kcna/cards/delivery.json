@@ -19,8 +19,8 @@
  {
   "id": "kcna-del-rollout-trigger",
   "deck": "delivery",
-  "q": "You scale a Deployment from 3 to 10 replicas, and later you change its container image. Which of these starts a rollout?",
-  "a": "Only the image change. A rollout is triggered if and only if the Pod template is changed; scaling does not trigger one.",
+  "q": "You scale a Deployment from 3 to 10 replicas, and later you change its container image. When does a rollout start, and why?",
+  "a": "Only with the image change. A rollout is triggered if and only if the Pod template is changed; scaling does not trigger one.",
   "key": [
    "Pod template change",
    "not scaling"
@@ -412,16 +412,16 @@
  {
   "id": "kcna-dbg-silent-typo",
   "deck": "delivery",
-  "q": "A Pod runs but ignores the command line from your manifest, and there was no error message. What may be the reason?",
-  "a": "A key in the Pod description may be misspelled or nested incorrectly, for example \"commnd\" instead of \"command\". Such a key is ignored silently.",
+  "q": "Your manifest contains a misspelled field name. How does kubectl react with its default --validate setting, and how with warn or ignore?",
+  "a": "The default is --validate=true, equivalent to strict: a validation failure gives an error. With warn, errors are only exposed as warnings. With ignore, no server side field validation is performed.",
   "key": [
-   "misspelled key",
-   "wrong nesting",
-   "silently ignored"
+   "default true = strict: error",
+   "warn: warning only",
+   "ignore: no validation"
   ],
-  "quote": "If your pod is not behaving as you expected, it may be that there was an error in your pod description (e.g. mypod.yaml file on your local machine), and that the error was silently ignored when you created the pod. Often a section of the pod description is nested incorrectly, or a key name is typed incorrectly, and so the key is ignored. For example, if you misspelled command as commnd then the pod will be created but will not use the command line you intended it to use.",
-  "src": "source:kubernetes/docs__tasks__debug__debug-application__debug-pods.txt",
-  "p": 3,
+  "quote": "Starting with Kubernetes v1.25, the API server offers server side field validation that detects unrecognized or duplicate fields in an object. […] It accepts the values ignore, warn, and strict while also accepting the values true (equivalent to strict) and false (equivalent to ignore). The default validation setting for kubectl is --validate=true. Strict : Strict field validation, errors on validation failure Warn : Field validation is performed, but errors are exposed as warnings rather than failing the request Ignore : No server side field validation is performed",
+  "src": "source:kubernetes/docs__concepts__overview__working-with-objects.txt",
+  "p": 2,
   "covers": [
    "3.2"
   ]
@@ -501,23 +501,6 @@
   "quote": "Termination messages provide a way for containers to write information about fatal events to a location where it can be easily retrieved and surfaced by tools like dashboards and monitoring software. […] Kubernetes retrieves termination messages from the termination message file specified in the terminationMessagePath field of a Container, which has a default value of /dev/termination-log.",
   "src": "source:kubernetes/docs__tasks__debug__debug-application__determine-reason-pod-failure.txt",
   "p": 3,
-  "covers": [
-   "3.2"
-  ]
- },
- {
-  "id": "kcna-dbg-validate-option",
-  "deck": "delivery",
-  "q": "You suspect a misspelled field name in your Pod manifest. How do you make kubectl report it?",
-  "a": "Delete the Pod and create it again with the --validate option. A misspelled key such as \"commnd\" then gives an error.",
-  "key": [
-   "delete and recreate",
-   "--validate",
-   "error for the wrong key"
-  ],
-  "quote": "The first thing to do is to delete your pod and try creating it again with the --validate option. For example, run kubectl apply --validate -f mypod.yaml. If you misspelled command as commnd then will give an error like this:",
-  "src": "source:kubernetes/docs__tasks__debug__debug-application__debug-pods.txt",
-  "p": 2,
   "covers": [
    "3.2"
   ]

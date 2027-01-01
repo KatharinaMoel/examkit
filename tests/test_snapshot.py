@@ -70,3 +70,15 @@ def test_gii_keeps_rulings_that_change_a_section(tmp_path):
     n = next(s.gii_norms(f, {"id": "x", "abbr": "X", "full": "X-Gesetz"}))
     assert n["text"].splitlines() == ["# § 4 Sitze", "(1) Alte Regel.",
                                       "Amtliche Fußnote: § 4 Abs. 1: Nichtig gem. X; unvereinbar gem. BVerfGE v. 1.1.2024."]
+
+
+def test_kubernetes_shortcodes_leave_no_silent_hole(tmp_path):
+    gates = tmp_path / "content/en/docs/reference/command-line-tools-reference/feature-gates"
+    gates.mkdir(parents=True)
+    (gates / "New.md").write_text('stages:\n  - stage: alpha\n    fromVersion: "1.30"\n    toVersion: "1.31"\n  - stage: beta\n    fromVersion: "1.32"\n')
+    kb = s.Kubernetes.__new__(s.Kubernetes)
+    kb.en, kb.terms, kb.version = tmp_path / "content/en", {}, "v1.38"
+    assert kb.shortcodes("{{< note >}}\nKeep this.\n{{< /note >}}").strip() == "Keep this."
+    assert kb.shortcodes("The timeout is {{< unknown-value foo >}} seconds.") == f"The timeout is {s.UNRESOLVED} seconds."
+    assert kb.shortcodes('{{< feature-state feature_gate_name="New" >}}').strip() == "FEATURE STATE: Kubernetes v1.32 [beta]"
+    assert kb.shortcodes('{{< feature-state for_k8s_version="v1.20" state="stable" >}}').strip() == "FEATURE STATE: Kubernetes v1.20 [stable]"

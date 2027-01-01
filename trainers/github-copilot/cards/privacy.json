@@ -468,16 +468,18 @@
   "id": "ghc-trouble-exclusion-not-boundary",
   "deck": "privacy",
   "q": "Is content exclusion enough to keep a file of secrets safe from every form of access?",
-  "a": "No. It is not a filesystem security boundary and cannot guarantee prevention of every form of file access. It is a guardrail for the tools that GitHub controls.",
+  "a": "No. It is not a filesystem security boundary and cannot guarantee prevention of every form of file access. It is a guardrail for the tools that GitHub controls; third-party MCP servers or clients are not guaranteed to respect it.",
   "key": [
    "no security boundary",
-   "guardrail for GitHub's tools"
+   "guardrail for GitHub's tools",
+   "third-party MCP servers: not guaranteed"
   ],
   "quote": "Content exclusion is not a filesystem security boundary and cannot guarantee prevention of every form of file access. It is a guardrail for the tools that GitHub controls, and is not guaranteed to be respected by third-party MCP servers or clients.",
   "src": "source:github-docs/copilot__concepts__security-governance-and-network-settings__content-exclusion.txt",
   "p": 1,
   "covers": [
-   "6.4"
+   "6.4",
+   "2.3"
   ]
  },
  {

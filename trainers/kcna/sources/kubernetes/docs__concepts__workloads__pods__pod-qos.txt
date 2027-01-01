@@ -11,6 +11,7 @@ For a Pod to be given a QoS class of Guaranteed:
 - Every Container in the Pod must have a CPU limit and a CPU request, both greater than zero.
 - For every Container in the Pod, the CPU limit must equal the CPU request.
 If instead the Pod specifies CPU or memory in Pod-level resources (spec.resources):
+FEATURE STATE: Kubernetes v1.38 [stable]
 - The Pod must have a Pod-level memory limit and memory request, both greater than zero, and their values must be equal.
 - The Pod must have a Pod-level CPU limit and CPU request, both greater than zero, and their values must be equal.
 If spec.resources specifies neither CPU nor memory, Kubernetes determines the Pod's QoS class from its containers.
@@ -26,6 +27,7 @@ The kubelet prefers to evict BestEffort Pods if the node comes under resource pr
 #### Criteria
 A Pod has a QoS class of BestEffort if it doesn't meet the criteria for either Guaranteed or Burstable. In other words, a Pod is BestEffort only if none of the Containers in the Pod have a memory limit or a memory request, and none of the Containers in the Pod have a CPU limit or a CPU request, and the Pod does not have any Pod-level memory or CPU limits or requests. Containers in a Pod can request other resources (not CPU or memory) and still be classified as BestEffort.
 ## Memory QoS with cgroup v2
+FEATURE STATE: Kubernetes v1.37 [beta]
 Memory QoS uses the memory controller of cgroup v2 to manage memory throttling and protection in Kubernetes. It uses the Pod's QoS class to decide which cgroup settings to apply, but it does not change how Pods are classified.
 The default kubelet configuration does not enable memory throttling or memory protection. To enable either behavior, configure memoryThrottlingFactor or memoryReservationPolicy, respectively.
 ### Memory throttling
@@ -44,6 +46,7 @@ Memory reservation is controlled via the kubelet configuration field memoryReser
 - Soft: the kubelet sets memory.low for the memory requests of Guaranteed and Burstable pods and containers. The kernel preferentially retains this memory but may reclaim it under extreme pressure. This policy requires the NodeMemoryReservationPolicy feature gate.
 - Hard: the kubelet sets memory.min for the memory requests of Guaranteed and Burstable pods and containers. The kernel does not reclaim this memory. This policy requires the NodeMemoryReservationPolicy feature gate.
 Hard sets memory.min for the memory requests of Guaranteed and Burstable containers, so when total memory requests approach node capacity, little unprotected memory remains. Under memory pressure, the kernel can invoke a node-wide OOM kill that terminates containers in other Pods. Leave headroom between total memory requests and node capacity, and monitor container_oom_events_total.
+FEATURE STATE: Kubernetes v1.38 [alpha]
 Enabling the NodeMemoryReservationPolicy feature gate requires the MemoryQoS feature gate to be enabled.
 For example, the following kubelet configuration enables memory throttling with a factor of 0.9 and tiered memory protection:
     apiVersion: kubelet.config.k8s.io/v1beta1

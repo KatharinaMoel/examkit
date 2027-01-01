@@ -1,4 +1,5 @@
 # Pod Security Admission
+FEATURE STATE: Kubernetes v1.25 [stable]
 The Kubernetes Pod Security Standards define different isolation levels for Pods. These standards let you define how you want to restrict the behavior of pods in a clear, consistent fashion.
 Kubernetes offers a built-in Pod Security admission controller to enforce the Pod Security Standards. Pod security restrictions are applied at the namespace level when pods are created.
 ### Built-in Pod Security admission enforcement

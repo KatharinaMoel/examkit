@@ -25,6 +25,7 @@ You have two main options for configuration using init containers:
 #### Configuration via the filesystem
 With this option, the init container fetches configuration and writes the configuration to a file, or several files, typically to a Pod-local volume.
 #### Configuration via environment variables
+FEATURE STATE: Kubernetes v1.35 [beta]
 This is done using a local volume, but only the init container mounts that volume. The kubelet then reads from that volume before starting the app container.
 Read Define Environment Variable Values Using An Init Container to learn more.
 ## Cluster configuration

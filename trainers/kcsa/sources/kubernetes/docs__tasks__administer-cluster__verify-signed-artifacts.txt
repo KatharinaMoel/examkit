@@ -1,4 +1,5 @@
 # Verify Signed Kubernetes Artifacts
+FEATURE STATE: Kubernetes v1.26 [beta]
 ## Before you begin
 You will need to have the following tools installed:
 - cosign v2.5.0 or later (install guide)

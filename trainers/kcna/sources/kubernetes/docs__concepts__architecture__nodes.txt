@@ -86,6 +86,7 @@ Node objects track information about the Node's resource capacity: for example, 
 The Kubernetes scheduler ensures that there are enough resources for all the Pods on a Node. The scheduler checks that the sum of the requests of containers on the node is no greater than the node's capacity. That sum of requests includes all containers managed by the kubelet, but excludes any containers started directly by the container runtime, and also excludes any processes running outside of the kubelet's control.
 If you want to explicitly reserve resources for non-Pod processes, see reserve resources for system daemons.
 ## Node topology
+FEATURE STATE: Kubernetes v1.27 [stable]
 If you have enabled the TopologyManager feature gate, then the kubelet can use topology hints when making resource assignment decisions. See Control Topology Management Policies on a Node for more information.
 ## What's next
 Learn more about the following:

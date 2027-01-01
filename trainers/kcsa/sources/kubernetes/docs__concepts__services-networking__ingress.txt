@@ -1,4 +1,5 @@
 # Ingress
+FEATURE STATE: Kubernetes v1.19 [stable]
 An API object that manages external access to the services in a cluster, typically HTTP.
 Ingress may provide load balancing, SSL termination and name-based virtual hosting.
 The Kubernetes project recommends using Gateway instead of Ingress. The Ingress API has been frozen.
@@ -13,7 +14,7 @@ For clarity, this guide defines the following terms:
 - Cluster network: A set of links, logical or physical, that facilitate communication within a cluster according to the Kubernetes networking model.
 - Service: A Kubernetes Service that identifies a set of Pods using label selectors. Unless mentioned otherwise, Services are assumed to have virtual IPs only routable within the cluster network.
 ## What is Ingress?
-Ingress exposes HTTP and HTTPS routes from outside the cluster to within the cluster. Traffic routing is controlled by rules defined on the Ingress resource.
+Ingress exposes HTTP and HTTPS routes from outside the cluster to ⟦?⟧ within the cluster. Traffic routing is controlled by rules defined on the Ingress resource.
 Here is a simple example where an Ingress sends all its traffic to one Service:
 An Ingress may be configured to give Services externally-reachable URLs, load balance traffic, terminate SSL / TLS, and offer name-based virtual hosting. An Ingress controller is responsible for fulfilling the Ingress, usually with a load balancer, though it may also configure your edge router or additional frontends to help handle the traffic.
 An Ingress does not expose arbitrary ports or protocols. Exposing services other than HTTP and HTTPS to the internet typically uses a service of type Service.Type=NodePort or Service.Type=LoadBalancer.
@@ -111,6 +112,7 @@ For example:
         apiGroup: k8s.example.net
         kind: ClusterIngressParameter
         name: external-config-1
+FEATURE STATE: Kubernetes v1.23 [stable]
 If you set the .spec.parameters field and set .spec.parameters.scope to Namespace, then the IngressClass refers to a namespaced-scoped resource. You must also set the namespace field within .spec.parameters to the namespace that contains the parameters you want to use.
 The kind (in combination the apiGroup) of the parameters refers to a namespaced API (for example: ConfigMap), and the name of the parameters identifies a specific resource in the namespace you specified in namespace.
 Namespace-scoped parameters help the cluster operator delegate control over the configuration (for example: load balancer settings, API gateway definition) that is used for a workload. If you used a cluster-scoped parameter then either:

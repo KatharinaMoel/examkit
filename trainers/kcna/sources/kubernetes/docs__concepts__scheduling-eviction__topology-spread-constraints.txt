@@ -137,6 +137,7 @@ An example configuration might look like follows:
                   whenUnsatisfiable: ScheduleAnyway
               defaultingType: List
 ### Built-in default constraints
+FEATURE STATE: Kubernetes v1.24 [stable]
 If you don't configure any cluster-level default constraints for pod topology spreading, then kube-scheduler acts as if you specified the following default topology constraints:
     defaultConstraints:
       - maxSkew: 3

@@ -365,22 +365,6 @@
   ]
  },
  {
-  "id": "kcsa-net-default-unencrypted",
-  "deck": "threats",
-  "q": "An attacker controls one workload on a compromised node. What can this workload do with the network traffic of other Pods if nothing was configured, and why?",
-  "a": "It can intercept traffic. By default, all network traffic between Pods is unencrypted.",
-  "key": [
-   "interception",
-   "unencrypted by default"
-  ],
-  "quote": "By default, all pods in a Kubernetes cluster are allowed to communicate with each other, and all network traffic is unencrypted. This can lead to security vulnerabilities where traffic is accidentally or maliciously sent to an unintended destination, or is intercepted by a workload on a compromised node.",
-  "src": "source:kubernetes/docs__concepts__security__multi-tenancy.txt",
-  "p": 1,
-  "covers": [
-   "4.5"
-  ]
- },
- {
   "id": "kcsa-net-kubelet-port",
   "deck": "threats",
   "q": "Who should be able to reach the kubelet port over the network?",

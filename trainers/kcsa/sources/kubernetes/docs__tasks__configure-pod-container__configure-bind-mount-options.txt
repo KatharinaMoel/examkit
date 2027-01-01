@@ -1,4 +1,5 @@
 # Set Bind Mount Options on Volume Mounts
+FEATURE STATE: Kubernetes v1.37 [alpha]
 This page shows how to apply security-related bind mount options (noexec, nodev, nosuid) to volume mounts in a Pod.
 ## Before you begin
 You need to have the VolumeBindMountOptions feature gate enabled on the API server and the kubelet. The container runtime must also support the mount_options field in the CRI Mount message.

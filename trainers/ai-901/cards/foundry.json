@@ -221,7 +221,7 @@
    "Lower max tokens",
    "Fewer concurrent requests"
   ],
-  "quote": "Larger prompts and higher max output token settings consume more TPM, leading to rate-limit errors if exceeded (covered in throttling description search results). If you see throttling, lower max tokens or reduce concurrent requests in code.",
+  "quote": "Deployment‑level quotas define how many tokens or requests can be processed before throttling occurs. […] If you see throttling, lower max tokens or reduce concurrent requests in code.",
   "src": "source:ms-learn/wwl-data-ai__get-started-with-generative-ai-and-agents__2-generative-ai-models.txt",
   "p": 2,
   "covers": [
@@ -1755,22 +1755,6 @@
   ]
  },
  {
-  "id": "ai9-gpt-image-mini-when",
-  "deck": "foundry",
-  "q": "When is GPT-Image-1-Mini a better fit than GPT-Image-1?",
-  "a": "When lower latency or reduced cost is more important than maximum visual fidelity, for example in experimentation, internal tools or high-volume image generation.",
-  "key": [
-   "Lower latency or cost",
-   "Not maximum fidelity"
-  ],
-  "quote": "GPT‑Image‑1‑Mini is a lighter‑weight and more cost‑efficient version of GPT‑Image‑1. It supports the same core image generation tasks but is optimized for scenarios where lower latency or reduced cost is more important than maximum visual fidelity. This model is a good choice for experimentation, internal tools, or high‑volume image generation.",
-  "src": "source:ms-learn/wwl-data-ai__get-started-vision-azure__3-image-generation.txt",
-  "p": 2,
-  "covers": [
-   "2.10"
-  ]
- },
- {
   "id": "ai9-image-edit-preserve",
   "deck": "foundry",
   "q": "You ask an image model to change only the color of a product in a photo. What else should the prompt say, and why?",
@@ -1823,7 +1807,7 @@
  {
   "id": "ai9-video-async-steps",
   "deck": "foundry",
-  "q": "Your Python app requests a video and gets no finished file back at once. Why, and which three steps must the app follow?",
+  "q": "Your app requests a generated video and gets no finished file back at once. Why, and which three steps does it follow?",
   "a": "Video generation is an asynchronous process. The app creates the job, polls for completion and downloads the result.",
   "key": [
    "Asynchronous",
@@ -1852,53 +1836,6 @@
   "quote": "A clear prompt describes a shot as if you were sketching it onto a storyboard: - Camera framing: Specify the shot type (wide, medium, close-up) and angle - Subject description: Anchor your subject with distinctive details - Action: Describe movement in beats—small steps, gestures, or pauses - Lighting and palette: Set the mood with lighting direction and color anchors - Style: Establish the aesthetic early (for example, \"1970s film\" or \"handheld documentary\")",
   "src": "source:ms-learn/wwl-data-ai__generate-video-with-foundry__3-generate-video-from-prompt.txt",
   "p": 2,
-  "covers": [
-   "2.10"
-  ]
- },
- {
-  "id": "ai9-video-remix",
-  "deck": "foundry",
-  "q": "You like a generated video but want another color palette. Which feature avoids generating it from scratch, and what does it preserve?",
-  "a": "The remix feature. It modifies specific aspects while preserving core elements: scene transitions, visual layout and overall structure.",
-  "key": [
-   "Remix",
-   "Keeps the core elements"
-  ],
-  "quote": "The remix feature lets you modify specific aspects of an existing video while preserving its core elements—scene transitions, visual layout, and overall structure. This is useful for making targeted adjustments without regenerating from scratch.",
-  "src": "source:ms-learn/wwl-data-ai__generate-video-with-foundry__3-generate-video-from-prompt.txt",
-  "p": 2,
-  "covers": [
-   "2.10"
-  ]
- },
- {
-  "id": "ai9-reference-image-size",
-  "deck": "foundry",
-  "q": "You pass a picture as the starting frame for a Sora 2 video. Which condition must the picture meet?",
-  "a": "Its resolution must match the target video size.",
-  "key": [
-   "Same resolution as the video"
-  ],
-  "quote": "To build applications that generate videos programmatically, you can use the OpenAI Python SDK with your Sora 2 deployment in Microsoft Foundry. […] To use an image as a starting frame, pass it to the input_reference parameter. The image resolution must match the target video size:",
-  "src": "source:ms-learn/wwl-data-ai__generate-video-with-foundry__4-generate-video-in-python.txt",
-  "p": 3,
-  "covers": [
-   "2.10"
-  ]
- },
- {
-  "id": "ai9-video-harmful-prompt",
-  "deck": "foundry",
-  "q": "What happens if Azure OpenAI recognizes your video prompt as harmful content?",
-  "a": "The content moderation filter of the content generation APIs applies: no generated video is returned.",
-  "key": [
-   "Content moderation",
-   "No video"
-  ],
-  "quote": "The content generation APIs include a content moderation filter. If Azure OpenAI recognizes your prompt as harmful content, it won't return a generated video.",
-  "src": "source:ms-learn/wwl-data-ai__generate-video-with-foundry__3-generate-video-from-prompt.txt",
-  "p": 3,
   "covers": [
    "2.10"
   ]
@@ -1971,14 +1908,13 @@
  {
   "id": "ai9-image-generation-needs",
   "deck": "foundry",
-  "q": "What do you need before an app can generate images with the OpenAI Python SDK and Foundry?",
-  "a": "A Foundry resource, a deployed vision-capable model, and authentication via API key or Microsoft Entra ID.",
+  "q": "Your app should generate images with the OpenAI Python SDK and Foundry. What do you need besides an image generation model?",
+  "a": "A Foundry resource, and authentication via API key or Microsoft Entra ID.",
   "key": [
    "Foundry resource",
-   "Deployed model",
    "API key or Entra ID"
   ],
-  "quote": "To generate images with the OpenAI Python SDK, you need: - A Foundry resource - A vision‑capable model deployed (the deployment name is what you pass as MODEL_NAME) - Authentication via API key or Microsoft Entra ID",
+  "quote": "You can write code to build an application that uses an image generation model using Azure OpenAI API's images class. […] To generate images with the OpenAI Python SDK, you need: - A Foundry resource […] Authentication via API key or Microsoft Entra ID",
   "src": "source:ms-learn/wwl-data-ai__get-started-vision-azure__3-image-generation.txt",
   "p": 2,
   "covers": [
@@ -1996,36 +1932,6 @@
   ],
   "quote": "You can use the Foundry REST interface to automate the video generation process. […] You can always work with the underlying REST API, especially if an SDK in the programming language you are familiar with does not exist.",
   "src": "source:ms-learn/wwl-data-ai__get-started-vision-azure__4-video-generation.txt",
-  "p": 3,
-  "covers": [
-   "2.11"
-  ]
- },
- {
-  "id": "ai9-video-job-failed",
-  "deck": "foundry",
-  "q": "Your app polls a Sora 2 video job and the status is failed. Where do you find out what went wrong?",
-  "a": "In video.error.",
-  "key": [
-   "video.error"
-  ],
-  "quote": "To build applications that generate videos programmatically, you can use the OpenAI Python SDK with your Sora 2 deployment in Microsoft Foundry. […] When a job fails, check video.error for details about what went wrong.",
-  "src": "source:ms-learn/wwl-data-ai__generate-video-with-foundry__4-generate-video-in-python.txt",
-  "p": 3,
-  "covers": [
-   "2.11"
-  ]
- },
- {
-  "id": "ai9-video-download-window",
-  "deck": "foundry",
-  "q": "Your app creates a Sora 2 video on Monday and tries to download it on Thursday. What is the problem?",
-  "a": "It is probably no longer available: completed videos are available for download for 24 hours.",
-  "key": [
-   "24 hours"
-  ],
-  "quote": "To build applications that generate videos programmatically, you can use the OpenAI Python SDK with your Sora 2 deployment in Microsoft Foundry. […] Job expiration: Completed videos are available for download for 24 hours",
-  "src": "source:ms-learn/wwl-data-ai__generate-video-with-foundry__4-generate-video-in-python.txt",
   "p": 3,
   "covers": [
    "2.11"

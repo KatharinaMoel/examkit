@@ -2493,13 +2493,14 @@
  {
   "id": "p107-cat3-where",
   "deck": "regulations",
-  "q": "Under which two alternative conditions may a Category 3 drone fly over people?",
-  "a": "Either the flight is over a closed- or restricted-access site where everyone is on notice, or there is no sustained flight over any person who is not directly participating or under a covered structure or in a stationary vehicle with reasonable protection.",
+  "q": "Where is a Category 3 drone operation not allowed, and under which two alternative conditions may the drone fly over people?",
+  "a": "Not over open-air assemblies. Over people only if the flight is over a closed- or restricted-access site where everyone is on notice, or, outside such a site, if there is no sustained flight over anyone who is not directly participating or protected by a covered structure or stationary vehicle.",
   "key": [
+   "not over open-air assemblies",
    "closed or restricted site, people on notice",
    "or no sustained flight over unprotected others"
   ],
-  "quote": "Location Requirements and Restrictions. Category 3 operations are allowed under the following conditions: […] The operation is conducted over a closed- or restricted-access site and everyone located within the site must be on notice that a small unmanned aircraft may fly over them. • The operation is not conducted within a closed- or restricted-access site, and the small unmanned aircraft does not sustain flight over any person unless that person is directly participating in the operation or located under a covered structure or inside a stationary vehicle that can provide reasonable protection from a falling small unmanned aircraft.",
+  "quote": "Category 3 operations are allowed under the following conditions: […] The operation is conducted over a closed- or restricted-access site and everyone located within the site must be on notice that a small unmanned aircraft may fly over them. • The operation is not conducted within a closed- or restricted-access site, and the small unmanned aircraft does not sustain flight over any person unless that person is directly participating in the operation or located under a covered structure or inside a stationary vehicle that can provide reasonable protection from a falling small unmanned aircraft. […] Category 3 operations are not allowed over an open-air assembly of persons.",
   "src": "source:faa-ac/ac-107-2a__p049.txt",
   "p": 1,
   "covers": [

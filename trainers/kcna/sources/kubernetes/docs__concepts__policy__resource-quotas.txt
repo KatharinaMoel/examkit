@@ -66,6 +66,7 @@ For example, if you want to quota storage with gold StorageClass separate from a
 - gold.storageclass.storage.k8s.io/requests.storage: 500Gi
 - bronze.storageclass.storage.k8s.io/requests.storage: 100Gi
 #### Quota for local ephemeral storage
+FEATURE STATE: Kubernetes v1.8 [alpha]
 | Resource Name | Description |
 | requests.ephemeral-storage | Across all pods in the namespace, the sum of local ephemeral storage requests cannot exceed this value. |
 | limits.ephemeral-storage | Across all pods in the namespace, the sum of local ephemeral storage limits cannot exceed this value. |
@@ -246,6 +247,7 @@ You can use a ResourceQuota with this scope to manage the following resources:
 - limits.cpu
 - limits.memory
 ### Cross-namespace pod affinity scope
+FEATURE STATE: Kubernetes v1.24 [stable]
 You can use CrossNamespacePodAffinity quota scope to limit which namespaces are allowed to have pods with affinity terms that cross namespaces. Specifically, it controls which pods are allowed to set namespaces or namespaceSelector fields in pod (anti)affinity terms.
 Preventing users from using cross-namespace affinity terms might be desired since a pod with anti-affinity constraints can block pods from all other namespaces from getting scheduled in a failure domain.
 Using this scope, you (as a cluster administrator) can prevent certain namespaces - such as foo-ns in the example below - from having pods that use cross-namespace pod affinity. You configure this creating a ResourceQuota object in that namespace with CrossNamespacePodAffinity scope and hard limit of 0:
@@ -276,6 +278,7 @@ If you want to disallow using namespaces and namespaceSelector by default, and o
             operator: Exists
 With the above configuration, pods can use namespaces and namespaceSelector in pod affinity only if the namespace where they are created have a resource quota object with CrossNamespacePodAffinity scope and a hard limit greater than or equal to the number of pods using those fields.
 ### PriorityClass scope
+FEATURE STATE: Kubernetes v1.17 [stable]
 A ResourceQuota with a PriorityClass scope only matches Pods that have a particular priority class, and only if any scopeSelector in the quota spec selects a particular Pod.
 Pods can be created at a specific priority. You can control a pod's consumption of system resources based on a pod's priority, by using the scopeSelector field in the quota spec.
 When quota is scoped for PriorityClass using the scopeSelector field, the ResourceQuota can only track (and limit) the following resources:
@@ -384,6 +387,7 @@ In this case, a pod creation will be allowed if:
 1. the Pod's priorityClassName is set to cluster-services, it is to be created in the kube-system namespace, and it has passed the resource quota check.
 A Pod creation request is rejected if its priorityClassName is set to cluster-services and it is to be created in a namespace other than kube-system.
 ### VolumeAttributesClass scope
+FEATURE STATE: Kubernetes v1.36 [stable]
 This scope only tracks quota consumed by PersistentVolumeClaims.
 PersistentVolumeClaims can be created with a specific VolumeAttributesClass, and might be modified after creation. You can control a PVC's consumption of storage resources based on the associated VolumeAttributesClasses, by using the scopeSelector field in the quota spec.
 The PVC references the associated VolumeAttributesClass by the following fields:

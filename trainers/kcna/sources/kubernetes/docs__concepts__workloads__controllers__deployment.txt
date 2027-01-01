@@ -552,6 +552,7 @@ Even with a non-zero revision history limit, you can have more ReplicaSets than 
 If you want to roll out releases to a subset of users or servers using the Deployment, you can create multiple Deployments, one for each release, following the canary pattern described in managing resources.
 To learn what's involved, follow the Deploy a Release Using a Canary Deployment tutorial.
 ## Automatic PodGroup management
+FEATURE STATE: Kubernetes v1.38 [alpha]
 When the WorkloadWithDeployment feature gate is enabled, the Deployment controller compiles a Deployment's .spec.scheduling configuration into a Workload. The ReplicaSet controller creates a PodGroup for each active ReplicaSet revision before creating its Pods. This supports explicit scheduling intent such as gang scheduling, topology co-location, and disruption behavior.
 This feature requires the WorkloadWithDeployment and GenericWorkload feature gates and the scheduling.k8s.io/v1beta1 API group to be enabled. Topology co-location additionally requires the TopologyAwareWorkloadScheduling feature gate, and shared resource claims require the DRAWorkloadResourceClaims feature gate.
 When .spec.scheduling is omitted, the controllers do not create Workload or PodGroup objects, and the Deployment uses standard pod-by-pod scheduling.
@@ -719,6 +720,7 @@ If specified, this field needs to be greater than .spec.minReadySeconds.
 ### Min Ready Seconds
 .spec.minReadySeconds is an optional field that specifies the minimum number of seconds for which a newly created Pod should be ready without any of its containers crashing, for it to be considered available. This defaults to 0 (the Pod will be considered available as soon as it is ready). To learn more about when a Pod is considered ready, see Container Probes.
 ### Terminating Pods
+FEATURE STATE: Kubernetes v1.35 [beta]
 You can see the terminating pods only if the DeploymentReplicaSetTerminatingReplicas feature gate is enabled on the API server and on the kube-controller-manager
 Pods that become terminating due to deletion or scale down may take a long time to terminate, and may consume additional resources during that period. As a result, the total number of all pods can temporarily exceed .spec.replicas. Terminating pods can be tracked using the .status.terminatingReplicas field of the Deployment.
 ### Revision History Limit

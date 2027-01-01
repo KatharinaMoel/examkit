@@ -422,6 +422,15 @@
   "title": "Role Based Access Control Good Practices",
   "url": "https://kubernetes.io/docs/concepts/security/rbac-good-practices/"
  },
+ "kubernetes/docs__concepts__security__secrets-good-practices.txt": {
+  "attribution": "The Kubernetes Authors",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "content/en/docs/concepts/security/secrets-good-practices.md",
+  "revision": "kubernetes/website@03dcb4c7f68c",
+  "title": "Good practices for Kubernetes Secrets",
+  "url": "https://kubernetes.io/docs/concepts/security/secrets-good-practices/"
+ },
  "kubernetes/docs__concepts__security__service-accounts.txt": {
   "attribution": "The Kubernetes Authors",
   "license": "CC BY 4.0",

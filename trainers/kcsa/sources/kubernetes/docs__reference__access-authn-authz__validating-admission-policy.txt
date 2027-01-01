@@ -1,4 +1,5 @@
 # Validating Admission Policy
+FEATURE STATE: Kubernetes v1.30 [stable]
 This page provides an overview of Validating Admission Policy.
 ## What is Validating Admission Policy?
 Validating admission policies offer a declarative, in-process alternative to validating admission webhooks.

@@ -89,6 +89,7 @@ However, an administrator can configure a custom recycler Pod template using the
           mountPath: /scrub
 However, the particular path specified in the custom recycler Pod template in the volumes part is replaced with the particular path of the volume that is being recycled.
 ### PersistentVolume deletion protection finalizer
+FEATURE STATE: Kubernetes v1.33 [stable]
 Finalizers can be added on a PersistentVolume to ensure that PersistentVolumes having Delete reclaim policy are deleted only after the backing storage are deleted.
 The finalizer external-provisioner.volume.kubernetes.io/finalizer(introduced in v1.31) is added to both dynamically provisioned and statically provisioned CSI volumes.
 The finalizer kubernetes.io/pv-controller(introduced in v1.31) is added to dynamically provisioned in-tree plugin volumes and skipped for statically provisioned in-tree plugin volumes.
@@ -166,6 +167,7 @@ This method does not guarantee any binding privileges to the PersistentVolume. I
       ...
 This is useful if you want to consume PersistentVolumes that have their persistentVolumeReclaimPolicy set to Retain, including cases where you are reusing an existing PV.
 ### Expanding Persistent Volumes Claims
+FEATURE STATE: Kubernetes v1.24 [stable]
 Support for expanding PersistentVolumeClaims (PVCs) is enabled by default. You can expand the following types of volumes:
 - csi (including some CSI migrated volume types)
 - flexVolume (deprecated)
@@ -185,12 +187,14 @@ You can only expand a PVC if its storage class's allowVolumeExpansion field is s
 To request a larger volume for a PVC, edit the PVC object and specify a larger size. This triggers expansion of the volume that backs the underlying PersistentVolume. A new PersistentVolume is never created to satisfy the claim. Instead, an existing volume is resized.
 Directly editing the size of a PersistentVolume can prevent an automatic resize of that volume. If you edit the capacity of a PersistentVolume, and then edit the .spec of a matching PersistentVolumeClaim to make the size of the PersistentVolumeClaim match the PersistentVolume, then no storage resize happens. The Kubernetes control plane will see that the desired state of both resources matches, conclude that the backing volume size has been manually increased and that no resize is necessary.
 #### CSI Volume expansion
+FEATURE STATE: Kubernetes v1.24 [stable]
 Support for expanding CSI volumes is enabled by default but it also requires a specific CSI driver to support volume expansion. Refer to documentation of the specific CSI driver for more information.
 #### Resizing a volume containing a file system
 You can only resize volumes containing a file system if the file system is XFS, Ext3, or Ext4.
 When a volume contains a file system, the file system is only resized when a new Pod is using the PersistentVolumeClaim in ReadWrite mode. File system expansion is either done when a Pod is starting up or when a Pod is running and the underlying file system supports online expansion.
 FlexVolumes (deprecated since Kubernetes v1.23) allow resize if the driver is configured with the RequiresFSResize capability to true. The FlexVolume can be resized on Pod restart.
 #### Resizing an in-use PersistentVolumeClaim
+FEATURE STATE: Kubernetes v1.24 [stable]
 In this case, you don't need to delete and recreate a Pod or deployment that is using an existing PVC. Any in-use PVC automatically becomes available to its Pod as soon as its file system has been expanded. This feature has no effect on PVCs that are not in use by a Pod or deployment. You must create a Pod that uses the PVC before the expansion can complete.
 Similar to other volume types - FlexVolume volumes can also be expanded when in-use by a Pod.
 FlexVolume resize is possible only when the underlying driver supports resize.
@@ -256,6 +260,7 @@ Helper programs relating to the volume type may be required for consumption of a
 Generally, a PV will have a specific storage capacity. This is set using the PV's capacity attribute which is a Quantity value.
 Currently, storage size is the only resource that can be set or requested. Future attributes may include IOPS, throughput, etc.
 ### Volume Mode
+FEATURE STATE: Kubernetes v1.18 [stable]
 Kubernetes supports two volumeModes of PersistentVolumes: Filesystem and Block.
 volumeMode is an optional API parameter. Filesystem is the default mode used when volumeMode parameter is omitted.
 A volume with volumeMode: Filesystem is mounted into Pods into a directory. If the volume is backed by a block device and the device is empty, Kubernetes creates a filesystem on the device before mounting it for the first time.
@@ -266,7 +271,8 @@ The access modes are:
 ReadWriteOnce : the volume can be mounted as read-write by a single node. ReadWriteOnce access mode still can allow multiple pods to access (read from or write to) that volume when the pods are running on the same node. For single pod access, please see ReadWriteOncePod.
 ReadOnlyMany : the volume can be mounted as read-only by many nodes.
 ReadWriteMany : the volume can be mounted as read-write by many nodes.
-ReadWriteOncePod : the volume can be mounted as read-write by a single Pod. Use ReadWriteOncePod access mode if you want to ensure that only one pod across the whole cluster can read that PVC or write to it.
+ReadWriteOncePod : FEATURE STATE: Kubernetes v1.29 [stable]
+the volume can be mounted as read-write by a single Pod. Use ReadWriteOncePod access mode if you want to ensure that only one pod across the whole cluster can read that PVC or write to it.
 The ReadWriteOncePod access mode is only supported for CSI volumes and Kubernetes version 1.22+. To use this feature you will need to update the following CSI sidecars to these versions or greater:
 - csi-provisioner:v3.0.0+
 - csi-attacher:v3.3.0+
@@ -312,6 +318,7 @@ In the past, the annotation volume.beta.kubernetes.io/mount-options was used ins
 For most volume types, you do not need to set this field. You need to explicitly set this for local volumes.
 A PV can specify node affinity to define constraints that limit what nodes this volume can be accessed from. Pods that use a PV will only be scheduled to nodes that are selected by the node affinity. To specify node affinity, set nodeAffinity in the .spec of a PV. The PersistentVolume API reference has more details on this field.
 #### Updates to node affinity
+FEATURE STATE: Kubernetes v1.35 [alpha]
 If the MutablePVNodeAffinity feature gate is enabled in your cluster, the .spec.nodeAffinity field of a PersistentVolume is mutable. This allows cluster administrators or external storage controller to update the node affinity of a PersistentVolume when the data is migrated, without interrupting the running pods.
 When updating the node affinity, you should ensure that the new node affinity still matches the nodes where the volume is currently in use. For the pods violating the new affinity, if the pod is already running, it may continue to run. But Kubernetes does not support this configuration. You should terminate the violating pods soon. Due to in memory caching, the pods created after the update may still be scheduled according to the old node affinity for a short period of time.
 To use this feature, you should enable the MutablePVNodeAffinity feature gate on the following components:
@@ -325,6 +332,7 @@ Released : the claim has been deleted, but the associated storage resource is no
 Failed : the volume has failed its (automated) reclamation
 You can see the name of the PVC bound to the PV using kubectl describe persistentvolume <name>.
 #### Phase transition timestamp
+FEATURE STATE: Kubernetes v1.31 [stable]
 The .status field for a PersistentVolume can include an alpha lastPhaseTransitionTime field. This field records the timestamp of when the volume last transitioned its phase. For newly created volumes the phase is set to Pending and lastPhaseTransitionTime is set to the current time.
 ## PersistentVolumeClaims
 Each PVC contains a spec and status, which is the specification and status of the claim. The name of a PersistentVolumeClaim object must be a valid DNS subdomain name.
@@ -370,11 +378,13 @@ When a PVC specifies a selector in addition to requesting a StorageClass, the re
 Currently, a PVC with a non-empty selector can't have a PV dynamically provisioned for it.
 In the past, the annotation volume.beta.kubernetes.io/storage-class was used instead of storageClassName attribute. This annotation is still working; however, it won't be supported in a future Kubernetes release.
 #### Retroactive default StorageClass assignment
+FEATURE STATE: Kubernetes v1.28 [stable]
 You can create a PersistentVolumeClaim without specifying a storageClassName for the new PVC, and you can do so even when no default StorageClass exists in your cluster. In this case, the new PVC creates as you defined it, and the storageClassName of that PVC remains unset until default becomes available.
 When a default StorageClass becomes available, the control plane identifies any existing PVCs without storageClassName. For the PVCs that either have an empty value for storageClassName or do not have this key, the control plane then updates those PVCs to set storageClassName to match the new default StorageClass. If you have an existing PVC where the storageClassName is "", and you configure a default StorageClass, then this PVC will not get updated.
 In order to keep binding to PVs with storageClassName set to "" (while a default StorageClass is present), you need to set the storageClassName of the associated PVC to "".
 This behavior helps administrators change default StorageClass by removing the old one first and then creating or setting another one. This brief window while there is no default causes PVCs without storageClassName created at that time to not have any default, but due to the retroactive default StorageClass assignment this way of changing defaults is safe.
 ### Unused PVC tracking
+FEATURE STATE: Kubernetes v1.37 [beta]
 When enabled, the PVC protection controller adds an Unused condition to each PersistentVolumeClaim to indicate whether it is currently referenced by any non-terminal Pod.
 The condition has two states:
 Unused with status "True" (reason NoPodsUsingPVC) : No non-terminal Pod references this PVC. The lastTransitionTime records when the PVC became unused.
@@ -404,6 +414,7 @@ PersistentVolumes binds are exclusive, and since PersistentVolumeClaims are name
 ### PersistentVolumes typed hostPath
 A hostPath PersistentVolume uses a file or directory on the Node to emulate network-attached storage. See an example of hostPath typed volume.
 ## Raw Block Volume Support
+FEATURE STATE: Kubernetes v1.18 [stable]
 The following volume plugins support raw block volumes, including dynamic provisioning where applicable:
 - CSI (including some CSI migrated volume types)
 - FC (Fibre Channel)
@@ -470,6 +481,7 @@ If a user requests a raw block volume by indicating this using the volumeMode fi
 | Filesystem | unspecified | BIND |
 Only statically provisioned volumes are supported for alpha release. Administrators should take care to consider these values when working with raw block devices.
 ## Volume Snapshot and Restore Volume from Snapshot Support
+FEATURE STATE: Kubernetes v1.20 [stable]
 Volume snapshots only support the out-of-tree CSI volume plugins. For details, see Volume Snapshots. In-tree volume plugins are deprecated. You can read about the deprecated volume plugins in the Volume Plugin FAQ.
 ### Create a PersistentVolumeClaim from a Volume Snapshot
     apiVersion: v1

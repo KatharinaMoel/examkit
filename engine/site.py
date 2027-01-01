@@ -16,6 +16,7 @@ import pathlib
 import shutil
 import subprocess
 import sys
+from html import escape
 
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
@@ -63,6 +64,9 @@ def main():
             raise SystemExit(r.stderr)
         exam, m = (json.loads((ex / f).read_text(encoding="utf-8")) for f in ("exam.json", "build/build.json"))
         cards = [c for f in sorted((ex / "cards").glob("*.json")) for c in json.loads(f.read_text(encoding="utf-8"))]
+        unused = sorted({f.relative_to(ex / "sources").as_posix() for f in (ex / "sources").rglob("*") if f.is_file()} - set(quotes.cited(cards, ex)))
+        if unused:
+            raise SystemExit(f"{eid}/sources: no card quotes {', '.join(unused[:5])} ({len(unused)} files); only quoted texts may be public")
         (out / eid).mkdir(exist_ok=True)
         shutil.copyfile(ex / "build" / "index.html", out / eid / "index.html")
         t = m["coverage"]["tasks"]
@@ -75,7 +79,7 @@ def main():
     data = {"embed": a.embed, "exams": exams, "samples": [s for s in samples if s], "licenses": sorted(licenses)}
     html = (HERE / "template" / "site.html").read_text(encoding="utf-8")
     owner = a.owner.read_text(encoding="utf-8") if a.owner else ""
-    for name, value in (("TITLE", site["title"]), ("OWNER", owner), ("DATA", jdump(data))):
+    for name, value in (("TITLE", escape(site["title"])), ("OWNER", owner), ("DATA", jdump(data))):
         assert html.count(f"/*{name}*/") == 1, name
         html = html.replace(f"/*{name}*/", value)
     (out / "index.html").write_text(html, encoding="utf-8")

@@ -105,10 +105,12 @@ Accessing a Service without a selector works the same as if it had a selector. I
 The Kubernetes API server does not allow proxying to endpoints that are not mapped to pods. Actions such as kubectl port-forward service/<service-name> forwardedPort:servicePort where the service has no selector will fail due to this constraint. This prevents the Kubernetes API server from being used as a proxy to endpoints the caller may not be authorized to access.
 An ExternalName Service is a special case of Service that does not have selectors and uses DNS names instead. For more information, see the ExternalName section.
 ### EndpointSlices
+FEATURE STATE: Kubernetes v1.21 [stable]
 EndpointSlices are objects that represent a subset (a slice) of the backing network endpoints for a Service.
 Your Kubernetes cluster tracks how many endpoints each EndpointSlice represents. If there are so many endpoints for a Service that a threshold is reached, then Kubernetes adds another empty EndpointSlice and stores new endpoint information there. By default, Kubernetes makes a new EndpointSlice once the existing EndpointSlices all contain at least 100 endpoints. Kubernetes does not make the new EndpointSlice until an extra endpoint needs to be added.
 See EndpointSlices for more information about this API.
 ### Endpoints (deprecated)
+FEATURE STATE: Kubernetes v1.33 [deprecated]
 The EndpointSlice API is the evolution of the older Endpoints API. The deprecated Endpoints API has several problems relative to EndpointSlice:
 - It does not support dual-stack clusters.
 - It does not contain information needed to support newer features, such as trafficDistribution.
@@ -120,6 +122,7 @@ In that case, Kubernetes selects at most 1000 possible backend endpoints to stor
 Traffic is still sent to backends, but any load balancing mechanism that relies on the legacy Endpoints API only sends traffic to at most 1000 of the available backing endpoints.
 The same API limit means that you cannot manually update an Endpoints to have more than 1000 endpoints.
 ### Application protocol
+FEATURE STATE: Kubernetes v1.20 [stable]
 The appProtocol field provides a way to specify an application protocol for each Service port. This is used as a hint for implementations to offer richer behavior for protocols that they understand. The value of this field is mirrored by the corresponding Endpoints and EndpointSlice objects.
 This field follows standard Kubernetes label syntax. Valid values are one of:
 - IANA standard service names.
@@ -208,6 +211,7 @@ For example, if you start kube-proxy with the flag --nodeport-addresses=192.168.
 The mechanisms used by service proxies to implement NodePort Services do not always support providing NodePort Services on localhost. For kube-proxy:
 - When using iptables mode, with a --nodeport-addresses value that includes 127.0.0.1, NodePort services will be available on 127.0.0.1. However, this requires enabling a kernel sysctl (route_localnet) that may have insecure side effects in some clusters. IPTables localhost NodePorts can be disabled by passing --iptables-localhost-nodeports false to kube-proxy, or by setting --nodeport-addresses to a range that does not include 127.0.0.1.
 - When using ipvs mode, or iptables mode in a single-stack IPv6 clusters, NodePorts Services are not available on localhost.
+FEATURE STATE: Kubernetes v1.38 [beta]
 - When using nftables mode, NodePort Services will be available on localhost when the KubeProxyNFTablesLocalhostNodePorts feature gate is enabled, and --nodeport-addresses is set to a value that explicitly includes localhost. (Setting it to just all will not enable localhost NodePort Services.) This is implemented by redirecting localhost NodePort connections through a userspace proxy, so it is not as efficient as ordinary service proxying.
 Third-party network plugins that have their own service proxy implementations may or may not support localhost NodePorts; consult the documentation for those plugins.
 ### type: LoadBalancer
@@ -240,12 +244,15 @@ If you are writing code for a load balancer integration with Kubernetes, avoid u
 #### Node liveness impact on load balancer traffic
 Load balancer health checks are critical to modern applications. They are used to determine which server (virtual machine, or IP address) the load balancer should dispatch traffic to. The Kubernetes APIs do not define how health checks have to be implemented for Kubernetes managed load balancers, instead it's the cloud providers (and the people implementing integration code) who decide on the behavior. Load balancer health checks are extensively used within the context of supporting the externalTrafficPolicy field for Services.
 #### Load balancers with mixed protocol types
+FEATURE STATE: Kubernetes v1.26 [stable]
 By default, for LoadBalancer type of Services, when there is more than one port defined, all ports must have the same protocol, and the protocol must be one which is supported by the cloud provider.
 The feature gate MixedProtocolLBService (enabled by default for the kube-apiserver as of v1.24) allows the use of different protocols for LoadBalancer type of Services, when there is more than one port defined.
 The set of protocols that can be used for load balanced Services is defined by your cloud provider; they may impose restrictions beyond what the Kubernetes API enforces.
 #### Disabling load balancer NodePort allocation
+FEATURE STATE: Kubernetes v1.24 [stable]
 You can optionally disable node port allocation for a Service of type: LoadBalancer, by setting the field spec.allocateLoadBalancerNodePorts to false. This should only be used for load balancer implementations that route traffic directly to pods as opposed to using node ports. By default, spec.allocateLoadBalancerNodePorts is true and type LoadBalancer Services will continue to allocate node ports. If spec.allocateLoadBalancerNodePorts is set to false on an existing Service with allocated node ports, those node ports will not be de-allocated automatically. You must explicitly remove the nodePorts entry in every Service port to de-allocate those node ports.
 #### Specifying class of load balancer implementation
+FEATURE STATE: Kubernetes v1.24 [stable]
 For a Service with type set to LoadBalancer, the .spec.loadBalancerClass field enables you to use a load balancer implementation other than the cloud provider default.
 By default, .spec.loadBalancerClass is not set and a LoadBalancer type of Service uses the cloud provider's default load balancer implementation if the cluster is configured with a cloud provider using the --cloud-provider component flag.
 If you specify .spec.loadBalancerClass, it is assumed that a load balancer implementation that matches the specified class is watching for Services. Any default load balancer implementation (for example, the one provided by the cloud provider) will ignore Services that have this field set. spec.loadBalancerClass can be set on a Service of type LoadBalancer only. Once set, it cannot be changed. The value of spec.loadBalancerClass must be a label-style identifier, with an optional prefix such as "internal-vip" or "example.com/internal-vip". Unprefixed names are reserved for end-users.
@@ -363,6 +370,7 @@ See Traffic Distribution for more details
 ### Session stickiness
 If you want to make sure that connections from a particular client are passed to the same Pod each time, you can configure session affinity based on the client's IP address. Read session affinity to learn more.
 ## External IPs
+FEATURE STATE: Kubernetes v1.36 [deprecated]
 All users should begin migrating away from externalIPs. Consider using an external load balancer controller or a Gateway API implementation instead.
 If there are external IPs that route to one or more cluster nodes, Kubernetes Services can be exposed on those externalIPs. When network traffic arrives into the cluster, with the external IP (as destination IP) and the port matching that Service, rules and routes that Kubernetes has configured ensure that the traffic is routed to one of the endpoints for that Service.
 When you define a Service, you can specify externalIPs for any service type. In the example below, the Service named "my-service" can be accessed by clients using TCP, on "198.51.100.32:80" (calculated from .spec.externalIPs[] and .spec.ports[].port).

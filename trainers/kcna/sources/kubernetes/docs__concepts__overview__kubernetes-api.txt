@@ -14,6 +14,7 @@ Kubernetes publishes a list of all group versions and resources supported via th
 - Group, version, kind
 The API is available in both aggregated and unaggregated form. The aggregated discovery serves two endpoints, while the unaggregated discovery serves a separate endpoint for each group version.
 ### Aggregated discovery
+FEATURE STATE: Kubernetes v1.30 [stable]
 Kubernetes offers stable support for aggregated discovery, publishing all resources supported by a cluster through two endpoints (/api and /apis). Requesting this endpoint drastically reduces the number of requests sent to fetch the discovery data from the cluster. You can access the data by requesting the respective endpoints with an Accept header indicating the aggregated discovery resource: Accept: application/json;v=v2;g=apidiscovery.k8s.io;as=APIGroupDiscoveryList.
 Without indicating the resource type using the Accept header, the default response for the /api and /apis endpoint is an unaggregated discovery document.
 The discovery document for the built-in resources can be found in the Kubernetes GitHub repository. This Github document can be used as a reference of the base set of the available resources if a Kubernetes cluster is not available to query.
@@ -62,6 +63,7 @@ The Kubernetes API server serves an aggregated OpenAPI v2 spec via the /openapi/
 Valid request header values for OpenAPI v2 queries Header Possible values Notes Accept-Encoding gzip not supplying this header is also acceptable Accept application/com.github.proto-openapi.spec.v2@v1.0+protobuf mainly for intra-cluster use application/json default * serves application/json
 The validation rules published as part of OpenAPI schemas may not be complete, and usually aren't. Additional validation occurs within the API server. If you want precise and complete verification, a kubectl apply --dry-run=server runs all the applicable validation (and also activates admission-time checks).
 ### OpenAPI V3
+FEATURE STATE: Kubernetes v1.27 [stable]
 Kubernetes supports publishing a description of its APIs as OpenAPI v3.
 A discovery endpoint /openapi/v3 is provided to see a list of all group/versions available. This endpoint only returns JSON. These group/versions are provided in the following format:
     {

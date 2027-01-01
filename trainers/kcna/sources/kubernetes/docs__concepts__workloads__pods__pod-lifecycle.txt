@@ -153,6 +153,7 @@ Example: Pod with sidecar container
 While the main application container follows the Pod's restartPolicy: OnFailure, the sidecar container will restart regardless of its exit code because sidecar containers always have restartPolicy: Always at the container level.
 When the kubelet is handling container restarts according to the configured restart policy, that only applies to restarts that make replacement containers inside the same Pod and running on the same node. After containers in a Pod exit, the kubelet restarts them with an exponential backoff delay (10s, 20s, 40s, …), that is capped at 300 seconds (5 minutes). Once a container has executed for 10 minutes without any problems, the kubelet resets the restart backoff timer for that container. Sidecar containers and Pod lifecycle explains the behaviour of init containers when you specify the restartPolicy field on it.
 #### Individual container restart policy and rules
+FEATURE STATE: Kubernetes v1.35 [beta]
 If your cluster has the feature gate ContainerRestartRules enabled, you can specify restartPolicy and restartPolicyRules on individual containers to override the Pod restart policy. Container restart policy and rules applies to app containers in the Pod and to regular init containers.
 A Kubernetes-native sidecar container has its container-level restartPolicy set to Always.
 The container restarts will follow the same exponential backoff as pod restart policy described above. Supported container restart policies:
@@ -210,6 +211,7 @@ A Pod with Never restart policy with a container that ignores and restarts on sp
             values: [42]
 Restart rules can be used for many more advanced lifecycle management scenarios. Note, restart rules are affected by the same inconsistencies as the regular restart policy. The kubelet restarts, container runtime garbage collection, intermitted connectivity issues with the control plane may cause the state loss and containers may be re-run even when you expect a container not to be restarted.
 #### Restart All Containers
+FEATURE STATE: Kubernetes v1.36 [beta]
 If your cluster has the feature gate RestartAllContainersOnContainerExits enabled, you can specify RestartAllContainers as an action in restartPolicyRules at container level. When a container's exit matches a rule with this action, the entire Pod is terminated and restarted in-place.
 This "in-place" restart offers a more efficient way to reset a Pod's state compared to full deletion and recreation. This is especially valuable for workloads where rescheduling is costly, such as batch jobs or AI/ML training tasks.
 ##### How in-place Pod restarts work
@@ -234,9 +236,11 @@ In this example:
 - The exit code matches the rule, triggering the RestartAllContainers action.
 - The entire Pod, including the setup-environment init container and the main-application container, is then restarted in-place. The pod keeps its UID, sandbox, IP, and volumes.
 ### Reduced container restart delay
+FEATURE STATE: Kubernetes v1.33 [alpha]
 With the alpha feature gate ReduceDefaultCrashLoopBackOffDecay enabled, container start retries across your cluster will be reduced to begin at 1s (instead of 10s) and increase exponentially by 2x each restart until a maximum delay of 60s (instead of 300s which is 5 minutes).
 If you use this feature along with the alpha feature KubeletCrashLoopBackOffMax (described below), individual nodes may have different maximum delays.
 ### Configurable container restart delay
+FEATURE STATE: Kubernetes v1.35 [beta]
 With the feature gate KubeletCrashLoopBackOffMax enabled, you can reconfigure the maximum delay between container start retries from the default of 300s (5 minutes). This configuration is set per node using kubelet configuration. In your kubelet configuration, under crashLoopBackOff set the maxContainerRestartPeriod field between "1s" and "300s". As described above in Container restart policy, delays on that node will still start at 10s and increase exponentially by 2x each restart, but will now be capped at your configured maximum. If the maxContainerRestartPeriod you configure is less than the default initial value of 10s, the initial delay will instead be set to the configured maximum.
 See the following kubelet configuration examples:
     # container restart delays will start at 10s, increasing
@@ -268,6 +272,7 @@ A Pod has a PodStatus, which has an array of PodConditions through which the Pod
 | reason | Machine-readable, UpperCamelCase text indicating the reason for the condition's last transition. |
 | message | Human-readable message indicating details about the last status transition. |
 ### Pod readiness
+FEATURE STATE: Kubernetes v1.14 [stable]
 Your application can inject extra feedback or signals into PodStatus: Pod readiness. To use this, set readinessGates in the Pod's spec to specify a list of additional conditions that the kubelet evaluates for Pod readiness.
 Readiness gates are determined by the current state of status.condition fields for the Pod. If Kubernetes cannot find such a condition in the status.conditions field of a Pod, the status of the condition is defaulted to "False".
 Here is an example:
@@ -298,6 +303,7 @@ For a Pod that uses custom conditions, that Pod is evaluated to be ready only wh
 - All conditions specified in readinessGates are True.
 When a Pod's containers are Ready but at least one custom condition is missing or False, the kubelet sets the Pod's condition to ContainersReady.
 ### Pod readiness to start containers
+FEATURE STATE: Kubernetes v1.37 [stable]
 During its early development, this condition was named PodHasNetwork.
 After a Pod gets scheduled on a node, it needs to be admitted by the kubelet and to have any required storage volumes mounted. Once these phases are complete, the kubelet works with a container runtime (using Container Runtime Interface (CRI)) to set up a runtime sandbox and configure networking for the Pod. If the Pod uses Dynamic Resource Allocation, those resources are also allocated during this phase. The PodReadyToStartContainers condition is added to the status.conditions field of a Pod.
 The condition is set to False by the kubelet when it detects a Pod does not have a runtime sandbox with networking configured. This occurs in the following scenarios:
@@ -308,6 +314,8 @@ The condition is set to False by the kubelet when it detects a Pod does not have
 After sandbox creation, network configuration, volume mounting, and (if requested) dynamic resource allocation are complete, the kubelet sets the PodReadyToStartContainers condition to True. Image pulling and container creation occur after this point.
 For a Pod with init containers, the kubelet sets the Initialized condition to True after the init containers have successfully completed (which happens after successful sandbox creation and network configuration by the runtime plugin). For a Pod without init containers, the kubelet sets the Initialized condition to True before sandbox creation and network configuration starts.
 ## Resizing Pods
+FEATURE STATE: Kubernetes v1.35 [stable]
+FEATURE STATE: Kubernetes v1.38 [stable]
 Kubernetes supports changing the CPU and memory resources allocated to Pods after they are created. (For other infrastructure resources, you would need to use different techniques specific to those resources.) There are two main approaches to resizing CPU and memory:
 ### In-place Pod resize
 You can resize a Pod's container-level CPU and memory resources without recreating the Pod. This is also called in-place Pod vertical scaling. This allows you to adjust resource allocation for running containers while potentially avoiding application disruption.
@@ -349,6 +357,7 @@ For the full termination process — including custom stop signals, the step-by-
 ## Pod behavior during kubelet restarts
 If you restart the kubelet, Pods (and their containers) continue to run even during the restart. When there are running Pods on a node, stopping or restarting the kubelet on that node does not cause the kubelet to stop all local Pods before the kubelet itself stops. To stop the Pods on a node, you can use kubectl drain.
 ### Detection of kubelet restarts
+FEATURE STATE: Kubernetes v1.35 [deprecated]
 When the kubelet starts, it checks to see if there is already a Node with bound Pods. If the Node's Ready condition remains unchanged, in other words the condition has not transitioned from true to false, Kubernetes detects this a kubelet restart. (It's possible to restart the kubelet in other ways, for example to fix a node bug, but in these cases, Kubernetes picks the safe option and treats this as if you stopped the kubelet and then later started it).
 When the kubelet restarts, the container statuses are managed differently based on the feature gate setting:
 - By default, the kubelet does not change container statuses after a restart. Containers that were in set to ready: true state remain ready.

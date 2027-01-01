@@ -247,11 +247,11 @@
  {
   "id": "p107-gfa-website",
   "deck": "weather",
-  "q": "What can you view with the GFA website, and for what time range?",
-  "a": "Observational data, forecasts and warnings on the weather that may affect flight in the continental United States, from 14 hours in the past to 15 hours in the future.",
+  "q": "According to the AIM, which three kinds of weather information does the Graphical Forecasts for Aviation (GFA) website include, and for which area is it intended?",
+  "a": "Observational data, forecasts and warnings on the weather that may affect flight in the continental United States.",
   "key": [
    "Observations, forecasts, warnings",
-   "14 h back to 15 h ahead"
+   "Continental United States"
   ],
   "quote": "The GFA website is intended to provide the necessary aviation weather information to give users a complete picture of the weather that may affect flight in the continental United States (CONUS). The website includes observational data, forecasts, and warnings that can be viewed from 14 hours in the past to 15 hours in the future, including thunderstorms, clouds, flight category, precipitation, icing, turbulence, and wind.",
   "src": "source:faa-aim/aim_7-1.txt",

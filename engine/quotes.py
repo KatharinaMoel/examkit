@@ -27,7 +27,14 @@ LICENSES = ("CC BY 4.0", "Apache-2.0", "MIT",
 MIN_PART, MAX_QUOTE, MAX_SAME_QUOTE, MAX_PARTS = 12, 700, 3, 3
 # a token that may precede a passage inside its line: bullet, number, letter in brackets, heading mark, table bar
 LEAD_RE = re.compile(r"^(?:[-•▪ο|]|#{1,6}|\(?[0-9]{1,3}[a-z]?[.)]|\(?[a-z]{1,4}[.)]|\([0-9ivxA-Z]{1,5}\))$")
-END_RE = re.compile(r"[.!?:;][\"'”’»“)\]]*$")
+END_RE = re.compile(r"[.!?][\"'”’»“)\]]*$")
+# a dot that ends an abbreviation or a German ordinal ("31. Dezember") is not the end of a sentence
+ABBR_RE = re.compile(r"^[(\[\"'„“]*(?:e\.g|i\.e|vs|cf|approx|Sec|Secs|No|Nos|Fig|para|Abs|Nr|Nrn|Art|Artt|Satz|Buchst|Abschn|Kap|Anl|bzw|ca|ggf|sog|vgl|inkl|evtl|z\.B|d\.h|u\.a|o\.ä|(?-i:z|d|u|o)|§+)\.$", re.I)
+MONTHS = "Januar Februar März April Mai Juni Juli August September Oktober November Dezember Jahrhundert Lebensjahr".split()
+# what must not stand before "label:" or right after ";": there the cut could turn the meaning around
+TURN_RE = re.compile(r"\b(?:false|wrong|incorrect|untrue|myth|not|never|no|except|unless|but|however|provided|only|falsch|nicht|kein\w*|nur|aber|jedoch|sofern|sei denn)\b", re.I)
+# words that open an exception; skipped by […] they need a second look (review_notes)
+EXCEPT_RE = re.compile(r"(?:^|[.!?;:]\s+|\n)((?:However|Except|Unless|But|Exception|Dies gilt nicht|Das gilt nicht|Satz \d+ gilt nicht|Abweichend|Ausgenommen|Es sei denn|Jedoch)\b[^.\n]{0,160})")
 
 
 def words(text):
@@ -43,9 +50,33 @@ def parts(quote):
     return [" ".join(unicodedata.normalize("NFC", p).split()) for p in quote.split(GAP)]
 
 
+def _sentence_end(ws, i):
+    """True when word i closes a sentence and is not an abbreviation or a date inside one."""
+    w = ws[i][0]
+    if not END_RE.search(w) or ABBR_RE.match(w):
+        return False
+    if ws[i][2] or not w.endswith("."):
+        return True
+    nxt = ws[i + 1][0]
+    return not ((nxt[:1].islower() and len(w) <= 5 and not w[:-1].isupper()) or (re.fullmatch(r"\d{1,2}\.", w) and nxt.strip(".,;") in MONTHS))
+
+
+def _label(ws, i):
+    """True when word i ends a short label ("Shared storage:") or a part before ";" that turns nothing around."""
+    w = ws[i][0]
+    if w.endswith(";"):
+        return True
+    if not w.endswith(":"):
+        return False
+    k = i
+    while k > 0 and not ws[k][1] and not _sentence_end(ws, k - 1):
+        k -= 1
+    return i - k < 14 and not TURN_RE.search(" ".join(x[0] for x in ws[k:i + 1]))
+
+
 def _starts(ws, i):
     while True:
-        if ws[i][1] or ws[i][0] == "|" or ws[i - 1][0] == "|" or END_RE.search(ws[i - 1][0]):
+        if ws[i][1] or ws[i][0] == "|" or ws[i - 1][0] == "|" or _sentence_end(ws, i - 1) or _label(ws, i - 1):
             return True
         if not LEAD_RE.match(ws[i - 1][0]):
             return False
@@ -53,7 +84,9 @@ def _starts(ws, i):
 
 
 def _ends(ws, j):
-    return ws[j][2] or ws[j][0] == "|" or bool(END_RE.search(ws[j][0])) or ws[j + 1][0] == "|"
+    if ws[j][2] or ws[j][0] == "|" or ws[j + 1][0] == "|" or _sentence_end(ws, j):
+        return True
+    return ws[j][0].endswith(":") or (ws[j][0].endswith(";") and not TURN_RE.search(" ".join(x[0] for x in ws[j + 1:j + 7])))
 
 
 def find(ws, part, start=0):
@@ -158,7 +191,47 @@ def check(cards, exam, exam_dir):
     return errors
 
 
+def review_notes(cards, exam_dir):
+    """Quotes that are verbatim but deserve a second reader: [(card id, reason)].
+
+    A program cannot tell whether a cut misleads. It can point at the cuts where that happens most."""
+    out = []
+    for c in cards:
+        if not isinstance(c.get("quote"), str) or not str(c.get("src")).startswith("source:"):
+            continue
+        f = pathlib.Path(exam_dir) / "sources" / c["src"].removeprefix("source:")
+        if not f.is_file():
+            continue
+        text, pos, last = unicodedata.normalize("NFC", f.read_text(encoding="utf-8")), 0, None
+        for p in parts(c["quote"]):
+            m = re.compile(r"\s+".join(map(re.escape, p.split()))).search(text, pos)
+            if not m:
+                break
+            if last is not None:
+                skipped = text[last:m.start()]
+                if re.search(r"^#{1,6} ", skipped, re.M):
+                    out.append((c["id"], "[…] crosses a heading"))
+                x = EXCEPT_RE.search("\n" + skipped.lstrip())
+                if x:
+                    out.append((c["id"], f"[…] skips: {x.group(1)}"))
+            pos = last = m.end()
+        else:
+            x = EXCEPT_RE.match("\n" + text[pos:].lstrip()) if pos else None
+            if x:
+                out.append((c["id"], f"goes on with: {x.group(1)}"))
+    return out
+
+
 def cited(cards, exam_dir):
     """Manifest entries of the files the cards quote, for the page."""
     manifest, _ = load_manifest(exam_dir)
     return {p: manifest[p] for p in sorted({c["src"].removeprefix("source:") for c in cards})}
+
+
+if __name__ == "__main__":
+    import sys
+    print("list quotes whose cut deserves a second reader (a hint, not an error)")
+    for d in sys.argv[1:]:
+        cs = [c for f in sorted((pathlib.Path(d) / "cards").glob("*.json")) for c in json.loads(f.read_text(encoding="utf-8"))]
+        for cid, why in review_notes(cs, d):
+            print(f"{d}: {cid}: {why}")

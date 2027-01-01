@@ -64,6 +64,7 @@ For example, for GCE these metrics are called:
     cloudprovider_gce_api_request_duration_seconds { request = "detach_disk"}
     cloudprovider_gce_api_request_duration_seconds { request = "list_disk"}
 ### kube-scheduler metrics
+FEATURE STATE: Kubernetes v1.21 [beta]
 The scheduler exposes optional metrics that reports the requested resources and the desired limits of all running pods. These metrics can be used to build capacity planning dashboards, assess current or historical scheduling limits, quickly identify workloads that cannot schedule due to lack of resources, and compare actual usage to the pod's request.
 The kube-scheduler identifies the resource requests and limits configured for each Pod; when either a request or limit is non-zero, the kube-scheduler reports a metrics timeseries. The time series is labelled by:
 - namespace
@@ -77,6 +78,7 @@ Once a pod reaches completion (has a restartPolicy of Never or OnFailure and is 
 The metrics are exposed at the HTTP endpoint /metrics/resources. They require authorization for the /metrics/resources endpoint, usually granted by a ClusterRole with the get verb for the /metrics/resources non-resource URL.
 On Kubernetes 1.21 you must use the --show-hidden-metrics-for-version=1.20 flag to expose these alpha stability metrics.
 ### kubelet Pressure Stall Information (PSI) metrics
+FEATURE STATE: Kubernetes v1.36 [stable]
 When the kernel has PSI enabled (version 4.20 or later), the kubelet collects Pressure Stall Information (PSI) for CPU, memory and I/O usage. The information is collected at node, pod and container level.
 Prometheus Metrics: Exposed at the /metrics/cadvisor endpoint as cumulative counters (totals) representing the total stall time in seconds. The metrics are exposed at this endpoint with the following names:
     container_pressure_cpu_stalled_seconds_total

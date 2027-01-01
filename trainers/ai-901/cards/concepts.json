@@ -2728,14 +2728,13 @@
  {
   "id": "ai9-vision-image-editing-uses",
   "deck": "concepts",
-  "q": "Image generation models are not limited to creating new pictures from text. What else can GPT-Image-1.5 do?",
-  "a": "It also supports image-to-image and precise image editing.",
+  "q": "Image generation models are not limited to creating new pictures from text. What else can they do?",
+  "a": "They can transform an uploaded image according to an instruction.",
   "key": [
-   "image-to-image",
-   "precise editing"
+   "transform an uploaded image"
   ],
-  "quote": "GPT‑Image‑1.5: GPT‑Image‑1.5 is the latest and most advanced image generation model available in Microsoft Foundry. It's designed for high‑fidelity, enterprise‑grade image creation and editing, with strong prompt alignment and improved consistency across iterations. The model supports text‑to‑image, image‑to‑image, and precise image editing, making it well suited for branding, marketing, and design workflows where visual accuracy matters.",
-  "src": "source:ms-learn/wwl-data-ai__get-started-vision-azure__3-image-generation.txt",
+  "quote": "Image models can create a new visual from a text prompt or transform an uploaded image according to an instruction.",
+  "src": "source:ms-learn/wwl-data-ai__microsoft-ai-models__06-image-generation.txt",
   "p": 3,
   "covers": [
    "1.13"

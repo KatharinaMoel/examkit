@@ -263,6 +263,7 @@ You can run a shell that's connected to your terminal using the -i and -t argume
     kubectl exec -it cassandra -- sh
 For more details, see Get a Shell to a Running Container.
 ## Debugging with an ephemeral debug container
+FEATURE STATE: Kubernetes v1.25 [stable]
 Ephemeral containers are useful for interactive troubleshooting when kubectl exec is insufficient because a container has crashed or a container image doesn't include debugging utilities, such as with distroless images.
 ### Permissions for ephemeral containers
 For security reasons, adding an ephemeral container to a running Pod uses the Pod's ephemeralcontainers subresource. At the API level this is an update request on pods/ephemeralcontainers. Just being authorized to patch a Pod does not allow users to add ephemeral containers to that Pod.
@@ -434,6 +435,7 @@ You can also check that the ephemeral container was created as a privileged cont
 Clean up the Pod when you're finished with it:
     kubectl delete pod myapp
 ### Applying Custom Profile
+FEATURE STATE: Kubernetes v1.32 [stable]
 You can define a partial container spec for debugging as a custom profile in either YAML or JSON format, and apply it using the --custom flag.
 Custom profile only supports the modification of the container spec, but modifications to name, image, command, lifecycle and volumeDevices fields of the container spec are not allowed. It does not support the modification of the Pod spec.
 Create a Pod named myapp as an example:

@@ -1343,38 +1343,6 @@
   "title": "§ 37 SGB 11 (Pflegegeld für selbst beschaffte Pflegehilfen)",
   "url": "https://www.gesetze-im-internet.de/sgb_11/__37.html"
  },
- "gesetze/sgb_3__par-137.txt": {
-  "attribution": "Sozialgesetzbuch (SGB) Drittes Buch (III) - Arbeitsförderung - (Artikel 1 des Gesetzes vom 24. März 1997, BGBl. I S. 594) (SGB 3), Bundesministerium der Justiz",
-  "license": "Amtliches Werk, gemeinfrei (§ 5 Abs. 1 UrhG)",
-  "license_url": "https://www.gesetze-im-internet.de/urhg/__5.html",
-  "revision": "Zuletzt geändert durch Art. 10b G v. 14.12.2026 I Nr. 383; abgerufen 2027-01-01",
-  "title": "§ 137 SGB 3 (Anspruchsvoraussetzungen bei Arbeitslosigkeit)",
-  "url": "https://www.gesetze-im-internet.de/sgb_3/__137.html"
- },
- "gesetze/sgb_3__par-159.txt": {
-  "attribution": "Sozialgesetzbuch (SGB) Drittes Buch (III) - Arbeitsförderung - (Artikel 1 des Gesetzes vom 24. März 1997, BGBl. I S. 594) (SGB 3), Bundesministerium der Justiz",
-  "license": "Amtliches Werk, gemeinfrei (§ 5 Abs. 1 UrhG)",
-  "license_url": "https://www.gesetze-im-internet.de/urhg/__5.html",
-  "revision": "Zuletzt geändert durch Art. 10b G v. 14.12.2026 I Nr. 383; abgerufen 2027-01-01",
-  "title": "§ 159 SGB 3 (Ruhen bei Sperrzeit)",
-  "url": "https://www.gesetze-im-internet.de/sgb_3/__159.html"
- },
- "gesetze/sgb_3__par-38.txt": {
-  "attribution": "Sozialgesetzbuch (SGB) Drittes Buch (III) - Arbeitsförderung - (Artikel 1 des Gesetzes vom 24. März 1997, BGBl. I S. 594) (SGB 3), Bundesministerium der Justiz",
-  "license": "Amtliches Werk, gemeinfrei (§ 5 Abs. 1 UrhG)",
-  "license_url": "https://www.gesetze-im-internet.de/urhg/__5.html",
-  "revision": "Zuletzt geändert durch Art. 10b G v. 14.12.2026 I Nr. 383; abgerufen 2027-01-01",
-  "title": "§ 38 SGB 3 (Rechte und Pflichten der Ausbildung- und Arbeitsuchenden)",
-  "url": "https://www.gesetze-im-internet.de/sgb_3/__38.html"
- },
- "gesetze/sgb_3__par-41.txt": {
-  "attribution": "Sozialgesetzbuch (SGB) Drittes Buch (III) - Arbeitsförderung - (Artikel 1 des Gesetzes vom 24. März 1997, BGBl. I S. 594) (SGB 3), Bundesministerium der Justiz",
-  "license": "Amtliches Werk, gemeinfrei (§ 5 Abs. 1 UrhG)",
-  "license_url": "https://www.gesetze-im-internet.de/urhg/__5.html",
-  "revision": "Zuletzt geändert durch Art. 10b G v. 14.12.2026 I Nr. 383; abgerufen 2027-01-01",
-  "title": "§ 41 SGB 3 (Einschränkung des Fragerechts)",
-  "url": "https://www.gesetze-im-internet.de/sgb_3/__41.html"
- },
  "gesetze/sgb_5__par-15.txt": {
   "attribution": "Sozialgesetzbuch (SGB) Fünftes Buch (V) - Gesetzliche Krankenversicherung - (Artikel 1 des Gesetzes v. 20. Dezember 1988, BGBl. I S. 2477) (SGB 5), Bundesministerium der Justiz",
   "license": "Amtliches Werk, gemeinfrei (§ 5 Abs. 1 UrhG)",
@@ -1726,5 +1694,13 @@
   "revision": "geändert durch Art. 27 G v. 20.12.2022 I 2759; abgerufen 2027-01-01",
   "title": "§ 3 StUG (Rechte des Einzelnen)",
   "url": "https://www.gesetze-im-internet.de/stug/__3.html"
+ },
+ "gesetze/versammlg__par-14.txt": {
+  "attribution": "Gesetz über Versammlungen und Aufzüge (VersammlG), Bundesministerium der Justiz",
+  "license": "Amtliches Werk, gemeinfrei (§ 5 Abs. 1 UrhG)",
+  "license_url": "https://www.gesetze-im-internet.de/urhg/__5.html",
+  "revision": "zuletzt geändert durch Art. 6 G v. 30.11.2020 I 2600; abgerufen 2027-01-01",
+  "title": "§ 14 VersammlG",
+  "url": "https://www.gesetze-im-internet.de/versammlg/__14.html"
  }
 }

@@ -29,5 +29,5 @@
   "storage_key": "examkit-faa-part-107-v1",
   "grading_prompt": "You grade an answer to a flashcard for the exam {exam_code} ({title}).",
   "quotes": "required",
-  "notice": "Unofficial study aid, not affiliated with, endorsed or sponsored by the Federal Aviation Administration. All questions are our own, none comes from an exam. Product and exam names only say what the cards are about."
+  "notice": "Unofficial study aid, not affiliated with, endorsed or sponsored by the Federal Aviation Administration. Questions and answers were written and checked with AI; none was taken from an exam. Product and exam names only say what the cards are about."
 }

@@ -120,6 +120,7 @@ The SPBM policies can be specified in the StorageClass using the storagePolicyNa
 Vsphere Infrastructure (VI) Admins will have the ability to specify custom Virtual SAN Storage Capabilities during dynamic volume provisioning. You can now define storage requirements, such as performance and availability, in the form of storage capabilities during dynamic volume provisioning. The storage capability requirements are converted into a Virtual SAN policy which are then pushed down to the Virtual SAN layer when a persistent volume (virtual disk) is being created. The virtual disk is distributed across the Virtual SAN datastore to meet the requirements.
 You can see Storage Policy Based Management for dynamic provisioning of volumes for more details on how to use storage policies for persistent volumes management.
 ### Ceph RBD (deprecated)
+FEATURE STATE: Kubernetes v1.28 [deprecated]
 This internal provisioner of Ceph RBD is deprecated. Please use CephFS RBD CSI driver.
 - monitors: Ceph monitors, comma delimited. This parameter is required.
 - adminId: Ceph client ID that is capable of creating images in the pool. Default is "admin".

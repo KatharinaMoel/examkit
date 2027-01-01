@@ -712,13 +712,13 @@
  {
   "id": "p107-guy-wires",
   "deck": "airspace",
-  "q": "Why should you keep at least 2,000 feet of horizontal distance from an antenna tower held by guy wires?",
-  "a": "The wires can extend about 1,500 feet horizontally from the structure. They are very hard to see in good weather and can be invisible at dusk or in reduced visibility.",
+  "q": "The AIM gives pilots in general this advice: avoid skeletal structures such as antenna towers by at least 2,000 feet horizontally. What is the reason?",
+  "a": "Most are supported by guy wires, which can extend about 1,500 feet horizontally from the structure. The wires are very hard to see in good weather and can be invisible at dusk or in reduced visibility.",
   "key": [
    "Wires reach about 1,500 ft",
    "Very hard to see"
   ],
-  "quote": "Most skeletal structures are supported by guy wires which are very difficult to see in good weather and can be invisible at dusk or during periods of reduced visibility. These wires can extend about 1,500 feet horizontally from a structure; therefore, all skeletal structures should be avoided horizontally by at least 2,000 feet.",
+  "quote": "Extreme caution should be exercised when flying less than 2,000 feet AGL because of numerous skeletal structures, such as radio and television antenna towers, that exceed 1,000 feet AGL with some extending higher than 2,000 feet AGL. Most skeletal structures are supported by guy wires which are very difficult to see in good weather and can be invisible at dusk or during periods of reduced visibility. These wires can extend about 1,500 feet horizontally from a structure; therefore, all skeletal structures should be avoided horizontally by at least 2,000 feet.",
   "src": "source:faa-aim/aim_7-6.txt",
   "p": 1,
   "covers": [

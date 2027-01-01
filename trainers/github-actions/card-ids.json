@@ -87,7 +87,6 @@
  "gha-cron-timezone",
  "gha-debug-for-rerun",
  "gha-debug-secret-over-variable",
- "gha-default-success-check",
  "gha-delete-run-conditions",
  "gha-dependabot-alert-action",
  "gha-dependabot-no-alert-sha",

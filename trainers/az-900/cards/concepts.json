@@ -631,11 +631,11 @@
  {
   "id": "az9-serverless-charging",
   "deck": "concepts",
-  "q": "What does Azure charge you for when your code runs in the Azure Functions model?",
-  "a": "Only for the CPU time used while your function runs.",
+  "q": "Your code in Azure Functions has finished its work. What happens to the resources, and what is charging based on in this serverless model?",
+  "a": "Azure automatically deallocates the resources when the function finishes. Charging is based on use while your function runs.",
   "key": [
-   "CPU time",
-   "only while the function runs"
+   "resources deallocated automatically",
+   "charged for use while it runs"
   ],
   "quote": "Azure Functions runs your code when it's triggered and automatically deallocates resources when the function finishes. In this model, Azure charges you only for the CPU time used while your function runs.",
   "src": "source:ms-learn/wwl-azure__describe-azure-compute-networking-services__6-functions.txt",

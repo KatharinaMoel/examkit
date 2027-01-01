@@ -7,12 +7,15 @@ See Node Lease objects for more details.
 Kubernetes also uses Leases to ensure only one instance of a component is running at any given time. This is used by control plane components like kube-controller-manager and kube-scheduler in HA configurations, where only one instance of the component should be actively running while the other instances are on stand-by.
 Read coordinated leader election to learn about how Kubernetes builds on the Lease API to select which component instance acts as leader.
 ### Kube controller manager lock release on exit
+FEATURE STATE: Kubernetes v1.36 [alpha]
 When the ControllerManagerReleaseLeaderElectionLockOnExit feature gate is enabled, the kube-controller-manager actively releases its leader election lock during leader transitions, rather than waiting for the lock's TTL to expire. This allows a new leader to be elected more quickly, reducing leader transition latency.
 ### Leader election recovery
+FEATURE STATE: Kubernetes v1.38 [alpha]
 When the LeaderElectionRecovery feature gate is enabled, the kube-controller-manager does not exit if it fails to renew its leader election Lease, for example while the API server or etcd is unavailable. Instead, it stops its controllers from writing to the API server and keeps trying to renew the Lease. If a renewal succeeds, writes resume without a restart and the existing informer caches are reused. If another instance takes over the Lease, the kube-controller-manager exits.
 By default there is no limit on how long the kube-controller-manager keeps trying. Set --leader-elect-recovery-deadline to make it exit if it has not renewed the Lease within that duration.
 The cloud-controller-manager still exits when it fails to renew its Lease. Leader election recovery is not used when coordinated leader election is enabled.
 ## API server identity
+FEATURE STATE: Kubernetes v1.26 [beta]
 Starting in Kubernetes v1.26, each kube-apiserver uses the Lease API to publish its identity to the rest of the system. While not particularly useful on its own, this provides a mechanism for clients to discover how many instances of kube-apiserver are operating the Kubernetes control plane. Existence of kube-apiserver leases enables future capabilities that may require coordination between each kube-apiserver.
 You can inspect Leases owned by each kube-apiserver by checking for lease objects in the kube-system namespace with the name apiserver-<sha256-hash>. Alternatively you can use the label selector apiserver.kubernetes.io/identity=kube-apiserver:
     kubectl -n kube-system get lease -l apiserver.kubernetes.io/identity=kube-apiserver

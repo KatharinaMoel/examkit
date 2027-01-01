@@ -710,12 +710,12 @@
   "id": "az9-cli-versus-powershell",
   "deck": "governance",
   "q": "What is the main difference between the Azure CLI and Azure PowerShell?",
-  "a": "The syntax of commands. Azure PowerShell uses PowerShell commands, the Azure CLI uses Bash commands. Functionally they are equivalent.",
+  "a": "Primarily the syntax of the commands. Functionally, the Azure CLI is equivalent to Azure PowerShell.",
   "key": [
-   "syntax",
-   "Bash versus PowerShell commands"
+   "syntax of commands",
+   "functionally equivalent"
   ],
-  "quote": "The Azure CLI is functionally equivalent to Azure PowerShell, with the primary difference being the syntax of commands. While Azure PowerShell uses PowerShell commands, the Azure CLI uses Bash commands.",
+  "quote": "The Azure CLI is functionally equivalent to Azure PowerShell, with the primary difference being the syntax of commands.",
   "src": "source:ms-learn/wwl-azure__describe-features-tools-manage-deploy-azure-resources__2-describe-interacting-azure.txt",
   "p": 1,
   "covers": [

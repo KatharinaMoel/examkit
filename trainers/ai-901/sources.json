@@ -746,6 +746,15 @@
   "title": "MAI-Voice (module: Get started with Microsoft AI models in Foundry)",
   "url": "https://learn.microsoft.com/en-us/training/modules/microsoft-ai-in-foundry/06-mai-voice"
  },
+ "ms-learn/wwl-data-ai__microsoft-ai-models__06-image-generation.txt": {
+  "attribution": "Microsoft Learn, Microsoft Corporation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "path": "learn-pr/wwl-data-ai/microsoft-ai-models/includes/06-image-generation.md",
+  "revision": "MicrosoftDocs/learn@b15571202362",
+  "title": "Image generation (module: Get started with Microsoft AI models)",
+  "url": "https://learn.microsoft.com/en-us/training/modules/microsoft-ai-models/06-image-generation"
+ },
  "ms-learn/wwl-data-ai__model-catalog-evaluate__2-explore-model-catalog.txt": {
   "attribution": "Microsoft Learn, Microsoft Corporation",
   "license": "CC BY 4.0",

@@ -89,6 +89,7 @@ Given the above Service "busybox-subdomain" and the Pods which set spec.subdomai
 An EndpointSlice can specify the DNS hostname for any endpoint addresses, along with its IP.
 A and AAAA records are not created for Pod names since hostname is missing for the Pod. A Pod with no hostname but with subdomain will only create the A or AAAA record for the headless Service (busybox-subdomain.my-namespace.svc.cluster-domain.example), pointing to the Pods' IP addresses. Also, the Pod needs to be ready in order to have a record unless publishNotReadyAddresses=True is set on the Service.
 ### Pod's setHostnameAsFQDN field
+FEATURE STATE: Kubernetes v1.22 [stable]
 When a Pod is configured to have fully qualified domain name (FQDN), its hostname is the short hostname. For example, if you have a Pod with the fully qualified domain name busybox-1.busybox-subdomain.my-namespace.svc.cluster-domain.example, then by default the hostname command inside that Pod returns busybox-1 and the hostname --fqdn command returns the FQDN.
 When you set setHostnameAsFQDN: true in the Pod spec, the kubelet writes the Pod's FQDN into the hostname for that Pod's namespace. In this case, both hostname and hostname --fqdn return the Pod's FQDN.
 In Linux, the hostname field of the kernel (the nodename field of struct utsname) is limited to 64 characters.
@@ -119,6 +120,7 @@ The example below shows a Pod with its DNS policy set to "ClusterFirstWithHostNe
       hostNetwork: true
       dnsPolicy: ClusterFirstWithHostNet
 ### Pod's DNS Config
+FEATURE STATE: Kubernetes v1.14 [stable]
 Pod's DNS Config allows users more control on the DNS settings for a Pod.
 The dnsConfig field is optional and it can work with any dnsPolicy settings. However, when a Pod's dnsPolicy is set to "None", the dnsConfig field has to be specified.
 Below are the properties a user can specify in the dnsConfig field:
@@ -137,6 +139,7 @@ The output is similar to this:
     search default.svc.cluster-domain.example svc.cluster-domain.example cluster-domain.example
     options ndots:5
 ## DNS search domain list limits
+FEATURE STATE: Kubernetes v1.28 [stable]
 Kubernetes itself does not limit the DNS Config until the length of the search domain list exceeds 32 or the total length of all search domains exceeds 2048. This limit applies to the node's resolver configuration file, the Pod's DNS Config, and the merged DNS Config respectively.
 Some container runtimes of earlier versions may have their own restrictions on the number of DNS search domains. Depending on the container runtime environment, the pods with a large number of DNS search domains may get stuck in the pending state.
 It is known that containerd v1.5.5 or earlier and CRI-O v1.21 or earlier have this problem.

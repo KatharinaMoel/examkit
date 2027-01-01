@@ -411,21 +411,6 @@
   ]
  },
  {
-  "id": "gha-default-success-check",
-  "deck": "author",
-  "q": "Your if condition contains no status check function. Which check does GitHub add on its own?",
-  "a": "success() is applied by default, unless you include one of the status check functions.",
-  "key": [
-   "success() by default"
-  ],
-  "quote": "You can use the following status check functions as expressions in if conditionals. A default status check of success() is applied unless you include one of these functions.",
-  "src": "source:github-docs/actions__reference__workflows-and-actions__expressions.txt",
-  "p": 1,
-  "covers": [
-   "1.4"
-  ]
- },
- {
   "id": "gha-failure-with-condition",
   "deck": "author",
   "q": "A step should run only after a failure and only under an extra condition. Why is the extra condition alone not enough?",
@@ -436,7 +421,7 @@
   ],
   "quote": "You can include extra conditions for a step to run after a failure, but you must still include failure() to override the default status check of success() that is automatically applied to if conditions that don't contain a status check function.",
   "src": "source:github-docs/actions__reference__workflows-and-actions__expressions.txt",
-  "p": 2,
+  "p": 1,
   "covers": [
    "1.4"
   ]
@@ -571,13 +556,14 @@
  {
   "id": "gha-needs-always",
   "deck": "author",
-  "q": "A cleanup job needs the test job, but it should run even when the tests did not succeed. What do you add?",
-  "a": "The always() conditional expression in the cleanup job's if.",
+  "q": "A cleanup job depends on the test job. It should run even if the tests fail, and even if the run is canceled. Which status check do you use in its if condition?",
+  "a": "always(). It returns true even when canceled.",
   "key": [
-   "always() in jobs.<job_id>.if"
+   "always()",
+   "true even when canceled"
   ],
-  "quote": "If you would like a job to run even if a job it is dependent on did not succeed, use the always() conditional expression in jobs.<job_id>.if.",
-  "src": "source:github-docs/actions__reference__workflows-and-actions__workflow-syntax.txt",
+  "quote": "Causes the step to always execute, and returns true, even when canceled. The always expression is best used at the step level or on tasks that you expect to run even when a job is canceled.",
+  "src": "source:github-docs/actions__reference__workflows-and-actions__expressions.txt",
   "p": 1,
   "covers": [
    "1.5"

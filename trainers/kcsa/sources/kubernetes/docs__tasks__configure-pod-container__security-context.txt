@@ -74,6 +74,7 @@ Exit your shell:
     exit
 Implicitly merged supplementary groups may cause security problems particularly when accessing the volumes (see kubernetes/kubernetes#112879 for details). If you want to avoid this. Please see the below section.
 ## Configure fine-grained SupplementalGroups control for a Pod
+FEATURE STATE: Kubernetes v1.33 [beta]
 This feature can be enabled by setting the SupplementalGroupsPolicy feature gate for kubelet and kube-apiserver, and setting the .spec.securityContext.supplementalGroupsPolicy field for a pod.
 The supplementalGroupsPolicy field defines the policy for calculating the supplementary groups for the container processes in a pod. There are two valid values for this field:
 - Merge: The group membership defined in /etc/group for the container's primary user will be merged. This is the default policy if not specified.
@@ -129,6 +130,7 @@ However, since the beta release (v1.33), to enforce the policy more strictly, su
       kind: Pod
       ...
 ## Configure volume permission and ownership change policy for Pods
+FEATURE STATE: Kubernetes v1.23 [stable]
 By default, Kubernetes recursively changes ownership and permissions for the contents of each volume to match the fsGroup specified in a Pod's securityContext when that volume is mounted. For large volumes, checking and changing ownership and permissions can take a lot of time, slowing Pod startup. You can use the fsGroupChangePolicy field inside a securityContext to control the way that Kubernetes checks and manages ownership and permissions for a volume.
 fsGroupChangePolicy - fsGroupChangePolicy defines behavior for changing ownership and permission of the volume before being exposed inside a Pod. This field only applies to volume types that support fsGroup controlled ownership and permissions. This field has two possible values:
 - OnRootMismatch: Only change permissions and ownership if the permission and the ownership of root directory does not match with expected permissions of the volume. This could help shorten the time it takes to change ownership and permission of a volume.
@@ -141,6 +143,7 @@ For example:
       fsGroupChangePolicy: "OnRootMismatch"
 This field has no effect on ephemeral volume types such as secret, configMap, and emptyDir.
 ## Delegating volume permission and ownership change to CSI driver
+FEATURE STATE: Kubernetes v1.26 [stable]
 If you deploy a Container Storage Interface (CSI) driver which supports the VOLUME_MOUNT_GROUP NodeServiceCapability, the process of setting file ownership and permissions based on the fsGroup specified in the securityContext will be performed by the CSI driver instead of Kubernetes. In this case, since Kubernetes doesn't perform any ownership and permission change, fsGroupChangePolicy does not take effect, and as specified by CSI, the driver is expected to mount the volume with the provided fsGroup, resulting in a volume that is readable/writable by the fsGroup.
 ## Set the security context for a Container
 To specify security settings for a Container, include the securityContext field in the Container manifest. The securityContext field is a SecurityContext object. Security settings that you specify for a Container apply only to the individual Container, and they override settings made at the Pod level when there is overlap. Container settings do not affect the Pod's Volumes.
@@ -244,6 +247,7 @@ To assign SELinux labels to a Container, include the seLinuxOptions field in the
         level: "s0:c123,c456"
 To assign SELinux labels, the SELinux security module must be loaded on the host operating system. On Windows and Linux worker nodes without SELinux support, this field and any SELinux feature gates described below have no effect.
 ### Efficient SELinux volume relabeling
+FEATURE STATE: Kubernetes v1.36 [stable]
 By default, Kubernetes applies the SELinux label to eligible volumes instantly by using a mount option -o context=<label>.
 To benefit from this speedup, all these conditions must be met:
 - Pod must use a PersistentVolumeClaim.
@@ -254,6 +258,7 @@ To benefit from this speedup, all these conditions must be met:
 - Or a volume that uses a CSI driver. The CSI driver must announce that it supports mounting with -o context by setting spec.seLinuxMount: true in its CSIDriver instance.
 When any of these conditions is not met, SELinux relabelling happens another way: the container runtime recursively changes the SELinux label for all inodes (files and directories) in the volume. Calling out explicitly, this applies to Kubernetes ephemeral volumes like secret, configMap and projected, and all volumes whose CSIDriver instance does not explicitly announce mounting with -o context.
 When this speedup is used, all Pods that use the same applicable volume concurrently on the same node must have the same SELinux label. A Pod with a different SELinux label will fail to start and will be ContainerCreating until all Pods with other SELinux labels that use the volume are deleted.
+FEATURE STATE: Kubernetes v1.36 [stable]
 For Pods that want to opt-out from relabeling using mount options, they can set spec.securityContext.seLinuxChangePolicy to Recursive. This is required when multiple pods share a single volume on the same node, but they run with different SELinux labels that allows simultaneous access to the volume. For example, a privileged pod running with label spc_t and an unprivileged pod running with the default label container_file_t. With unset spec.securityContext.seLinuxChangePolicy (or with the default value MountOption), only one of such pods is able to run on a node, the other one gets ContainerCreating with error conflicting SELinux labels of volume <name of the volume>: <label of the running pod> and <label of the pod that can't start>.
 #### SELinuxWarningController
 To make it easier to identify Pods that are affected by the change in SELinux volume relabeling, a new controller called SELinuxWarningController has been introduced in kube-controller-manager. It is disabled by default and can be enabled by either setting the --controllers=*,selinux-warning-controller command line flag, or by setting genericControllerManagerConfiguration.controllers field in KubeControllerManagerConfiguration. This controller requires SELinuxChangePolicy feature gate to be enabled.
@@ -268,6 +273,7 @@ The following feature gates control the behavior of SELinux volume relabeling:
 - SELinuxChangePolicy: enables spec.securityContext.seLinuxChangePolicy field in Pod and related SELinuxWarningController in kube-controller-manager. This can be used to opt-out Pods from the mount optimization when multiple Pods with different SELinux labels share a volume. GA since 1.36.
 - SELinuxMount: enables the optimization for all eligible volumes. GA since 1.37. When upgrading from older Kubernetes versions where SELinuxMount was disabled by default, we recommend enabling SELinuxChangePolicy feature gate + SELinuxWarningController first to check the impact of the change.
 ## Managing access to the /proc filesystem
+FEATURE STATE: Kubernetes v1.36 [stable]
 For runtimes that follow the OCI runtime specification, containers default to running in a mode where there are multiple paths that are both masked and read-only. The result of this is the container has these paths present inside the container's mount namespace, and they can function similarly to if the container was an isolated host, but the container process cannot write to them. The list of masked and read-only paths are as follows:
 - Masked Paths:
 - /proc/asound
@@ -294,6 +300,7 @@ The securityContext field procMount allows a user to request a container's /proc
       procMount: Unmasked
 Setting procMount to Unmasked requires the spec.hostUsers value in the pod spec to be false. In other words: a container that wishes to have an Unmasked /proc or unmasked /sys must also be in a user namespace. Kubernetes v1.12 to v1.29 did not enforce that requirement.
 ## Configure cgroup options for a Container
+FEATURE STATE: Kubernetes v1.38 [alpha]
 By default, a container sees the cgroup filesystem at /sys/fs/cgroup as read-only. A container with a writable cgroup filesystem can run nested containers, or divide its own resources between the processes it runs.
 The cgroupOptions field in a container's securityContext controls how the container runtime mounts the cgroup filesystem for that container. Its mountMode field takes one of these values:
 - ReadWrite: the container can create and manage cgroups within its own cgroup subtree. The resource limits Kubernetes sets on the container still apply.

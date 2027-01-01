@@ -17,6 +17,7 @@ Before you learn about volumes, PersistentVolumes, and PersistentVolumeClaim, yo
 Kubernetes supports many types of volumes. A Pod can use any number of volume types simultaneously. Ephemeral volume types have a lifetime linked to a specific Pod, but persistent volumes exist beyond the lifetime of any individual Pod. When a Pod ceases to exist, Kubernetes destroys ephemeral volumes; however, Kubernetes does not destroy persistent volumes. For any kind of volume in a given Pod, data is preserved across container restarts.
 At its core, a volume is a directory, possibly with some data in it, which is accessible to the containers in a pod. How that directory comes to be, the medium that backs it, and the contents of it are determined by the particular volume type used.
 To use a volume, specify the volumes to provide for the Pod in .spec.volumes and declare where to mount those volumes into containers in .spec.containers[*].volumeMounts.
+FEATURE STATE: Kubernetes v1.38 [alpha]
 When the DynamicNodeLocalEphemeralVolumes feature gate is enabled, you can dynamically add and remove node-local ephemeral volumes (emptyDir, configMap, secret, projected, and image) on a running Pod via the Pod /dynamic subresource without recreating the Pod. For details, see Dynamically Add and Remove Ephemeral Volumes.
 When a Pod is launched, a process in the container sees a filesystem view composed from the initial contents of the container image, plus volumes (if defined) mounted inside the container. The process sees a root filesystem that initially matches the contents of the container image. Any writes to within that filesystem hierarchy, if allowed, affect what that process views when it performs a subsequent filesystem access. Volumes are mounted at specified paths within the container filesystem. For each container defined within a Pod, you must independently specify where to mount each volume that the container uses.
 Volumes cannot mount within other volumes (but see Using subPath for a related mechanism). Also, a volume cannot contain a hard link to anything in a different volume.
@@ -91,6 +92,7 @@ The PHP application's code and assets map to the volume's html folder and the My
           persistentVolumeClaim:
             claimName: my-lamp-site-data
 ### Using subPath with expanded environment variables
+FEATURE STATE: Kubernetes v1.17 [stable]
 Use the subPathExpr field to construct subPath directory names from downward API environment variables. The subPath and subPathExpr properties are mutually exclusive.
 In this example, a Pod uses subPathExpr to create a directory pod1 within the hostPath volume /var/log/pods. The hostPath volume takes the Pod name from the downwardAPI. The host directory /var/log/pods/pod1 is mounted at /logs in the container.
     apiVersion: v1
@@ -148,15 +150,19 @@ The following fields are available to storage administrators to configure a CSI 
 - nodePublishSecretRef: A reference to the secret object containing sensitive information to pass to the CSI driver to complete the CSI NodePublishVolume call. This field is optional and may be empty if no secret is required. If the secret object contains more than one secret, all secrets are passed.
 - nodeStageSecretRef: A reference to the secret object containing sensitive information to pass to the CSI driver to complete the CSI NodeStageVolume call. This field is optional and may be empty if no secret is required. If the Secret contains more than one secret, all secrets are passed.
 #### CSI raw block volume support
+FEATURE STATE: Kubernetes v1.18 [stable]
 Vendors with external CSI drivers can implement raw block volume support in Kubernetes workloads.
 You can set up your PersistentVolume/PersistentVolumeClaim with raw block volume support as usual, without any CSI-specific changes.
 #### CSI ephemeral volumes
+FEATURE STATE: Kubernetes v1.25 [stable]
 You can directly configure CSI volumes within the Pod specification. Volumes specified in this way are ephemeral and do not persist across Pod restarts. See Ephemeral Volumes for more information.
 For more information on how to develop a CSI driver, refer to the kubernetes-csi documentation
 #### Windows CSI proxy
+FEATURE STATE: Kubernetes v1.22 [stable]
 CSI node plugins need to perform various privileged operations like scanning of disk devices and mounting of file systems. These operations differ for each host operating system. For Linux worker nodes, containerized CSI node plugins are typically deployed as privileged containers. For Windows worker nodes, privileged operations for containerized CSI node plugins are supported using csi-proxy, a community-managed, stand-alone binary that needs to be pre-installed on each Windows node.
 For more details, refer to the deployment guide of the CSI plugin you wish to deploy.
 #### Migrating to CSI drivers from in-tree plugins
+FEATURE STATE: Kubernetes v1.25 [stable]
 The CSIMigration feature directs operations against existing in-tree plugins to corresponding CSI plugins (which are expected to be installed and configured). As a result, operators do not have to make any configuration changes to existing Storage Classes, PersistentVolumes, or PersistentVolumeClaims (referring to in-tree plugins) when transitioning to a CSI driver that supersedes an in-tree plugin.
 Existing PVs created by an in-tree volume plugin can still be used in the future without any configuration changes, even after the migration to CSI is completed for that volume type, and even after you upgrade to a version of Kubernetes that doesn't have compiled-in support for that kind of storage.
 As part of that migration, you - or another cluster administrator - must have installed and configured the appropriate CSI driver for that storage. The core of Kubernetes does not install that software for you.
@@ -164,6 +170,7 @@ After that migration, you can also define new PVCs and PVs that refer to the leg
 The operations and features that are supported include: provisioning/delete, attach/detach, mount/unmount, and resizing of volumes.
 In-tree plugins that support CSIMigration and have a corresponding CSI driver implemented are listed in Removed volume types.
 ### flexVolume (deprecated)
+FEATURE STATE: Kubernetes v1.23 [deprecated]
 FlexVolume is an out-of-tree plugin interface that uses an exec-based model to interface with storage drivers. The FlexVolume driver binaries must be installed in a pre-defined volume plugin path on each node, and in some cases, the control plane nodes as well.
 Pods interact with FlexVolume drivers through the flexVolume in-tree volume plugin.
 The following FlexVolume plugins, deployed as PowerShell scripts on the host, support Windows nodes:
@@ -190,6 +197,7 @@ Bidirectional mount propagation can be dangerous. It can damage the host operati
 A mount can be made read-only by setting the .spec.containers[*].volumeMounts[*].readOnly field to true. This does not make the volume itself read-only, but that specific container will not be able to write to it. Other containers in the Pod may mount the same volume as read-write.
 On Linux, read-only mounts are not recursively read-only by default. For example, consider a Pod that mounts the hosts /mnt as a hostPath volume. If there is another filesystem mounted read-write on /mnt/<SUBMOUNT> (such as tmpfs, NFS, or USB storage), the volume mounted into the container(s) will also have a writeable /mnt/<SUBMOUNT>, even if the mount itself was specified as read-only.
 ### Recursive read-only mounts
+FEATURE STATE: Kubernetes v1.33 [stable]
 Recursive read-only mounts can be enabled by setting the RecursiveReadOnlyMounts feature gate for kubelet and kube-apiserver, and setting the .spec.containers[*].volumeMounts[*].recursiveReadOnly field for a Pod.
 The allowed values are:
 - Disabled (default): no effect.
@@ -205,6 +213,7 @@ Example:
 When this property is recognized by kubelet and kube-apiserver, the .status.containerStatuses[*].volumeMounts[*].recursiveReadOnly field is set to either Enabled or Disabled.
 ## File owner
 ### User ownership (UID)
+FEATURE STATE: Kubernetes v1.38 [beta]
 For configMap, secret, downwardAPI and projected volumes, file user ownership (UID) can be configured using the defaultUser and user fields.
 When defaultUser is specified at the volume level, it sets the owner UID for all its data files at creation time. At the item level, the user field controls owner UID of an individual file and takes precedence over defaultUser.
 Example:
@@ -262,6 +271,7 @@ OCI-level:
 - runc, since v1.1
 - crun, since v1.8.6
 ## Bind mount options
+FEATURE STATE: Kubernetes v1.37 [alpha]
 The .spec.containers[*].volumeMounts[*].bindMountOptions field lets you apply security-related Linux bind mount flags to any volume mount. The allowed values are:
 - noexec - prevents execution of binaries on the mounted volume
 - nodev - ignores device special files on the mounted volume

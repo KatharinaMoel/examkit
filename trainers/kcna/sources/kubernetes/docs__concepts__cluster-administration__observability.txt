@@ -18,6 +18,7 @@ Figure 2. Components of a typical Kubernetes metrics pipeline.
 For multi-cluster or multi-cloud visibility, distributed time series databases (for example Thanos or Cortex) can complement Prometheus.
 See Common observability tools - metrics tools for metrics scrapers and time series databases.
 ### Metrics API
+FEATURE STATE: Kubernetes v1.37 [stable]
 The Kubernetes Metrics API provides CPU and memory resource usage for nodes and Pods. The kubectl top command and components such as the HorizontalPodAutoscaler and VerticalPodAutoscaler use this API.
 kubectl top supports both metrics.k8s.io/v1 and metrics.k8s.io/v1beta1. It prefers v1 when that version is available and falls back to v1beta1. In Kubernetes v1.37, the HorizontalPodAutoscaler controller supports only metrics.k8s.io/v1beta1; support for metrics.k8s.io/v1 is planned but is not available yet.
 Unlike the component metrics endpoints described earlier, the Metrics API is served through the Kubernetes API aggregation layer. Your cluster must run Metrics Server or another implementation that provides the API. The Metrics API intentionally provides only the resource metrics needed for autoscaling and basic inspection; it is not a replacement for a full monitoring pipeline.

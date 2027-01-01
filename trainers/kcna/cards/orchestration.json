@@ -1319,7 +1319,7 @@
   "key": [
    "ReadWriteOncePod"
   ],
-  "quote": "ReadWriteOncePod : the volume can be mounted as read-write by a single Pod. Use ReadWriteOncePod access mode if you want to ensure that only one pod across the whole cluster can read that PVC or write to it.",
+  "quote": "ReadWriteOncePod : […] the volume can be mounted as read-write by a single Pod. Use ReadWriteOncePod access mode if you want to ensure that only one pod across the whole cluster can read that PVC or write to it.",
   "src": "source:kubernetes/docs__concepts__storage__persistent-volumes.txt",
   "p": 3,
   "covers": [

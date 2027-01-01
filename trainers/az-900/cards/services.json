@@ -307,22 +307,6 @@
   ]
  },
  {
-  "id": "az9-dc-vs-on-premises",
-  "deck": "services",
-  "q": "How does an Azure datacenter compare with an on-premises datacenter?",
-  "a": "It is similar, but at a much larger scale.",
-  "key": [
-   "similar",
-   "much larger scale"
-  ],
-  "quote": "The physical infrastructure for Azure starts with datacenters. These datacenters are facilities with servers arranged in racks, with dedicated power, cooling, and networking infrastructure — similar to an on-premises datacenter, but at a much larger scale.",
-  "src": "source:ms-learn/wwl-azure__describe-core-architectural-components-of-azure__5-describe-azure-physical-infrastructure.txt",
-  "p": 3,
-  "covers": [
-   "2.3"
-  ]
- },
- {
   "id": "az9-dc-no-direct-interaction",
   "deck": "services",
   "q": "Can you pick an individual Azure datacenter and work with it directly? How are datacenters organized instead?",
@@ -960,8 +944,8 @@
  {
   "id": "az9-vm-data-disk-restart",
   "deck": "services",
-  "q": "Which of these requires a restart of the virtual machine: swapping the OS disk or adding a data disk?",
-  "a": "Swapping the OS disk. A data disk can be added without a restart.",
+  "q": "You want to swap the OS disk of a virtual machine and add a data disk. What does this mean for the VM's availability during each change?",
+  "a": "Swapping the OS disk requires a restart of the virtual machine. A data disk can be added without a restart.",
   "key": [
    "OS disk swap: restart",
    "data disk: no restart"

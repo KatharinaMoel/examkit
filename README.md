@@ -62,7 +62,7 @@ or table cells; up to three passages of the same file, joined by ` […] `) and 
 has no source, or a source has no checked open licence. `sources.json` names title, address, licence, attribution and revision of each
 snapshot; the page shows them under every answer. `"notice"` (required) is the line that says the trainer is unofficial.
 
-A machine can check that a quote is verbatim, not that it proves the answer. That is checked by readers who did not write the card;
+A machine can check that a quote is verbatim, not that it proves the answer. That is checked by AI agents that did not write the card (no human expert has reviewed all cards);
 the result of the last check of 50 random cards is in `trainers/<id>/review.json` and on the overview page.
 
 ```bash
@@ -71,7 +71,8 @@ python3 engine/site.py trainers                     # build all trainers and the
 ```
 
 The trainers in `trainers/` are unofficial study aids. Their questions are our own; none comes from an exam or a question catalogue. Only the
-quoted snapshots are in the repository, under the licence named in `sources.json` (CC BY 4.0, US public domain, German law texts).
+quoted snapshots are in the repository. They are converted to plain text (markup, images and navigation removed, variables resolved), and `[…]` in a
+quote marks an omission. Licences: see [trainers/LICENSES.md](trainers/LICENSES.md).
 
 ## Math
 

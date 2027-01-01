@@ -23,6 +23,7 @@ When enabled, requests that are not rejected by other configured authentication 
 For example, on a server with token authentication configured, and anonymous access enabled, a request providing an invalid bearer token would receive a 401 Unauthorized error. A request providing no bearer token would be treated as an anonymous request.
 Anonymous access is enabled by default if an authorization mode other than AlwaysAllow is used; you can disable it by passing the --anonymous-auth=false command line option to the API server. The built-in ABAC and RBAC authorizers require explicit authorization of the system:anonymous user or the system:unauthenticated group; if you have legacy policy rules (from Kubernetes version 1.5 or earlier), those legacy rules that grant access to the * user or * group do not automatically allow access to anonymous users.
 ### Anonymous authenticator configuration
+FEATURE STATE: Kubernetes v1.34 [stable]
 The AuthenticationConfiguration can be used to configure the anonymous authenticator. If you set the anonymous field in the AuthenticationConfiguration file then you cannot set the --anonymous-auth command line option.
 The main advantage of configuring anonymous authenticator using the authentication configuration file is that in addition to enabling and disabling anonymous authentication you can also configure which endpoints support anonymous authentication.
 A sample authentication configuration file is below:
@@ -59,6 +60,7 @@ Kubernetes 1.38 does not support certificate revocation. Any certificate that is
 ##### Username mapping
 Kubernetes expects a client certificate that contains a commonName (OID 2.5.4.3) attribute, that is used as the username of the subject.
 ##### User ID mapping
+FEATURE STATE: Kubernetes v1.34 [beta]
 To use this feature, the certificate must have the attribute 1.3.6.1.4.1.57683.2 included, and the AllowParsingUserUIDFromCertAuth feature gate must be enabled (it is on by default).
 Kubernetes can parse an optional user UID from a certificate. UID is different from user name; it is an opaque value with a meaning defined by the person who requested the certificate, or alternatively by whoever has set the certificate approval rules.
 For example, the UID could be 1042 (a simple integer) in one cluster, but another certificate might use d3f77937-ec82-4f16-8010-61821abe315a (a UUID) as the UID.
@@ -76,6 +78,7 @@ You could use the openssl command line tool to generate a certificate signing re
     openssl req -new -key alovelace.pem -out alovelace-csr.pem -subj "/CN=alovelace/O=app1/O=app2"
 This would create a signing request for the username "alovelace", belonging to two groups, "app1" and "app2". You could then have that signing request be signed by your cluster's client trust certificate authority to obtain a certificate you can use for client authentication to your cluster.
 ### Bootstrap tokens
+FEATURE STATE: Kubernetes v1.18 [stable]
 To allow for streamlined bootstrapping for new clusters, Kubernetes includes a dynamically-managed Bearer token type called a Bootstrap Token. These tokens are stored as Secrets in the kube-system namespace, where they can be dynamically managed and created. Controller Manager contains a TokenCleaner controller that deletes bootstrap tokens as they expire.
 The tokens are of the form [a-z0-9]{6}.[a-z0-9]{16}. The first component is a Token ID and the second component is the Token Secret. You specify the token in an HTTP header as follows:
     Authorization: Bearer 781292.db7bc3a58fc5f07e
@@ -133,6 +136,7 @@ The minimum valid JWT payload must contain the following claims:
       "<username-claim>": "user"      // this is the username claim configured in the claimMappings.username.claim or claimMappings.username.expression
     }
 #### JWT egress selector type
+FEATURE STATE: Kubernetes v1.34 [beta]
 The egressSelectorType field in the JWT issuer configuration allows you to specify which egress selector should be used for sending all traffic related to the issuer (discovery, JWKS, distributed claims, etc). This feature requires the StructuredAuthenticationConfigurationEgressSelector feature gate to be enabled.
 #### OpenID Connect tokens
 OpenID Connect is a flavor of OAuth2 supported by some OAuth2 providers, notably Microsoft Entra ID, Salesforce, and Google. The protocol's main extension of OAuth2 is an additional field returned with the access token called an ID Token. This token is a JSON Web Token (JWT) with well known fields, such as a user's email, signed by the server.
@@ -165,6 +169,7 @@ To enable the plugin, configure the following command line arguments for the API
 | --oidc-ca-file | The path to the certificate for the CA that signed your identity provider's web certificate. Defaults to the host's root CAs. | /etc/kubernetes/ssl/kc-ca.pem | No |
 | --oidc-signing-algs | The signing algorithms accepted. Default is RS256. Allowed values are: RS256, RS384, RS512, ES256, ES384, ES512, PS256, PS384, PS512. Values are defined by RFC 7518 https://tools.ietf.org/html/rfc7518#section-3.1. | RS512 | No |
 ##### Authentication configuration from a file
+FEATURE STATE: Kubernetes v1.34 [stable]
 The configuration file approach allows you to configure multiple JWT authenticators, each with a unique issuer.url and issuer.discoveryURL. The configuration file even allows you to specify CEL expressions to map claims to user attributes, and to validate claims and user information. The API server also automatically reloads the authenticators when the configuration file is modified. You can use apiserver_authentication_config_controller_automatic_reload_last_timestamp_seconds metric to monitor the last time the configuration was reloaded by the API server.
 You must specify the path to the authentication configuration using the --authentication-config command line argument to the API server. If you want to use command line arguments instead of the configuration file, those will continue to work as-is. To access the new capabilities like configuring multiple authenticators, setting multiple audiences for an issuer, switch to using the configuration file.
 To use structured authentication, specify the --authentication-config command line argument to the kube-apiserver. An example of the structured authentication configuration file is shown below.
@@ -706,6 +711,7 @@ You should read the documentation about configuring an authenticating proxy befo
 --requestheader-group-headers : Optional; case-insensitive. Header names to check, in order, for the user's groups. X-Remote-Group is suggested. All values in all specified headers are used as group names.
 --requestheader-extra-headers-prefix : Optional; case-insensitive. Header prefixes to look for to determine extra information about the user. X-Remote-Extra- is suggested. Extra data is typically used by the configured authorization plugin(s). Any headers beginning with any of the specified prefixes have the prefix removed. The remainder of the header name is lowercased and percent-decoded and becomes the extra key, and the header value is the extra value.
 ### Configuration via configuration file
+FEATURE STATE: Kubernetes v1.34 [stable]
 When you specify the --authentication-config command line argument to the kube-apiserver, the API server loads a file at the path you specify, and uses the contents of that file to configure authentication.
 The contents of that file can be changed while the API server is running and, if you do that, the API server re-reads the file afterwards.
 Modifications to this file should be done in an atomic way (for example: writing to a peer temporary file, then renaming the temporary file to replace this file).
@@ -718,6 +724,7 @@ Here is an example of a Kubernetes (structured) authentication configuration fil
 # Check and amend this before you use it in your own cluster!
 # apiVersion: apiserver.config.k8s.io/v1 kind: AuthenticationConfiguration anonymous: enabled: false
 ## client-go credential plugins
+FEATURE STATE: Kubernetes v1.22 [stable]
 k8s.io/client-go and tools using it such as kubectl and kubelet are able to execute an external command to receive user credentials.
 This feature is intended for client side integrations with authentication protocols not natively supported by k8s.io/client-go (LDAP, Kerberos, OAuth2, SAML, etc.). The plugin implements the protocol specific logic, then returns opaque credentials to use. Almost all credential plugin use cases require a server side component with support for the webhook token authenticator to interpret the credential format produced by the client plugin.
 Earlier versions of kubectl included built-in support for authenticating to AKS and GKE, but this is no longer present.
@@ -973,6 +980,7 @@ To enable the exec plugin to obtain cluster-specific information, set provideClu
       }
     }
 ## API access to authentication information for a client
+FEATURE STATE: Kubernetes v1.28 [stable]
 You can use the SelfSubjectReview API to find out how your Kubernetes cluster maps your authentication information to identify you as a client. This works whether you are authenticating as a user (typically representing a real person) or as a ServiceAccount.
 In a typical Kubernetes cluster, all authenticated users can create SelfSubjectReviews. Access to do this is allowed by the built-in system:basic-user ClusterRole.
 The ability for a client to learn its own identity is extremely useful when troubleshooting a complicated authentication flow that is used in a Kubernetes cluster; for example, if you use webhook token authentication or an authenticating proxy.

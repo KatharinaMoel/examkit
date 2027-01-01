@@ -31,12 +31,14 @@ You can set the .spec.volumeClaimTemplates field to create a PersistentVolumeCla
 - The StorageClass specified for the volume claim is set up to use dynamic provisioning.
 - The cluster already contains a PersistentVolume with the correct StorageClass and sufficient available storage space.
 ### Minimum ready seconds
+FEATURE STATE: Kubernetes v1.25 [stable]
 .spec.minReadySeconds is an optional field that specifies the minimum number of seconds for which a newly created Pod should be running and ready without any of its containers crashing, for it to be considered available. This is used to check progression of a rollout when using a Rolling Update strategy. This field defaults to 0 (the Pod will be considered available as soon as it is ready). To learn more about when a Pod is considered ready, see Container Probes.
 ## Pod Identity
 StatefulSet Pods have a unique identity that consists of an ordinal, a stable network identity, and stable storage. The identity sticks to the Pod, regardless of which node it's (re)scheduled on.
 ### Ordinal Index
 For a StatefulSet with N replicas, each Pod in the StatefulSet will be assigned an integer ordinal, that is unique over the Set. By default, pods will be assigned ordinals from 0 up through N-1. The StatefulSet controller will also add a pod label with this index: apps.kubernetes.io/pod-index.
 ### Start ordinal
+FEATURE STATE: Kubernetes v1.31 [stable]
 .spec.ordinals is an optional field that allows you to configure the integer ordinals assigned to each Pod. It defaults to nil. Within the field, you can configure the following options:
 - .spec.ordinals.start: If the .spec.ordinals.start field is set, Pods will be assigned ordinals from .spec.ordinals.start up through .spec.ordinals.start + .spec.replicas - 1.
 ### Stable Network ID
@@ -57,6 +59,7 @@ For each VolumeClaimTemplate entry defined in a StatefulSet, each Pod receives o
 ### Pod Name Label
 When the StatefulSet controller creates a Pod, it adds a label, statefulset.kubernetes.io/pod-name, that is set to the name of the Pod. This label allows you to attach a Service to a specific Pod in the StatefulSet.
 ### Pod index label
+FEATURE STATE: Kubernetes v1.32 [stable]
 When the StatefulSet controller creates a Pod, the new Pod is labelled with apps.kubernetes.io/pod-index. The value of this label is the ordinal index of the Pod. This label allows you to route traffic to a particular pod index, filter logs/metrics using the pod index label, and more. Note the feature gate PodIndexLabel is enabled and locked by default for this feature, in order to disable it, users will have to use server emulated version v1.31.
 ## Deployment and Scaling Guarantees
 - For a StatefulSet with N replicas, when Pods are being deployed, they are created sequentially, in order from {0..N-1}.
@@ -78,13 +81,15 @@ For rolling updates when .spec.updateStrategy.rollingUpdate.maxUnavailable is gr
 A StatefulSet's .spec.updateStrategy field allows you to configure and disable automated rolling updates for containers, labels, resource request/limits, and annotations for the Pods in a StatefulSet. There are three possible values:
 OnDelete : When a StatefulSet's .spec.updateStrategy.type is set to OnDelete, the StatefulSet controller will not automatically update the Pods in a StatefulSet. Users must manually delete Pods to cause the controller to create new Pods that reflect modifications made to a StatefulSet's .spec.template.
 RollingUpdate : The RollingUpdate update strategy implements automated, rolling updates for the Pods in a StatefulSet. This is the default update strategy.
-Recreate : The Recreate update strategy deletes all of the StatefulSet's Pods before creating new Pods that reflect modifications made to a StatefulSet's .spec.template. This strategy is controlled by the StatefulSetRecreateStrategy feature gate, which is enabled by default. See Recreate for details.
+Recreate : FEATURE STATE: Kubernetes v1.38 [beta]
+The Recreate update strategy deletes all of the StatefulSet's Pods before creating new Pods that reflect modifications made to a StatefulSet's .spec.template. This strategy is controlled by the StatefulSetRecreateStrategy feature gate, which is enabled by default. See Recreate for details.
 ## Rolling Updates
 When a StatefulSet's .spec.updateStrategy.type is set to RollingUpdate, the StatefulSet controller will delete and recreate each Pod in the StatefulSet. It will proceed in the same order as Pod termination (from the largest ordinal to the smallest), updating each Pod one at a time.
 The Kubernetes control plane waits until an updated Pod is Running and Ready prior to updating its predecessor. If you have set .spec.minReadySeconds (see Minimum Ready Seconds), the control plane additionally waits that amount of time after the Pod turns ready, before moving on.
 ### Partitioned rolling updates
 The RollingUpdate update strategy can be partitioned, by specifying a .spec.updateStrategy.rollingUpdate.partition. If a partition is specified, all Pods with an ordinal that is greater than or equal to the partition will be updated when the StatefulSet's .spec.template is updated. All Pods with an ordinal that is less than the partition will not be updated, and, even if they are deleted, they will be recreated at the previous version. If a StatefulSet's .spec.updateStrategy.rollingUpdate.partition is greater than its .spec.replicas, updates to its .spec.template will not be propagated to its Pods. In most cases you will not need to use a partition, but they are useful if you want to stage an update, roll out a canary, or perform a phased roll out.
 ### Maximum unavailable Pods
+FEATURE STATE: Kubernetes v1.37 [beta]
 You can control the maximum number of Pods that can be unavailable during an update by specifying the .spec.updateStrategy.rollingUpdate.maxUnavailable field. The value can be an absolute number (for example, 5) or a percentage of desired Pods (for example, 10%). Absolute number is calculated from the percentage value by rounding it up. This field cannot be 0. The default setting is 1.
 This field applies to all Pods in the range 0 to replicas - 1. If there is any unavailable Pod in the range 0 to replicas - 1, it will be counted towards maxUnavailable.
 ### Forced rollback
@@ -93,6 +98,7 @@ If you update the Pod template to a configuration that never becomes Running and
 In this state, it's not enough to revert the Pod template to a good configuration. Due to a known issue, StatefulSet will continue to wait for the broken Pod to become Ready (which never happens) before it will attempt to revert it back to the working configuration.
 After reverting the template, you must also delete any Pods that StatefulSet had already attempted to run with the bad configuration. StatefulSet will then begin to recreate the Pods using the reverted template.
 ## Recreate
+FEATURE STATE: Kubernetes v1.38 [beta]
 When a StatefulSet's .spec.updateStrategy.type is set to Recreate, the StatefulSet controller deletes all of the StatefulSet's Pods at once and waits for them to terminate completely before creating any new Pods from the updated .spec.template. Unlike RollingUpdate, the old and new revisions of a Pod are never running at the same time, so this strategy incurs downtime for the duration of the update. This mirrors the Recreate strategy of Deployments and is useful for applications that cannot run two versions concurrently, such as workloads that require exclusive access to a shared resource or that use an on-disk format that is incompatible between versions.
 The deletion always removes every Pod together, regardless of the Pod Management Policy. Once all Pods have terminated, the new Pods are created according to that policy: with OrderedReady (the default) the Pods are recreated one at a time, in ascending ordinal order, waiting for each to become Running and Ready before creating the next; with Parallel all of the Pods are recreated at once.
 This feature is in beta, and the StatefulSetRecreateStrategy feature gate is enabled by default. To turn off this strategy, disable the feature gate on both the kube-controller-manager and the kube-apiserver.
@@ -147,6 +153,7 @@ To view associated ControllerRevisions:
 - Using revisions as a backup mechanism (use actual backup tools).
 - Setting revisionHistoryLimit: 0 (disables rollback capability).
 ## PersistentVolumeClaim retention
+FEATURE STATE: Kubernetes v1.32 [stable]
 The optional .spec.persistentVolumeClaimRetentionPolicy field controls if and how PVCs are deleted during the lifecycle of a StatefulSet. You must enable the StatefulSetAutoDeletePVC feature gate on the API server and the controller manager to use this field. Once enabled, there are two policies you can configure for each StatefulSet:
 whenDeleted : Configures the volume retention behavior that applies when the StatefulSet is deleted.
 whenScaled : Configures the volume retention behavior that applies when the replica count of the StatefulSet is reduced; for example, when scaling down the set.

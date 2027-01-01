@@ -14,7 +14,7 @@
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 body{margin:0;background:var(--ground);color:var(--ink);font:17px/1.5 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
 .in{max-width:1080px;margin:0 auto;padding:0 16px}
-a{color:var(--accent)}button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--mark);outline-offset:2px}
+a{color:var(--accent)}button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--accent);outline-offset:2px}.bar :focus-visible,#frame header :focus-visible{outline-color:var(--mark)}
 .hero{background:var(--deep);color:var(--deepink);padding:20px 0 36px}
 .bar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px}.bar b{font-size:18px}
 .lang{background:none;border:1px solid currentColor;border-radius:8px;color:inherit;min-height:44px;padding:0 14px}
@@ -51,26 +51,27 @@ footer{margin:44px 0 32px;font-size:14.5px;color:var(--muted)}
   /*OWNER*/
   <h2 data-t="exams"></h2>
   <div class="exams" id="exams"></div>
+  <noscript><p>The trainers need JavaScript. / Die Trainer brauchen JavaScript.</p></noscript>
   <h2 data-t="how"></h2>
   <div class="how"><div><h3 data-t="how1"></h3><p data-t="how1t"></p></div><div><h3 data-t="how2"></h3><p data-t="how2t"></p></div><div><h3 data-t="how3"></h3><p data-t="how3t"></p></div></div>
   <footer><p data-t="foot"></p><p id="lic"></p></footer>
 </main>
-<div id="frame" hidden><header><button type="button" id="back" data-t="back"></button><span id="ftitle"></span></header><iframe id="if" title=""></iframe></div>
+<div id="frame" role="dialog" aria-modal="true" aria-labelledby="ftitle" hidden><header><button type="button" id="back" data-t="back"></button><span id="ftitle"></span></header><iframe id="if" title=""></iframe></div>
 <script id="data" type="application/json">/*DATA*/</script>
 <script>
 {
 const D = JSON.parse(document.getElementById('data').textContent), $ = i => document.getElementById(i);
 const TX = {
- en:{other:'Deutsch', h1:'Practise with proof', lead:'Free flashcards for exams. Under every answer stands the sentence it rests on: word for word from an official source, with link and licence.',
+ en:{other:'Deutsch', h1:'Practise with proof', lead:'Free, unofficial flashcards for exams. Under every answer stands the sentence it rests on: word for word from an official source, with link and licence.',
   cards:'cards', quotes:'quotes checked word for word', exn:'exams', exams:'Choose an exam', start:'Start', go:'Continue', back:'Back to all exams', show:'Show answer', next:'Another card', src:'Word for word in the source',
-  meta:'{cards} cards · {green} of {total} topics covered · cards in {l}', l_en:'English', l_de:'German', done:'{n} learned', checked:'Independent check on {date}: in {ok} of {n} random cards the quote alone proves the answer.', open:'Independent check still to come.',
-  how:'What you can rely on', how1:'Own questions', how1t:'No card comes from an exam or a question catalogue. All questions are written for free, official texts.', how2:'Checked quotes', how2t:'A program compares every quote with the source, character by character. A card with a wrong quote is not published.', how3:'Nothing to sign up for', how3t:'No account, no cost. Your progress stays in this browser; you can save it as a file.',
-  foot:'Unofficial study aids, written and checked with AI. Not affiliated with any exam provider. Exam names only say what the cards are about. Rules and exam content change: check the official description before you register.', lic:'Licences of the quoted sources: '},
- de:{other:'English', h1:'Lernen mit Beleg', lead:'Kostenlose Lernkarten für Prüfungen. Unter jeder Antwort steht der Satz, auf dem sie beruht: wörtlich aus einer offiziellen Quelle, mit Link und Lizenz.',
+  meta:'{cards} cards · cards for {green} of {total} topics · cards in {l}', l_en:'English', l_de:'German', done:'{n} learned', checked:'Separate AI check on {date}: in {ok} of {n} random cards the quote alone proves the answer. It also found {found} of {planted} cards falsified on purpose.', open:'Separate AI check still to come.',
+  how:'What you can rely on', how1:'Own questions', how1t:'No card was taken from an exam or a question catalogue. An AI wrote the questions from free, official texts.', how2:'Checked quotes', how2t:'A program compares every quote word for word with a saved copy of the source. A card with a wrong quote is not published.', how3:'Nothing to sign up for', how3t:'No account, no cost. Your progress stays in this browser; you can save it as a file.',
+  foot:'Unofficial study aids, written and checked with AI; no human expert has reviewed all cards. Source texts were converted to plain text, “[…]” marks omissions. Not affiliated with any exam provider. Exam names only say what the cards are about. Rules and exam content change: check the official description before you register.', lic:'Licences of the quoted sources: '},
+ de:{other:'English', h1:'Lernen mit Beleg', lead:'Kostenlose, inoffizielle Lernkarten für Prüfungen. Unter jeder Antwort steht der Satz, auf dem sie beruht: wörtlich aus einer offiziellen Quelle, mit Link und Lizenz.',
   cards:'Karten', quotes:'Zitate wörtlich geprüft', exn:'Prüfungen', exams:'Prüfung wählen', start:'Starten', go:'Weiterlernen', back:'Zurück zur Übersicht', show:'Antwort zeigen', next:'Andere Karte', src:'Wörtlich in der Quelle',
-  meta:'{cards} Karten · {green} von {total} Themen abgedeckt · Karten auf {l}', l_en:'Englisch', l_de:'Deutsch', done:'{n} gelernt', checked:'Unabhängige Kontrolle am {date}: Bei {ok} von {n} zufälligen Karten belegt das Zitat allein die Antwort.', open:'Unabhängige Kontrolle steht noch aus.',
-  how:'Worauf du dich verlassen kannst', how1:'Eigene Fragen', how1t:'Keine Karte stammt aus einer Prüfung oder einem Fragenkatalog. Alle Fragen sind zu freien, offiziellen Texten geschrieben.', how2:'Geprüfte Zitate', how2t:'Ein Programm vergleicht jedes Zitat Zeichen für Zeichen mit der Quelle. Eine Karte mit falschem Zitat wird nicht veröffentlicht.', how3:'Ohne Anmeldung', how3t:'Kein Konto, keine Kosten. Dein Lernstand bleibt in diesem Browser, du kannst ihn als Datei sichern.',
-  foot:'Inoffizielle Lernhilfen, mit KI geschrieben und geprüft. Nicht verbunden mit einem Prüfungsanbieter. Die Namen der Prüfungen sagen nur, worum es geht. Regeln und Prüfungsinhalte ändern sich: Lies vor der Anmeldung die offizielle Beschreibung.', lic:'Lizenzen der zitierten Quellen: '}};
+  meta:'{cards} Karten · Karten zu {green} von {total} Themen · Karten auf {l}', l_en:'Englisch', l_de:'Deutsch', done:'{n} gelernt', checked:'Getrennte KI-Kontrolle am {date}: Bei {ok} von {n} zufälligen Karten belegt das Zitat allein die Antwort. Auch {found} von {planted} absichtlich gefälschten Karten wurden gefunden.', open:'Getrennte KI-Kontrolle steht noch aus.',
+  how:'Worauf du dich verlassen kannst', how1:'Eigene Fragen', how1t:'Keine Karte wurde aus einer Prüfung oder einem Fragenkatalog übernommen. Eine KI hat die Fragen zu freien, offiziellen Texten geschrieben.', how2:'Geprüfte Zitate', how2t:'Ein Programm vergleicht jedes Zitat Wort für Wort mit einer gespeicherten Kopie der Quelle. Eine Karte mit falschem Zitat wird nicht veröffentlicht.', how3:'Ohne Anmeldung', how3t:'Kein Konto, keine Kosten. Dein Lernstand bleibt in diesem Browser, du kannst ihn als Datei sichern.',
+  foot:'Inoffizielle Lernhilfen, mit KI geschrieben und geprüft; kein Mensch mit Fachwissen hat alle Karten gelesen. Die Quellentexte sind in reinen Text umgewandelt, „[…]“ zeigt Auslassungen. Nicht verbunden mit einem Prüfungsanbieter. Die Namen der Prüfungen sagen nur, worum es geht. Regeln und Prüfungsinhalte ändern sich: Lies vor der Anmeldung die offizielle Beschreibung.', lic:'Lizenzen der zitierten Quellen: '}};
 let lang = (navigator.language||'').startsWith('de') ? 'de' : 'en'; try{ lang = localStorage.getItem('examkit-site-lang') || lang; }catch(e){}
 const esc = s => String(s).replace(/[&<>"']/g, c => '&#'+c.charCodeAt(0)+';');
 const t = (k, v={}) => TX[lang][k].replace(/\{(\w+)\}/g, (m, n) => v[n] ?? m), num = n => n.toLocaleString(lang);
@@ -80,8 +81,8 @@ let pick = 0, open = false;
 function demo(){
   const S = D.samples; if(!S.length){ $('demo').hidden = true; return; }
   const c = S[pick % S.length];
-  $('demo').innerHTML = `<small>${esc(c.exam)}</small><p class="q" lang="${c.lang}">${esc(c.q)}</p>` + (open
-    ? `<p lang="${c.lang}">${esc(c.a)}</p><figure><small>${t('src')}</small><blockquote lang="${c.lang}">${esc(c.quote)}</blockquote><figcaption><a href="${esc(c.source.url)}" target="_blank" rel="noopener">${esc(c.source.title)}</a> · ${esc(c.source.license)}</figcaption></figure><div class="row"><button class="btn alt" type="button" id="dn">${t('next')}</button></div>`
+  $('demo').innerHTML = `<small>${esc(c.exam)}</small><p class="q" lang="${esc(c.lang)}">${esc(c.q)}</p>` + (open
+    ? `<p lang="${esc(c.lang)}">${esc(c.a)}</p><figure><small>${t('src')}</small><blockquote lang="${esc(c.lang)}">${esc(c.quote)}</blockquote><figcaption><a href="${esc(c.source.url)}" target="_blank" rel="noopener">${esc(c.source.title)}</a> · ${esc(c.source.attribution)} · <a href="${esc(c.source.license_url)}" target="_blank" rel="noopener">${esc(c.source.license)}</a></figcaption></figure><div class="row"><button class="btn alt" type="button" id="dn">${t('next')}</button></div>`
     : `<div class="row"><button class="btn" type="button" id="ds">${t('show')}</button></div>`);
   if(open) $('dn').onclick = () => { pick++; open = false; demo(); $('ds').focus(); }; else $('ds').onclick = () => { open = true; demo(); $('dn').focus({preventScroll:true}); };
 }
@@ -92,7 +93,7 @@ function draw(){
   $('nums').innerHTML = [[num(D.exams.length), t('exn')], [num(all), t('cards')], ['100 %', t('quotes')]].map(([n, l]) => `<div><dt>${l}</dt><dd>${n}</dd></div>`).join('');
   $('exams').innerHTML = D.exams.map(e => { const n = learned(e), r = e.review;
     return `<article class="ex"><h3>${esc(e.title)}</h3><p>${esc(lang==='de' ? e.description_de||e.description : e.description)}</p>
-    <div><p class="meta">${t('meta', {cards: num(e.cards), green: e.covered, total: e.topics, l: t('l_'+e.lang)})}${n ? ' · '+t('done', {n}) : ''}</p><p class="meta">${r ? t('checked', {date: new Date(r.date+'T12:00').toLocaleDateString(lang), ok: r.supported, n: r.sample}) : t('open')}</p>${n ? `<div class="prog"><i style="width:${100*n/e.cards}%"></i></div>` : ''}</div>
+    <div><p class="meta">${t('meta', {cards: num(e.cards), green: e.covered, total: e.topics, l: t('l_'+e.lang)})}${n ? ' · '+t('done', {n}) : ''}</p><p class="meta">${r ? t('checked', {date: new Date(r.date+'T12:00').toLocaleDateString(lang), ok: r.supported, n: r.sample, found: r.found, planted: r.planted}) : t('open')}</p>${n ? `<div class="prog"><i style="width:${100*n/e.cards}%"></i></div>` : ''}</div>
     <a class="btn go" href="${D.embed ? '#' : ''}${esc(e.id)}${D.embed ? '' : '/'}" data-id="${esc(e.id)}" aria-label="${esc((begun(e) ? t('go') : t('start'))+': '+e.title)}">${begun(e) ? t('go') : t('start')}</a></article>`; }).join('');
   $('lic').textContent = t('lic') + D.licenses.join(', ') + '.';
   demo();
@@ -102,9 +103,11 @@ function route(){
   if(!D.embed) return;
   const e = D.exams.find(x => '#'+x.id === location.hash);
   $('frame').hidden = !e; document.body.style.overflow = e ? 'hidden' : '';
+  for(const x of document.querySelectorAll('.hero,main')) x.inert = !!e;
   if(e){ $('ftitle').textContent = e.title; $('if').title = e.title; if($('if').getAttribute('src') !== e.id+'/index.html') $('if').src = e.id+'/index.html'; $('back').focus(); } else { $('if').removeAttribute('src'); draw(); }
 }
 $('back').onclick = () => { const id = location.hash.slice(1); location.hash = 'exams'; setTimeout(() => document.querySelector(`[data-id="${CSS.escape(id)}"]`)?.focus(), 50); };
+addEventListener('keydown', ev => { if(ev.key==='Escape' && !$('frame').hidden) $('back').click(); });
 addEventListener('hashchange', route);
 $('lang').onclick = () => { lang = lang==='de' ? 'en' : 'de'; try{ localStorage.setItem('examkit-site-lang', lang); }catch(e){} draw(); };
 draw(); route();

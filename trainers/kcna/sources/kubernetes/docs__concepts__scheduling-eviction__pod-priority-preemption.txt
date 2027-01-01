@@ -1,4 +1,5 @@
 # Pod Priority and Preemption
+FEATURE STATE: Kubernetes v1.14 [stable]
 Pods can have priority. Priority indicates the importance of a Pod relative to other Pods. If a Pod cannot be scheduled, the scheduler tries to preempt (evict) lower priority Pods to make scheduling of the pending Pod possible.
 In a cluster where not all users are trusted, a malicious user could create Pods at the highest possible priorities, causing other Pods to be evicted/not get scheduled. An administrator can use ResourceQuota to prevent users from creating pods at high priorities.
 See limit Priority Class consumption by default for details.
@@ -26,6 +27,7 @@ The description field is an arbitrary string. It is meant to tell users of the c
     globalDefault: false
     description: "This priority class should be used for XYZ service pods only."
 ## Non-preempting PriorityClass
+FEATURE STATE: Kubernetes v1.24 [stable]
 Pods with preemptionPolicy: Never will be placed in the scheduling queue ahead of lower-priority pods, but they cannot preempt other pods. A non-preempting pod waiting to be scheduled will stay in the scheduling queue, until sufficient resources are free, and it can be scheduled. Non-preempting pods, like other pods, are subject to scheduler back-off. This means that if the scheduler tries these pods and they cannot be scheduled, they will be retried with lower frequency, allowing other pods with lower priority to be scheduled before them.
 Non-preempting pods may still be preempted by other, high-priority pods.
 preemptionPolicy defaults to PreemptLowerPriority, which will allow pods of that PriorityClass to preempt lower-priority pods (as is existing default behavior). If preemptionPolicy is set to Never, pods in that PriorityClass will be non-preempting.
@@ -57,8 +59,10 @@ The following YAML is an example of a Pod configuration that uses the PriorityCl
 ### Effect of Pod priority on scheduling order
 When Pod priority is enabled, the scheduler orders pending Pods by their priority and a pending Pod is placed ahead of other pending Pods with lower priority in the scheduling queue. As a result, the higher priority Pod may be scheduled sooner than Pods with lower priority if its scheduling requirements are met. If such Pod cannot be scheduled, the scheduler will continue and try to schedule other lower priority Pods.
 #### PodGroups and scheduling order
+FEATURE STATE: Kubernetes v1.37 [beta]
 When the GenericWorkload feature gate is enabled, PodGroups are interleaved with the standalone Pods in the scheduling queue. PodGroup object has its own priority field which is used for ordering with respect to other Pods and PodGroups. The details on how to set the priority of a PodGroup are available on the Pod Group Disruption and Priority page.
 #### CompositePodGroups and scheduling order
+FEATURE STATE: Kubernetes v1.38 [beta]
 When the CompositePodGroup feature gate is enabled, the scheduler treats the following objects as units of scheduling that can be enqueued:
 - Standalone Pods - Pods that are not part of any PodGroup,
 - Standalone PodGroups - PodGroups that do not specify spec.parentCompositePodGroupName,
@@ -67,6 +71,7 @@ These objects specify a priority field value of which is used to determine their
 ## Preemption
 When Pods are created, they go to a queue and wait to be scheduled. The scheduler picks a Pod from the queue and tries to schedule it on a Node. If no Node is found that satisfies all the specified requirements of the Pod, preemption logic is triggered for the pending Pod. Let's call the pending Pod P. Preemption logic tries to find a Node where removal of one or more Pods with lower priority than P would enable P to be scheduled on that Node. If such a Node is found, one or more lower priority Pods get evicted from the Node. After the Pods are gone, P can be scheduled on the Node.
 ### PodGroup preemption
+FEATURE STATE: Kubernetes v1.37 [beta]
 When the GenericWorkload feature gate is enabled, PodGroups can participate in preemption as either the initiator or the victim. When a PodGroup triggers preemption, it follows the workload-aware preemption logic to preempt other Pods and PodGroups to make room for itself. When a Pod triggers preemption, a PodGroup can become a victim. In that case the PodGroup priority field is used for ordering with respect to other potential victims and disruptionMode field is used to dictate the PodGroup disruption behavior. The detailed description of those fields is available on the Pod Group Disruption and Priority page.
 ### User exposed information
 When Pod P preempts one or more Pods on Node N, nominatedNodeName field of Pod P's status is set to the name of Node N. This field helps the scheduler track resources reserved for Pod P and also gives users information about preemptions in their clusters.
@@ -91,6 +96,7 @@ Suppose a Node N is being considered for preemption so that a pending Pod P can 
 If Pod Q were removed from its Node, the Pod anti-affinity violation would be gone, and Pod P could possibly be scheduled on Node N.
 We may consider adding cross Node preemption in future versions if there is enough demand and if we find an algorithm with reasonable performance.
 ### Preemption for in-place Pod resize
+FEATURE STATE: Kubernetes v1.38 [beta]
 When the InPlacePodVerticalScalingSchedulerPreemption feature gate is enabled, preemption also applies when a running Pod's in-place resize request is Deferred (meaning the requested resize is temporarily not possible, but might become feasible later) due to insufficient node capacity. For details on resize states, see Pod resize status.
 If a higher-priority Pod cannot be resized in-place because its node lacks available CPU or memory, kube-scheduler attempts to preempt lower-priority Pods on that node to free up the required capacity.
 Preemption for in-place Pod resize differs from standard Pod placement preemption in several key ways:
@@ -127,6 +133,7 @@ Constraints and validation rules:
 - Max items: The list can contain a maximum of 20 entries.
 - Non-empty list: The policy is honored (preemption is disabled) if the list contains at least one entry. If the list is empty or the podPreemptionPolicy field is omitted, preemption for in-place resize is enabled on the node.
 ### Preemption for Dynamic Resource Allocation (DRA)
+FEATURE STATE: Kubernetes v1.38 [alpha]
 By default, kube-scheduler does not preempt lower-priority Pods to free devices allocated through Dynamic Resource Allocation (DRA). When the DRAPreemption feature gate is enabled on kube-scheduler, the scheduler can preempt lower-priority Pods that hold exclusively allocated, node-local DRA devices using Pod-owned ResourceClaims (such as claims generated from a ResourceClaimTemplate).
 For more details and limitations, see Preemption for DRA.
 ## Troubleshooting

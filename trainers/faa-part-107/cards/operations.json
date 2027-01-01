@@ -718,22 +718,6 @@
   ]
  },
  {
-  "id": "p107-bird-flock-climb",
-  "deck": "operations",
-  "q": "A flock of birds lies ahead. Why is climbing the recommended way to avoid it?",
-  "a": "Birds in flocks generally distribute themselves downward, with the lead birds at the highest altitude.",
-  "key": [
-   "Climb",
-   "Flock spreads downward"
-  ],
-  "quote": "When encountering birds en route, climb to avoid collision, because birds in flocks generally distribute themselves downward, with lead birds being at the highest altitude.",
-  "src": "source:faa-aim/aim_7-5.txt",
-  "p": 1,
-  "covers": [
-   "V.B.K7"
-  ]
- },
- {
   "id": "p107-bird-strike-report",
   "deck": "operations",
   "q": "How can a pilot report a collision with a bird or other wildlife, and what are the data used for?",

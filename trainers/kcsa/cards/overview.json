@@ -739,12 +739,14 @@
  {
   "id": "kcsa-alwayspullimages-tenants",
   "deck": "overview",
-  "q": "In a multi-tenant cluster each tenant has its own private registry. Why should the AlwaysPullImages admission controller be active?",
-  "a": "Otherwise, all Pods of all tenants potentially have access to all images.",
+  "q": "In a multi-tenant cluster each tenant has its own private registry. Why should the AlwaysPullImages admission controller be active, and what does the feature gate KubeletEnsureSecretPulledImages do for images already on the node?",
+  "a": "Without AlwaysPullImages, all Pods of all tenants potentially have access to all images. With the feature gate, Kubernetes validates the credentials for images that require them, even if the image is already present on the node. By default, images pulled outside the kubelet are not verified.",
   "key": [
-   "otherwise access to all images"
+   "otherwise access to all images",
+   "gate: credentials validated on the node too",
+   "default exception: pulled outside the kubelet"
   ],
-  "quote": "A multi-tenant cluster where each tenant needs own private registry. - Ensure AlwaysPullImages admission controller is active. Otherwise, all Pods of all tenants potentially have access to all images.",
+  "quote": "If the KubeletEnsureSecretPulledImages feature gate is enabled for your cluster, Kubernetes will validate image credentials for every image that requires credentials to be pulled, even if that image is already present on the node. […] NeverVerifyPreloadedImages: Images pulled outside the kubelet are not verified, but all other images will have their credentials verified. This is the default behavior. […] A multi-tenant cluster where each tenant needs own private registry. - Ensure AlwaysPullImages admission controller is active. Otherwise, all Pods of all tenants potentially have access to all images.",
   "src": "source:kubernetes/docs__concepts__containers__images.txt",
   "p": 1,
   "covers": [

@@ -61,3 +61,27 @@ def test_browser_sample_card_and_language(tmp_path):
     """)
     assert json.loads(got["errors"]) == [] and got["quote"] == "A Pod is the smallest unit."
     assert got["head"] == "Lernen mit Beleg" and got["link"] == "t/"
+
+
+@pytest.mark.skipif(not chrome.find_chrome(), reason="no Chrome found")
+def test_browser_frame_keeps_focus_inside_and_escape_closes_it(tmp_path):
+    root, r = site(tmp_path, "--embed")
+    assert r.returncode == 0, r.stderr
+    got = smoke(tmp_path, (root / "build" / "index.html").read_text(encoding="utf-8"), extra_js="""
+      location.hash = 't'; route();
+      d.dataset.open = [document.querySelector('main').inert, document.getElementById('frame').hidden].join();
+      document.dispatchEvent(new KeyboardEvent('keydown', {key: 'Escape', bubbles: true})); route();
+      d.dataset.closed = [document.querySelector('main').inert, document.getElementById('frame').hidden].join();
+    """)
+    assert json.loads(got["errors"]) == [] and got["open"] == "true,false" and got["closed"] == "false,true"
+
+
+def test_source_text_that_no_card_quotes_stops_the_site(tmp_path):
+    root = tmp_path / "trainers"
+    ex = make(root, [card()])
+    ex.rename(root / "t")
+    folder = next(p for p in (root / "t" / "sources").iterdir() if p.is_dir())
+    (folder / "dump.txt").write_text("text from elsewhere", encoding="utf-8")
+    (root / "site.json").write_text(json.dumps({"title": "Trainers", "exams": ["t"]}))
+    r = subprocess.run([sys.executable, str(ROOT / "engine" / "site.py"), str(root)], capture_output=True, text=True)
+    assert r.returncode != 0 and "dump.txt" in r.stderr

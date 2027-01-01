@@ -29,6 +29,7 @@ Here are some ways to mitigate involuntary disruptions:
 - For even higher availability when running replicated applications, spread applications across racks (using anti-affinity) or across zones (if using a multi-zone cluster.)
 The frequency of voluntary disruptions varies. On a basic Kubernetes cluster, there are no automated voluntary disruptions (only user-triggered ones). However, your cluster administrator or hosting provider may run some additional services which cause voluntary disruptions. For example, rolling out node software updates can cause voluntary disruptions. Also, some implementations of cluster (node) autoscaling may cause voluntary disruptions to defragment and compact nodes. Your cluster administrator or hosting provider should have documented what level of voluntary disruptions, if any, to expect. Certain configuration options, such as using PriorityClasses in your pod spec can also cause voluntary (and involuntary) disruptions.
 ## Pod disruption budgets
+FEATURE STATE: Kubernetes v1.21 [stable]
 Kubernetes offers features to help you run highly available applications even when you introduce frequent voluntary disruptions.
 As an application owner, you can create a PodDisruptionBudget (PDB) for each application. A PDB limits the number of Pods of a replicated application that are down simultaneously from voluntary disruptions. For example, a quorum-based application would like to ensure that the number of replicas running is never brought below the number needed for a quorum. A web front end might want to ensure that the number of replicas serving load never falls below a certain percentage of the total.
 Cluster managers and hosting providers should use tools which respect PodDisruptionBudgets by calling the Eviction API instead of directly deleting pods or deployments.
@@ -79,6 +80,7 @@ You can see how Kubernetes varies the rate at which disruptions can happen, acco
 - the type of controller
 - the cluster's resource capacity
 ## EvictionRequest API
+FEATURE STATE: Kubernetes v1.38 [alpha]
 The EvictionRequest API turns a voluntary disruption of a Pod into a process that the participants in the cluster coordinate, instead of an immediate termination of the Pod.
 The components that cause voluntary disruptions, such as node maintenance tooling, a descheduler, or a cluster autoscaler, can act as requesters. A requester declares its intent by creating an EvictionRequest for each Pod that it wants to remove from a node. It can then follow which Pods are being handled, by whom, and when the eviction is expected to finish. It can also withdraw the request, for example when the maintenance is called off.
 The controllers that manage applications can act as responders. A responder handles the eviction in a way that suits the application before the Pod is terminated. For example, it can start a replacement Pod first so that a single-replica application moves without downtime, migrate data or a virtual machine to another node, or checkpoint a long-running computation.
@@ -86,6 +88,7 @@ Several requesters can ask for the eviction of the same Pod, and several respond
 If none of these responders terminates the Pod, a default responder acts as a fallback. It evicts the Pod using API-initiated eviction, which honors PodDisruptionBudgets.
 For more details, see Comparison with API-initiated eviction and PodDisruptionBudgets.
 ## Pod disruption conditions
+FEATURE STATE: Kubernetes v1.31 [stable]
 A dedicated Pod DisruptionTarget condition is added to indicate that the Pod is about to be deleted due to a disruption. The reason field of the condition additionally indicates one of the following reasons for the Pod termination:
 PreemptionByScheduler : Pod is due to be preempted by a scheduler in order to accommodate a new Pod with a higher priority. For more information, see Pod priority preemption.
 DeletionByTaintManager : Pod is due to be deleted by Taint Manager (which is part of the node lifecycle controller within kube-controller-manager) due to a NoExecute taint that the Pod does not tolerate; see taint-based evictions.

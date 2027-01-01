@@ -63,6 +63,7 @@ Normally, if a taint with effect NoExecute is added to a node, then any pods tha
       tolerationSeconds: 3600
 means that if this pod is running and a matching taint is added to the node, then the pod will stay bound to the node for 3600 seconds, and then be evicted. If the taint is removed before that time, the pod will not be evicted.
 ## Numeric comparison operators
+FEATURE STATE: Kubernetes v1.35 [alpha]
 In addition to Equal and Exists, you can use numeric comparison operators (Gt and Lt) to match taints with integer values. This is useful for threshold-based scheduling, such as matching nodes by reliability level or SLA tier.
 - Gt matches when the taint value is greater than the toleration value.
 - Lt matches when the taint value is less than the toleration value.
@@ -93,6 +94,7 @@ Taints and tolerations are a flexible way to steer pods away from nodes or evict
 - Nodes with Special Hardware: In a cluster where a small subset of nodes have specialized hardware (for example GPUs), it is desirable to keep pods that don't need the specialized hardware off of those nodes, thus leaving room for later-arriving pods that do need the specialized hardware. This can be done by tainting the nodes that have the specialized hardware (e.g. kubectl taint nodes nodename special=true:NoSchedule or kubectl taint nodes nodename special=true:PreferNoSchedule) and adding a corresponding toleration to pods that use the special hardware. As in the dedicated nodes use case, it is probably easiest to apply the tolerations using a custom admission controller. For example, it is recommended to use Extended Resources to represent the special hardware, taint your special hardware nodes with the extended resource name and run the ExtendedResourceToleration admission controller. Now, because the nodes are tainted, no pods without the toleration will schedule on them. But when you submit a pod that requests the extended resource, the ExtendedResourceToleration admission controller will automatically add the correct toleration to the pod and that pod will schedule on the special hardware nodes. This will make sure that these special hardware nodes are dedicated for pods requesting such hardware and you don't have to manually add tolerations to your pods.
 - Taint based Evictions: A per-pod-configurable eviction behavior when there are node problems, which is described in the next section.
 ## Taint based Evictions
+FEATURE STATE: Kubernetes v1.18 [stable]
 The node controller automatically taints a Node when certain conditions are true. The following taints are built in:
 - node.kubernetes.io/not-ready: Node is not ready. This corresponds to the NodeCondition Ready being "False".
 - node.kubernetes.io/unreachable: Node is unreachable from the node controller. This corresponds to the NodeCondition Ready being "Unknown".

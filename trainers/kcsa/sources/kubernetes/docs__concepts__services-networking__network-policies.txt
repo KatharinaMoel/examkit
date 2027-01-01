@@ -87,6 +87,7 @@ NetworkPolicy is defined for layer 4 connections (TCP, UDP, and optionally SCTP)
 You must be using a CNI plugin that supports SCTP protocol NetworkPolicies.
 When a deny all network policy is defined, it is only guaranteed to deny TCP, UDP and SCTP connections. For other protocols, such as ARP or ICMP, the behaviour is undefined. The same applies to allow rules: when a specific pod is allowed as ingress source or egress destination, it is undefined what happens with (for example) ICMP packets. Protocols such as ICMP may be allowed by some network plugins and denied by others.
 ## Targeting a range of ports
+FEATURE STATE: Kubernetes v1.25 [stable]
 When writing a NetworkPolicy, you can target a range of ports instead of a single port.
 This is achievable with the usage of the endPort field, as the following example:
 The above rule allows any Pod with label role=db on the namespace default to communicate with any IP within the range 10.0.0.0/24 over TCP, provided that the target port is between the range 32000 and 32768.

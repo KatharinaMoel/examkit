@@ -31,6 +31,7 @@ For example, if you have a StatefulSet with three replicas and have set a PodDis
 If you prefer not to use kubectl drain (such as to avoid calling to an external command, or to get finer control over the pod eviction process), you can also programmatically cause evictions using the eviction API.
 For more information, see API-initiated eviction.
 ## The EvictionRequest API
+FEATURE STATE: Kubernetes v1.38 [alpha]
 The EvictionRequest API is intended to become the standard way to evict Pods when you drain a node. It adds coordination between components, extensibility, and observability to the eviction process.
 You can use it as a replacement for API-initiated eviction without changing your applications. Pods that have no custom responders are evicted using API-initiated eviction, and their PodDisruptionBudgets are respected.
 In addition, application owners can write responders that take part in the eviction of their Pods. This makes the eviction process extensible and allows applications to behave better during a disruption. For example, a responder can start a replacement Pod before the evicted Pod is terminated, migrate its data to another node, or checkpoint a long-running computation.

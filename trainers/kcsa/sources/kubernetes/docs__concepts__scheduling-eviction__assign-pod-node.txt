@@ -50,6 +50,7 @@ For example, consider the following Pod spec:
 If there are two possible nodes that match the preferredDuringSchedulingIgnoredDuringExecution rule, one with the label-1:key-1 label and another with the label-2:key-2 label, the scheduler considers the weight of each node and adds the weight to the other scores for that node, and schedules the Pod onto the node with the highest final score.
 If you want Kubernetes to successfully schedule the Pods in this example, you must have existing nodes with the kubernetes.io/os=linux label.
 #### Node affinity per scheduling profile
+FEATURE STATE: Kubernetes v1.20 [beta]
 When configuring multiple scheduling profiles, you can associate a profile with a node affinity, which is useful if a profile only applies to a specific set of nodes. To do so, add an addedAffinity to the args field of the NodeAffinity plugin in the scheduler configuration. For example:
     apiVersion: kubescheduler.config.k8s.io/v1
     kind: KubeSchedulerConfiguration
@@ -112,8 +113,10 @@ In principle, the topologyKey can be any allowed label key with the following ex
 - For requiredDuringSchedulingIgnoredDuringExecution Pod anti-affinity rules, the admission controller LimitPodHardAntiAffinityTopology limits topologyKey to kubernetes.io/hostname. You can modify or disable the admission controller if you want to allow custom topologies.
 In addition to labelSelector and topologyKey, you can optionally specify a list of namespaces which the labelSelector should match against using the namespaces field at the same level as labelSelector and topologyKey. If omitted or empty, namespaces defaults to the namespace of the Pod where the affinity/anti-affinity definition appears.
 #### Namespace Selector
+FEATURE STATE: Kubernetes v1.24 [stable]
 You can also select matching namespaces using namespaceSelector, which is a label query over the set of namespaces. The affinity term is applied to namespaces selected by both namespaceSelector and the namespaces field. Note that an empty namespaceSelector ({}) matches all namespaces, while a null or empty namespaces list and null namespaceSelector matches the namespace of the Pod where the rule is defined.
 #### matchLabelKeys
+FEATURE STATE: Kubernetes v1.33 [stable]
 The matchLabelKeys field is a beta-level field and is enabled by default in Kubernetes 1.38. When you want to disable it, you have to disable it explicitly via the MatchLabelKeysInPodAffinity feature gate.
 Kubernetes includes an optional matchLabelKeys field for Pod affinity or anti-affinity. The field specifies keys for the labels that should match with the incoming Pod's labels, when satisfying the Pod (anti)affinity.
 The keys are used to look up values from the Pod labels; those key-value labels are combined (using AND) with the match restrictions defined using the labelSelector field. The combined filtering selects the set of existing Pods that will be taken into Pod (anti)affinity calculation.
@@ -143,6 +146,7 @@ A common use case is to use matchLabelKeys with pod-template-hash (set on Pods m
                 matchLabelKeys:
                 - pod-template-hash
 #### mismatchLabelKeys
+FEATURE STATE: Kubernetes v1.33 [stable]
 The mismatchLabelKeys field is a beta-level field and is enabled by default in Kubernetes 1.38. When you want to disable it, you have to disable it explicitly via the MatchLabelKeysInPodAffinity feature gate.
 Kubernetes includes an optional mismatchLabelKeys field for Pod affinity or anti-affinity. The field specifies keys for the labels that should not match with the incoming Pod's labels, when satisfying the Pod (anti)affinity.
 It's not recommended to use mismatchLabelKeys with labels that might be updated directly on pods. Even if you edit the pod's label that is specified at mismatchLabelKeys directly, (that is, not via a deployment), kube-apiserver doesn't reflect the label update onto the merged labelSelector.
@@ -271,6 +275,7 @@ Here is an example of a Pod spec using the nodeName field:
       nodeName: kube-01
 The above Pod will only run on the node kube-01.
 ## nominatedNodeName
+FEATURE STATE: Kubernetes v1.35 [beta]
 nominatedNodeName can be used for external components to nominate node for a pending pod. This nomination is best effort: it might be ignored if the scheduler determines the pod cannot go to a nominated node.
 Also, this field can be (over)written by the scheduler:
 - If the scheduler finds a node to nominate via the preemption.
@@ -288,6 +293,7 @@ Here is an example of a Pod status using the nominatedNodeName field:
 You can use topology spread constraints to control how Pods are spread across your cluster among failure-domains such as regions, zones, nodes, or among any other topology domains that you define. You might do this to improve performance, expected availability, or overall utilization.
 Read Pod topology spread constraints to learn more about how these work.
 ## Pod topology labels
+FEATURE STATE: Kubernetes v1.35 [beta]
 Pods inherit the topology labels (topology.kubernetes.io/zone and topology.kubernetes.io/region) from their assigned Node if those labels are present. These labels can then be utilized via the Downward API to provide the workload with node topology awareness.
 Here is an example of a Pod using downward API for it's zone and region:
     apiVersion: v1

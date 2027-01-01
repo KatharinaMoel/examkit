@@ -472,8 +472,8 @@
  {
   "id": "einb-versammlungsfreiheit-bedingungen",
   "deck": "rechte",
-  "q": "Einige Deutsche wollen sich versammeln. Brauchen sie dafür grundsätzlich eine Erlaubnis, und wie muss die Versammlung sein?",
-  "a": "Grundsätzlich brauchen sie keine Anmeldung oder Erlaubnis. Die Versammlung muss friedlich und ohne Waffen sein. Unter freiem Himmel kann ein Gesetz das Recht aber beschränken.",
+  "q": "Einige Deutsche wollen sich versammeln. Brauchen sie dafür nach dem Grundgesetz eine Erlaubnis, und wie muss die Versammlung sein?",
+  "a": "Grundsätzlich brauchen sie keine Anmeldung oder Erlaubnis. Die Versammlung muss friedlich und ohne Waffen sein. Unter freiem Himmel kann ein Gesetz das Recht aber beschränken. Dann kann auch eine Anmeldung nötig sein.",
   "key": [
    "grundsätzlich keine Erlaubnis",
    "friedlich",
@@ -481,6 +481,23 @@
   ],
   "quote": "Alle Deutschen haben das Recht, sich ohne Anmeldung oder Erlaubnis friedlich und ohne Waffen zu versammeln. (2) Für Versammlungen unter freiem Himmel kann dieses Recht durch Gesetz oder auf Grund eines Gesetzes beschränkt werden.",
   "src": "source:gesetze/gg__art-8.txt",
+  "p": 1,
+  "covers": [
+   "2.6"
+  ]
+ },
+ {
+  "id": "einb-demo-draussen-anmelden",
+  "deck": "rechte",
+  "q": "Du willst draußen eine öffentliche Demonstration veranstalten. Was verlangt das Versammlungsgesetz des Bundes vorher von dir, und bis wann? (Manche Länder haben eigene Gesetze.)",
+  "a": "Du musst sie bei der zuständigen Behörde anmelden, spätestens 48 Stunden, bevor du sie bekannt gibst. Du musst auch sagen, worum es geht.",
+  "key": [
+   "anmelden bei der Behörde",
+   "48 Stunden vor der Bekanntgabe",
+   "Thema nennen"
+  ],
+  "quote": "(1) Wer die Absicht hat, eine öffentliche Versammlung unter freiem Himmel oder einen Aufzug zu veranstalten, hat dies spätestens 48 Stunden vor der Bekanntgabe der zuständigen Behörde unter Angabe des Gegenstandes der Versammlung oder des Aufzuges anzumelden.",
+  "src": "source:gesetze/versammlg__par-14.txt",
   "p": 1,
   "covers": [
    "2.6"
@@ -751,12 +768,11 @@
  {
   "id": "einb-pflichten-beispiele",
   "deck": "rechte",
-  "q": "Das Rahmencurriculum für den Einbürgerungskurs nennt Pflichten, deren Bedeutung man verstehen soll. Nenne drei davon.",
-  "a": "Zum Beispiel die Elternpflicht, die Schulpflicht und die Wehrpflicht.",
+  "q": "Das Rahmencurriculum für den Einbürgerungskurs nennt Pflichten und einen Grundsatz zum Eigentum. Nenne zwei Pflichten und den Grundsatz.",
+  "a": "Zum Beispiel die Elternpflicht und die Schulpflicht. Der Grundsatz heißt „Eigentum verpflichtet“.",
   "key": [
-   "Elternpflicht",
-   "Schulpflicht",
-   "Wehrpflicht"
+   "zwei Pflichten, zum Beispiel Elternpflicht und Schulpflicht",
+   "„Eigentum verpflichtet“"
   ],
   "quote": "verstehen die Bedeutung von Elternpflicht, Schulpflicht, Wehrpflicht, Zivildienst und den Grundsatz „Eigentum verpflichtet“.",
   "src": "source:gesetze/einbtestv__anlage-2.txt",
@@ -772,8 +788,7 @@
   "a": "Männer, ab dem vollendeten achtzehnten Lebensjahr, also ab 18 Jahren. Das Grundgesetz sagt „können“, nicht „müssen“.",
   "key": [
    "Männer",
-   "ab 18 Jahren",
-   "möglich, nicht zwingend"
+   "ab 18 Jahren"
   ],
   "quote": "Männer können vom vollendeten achtzehnten Lebensjahr an zum Dienst in den Streitkräften, im Bundesgrenzschutz oder in einem Zivilschutzverband verpflichtet werden.",
   "src": "source:gesetze/gg__art-12a.txt",
@@ -977,55 +992,6 @@
   ]
  },
  {
-  "id": "einb-arbeitslosengeld-voraussetzungen",
-  "deck": "rechte",
-  "q": "Ivana hat ihre Stelle verloren. Reicht das allein schon für Arbeitslosengeld? Nenne die Voraussetzungen.",
-  "a": "Nein. Sie muss arbeitslos sein, sich bei der Agentur für Arbeit arbeitslos gemeldet haben und die Anwartschaftszeit erfüllt haben.",
-  "key": [
-   "arbeitslos",
-   "arbeitslos gemeldet",
-   "Anwartschaftszeit erfüllt"
-  ],
-  "quote": "(1) Anspruch auf Arbeitslosengeld bei Arbeitslosigkeit hat, wer 1. arbeitslos ist, 2. sich bei der Agentur für Arbeit arbeitslos gemeldet und 3. die Anwartschaftszeit erfüllt hat.",
-  "src": "source:gesetze/sgb_3__par-137.txt",
-  "p": 1,
-  "covers": [
-   "2.9"
-  ]
- },
- {
-  "id": "einb-arbeitsuchend-melden-frist",
-  "deck": "rechte",
-  "q": "Dein befristeter Arbeitsvertrag endet in fünf Monaten. Bis wann musst du dich bei der Agentur für Arbeit arbeitsuchend melden? Und wenn du erst später vom Ende erfährst?",
-  "a": "Spätestens drei Monate vor dem Ende. Erfährst du weniger als drei Monate vorher davon, musst du dich innerhalb von drei Tagen melden.",
-  "key": [
-   "drei Monate vorher",
-   "sonst innerhalb von drei Tagen"
-  ],
-  "quote": "(1) Personen, deren Ausbildungs- oder Arbeitsverhältnis endet, sind verpflichtet, sich spätestens drei Monate vor dessen Beendigung bei der Agentur für Arbeit unter Angabe der persönlichen Daten und des Beendigungszeitpunktes des Ausbildungs- oder Arbeitsverhältnisses arbeitsuchend zu melden. Liegen zwischen der Kenntnis des Beendigungszeitpunktes und der Beendigung des Ausbildungs- oder Arbeitsverhältnisses weniger als drei Monate, haben sie sich innerhalb von drei Tagen nach Kenntnis des Beendigungszeitpunktes zu melden.",
-  "src": "source:gesetze/sgb_3__par-38.txt",
-  "p": 1,
-  "covers": [
-   "2.9"
-  ]
- },
- {
-  "id": "einb-sperrzeit-eigene-kuendigung",
-  "deck": "rechte",
-  "q": "Ein Mann kündigt seine Stelle ohne wichtigen Grund. Er weiß, dass er dadurch arbeitslos wird, und nimmt das in Kauf. Was passiert mit seinem Anspruch auf Arbeitslosengeld?",
-  "a": "Der Anspruch ruht für die Dauer einer Sperrzeit. Mit einem wichtigen Grund wäre das anders.",
-  "key": [
-   "Sperrzeit",
-   "Anspruch ruht"
-  ],
-  "quote": "(1) Hat die Arbeitnehmerin oder der Arbeitnehmer sich versicherungswidrig verhalten, ohne dafür einen wichtigen Grund zu haben, ruht der Anspruch für die Dauer einer Sperrzeit. Versicherungswidriges Verhalten liegt vor, wenn 1. die oder der Arbeitslose das Beschäftigungsverhältnis gelöst oder durch ein arbeitsvertragswidriges Verhalten Anlass für die Lösung des Beschäftigungsverhältnisses gegeben und dadurch vorsätzlich oder grob fahrlässig die Arbeitslosigkeit herbeigeführt hat (Sperrzeit bei Arbeitsaufgabe),",
-  "src": "source:gesetze/sgb_3__par-159.txt",
-  "p": 2,
-  "covers": [
-   "2.9"
-  ]
- },
- {
   "id": "einb-schoeffen-stimmrecht",
   "deck": "rechte",
   "q": "Zählt in der Hauptverhandlung am Amtsgericht die Stimme einer Schöffin weniger als die Stimme des Berufsrichters?",
@@ -1170,22 +1136,6 @@
   "p": 2,
   "covers": [
    "2.3"
-  ]
- },
- {
-  "id": "einb-agentur-fragt-nach-religion",
-  "deck": "rechte",
-  "q": "Die Agentur für Arbeit darf Arbeitsuchende nicht einfach nach ihrer Religionsgemeinschaft fragen. In welchem Fall darf sie es doch? Nenne ein Beispiel.",
-  "a": "Zum Beispiel, wenn sie jemanden auf eine Stelle bei einer Religionsgemeinschaft vermitteln will und die Person dazu bereit ist.",
-  "key": [
-   "Stelle bei einer Religionsgemeinschaft",
-   "Person ist dazu bereit"
-  ],
-  "quote": "Daten über die Zugehörigkeit zu einer Gewerkschaft, Partei, Religionsgemeinschaft oder vergleichbaren Vereinigung dürfen nur bei der oder dem Ausbildungsuchenden und der oder dem Arbeitsuchenden erhoben werden. Die Agentur für Arbeit darf diese Daten nur erheben, speichern und nutzen, wenn 1. eine Vermittlung auf eine Ausbildungs- oder Arbeitsstelle […] b) bei einer Religionsgemeinschaft oder in einer zu ihr gehörenden karitativen oder erzieherischen Einrichtung vorgesehen ist, 2. die oder der Ausbildungsuchende oder die oder der Arbeitsuchende bereit ist, auf eine solche Ausbildungs- oder Arbeitsstelle vermittelt zu werden, und",
-  "src": "source:gesetze/sgb_3__par-41.txt",
-  "p": 2,
-  "covers": [
-   "2.4"
   ]
  },
  {

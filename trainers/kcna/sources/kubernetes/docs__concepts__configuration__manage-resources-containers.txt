@@ -41,6 +41,7 @@ The kubelet also sets cgroup limits for the Pod as a whole. If you do not specif
 - For cpu and memory, the aggregate of the container limits applies only if every init container and every regular container specifies a limit for that resource. If any of them leaves the limit unspecified or sets it to 0, that container can use as much as the node allows, so the Pod as a whole is not limited for that resource either.
 - For hugepages-<size>, the Pod gets the aggregate amount for that page size. Huge pages cannot be overcommitted, so every container's request and limit are equal and there is no partially specified case.
 ## Pod-level resource specification
+FEATURE STATE: Kubernetes v1.38 [stable]
 You can specify resource requests and limits at the Pod level for cpu, memory, and hugepages-<size>. Defining a shared resource pool for a Pod is useful when a Pod runs multiple containers whose individual resource needs fluctuate, because containers can share unused capacity within the Pod's limits.
 Pod-level resources can be configured using the following fields in spec.resources:
 - spec.resources.limits.cpu
@@ -94,6 +95,7 @@ The following Pod has two containers. Both containers are defined with a request
             memory: "128Mi"
             cpu: "500m"
 ## Pod resources example
+FEATURE STATE: Kubernetes v1.38 [stable]
 The following Pod has an explicit request of 1 CPU and 100 MiB of memory, and an explicit limit of 1 CPU and 200 MiB of memory. The pod-resources-demo-ctr-1 container has explicit requests and limits set. However, the pod-resources-demo-ctr-2 container will simply share the resources available within the Pod resource boundaries, as it does not have explicit requests and limits set.
 ## How Pods with resource requests are scheduled
 When you create a Pod, the Kubernetes scheduler selects a node for the Pod to run on. Each node has a maximum capacity for each of the resource types: the amount of CPU and memory it can provide for Pods. The scheduler ensures that, for each resource type, the sum of the resource requests of the scheduled Pods is less than the capacity of the node. Note that although actual memory or CPU resource usage on nodes is very low, the scheduler still refuses to place a Pod on a node if the capacity check fails. This protects against a resource shortage on a node when resource usage later increases, for example, during a daily peak in request rate.
@@ -111,8 +113,10 @@ To determine whether a container cannot be scheduled or is being killed due to r
 ### Resizing container resources
 After creating a Pod, you may need to adjust its CPU or memory resources based on actual usage patterns. Kubernetes provides two approaches for resizing Pod resources:
 #### In-place resize
+FEATURE STATE: Kubernetes v1.35 [stable]
 You can modify the CPU and memory requests and limits of containers in a running Pod without recreating it. This is called in-place Pod vertical scaling or in-place Pod resize. To perform an in-place resize, update the container's resource specifications using the Pod's /resize subresource. You can control whether a container restart is required by setting the resizePolicy field in the container specification.
 In-place resize supports both container-level and Pod-level CPU and memory resources. For resizing Pod-level resources, see Resize CPU and Memory Resources assigned to Pods.
+FEATURE STATE: Kubernetes v1.38 [beta]
 When the InPlacePodVerticalScalingSchedulerPreemption feature gate is enabled, deferred in-place resize requests can trigger kube-scheduler to preempt lower-priority Pods on the assigned node to make room for the resize. For more details, see Preemption for in-place Pod resize.
 #### Resizing by launching replacement Pods
 The cloud native approach to changing a Pod's resources is to update the Pod template in the workload object (such as a Deployment or StatefulSet) and let the workload's controller replace Pods with new ones that have the updated resources. This approach works with any Kubernetes version and can change any Pod specification.
@@ -121,6 +125,7 @@ For more details about Pod resizing, see Resizing Pods. For detailed instruction
 The kubelet reports the resource usage of a Pod as part of the Pod status.
 If optional tools for monitoring are available in your cluster, then Pod resource usage can be retrieved either from the Metrics API directly or from your monitoring tools.
 ### Considerations for memory backed emptyDir volumes
+FEATURE STATE: Kubernetes v1.38 [beta]
 When the InPlacePodVerticalScalingMemoryBackedVolumes feature gate is enabled, you can dynamically add, modify, or remove the sizeLimit of a memory-backed (medium: Memory) emptyDir volume on a running Pod via the Pod /resize subresource without requiring Pod recreation or container restarts. For step-by-step instructions, see Resize CPU and Memory Resources assigned to Containers.
 If you do not specify a sizeLimit for an emptyDir volume, that volume may consume up to that pod's memory limit (Pod.spec.resources.limits.memory or Pod.spec.containers[].resources.limits.memory). If you do not set a memory limit, the pod has no upper bound on memory consumption, and can consume all available memory on the node. Kubernetes schedules pods based on resource requests (Pod.spec.resources.requests or Pod.spec.containers[].resources.requests) and will not consider memory usage above the request when deciding if another pod can fit on a given node. This can result in a denial of service and cause the OS to do out-of-memory (OOM) handling. It is possible to create any number of emptyDirs that could potentially consume all available memory on the node, making OOM more likely.
 From the perspective of memory management, there are some similarities between when a process uses memory as a work area and when using memory-backed emptyDir. But when using memory as a volume, like memory-backed emptyDir, there are additional points below that you should be careful of:

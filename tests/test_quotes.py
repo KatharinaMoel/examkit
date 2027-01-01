@@ -112,3 +112,27 @@ def test_browser_shows_quote_link_licence_and_hides_empty_tabs(tmp_path):
     assert json.loads(got["errors"]) == []
     assert got["quote"] == "A Pod is the smallest unit." and got["link"] == "https://example.org/pods#:~:text=A%20Pod%20is%20the%20smallest%20unit."
     assert got["licence"] == "CC BY 4.0" and got["tabs"] == "2" and "not affiliated" in got["notice"]
+
+
+@pytest.mark.parametrize("source, quote, ok", [
+    ("It is false that: Operators may fly above 400 feet.", "Operators may fly above 400 feet.", False),
+    ("The pilot may fly over people; except that this is prohibited without a waiver.", "The pilot may fly over people;", False),
+    ("You may fly at night according to Sec. 107.29 only with lights.", "You may fly at night according to Sec.", False),
+    ("Do not assume, e.g. Pods may run as root in this cluster.", "Pods may run as root in this cluster.", False),
+    ("Der Vertrag gilt bis zum 31. Dezember nicht.", "Der Vertrag gilt bis zum 31.", False),
+    ("- Shared storage: Containers in a Pod can share files. It can be hard.", "Containers in a Pod can share files.", True),
+    ("The server exposes the API. kube-apiserver is designed to scale.", "kube-apiserver is designed to scale.", True),
+    ("Er gilt bis 1990. Danach gilt der neue Vertrag.", "Danach gilt der neue Vertrag.", True),
+])
+def test_a_cut_cannot_turn_the_meaning_around(source, quote, ok):
+    assert (q.check_quote(quote, source) is None) is ok
+
+
+def test_review_notes_point_at_risky_gaps(tmp_path):
+    (tmp_path / "sources" / "k").mkdir(parents=True)
+    (tmp_path / "sources" / "k" / "a.txt").write_text(
+        "# A\nFirst rule is this one. Dies gilt nicht im Notfall. Second rule is that one.\n## B\nThird rule is another one.\n", encoding="utf-8")
+    c = lambda t: {"id": "x", "src": "source:k/a.txt", "quote": t}
+    assert q.review_notes([c("First rule is this one. […] Second rule is that one.")], tmp_path) == [("x", "[…] skips: Dies gilt nicht im Notfall")]
+    assert q.review_notes([c("Second rule is that one. […] Third rule is another one.")], tmp_path) == [("x", "[…] crosses a heading")]
+    assert q.review_notes([c("First rule is this one.")], tmp_path) == [("x", "goes on with: Dies gilt nicht im Notfall")]

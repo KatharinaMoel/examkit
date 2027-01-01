@@ -15,21 +15,6 @@
   ]
  },
  {
-  "id": "einb-konflikt-kompromiss",
-  "deck": "konflikte",
-  "q": "In einer Hausgemeinschaft wird lange diskutiert, und jeder will etwas anderes. Welche Art von Ergebnis nennt das Rahmencurriculum für das Ende eines Diskussionsprozesses?",
-  "a": "Einen Kompromiss.",
-  "key": [
-   "Kompromiss"
-  ],
-  "quote": "Lebensweltbezogene Konflikte […] Kompromisse am Ende eines Diskussionsprozesses",
-  "src": "source:gesetze/einbtestv__anlage-2.txt",
-  "p": 1,
-  "covers": [
-   "3.1"
-  ]
- },
- {
   "id": "einb-konflikt-mehrheit",
   "deck": "konflikte",
   "q": "In einem Verein sind sich nicht alle einig, was mit dem Geld passieren soll. Welches Prinzip nennt das Rahmencurriculum für solche Konflikte im Alltag neben Gewaltlosigkeit und Kompromiss?",
@@ -112,7 +97,7 @@
   "id": "einb-kommunalwahl-eu-buerger",
   "deck": "konflikte",
   "q": "Elena ist Italienerin und wohnt in einer deutschen Gemeinde. Kann sie bei der Gemeindewahl grundsätzlich wählen und gewählt werden?",
-  "a": "Ja, beides. Bei Wahlen in Gemeinden und Kreisen sind auch Bürger anderer Mitgliedstaaten der Europäischen Gemeinschaft wahlberechtigt und wählbar. Die Einzelheiten regelt das europäische Recht.",
+  "a": "Ja, beides. Bei Wahlen in Gemeinden und Kreisen sind auch Bürger anderer EU-Staaten (im Gesetz: „Europäische Gemeinschaft“) wahlberechtigt und wählbar. Die Einzelheiten regelt das europäische Recht.",
   "key": [
    "ja, wählen und gewählt werden",
    "Wahlen in Gemeinden und Kreisen",
@@ -217,24 +202,6 @@
   ],
   "quote": "Mehrheit im Volksentscheid und in der Volksbefragung ist die Mehrheit der abgegebenen Stimmen, wenn sie mindestens ein Viertel der zum Bundestag Wahlberechtigten umfaßt.",
   "src": "source:gesetze/gg__art-29.txt",
-  "p": 2,
-  "covers": [
-   "3.6"
-  ]
- },
- {
-  "id": "einb-volksbegehren-worauf-achten",
-  "deck": "konflikte",
-  "q": "Du willst die Regeln für ein Volksbegehren verstehen. Welche vier Punkte nennt das Rahmencurriculum dafür?",
-  "a": "Die Themen, die Durchführung, die Quoren und die Fristen.",
-  "key": [
-   "Themen",
-   "Durchführung",
-   "Quoren",
-   "Fristen"
-  ],
-  "quote": "Volksbegehren und Volksentscheid […] Themen von Volksbegehren, Durchführung, Quoren, Fristen",
-  "src": "source:gesetze/einbtestv__anlage-2.txt",
   "p": 2,
   "covers": [
    "3.6"

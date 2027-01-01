@@ -13,6 +13,7 @@ On Windows, this rule does not apply to host-network pods.
 - The Gateway API (or its predecessor, Ingress) allows you to make Services accessible to clients that are outside the cluster.
 - A simpler, but less-configurable, mechanism for cluster ingress is available via the Service API's type: LoadBalancer, when using a supported Cloud Provider.
 - NetworkPolicy is a built-in Kubernetes API that allows you to control traffic between pods, or between pods and the outside world.
+FEATURE STATE: Kubernetes v1.38 [alpha]
 A Pod that sets podNetwork: Isolated is an exception to this model. The Pod is not attached to the pod network: it has no Pod IP address, it cannot reach other Pods or Services through the pod network, and it is never a backend of a Service. See Network isolated Pods.
 In older container systems, there was no automatic connectivity between containers on different hosts, and so it was often necessary to explicitly create links between containers, or to map container ports to host ports to make them reachable by containers on other hosts. This is not needed in Kubernetes; Kubernetes's model is that pods can be treated much like VMs or physical hosts from the perspectives of port allocation, naming, service discovery, load balancing, application configuration, and migration.
 Only a few parts of this model are implemented by Kubernetes itself. For the other parts, Kubernetes defines the APIs, but the corresponding functionality is provided by external components, some of which are optional:

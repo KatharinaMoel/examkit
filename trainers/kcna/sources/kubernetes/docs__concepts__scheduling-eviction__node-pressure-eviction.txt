@@ -30,6 +30,7 @@ The kubelet uses the following eviction signals:
 In this table, the Description column shows how kubelet gets the value of the signal. Each signal supports either a percentage or a literal value. The kubelet calculates the percentage value relative to the total capacity associated with the signal.
 #### Memory signals
 On Linux nodes, the value for memory.available is derived from the cgroupfs instead of tools like free -m. This is important because free -m does not work in a container, and if users use the node allocatable feature, out of resource decisions are made local to the end user Pod part of the cgroup hierarchy as well as the root node. This script or cgroupv2 script reproduces the same set of steps that the kubelet performs to calculate memory.available. The kubelet excludes inactive_file (the number of bytes of file-backed memory on the inactive LRU list) from its calculation, as it assumes that memory is reclaimable under pressure.
+FEATURE STATE: Kubernetes v1.37 [beta]
 On nodes with hugepages configured, the kubelet subtracts the node's total hugepage capacity from memory.available used by eviction manager. Without this adjustment, hugepage-reserved RAM inflates AvailableBytes because the memory cgroup controller does not track hugetlb allocations in its working set. This can delay eviction and lead to OOM kills. To restore the previous behavior, disable the HugepageAwareEviction feature gate.
 On Windows nodes, the value for memory.available is derived from the node's global memory commit levels (queried through the GetPerformanceInfo() system call) by subtracting the node's global CommitTotal from the node's CommitLimit. Please note that CommitLimit can change if the node's page-file size changes!
 #### Filesystem signals
@@ -38,6 +39,7 @@ The kubelet recognizes three specific filesystem identifiers that can be used wi
 1. imagefs: An optional filesystem that container runtimes can use to store container images (which are the read-only layers). If there is no separate containerfs, the image filesystem also stores container writable layers.
 1. containerfs: An optional filesystem that container runtimes can use to store container writable layers. When containerfs is used, the imagefs filesystem can be split to only store images (read-only layers) and nothing else.
 These identifiers describe the filesystems as the kubelet observes them. They do not always mean three different mount points: in common layouts, two or all three identifiers can refer to the same underlying filesystem.
+FEATURE STATE: Kubernetes v1.31 [beta]
 The split image filesystem feature adds new eviction signals, thresholds, and metrics for containerfs. To use containerfs, the Kubernetes release v1.38 requires the KubeletSeparateDiskGC feature gate to be enabled. For Kubernetes v1.38, only CRI-O (v1.29 or higher) offers containerfs filesystem support.
 The kubelet supports three common layouts for container filesystems:
 - Everything is on the single nodefs, also referred to as "rootfs" or simply "root". In this layout, nodefs, imagefs, and containerfs all refer to the same underlying filesystem.

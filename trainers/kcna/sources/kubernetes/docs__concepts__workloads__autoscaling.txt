@@ -16,10 +16,12 @@ In Kubernetes, you can automatically scale a workload horizontally using a Horiz
 It is implemented as a Kubernetes API resource and a controller and periodically adjusts the number of replicas in a workload to match observed resource utilization such as CPU or memory usage.
 There is a walkthrough tutorial of configuring a HorizontalPodAutoscaler for a Deployment.
 ### Scaling workloads vertically
+FEATURE STATE: Kubernetes v1.25 [stable]
 You can automatically scale a workload vertically using a VerticalPodAutoscaler (VPA). Unlike the HPA, the VPA doesn't come with Kubernetes by default, but is a an add-on that you or a cluster administrator may need to deploy before you can use it.
 Once installed, it allows you to create CustomResourceDefinitions (CRDs) for your workloads which define how and when to scale the resources of the managed replicas.
 You will need to have the Metrics Server installed to your cluster for the VPA to work.
 #### In-place pod vertical scaling
+FEATURE STATE: Kubernetes v1.35 [stable]
 As of Kubernetes 1.38, VPA does not support resizing pods in-place, but this integration is being worked on. For manually resizing pods in-place, see Resize Container Resources In-Place.
 ### Autoscaling based on cluster size
 For workloads that need to be scaled based on the size of the cluster (for example cluster-dns or other system components), you can use the Cluster Proportional Autoscaler. Just like the VPA, it is not part of the Kubernetes core, but hosted as its own project on GitHub.

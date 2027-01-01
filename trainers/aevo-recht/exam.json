@@ -28,5 +28,5 @@
   "storage_key": "examkit-aevo-recht-v1",
   "grading_prompt": "Du bewertest eine Antwort auf eine Lernkarte für die Prüfung {exam_code} ({title}).",
   "quotes": "required",
-  "notice": "Inoffizielle Lernhilfe, nicht verbunden mit einer Industrie- und Handelskammer, einer Handwerkskammer oder einer Behörde. Alle Fragen sind selbst geschrieben, keine stammt aus einer Prüfung. Keine Rechtsberatung: Es gilt das Gesetz in seiner aktuellen Fassung."
+  "notice": "Inoffizielle Lernhilfe, nicht verbunden mit einer Industrie- und Handelskammer, einer Handwerkskammer oder einer Behörde. Fragen und Antworten sind mit KI geschrieben und geprüft, keine wurde aus einer Prüfung übernommen. Keine Rechtsberatung: Es gilt das Gesetz in seiner aktuellen Fassung."
 }

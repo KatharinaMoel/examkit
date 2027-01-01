@@ -37,11 +37,10 @@
   "q": "Eine Partei bekommt bei der Bundestagswahl weniger als 5 Prozent der gültigen Zweitstimmen. Wann wird sie bei der Sitzverteilung trotzdem berücksichtigt? (Regel des Bundesverfassungsgerichts von 2024, gültig bis zu einer Neuregelung)",
   "a": "Wenn ihre Bewerber in mindestens drei Wahlkreisen die meisten Erststimmen bekommen haben. Bei weniger als drei Wahlkreisen wird sie nicht berücksichtigt.",
   "key": [
-   "weniger als 5 Prozent der Zweitstimmen",
    "mindestens drei Wahlkreise",
-   "gilt bis zu einer Neuregelung"
+   "dort die meisten Erststimmen"
   ],
-  "quote": "Bis zu einer Neuregelung gilt § 4 Abs. 2 Satz 2 Nr. 2 des Bundeswahlgesetzes mit der Maßgabe fort, dass bei der Sitzverteilung Parteien, die weniger als 5 Prozent der im Wahlgebiet abgegebenen gültigen Zweitstimmen erhalten haben, nur dann nicht berücksichtigt werden, wenn ihre Bewerber in weniger als drei Wahlkreisen die meisten Erststimmen auf sich vereinigt haben.",
+  "quote": "Satz 2 Nummer 2 findet keine Anwendung auf Listen, die von Parteien nationaler Minderheiten eingereicht wurden. […] § 4 Abs. 2 Satz 2 Nr. 2: Nach Maßgabe der Entscheidungsgründe mit Art. 21 Abs. 1 u. Art. 38 Abs. 1 Satz 1 GG unvereinbar gem. BVerfGE v. 30.7.2024 I Nr. 281 - 2 BvF 1/23 u.a. -. Bis zu einer Neuregelung gilt § 4 Abs. 2 Satz 2 Nr. 2 des Bundeswahlgesetzes mit der Maßgabe fort, dass bei der Sitzverteilung Parteien, die weniger als 5 Prozent der im Wahlgebiet abgegebenen gültigen Zweitstimmen erhalten haben, nur dann nicht berücksichtigt werden, wenn ihre Bewerber in weniger als drei Wahlkreisen die meisten Erststimmen auf sich vereinigt haben.",
   "src": "source:gesetze/bwahlg__par-4.txt",
   "p": 1,
   "covers": [

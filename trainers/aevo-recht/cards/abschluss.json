@@ -420,7 +420,7 @@
  {
   "id": "aevo-ende-normalfall",
   "deck": "abschluss",
-  "q": "Wann endet ein Ausbildungsverhältnis im Normalfall?",
+  "q": "Niemand löst das Ausbildungsverhältnis vorzeitig auf, die Abschlussprüfung wird nicht vorzeitig bestanden, und die Ausbildung wird nicht verlängert. Wann endet das Ausbildungsverhältnis?",
   "a": "Mit dem Ablauf der Ausbildungsdauer.",
   "key": [
    "Ablauf der Ausbildungsdauer"
@@ -461,21 +461,6 @@
   "quote": "(3) Bestehen Auszubildende die Abschlussprüfung nicht, so verlängert sich das Berufsausbildungsverhältnis auf ihr Verlangen bis zur nächstmöglichen Wiederholungsprüfung, höchstens um ein Jahr.",
   "src": "source:gesetze/bbig_2005__par-21.txt",
   "p": 1,
-  "covers": [
-   "4.4"
-  ]
- },
- {
-  "id": "aevo-nicht-bestanden-hoechstdauer",
-  "deck": "abschluss",
-  "q": "Wo liegt die zeitliche Obergrenze, wenn sich die Ausbildung nach einer nicht bestandenen Abschlussprüfung verlängert?",
-  "a": "Bei einem Jahr.",
-  "key": [
-   "höchstens 1 Jahr"
-  ],
-  "quote": "(3) Bestehen Auszubildende die Abschlussprüfung nicht, so verlängert sich das Berufsausbildungsverhältnis auf ihr Verlangen bis zur nächstmöglichen Wiederholungsprüfung, höchstens um ein Jahr.",
-  "src": "source:gesetze/bbig_2005__par-21.txt",
-  "p": 2,
   "covers": [
    "4.4"
   ]
@@ -628,7 +613,7 @@
   "id": "aevo-schadensersatz-vorzeitige-loesung",
   "deck": "abschluss",
   "q": "Die Ausbildung wird nach der Probezeit vorzeitig gelöst. Wann kann eine Seite grundsätzlich Schadensersatz verlangen?",
-  "a": "Wenn die andere Seite den Grund für die Auflösung zu vertreten hat.",
+  "a": "Wenn die andere Seite den Grund für die Auflösung zu vertreten hat. Für einen bestimmten Kündigungsfall gilt das nicht (§ 22 Absatz 2 Nummer 2 BBiG).",
   "key": [
    "andere Seite hat den Grund zu vertreten"
   ],
@@ -642,7 +627,7 @@
  {
   "id": "aevo-schadensersatz-drei-monate",
   "deck": "abschluss",
-  "q": "Wie lange kann Schadensersatz wegen einer vorzeitig gelösten Ausbildung geltend gemacht werden?",
+  "q": "Eine Ausbildung wird nach der Probezeit vorzeitig gelöst, und eine Seite hat deshalb Anspruch auf Schadensersatz. Wie lange kann sie ihn geltend machen?",
   "a": "Innerhalb von drei Monaten nach dem Ende des Ausbildungsverhältnisses. Danach erlischt der Anspruch.",
   "key": [
    "3 Monate",

@@ -8,6 +8,7 @@ Read operations:
 - nodes
 - pods
 - secrets, configmaps, persistent volume claims and persistent volumes related to pods bound to the kubelet's node
+FEATURE STATE: Kubernetes v1.34 [stable]
 Kubelets are limited to reading their own Node objects, and only reading pods bound to their node.
 Write operations:
 - nodes and node status (enable the NodeRestriction admission plugin to limit a kubelet to modify its own node)
@@ -30,6 +31,7 @@ Or, start the API server with the --authorization-mode flag set to a comma-separ
     kube-apiserver --authorization-mode=...,Node --other-options --more-options
 To limit the API objects kubelets are able to write, enable the NodeRestriction admission plugin by starting the apiserver with --enable-admission-plugins=...,NodeRestriction,...
 ## Service account token audience restriction
+FEATURE STATE: Kubernetes v1.33 [beta]
 When the ServiceAccountNodeAudienceRestriction feature gate is enabled and the NodeRestriction admission plugin is active, the kubelet can only request service account tokens for audiences that are already referenced by pods running on that node. This prevents a compromised node from obtaining tokens for arbitrary audiences.
 The allowed audiences are determined from the pod spec:
 - The default API server audience (empty or the API server's configured audience).

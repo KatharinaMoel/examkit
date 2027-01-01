@@ -528,13 +528,14 @@
  {
   "id": "gha-runner-extra-software",
   "deck": "enterprise",
-  "q": "A GitHub-hosted runner lacks a package you need. What can you do?",
-  "a": "Create a job that installs the package as part of your workflow.",
+  "q": "A GitHub-hosted runner lacks a package that your tests need. Why does it not help to install it in a separate job, and where do you install it instead?",
+  "a": "Each job runs in a fresh instance of a runner image. Install it in a step of the same job: steps can run commands and setup tasks in the job's runner environment.",
   "key": [
-   "install within the workflow"
+   "each job: fresh runner instance",
+   "install in a step of the same job"
   ],
-  "quote": "If you require additional software packages on GitHub-hosted runners, you can create a job that installs the packages as part of your workflow.",
-  "src": "source:github-docs/actions__how-tos__manage-runners__github-hosted-runners__customize-runners.txt",
+  "quote": "If you use a GitHub-hosted runner, each job runs in a fresh instance of a runner image specified by runs-on. […] A job contains a sequence of tasks called steps. Steps can run commands, run setup tasks, or run an action in your repository, a public repository, or an action published in a Docker registry. […] Each step runs in its own process in the runner environment and has access to the workspace and filesystem.",
+  "src": "source:github-docs/actions__reference__workflows-and-actions__workflow-syntax.txt",
   "p": 1,
   "covers": [
    "4.7"

@@ -232,12 +232,12 @@
  {
   "id": "aevo-wer-erkennt-berufe-an",
   "deck": "planung",
-  "q": "Wer kann Ausbildungsberufe staatlich anerkennen, und wozu dient die Anerkennung?",
-  "a": "Das Bundesministerium für Wirtschaft und Klimaschutz oder das sonst zuständige Fachministerium, im Einvernehmen mit dem Bundesministerium für Bildung und Forschung. Die Anerkennung geschieht durch Rechtsverordnung und ist Grundlage für eine geordnete und einheitliche Berufsausbildung.",
+  "q": "Wer kann Ausbildungsberufe staatlich anerkennen, in welcher Form geschieht das, und wozu dient die Anerkennung? (Die Ministerien können heute anders heißen als im Gesetzestext.)",
+  "a": "Das zuständige Fachministerium des Bundes im Einvernehmen mit dem Bundesministerium für Bildung und Forschung. Es geschieht durch Rechtsverordnung. Die Anerkennung ist Grundlage für eine geordnete und einheitliche Berufsausbildung.",
   "key": [
-   "zuständiges Bundesministerium",
+   "zuständiges Fachministerium des Bundes",
    "durch Rechtsverordnung",
-   "geordnete, einheitliche Ausbildung"
+   "Grundlage für geordnete, einheitliche Ausbildung"
   ],
   "quote": "Als Grundlage für eine geordnete und einheitliche Berufsausbildung kann das Bundesministerium für Wirtschaft und Klimaschutz oder das sonst zuständige Fachministerium im Einvernehmen mit dem Bundesministerium für Bildung und Forschung durch Rechtsverordnung, die nicht der Zustimmung des Bundesrates bedarf, Ausbildungsberufe staatlich anerkennen und hierfür Ausbildungsordnungen nach § 5 erlassen.",
   "src": "source:gesetze/bbig_2005__par-4.txt",

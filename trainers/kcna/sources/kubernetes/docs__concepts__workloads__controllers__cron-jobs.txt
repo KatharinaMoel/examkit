@@ -1,4 +1,5 @@
 # CronJob
+FEATURE STATE: Kubernetes v1.21 [stable]
 A CronJob creates Jobs on a repeating schedule.
 CronJob is meant for performing regular scheduled actions such as backups, report generation, and so on. One CronJob object is like one line of a crontab (cron table) file on a Unix system. It runs a Job periodically on a given schedule, written in Cron format.
 CronJobs have limitations and idiosyncrasies. For example, in certain circumstances, a single CronJob can create multiple concurrent Jobs. See the limitations below.
@@ -55,6 +56,7 @@ The .spec.successfulJobsHistoryLimit and .spec.failedJobsHistoryLimit fields spe
 - .spec.failedJobsHistoryLimit: This field specifies the number of failed finished jobs to keep. The default value is 1. Setting this field to 0 will not keep any failed jobs.
 For another way to clean up Jobs automatically, see Clean up finished Jobs automatically.
 ### Time zones
+FEATURE STATE: Kubernetes v1.27 [stable]
 For CronJobs with no time zone specified, the kube-controller-manager interprets schedules relative to its local time zone.
 You can specify a time zone for a CronJob by setting .spec.timeZone to the name of a valid time zone. For example, setting .spec.timeZone: "Etc/UTC" instructs Kubernetes to interpret the schedule relative to Coordinated Universal Time.
 A time zone database from the Go standard library is included in the binaries and used as a fallback in case an external database is not available on the system.

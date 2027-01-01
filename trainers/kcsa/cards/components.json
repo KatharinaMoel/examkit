@@ -460,13 +460,14 @@
  {
   "id": "kcsa-kubelet-anonymous-default",
   "deck": "components",
-  "q": "How does a kubelet by default treat a request to its HTTPS endpoint that no other authentication method rejects?",
-  "a": "As an anonymous request, with the username system:anonymous and the group system:unauthenticated.",
+  "q": "What is the default of the kubelet's deprecated command-line flag --anonymous-auth, and how does the kubelet then treat requests that no other authentication method rejects?",
+  "a": "The flag defaults to true. Such requests are treated as anonymous requests with the username system:anonymous and the group system:unauthenticated.",
   "key": [
+   "flag default: true",
    "anonymous request"
   ],
-  "quote": "By default, requests to the kubelet's HTTPS endpoint that are not rejected by other configured authentication methods are treated as anonymous requests, and given a username of system:anonymous and a group of system:unauthenticated.",
-  "src": "source:kubernetes/docs__reference__access-authn-authz__kubelet-authn-authz.txt",
+  "quote": "--anonymous-auth Default: true Enables anonymous requests to the Kubelet server. Requests that are not rejected by another authentication method are treated as anonymous requests. Anonymous requests have a username of system:anonymous, and a group name of system:unauthenticated. (DEPRECATED: This parameter should be set via the config file specified by the Kubelet's --config flag.",
+  "src": "source:kubernetes/docs__reference__command-line-tools-reference__kubelet.txt",
   "p": 1,
   "covers": [
    "2.4"
@@ -475,14 +476,14 @@
  {
   "id": "kcsa-kubelet-authz-default",
   "deck": "components",
-  "q": "Which authorization mode does the kubelet use by default, and what does it do with an anonymous request?",
-  "a": "AlwaysAllow, which allows all requests, including an anonymous one.",
+  "q": "What is the default of the kubelet's command-line flag --authorization-mode, and how should you set the authorization mode instead?",
+  "a": "The flag defaults to AlwaysAllow. It is deprecated: the mode should be set via the config file specified by the kubelet's --config flag.",
   "key": [
-   "AlwaysAllow",
-   "allows all"
+   "flag default: AlwaysAllow",
+   "set it in the config file"
   ],
-  "quote": "Kubelet authorization […] Any request that is successfully authenticated (including an anonymous request) is then authorized. The default authorization mode is AlwaysAllow, which allows all requests.",
-  "src": "source:kubernetes/docs__reference__access-authn-authz__kubelet-authn-authz.txt",
+  "quote": "--authorization-mode string Default: \"AlwaysAllow\" Authorization mode for Kubelet server. Valid options are AlwaysAllow or Webhook. Webhook mode uses the SubjectAccessReview API to determine authorization. (DEPRECATED: This parameter should be set via the config file specified by the Kubelet's --config flag.",
+  "src": "source:kubernetes/docs__reference__command-line-tools-reference__kubelet.txt",
   "p": 1,
   "covers": [
    "2.4"
@@ -799,22 +800,6 @@
   "quote": "kube-proxy is a network proxy that runs on each node in your cluster, implementing part of the Kubernetes Service concept. kube-proxy maintains network rules on nodes. These network rules allow network communication to your Pods from network sessions inside or outside of your cluster.",
   "src": "source:kubernetes/docs__concepts__architecture.txt",
   "p": 1,
-  "covers": [
-   "2.6"
-  ]
- },
- {
-  "id": "kcsa-proxy-packet-filter",
-  "deck": "components",
-  "q": "How does kube-proxy get traffic forwarded, with and without a packet filtering layer in the operating system?",
-  "a": "It uses the operating system's packet filtering layer if there is one and it's available. Otherwise, it forwards the traffic itself.",
-  "key": [
-   "OS packet filtering",
-   "otherwise itself"
-  ],
-  "quote": "kube-proxy uses the operating system packet filtering layer if there is one and it's available. Otherwise, kube-proxy forwards the traffic itself.",
-  "src": "source:kubernetes/docs__concepts__architecture.txt",
-  "p": 2,
   "covers": [
    "2.6"
   ]

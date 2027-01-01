@@ -29,6 +29,10 @@ import sys
 import xml.etree.ElementTree as ET
 
 UNRESOLVED = "\u27e6?\u27e7"
+# Hugo shortcodes that wrap or insert a whole block: dropping the tag leaves no hole in a sentence. Any other one becomes UNRESOLVED.
+BLOCKS = set("""note caution warning alert pageinfo tab tabs table highlight details example include code_sample figure relref mermaid
+comment tutorials thirdparty-content version-check api-reference page-api-reference legacy-repos-deprecation dockershim-removal
+cncf-landscape doc-versions-list""".split())
 CC_BY = {"license": "CC BY 4.0", "license_url": "https://creativecommons.org/licenses/by/4.0/"}
 FRONT_RE = re.compile(r"\A\ufeff?---\s*\n(.*?)\n---\s*(?:\n|\Z)", re.S)
 
@@ -363,9 +367,14 @@ class Kubernetes:
                         "cleanup": "Cleaning up", "synopsis": "Synopsis", "options": "Options"}.get(args.strip().strip('"'), UNRESOLVED)
             if name == "tab":
                 return ""
-            if name in ("include", "code_sample", "figure", "api-reference", "relref"):
-                return ""
-            return ""
+            if name == "feature-state":   # alpha or beta: a reader must see it next to the sentence
+                state, version, gate = kv.get("state"), kv.get("for_k8s_version"), kv.get("feature_gate_name")
+                f = self.en / f"docs/reference/command-line-tools-reference/feature-gates/{gate}.md"
+                if gate and f.is_file():
+                    stages = re.findall(r"stage:\s*(\w+).*?fromVersion:\s*[\"']?([\d.]+)", f.read_text(encoding="utf-8"), flags=re.S)
+                    state, version = stages[-1] if stages else (None, None)
+                return f"\nFEATURE STATE: Kubernetes v{version.lstrip('v')} [{state}]\n" if state and version else "\n" + UNRESOLVED + "\n"
+            return "" if name in BLOCKS else UNRESOLVED
         t = re.sub(r"\{\{[<%]\s*([\w-]+)((?:(?![%>]\}\}).)*?)\s*/?[%>]\}\}", one, t, flags=re.S)
         t = re.sub(r"\{\{[<%]\s*/[\w-]+\s*[%>]\}\}", "", t)
         return re.sub(r"\{\{[<%].*?[%>]\}\}", UNRESOLVED, t, flags=re.S)
@@ -556,7 +565,7 @@ def read_entry(e):
         rev = head(e["repo"])
         for f in files(e["repo"], e["files"]):
             meta, body = front(f.read_text(encoding="utf-8"))
-            body = re.sub(r"\{\{[<%].*?[%>]\}\}", "", body, flags=re.S)
+            body = re.sub(r"\{\{[<%]\s*/?\s*([\w-]+).*?[%>]\}\}", lambda m: "" if m.group(1) in BLOCKS else UNRESOLVED, body, flags=re.S)
             rel = f.relative_to(e["repo"]).as_posix()
             page = re.sub(e["strip"], "", rel[:-3]).removesuffix("/_index").removesuffix("/index")
             title = inline(meta.get("title") or next((x.lstrip("# ") for x in body.splitlines() if x.startswith("# ")), f.stem))

@@ -496,7 +496,7 @@
    "review before accepting",
    "validate afterwards"
   ],
-  "quote": "While Copilot can be a powerful tool for generating code, it is important to use it as a tool rather than as a replacement for human programming. You should always review Copilot's suggestions before accepting them, and further validate it after to ensure that it meets your requirements and is free of errors or security concerns.",
+  "quote": "Use Copilot inline suggestions as a tool, not a replacement: While Copilot can be a powerful tool for generating code, it is important to use it as a tool rather than as a replacement for human programming. You should always review Copilot's suggestions before accepting them, and further validate it after to ensure that it meets your requirements and is free of errors or security concerns.",
   "src": "source:github-docs/copilot__responsible-use__inline-suggestions.txt",
   "p": 1,
   "covers": [

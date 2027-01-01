@@ -109,6 +109,7 @@ In the kubeConfig file, provide the credentials:
         token: "<token>"
 Of course you need to set up the webhook server to handle these authentication requests.
 ### Authenticating to admission webhooks
+FEATURE STATE: Kubernetes v1.37 [alpha]
 As an alternative to the manual credential management described in Authenticate API servers, the kube-apiserver can issue short-lived, scoped ServiceAccount tokens for authenticating to admission webhooks. This mechanism uses the TokenRequest API to issue tokens that are bound to a specific webhook configuration and scoped to particular API groups.
 This mechanism implements token issuance. Automatic token acquisition and presentation by the kube-apiserver and aggregated API servers when calling webhooks, along with a webhook-side token verification library, are not part of this mechanism.
 #### How it works
@@ -387,6 +388,7 @@ Match update requests for all status subresources in all API groups and versions
             resources: ["*/status"]
             scope: "*"
 ### Excluded virtual resources
+FEATURE STATE: Kubernetes v1.37 [beta]
 Admission webhooks are not called for the following non-persisted (virtual) authentication and authorization resources, even if a webhook's rules match them:
 - TokenReviews
 - SelfSubjectReviews
@@ -478,6 +480,7 @@ This example shows a validating webhook that intercepts modifications to deploym
         scope: "Namespaced"
 The matchPolicy for an admission webhooks defaults to Equivalent.
 ### Matching requests: matchConditions
+FEATURE STATE: Kubernetes v1.30 [stable]
 You can define match conditions for webhooks if you need fine-grained request filtering. These conditions are useful if you find that match rules, objectSelectors and namespaceSelectors still doesn't provide the filtering you want over when to call out over HTTP. Match conditions are CEL expressions. All match conditions must evaluate to true for the webhook to be called.
 Here is an example illustrating a few different uses for match conditions:
     apiVersion: admissionregistration.k8s.io/v1

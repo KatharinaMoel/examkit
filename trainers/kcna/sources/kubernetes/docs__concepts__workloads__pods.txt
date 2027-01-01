@@ -26,6 +26,7 @@ You'll rarely create individual Pods directly in Kubernetes—even singleton Pod
 Restarting a container in a Pod should not be confused with restarting a Pod. A Pod is not a process, but an environment for running container(s). A Pod persists until it is deleted.
 The name of a Pod must be a valid DNS subdomain value, but this can produce unexpected results for the Pod hostname. For best compatibility, the name should follow the more restrictive rules for a DNS label.
 ### Pod OS
+FEATURE STATE: Kubernetes v1.25 [stable]
 You should set the .spec.os.name field to either windows or linux to indicate the operating system that the containers in that Pod require. These two are the only operating systems supported for now by Kubernetes. In the future, this list may be expanded.
 The kubelet refuses to run a Pod if the value of .spec.os.name does not match the operating system of the node. However, in Kubernetes v1.38, the value of .spec.os.name does not affect how the kube-scheduler picks a node for the Pod to run on. In any cluster where there is more than one operating system for running nodes, you should set the kubernetes.io/os label correctly on each node, and define pods with a nodeSelector based on the operating system label. If you do not specify an OS-based nodeSelector, the kube-scheduler may assign the Pod to a node whose OS is unsuitable for its containers. The Pod security standards also use the .spec.os.name field to avoid enforcing policies that aren't relevant to the operating system.
 ### Pods and controllers
@@ -35,6 +36,7 @@ Here are some examples of workload resources that manage one or more Pods:
 - StatefulSet
 - DaemonSet
 ### Specifying a scheduling group
+FEATURE STATE: Kubernetes v1.37 [beta]
 By default, Kubernetes schedules every Pod individually. However, some tightly-coupled applications need a group of Pods to be scheduled simultaneously to function correctly.
 You can link a Pod to a PodGroup using the scheduling group field (spec.schedulingGroup). This tells the kube-scheduler that the Pod belongs to a specific group, enabling it to apply group-level coordinated placement decisions for the entire group at once.
 ### Pod templates
@@ -79,6 +81,7 @@ The above update rules apply to regular pod updates, but other pod fields can be
 - Binding: The binding subresource allows setting the pod's spec.nodeName via a Binding request. This is typically only used by the scheduler.
 ### Pod generation
 - The metadata.generation field is unique. It will be automatically set by the system such that new pods have a metadata.generation of 1, and every update to mutable fields in the pod's spec will increment the metadata.generation by 1.
+FEATURE STATE: Kubernetes v1.35 [stable]
 - observedGeneration is a field that is captured in the status section of the Pod object. The Kubelet will set status.observedGeneration to track the pod state to the current pod status. The pod's status.observedGeneration will reflect the metadata.generation of the pod at the point that the pod status is being reported.
 The status.observedGeneration field is managed by the kubelet and external controllers should not modify this field.
 Different status fields may either be associated with the metadata.generation of the current sync loop, or with the metadata.generation of the previous sync loop. The key distinction is whether a change in the spec is reflected directly in the status or is an indirect result of a running process.
@@ -103,6 +106,7 @@ A Pod can specify a set of shared storage volumes. All containers in the Pod can
 Each Pod is assigned a unique IP address for each address family. Every container in a Pod shares the network namespace, including the IP address and network ports. Inside a Pod (and only then), the containers that belong to the Pod can communicate with one another using localhost. When containers in a Pod communicate with entities outside the Pod, they must coordinate how they use the shared network resources (such as ports). Within a Pod, containers share an IP address and port space, and can find each other via localhost. The containers in a Pod can also communicate with each other using standard inter-process communications like SystemV semaphores or POSIX shared memory. Containers in different Pods have distinct IP addresses and can not communicate by OS-level IPC without special configuration. Containers that want to interact with a container running in a different Pod can use IP networking to communicate.
 Containers within the Pod see the system hostname as being the same as the configured name for the Pod. There's more about this in the networking section.
 #### Network isolated Pods
+FEATURE STATE: Kubernetes v1.38 [alpha]
 The Pod's attachment to the pod network is controlled by the podNetwork field of the Pod spec. If the field is unset, or set to Default, then the Pod will be attached to the pod network as described above.
 To run a Pod that is not attached to the pod network, set podNetwork to Isolated:
     apiVersion: v1
@@ -156,6 +160,7 @@ Pods in a Kubernetes cluster are used in two main ways:
 For example, you might have a container that acts as a web server for files in a shared volume, and a separate sidecar container that updates those files from a remote source, as in the following diagram:
 Some Pods have init containers as well as app containers. By default, init containers run and complete before the app containers are started.
 You can also have sidecar containers that provide auxiliary services to the main application Pod (for example: a service mesh).
+FEATURE STATE: Kubernetes v1.33 [stable]
 Enabled by default, the SidecarContainers feature gate allows you to specify restartPolicy: Always for init containers. Setting the Always restart policy ensures that the containers where you set it are treated as sidecars that are kept running during the entire lifetime of the Pod. Containers that you explicitly define as sidecar containers start up before the main application Pod and remain running until the Pod is shut down.
 ## Container probes
 A probe is a diagnostic performed periodically by the kubelet on a container. To perform a diagnostic, the kubelet can invoke different actions:
