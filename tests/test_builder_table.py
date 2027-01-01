@@ -157,6 +157,33 @@ def test_title_above_the_column_names_is_ignored(title):
     assert "My garden" in got["notes"][0]["text"]
 
 
+@pytest.mark.parametrize("above", [["My garden", "Spring"], ["My garden\t1 Jan"], ["My garden\t1 Jan", "made by\tme\tand you"]])
+def test_up_to_two_rows_above_the_column_names_are_ignored(above):
+    got = trainer.read_table("\n".join([*above, "", "Answer\tQuestion", "blue\tWhich colour has the gate?", "\tWho is there?"]))
+    names = len(above) + 2
+    assert [(c["row"], c["q"], c["a"]) for c in got["cards"]] == [(names + 1, "Which colour has the gate?", "blue")]
+    assert [(p["row"], p["code"]) for p in got["problems"]] == [(names + 2, "answer_empty")]
+    assert [(n["row"], n["code"]) for n in got["notes"]] == [
+        *[(row, "title_ignored") for row in range(1, names - 1)], (None, "empty_rows")]
+    for note, line in zip(got["notes"], above):
+        assert all(cell in note["text"] for cell in line.split("\t")) and f"row {names}." in note["text"]
+
+
+def test_column_names_below_three_rows_are_a_card():
+    got = trainer.read_table("one\teins\ntwo\tzwei\nthree\tdrei\nquestion\tanswer\nfour\tvier\n")
+    assert [c["q"] for c in got["cards"]] == ["one", "two", "three", "question", "four"] and got["notes"] == []
+
+
+def test_column_names_in_the_last_row_below_a_full_row_are_a_card():
+    got = trainer.read_table("left\tright\nfront\tback\n")
+    assert [(c["q"], c["a"]) for c in got["cards"]] == [("left", "right"), ("front", "back")] and got["notes"] == []
+
+
+def test_title_and_column_names_without_cards():
+    got = trainer.read_table("My garden\nQuestion\tAnswer\n")
+    assert [p["code"] for p in got["problems"]] == ["only_header"] and [n["code"] for n in got["notes"]] == ["title_ignored"]
+
+
 def test_one_cell_without_column_names_below_it_is_still_a_problem():
     got = trainer.read_table("My garden\nWhich colour has the gate?\tblue\nQuestion\tAnswer\n")
     assert [(p["row"], p["code"]) for p in got["problems"]] == [(1, "one_cell")]
@@ -226,6 +253,21 @@ def test_no_card_claims_more_than_the_table_says():
     assert ["No proof" in labels[c["origin"]] and "No proof" in c["ctx"] for c in cards] == [False, False, True, True, False]
     assert ["not checked" in c["ctx"] for c in cards] == [True, True, False, False, True]
     assert LINK in cards[0]["ctx"] and "Words of the source." in cards[0]["ctx"] and "my notes" in cards[3]["ctx"]
+
+
+def card_text(link, language):
+    table = trainer.read_table(f"Question\tAnswer\tLink\nq1\ta1\t{link}\n", language)
+    return trainer.exam_files("Garden", table, language)["cards/table.json"][0]["ctx"]
+
+
+@pytest.mark.parametrize("language, no_proof, no_link, without_link", [
+    ("en", "No proof", "no source link", "without a link"), ("de", "Kein Beleg", "keinen Quellenlink", "ohne Link")])
+@pytest.mark.parametrize("link", [f"{LINK} , page 3", f"{LINK} {LINK}2", "my notes, page 3"])
+def test_card_text_for_a_source_that_is_not_one_link(link, language, no_proof, no_link, without_link):
+    text = card_text(link, language)
+    assert no_proof in text and link in text
+    assert no_link not in text and without_link not in text
+    assert no_link in card_text("", language)
 
 
 def without_build_data(html):

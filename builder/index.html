@@ -175,7 +175,8 @@ function showCheck(){
 }
 
 // Saved progress belongs to the name. An own table with the name of the sample would share it with other tables.
-// The names are compared as in trainer.py: upper case and extra spaces make no difference.
+// Upper case and extra spaces make no difference. This check only helps the person: trainer.py makes the storage key
+// from the name, and its comparison treats a few rare letters differently.
 const sameName = name => name.normalize('NFC').trim().replace(/\s+/g, ' ').toLowerCase();
 const isSampleName = name => Object.values(TEXTS).some(t => sameName(t.sample_name) === sameName(name));
 const isSampleTable = table => Object.values(TEXTS).some(t => t.sample_table === table);
@@ -228,10 +229,11 @@ addEventListener('popstate', () => {
 });
 
 $('sample').addEventListener('click', () => {
-  const now = $('table').value;
-  if(now.trim() && !isSampleTable(now) && !confirm(text('replace_sample'))) return;
-  $('table').value = text('sample_table');
-  if(!$('name').value.trim() || isSampleName($('name').value)) $('name').value = text('sample_name');
+  const name = $('name').value, table = $('table').value;
+  const isOwn = (name.trim() && !isSampleName(name)) || (table.trim() && !isSampleTable(table));
+  if(isOwn && !confirm(text('replace_sample'))) return;
+  // Always both: the sample with an own name would share the saved progress of the person's own trainer
+  $('name').value = text('sample_name'); $('table').value = text('sample_table');
   changed();
 });
 $('table').addEventListener('input', changed);

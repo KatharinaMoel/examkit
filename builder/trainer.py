@@ -35,6 +35,7 @@ COLUMN_NAMES = {
     "link": {"link", "links", "url", "source", "source link", "source url", "quelle", "quellen", "quellenlink"},
     "quote": {"quote", "quotes", "citation", "zitat", "zitate"},
 }
+ROWS_ABOVE_HEADER = 2
 PROOFS = ("quote", "link", "none")
 # A cell in quote marks, as spreadsheets copy a cell with a line break. Without a tab inside, a single
 # stray quote mark cannot swallow the cells behind it.
@@ -79,14 +80,13 @@ def _column(name):
 
 
 def _find_header(filled):
-    """Index in ``filled`` of the row with the column names, or None. One row with only a title may stand above it."""
-    def has_names(cells):
-        return {"question", "answer"} <= {_column(name) for name in cells}
-
-    if has_names(filled[0][1]):
-        return 0
-    if len(filled) > 1 and sum(map(bool, filled[0][1])) == 1 and has_names(filled[1][1]):
-        return 1
+    """Index in ``filled`` of the row with the column names, or None. Other rows, such as a title, may stand above it."""
+    for i, (_, cells) in enumerate(filled[:ROWS_ABOVE_HEADER + 1]):
+        if {"question", "answer"} <= {_column(name) for name in cells}:
+            # A row above with several cells can be a card. If no row follows, the names are most likely a card
+            # too, such as "front" and "back" in a list of words.
+            only_titles = all(sum(map(bool, above)) == 1 for _, above in filled[:i])
+            return i if only_titles or i + 1 < len(filled) else None
     return None
 
 
@@ -122,9 +122,9 @@ def read_table(text, language="en"):
     place = dict(zip(COLUMNS, range(len(COLUMNS))))
     header = _find_header(filled)
     if header is not None:
-        if header > 0:
-            add(notes, "title_ignored", start, title=next(filter(None, filled[0][1])))
         first, head = filled[header]
+        for n, cells in filled[:header]:
+            add(notes, "title_ignored", n, title=" ".join(filter(None, cells)), names=first)
         found = [_column(name) for name in head]
         for column in COLUMNS:
             if found.count(column) > 1:
@@ -197,7 +197,7 @@ def _proof_text(card, texts):
     if card["quote"]:
         lines.append(texts["card_quote"].format(quote=card["quote"]))
     if card["proof"] == "none":
-        lines.append(texts["card_none"])
+        lines.append(texts["card_none_words" if card["link"] else "card_none"])
     if WEB_LINK.fullmatch(card["link"]):
         lines.append(texts["card_link"].format(link=card["link"]))
     elif card["link"]:

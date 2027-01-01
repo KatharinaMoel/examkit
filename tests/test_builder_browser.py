@@ -70,8 +70,11 @@ try{
   seen.table = $('table').value === TABLE;
   type('table', TABLE + 'neu');
   seen.dropped = $('result').hidden;
-  window.confirm = () => true;
-  type('name', seen.samplename[0]); $('sample').click();
+  type('table', '');                                      // only an own name is left
+  window.confirm = () => false; $('sample').click();
+  seen.cancelled = [$('name').value, $('table').value];
+  window.confirm = () => true; $('sample').click();
+  seen.replaced = $('name').value;
   await until('the sample cards', () => !$('make').disabled);
   $('make').click();
   await until('the sample trainer', () => !$('result').hidden);
@@ -123,6 +126,7 @@ def test_from_pasted_table_to_trainer(tmp_path):
     assert len(seen["problems"]) == 1 and seen["problems"][0].startswith("Zeile 5: Die Antwort ist leer")
     texts = trainer.TEXTS["de"]
     assert seen["samplename"] == [texts["sample_name"], texts["name_of_sample"], "name", ""]
+    assert seen["cancelled"] == ["Käfer & <Garten>", ""] and seen["replaced"] == texts["sample_name"]
     assert seen["noname"] == trainer.TEXTS["de"]["name_missing"]
     assert seen["file"] == "Käfer-Garten.html"
     assert seen["badge"] in [trainer.TEXTS["de"][f"proof_{p}"] for p in trainer.PROOFS]
