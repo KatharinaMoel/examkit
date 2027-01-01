@@ -17,12 +17,13 @@ Files to read before any change: `AGENTS.md`, then the README section for the pa
   3. `python3 engine/build.py example`
   4. `python3 engine/build.py demo`
   5. `python3 engine/print.py demo`. It needs Chrome. Without Chrome, say that this check is missing; `--html-only` does not replace it.
+- Then run `git status`: a build adds new ids to `card-ids.json`. Add that file too.
 - What every change also needs: README and `AGENTS.md` are still true. Search the diff for private data.
 
 ## Checks on GitHub
 - Workflows that must be green on a pull request: `demo` (job `test`) and `security` (jobs `gitleaks` and `zizmor`)
 - When they do not run: they run on every pull request. The job `deploy` is skipped there; it runs only after a push to `main`.
-- `gitleaks` searches the history of all branches. So a finding on another branch turns every pull request red. Look at the
+- `gitleaks` searches the history of all branches. So a finding on another branch turns every new run red. Look at the
   commit of the finding first. Never add a line to `.gitleaksignore` without a yes of the owner.
 - Slower tests: none. The browser tests are part of `pytest` and are skipped without Chrome.
 
@@ -39,7 +40,7 @@ Files to read before any change: `AGENTS.md`, then the README section for the pa
 |---|---|---|
 | 🟢 low | docs without rules, content of `example/`, new tests that change no old one | a quick look |
 | 🟡 medium | content of `demo/` (it is published), changed or removed tests, engine or page without the topics below, and everything that fits nowhere else | read the named places |
-| 🔴 high | workflows, dependencies, saved progress, `storage_key` and card ids, `validate.py`, `check_tracked.py`, `.gitignore` and `.gitleaksignore`, tests that guard one of these, which folders get published, messages to other people, and all rules for agents | read these parts line by line |
+| 🔴 high | workflows, dependencies, saved progress, `storage_key`, changed or removed card ids, `validate.py`, `check_tracked.py`, `.gitignore` and `.gitleaksignore`, tests that guard one of these, which folders get published, messages to other people, and all rules for agents | read these parts line by line |
 
 ## Hand test
 - Label: `needs-hand-test`
@@ -60,7 +61,7 @@ Allowed: `example/`, `demo/` and made-up cards. Never content from `exams/`.
 ## Git
 - Platform: GitHub
 - Default branch: `main`. A merge publishes the demo on GitHub Pages.
-- Push: only after a yes of the owner, see `AGENTS.md`.
+- Push: only after a yes of the owner for that push, see `AGENTS.md`.
 - Extra lines in commits and pull requests, for example `Co-Authored-By`: none
 
 ## Extra questions for reviewers
