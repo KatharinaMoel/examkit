@@ -56,7 +56,7 @@ def harness(html, extra_js="", planted=""):
     return html.replace(CHARSET, LISTENER, 1) + planted + PROBE % extra_js
 
 
-def smoke(tmp_path, html, extra_js="", planted=""):
+def smoke(tmp_path, html, extra_js="", planted="", window=None):
     """Run the test page in Chrome with a fresh profile; returns the probe's data-* attributes, unescaped.
 
     Probe keys set via `d.dataset.<name>` must be single lowercase words (the regex `data-([a-z]+)`
@@ -64,7 +64,7 @@ def smoke(tmp_path, html, extra_js="", planted=""):
     """
     page = tmp_path / "smoke.html"
     page.write_text(harness(html, extra_js, planted), encoding="utf-8")
-    dom = chrome.dump_dom(page, tmp_path / "profile")
+    dom = chrome.dump_dom(page, tmp_path / "profile", window=window)
     m = re.search(r'<div id="smoke"([^>]*)>', dom)
     assert m, "probe element missing: the page's scripts did not finish"
     return {k: html_mod.unescape(v) for k, v in re.findall(r'data-([a-z]+)="([^"]*)"', m.group(1))}

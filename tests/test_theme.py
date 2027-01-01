@@ -127,7 +127,8 @@ def test_browser_tour_pop_up_points_at_its_target(tmp_path):
     d.dataset.ax = String(parseFloat(p.style.getPropertyValue('--ax')) > 0);
     d.dataset.border = getComputedStyle(p).borderTopWidth;
     """
-    got = smoke(tmp_path, html, extra_js=js)
+    # Tall enough for every card of the demo (the first one is random): in a low window the pop-up rightly has no arrow
+    got = smoke(tmp_path, html, extra_js=js, window=(1000, 1000))
     assert json.loads(got["errors"]) == []
     assert got["side"] in ("below", "above") and got["ax"] == "true" and got["border"] == "2px"
 
