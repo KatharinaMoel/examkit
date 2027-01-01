@@ -1,0 +1,30 @@
+# About GitHub Sponsors
+GitHub Sponsors allows the developer community to financially support the people and organizations who design, build, and maintain the open source projects they depend on, directly on GitHub.
+## About GitHub Sponsors
+You can sponsor anyone with a sponsored developer profile or sponsored organization profile on behalf of your personal account or an organization. You can select from a range of sponsorship tiers, whether for an individual profile or multiple profiles in bulk, and choose between one-time or monthly payment amounts and benefits, all determined by the sponsored account.
+Your sponsorship will share your account’s existing billing date, payment method, and receipt.
+GitHub Sponsors does not charge any fees for sponsorships from personal accounts, so 100% of these sponsorships go to the sponsored developer or organization. GitHub Sponsors charges a fee of up to 6% for sponsorships from organization accounts. The 6% fee is split between the following:
+- 3% credit card processing fee
+- 3% GitHub service processing fee
+Organizations can save the 3% credit card processing fee by switching to invoiced billing for sponsorships. For more information, see Paying for GitHub Sponsors by invoice.
+Anyone who contributes to an open source project and lives in a supported region is eligible to become a sponsored developer. Contributions include but are not limited to bug reports, issue triage, code, documentation, leadership, business development, project management, mentorship, and design. If you live in a region that isn't already supported by GitHub Sponsors, you can sign up for the waitlist to participate in GitHub Sponsors. For more information, see About GitHub Sponsors for open source contributors and Setting up GitHub Sponsors for your personal account.
+Any organization that contributes to an open source project and legally operates in a supported region is eligible to become a sponsored organization. If your organization operates in a region that isn't already supported by GitHub Sponsors, join the waitlist at GitHub Sponsors. For more information, see Setting up GitHub Sponsors for your organization.
+When you become a sponsored developer or sponsored organization, additional terms for GitHub Sponsors apply. For more information, see ⟦?⟧.
+## About the GitHub Sponsors Matching Fund
+Eligibility for the GitHub Sponsors Matching Fund has passed. Applications received after the January 1, 2020 deadline are not eligible for GitHub Sponsors Matching Fund.
+The GitHub Sponsors Matching Fund aims to benefit members of the GitHub community who develop open source software that promotes the GitHub Community Guidelines. Payments to sponsored organizations and payments from organizations are not eligible for GitHub Sponsors Matching Fund.
+To be eligible for the GitHub Sponsors Matching Fund, you must create a profile that will attract a community that will sustain you for the long term. For more information about creating a strong profile, see Editing your profile details for GitHub Sponsors.
+Donations between sponsored developers will not be matched.
+The GitHub Sponsors Matching Fund is a gift designed to encourage community funding of work on open source and is subject to additional terms and conditions. For detailed information about the GitHub Sponsors Matching Fund, see the ⟦?⟧.
+## Supported regions for GitHub Sponsors
+Anyone in any region can sponsor eligible maintainers, but you must reside in a supported region to receive funds.
+Albania Antigua & Barbuda Argentina Armenia Australia Austria Bahrain Belgium Bolivia Bosnia & Herzegovina Brazil Bulgaria Cambodia Canada Chile Colombia Costa Rica Côte d'Ivoire Croatia Cyprus Czech Republic Denmark Dominican Republic Ecuador Egypt El Salvador Estonia Ethiopia Finland France Gambia Germany Ghana Gibraltar Greece Guatemala Guyana Hong Kong SAR Hungary Iceland India Indonesia Ireland Israel Italy Jamaica Japan Jordan Kenya Kuwait Latvia Liechtenstein Lithuania Luxembourg Macao SAR Madagascar Malaysia Malta Mauritius Mexico Moldova Mongolia Morocco Namibia Netherlands New Zealand Nigeria North Macedonia Norway Oman Panama Paraguay Peru Philippines Poland Portugal Qatar Romania Rwanda Saudi Arabia Senegal Serbia Singapore Slovakia Slovenia South Africa South Korea Spain Sri Lanka St. Lucia Sweden Switzerland Tanzania Thailand Trinidad & Tobago Tunisia Turkey United Arab Emirates United Kingdom United States Uruguay Uzbekistan Vietnam
+## Sharing feedback about GitHub Sponsors
+You can share your feedback about GitHub Sponsors with GitHub. To join the conversation, see Sponsors Feedback.
+## Further reading
+- Sponsoring open source contributors
+- Receiving sponsorships through GitHub Sponsors
+- Navigating your Sponsors dashboard
+- Searching users
+- Searching for repositories
+- FAQ with the GitHub Sponsors team on the GitHub Blog

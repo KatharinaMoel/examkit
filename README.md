@@ -11,7 +11,7 @@ certification prep (AWS), shared in case it is useful.
 - **Every card is sourced**: `build.py` refuses a card whose `src` does not
   resolve to a guide item, a note heading or a source file; source folders
   can carry trust tiers (see Source tiers below), and a card can quote the
-  sentence behind its answer (see Quotes below).
+  sentence behind its answer (see Quotes and public trainers below).
 - **Model knowledge is visible**: cards that rest on an LLM's memory are
   marked as such, on the card and in the build summary.
 - **Explain-then-run**: the build prints each step with a one-line explanation.
@@ -34,6 +34,7 @@ together with its print pack and published to this repository's GitHub Pages sit
 Its content was written for the demo. "Take the tour" (or the address ending in `#tour`) walks through the
 page; steps for features that only work inside claude.ai (AI check, Claude voice, card feedback, sync)
 say so. Progress there lives only in your browser.
+The public trainers (see Quotes and public trainers below) are deployed next to it, under `/trainers/`.
 
 A second workflow (`.github/workflows/security.yml`) scans the git history for secrets (gitleaks) and
 the workflow files for known weaknesses (zizmor). Actions are pinned to a commit hash.
@@ -55,6 +56,36 @@ absolute paths and symlinks that point outside `sources/` are always refused. Th
 summary and `build.json` (`by_tier`) count cards per tier (`guide`, `note`, and `source` when no tiers
 are set).
 
+## Quotes and public trainers
+
+With `"quotes": "required"` in `exam.json` every card carries a `quote`: a passage that stands word for word in its source.
+`engine/build.py` compares it with the text snapshot in `sources/` (only white space may differ; whole sentences, list items
+or table cells; up to three passages of the same file, joined by ` […] `) and refuses the exam when one quote is wrong, a card
+has no source, or a source has no checked open licence. `sources.json` names title, address, licence, attribution and revision of each
+snapshot; the page shows them under every answer. `"notice"` (required) is the line that says the trainer is unofficial.
+
+A machine can check that a quote is verbatim, not that it proves the answer. That is checked by AI agents that did not write the card (no human expert has reviewed the cards);
+the result of the last reading is in `trainers/<id>/review.json` and on the overview page.
+
+```bash
+python3 engine/snapshot.py pool.json pool/          # licensed sources -> text snapshots + sources.json
+python3 engine/site.py trainers                     # build all trainers and the overview into trainers/build/
+```
+
+The trainers in `trainers/` are unofficial study aids. Their questions are our own; none comes from an exam or a question catalogue. Only the
+quoted snapshots are in the repository. They are converted to plain text (markup, images and navigation removed, variables resolved), and `[…]` in a
+quote marks an omission. Licences: see [trainers/LICENSES.md](trainers/LICENSES.md).
+
+## Privacy of the public pages
+
+The pages set no cookies and count no visitors. Fonts are inside each page, and Mermaid lies next to it, so a visit asks no
+other server (files and licences: [engine/vendor/README.md](engine/vendor/README.md)). `pages/datenschutz.html` is the privacy page.
+`"privacy_url"` in `exam.json` and `trainers/site.json` puts a link to it in the footer. The name and
+contact details never enter the repository: `engine/privacy.py` takes them from the repository secrets `PRIVACY_NAME`,
+`PRIVACY_ADDRESS`, `PRIVACY_EMAIL` and `PRIVACY_AUTHORITY`. On `main` the workflow fails while one is missing.
+The same script writes a rule into every published page that lets the browser load files from this site only. It also stops when it
+finds an outside address in the markup or the formula script (MathJax), because those would be missing on the page. If you publish your own copy, write your own privacy page.
+
 ## Math
 
 Formulas are opt-in per exam: set `"math": "mathjax"` in `exam.json` (any other value is a build
@@ -64,8 +95,8 @@ error). Without the key the page is built exactly as before.
   touch whitespace on its inner side and the closing `$` must not be followed by a digit, so
   "costs $5 and $6" stays text; `\$` is a literal dollar.
 - Rendering: MathJax 3.2.2 with SVG output, one script from cdnjs
-  (`https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js`) and no stylesheet, so the
-  page still loads scripts only from cdnjs and stylesheets only from Google Fonts. TeX extensions that
+  (`https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js`) and no stylesheet. A
+  page with formulas is the only one that asks another server by itself. TeX extensions that
   MathJax autoloads come from the same cdnjs folder. Offline, the TeX source stays visible.
 - Where: card front and back (question, answer, quote, context, conflict, source), the AI verdict, the history,
   the Notes tab (navigation and text), the Coverage tab and the Plan tab. A changed region is typeset
@@ -103,34 +134,6 @@ A card may then carry `origin` (one of these keys) and `origin_detail` (short fr
   older states without it load as "Any origin", and the reset box names the active origin filter.
 - Without `origins` the page is built exactly as before: the origin code (`engine/template/origin.html`
   and the `/*ORIGIN_...*/` hooks in the template) and the `origin_*` UI strings are left out.
-
-## Quotes
-
-Optional: show the sentence of the source behind an answer. `exam.json` names the quoted source:
-
-    "quotes": {"label": "Example Docs by Example Inc.", "folder": "docs", "licence": "CC BY 4.0",
-               "licence_url": "https://creativecommons.org/licenses/by/4.0/",
-               "version": "abc1234", "checked": "2027-01-01", "required": true}
-
-A card may then carry `quote` and `quote_url` (an `https://` link to the passage) next to a `source:` src:
-
-    {"id": "...", "src": "source:docs/branches.md", "quote": "A branch is a parallel version of a repository.",
-     "quote_url": "https://example.org/branches", ...}
-
-- Validation: the quote must stand word for word in the source file, inside one paragraph, list item, table row,
-  heading or code block, and have at least 4 words. The source is read as a reader sees it (Markdown links, emphasis, code marks,
-  escapes, comments and line breaks do not count); the quote is compared exactly as the page shows it, so write it
-  without markup. Letter case and punctuation count, and it must not start or end inside a word or number.
-- `label` (work and author) and `licence` are mandatory, the other keys optional. The page shows them for every
-  quote, so all quoted files must come from this one source; `folder` enforces that (`sources/<folder>/`).
-  `required: true` makes a card without `quote` or `quote_url` a build error. Use it for licences such as CC BY that
-  ask for a link.
-- Page: the solution shows the quote with link, licence, version and the date of your copy of the source (`checked`,
-  written by hand in `exam.json`), and says that it is an excerpt without formatting.
-- Build summary and `build.json` (`quotes`) count the cards with and without a quote.
-- **Limit:** the build shows that the words exist in your copy of the source. It cannot tell if they support the
-  answer or if the quote stops before an important "only if …", and it does not open the link. Text hidden in
-  HTML attributes of the source is not recognised as hidden. Let someone who did not write the cards read them.
 
 ## Guided tour
 
@@ -175,7 +178,7 @@ Two rows above the card: the deck button, listen mode and a "⋯" button; below 
   pause, answer by voice (`role="switch"`) and the thinking pause (select, 5/10/20 s).
 - **⋯** opens the More sheet (`#moresheet`): history, save and load progress, reading voice, help (the former
   footer texts) and, set apart in red, reset.
-- **Boxes** fold into a thin bar with one line of counts after the first grade of a session; a tap on the bar
+- **Boxes** start folded into a thin bar with one line of counts; a tap on the bar
   opens them for the rest of the session (memory only, nothing stored).
 
 The ids of all moved controls stayed the same; only their parent changed. Sheets use `showModal()`, so focus
@@ -204,7 +207,7 @@ cost is that the retired check no longer knows that id, so it can come back with
 Images a note references by a relative path (inside the notes directory) are copied to
 `build/print/assets/<slug>/` (file names carry a short hash of the source path); a missing or
 outside image is a warning. After printing, every page with a Mermaid diagram is loaded again: if
-a diagram has no rendered `<svg>` (mermaid.js did not load, e.g. offline), the run names the note
+a diagram has no rendered `<svg>` (the script failed or is missing), the run names the note
 and exits 1. `--html-only` skips Chrome and this check.
 Chrome runs with a temporary profile and is killed with all its processes on a timeout.
 
@@ -218,9 +221,9 @@ Math (2026-10-23): optional MathJax formulas (`exam.json` `math`), protected in 
 Origins (2026-10-23): optional card origin (`exam.json` `origins`, card `origin`/`origin_detail`): badge, filter, counts.
 Demo tour (2026-12-01): public demo `demo/` ("Cloud Basics (Demo)", 21 cards, 3 notes, plan with print-pack download)
 and an optional guided tour (`exam.json` `tour`).
-Quotes (2027-01-01): optional word-for-word quotes (`exam.json` `quotes`, card `quote`/`quote_url`), checked against the source file.
+Quotes (2027-01-01): optional word-for-word quotes (`exam.json` `"quotes": "required"`, card `quote`, `sources.json`), checked against the source file.
 Contrast and colour scheme (2026-12-01): `--edge` token for controls (WCAG 3:1), darker dark ground, switch Auto/Light/Dark,
 tour pop-up with accent border and arrow.
 Cards tab header (2026-12-01): one row with filter button, listen mode and "⋯"; filter and More sheets (`<dialog>`),
-boxes fold into a bar after the first grade, icon-only colour scheme switch. Quick filters (2026-12-01): priority 1
+boxes folded into a bar, icon-only colour scheme switch. Quick filters (2026-12-01): priority 1
 and mistakes as switches below the deck button, decks can be mixed, count of cards in play, "Mistakes only" ends.

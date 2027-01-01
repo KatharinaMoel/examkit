@@ -78,3 +78,15 @@ def test_demo_sources_allowed_but_not_nested_lookalikes():
     assert run(["demo/sources/demo-guide.md"]).returncode == 0
     assert run(["demo/build/index.html"]).returncode == 1
     assert run(["x/demo/sources/a.md"]).returncode == 1
+
+
+def test_trainer_snapshots_allowed_but_nothing_else_under_sources():
+    assert run(["trainers/kcna/sources/kubernetes/pods.txt", "trainers/kcna/sources.json"]).returncode == 0
+    assert run(["trainers/kcna/sources/book.pdf"]).returncode == 1
+    assert run(["trainers/build/index.html"]).returncode == 1
+
+
+def test_only_known_files_of_a_trainer_may_be_tracked():
+    assert run(["trainers/LICENSES.md", "trainers/site.json", "trainers/a/exam.json", "trainers/a/cards/git.json"]).returncode == 0
+    for path in ("trainers/a/notes/private.md", "trainers/a/pool/book.pdf", "trainers/a/Sources/x/b.pdf", "trainers/a/sources", "trainers/build"):
+        assert run([path]).returncode == 1, path

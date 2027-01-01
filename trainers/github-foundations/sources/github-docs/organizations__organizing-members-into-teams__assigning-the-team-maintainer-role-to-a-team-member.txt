@@ -1,0 +1,25 @@
+# Assigning the team maintainer role to a team member
+You can give a team member the ability to manage team membership and settings by assigning the team maintainer role.
+## About team maintainers
+People with the team maintainer role can manage team membership and settings.
+- Change the team's name and description
+- Change the team's visibility
+- Request to add a child team
+- Request to add or change a parent team
+- Set the team profile picture
+- Add organization members to the team
+- Remove organization members from the team
+- Assign the team maintainer role to other team members
+- Remove the team's access to repositories
+- Manage code review assignment for the team
+- Manage scheduled reminders for pull requests
+## Promoting an organization member to team maintainer
+Before you can promote an organization member to team maintainer, the person must already be a member of the team.
+1. In the upper-right corner of GitHub, click your profile picture, then click organization Organizations.
+1. Click the name of your organization.
+1. Under your organization name, click people Teams.
+1. Click the name of the team.
+1. At the top of the team page, click organization Members.
+1. Select the person or people you'd like to promote to team maintainer.
+1. Above the list of team members, use the drop-down menu and click Change role....
+1. Select a new role, then click Change role.

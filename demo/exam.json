@@ -2,6 +2,7 @@
  "id": "demo",
  "title": "Cloud Basics (Demo)",
  "exam_code": "DEMO-101",
+ "privacy_url": "https://katharinamoel.github.io/examkit/datenschutz.html",
  "guide": {
   "url": "https://github.com/KatharinaMoel/examkit/blob/main/demo/sources/demo-guide.md",
   "fetched": "2026-12-01",
@@ -57,7 +58,7 @@
   {
    "selector": "#stage .card",
    "title": "A card",
-   "text": "The question side. The head shows the deck and the priority; core cards come first.",
+   "text": "The question side. The head shows the deck and the priority; core cards come first. Tap the card to turn it.",
    "tab": "cards"
   },
   {
@@ -96,7 +97,7 @@
   {
    "selector": ".boxes",
    "title": "Boxes",
-   "text": "New, box 1, box 2, learned: the boxes show where you stand. Tap one to practise only those cards. After your first grade they fold into a thin bar; tap it to open them again.",
+   "text": "New, box 1, box 2, learned: the boxes show where you stand. Tap one to practise only those cards. At first they are folded into a thin bar; tap it to open them.",
    "tab": "cards",
    "before": "#boxbar"
   },

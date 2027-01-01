@@ -1,0 +1,577 @@
+[
+ {
+  "id": "ghf-projects-what",
+  "deck": "projects",
+  "q": "What is a GitHub project made of, and what is it for?",
+  "a": "It is an adaptable table, board and roadmap that integrates with your issues and pull requests on GitHub, to help you plan and track work at the user or organization level.",
+  "key": [
+   "table, board, roadmap",
+   "issues and pull requests",
+   "plan and track"
+  ],
+  "quote": "A project is an adaptable table, board, and roadmap that integrates with your issues and pull requests on GitHub to help you plan and track your work effectively at the user or organization level.",
+  "src": "source:github-docs/issues__planning-and-tracking-with-projects__learning-about-projects__about-projects.txt",
+  "p": 1,
+  "covers": [
+   "5.1"
+  ]
+ },
+ {
+  "id": "ghf-projects-sync-both-ways",
+  "deck": "projects",
+  "q": "You change the assignee of an item inside a project. Do you have to update the issue as well?",
+  "a": "No. The integration works both ways: when you change information about an issue or pull request in the project, the issue or pull request reflects it.",
+  "key": [
+   "synced both ways",
+   "issue updates itself"
+  ],
+  "quote": "This integration works both ways, so that when you change information about a pull request or issue in your project, the pull request or issue reflects that information. For example, change an assignee in your project and that change is shown in your issue.",
+  "src": "source:github-docs/issues__planning-and-tracking-with-projects__learning-about-projects__about-projects.txt",
+  "p": 1,
+  "covers": [
+   "5.1"
+  ]
+ },
+ {
+  "id": "ghf-projects-table-layout",
+  "deck": "projects",
+  "q": "You want many items with all their metadata in one dense, sortable list. Which project layout fits, and what can you do in it?",
+  "a": "The table layout, a spreadsheet of your issues, pull requests and draft issues. You can group, sort and filter items, and show or hide fields.",
+  "key": [
+   "table layout",
+   "spreadsheet",
+   "group, sort, filter",
+   "show or hide fields"
+  ],
+  "quote": "The table layout is a powerful and adaptable spreadsheet comprised of your issues, pull requests, and draft issues with metadata from GitHub and the custom fields you've added to your project. You can group, sort, and filter items, and show or hide fields in your table layouts to suit the needs of everyone on your team.",
+  "src": "source:github-docs/issues__planning-and-tracking-with-projects__customizing-views-in-your-project__changing-the-layout-of-a-view.txt",
+  "p": 1,
+  "covers": [
+   "5.1"
+  ]
+ },
+ {
+  "id": "ghf-projects-board-layout",
+  "deck": "projects",
+  "q": "How do you build a kanban board in a GitHub project?",
+  "a": "Use the board layout, which spreads items across customizable columns, and set the column field to a \"Status\" field.",
+  "key": [
+   "board layout",
+   "columns",
+   "Status as column field"
+  ],
+  "quote": "The board layout spreads your issues, pull requests, and draft issues across customizable columns. You can create a kanban board by setting your column field to a \"Status\" field or set any other single select or iteration field as the column field.",
+  "src": "source:github-docs/issues__planning-and-tracking-with-projects__customizing-views-in-your-project__changing-the-layout-of-a-view.txt",
+  "p": 1,
+  "covers": [
+   "5.1"
+  ]
+ },
+ {
+  "id": "ghf-projects-board-drag",
+  "deck": "projects",
+  "q": "Your board uses \"Status\" for its columns and you drag an item from \"In progress\" to \"Done\". What changes besides the position?",
+  "a": "The status of the item switches to Done, because the value of the new column is applied to the dragged item.",
+  "key": [
+   "field value changes",
+   "status becomes Done"
+  ],
+  "quote": "If you drag an item to a new column, the value of that column is applied to the dragged item. For example, if you use the \"Status\" field for your board columns and then drag an item with a status of In progress to the Done column, the status of the item will switch to Done.",
+  "src": "source:github-docs/issues__planning-and-tracking-with-projects__customizing-views-in-your-project__customizing-the-board-layout.txt",
+  "p": 2,
+  "covers": [
+   "5.1"
+  ]
+ },
+ {
+  "id": "ghf-projects-roadmap-layout",
+  "deck": "projects",
+  "q": "Management wants to see the work spread over the coming months. Which project layout fits, and which fields place the items on it?",
+  "a": "The roadmap layout, which shows the project across a configurable timespan. It uses your custom date and iteration fields to position items on a timeline.",
+  "key": [
+   "roadmap layout",
+   "timeline",
+   "date and iteration fields"
+  ],
+  "quote": "The roadmap layout provides a high-level visualization of your project across a configurable timespan, and allows you to drag items to affect their start and target dates or selected iteration. Roadmaps use your custom date and iteration fields to position your issues, pull requests, and draft issues on a timeline, allowing you to track work over time and watch progress.",
+  "src": "source:github-docs/issues__planning-and-tracking-with-projects__customizing-views-in-your-project__changing-the-layout-of-a-view.txt",
+  "p": 1,
+  "covers": [
+   "5.1"
+  ]
+ },
+ {
+  "id": "ghf-projects-layout-per-view",
+  "deck": "projects",
+  "q": "The developers prefer a board, the product owner a table. Do they need two separate projects?",
+  "a": "No. Each view in a project can be set to a different layout.",
+  "key": [
+   "one project",
+   "layout set per view"
+  ],
+  "quote": "You can set each view in your project to a different layout.",
+  "src": "source:github-docs/issues__planning-and-tracking-with-projects__customizing-views-in-your-project__changing-the-layout-of-a-view.txt",
+  "p": 2,
+  "covers": [
+   "5.1"
+  ]
+ },
+ {
+  "id": "ghf-projects-view-unsaved",
+  "deck": "projects",
+  "q": "You filter a shared project view just for yourself and see a dot next to its name. What does the dot mean, and do others see your filter?",
+  "a": "The dot indicates unsaved changes to the view. If you don't save them, no one else will see your changes.",
+  "key": [
+   "dot = unsaved changes",
+   "others do not see them"
+  ],
+  "quote": "When you make changes to a view - for example, sorting, reordering, filtering, or grouping the data in a view - a dot is displayed next to the view name to indicate that there are unsaved changes. If you don't want to save the changes, you can ignore this indicator. No one else will see your changes.",
+  "src": "source:github-docs/issues__planning-and-tracking-with-projects__customizing-views-in-your-project__managing-your-views.txt",
+  "p": 3,
+  "covers": [
+   "5.1"
+  ]
+ },
+ {
+  "id": "ghf-projects-custom-fields",
+  "deck": "projects",
+  "q": "Assignee, milestone and labels are not enough for your planning. How can you record a target date or a priority in a project?",
+  "a": "Add custom fields as metadata. For example, a date field tracks target ship dates, and a single select field tracks whether a task is Low, Medium or High priority.",
+  "key": [
+   "custom fields",
+   "date field",
+   "single select field"
+  ],
+  "quote": "You’re not limited to the built-in metadata (assignee, milestone, labels, etc.) that currently exists for issues and pull requests. For example, you can add the following metadata as custom fields: - A date field to track target ship dates. - A number field to track the complexity of a task. - A single select field to track whether a task is Low, Medium, or High priority.",
+  "src": "source:github-docs/issues__planning-and-tracking-with-projects__learning-about-projects__about-projects.txt",
+  "p": 1,
+  "covers": [
+   "5.2"
+  ]
+ },
+ {
+  "id": "ghf-projects-iteration-field",
+  "deck": "projects",
+  "q": "Your team plans in repeating two-week blocks. Which kind of project field is made for this?",
+  "a": "An iteration field. It associates items with specific repeating blocks of time, and iterations can be set to any length and can include breaks.",
+  "key": [
+   "iteration field",
+   "repeating time blocks"
+  ],
+  "quote": "You can create an iteration field to associate items with specific repeating blocks of time. Iterations can be set to any length of time, can include breaks, and can be individually edited to modify name and date range.",
+  "src": "source:github-docs/issues__planning-and-tracking-with-projects__understanding-fields__about-iteration-fields.txt",
+  "p": 2,
+  "covers": [
+   "5.2"
+  ]
+ },
+ {
+  "id": "ghf-projects-default-workflows",
+  "deck": "projects",
+  "q": "Which two built-in workflows are enabled by default when a project is created?",
+  "a": "When issues or pull requests in the project are closed, their status is set to Done. When pull requests in the project are merged, their status is set to Done.",
+  "key": [
+   "closed: status Done",
+   "merged: status Done"
+  ],
+  "quote": "When your project initializes, two workflows are enabled by default: When issues or pull requests in your project are closed, their status is set to Done, and when pull requests in your project are merged, their status is set to Done.",
+  "src": "source:github-docs/issues__planning-and-tracking-with-projects__automating-your-project__using-the-built-in-automations.txt",
+  "p": 1,
+  "covers": [
+   "5.2"
+  ]
+ },
+ {
+  "id": "ghf-projects-auto-add-existing",
+  "deck": "projects",
+  "q": "You switch on the auto-add workflow with a filter for a repository. What happens to matching issues that already exist?",
+  "a": "They are not added. The workflow adds items when they are created or updated, if they match the filter.",
+  "key": [
+   "existing items not added",
+   "only when created or updated"
+  ],
+  "quote": "When you enable the auto-add workflow, existing items matching your criteria will not be added. The workflow will add items when created or updated if the item matches your filter.",
+  "src": "source:github-docs/issues__planning-and-tracking-with-projects__automating-your-project__adding-items-automatically.txt",
+  "p": 2,
+  "covers": [
+   "5.2"
+  ]
+ },
+ {
+  "id": "ghf-projects-auto-archive",
+  "deck": "projects",
+  "q": "Why let a project archive items automatically, and what happens to the data of an archived item?",
+  "a": "Archiving removes old items from the project views and so helps you improve focus. An archived item retains all its custom field data and can be viewed or restored from the archive page.",
+  "key": [
+   "better focus",
+   "field data retained",
+   "can be restored"
+  ],
+  "quote": "Archiving items helps you improve focus by removing old items from your project views. An archived item retains all of its custom field data and can be viewed or restored from the archive page.",
+  "src": "source:github-docs/issues__planning-and-tracking-with-projects__automating-your-project__archiving-items-automatically.txt",
+  "p": 2,
+  "covers": [
+   "5.2"
+  ]
+ },
+ {
+  "id": "ghf-projects-visibility-private-items",
+  "deck": "projects",
+  "q": "A public project contains items from a private repository. Can everyone on the internet read these items?",
+  "a": "No. Everyone can view the public project, but only people with access to the private repository can view the project items from it.",
+  "key": [
+   "project public",
+   "items need repository access"
+  ],
+  "quote": "For public projects, everyone on the internet can view the project. […] Only people with access to a private repository will be able to view project items from that private repository.",
+  "src": "source:github-docs/issues__planning-and-tracking-with-projects__managing-your-project__managing-visibility-of-your-projects.txt",
+  "p": 2,
+  "covers": [
+   "5.2"
+  ]
+ },
+ {
+  "id": "ghf-projects-templates",
+  "deck": "projects",
+  "q": "Several teams in your organization should start with the same project setup. How can you provide that, and what is carried over?",
+  "a": "Create a template or set a project as a template. New projects then get its views, custom fields, draft issues with their field values, configured workflows (except any auto-add workflows) and insights.",
+  "key": [
+   "project template",
+   "views, fields, workflows, insights",
+   "no auto-add workflows"
+  ],
+  "quote": "You can create a template, or set a project as a template, to share a pre-configured project with other people in your organization which they can then use as the base for their projects. […] When someone creates a project from a template, the views, custom fields, draft issues and associated field values, configured workflows (except any auto-add workflows), and insights are copied from the template to the new project.",
+  "src": "source:github-docs/issues__planning-and-tracking-with-projects__managing-your-project__managing-project-templates-in-your-organization.txt",
+  "p": 3,
+  "covers": [
+   "5.2"
+  ]
+ },
+ {
+  "id": "ghf-labels-purpose",
+  "deck": "projects",
+  "q": "What are labels for, and what happens to other repositories if you delete a label in one?",
+  "a": "Labels categorize issues, pull requests and discussions. Adding, changing or deleting labels in one repository has no effect on labels in other repositories.",
+  "key": [
+   "categorize issues, pull requests, discussions",
+   "per repository"
+  ],
+  "quote": "You can manage your work on GitHub by creating labels to categorize issues, pull requests, and discussions. You can apply labels in the repository the label was created in. Once a label exists, you can use the label on any issue, pull request, or discussion within that repository. Addition, modification, or deletion of labels in one repository has no effect on labels belonging to other repositories.",
+  "src": "source:github-docs/issues__using-labels-and-milestones-to-track-work__managing-labels.txt",
+  "p": 1,
+  "covers": [
+   "5.2"
+  ]
+ },
+ {
+  "id": "ghf-labels-good-first-issue",
+  "deck": "projects",
+  "q": "Which default label marks work that suits newcomers, and which one says that a maintainer would like support?",
+  "a": "\"good first issue\" indicates a good issue for first-time contributors. \"help wanted\" indicates that a maintainer wants help on an issue or pull request.",
+  "key": [
+   "good first issue",
+   "help wanted"
+  ],
+  "quote": "| good first issue | Indicates a good issue for first-time contributors | | help wanted | Indicates that a maintainer wants help on an issue or pull request |",
+  "src": "source:github-docs/issues__using-labels-and-milestones-to-track-work__managing-labels.txt",
+  "p": 2,
+  "covers": [
+   "5.2"
+  ]
+ },
+ {
+  "id": "ghf-labels-who-can",
+  "deck": "projects",
+  "q": "Someone with triage access wants to put an existing label on an issue and also create a brand-new label. What is possible?",
+  "a": "Applying labels works with triage access. Creating a label needs write access to the repository.",
+  "key": [
+   "apply: triage access",
+   "create: write access"
+  ],
+  "quote": "Anyone with write access to a repository can create a label. […] Anyone with triage access to a repository can apply and dismiss labels.",
+  "src": "source:github-docs/issues__using-labels-and-milestones-to-track-work__managing-labels.txt",
+  "p": 3,
+  "covers": [
+   "5.2"
+  ]
+ },
+ {
+  "id": "ghf-milestones-purpose",
+  "deck": "projects",
+  "q": "You want to know how far a group of issues for the next release has come. What does a milestone give you?",
+  "a": "Milestones track progress on groups of issues or pull requests in a repository. The milestone page shows, among other things, the due date and the completion percentage.",
+  "key": [
+   "progress of a group",
+   "due date",
+   "completion percentage"
+  ],
+  "quote": "You can use milestones to track progress on groups of issues or pull requests in a repository. […] From the milestone page, you can see: […] - The milestone's due date - The milestone's completion percentage",
+  "src": "source:github-docs/issues__using-labels-and-milestones-to-track-work__about-milestones.txt",
+  "p": 1,
+  "covers": [
+   "5.2"
+  ]
+ },
+ {
+  "id": "ghf-milestones-prioritize",
+  "deck": "projects",
+  "q": "How can you show which open issues in a milestone should be done first?",
+  "a": "Prioritize them within the milestone by dragging an issue or pull request to a new position. This no longer works if the milestone has more than 500 open issues.",
+  "key": [
+   "drag into order",
+   "not with more than 500 open issues"
+  ],
+  "quote": "You can prioritize open issues and pull requests in a milestone by clicking to the left of an issue or pull request's checkbox, dragging it to a new location, and dropping it. If there are more than 500 open issues in a milestone, you won't be able to prioritize issues.",
+  "src": "source:github-docs/issues__using-labels-and-milestones-to-track-work__about-milestones.txt",
+  "p": 3,
+  "covers": [
+   "5.2"
+  ]
+ },
+ {
+  "id": "ghf-saved-replies-purpose",
+  "deck": "projects",
+  "q": "As a maintainer you type the same answer to new issues again and again. Which GitHub feature helps, and how?",
+  "a": "Saved replies. They let you create a reusable response to issues and pull requests, which saves time for the responses you use most.",
+  "key": [
+   "saved replies",
+   "reusable response",
+   "saves time"
+  ],
+  "quote": "Saved replies allow you to create a reusable response to issues and pull requests. Save time by creating a saved reply for the responses you use most frequently.",
+  "src": "source:github-docs/get-started__writing-on-github__working-with-saved-replies__about-saved-replies.txt",
+  "p": 1,
+  "covers": [
+   "5.3"
+  ]
+ },
+ {
+  "id": "ghf-saved-replies-scope",
+  "deck": "projects",
+  "q": "You created a saved reply while working in one repository. Can you use it in a different organization too?",
+  "a": "Yes. Saved replies are tied to your personal account, so you can use them across repositories and organizations.",
+  "key": [
+   "tied to personal account",
+   "across repositories and organizations"
+  ],
+  "quote": "Saved replies are tied to your personal account. Once they're created, you'll be able to use them across repositories and organizations.",
+  "src": "source:github-docs/get-started__writing-on-github__working-with-saved-replies__about-saved-replies.txt",
+  "p": 1,
+  "covers": [
+   "5.3"
+  ]
+ },
+ {
+  "id": "ghf-saved-replies-where",
+  "deck": "projects",
+  "q": "In which kinds of conversations can a saved reply be used once you have added it?",
+  "a": "In issues, pull requests and discussions.",
+  "key": [
+   "issues",
+   "pull requests",
+   "discussions"
+  ],
+  "quote": "Once you've added a saved reply, it can be used in issues, pull requests, and discussions.",
+  "src": "source:github-docs/get-started__writing-on-github__working-with-saved-replies__about-saved-replies.txt",
+  "p": 2,
+  "covers": [
+   "5.3"
+  ]
+ },
+ {
+  "id": "ghf-saved-replies-customize",
+  "deck": "projects",
+  "q": "A saved reply fits almost, but one sentence is wrong for this case. Do you have to send it unchanged?",
+  "a": "No. The saved reply can be the entire comment, or you can customize it by adding or deleting content.",
+  "key": [
+   "can be customized",
+   "add or delete content"
+  ],
+  "quote": "The saved reply can be the entire comment or if you want to customize it, you can add or delete content.",
+  "src": "source:github-docs/get-started__writing-on-github__working-with-saved-replies__using-saved-replies.txt",
+  "p": 2,
+  "covers": [
+   "5.3"
+  ]
+ },
+ {
+  "id": "ghf-saved-replies-duplicate",
+  "deck": "projects",
+  "q": "Two people reported the same bug. Which ready-made saved reply does GitHub provide for this, and what does it do?",
+  "a": "The \"Duplicate issue\" saved reply. You can use it to mark an issue as a duplicate and track it with a similar issue.",
+  "key": [
+   "\"Duplicate issue\" reply",
+   "marks as duplicate",
+   "tracks with similar issue"
+  ],
+  "quote": "You can also use the GitHub-provided \"Duplicate issue\" saved reply to mark an issue as a duplicate and track it with a similar issue.",
+  "src": "source:github-docs/get-started__writing-on-github__working-with-saved-replies__about-saved-replies.txt",
+  "p": 3,
+  "covers": [
+   "5.3"
+  ]
+ },
+ {
+  "id": "ghf-assignees-purpose",
+  "deck": "projects",
+  "q": "What do assignees clarify on an issue, and how many people can be assigned to one issue?",
+  "a": "Assignees clarify who is working on specific issues and pull requests. Multiple people can be assigned to each, up to 10.",
+  "key": [
+   "who is working on it",
+   "up to 10"
+  ],
+  "quote": "Assignees clarify who is working on specific issues and pull requests. […] Both issues and pull requests support up to 10 assignees.",
+  "src": "source:github-docs/issues__tracking-your-work-with-issues__using-issues__assigning-issues-and-pull-requests-to-other-github-users.txt",
+  "p": 1,
+  "covers": [
+   "5.3"
+  ]
+ },
+ {
+  "id": "ghf-assignees-who-eligible",
+  "deck": "projects",
+  "q": "An outside user without write access has commented on your issue and wants to fix it. Can you assign the issue to this person, and who else can be assigned?",
+  "a": "Yes. Anyone who has commented on the issue can be assigned. So can you yourself, people with write permissions to the repository, and organization members with read permissions to it.",
+  "key": [
+   "yes, commenters too",
+   "yourself",
+   "write permission",
+   "organization members with read"
+  ],
+  "quote": "You can assign multiple people to each issue or pull request, including: yourself, anyone who has commented on the issue or pull request, anyone with write permissions to the repository, and organization members with read permissions to the repository.",
+  "src": "source:github-docs/issues__tracking-your-work-with-issues__using-issues__assigning-issues-and-pull-requests-to-other-github-users.txt",
+  "p": 2,
+  "covers": [
+   "5.3"
+  ]
+ },
+ {
+  "id": "ghf-assignees-copilot",
+  "deck": "projects",
+  "q": "What happens when you choose Copilot as the assignee of an issue?",
+  "a": "Copilot works on the issue autonomously, creates a pull request and, when it has finished, requests that you review the pull request.",
+  "key": [
+   "works autonomously",
+   "creates pull request",
+   "requests your review"
+  ],
+  "quote": "If you assign an issue to Copilot, Copilot will work autonomously on the issue, creating a pull request and, when it has finished, requesting that you review the pull request.",
+  "src": "source:github-docs/issues__tracking-your-work-with-issues__using-issues__assigning-issues-and-pull-requests-to-other-github-users.txt",
+  "p": 2,
+  "covers": [
+   "5.3"
+  ]
+ },
+ {
+  "id": "ghf-insights-what",
+  "deck": "projects",
+  "q": "What can you do with insights in GitHub Projects, and where does the data come from?",
+  "a": "You can view, create and customize charts. They use the items added to your project as their source data.",
+  "key": [
+   "view, create, customize charts",
+   "data: project items"
+  ],
+  "quote": "You can use insights for Projects to view, create, and customize charts that use the items added to your project as their source data.",
+  "src": "source:github-docs/issues__planning-and-tracking-with-projects__viewing-insights-from-your-project__about-insights-for-projects.txt",
+  "p": 1,
+  "covers": [
+   "5.4"
+  ]
+ },
+ {
+  "id": "ghf-insights-chart-types",
+  "deck": "projects",
+  "q": "Project insights offer two types of charts. Which are they, and how do they differ?",
+  "a": "Current charts visualize your project items, for example how many are assigned to each person. Historical charts visualize project items over time and track changes to their state.",
+  "key": [
+   "current: project items",
+   "historical: changes over time"
+  ],
+  "quote": "You can create current charts to visualize your project items. For example, you can create charts to show how many items are assigned to each individual, or how many issues are assigned to each upcoming iteration. […] You can create historical charts to visualize your project items over time. Historical charts track changes to the state of your project items.",
+  "src": "source:github-docs/issues__planning-and-tracking-with-projects__viewing-insights-from-your-project__about-insights-for-projects.txt",
+  "p": 1,
+  "covers": [
+   "5.4"
+  ]
+ },
+ {
+  "id": "ghf-insights-burn-up",
+  "deck": "projects",
+  "q": "You want to see how much work is done and how much is left as time passes. Which default chart in project insights shows this?",
+  "a": "The \"Burn up\" chart. It visualizes the progress of your issues over time, showing how much work is completed and how much is left to do.",
+  "key": [
+   "\"Burn up\" chart",
+   "completed versus left",
+   "over time"
+  ],
+  "quote": "The default \"Burn up\" chart allows you to visualize the progress of your issues over time, showing how much work is completed and how much is left to do.",
+  "src": "source:github-docs/issues__planning-and-tracking-with-projects__viewing-insights-from-your-project__about-insights-for-projects.txt",
+  "p": 1,
+  "covers": [
+   "5.4"
+  ]
+ },
+ {
+  "id": "ghf-insights-historical-axis",
+  "deck": "projects",
+  "q": "Which setting turns a project chart into a historical chart?",
+  "a": "Setting the chart's X-axis to \"Time\".",
+  "key": [
+   "X-axis = Time"
+  ],
+  "quote": "To create a historical chart, set your chart's X-axis to \"Time.\" You can also use filters to manipulate the data used to build your chart.",
+  "src": "source:github-docs/issues__planning-and-tracking-with-projects__viewing-insights-from-your-project__about-insights-for-projects.txt",
+  "p": 2,
+  "covers": [
+   "5.4"
+  ]
+ },
+ {
+  "id": "ghf-insights-archived-items",
+  "deck": "projects",
+  "q": "After you archived many finished items, your project chart shows lower numbers. What explains this?",
+  "a": "Insights does not track items that have been archived or deleted.",
+  "key": [
+   "archived items not tracked"
+  ],
+  "quote": "You can use insights for Projects to view, create, and customize charts that use the items added to your project as their source data. […] Insights does not track items you have archived or deleted.",
+  "src": "source:github-docs/issues__planning-and-tracking-with-projects__viewing-insights-from-your-project__about-insights-for-projects.txt",
+  "p": 2,
+  "covers": [
+   "5.4"
+  ]
+ },
+ {
+  "id": "ghf-insights-who-sees-chart",
+  "deck": "projects",
+  "q": "You create a new chart in a project. Who else can open it?",
+  "a": "Anyone who can view the project.",
+  "key": [
+   "everyone with view access to the project"
+  ],
+  "quote": "When you create a chart, you set the filters, chart type, the information displayed, and the chart is available to anyone that can view the project.",
+  "src": "source:github-docs/issues__planning-and-tracking-with-projects__viewing-insights-from-your-project__about-insights-for-projects.txt",
+  "p": 2,
+  "covers": [
+   "5.4"
+  ]
+ },
+ {
+  "id": "ghf-insights-y-axis-number",
+  "deck": "projects",
+  "q": "Your project has a number field for effort. What can the Y-axis of a chart show based on it?",
+  "a": "The sum, average, minimum or maximum of that number field.",
+  "key": [
+   "sum",
+   "average",
+   "minimum",
+   "maximum"
+  ],
+  "quote": "Optionally, if your project contains number fields and you want the Y-axis to display the sum, average, minimum, or maximum of one of those number fields, select Y-axis and click an option.",
+  "src": "source:github-docs/issues__planning-and-tracking-with-projects__viewing-insights-from-your-project__configuring-charts.txt",
+  "p": 3,
+  "covers": [
+   "5.4"
+  ]
+ }
+]

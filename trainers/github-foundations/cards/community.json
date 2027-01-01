@@ -1,0 +1,657 @@
+[
+ {
+  "id": "ghf-open-source-definition",
+  "deck": "community",
+  "q": "What may people do with open-source software, and which idea stands behind it?",
+  "a": "Anyone can freely use, modify and share it, for any purpose. The idea is that sharing code leads to better, more reliable software.",
+  "key": [
+   "use, modify, share",
+   "any purpose",
+   "better, more reliable software"
+  ],
+  "quote": "Open-source software can be freely used, modified, and shared by anyone. Using open-source software, anyone can view, modify, and distribute a project for any purpose. The idea behind open-source software is that sharing code leads to better, more reliable software.",
+  "src": "source:ms-learn/github__contribute-open-source__2-identify.txt",
+  "p": 1,
+  "covers": [
+   "7.1"
+  ]
+ },
+ {
+  "id": "ghf-open-source-personal-benefit",
+  "deck": "community",
+  "q": "What can you yourself gain from contributing to open source software?",
+  "a": "You can build on your technical expertise, boost your portfolio, help shape the future of technology and connect with developers across the globe.",
+  "key": [
+   "expertise",
+   "portfolio",
+   "shape technology",
+   "connections worldwide"
+  ],
+  "quote": "Contributing to open source software allows you to build upon your technical expertise, boost your portfolio, help shape the future of technology, and connect with developers across the globe.",
+  "src": "source:github-docs/get-started__exploring-projects-on-github__finding-ways-to-contribute-to-open-source-on-github.txt",
+  "p": 1,
+  "covers": [
+   "7.1"
+  ]
+ },
+ {
+  "id": "ghf-open-source-noncode",
+  "deck": "community",
+  "q": "A designer who cannot program wants to help an open source project. How much are such contributions worth compared with code, and which kinds are there?",
+  "a": "They are just as valuable as code, and often have a lower barrier to entry. Examples are improving documentation, design or community support.",
+  "key": [
+   "non-code counts equally",
+   "e.g. documentation, design or community support"
+  ],
+  "quote": "Remember that non-code contributions like improving documentation, design, or community support are just as valuable as code contributions, and often have a lower barrier to entry.",
+  "src": "source:github-docs/get-started__exploring-projects-on-github__finding-ways-to-contribute-to-open-source-on-github.txt",
+  "p": 2,
+  "covers": [
+   "7.1"
+  ]
+ },
+ {
+  "id": "ghf-sponsors-purpose",
+  "deck": "community",
+  "q": "What is GitHub Sponsors for?",
+  "a": "It allows the developer community to financially support the people and organizations who design, build and maintain the open source projects they depend on, directly on GitHub.",
+  "key": [
+   "financial support",
+   "people and organizations",
+   "open source maintainers"
+  ],
+  "quote": "GitHub Sponsors allows the developer community to financially support the people and organizations who design, build, and maintain the open source projects they depend on, directly on GitHub.",
+  "src": "source:github-docs/sponsors__getting-started-with-github-sponsors__about-github-sponsors.txt",
+  "p": 1,
+  "covers": [
+   "7.1"
+  ]
+ },
+ {
+  "id": "ghf-sponsors-fees",
+  "deck": "community",
+  "q": "You sponsor a developer from your personal account, and your company sponsors the same developer from its organization account. How do the GitHub Sponsors fees differ?",
+  "a": "For personal accounts there are no fees, so 100% goes to the sponsored developer. For organization accounts GitHub Sponsors charges a fee of up to 6%.",
+  "key": [
+   "personal account: no fee",
+   "organization account: up to 6%"
+  ],
+  "quote": "GitHub Sponsors does not charge any fees for sponsorships from personal accounts, so 100% of these sponsorships go to the sponsored developer or organization. GitHub Sponsors charges a fee of up to 6% for sponsorships from organization accounts.",
+  "src": "source:github-docs/sponsors__getting-started-with-github-sponsors__about-github-sponsors.txt",
+  "p": 2,
+  "covers": [
+   "7.1"
+  ]
+ },
+ {
+  "id": "ghf-sponsors-who-eligible",
+  "deck": "community",
+  "q": "Who can become a sponsored developer on GitHub, and do you have to write code for it?",
+  "a": "Anyone who contributes to an open source project and lives in a supported region. Code is not required: contributions also include bug reports, documentation, mentorship or design, for example.",
+  "key": [
+   "contribute to open source",
+   "live in supported region",
+   "not only code"
+  ],
+  "quote": "Anyone who contributes to an open source project and lives in a supported region is eligible to become a sponsored developer. Contributions include but are not limited to bug reports, issue triage, code, documentation, leadership, business development, project management, mentorship, and design.",
+  "src": "source:github-docs/sponsors__getting-started-with-github-sponsors__about-github-sponsors.txt",
+  "p": 2,
+  "covers": [
+   "7.1"
+  ]
+ },
+ {
+  "id": "ghf-sponsors-payment-choice",
+  "deck": "community",
+  "q": "Can you support someone through GitHub Sponsors just once, and who sets the amounts on offer?",
+  "a": "Yes, you can choose between one-time and monthly payments. The tiers, amounts and benefits are determined by the sponsored account.",
+  "key": [
+   "one-time or monthly",
+   "tiers set by the sponsored account"
+  ],
+  "quote": "You can select from a range of sponsorship tiers, whether for an individual profile or multiple profiles in bulk, and choose between one-time or monthly payment amounts and benefits, all determined by the sponsored account.",
+  "src": "source:github-docs/sponsors__getting-started-with-github-sponsors__about-github-sponsors.txt",
+  "p": 2,
+  "covers": [
+   "7.1"
+  ]
+ },
+ {
+  "id": "ghf-sponsors-button-funding-file",
+  "deck": "community",
+  "q": "How do you get a sponsor button into your repository, and can it point to platforms other than GitHub Sponsors?",
+  "a": "Edit a FUNDING.yml file in the repository's .github folder on the default branch. The button can include sponsored developers in GitHub Sponsors, external funding platforms or a custom funding URL.",
+  "key": [
+   "FUNDING.yml in .github",
+   "GitHub Sponsors, external platforms, custom URL"
+  ],
+  "quote": "You can configure your sponsor button by editing a FUNDING.yml file in your repository's .github folder, on the default branch. You can configure the button to include sponsored developers in GitHub Sponsors, external funding platforms, or a custom funding URL.",
+  "src": "source:github-docs/repositories__managing-your-repositorys-settings-and-features__customizing-your-repository__displaying-a-sponsor-button-in-your-repository.txt",
+  "p": 3,
+  "covers": [
+   "7.1"
+  ]
+ },
+ {
+  "id": "ghf-community-profile-contributors",
+  "deck": "community",
+  "q": "As a potential contributor you open the community profile checklist of a public project and see that a recommended file is missing. What can you do?",
+  "a": "Click Propose to draft the file and submit it to the repository maintainer for approval.",
+  "key": [
+   "Propose",
+   "draft and submit the file",
+   "maintainer approves"
+  ],
+  "quote": "As a potential contributor, use the community profile checklist to see if a project meets the recommended community standards and decide if you'd like to contribute. […] If a project doesn't have a recommended file, you can click Propose to draft and submit a file to the repository maintainer for approval.",
+  "src": "source:github-docs/communities__setting-up-your-project-for-healthy-contributions__about-community-profiles-for-public-repositories.txt",
+  "p": 2,
+  "covers": [
+   "7.2"
+  ]
+ },
+ {
+  "id": "ghf-good-first-issue",
+  "deck": "community",
+  "q": "Why is it worth putting the \"good first issue\" label on issues in your public repository?",
+  "a": "People can find these issues when searching by labels, and the label can increase the likelihood that GitHub surfaces them.",
+  "key": [
+   "found by label search",
+   "more likely to be surfaced"
+  ],
+  "quote": "You can apply the good first issue label to issues in your public repository so that people can find them when searching by labels. […] GitHub uses an algorithm to determine the most approachable issues in each repository and surface them in various places on GitHub. Adding the good first issue label can increase the likelihood that your issues are surfaced.",
+  "src": "source:github-docs/communities__setting-up-your-project-for-healthy-contributions__encouraging-helpful-contributions-to-your-project-with-labels.txt",
+  "p": 1,
+  "covers": [
+   "7.2"
+  ]
+ },
+ {
+  "id": "ghf-community-moderation-tools",
+  "deck": "community",
+  "q": "A discussion in your open source project is getting heated. What does GitHub offer maintainers in such cases? Give an example.",
+  "a": "Tools to define and enforce higher standards of behavior in their own community. For example, you can lock a conversation to defuse a heated interaction.",
+  "key": [
+   "tools for standards of behavior",
+   "lock a conversation"
+  ],
+  "quote": "GitHub also offers tools for repository maintainers to define and enforce higher standards of behavior in their own communities on GitHub. […] For example, you can lock a conversation to defuse a heated interaction.",
+  "src": "source:github-docs/communities__setting-up-your-project-for-healthy-contributions__about-community-management-and-moderation.txt",
+  "p": 1,
+  "covers": [
+   "7.2"
+  ]
+ },
+ {
+  "id": "ghf-free-public-repos",
+  "deck": "community",
+  "q": "What does GitHub Free offer an open source project in a public repository?",
+  "a": "Unlimited public repositories with unlimited collaborators and a full feature set.",
+  "key": [
+   "unlimited public repositories",
+   "unlimited collaborators",
+   "full feature set"
+  ],
+  "quote": "With GitHub Free for personal accounts and organizations, you can work with unlimited collaborators on unlimited public repositories with a full feature set, or unlimited private repositories with a limited feature set.",
+  "src": "source:github-docs/repositories__creating-and-managing-repositories__about-repositories.txt",
+  "p": 1,
+  "covers": [
+   "7.2"
+  ]
+ },
+ {
+  "id": "ghf-free-actions-public",
+  "deck": "community",
+  "q": "Your open source project runs its tests with GitHub Actions in a public repository. When does this cost nothing?",
+  "a": "When it uses standard GitHub-hosted runners in the public repository, or self-hosted runners.",
+  "key": [
+   "standard GitHub-hosted runners",
+   "public repository",
+   "self-hosted runners"
+  ],
+  "quote": "GitHub Actions usage is free for standard GitHub-hosted runners in public repositories, and for self-hosted runners.",
+  "src": "source:github-docs/actions__concepts__billing-and-usage.txt",
+  "p": 2,
+  "covers": [
+   "7.2"
+  ]
+ },
+ {
+  "id": "ghf-archive-program",
+  "deck": "community",
+  "q": "What is the GitHub Archive Program for, and which repositories take part without any action by their owners?",
+  "a": "It is meant to ensure the long-term preservation of the world's open source software. By default, all public repositories are included.",
+  "key": [
+   "long-term preservation",
+   "open source software",
+   "all public repositories by default"
+  ],
+  "quote": "By default, all public repositories are included in the GitHub Archive Program, a partnership between GitHub and organizations such as Software Heritage Foundation and Internet Archive to ensure the long-term preservation of the world's open source software.",
+  "src": "source:github-docs/repositories__archiving-a-github-repository__about-archiving-content-and-data-on-github.txt",
+  "p": 3,
+  "covers": [
+   "7.2"
+  ]
+ },
+ {
+  "id": "ghf-public-repo-advanced-security",
+  "deck": "community",
+  "q": "Which security benefit does a repository get automatically when you make it public?",
+  "a": "Access to GitHub Advanced Security features.",
+  "key": [
+   "GitHub Advanced Security features"
+  ],
+  "quote": "### Making a repository public […] - The repository will automatically gain access to GitHub Advanced Security features.",
+  "src": "source:github-docs/repositories__managing-your-repositorys-settings-and-features__managing-repository-settings__setting-repository-visibility.txt",
+  "p": 2,
+  "covers": [
+   "7.2"
+  ]
+ },
+ {
+  "id": "ghf-follow-people-dashboard",
+  "deck": "community",
+  "q": "Where do you see what the people you follow are doing, and what may GitHub do when one of them stars a public repository?",
+  "a": "You see their public activity on your personal dashboard. If someone you follow stars a public repository, GitHub may recommend the repository to you.",
+  "key": [
+   "personal dashboard",
+   "public activity",
+   "repository recommendation"
+  ],
+  "quote": "When you follow people, you'll see their public activity on your personal dashboard. If someone you follow stars a public repository, GitHub may recommend the repository to you.",
+  "src": "source:github-docs/get-started__exploring-projects-on-github__following-people.txt",
+  "p": 1,
+  "covers": [
+   "7.3"
+  ]
+ },
+ {
+  "id": "ghf-follow-organizations",
+  "deck": "community",
+  "q": "You want to keep an eye on an organization on GitHub. What does following it show you?",
+  "a": "Its public activity on your personal dashboard, including new discussions, sponsorships and repositories.",
+  "key": [
+   "public activity",
+   "dashboard",
+   "discussions, sponsorships, repositories"
+  ],
+  "quote": "When you follow organizations on GitHub, you'll see their public activity on your personal dashboard. This activity includes new discussions, sponsorships, and repositories.",
+  "src": "source:github-docs/get-started__exploring-projects-on-github__following-organizations.txt",
+  "p": 1,
+  "covers": [
+   "7.3"
+  ]
+ },
+ {
+  "id": "ghf-follow-discover-projects",
+  "deck": "community",
+  "q": "Why is following people and organizations a good way to find new projects?",
+  "a": "Projects are often easier to discover when you follow those behind them. It can help you notice new repositories, see what others are building and find related communities.",
+  "key": [
+   "notice new repositories",
+   "see what others build",
+   "find communities"
+  ],
+  "quote": "Projects are often easier to discover when you follow the people and organizations behind them. Following activity can help you notice new repositories, see what others are building, and find related communities.",
+  "src": "source:github-docs/get-started__exploring-projects-on-github__discovering-projects-on-github.txt",
+  "p": 2,
+  "covers": [
+   "7.3"
+  ]
+ },
+ {
+  "id": "ghf-follow-vs-star",
+  "deck": "community",
+  "q": "You found an interesting repository and an interesting developer. For which would you use a star, and for which following?",
+  "a": "Stars can help you save repositories and topics you want to revisit. Following can help you keep up with people and organizations whose work interests you.",
+  "key": [
+   "star: repositories and topics",
+   "follow: people and organizations"
+  ],
+  "quote": "- Stars can help you save repositories and topics that you want to revisit. […] - Following can help you keep up with people and organizations whose work interests you.",
+  "src": "source:github-docs/get-started__exploring-projects-on-github__discovering-projects-on-github.txt",
+  "p": 2,
+  "covers": [
+   "7.3"
+  ]
+ },
+ {
+  "id": "ghf-marketplace-contents",
+  "deck": "community",
+  "q": "Which kinds of tools does GitHub Marketplace contain?",
+  "a": "GitHub Apps, OAuth apps and custom actions that you can use in GitHub Actions workflows.",
+  "key": [
+   "GitHub Apps",
+   "OAuth apps",
+   "custom actions"
+  ],
+  "quote": "GitHub Marketplace includes GitHub Apps, OAuth apps, and custom actions that you can use in GitHub Actions workflows.",
+  "src": "source:github-docs/integrations__concepts__about-integrations.txt",
+  "p": 1,
+  "covers": [
+   "7.4"
+  ]
+ },
+ {
+  "id": "ghf-marketplace-purpose",
+  "deck": "community",
+  "q": "When would you look into GitHub Marketplace, and do all tools there cost money?",
+  "a": "When you want integrations that add functionality and improve your workflow. You can find and install both free and paid tools there.",
+  "key": [
+   "add functionality",
+   "improve workflow",
+   "free and paid"
+  ],
+  "quote": "GitHub Marketplace contains integrations that add functionality and improve your workflow. You can discover, browse, and install free and paid tools, including GitHub Apps, OAuth apps, and GitHub Actions, in GitHub Marketplace.",
+  "src": "source:github-docs/get-started__onboarding__getting-started-with-your-github-account.txt",
+  "p": 1,
+  "covers": [
+   "7.4"
+  ]
+ },
+ {
+  "id": "ghf-marketplace-publish-action",
+  "deck": "community",
+  "q": "You wrote a useful action. May you publish it in GitHub Marketplace, and what does \"verified creator\" mean there?",
+  "a": "Yes, anyone can publish an action in GitHub Marketplace. Verified creators are partner organizations that GitHub has verified.",
+  "key": [
+   "anyone can publish actions",
+   "verified creators: verified partner organizations"
+  ],
+  "quote": "Anyone can publish an action in GitHub Marketplace. GitHub verifies some partner organizations and these are shown as verified creators.",
+  "src": "source:github-docs/apps__github-marketplace__github-marketplace-overview__about-github-marketplace-for-apps.txt",
+  "p": 2,
+  "covers": [
+   "7.4"
+  ]
+ },
+ {
+  "id": "ghf-marketplace-sell-app",
+  "deck": "community",
+  "q": "A developer wants to sell an app on GitHub Marketplace from a personal account. Why does that not work, and what is possible instead?",
+  "a": "Only apps owned by organizations can be sold. Anyone can share their apps with other users for free.",
+  "key": [
+   "selling: organizations only",
+   "free sharing: anyone"
+  ],
+  "quote": "Anyone can share their apps with other users for free on GitHub Marketplace but only apps owned by organizations can sell their app.",
+  "src": "source:github-docs/apps__github-marketplace__github-marketplace-overview__about-github-marketplace-for-apps.txt",
+  "p": 2,
+  "covers": [
+   "7.4"
+  ]
+ },
+ {
+  "id": "ghf-marketplace-github-app-preferred",
+  "deck": "community",
+  "q": "GitHub Marketplace lists both OAuth apps and GitHub Apps. Which kind does GitHub officially recommend for integrations, and why?",
+  "a": "GitHub Apps, because they offer much more granular permissions to access data.",
+  "key": [
+   "GitHub Apps",
+   "more granular permissions"
+  ],
+  "quote": "GitHub Apps are the officially recommended way to integrate with GitHub because they offer much more granular permissions to access data, although you can list both OAuth and GitHub Apps in GitHub Marketplace.",
+  "src": "source:github-docs/apps__github-marketplace__github-marketplace-overview__about-github-marketplace-for-apps.txt",
+  "p": 3,
+  "covers": [
+   "7.4"
+  ]
+ },
+ {
+  "id": "ghf-marketplace-responsibility",
+  "deck": "community",
+  "q": "You want to install a third-party app from GitHub Marketplace. Has GitHub inspected its code, and who maintains it?",
+  "a": "No, GitHub does not analyze or inspect third-party code. The Marketplace publishers are responsible for the upkeep and maintenance of their apps.",
+  "key": [
+   "no code inspection by GitHub",
+   "publisher is responsible"
+  ],
+  "quote": "GitHub does not analyze or inspect third party code. GitHub Marketplace publishers are responsible for the upkeep and maintenance of any third-party apps.",
+  "src": "source:github-docs/apps__github-marketplace__github-marketplace-overview__about-marketplace-badges.txt",
+  "p": 2,
+  "covers": [
+   "7.4"
+  ]
+ },
+ {
+  "id": "ghf-innersource-what",
+  "deck": "community",
+  "q": "What is InnerSource?",
+  "a": "The practice of applying open-source patterns to projects with a limited audience, for example to projects only the employees of a company can access.",
+  "key": [
+   "open-source patterns",
+   "limited audience"
+  ],
+  "quote": "InnerSource is the practice of applying open-source patterns to projects with a limited audience. For example, a company might establish an InnerSource program that mirrors the structure of a typical open-source project, except that it's only accessible to the employees of that company.",
+  "src": "source:ms-learn/github__manage-innersource-program-github__2-manage-innersource-program.txt",
+  "p": 1,
+  "covers": [
+   "7.5"
+  ]
+ },
+ {
+  "id": "ghf-innersource-reuse",
+  "deck": "community",
+  "q": "Two teams in one company build the same basic service without knowing of each other. How does innersource help against this?",
+  "a": "It makes it easy for all employees to discover and reuse work. Teams can learn from each other, share expertise and avoid duplicating effort to recreate common services.",
+  "key": [
+   "discover and reuse work",
+   "share expertise",
+   "no duplicated effort"
+  ],
+  "quote": "Innersource makes it easy for all employees to discover and reuse work. This allows development teams to learn from each other's work, share their expertise, and avoid duplicating effort to recreate common services.",
+  "src": "source:github-docs/admin__concepts__enterprise-best-practices__use-innersource.txt",
+  "p": 1,
+  "covers": [
+   "7.5"
+  ]
+ },
+ {
+  "id": "ghf-innersource-internal-visibility",
+  "deck": "community",
+  "q": "Which repository visibility should a company encourage for innersource, and what does it make possible?",
+  "a": "Internal visibility, whenever possible. It allows any member of any organization in the enterprise to view the repository.",
+  "key": [
+   "internal visibility",
+   "any enterprise member can view"
+  ],
+  "quote": "To do this, encourage employees to use internal visibility whenever possible. Internal visibility allows any member of any organization in the enterprise to view the repository, regardless of whether the user is a member of the organization that owns the repository.",
+  "src": "source:github-docs/admin__concepts__enterprise-best-practices__use-innersource.txt",
+  "p": 1,
+  "covers": [
+   "7.5"
+  ]
+ },
+ {
+  "id": "ghf-innersource-maintainers",
+  "deck": "community",
+  "q": "A team opens its repository to the whole company and other teams start to rely on it. Which two things about its upkeep should be settled?",
+  "a": "It should have a support model and a clearly defined team of maintainers.",
+  "key": [
+   "support model",
+   "defined maintainers"
+  ],
+  "quote": "Like with an open source project, you should ensure shared projects have a support model and a clearly defined team of maintainers, especially for services that many parts of your enterprise rely on.",
+  "src": "source:github-docs/admin__concepts__enterprise-best-practices__use-innersource.txt",
+  "p": 2,
+  "covers": [
+   "7.5"
+  ]
+ },
+ {
+  "id": "ghf-innersource-fork-option",
+  "deck": "community",
+  "q": "Your team needs a change in another team's InnerSource project, but the change cannot be merged. What is the way out?",
+  "a": "Your team can fork the project.",
+  "key": [
+   "fork the project"
+  ],
+  "quote": "In an InnerSource program, they have a channel through which they can propose the changes they need. […] And if those changes can't be merged in for any reason, the consumer team has the option of forking the project to meet their needs.",
+  "src": "source:ms-learn/github__manage-innersource-program-github__2-manage-innersource-program.txt",
+  "p": 2,
+  "covers": [
+   "7.5"
+  ]
+ },
+ {
+  "id": "ghf-innersource-metrics",
+  "deck": "community",
+  "q": "How should you measure the success of an InnerSource program: whom should you measure, and what should the metrics show?",
+  "a": "Measure teams and not individuals, and consider metrics that show how external participation improved project quality.",
+  "key": [
+   "teams, not individuals",
+   "quality through external participation"
+  ],
+  "quote": "Instead, consider adding metrics that show how external participation improved project quality. […] - Measure teams and not individuals",
+  "src": "source:ms-learn/github__manage-innersource-program-github__2-manage-innersource-program.txt",
+  "p": 3,
+  "covers": [
+   "7.5"
+  ]
+ },
+ {
+  "id": "ghf-innersource-base-permission",
+  "deck": "community",
+  "q": "Which base permission should an organization generally have at least, so that its members can find each other's repositories?",
+  "a": "\"Read\", so that all organization members can see any repository.",
+  "key": [
+   "at least Read",
+   "every repository visible to members"
+  ],
+  "quote": "Generally, organizations should have at least a \"Read\" base permission so that all organization members can see any repository.",
+  "src": "source:github-docs/admin__concepts__enterprise-best-practices__use-innersource.txt",
+  "p": 2,
+  "covers": [
+   "7.5"
+  ]
+ },
+ {
+  "id": "ghf-fork-when-useful",
+  "deck": "community",
+  "q": "You want to fix a bug in a project where you have no write access. Should you use a fork or a branch, and in which other situation is that choice right?",
+  "a": "A fork, because you don't have write access. A fork is also right when you need independence from the upstream repository.",
+  "key": [
+   "no write access: fork",
+   "independence from upstream: fork"
+  ],
+  "quote": "Use a fork when you need independence from the upstream repository, or when you don't have write access.",
+  "src": "source:github-docs/pull-requests__get-started__about-forks.txt",
+  "p": 1,
+  "covers": [
+   "7.6"
+  ]
+ },
+ {
+  "id": "ghf-fork-upstream",
+  "deck": "community",
+  "q": "What is the \"upstream repository\" of a fork?",
+  "a": "The original repository. A fork is a copy of it that you own and that is connected to it.",
+  "key": [
+   "original repository",
+   "fork is a connected copy"
+  ],
+  "quote": "A fork is a copy of a repository that you own, connected to the original repository, called the upstream repository.",
+  "src": "source:github-docs/pull-requests__get-started__about-forks.txt",
+  "p": 2,
+  "covers": [
+   "7.6"
+  ]
+ },
+ {
+  "id": "ghf-fork-or-template-purpose",
+  "deck": "community",
+  "q": "You want to start a project of your own from an existing structure. Is a fork or a template the better fit, and what is the other one for?",
+  "a": "A template: creating a repository from it starts a new project quickly. A fork can be a temporary way to contribute code to an existing project.",
+  "key": [
+   "template: new project",
+   "fork: contribute to existing project"
+  ],
+  "quote": "- A fork can be a temporary way to contribute code to an existing project, while creating a repository from a template starts a new project quickly.",
+  "src": "source:github-docs/repositories__creating-and-managing-repositories__creating-a-repository-from-a-template.txt",
+  "p": 1,
+  "covers": [
+   "7.6"
+  ]
+ },
+ {
+  "id": "ghf-fork-visibility",
+  "deck": "community",
+  "q": "You forked a public repository and want to make only your fork private. Is that possible?",
+  "a": "No. Forks of public repositories are public, and you cannot change the visibility of a fork by itself.",
+  "key": [
+   "public fork stays public",
+   "visibility cannot be changed alone"
+  ],
+  "quote": "Public repository forks are public, and private repository forks are private. You cannot change the visibility of a fork by itself.",
+  "src": "source:github-docs/pull-requests__reference__forks.txt",
+  "p": 2,
+  "covers": [
+   "7.6"
+  ]
+ },
+ {
+  "id": "ghf-fork-upstream-deleted",
+  "deck": "community",
+  "q": "The original repository is deleted. What happens to its forks if it was private, and what if it was public?",
+  "a": "Private: its private forks are also deleted. Public: an active public fork becomes the new upstream repository for the network.",
+  "key": [
+   "private: forks deleted",
+   "public: a fork becomes the new upstream"
+  ],
+  "quote": "| A private repository is deleted | Its private forks are also deleted. | […] | A public repository is deleted | An active public fork becomes the new upstream repository for the network. |",
+  "src": "source:github-docs/pull-requests__reference__forks.txt",
+  "p": 3,
+  "covers": [
+   "7.6"
+  ]
+ },
+ {
+  "id": "ghf-discoverable-innersource-repo",
+  "deck": "community",
+  "q": "Colleagues cannot find your InnerSource repository or cannot tell what it is for. What should you do about its name, its description and its landing page?",
+  "a": "Use a descriptive repository name, include a concise description, and add a README.md file, which GitHub uses as the landing page.",
+  "key": [
+   "descriptive name",
+   "concise description",
+   "README.md"
+  ],
+  "quote": "### Create discoverable repositories […] - Use a descriptive repository name, such as warehouse-api or supply-chain-web. - Include a concise description. […] - Include a README.md file in the repository. GitHub uses this file as the landing page when people visit the repository.",
+  "src": "source:ms-learn/github__manage-innersource-program-github__2-manage-innersource-program.txt",
+  "p": 1,
+  "covers": [
+   "7.6"
+  ]
+ },
+ {
+  "id": "ghf-topics-explore",
+  "deck": "community",
+  "q": "You have no particular repository in mind but want to contribute in one subject area. How do topics on GitHub help you?",
+  "a": "With topics, you can explore repositories in a particular subject area, find projects to contribute to and discover new solutions to a specific problem.",
+  "key": [
+   "explore by subject",
+   "find projects",
+   "discover solutions"
+  ],
+  "quote": "With topics, you can explore repositories in a particular subject area, find projects to contribute to, and discover new solutions to a specific problem.",
+  "src": "source:github-docs/repositories__managing-your-repositorys-settings-and-features__customizing-your-repository__classifying-your-repository-with-topics.txt",
+  "p": 2,
+  "covers": [
+   "7.6"
+  ]
+ },
+ {
+  "id": "ghf-topics-private-repo",
+  "deck": "community",
+  "q": "You add a confidential project name as a topic to a private repository. Why is that a bad idea?",
+  "a": "Topic names are always public, even if the topic is created from within a private repository.",
+  "key": [
+   "topic names always public",
+   "also from private repositories"
+  ],
+  "quote": "Topic names are always public, even if you create the topic from within a private repository.",
+  "src": "source:github-docs/repositories__managing-your-repositorys-settings-and-features__customizing-your-repository__classifying-your-repository-with-topics.txt",
+  "p": 3,
+  "covers": [
+   "7.6"
+  ]
+ }
+]

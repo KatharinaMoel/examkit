@@ -48,7 +48,7 @@ def test_html_only_writes_one_file_per_note_and_a_complete_one(tmp_path):
     r = run_print(ex, "--html-only")
     assert r.returncode == 0, r.stderr
     out = ex / "build" / "print"
-    assert sorted(p.name for p in out.iterdir()) == ["00-complete.html", "01-intro.html"]
+    assert sorted(p.name for p in out.iterdir()) == ["00-complete.html", "01-intro.html", "licences.txt", "mermaid.min.js"]
     assert r.stdout.strip() == str(out)
     assert "1. read config" in r.stderr and "3. --html-only" in r.stderr
 
@@ -70,7 +70,7 @@ def test_complete_follows_config_order_and_breaks_pages(tmp_path):
     edit_exam(ex, lambda e: e.__setitem__("notes", [{"group": "Reading", "items": [{"slug": "zeta"}, {"slug": "intro"}]}]))
     assert run_print(ex, "--html-only").returncode == 0
     out = ex / "build" / "print"
-    assert sorted(p.name for p in out.iterdir()) == ["00-complete.html", "01-zeta.html", "02-intro.html"]
+    assert sorted(p.name for p in out.iterdir()) == ["00-complete.html", "01-zeta.html", "02-intro.html", "licences.txt", "mermaid.min.js"]
     html = (out / "00-complete.html").read_text(encoding="utf-8")
     assert html.index("<h1>Zeta</h1>") < html.index("<h1>Intro</h1>")
     assert html.count('<section class="part">') == 2
@@ -82,7 +82,7 @@ def test_no_notes_config_prints_every_note_sorted(tmp_path):
     (ex / "notes" / "alpha.md").write_text("# Alpha\n\nFirst by name.\n", encoding="utf-8")
     edit_exam(ex, lambda e: e.pop("notes"))
     assert run_print(ex, "--html-only").returncode == 0
-    assert sorted(p.name for p in (ex / "build" / "print").iterdir()) == ["00-complete.html", "01-alpha.html", "02-intro.html"]
+    assert sorted(p.name for p in (ex / "build" / "print").iterdir()) == ["00-complete.html", "01-alpha.html", "02-intro.html", "licences.txt", "mermaid.min.js"]
 
 
 def test_mermaid_script_only_when_needed(tmp_path):
@@ -123,7 +123,7 @@ def test_second_run_removes_files_of_the_previous_order(tmp_path):
     (out / "01-intro.pdf").write_bytes(b"%PDF-stale")
     edit_exam(ex, lambda e: e.__setitem__("notes", [{"group": "", "items": [{"slug": "zeta"}, {"slug": "intro"}]}]))
     assert run_print(ex, "--html-only").returncode == 0
-    assert sorted(p.name for p in out.iterdir()) == ["00-complete.html", "01-zeta.html", "02-intro.html"]
+    assert sorted(p.name for p in out.iterdir()) == ["00-complete.html", "01-zeta.html", "02-intro.html", "licences.txt", "mermaid.min.js"]
 
 
 def test_subfolder_slug_prints_into_a_flat_file(tmp_path):

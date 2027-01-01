@@ -1,0 +1,29 @@
+# Repository roles for an organization
+You can customize access to each repository in your organization by assigning granular roles, giving people access to the features and tasks they need.
+## Repository roles for organizations
+You can give organization members, outside collaborators, and teams of people different levels of access to repositories owned by an organization by assigning them to roles. Choose the role that best fits each person or team's function in your project without giving people more access to the project than they need.
+From least access to most access, the roles for an organization repository are:
+- Read: Recommended for non-code contributors who want to view or discuss your project
+- Triage: Recommended for contributors who need to proactively manage issues, discussions, and pull requests without write access
+- Moderate: Recommended for contributors who need to moderate and edit issues, discussions, and manage pull requests without write access
+- Write: Recommended for contributors who actively push to your project
+- Maintain: Recommended for project managers who need to manage the repository without access to sensitive or destructive actions
+- Admin: Recommended for people who need full access to the project, including sensitive and destructive actions like managing security or deleting a repository
+If your organization uses GitHub Enterprise Cloud, you can create custom repository roles. For more information, see ⟦?⟧ in the GitHub Enterprise Cloud documentation.
+Organization owners can set base permissions that apply to all members of an organization when accessing any of the organization's repositories. For more information, see Setting base permissions for an organization.
+Organization owners can also choose to further limit access to certain settings and actions across the organization. For more information on options for specific settings, see Managing organization settings.
+In addition to managing organization-level settings, organization owners have admin access to every repository owned by the organization. For more information, see Roles in an organization.
+When someone adds a deploy key to a repository, any user who has the private key can read from or write to the repository (depending on the key settings), even if they're later removed from the organization.
+## Permissions for each role
+Some of the features listed below are limited to organizations using GitHub Enterprise Cloud. For more information about how you can try GitHub Enterprise Cloud for free, see Setting up a trial of GitHub Enterprise Cloud.
+The roles required to use security features are listed in Access requirements for security features below.
+| Repository action | Read | Triage | Moderate | Write | Maintain | Admin |
+⟦?⟧ ⟦?⟧ | ⟦?⟧ ⟦?⟧
+### Access requirements for security features
+In this section, you can find the access required for security features, such as GitHub Advanced Security features.
+Repository writers and maintainers can only directly view secret scanning alert information for their own commits. They cannot access the alert list view.
+| Repository action | Read | Triage | Moderate | Write | Maintain | Admin |
+⟦?⟧ ⟦?⟧ | ⟦?⟧ ⟦?⟧
+## Further reading
+- Managing user access to your organization's repositories
+- Adding outside collaborators to repositories in your organization

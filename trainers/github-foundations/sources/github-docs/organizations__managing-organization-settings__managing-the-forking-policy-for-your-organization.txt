@@ -1,0 +1,13 @@
+# Managing the forking policy for your organization
+You can allow or prevent the forking of any private repositories owned by your organization.
+By default, new organizations are configured to disallow the forking of private repositories.
+If you allow forking of private repositories at the organization level, you can also configure the ability to fork a specific private repository. For more information, see Managing the forking policy for your repository.
+1. In the upper-right corner of GitHub, click your profile picture, then click organization Organizations.
+1. Select an organization by clicking it.
+1. Under your organization name, click gear Settings. If you cannot see the "Settings" tab, select the More dropdown menu, then click Settings.
+1. In the "Access" section of the sidebar, click Member privileges.
+1. Under "Repository forking", select Allow forking of private repositories.
+1. Click Save.
+## Further reading
+- Forks
+- Repository roles for an organization

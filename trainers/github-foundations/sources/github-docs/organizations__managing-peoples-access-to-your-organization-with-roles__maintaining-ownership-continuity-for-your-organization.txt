@@ -1,0 +1,13 @@
+# Maintaining ownership continuity for your organization
+Organizations can have more than one organization owner to avoid lapses in ownership.
+## About maintaining ownership continuity for your organization
+If an organization only has one owner, the organization's projects can become inaccessible if the owner is unreachable. To ensure that no one will lose access to a project, we recommend that at least two people within each organization have the owner role.
+Organization owners have full administrative access to the organization. For more information, see Roles in an organization.
+As an organization owner, you can change the role of other organization members and owners. You can't change your own role.
+## Appointing an organization owner
+1. In the upper-right corner of GitHub, click your profile picture, then click organization Organizations.
+1. Click the name of your organization.
+1. Under your organization name, click person People.
+1. Select the person or people you'd like to promote to owner.
+1. Above the list of members, select the X members selected... dropdown menu and click Change role.
+1. Select a new role for the person or people, then click Change role.

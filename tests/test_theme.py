@@ -134,7 +134,7 @@ def test_browser_tour_pop_up_points_at_its_target(tmp_path):
 
 @needs_chrome
 def test_browser_diagrams_follow_the_theme_switch(tmp_path):
-    """Needs network to jsdelivr (Mermaid); skipped without it. Regression: the notes scope once lacked the theme helper."""
+    """Regression: the notes scope once lacked the theme helper."""
     ex = tmp_path / "demo"
     shutil.copytree(ROOT / "demo", ex, ignore=shutil.ignore_patterns("build"))
     assert subprocess.run([sys.executable, str(ROOT / "engine" / "build.py"), str(ex)], capture_output=True).returncode == 0
@@ -143,15 +143,14 @@ def test_browser_diagrams_follow_the_theme_switch(tmp_path):
     const out=(v)=>{const d=document.createElement('div');d.id='probe';d.dataset.v=JSON.stringify(v);document.body.appendChild(d);};
     setTimeout(()=>{ if(!window.mermaid) return out({net:false}); const a=fill(); examkitTheme('dark');
       setTimeout(()=>{ const b=fill(); examkitTheme('auto'); setTimeout(()=>out({net:true,a,b,c:fill()}),2500); },2500); },4000);})</script>"""
-    page = tmp_path / "merm.html"
+    page = ex / "build" / "merm.html"   # next to mermaid.min.js
     page.write_text((ex / "build" / "index.html").read_text(encoding="utf-8") + probe, encoding="utf-8")
     dom = chrome.dump_dom(page, tmp_path / "profile", budget_ms=14000, timeout=120)
     m = re.search(r'id="probe" data-v="([^"]*)"', dom)
     assert m, "probe missing"
     import html as html_mod
     v = json.loads(html_mod.unescape(m.group(1)))
-    if not v["net"]:
-        pytest.skip("Mermaid could not be loaded (no network to cdn.jsdelivr.net)")
+    assert v["net"], "mermaid.min.js next to the page did not load"
     assert v["a"] != "none" and v["b"] != "none"
     assert v["a"] != v["b"] and v["c"] == v["a"]
 
