@@ -588,7 +588,7 @@ let ui = {decks: new Set(), p1: false, weak: false, fach: null, fachSeen: new Se
 // Decks: an empty set means all. Stored as before under ui.deck ('alle' or one key); a mix of several decks goes
 // into the new field ui.decks (array) next to deck 'alle', so an older page shows all decks instead of none
 function loadDecks(u){ const D = Array.isArray(u.decks) ? u.decks : [u.deck]; return new Set(D.filter(k=>typeof k==='string' && k!=='alle' && DECKS[k])); }
-try{ const s = JSON.parse(localStorage.getItem(LS)||'null'); if(s && s.cards) state = s; if(s && s.ui){ ui.decks = loadDecks(s.ui); ui.p1=!!s.ui.p1; } }catch(e){}
+try{ const s = JSON.parse(localStorage.getItem(LS)||'null'); if(s && s.cards){ state = {...s, cards: {}}; merge(s.cards); } if(s && s.ui){ ui.decks = loadDecks(s.ui); ui.p1=!!s.ui.p1; } }catch(e){}
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -737,8 +737,8 @@ function render(){
     return;
   }
   const S = st(c.id);
-  const fach = S.b===0 ? T('box_0') : S.b>=3 ? T('box_3') : T('box_n', {n: S.b});
-  let html = `<article class="card" tabindex="-1"><div class="card-head"><span>${esc(DECKS[c.deck]||c.deck)}${prio(c)===1 ? T('prio1') : prio(c)===3 ? T('prio3') : ''}${S.u ? T('own_choice') : ''}</span><span>${fach}${S.w ? T('wrong_times', {n: S.w}) : ''}</span>${speakIcon('q:'+c.id, cardLang(c), 'speak')}</div>/*ORIGIN_BADGE*/
+  const fach = S.b===0 ? T('box_0') : S.b>=3 ? T('box_3') : T('box_n', {n: esc(S.b)});
+  let html = `<article class="card" tabindex="-1"><div class="card-head"><span>${esc(DECKS[c.deck]||c.deck)}${prio(c)===1 ? T('prio1') : prio(c)===3 ? T('prio3') : ''}${S.u ? T('own_choice') : ''}</span><span>${fach}${S.w ? T('wrong_times', {n: esc(S.w)}) : ''}</span>${speakIcon('q:'+c.id, cardLang(c), 'speak')}</div>/*ORIGIN_BADGE*/
     <div class="q" lang="${esc(cardLang(c))}">${esc(c.q)}</div></article>`;
   if(!ui.revealed){
     html += `<div class="answer-in"><label class="hint" for="ans">${T('answer_label')}</label>
@@ -1232,7 +1232,8 @@ async function check(c, answer){
 
 // Apply a grade to a card state (also for corrections from the history)
 function applyGrade(prev, g){
-  const S = Object.assign({r:0, w:0}, prev); const N = counter() + 1;
+  // prev can come from a history entry of another tab or the database, which is not repaired before
+  const S = Object.assign({r:0, w:0}, cleanState(prev)); const N = counter() + 1;
   // New card known right away: straight to box 2, otherwise it would need three rounds to reach "sitzt" (settled)
   if(g===2){ S.b = S.b===0 ? 2 : Math.min(3, S.b+1); S.r++; }
   else if(g===1){ S.b = Math.max(1, S.b-1); }
@@ -1375,9 +1376,26 @@ window.addEventListener('storage', e=>{
 function pushAll(){ if(docRef && dirty) persist(null, null); }
 window.addEventListener('online', pushAll);
 
+function isPlainObject(v){ return v!==null && typeof v==='object' && !Array.isArray(v); }
+// A missing number is allowed (older pages wrote fewer fields), anything else must be finite
+function numOrMissing(v){ return v===undefined || Number.isFinite(v); }
+// A copy of a card state with broken numbers repaired, so later grades can count on them: box and counts become 0;
+// time, grade number k and due position dn are removed. A valid state stays as it is.
+function cleanState(S){
+  const C = {...(isPlainObject(S) ? S : {})}; delete C['__proto__'];   // a field that is not part of a card state
+  if(!Number.isFinite(C.b)) C.b = 0;
+  for(const f of ['r','w']) if(!numOrMissing(C[f])) C[f] = 0;
+  for(const f of ['t','k','dn']) if(!numOrMissing(C[f])) delete C[f];
+  return C;
+}
 function merge(remote){
   // Per card the most recently graded state wins, regardless of device
-  for(const [id,R] of Object.entries(remote||{})){ const L = state.cards[id]; if(!L || (R.t||0) > (L.t||0)) state.cards[id]=R; }
+  for(const [id,V] of Object.entries(remote||{})){
+    // skip a reserved key and values that are not card states; cards this build does not know stay
+    if(id==='__proto__' || !isPlainObject(V)) continue;
+    const R = cleanState(V), L = state.cards[id];
+    if(!L || (R.t||0) > (L.t||0)) state.cards[id] = R;
+  }
 }
 
 document.addEventListener('click', e=>{
@@ -1496,18 +1514,20 @@ function exportProgress(){
           exported_at: new Date().toISOString(), cards: state.cards, hist, plan: planDone};
 }
 function importProgress(data){
-  if(!data || typeof data!=='object' || data.examkit_progress!==PROGRESS_FORMAT || !data.cards || typeof data.cards!=='object') return {ok:false, reason:'import_bad'};
-  if(Array.isArray(data.cards)) return {ok:false, reason:'import_bad'};
+  if(!data || typeof data!=='object' || data.examkit_progress!==PROGRESS_FORMAT || !isPlainObject(data.cards)) return {ok:false, reason:'import_bad'};
   if(data.storage_key!==LS) return {ok:false, reason:'import_wrong_exam'};
-  // Keep only well-formed entries, so a damaged file cannot reach the shared progress data.
-  const num = v => v===undefined || (typeof v==='number' && Number.isFinite(v));
+  // Stricter than merge(): a card with a broken box, time or due position is left out; broken r, w or k are repaired.
   const cards = {};
-  for(const [id,S] of Object.entries(data.cards)) if(S && typeof S==='object' && !Array.isArray(S) && num(S.t) && typeof S.b==='number' && Number.isFinite(S.b) && num(S.dn)){
-    cards[id] = Object.assign({}, S);   // a broken counter must not poison the next grades, the card itself stays
-    if(!num(S.k)) delete cards[id].k;
-    for(const f of ['r','w']) if(!num(S[f])) cards[id][f] = 0;
-  }
-  const histIn = (Array.isArray(data.hist) ? data.hist : []).filter(h => h && typeof h==='object' && typeof h.id==='string' && typeof h.t==='number');
+  for(const [id,S] of Object.entries(data.cards)) if(isPlainObject(S) && numOrMissing(S.t) && Number.isFinite(S.b) && numOrMissing(S.dn))
+    cards[id] = cleanState(S);
+  const histIn = (Array.isArray(data.hist) ? data.hist : []).filter(h => h && typeof h==='object' && typeof h.id==='string' && Number.isFinite(h.t))
+    .map(h => {
+      const H = Object.assign({}, h);
+      // the card state before the grade; correcting the grade starts from it; a missing one stays missing
+      if(H.prev!=null) H.prev = cleanState(H.prev);
+      if(!numOrMissing(H.m)) delete H.m;
+      return H;
+    });
   let histChanged = false, planChanged = false;
   try{
     merge(cards);
