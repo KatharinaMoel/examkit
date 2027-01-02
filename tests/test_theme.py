@@ -175,7 +175,7 @@ def test_browser_modes_have_their_own_controls(tmp_path):
     got = smoke(tmp_path, html, extra_js=js)
     assert json.loads(got["errors"]) == []
     assert got["inbar"] == "true,true,true" and got["filters"] == "true,true,true"
-    assert got["opts"] == "5=5 s,10=10 s,20=20 s" and got["pause"] == "10"
+    assert got["opts"] == ",".join(f"{n}={n} s" for n in (3, 5, 8, 10, 15, 20, 30)) and got["pause"] == "10"
     assert got["saved"] == "20"
     assert got["role"] == "switch:false" and got["label"] == "Listen mode"
     assert "✓" in got["tick"]
