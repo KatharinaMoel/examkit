@@ -160,6 +160,18 @@ def test_a_question_starts_with_two_notes_up_and_an_answer_with_two_notes_down(t
 
 
 @needs_chrome
+@pytest.mark.parametrize("gap", [audio.CARD_GAP, 0])
+def test_the_same_text_on_both_sides_gives_two_files_with_their_own_bell(tmp_path, monkeypatch, capsys, gap):
+    monkeypatch.setattr(audio, "CARD_GAP", gap)
+    card = {"id": "au-same", "q": "Simple Storage Service", "a": "Simple Storage Service"}
+    fake, page, _ = run_build(make_exam(tmp_path, [card], audio=CONFIG), monkeypatch, capsys)
+    question, answer = json.loads(re.search(r"const FILES = (\{.*?\});", page).group(1))["cards"]["au-same"]
+    assert question != answer
+    for file, notes in ((question, audio.NOTES_UP), (answer, audio.NOTES_DOWN)):
+        assert fake.parts[file.split("/")[1]][0] == (audio._bell(notes), audio.RATE)
+
+
+@needs_chrome
 def test_files_from_before_the_tones_are_made_again(tmp_path, monkeypatch, capsys):
     ex = make_exam(tmp_path, CARDS, audio=CONFIG)
     with monkeypatch.context() as old:

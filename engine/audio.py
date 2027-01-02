@@ -5,8 +5,8 @@ module does not repeat these rules. It opens the page in headless Chrome, takes 
 read aloud would say, and lets a local voice speak them. Each question and each solution becomes one file. It starts with
 two bell notes, so that you hear which of the two it is: going up for a question, going down for a solution.
 
-The file name is a hash of text, language and voice. So a file that exists is still right, and a build that was
-interrupted goes on where it stopped.
+The file name is a hash of everything that changes the sound: text, language, voice, side of the card, gap and FORMAT.
+So a file that exists is still right, and a build that was interrupted goes on where it stopped.
 
 Needs headless Chrome, and for new files also ffmpeg, the package in requirements-audio.txt and the voice models.
 If something is missing, build() raises NoAudio and the page is built without audio files.
@@ -30,7 +30,7 @@ SNIPPET = pathlib.Path(__file__).resolve().parent / "template" / "audio.html"
 FOLDER = "audio"          # below build/, next to index.html
 PAUSES = (3, 5, 8, 10, 15, 20, 30)    # thinking pauses in seconds, the same as HOER_PAUSES in template/index.html
 RATE = 24000
-FORMAT = 2                # raise it when the sound of the files changes for the same text, for example other gaps
+FORMAT = 2                # raise it when the sound of the files changes for the same text, for example another bell or other gaps
 SENTENCE_GAP, WORD_GAP, CARD_GAP = 0.35, 0.06, 1.5    # silence after a sentence, inside one, after a solution (seconds)
 # The bell before the speech. One note is (start in seconds, pitch in Hz, length in seconds, fade: a larger number rings longer)
 NOTES_UP = ((0, 523.25, 0.9, 0.25), (0.16, 783.99, 0.9, 0.3))
@@ -91,7 +91,7 @@ def build(text_page, voices, folder, say):
             if missing:
                 raise NoAudio(f'exam.audio.voices has no voice for "{missing[0]}", needed by card {card_id}')
             parts = [[text, lang, voices[lang]] for text, lang in pieces]
-            name = hashlib.sha256(json.dumps([FORMAT, gap, parts]).encode()).hexdigest()[:20] + ".m4a" if parts else None
+            name = hashlib.sha256(json.dumps([FORMAT, notes, gap, parts]).encode()).hexdigest()[:20] + ".m4a" if parts else None
             if name:
                 jobs[name] = (parts, gap, notes)
             names.append(name and f"{FOLDER}/{name}")

@@ -175,7 +175,8 @@ For this you need headless Chrome, `ffmpeg`, Python 3.8 to 3.14 (`sherpa-onnx` 1
 Verify: the build prints "audio: 42 files for 21 cards, 42 new, ...", and the files are in `build/audio/`.
 
 - **Later builds** make only files for new or changed text, language or voice, and delete files that no card uses. If
-  nothing changed, they need no voice and no `ffmpeg`, so every Python works.
+  nothing changed, they need no voice and no `ffmpeg`, so every Python works. After an update of examkit, all files may be
+  made again once.
 - **If something is missing,** the build says "no audio files in this page" with the reason in one line. Listen mode then
   reads with the voices of the browser, as it does without the key.
 - **Time and size:** about 0.5 MB for each minute of speech. The 21 cards of `demo/` gave 42 files, 4.6 minutes and 2.2 MB.
