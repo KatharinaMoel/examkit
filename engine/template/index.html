@@ -393,7 +393,7 @@ for(const el of document.querySelectorAll('[data-ui-placeholder]')) el.placehold
 for(const el of document.querySelectorAll('[data-ui-label]')) el.setAttribute('aria-label', T(el.dataset.uiLabel));
 for(const el of document.querySelectorAll('#theme button')) el.title = el.getAttribute('aria-label');
 document.getElementById('build-stamp').textContent = T('build_stamp', {t: BUILD.built_at, cards: BUILD.cards, model: BUILD.model_cards});
-</script>/*ORIGIN*//*TOUR*/
+</script>/*ORIGIN*//*TOUR*//*AUDIO*/
 <script>
 (function(){
 // Tabs: Cards, Coverage, Notes, Plan. The tab that was open last is remembered (localStorage).
@@ -1208,7 +1208,7 @@ $('hoervoice').onclick = ()=>{
 };
 $('hoerpause').onchange = e=>{ const n = +e.target.value; if([5,10,20].includes(n)){ hoer.pause = n; hoerSave(); } hoerUI(); };
 document.addEventListener('visibilitychange', ()=>{ if(hoer.on && document.visibilityState==='visible') lockOn(); });
-hoerUI('');
+hoerUI('');/*AUDIO_HOOK*/
 
 async function check(c, answer){
   if(!answer){ ui.revealed=true; render(); return; }

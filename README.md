@@ -132,6 +132,105 @@ A card may then carry `quote` and `quote_url` (an `https://` link to the passage
   answer or if the quote stops before an important "only if …", and it does not open the link. Text hidden in
   HTML attributes of the source is not recognised as hidden. Let someone who did not write the cards read them.
 
+## Listen mode with audio files
+
+Optional: listen to the cards like a podcast. Question, pause to think, answer, next card, without a tap and with the
+screen off. The build makes the audio on your computer, and no card text goes to a service.
+
+    "audio": {"voices": {"de": "vits-piper-de_DE-thorsten-high", "en": "kokoro-int8-en-v0_19"}}
+
+A name is the folder of a voice model in `~/.cache/examkit/voices` (or in `$EXAMKIT_VOICES`). German cards need an
+English voice too, because it reads acronyms such as AWS. Without the key the page is built exactly as before.
+
+### Make the audio files
+
+For this you need headless Chrome, `ffmpeg`, Python 3.8 to 3.14 (`sherpa-onnx` 1.13.8 has no ready-made package for
+3.15) and about 350 MB for the package and the voices.
+
+1. Install the packages into their own environment:
+
+       python3.12 -m venv ~/.cache/examkit/venv
+       ~/.cache/examkit/venv/bin/python -m pip install -r requirements.txt -r requirements-audio.txt
+
+2. Download the two voices, compare them with the checksums that GitHub shows for these files, and unpack them:
+
+       mkdir -p ~/.cache/examkit/voices && cd ~/.cache/examkit/voices
+       for v in vits-piper-de_DE-thorsten-high kokoro-int8-en-v0_19; do
+         curl -fLO "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/$v.tar.bz2"
+       done
+       printf '%s  %s\n' \
+         dd4ed1b0d42c30a1a4862fc2b243e8044d52b8889c9ff3d1e99e92028888bc4a vits-piper-de_DE-thorsten-high.tar.bz2 \
+         c9f0dd393615805b0bab050c340834d5e684e732aec91c0e860cd30e982c08bd kokoro-int8-en-v0_19.tar.bz2 > SHA256SUMS
+       sha256sum -c SHA256SUMS && for v in vits-piper-de_DE-thorsten-high kokoro-int8-en-v0_19; do tar -xjf "$v.tar.bz2"; done
+       cd -
+
+   You must see "OK" two times. If not, nothing is unpacked: delete the two `.tar.bz2` files and download them again.
+   After this step you can delete them too. On a Mac, use `shasum -a 256 -c` for `sha256sum -c`.
+
+3. Add the key `audio` to `exam.json`, then build:
+
+       ~/.cache/examkit/venv/bin/python engine/build.py exams/<id>
+
+Verify: the build prints "audio: 42 files for 21 cards, 42 new, ...", and the files are in `build/audio/`.
+
+- **Later builds** make only files for new or changed text, language or voice, and delete files that no card uses. If
+  nothing changed, they need no voice and no `ffmpeg`, so every Python works.
+- **If something is missing,** the build says "no audio files in this page" with the reason in one line. Listen mode then
+  reads with the voices of the browser, as it does without the key.
+- **Time and size:** about 0.5 MB for each minute of speech. The 21 cards of `demo/` gave 42 files, 3.7 minutes and 1.9 MB.
+  The English voice is slow: it needs at least as long as the speech itself. On a busy computer, the build of `demo/` took
+  12 minutes. You can stop a build; the next one goes on with the files that are missing.
+
+### Use it
+
+- **Before you publish:** do not publish audio of the German voice, see [Licences of the voices](#licences-of-the-voices).
+  If your page has such audio, leave out the folder `build/audio/`: the page then uses the old listen mode.
+- If you may publish the audio, put `index.html` and the folder `audio/` on the host.
+- To try it on a phone in the same Wi-Fi: `python3 engine/serve.py exams/<id>`. While the command runs, others in this
+  network can open all files in `build/`, also the print PDFs. So do not use it in a public Wi-Fi. If the phone cannot
+  open the address, a VPN on this computer can be the reason: switch it off and start the command again.
+  `python3 -m http.server` is not enough, because
+  [iOS asks for parts of a file](https://developer.apple.com/library/archive/documentation/AppleApplications/Reference/SafariWebContent/CreatingVideoforSafarioniPhone/CreatingVideoforSafarioniPhone.html)
+  and that server cannot send parts.
+- Listening changes no grade and no box. A tap on a grade works as always. Each card comes once per round. It counts as
+  heard when its answer has ended, or when you skip, grade or postpone it.
+- The buttons ‹ and › and the lock screen go one card back or forward.
+- "Answer by voice" needs the old listen mode. While it is on, the audio files are not used.
+
+### Limits on the iPhone
+
+Tested by hand on one iPhone (iOS 27.0.1, Safari): with the phone locked, the cards followed each other without a tap,
+also with a thinking pause of 20 seconds. Nobody has tested other iOS versions. What the WebKit project says (read on
+2027-01-01):
+
+- A page may start the next file while the phone is locked. This was broken in some versions, for example in
+  [iOS 17.2](https://bugs.webkit.org/show_bug.cgi?id=267606). That report is still open. In the comments of
+  [another report](https://bugs.webkit.org/show_bug.cgi?id=261554), a user writes that iOS 17.5 solved the problem.
+- Since [this change](https://github.com/WebKit/WebKit/commit/a09645c2ee47c1aa9191f8fba1a0c60ce3cdc10e), a hidden page
+  may start audio without a tap only within 10 seconds after its last audio file ended or was paused. A silent file
+  counts too. So the thinking pause is a silent audio file and not a timer.
+- When listening is paused for more than about 10 seconds, the controls can
+  [disappear from the lock screen](https://bugs.webkit.org/show_bug.cgi?id=336598), or "play" can
+  [do nothing](https://bugs.webkit.org/show_bug.cgi?id=336563). The second one happened in the test by hand. Then open the
+  page: after about 2 seconds without sound it shows "Resume". Tap it, and the same question, thinking pause or answer
+  starts again. This way out is tested in Chrome, but not yet on an iPhone.
+
+### Licences of the voices
+
+examkit contains no voice. You download them from the release
+[tts-models](https://github.com/k2-fsa/sherpa-onnx/releases/tag/tts-models) of sherpa-onnx.
+
+- **German, `vits-piper-de_DE-thorsten-high`: do not publish audio made with this voice until its terms are clear.** Its
+  model card says CC0 for the recordings. But the model was trained further from the English voice "lessac". The
+  [model card of lessac](https://huggingface.co/rhasspy/piper-voices/blob/main/en/en_US/lessac/high/MODEL_CARD) links to
+  [these terms](https://www.cstr.ed.ac.uk/projects/blizzard/2013/lessac_blizzard2013/license.html) for its recordings
+  (read on 2027-01-01). They allow use "exclusively for Research Purposes only" and exclude "any commercial purpose". Do
+  these terms also reach a model that was trained further from lessac, or the audio that it makes? That is an open legal
+  question, and examkit cannot answer it.
+- **English, `kokoro-int8-en-v0_19`:** the package contains the Apache 2.0 licence.
+- **If you pass a voice package on:** both contain the folder `espeak-ng-data`. It belongs to eSpeak NG, which is released
+  under the [GPL version 3 or later](https://github.com/espeak-ng/espeak-ng#license-information).
+
 ## Guided tour
 
 `exam.json` may list tour steps; the page then gets a "Take the tour" button in the title row:

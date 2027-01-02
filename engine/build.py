@@ -20,6 +20,7 @@ from engine import validate as v  # noqa: E402
 from engine import coverage as cov_mod  # noqa: E402
 from engine import notes as notes_mod  # noqa: E402
 from engine import suggest_lang  # noqa: E402
+from engine import audio as audio_mod  # noqa: E402
 
 TEMPLATE = HERE / "template" / "index.html"
 MATH_SNIPPET = HERE / "template" / "math.html"
@@ -39,13 +40,14 @@ ORIGIN_HOOKS = {
 }
 ORIGIN_UI_PREFIX = "origin_"   # UI strings only the origin snippet uses; left out of pages without origins
 TOUR_UI_PREFIX = "tour_"       # UI strings only the tour snippet uses; left out of pages without a tour
+AUDIO_UI_PREFIX = "audio_"     # UI strings only the audio snippet uses; left out of pages without audio files
 TOUR_TABS = ("cards", "coverage", "notes", "plan")
 TOUR_STEP_KEYS = {"selector", "tab", "before", "title", "text", "needs_claude"}
 # Tour hook in the page script (empty without a tour): turns a revealed card back to its question side,
 # so tour steps on the question side still find their targets after a step revealed the answer.
 TOUR_HOOK = "\nwindow.examkitFront = ()=>{ if(ui.cur && ui.revealed){ ui.revealed = false; ui.verdict = null; render(); } };"
 PLACEHOLDERS = ("TITLE", "CONFIG", "CARDS", "PLAN", "BUILD", "COVERAGE", "NOTES", "UI", "MATH", "ORIGIN", "TOUR", "THEME_KEY",
-                "TOUR_HOOK", *ORIGIN_HOOKS)
+                "TOUR_HOOK", "AUDIO", "AUDIO_HOOK", *ORIGIN_HOOKS)
 PLACEHOLDER_RE = re.compile(r"/\*(" + "|".join(PLACEHOLDERS) + r")\*/")
 
 
@@ -111,6 +113,8 @@ def check_exam(exam):
         errors.append(f'exam.math: must be one of {", ".join(map(repr, notes_mod.MATH_MODES))} or absent (got {exam["math"]!r})')
     if "tour" in exam:
         errors += check_tour(exam["tour"])
+    if "audio" in exam:
+        errors += audio_mod.check_config(exam["audio"])
     return errors
 
 
@@ -302,6 +306,8 @@ def main():
         sys.exit(1)
 
     ui = json.loads((UI_DIR / f"ui.{exam['ui_language']}.json").read_text(encoding="utf-8"))
+    audio_ui = {k: val for k, val in ui.items() if k.startswith(AUDIO_UI_PREFIX)}
+    ui = {k: val for k, val in ui.items() if k not in audio_ui}
     for c in cards:
         c.pop("_file", None)
     cards.sort(key=lambda c: c["p"])
@@ -350,15 +356,26 @@ def main():
         + ("; MathJax loader for formulas (exam.math)" if math_block(exam) else "")
         + ("; origin badge and filter (exam.origins)" if origins else "")
         + (f"; guided tour with {len(exam['tour'])} steps (exam.tour)" if exam.get("tour") else ""))
-    html = render(TEMPLATE.read_text(encoding="utf-8"), {
+    values = {
         "TITLE": html_mod.escape(f"{exam['title']} · {ui['title_suffix']}"),
         "CONFIG": jdump(exam), "CARDS": jdump(cards), "PLAN": jdump(plan),
         "BUILD": jdump(manifest),
-        "COVERAGE": jdump(report), "NOTES": jdump(notes), "UI": jdump(page_ui(ui, exam)), "MATH": math_block(exam),
+        "COVERAGE": jdump(report), "NOTES": jdump(notes), "UI": jdump(page_ui(ui, exam)), "MATH": math_block(exam), "AUDIO": "", "AUDIO_HOOK": "",
         "TOUR": tour_block(exam), "THEME_KEY": jdump(exam["storage_key"]), "TOUR_HOOK": TOUR_HOOK if exam.get("tour") else "",
-        **origin_values(exam)})
+        **origin_values(exam)}
+    template, out = TEMPLATE.read_text(encoding="utf-8"), ex / "build"
+    if exam.get("audio"):
+        say("   audio              make the audio files for listen mode on this computer (exam.audio); only new or changed cards")
+        try:
+            # The page is rendered twice: this copy only gives the text to speak, the final page below gets the player
+            files = audio_mod.build(render(template, {**values, "AUDIO_HOOK": audio_mod.TEXT_HOOK}), exam["audio"]["voices"],
+                                    out / audio_mod.FOLDER, say)
+            values.update(AUDIO=audio_mod.SNIPPET.read_text(encoding="utf-8").replace("__AUDIO_FILES__", jdump(files)),
+                          AUDIO_HOOK=audio_mod.PAGE_HOOK, UI=jdump(page_ui({**ui, **audio_ui}, exam)))
+        except (audio_mod.NoAudio, OSError) as e:   # OSError: for example a folder without write permission
+            say(f"   note: no audio files in this page, listen mode uses the voices of the browser ({e})")
+    html = render(template, values)
 
-    out = ex / "build"
     say(f"5. write              {out/'index.html'} ({len(html)//1024} KB), build.json; {LEDGER} keeps every id ever built")
     out.mkdir(exist_ok=True)
     (out / "index.html").write_text(html, encoding="utf-8")

@@ -203,5 +203,10 @@
   "filter_count": "{n} von {total} Karten",
   "decks_multi": "Mehrere antippen, um Stapel zu mischen.",
   "empty_weak": "Keine offenen Fehler in dieser Auswahl.",
-  "weak_off": "„Nur Fehler“ ausschalten"
+  "weak_off": "„Nur Fehler“ ausschalten",
+  "audio_help": "Diese Seite hat eigene Audiodateien. Ist „Antwort per Sprache“ aus, spielt der Hörmodus sie wie einen Podcast ab: Du musst nicht tippen, die nächste Karte kommt von selbst, und der Bildschirm darf aus sein. Hören allein ändert keine Bewertung. Zum Bewerten tippst du wie sonst, solange die Karte zu sehen ist. Mit ‹ kommst du zur vorigen Karte zurück.",
+  "audio_end": "Alle Karten dieser Auswahl gehört.",
+  "audio_prev": "Vorige Karte",
+  "audio_next": "Nächste Karte",
+  "audio_failed": "Die Audiodatei wurde nicht geladen. „Weiter“ tippen, dann geht es bei dieser Karte weiter."
 }
