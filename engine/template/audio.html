@@ -29,8 +29,9 @@ window.examkitAudio = function(page){
   // heard: ids of the cards whose answer ended, or that the learner skipped, graded or postponed.
   // trail: ids in the order they were shown. at: position of the current card in trail, for "previous card".
   let heard = new Set(), trail = [], at = -1;
-  // stuck: the position (in seconds) where play() gave no sound, else null. since: time when listening was paused.
-  let stuck = null, since = 0, timer = 0;
+  // stuck: the position (in seconds) where play() gave no sound, else null.
+  // from: the position at the last play(). since: time of the last pause after real sound.
+  let stuck = null, from = 0, since = 0, timer = 0;
 
   // Are the files there? null = not known yet. A page opened from the disk may not use fetch.
   let found = null;
@@ -46,7 +47,7 @@ window.examkitAudio = function(page){
   }
 
   function play(s, file, msg){
-    step = s; hoer.paused = false; stuck = null;
+    step = s; hoer.paused = false; stuck = null; from = 0;
     audio.src = file;
     audio.play().catch(e => { if(e.name === 'NotAllowedError' && on) hold(T('hoer_paused')); });
     hoerUI(msg); session();
@@ -56,7 +57,8 @@ window.examkitAudio = function(page){
   const place = id => { if(trail[at] !== id){ trail = [...trail.slice(0, at + 1), id]; at++; } };
   // After a grade while listening is paused, the page shows the next card, but the player still has the file of the old one
   const moved = () => !ui.cur || playing !== ui.cur.id;
-  function hold(msg){ if(!hoer.paused) since = Date.now(); hoer.paused = true; hoerUI(msg); session(); }
+  // A play() without sound must not make a long pause look short, see tap()
+  function hold(msg){ if(!hoer.paused && audio.currentTime !== from) since = Date.now(); hoer.paused = true; hoerUI(msg); session(); }
   function answer(){
     const file = FILES.cards[playing][1];
     if(!ui.revealed){ ui.revealed = true; render(); }
@@ -123,14 +125,14 @@ window.examkitAudio = function(page){
   audio.addEventListener('play', () => {
     if(!on) return;
     page.stopReading();   // a speaker button may still be reading
-    check();
+    from = audio.currentTime; check();
     if(!hoer.paused) return;
     if(moved()){ resume(); return; }
     hoer.paused = false; hoerUI(stepText()); session();
   });
   audio.addEventListener('timeupdate', () => {
-    if(!on || stuck == null || audio.paused || audio.currentTime <= stuck) return;
-    stuck = null;
+    if(!on || stuck == null || audio.paused || audio.currentTime === stuck) return;
+    stuck = null; check();
     if(moved()) resume(); else { hoer.paused = false; hoerUI(stepText()); session(); }
   });
   audio.addEventListener('playing', () => { found = true; });

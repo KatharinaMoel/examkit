@@ -286,6 +286,7 @@ def test_the_files_say_what_read_aloud_says(tmp_path, built_page):
 # event says so. 'refused': the promise is rejected after the event "play".
 PLAYER = """<script>
 window.__plays = []; window.__handlers = {}; window.__error = null;
+(() => { const clock = Date.now; let ms = 0; Date.now = () => clock() + ms; window.__later = s => { ms += s * 1000; }; })();
 (() => {
   const P = HTMLMediaElement.prototype, get = (n, f) => Object.defineProperty(P, n, {get: f, configurable: true});
   const fire = (el, n) => el.dispatchEvent(new Event(n));
@@ -308,7 +309,7 @@ window.__plays = []; window.__handlers = {}; window.__error = null;
     return window.__replaced ? Promise.reject(new DOMException('new file', 'AbortError')) : Promise.resolve();
   };
   P.pause = function(){ if(paused) return; pos = this.currentTime; paused = true; fire(this, 'pause'); };
-  P.wake = function(){ window.__stuck = ''; from = Date.now() - 300; fire(this, 'timeupdate'); };
+  P.wake = function(at = pos){ window.__stuck = ''; pos = at; from = Date.now() - 300; fire(this, 'timeupdate'); };
   if(navigator.mediaSession) navigator.mediaSession.setActionHandler = (n, f) => { __handlers[n] = f; };
 })();
 const files = () => JSON.parse(document.documentElement.innerHTML.match(/const FILES = (\\{.*?\\});/)[1]);
@@ -439,12 +440,26 @@ def test_resume_on_the_page_loads_the_file_again_only_after_a_long_pause(tmp_pat
     got = listen(tmp_path, page, """
   let sets = 0; const P = HTMLMediaElement.prototype, src = Object.getOwnPropertyDescriptor(P, 'src');
   Object.defineProperty(P, 'src', {...src, set(v){ sets++; src.set.call(this, v); }});
-  el('hoerbtn').click(); __el.pause();
-  const t = Date.now(); Date.now = () => t + %d * 1000;
+  el('hoerbtn').click(); __later(3); __el.pause(); __later(%d);
   el('hoerhalt').click(); window.__sets = sets;
 """ % wait, "d.dataset.sets = String(__sets); d.dataset.names = JSON.stringify(names());")
     names = json.loads(got["names"])
     assert int(got["sets"]) == files and len(names) == 2 and names[0] == names[1]
+
+
+@needs_chrome
+@pytest.mark.parametrize("played", [0, 3])   # seconds of the question before the pause
+def test_a_play_without_sound_does_not_make_a_long_pause_short(tmp_path, built_page, played):
+    """Play and pause on the lock screen without sound, then "Resume" on the page a moment later: one tap is enough."""
+    _, page, _ = built_page
+    got = listen(tmp_path, page, """
+  el('hoerbtn').click(); __later(%d); __el.pause(); __later(30);
+  __stuck = 'silent'; __handlers.play(); __later(1); __handlers.pause(); __later(2);
+  open(); el('hoerhalt').click();
+  window.__got = [__stuck, halt()[0], __el.paused];
+""" % played, "d.dataset.got = JSON.stringify(__got); d.dataset.names = JSON.stringify(names());")
+    assert json.loads(got["got"]) == ["", "Pause", False]
+    assert len(set(json.loads(got["names"]))) == 1   # the same question again
 
 
 @needs_chrome
@@ -470,6 +485,19 @@ def test_a_slow_file_that_plays_after_all_goes_on_without_a_tap(tmp_path, built_
   }, 250);
 """, "d.dataset.got = JSON.stringify(__got);")
     assert json.loads(got["got"]) == [True, False, "Pause", True, 0, "pause 10"]
+
+
+@needs_chrome
+def test_sound_from_an_earlier_position_also_ends_the_silent_state(tmp_path, built_page):
+    _, page, _ = built_page
+    got = listen(tmp_path, page, """
+  fast(); el('hoerbtn').click(); __later(5); __el.pause(); __stuck = 'silent'; __handlers.play();
+  setTimeout(() => {
+    window.__got = [halt()[0] === T('resume')];
+    __el.wake(0); __got.push(halt()[0]);
+  }, 250);
+""", "d.dataset.got = JSON.stringify(__got);")
+    assert json.loads(got["got"]) == [True, "Pause"]
 
 
 @needs_chrome
