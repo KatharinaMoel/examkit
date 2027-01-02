@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>examkit</title>
+<link rel="icon" href="data:,">
+<style>
+/* Colours as in the trainer (engine/template/index.html) */
+:root{
+  color-scheme:light dark;
+  --ground:#E9EDF3; --card:#FFFFFF; --ink:#18212E; --muted:#566173; --edge:#788599;
+  --accent:#0E6770; --on-accent:#FFFFFF; --mid-soft:#F6EAD3; --bad:#A8322A; --bad-soft:#F6DEDB;
+}
+@media (prefers-color-scheme: dark){
+  :root{--ground:#0E1218; --card:#1E2633; --ink:#E6EBF2; --muted:#A7B1C1; --edge:#707D93;
+    --accent:#5CB8BF; --on-accent:#0B1316; --mid-soft:#3A2D14; --bad:#EF8A80; --bad-soft:#3D1E1B;}
+}
+*{box-sizing:border-box}
+[hidden]{display:none !important}
+body{margin:0; background:var(--ground); color:var(--ink); font:17px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:44rem; margin:0 auto; padding:16px 16px 48px}
+h1{font-size:1.6rem; line-height:1.2; margin:8px 0}
+h2{font-size:1.15rem; margin:0 0 4px}
+h3{font-size:1rem; margin:14px 0 4px}
+p{margin:0 0 10px}
+.hint,footer{color:var(--muted); font-size:.92rem}
+section{background:var(--card); border-radius:12px; padding:16px; margin:14px 0}
+/* 16px at least: iOS zooms into smaller fields */
+input,textarea,button,a.btn{font:inherit; color:inherit; border:1px solid var(--edge); border-radius:8px; background:var(--card)}
+input,textarea{width:100%; padding:10px}
+textarea{height:11rem; white-space:pre; overflow:auto; tab-size:4; font-size:16px}
+button,a.btn{display:inline-flex; align-items:center; min-height:44px; padding:8px 16px; cursor:pointer; text-decoration:none}
+button.primary{background:var(--accent); border-color:var(--accent); color:var(--on-accent); font-weight:700}
+button[aria-pressed="true"]{border:2px solid var(--accent); font-weight:700}
+button:disabled{opacity:.55; cursor:default}
+:focus-visible{outline:3px solid var(--accent); outline-offset:2px}
+.row{display:flex; flex-wrap:wrap; gap:10px; margin:10px 0}
+#languages{justify-content:flex-end; margin:0}
+progress{width:100%; accent-color:var(--accent)}
+#problems,#stopped{background:var(--bad-soft); border-left:4px solid var(--bad); border-radius:8px; padding:10px 14px; margin:10px 0}
+#notes{background:var(--mid-soft); border-radius:8px; padding:10px 14px; margin:10px 0}
+#problems h3,#notes h3{margin-top:0}
+ul{margin:0; padding-left:1.2em} li{margin:4px 0; overflow-wrap:anywhere}
+#first dt{color:var(--muted); font-size:.92rem} #first dd{margin:0 0 8px; white-space:pre-line; overflow-wrap:anywhere}
+#first dt::first-letter{text-transform:uppercase}
+#first dl{border:1px solid var(--edge); border-radius:8px; padding:10px 14px; margin:0}
+#viewer{position:fixed; inset:0; display:flex; flex-direction:column; background:var(--ground)}
+#viewer div{padding:6px 10px}
+#viewer iframe{flex:1; width:100%; border:0}
+</style>
+</head>
+<body>
+<main id="page">
+  <div class="row" id="languages" role="group"><button type="button" data-language="de" lang="de">Deutsch</button><button type="button" data-language="en" lang="en">English</button></div>
+  <h1 data-text="page_title">examkit</h1>
+  <p data-text="intro">Loading. If this line stays, your browser could not load the files of this page or is too old for it.</p>
+  <p class="hint" id="engine" role="status"></p>
+  <progress id="loading" max="1" value="0" aria-labelledby="engine"></progress>
+
+  <section>
+    <h2><label for="name">1. <span data-text="step_name"></span></label></h2>
+    <p class="hint" id="name-hint" data-text="name_hint"></p>
+    <input id="name" maxlength="80" autocomplete="off" aria-describedby="name-hint name-problem">
+    <p id="name-problem" role="alert"></p>
+  </section>
+
+  <section>
+    <h2><label for="table">2. <span data-text="step_table"></span></label></h2>
+    <p class="hint" id="table-hint" data-text="table_hint"></p>
+    <div class="row"><button type="button" id="sample" data-text="use_sample"></button></div>
+    <textarea id="table" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="table-hint"></textarea>
+  </section>
+
+  <section>
+    <h2>3. <span data-text="step_check"></span></h2>
+    <div role="status"><strong id="cards"></strong><p id="proof"></p><p id="stopped" hidden></p></div>
+    <div id="problems" hidden><h3></h3><p data-text="problems_hint"></p><ul></ul></div>
+    <div id="notes" hidden><h3 data-text="notes"></h3><ul></ul></div>
+    <div id="first" hidden><h3 data-text="first_card"></h3><dl></dl></div>
+    <div class="row"><button type="button" class="primary" id="make" data-text="make" disabled></button></div>
+    <p id="making" role="status"></p>
+  </section>
+
+  <section id="result" hidden>
+    <h2 tabindex="-1" data-text="ready"></h2>
+    <div class="row"><button type="button" class="primary" id="open" data-text="open_here"></button><a class="btn" id="download"></a></div>
+    <p class="hint" data-text="ready_hint"></p>
+  </section>
+  <footer data-text="made_with"></footer>
+</main>
+<div id="viewer" hidden><div><button type="button" id="close" data-text="close_trainer"></button></div></div>
+
+<script type="module">
+// The form around builder/trainer.py. All rules about tables are there; this script only shows its replies.
+const $ = id => document.getElementById(id);
+const TEXTS = await (await fetch('./texts.json')).json();
+const SHOWN = 20;   // rows per list; a long list would push the button off a phone screen
+let language = (navigator.language || '').startsWith('de') ? 'de' : 'en';
+// Loading state: the last message from the worker, {progress}, {ready} or {failed}. Not the folder engine/.
+let engine = {progress: 0};
+let trainerUrl = null, checked = null;
+
+const text = (key, values = {}) => TEXTS[language][key].replace(/\{(\w+)\}/g, (_, name) => values[name]);
+
+// Worker
+const worker = new Worker('./worker.mjs', {type: 'module'});
+const waiting = new Map();
+let lastId = 0;
+function ask(request){
+  return new Promise((resolve, reject) => { waiting.set(++lastId, {resolve, reject}); worker.postMessage({...request, id: lastId}); });
+}
+worker.onmessage = ({data}) => {
+  if('id' in data){
+    const {resolve, reject} = waiting.get(data.id); waiting.delete(data.id);
+    if('error' in data) reject(new Error(data.error)); else resolve(data.reply);
+    return;
+  }
+  if(!engine.failed){ engine = data; showEngine(); }
+};
+worker.onerror = e => { engine = {failed: e.message || 'worker'}; showEngine(); };
+
+function showEngine(){
+  const line = engine.failed ? text('engine_failed', {error: engine.failed}) : engine.ready ? text('engine_ready')
+    : engine.progress >= 1 ? text('engine_starting') : text('engine_loading', {percent: Math.round((engine.progress || 0) * 20) * 5});
+  // Written only when it changes: a screen reader reads each change of this line
+  if($('engine').textContent !== line) $('engine').textContent = line;
+  $('loading').hidden = !!(engine.ready || engine.failed);
+  if(engine.progress) $('loading').value = engine.progress;
+}
+
+// Check the table while the person types. checkNumber goes up with every change of the form, so that a late reply
+// to an older state is ignored, here and when a trainer is made.
+let checkNumber = 0, timer = 0;
+function changed(){
+  dropTrainer();
+  checked = null; showCheck();
+  const number = ++checkNumber;
+  clearTimeout(timer);
+  if(!$('table').value.trim()) return;
+  timer = setTimeout(async () => {
+    try{
+      const reply = await ask({do: 'check', text: $('table').value, language});
+      if(number === checkNumber){ checked = reply; showCheck(); }
+    }catch(e){ if(number === checkNumber && !engine.failed) showBuildError(e); }
+  }, 300);
+}
+
+function fill(list, items){
+  const lines = items.slice(0, SHOWN).map(i => i.text);
+  if(items.length > SHOWN) lines.push(text('more', {count: items.length - SHOWN}));
+  list.replaceChildren(...lines.map(line => Object.assign(document.createElement('li'), {textContent: line})));
+}
+
+function showCheck(){
+  const cards = checked ? checked.cards : [], problems = checked ? checked.problems : [], notes = checked ? checked.notes : [];
+  const stopped = !cards.length && problems.length === 1;
+  $('cards').textContent = checked ? text('count_cards', {count: cards.length}) : '';
+  $('proof').textContent = cards.length ? text('count_proof', checked.counts) : '';
+  $('stopped').hidden = !stopped;
+  $('stopped').textContent = stopped ? `${text('table_problem')}. ${problems[0].text}` : '';
+  $('problems').hidden = stopped || !problems.length;
+  $('problems').querySelector('h3').textContent = text('problems', {count: new Set(problems.map(p => p.row)).size});
+  fill($('problems').querySelector('ul'), problems);
+  $('notes').hidden = !notes.length;
+  fill($('notes').querySelector('ul'), notes);
+  $('first').hidden = !cards.length;
+  if(cards.length){
+    const c = cards[0];
+    const fields = [['question', c.q], ['answer', c.a], ['link', c.link], ['quote', c.quote]].filter(([, value]) => value);
+    $('first').querySelector('dl').replaceChildren(...fields.flatMap(([key, value]) => [
+      Object.assign(document.createElement('dt'), {textContent: text(key)}),
+      Object.assign(document.createElement('dd'), {textContent: value})]),
+      Object.assign(document.createElement('dd'), {textContent: text('proof_' + c.proof)}));
+  }
+  $('make').disabled = !cards.length;
+}
+
+// Saved progress belongs to the name of the trainer. So a person's own table must not use the name of the sample.
+// This check only helps the person: trainer.py makes the storage key, and its comparison of names is close to this
+// one, but not identical.
+const sameName = name => name.normalize('NFC').trim().replace(/\s+/g, ' ').toLowerCase();
+const isSampleName = name => Object.values(TEXTS).some(t => sameName(t.sample_name) === sameName(name));
+const isSampleTable = table => Object.values(TEXTS).some(t => t.sample_table === table);
+
+// Make the trainer
+function dropTrainer(){
+  $('result').hidden = true; $('making').textContent = ''; $('name-problem').textContent = '';
+  if(trainerUrl) URL.revokeObjectURL(trainerUrl);
+  trainerUrl = null;
+}
+function showBuildError(e){ $('making').textContent = text('build_failed', {error: e.message}); }
+
+$('make').addEventListener('click', async () => {
+  dropTrainer();
+  const name = $('name').value, number = checkNumber;
+  if(!name.trim()){ $('name-problem').textContent = text('name_missing'); $('name').focus(); return; }
+  if(isSampleName(name) && !isSampleTable($('table').value)){ $('name-problem').textContent = text('name_of_sample'); $('name').focus(); return; }
+  $('make').disabled = true; $('making').textContent = text('making');
+  try{
+    const reply = await ask({do: 'make', name, text: $('table').value, language});
+    if(number !== checkNumber) return;   // the table or the name changed meanwhile
+    $('making').textContent = reply.problem || '';
+    if(reply.problem) return;
+    const file = new Blob([reply.html], {type: 'text/html'});
+    trainerUrl = URL.createObjectURL(file);
+    const link = $('download');
+    link.href = trainerUrl;
+    link.download = `${name.normalize('NFC').replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '') || 'trainer'}.html`;
+    link.textContent = text('download', {size: Math.round(file.size / 1024)});
+    $('result').hidden = false;
+    $('result').querySelector('h2').focus();
+  }catch(e){ if(number === checkNumber) showBuildError(e); }
+  finally{ if(number === checkNumber) $('make').disabled = false; }
+});
+
+// The trainer runs in a frame over this page. It gets its own history entry, so that "back" on a phone closes
+// the trainer and does not leave the page with the pasted table.
+$('open').addEventListener('click', () => {
+  const frame = Object.assign(document.createElement('iframe'), {src: trainerUrl, title: $('name').value});
+  $('viewer').append(frame);
+  $('viewer').hidden = false; $('page').hidden = true;
+  history.pushState({trainer: true}, '');
+  $('close').focus();
+});
+$('close').addEventListener('click', () => history.back());
+addEventListener('popstate', () => {
+  const frame = $('viewer').querySelector('iframe');
+  if(!frame || (history.state && history.state.trainer)) return;
+  frame.remove(); $('viewer').hidden = true; $('page').hidden = false; $('open').focus();
+});
+
+$('sample').addEventListener('click', () => {
+  const name = $('name').value, table = $('table').value;
+  const isOwn = (name.trim() && !isSampleName(name)) || (table.trim() && !isSampleTable(table));
+  if(isOwn && !confirm(text('replace_sample'))) return;
+  // Always both: the sample with an own name would share the saved progress of the person's own trainer
+  $('name').value = text('sample_name'); $('table').value = text('sample_table');
+  changed();
+});
+$('table').addEventListener('input', changed);
+$('name').addEventListener('input', () => { checkNumber++; dropTrainer(); if(checked) showCheck(); else changed(); });
+
+function setLanguage(next){
+  language = next;
+  document.documentElement.lang = language;
+  document.title = text('page_title');
+  for(const el of document.querySelectorAll('[data-text]')) el.textContent = text(el.dataset.text);
+  for(const b of document.querySelectorAll('[data-language]')) b.setAttribute('aria-pressed', b.dataset.language === language);
+  $('languages').setAttribute('aria-label', text('language'));
+  showEngine(); changed();
+}
+$('languages').addEventListener('click', e => { const b = e.target.closest('[data-language]'); if(b) setLanguage(b.dataset.language); });
+setLanguage(language);
+</script>
+</body>
+</html>
