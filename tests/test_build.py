@@ -209,7 +209,7 @@ def test_template_has_four_tabs_and_no_lookup():
 
 def test_template_links_cards_to_notes():
     t = TEMPLATE.read_text(encoding="utf-8")
-    assert "examkitNote" in t and "cdn.jsdelivr.net/npm/mermaid@11" in t
+    assert "examkitNote" in t and "mermaid.min.js" in t
     for gone in ("NOTIZ", "kompassLink", "KOMPASS", "compass_url", "Lernkompass"):
         assert gone not in t
 

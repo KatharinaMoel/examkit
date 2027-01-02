@@ -1,0 +1,713 @@
+[
+ {
+  "id": "ghf-issue-or-discussion",
+  "deck": "collab",
+  "q": "You want to report a bug in a repository, and you also want to brainstorm the future of the project. Which GitHub tool fits each?",
+  "a": "An issue for the bug report. GitHub Discussions for brainstorming ideas: it is like a forum and best for open-form ideas and discussions.",
+  "key": [
+   "bug: issue",
+   "brainstorming: Discussions"
+  ],
+  "quote": "GitHub Issues - Are useful for discussing specific details of a project such as bug reports, planned improvements and feedback […] GitHub Discussions - Are like a forum, and are best used for open-form ideas and discussions where collaboration is important […] Provide a collaborative experience outside the codebase, allowing the brainstorming of ideas, and the creation of a community knowledge base",
+  "src": "source:github-docs/get-started__using-github__communicating-on-github.txt",
+  "p": 1,
+  "covers": [
+   "3.1"
+  ]
+ },
+ {
+  "id": "ghf-issue-what-for",
+  "deck": "collab",
+  "q": "Which kinds of work can you track with GitHub Issues?",
+  "a": "Ideas, feedback, tasks or bugs.",
+  "key": [
+   "ideas",
+   "feedback",
+   "tasks",
+   "bugs"
+  ],
+  "quote": "GitHub Issues are used to track ideas, feedback, tasks, or bugs for work on GitHub.",
+  "src": "source:ms-learn/github__introduction-to-github__4-collaborative-platform.txt",
+  "p": 1,
+  "covers": [
+   "3.1"
+  ]
+ },
+ {
+  "id": "ghf-pr-what-is",
+  "deck": "collab",
+  "q": "What does a pull request propose, and what can happen before the change becomes part of the project?",
+  "a": "It proposes merging code changes from one branch into another. Before that, people can discuss and review the work.",
+  "key": [
+   "merge from branch to branch",
+   "discuss and review first"
+  ],
+  "quote": "A pull request proposes merging code changes from one branch into another. As a collaborative feature, pull requests give you a place to discuss and review work before it becomes part of a project.",
+  "src": "source:github-docs/pull-requests__get-started__about-pull-requests.txt",
+  "p": 1,
+  "covers": [
+   "3.1"
+  ]
+ },
+ {
+  "id": "ghf-pr-benefits",
+  "deck": "collab",
+  "q": "Your team merges straight into main. What would it gain from using pull requests? Name two points.",
+  "a": "For example: bugs are caught before they reach the main branch, and there is a clear, reviewable history of what changed and why.",
+  "key": [
+   "any two of: catch bugs before main, discuss with feedback tied to lines, clear reviewable history"
+  ],
+  "quote": "Pull requests turn a set of code changes into a conversation. Instead of merging work directly, you propose it so that collaborators can weigh in. This helps you and your team maintain high quality and secure code, in a few ways: - Catch bugs and problems early, before they reach the main branch. - Discuss and improve changes together, with feedback tied to specific lines. - Keep a clear, reviewable history of what changed and why.",
+  "src": "source:github-docs/pull-requests__get-started__about-pull-requests.txt",
+  "p": 2,
+  "covers": [
+   "3.1"
+  ]
+ },
+ {
+  "id": "ghf-pr-draft",
+  "deck": "collab",
+  "q": "Your work is unfinished, but you want to show it to colleagues. Which form of pull request fits, and how does it differ from a normal one for merging and for code owners?",
+  "a": "A draft pull request. It cannot be merged, and code owners are not automatically requested to review it.",
+  "key": [
+   "draft pull request",
+   "cannot be merged",
+   "code owners not requested automatically"
+  ],
+  "quote": "Draft pull requests cannot be merged, and code owners are not automatically requested to review them. Drafts are useful when you want to share work-in-progress without formally requesting reviews.",
+  "src": "source:github-docs/pull-requests__reference__pull-requests.txt",
+  "p": 1,
+  "covers": [
+   "3.1"
+  ]
+ },
+ {
+  "id": "ghf-pr-files-changed-tab",
+  "deck": "collab",
+  "q": "In a pull request you want to see the diff and, separately, the automated test results. Which tabs do you open?",
+  "a": "Files changed shows the diff. Checks shows automated tests, builds and other validations.",
+  "key": [
+   "Files changed: diff",
+   "Checks: tests and builds"
+  ],
+  "quote": "A pull request brings together the context reviewers need to understand a change. This context is organized into tabs: […] The Checks tab shows automated tests, builds, and other validations. - The Files changed tab shows the diff that reviewers use to understand the proposed changes.",
+  "src": "source:github-docs/pull-requests__reference__pull-requests.txt",
+  "p": 2,
+  "covers": [
+   "3.1"
+  ]
+ },
+ {
+  "id": "ghf-pr-shared-model",
+  "deck": "collab",
+  "q": "In the shared repository model, how do collaborators make changes, and where is this model common?",
+  "a": "They have push access to a single shared repository and create topic branches for their changes. The model is more common with small teams and organizations on private projects.",
+  "key": [
+   "push access to one repository",
+   "topic branches",
+   "small teams, private projects"
+  ],
+  "quote": "In the shared repository model, collaborators have push access to a single shared repository and create topic branches when they need to make changes. Pull requests are useful in this model because they start code review and general discussion about a set of changes before the changes are merged into the main development branch. This model is more common with small teams and organizations collaborating on private projects.",
+  "src": "source:github-docs/pull-requests__reference__pull-requests.txt",
+  "p": 2,
+  "covers": [
+   "3.1"
+  ]
+ },
+ {
+  "id": "ghf-sub-issues",
+  "deck": "collab",
+  "q": "An issue on GitHub has become too large. How can you split it up and still keep the connection?",
+  "a": "Add sub-issues. They break larger work into smaller issues and create relationships between the issues.",
+  "key": [
+   "sub-issues",
+   "relationships between issues"
+  ],
+  "quote": "You can add sub-issues to an issue to quickly break down larger pieces of work into smaller issues. Sub-issues add support for hierarchies of issues on GitHub by creating relationships between your issues.",
+  "src": "source:github-docs/issues__tracking-your-work-with-issues__learning-about-issues__about-issues.txt",
+  "p": 2,
+  "covers": [
+   "3.1"
+  ]
+ },
+ {
+  "id": "ghf-discussion-enable",
+  "deck": "collab",
+  "q": "Why might you not find a Discussions area in a repository?",
+  "a": "GitHub Discussions must first be enabled for the repository or organization by an administrator.",
+  "key": [
+   "must be enabled first"
+  ],
+  "quote": "However, an administrator must enable GitHub Discussions for the repository or organization first.",
+  "src": "source:github-docs/discussions__collaborating-with-your-community-using-discussions__about-discussions.txt",
+  "p": 2,
+  "covers": [
+   "3.1"
+  ]
+ },
+ {
+  "id": "ghf-discussion-answer",
+  "deck": "collab",
+  "q": "A question in a GitHub discussion has a good reply. How do you make it easy for others to find?",
+  "a": "In a Q&A style discussion, mark the comment as the accepted answer. It is then highlighted.",
+  "key": [
+   "mark the comment as the accepted answer"
+  ],
+  "quote": "In a Q&A style discussion, you can mark a comment as the accepted answer to the original question. […] The comment will be highlighted, making it easy for others to find the solution quickly.",
+  "src": "source:ms-learn/github__introduction-to-github__4-collaborative-platform.txt",
+  "p": 2,
+  "covers": [
+   "3.1"
+  ]
+ },
+ {
+  "id": "ghf-discussion-org-level",
+  "deck": "collab",
+  "q": "A topic concerns several repositories of your organization. Which kind of GitHub discussion do you start?",
+  "a": "An organization discussion. Repository discussions are for topics specific to one repository.",
+  "key": [
+   "organization discussion"
+  ],
+  "quote": "You can use repository discussions to discuss topics that are specific to one repository and organization discussions for broader conversations that span multiple repositories.",
+  "src": "source:github-docs/discussions__collaborating-with-your-community-using-discussions__about-discussions.txt",
+  "p": 3,
+  "covers": [
+   "3.1"
+  ]
+ },
+ {
+  "id": "ghf-link-keyword",
+  "deck": "collab",
+  "q": "Issue 10 is in the same repository and your pull request targets the default branch. What do you write in the pull request description to link the two?",
+  "a": "A supported keyword followed by # and the issue number, for example \"Closes #10\".",
+  "key": [
+   "keyword #number",
+   "e.g. Closes #10"
+  ],
+  "quote": "You can link a pull request to an issue by using a supported keyword in the pull request's description or in a commit message. […] | Issue in the same repository | KEYWORD #ISSUE-NUMBER | Closes #10 |",
+  "src": "source:github-docs/issues__tracking-your-work-with-issues__using-issues__linking-a-pull-request-to-an-issue.txt",
+  "p": 1,
+  "covers": [
+   "3.2"
+  ]
+ },
+ {
+  "id": "ghf-link-merge-closes",
+  "deck": "collab",
+  "q": "What happens to a linked issue when its pull request is merged into the default branch?",
+  "a": "The issue is automatically closed.",
+  "key": [
+   "issue closes automatically"
+  ],
+  "quote": "When you merge a linked pull request into the default branch of a repository, its linked issue is automatically closed.",
+  "src": "source:github-docs/issues__tracking-your-work-with-issues__using-issues__linking-a-pull-request-to-an-issue.txt",
+  "p": 1,
+  "covers": [
+   "3.2"
+  ]
+ },
+ {
+  "id": "ghf-link-non-default",
+  "deck": "collab",
+  "q": "Your pull request targets a release branch and says \"Fixes #12\", but merging does not close the issue. Why?",
+  "a": "Keywords are interpreted only when the pull request targets the repository’s default branch. For any other branch they are ignored.",
+  "key": [
+   "only for default branch",
+   "otherwise ignored"
+  ],
+  "quote": "The special keywords in a pull request description are interpreted only when the pull request targets the repository's default branch. If the pull request targets any other branch, then these keywords are ignored, no links are created, and merging the PR has no effect on the issues.",
+  "src": "source:github-docs/issues__tracking-your-work-with-issues__using-issues__linking-a-pull-request-to-an-issue.txt",
+  "p": 2,
+  "covers": [
+   "3.2"
+  ]
+ },
+ {
+  "id": "ghf-link-other-repo",
+  "deck": "collab",
+  "q": "How do you refer to an issue in a different repository with a closing keyword?",
+  "a": "Keyword, then OWNER/REPOSITORY#ISSUE-NUMBER, for example \"Fixes octo-org/octo-repo#100\".",
+  "key": [
+   "OWNER/REPOSITORY#NUMBER"
+  ],
+  "quote": "| Issue in a different repository | KEYWORD OWNER/REPOSITORY#ISSUE-NUMBER | Fixes octo-org/octo-repo#100 |",
+  "src": "source:github-docs/issues__tracking-your-work-with-issues__using-issues__linking-a-pull-request-to-an-issue.txt",
+  "p": 3,
+  "covers": [
+   "3.2"
+  ]
+ },
+ {
+  "id": "ghf-link-visible",
+  "deck": "collab",
+  "q": "Besides closing the issue, why is it useful to link a pull request to the issue it addresses?",
+  "a": "Collaborators can see that someone is working on the issue.",
+  "key": [
+   "work is visible"
+  ],
+  "quote": "When you link a pull request to the issue the pull request addresses, collaborators can see that someone is working on the issue.",
+  "src": "source:github-docs/issues__tracking-your-work-with-issues__using-issues__linking-a-pull-request-to-an-issue.txt",
+  "p": 2,
+  "covers": [
+   "3.2"
+  ]
+ },
+ {
+  "id": "ghf-template-purpose",
+  "deck": "collab",
+  "q": "Bug reports in your repository often lack important details. What can issue templates do about that?",
+  "a": "They let you customize and standardize the information you would like contributors to include when they open issues.",
+  "key": [
+   "standardized information"
+  ],
+  "quote": "Issue and pull request templates customize and standardize the information you'd like contributors to include when they open issues and pull requests in your repository.",
+  "src": "source:github-docs/communities__setting-up-your-project-for-healthy-contributions__creating-a-default-community-health-file.txt",
+  "p": 1,
+  "covers": [
+   "3.2"
+  ]
+ },
+ {
+  "id": "ghf-template-vs-form",
+  "deck": "collab",
+  "q": "When should you use an issue form instead of a plain issue template?",
+  "a": "When you want contributors to provide specific, structured information.",
+  "key": [
+   "specific, structured information"
+  ],
+  "quote": "Issue templates are helpful when you want to provide guidance for opening issues while allowing contributors to specify the content of their issues. If you want contributors to provide specific, structured information when they open issues, issue forms help ensure that you receive your desired information.",
+  "src": "source:github-docs/communities__using-templates-to-encourage-useful-issues-and-pull-requests__about-issue-and-pull-request-templates.txt",
+  "p": 2,
+  "covers": [
+   "3.2"
+  ]
+ },
+ {
+  "id": "ghf-template-location",
+  "deck": "collab",
+  "q": "You created an issue template, but collaborators cannot use it. Where must issue templates be stored?",
+  "a": "On the repository’s default branch, in the hidden .github/ISSUE_TEMPLATE directory. A template in another branch is not available.",
+  "key": [
+   "default branch",
+   ".github/ISSUE_TEMPLATE"
+  ],
+  "quote": "Issue templates are stored on the repository's default branch, in a hidden .github/ISSUE_TEMPLATE directory. If you create a template in another branch, it will not be available for collaborators to use.",
+  "src": "source:github-docs/communities__using-templates-to-encourage-useful-issues-and-pull-requests__about-issue-and-pull-request-templates.txt",
+  "p": 2,
+  "covers": [
+   "3.2"
+  ]
+ },
+ {
+  "id": "ghf-pr-template-effect",
+  "deck": "collab",
+  "q": "What do contributors see once your repository has a pull request template?",
+  "a": "They automatically see the template’s contents in the pull request body.",
+  "key": [
+   "contents in the body",
+   "automatic"
+  ],
+  "quote": "When you add a pull request template to your repository, project contributors will automatically see the template's contents in the pull request body.",
+  "src": "source:github-docs/communities__using-templates-to-encourage-useful-issues-and-pull-requests__about-issue-and-pull-request-templates.txt",
+  "p": 1,
+  "covers": [
+   "3.2"
+  ]
+ },
+ {
+  "id": "ghf-filter-defaults",
+  "deck": "collab",
+  "q": "A repository has hundreds of issues. Which filters does GitHub offer to find the ones that concern you?",
+  "a": "Issues and pull requests you have created, that are assigned to you, or where you are @mentioned.",
+  "key": [
+   "created by you",
+   "assigned to you",
+   "@mentioned"
+  ],
+  "quote": "You can filter issues and pull requests to find: - All open issues and pull requests - Issues and pull requests that you've created - Issues and pull requests that are assigned to you - Issues and pull requests where you're @mentioned",
+  "src": "source:github-docs/issues__tracking-your-work-with-issues__using-issues__filtering-and-searching-issues-and-pull-requests.txt",
+  "p": 1,
+  "covers": [
+   "3.2"
+  ]
+ },
+ {
+  "id": "ghf-filter-label-search",
+  "deck": "collab",
+  "q": "Which search term finds the open issues on GitHub that carry the label \"bug\"?",
+  "a": "state:open is:issue label:\"bug\"",
+  "key": [
+   "state:open",
+   "is:issue",
+   "label:\"bug\""
+  ],
+  "quote": "Filter issues and pull requests by label: state:open is:issue label:\"bug\"",
+  "src": "source:github-docs/issues__tracking-your-work-with-issues__using-issues__filtering-and-searching-issues-and-pull-requests.txt",
+  "p": 2,
+  "covers": [
+   "3.2"
+  ]
+ },
+ {
+  "id": "ghf-notify-what",
+  "deck": "collab",
+  "q": "On GitHub, how do subscriptions and notifications relate to each other?",
+  "a": "A subscription gives you ongoing updates about specific activity. Notifications are the updates you receive for the activity you are subscribed to.",
+  "key": [
+   "subscription: what you follow",
+   "notification: the update"
+  ],
+  "quote": "You can choose to receive ongoing updates about specific activity on GitHub through a subscription. Notifications are updates that you receive for specific activity that you are subscribed to.",
+  "src": "source:github-docs/subscriptions-and-notifications__concepts__about-notifications.txt",
+  "p": 1,
+  "covers": [
+   "3.3"
+  ]
+ },
+ {
+  "id": "ghf-notify-default",
+  "deck": "collab",
+  "q": "You never changed a setting on GitHub. Name three cases in which you still get notified about a conversation.",
+  "a": "For example: you were assigned to the issue or pull request, you commented on the thread, or your username was @mentioned.",
+  "key": [
+   "any three of: assigned, opened the issue or pull request, commented, subscribed manually, you or your team @mentioned, watched the repository, changed the state of the thread"
+  ],
+  "quote": "By default, you receive notifications for conversations when you have: - Watched a repository. - Been assigned to an issue or pull request. - Opened a pull request or issue. - Commented on a thread. - Subscribed to a thread manually by clicking Watch or Subscribe. - Had your username @mentioned. - Changed the state of a thread, such as by closing an issue or merging a pull request. - Had a team you're a member of @mentioned.",
+  "src": "source:github-docs/subscriptions-and-notifications__concepts__about-notifications.txt",
+  "p": 1,
+  "covers": [
+   "3.3"
+  ]
+ },
+ {
+  "id": "ghf-notify-where",
+  "deck": "collab",
+  "q": "Where can you receive GitHub notifications?",
+  "a": "In the notifications inbox on the GitHub website, in the inbox of GitHub Mobile, and in an email client that uses a verified email address.",
+  "key": [
+   "web inbox",
+   "GitHub Mobile",
+   "email"
+  ],
+  "quote": "You can receive notifications for activity on GitHub in the following locations. - The notifications inbox in the GitHub web interface - The notifications inbox on GitHub Mobile, which syncs with the inbox in the web interface - An email client that uses a verified email address, which can also sync with the notifications inbox in the web interface and GitHub Mobile",
+  "src": "source:github-docs/subscriptions-and-notifications__get-started__configuring-notifications.txt",
+  "p": 1,
+  "covers": [
+   "3.3"
+  ]
+ },
+ {
+  "id": "ghf-notify-custom-watch",
+  "deck": "collab",
+  "q": "You only want to hear about new releases of a repository. Is that possible?",
+  "a": "Yes. You can customize the notifications for a repository so that you are only notified about chosen event types, such as releases.",
+  "key": [
+   "customize per repository",
+   "event types"
+  ],
+  "quote": "You can customize notifications for a repository. For example, you can choose to only be notified when updates to one or more types of events (issues, pull requests, releases, security alerts, or discussions) happen within a repository, or ignore all notifications for a repository.",
+  "src": "source:github-docs/subscriptions-and-notifications__get-started__configuring-notifications.txt",
+  "p": 1,
+  "covers": [
+   "3.3"
+  ]
+ },
+ {
+  "id": "ghf-notify-ignore-risk",
+  "deck": "collab",
+  "q": "Why does GitHub advise against ignoring a repository to get rid of its notifications?",
+  "a": "Because you will not be notified even if you are @mentioned.",
+  "key": [
+   "no @mention notifications"
+  ],
+  "quote": "If you ignore a repository, you won't receive any notifications. We don't recommend ignoring repositories as you won't be notified if you're @mentioned.",
+  "src": "source:github-docs/subscriptions-and-notifications__how-tos__managing-subscriptions-for-activity-on-github__managing-your-subscriptions.txt",
+  "p": 2,
+  "covers": [
+   "3.3"
+  ]
+ },
+ {
+  "id": "ghf-notify-unwatch",
+  "deck": "collab",
+  "q": "You unwatch a repository. In which cases do you still get updates from it?",
+  "a": "When you participate in a conversation or are @mentioned.",
+  "key": [
+   "participating",
+   "@mentioned"
+  ],
+  "quote": "When you unwatch a repository, you unsubscribe from future updates from that repository unless you participate in a conversation or are @mentioned.",
+  "src": "source:github-docs/subscriptions-and-notifications__how-tos__managing-subscriptions-for-activity-on-github__managing-your-subscriptions.txt",
+  "p": 3,
+  "covers": [
+   "3.3"
+  ]
+ },
+ {
+  "id": "ghf-notify-triage-done-save",
+  "deck": "collab",
+  "q": "In the GitHub notifications inbox, what is the difference between Done and Save?",
+  "a": "Done removes the notification from the inbox. Save flags it in the inbox so that you can review it later.",
+  "key": [
+   "Done: removed",
+   "Save: for later"
+  ],
+  "quote": "To effectively manage your notifications, you can triage your inbox with options to: - Remove a notification from the inbox with Done. […] Save a notification for later review. Saved notifications are flagged in your inbox.",
+  "src": "source:github-docs/subscriptions-and-notifications__concepts__about-notifications.txt",
+  "p": 2,
+  "covers": [
+   "3.3"
+  ]
+ },
+ {
+  "id": "ghf-notify-retention",
+  "deck": "collab",
+  "q": "How long does GitHub keep notifications?",
+  "a": "3 months if they are not marked as Saved. Saved ones are kept indefinitely.",
+  "key": [
+   "3 months",
+   "Saved: indefinitely"
+  ],
+  "quote": "Notifications that are not marked as Saved are kept for 3 months. Notifications marked as Saved are kept indefinitely.",
+  "src": "source:github-docs/subscriptions-and-notifications__concepts__about-notifications.txt",
+  "p": 3,
+  "covers": [
+   "3.3"
+  ]
+ },
+ {
+  "id": "ghf-notify-filter-reason",
+  "deck": "collab",
+  "q": "Your GitHub inbox is full. How do you show only notifications where your review was requested?",
+  "a": "Use the filter reason:review-requested.",
+  "key": [
+   "reason:review-requested"
+  ],
+  "quote": "To filter notifications by why you've received an update, you can use the reason: query. For example, to see notifications when you (or a team you're on) is requested to review a pull request, use reason:review-requested.",
+  "src": "source:github-docs/subscriptions-and-notifications__reference__inbox-filters.txt",
+  "p": 2,
+  "covers": [
+   "3.3"
+  ]
+ },
+ {
+  "id": "ghf-notify-email-reply",
+  "deck": "collab",
+  "q": "You answer a GitHub notification email from your mail program. Where does the answer go?",
+  "a": "It is posted to the issue, pull request or discussion.",
+  "key": [
+   "posted to the thread"
+  ],
+  "quote": "You can reply to email notifications from GitHub and your reply will be posted to the issue, pull request, or discussion.",
+  "src": "source:github-docs/subscriptions-and-notifications__get-started__configuring-notifications.txt",
+  "p": 2,
+  "covers": [
+   "3.3"
+  ]
+ },
+ {
+  "id": "ghf-gist-what",
+  "deck": "collab",
+  "q": "You want to share a small code snippet without creating a full repository. What does GitHub offer, and what is it technically?",
+  "a": "A gist. Every gist is a Git repository, so it can be forked and cloned.",
+  "key": [
+   "gist",
+   "is a Git repository"
+  ],
+  "quote": "Gists provide a simple way to share code snippets with others. Every gist is a Git repository, which means that it can be forked and cloned.",
+  "src": "source:github-docs/get-started__writing-on-github__editing-and-sharing-content-with-gists__creating-gists.txt",
+  "p": 1,
+  "covers": [
+   "3.4"
+  ]
+ },
+ {
+  "id": "ghf-gist-secret-not-private",
+  "deck": "collab",
+  "q": "You store an API key in a secret gist. Why is that a bad idea?",
+  "a": "Secret gists are not private. Anyone who discovers the URL can see the gist.",
+  "key": [
+   "not private",
+   "URL is enough"
+  ],
+  "quote": "Secret gists aren't private. If you send the URL of a secret gist to a friend, they'll be able to see it. However, if someone you don't know discovers the URL, they'll also be able to see your gist.",
+  "src": "source:github-docs/get-started__writing-on-github__editing-and-sharing-content-with-gists__creating-gists.txt",
+  "p": 1,
+  "covers": [
+   "3.4"
+  ]
+ },
+ {
+  "id": "ghf-gist-public-vs-secret",
+  "deck": "collab",
+  "q": "How do public and secret gists differ when it comes to being found?",
+  "a": "Public gists show up in Discover and are searchable. Secret gists do not show up in Discover and are not searchable, unless you are logged in and are their author.",
+  "key": [
+   "public: Discover, searchable",
+   "secret: neither"
+  ],
+  "quote": "Public gists show up in Discover, where people can browse new gists as they're created. They're also searchable, so you can use them if you'd like other people to find and see your work. Secret gists don't show up in Discover and are not searchable unless you are logged in and are the author of the secret gist.",
+  "src": "source:github-docs/get-started__writing-on-github__editing-and-sharing-content-with-gists__creating-gists.txt",
+  "p": 2,
+  "covers": [
+   "3.4"
+  ]
+ },
+ {
+  "id": "ghf-gist-convert",
+  "deck": "collab",
+  "q": "Can you change the visibility of a gist later?",
+  "a": "Only in one direction: a secret gist can be made public, but a public one cannot be converted to secret.",
+  "key": [
+   "secret to public: yes",
+   "public to secret: no"
+  ],
+  "quote": "After creating a gist, you cannot convert it from public to secret. However, a secret gist can be made public by editing the gist and updating the visibility to public.",
+  "src": "source:github-docs/get-started__writing-on-github__editing-and-sharing-content-with-gists__creating-gists.txt",
+  "p": 3,
+  "covers": [
+   "3.4"
+  ]
+ },
+ {
+  "id": "ghf-wiki-purpose",
+  "deck": "collab",
+  "q": "When is a wiki better than the README of a repository?",
+  "a": "When you want to share long-form content, such as how to use the project, how you designed it or its core principles. The README tells quickly what the project can do.",
+  "key": [
+   "long-form content",
+   "README: quick overview"
+  ],
+  "quote": "You can use your repository's wiki to share long-form content about your project, such as how to use it, how you designed it, or its core principles. A README file quickly tells what your project can do, while you can use a wiki to provide additional documentation.",
+  "src": "source:github-docs/communities__documenting-your-project-with-wikis__about-wikis.txt",
+  "p": 1,
+  "covers": [
+   "3.4"
+  ]
+ },
+ {
+  "id": "ghf-wiki-access-private",
+  "deck": "collab",
+  "q": "Who can read the wiki of a private repository?",
+  "a": "Only people with access to the repository.",
+  "key": [
+   "people with repository access"
+  ],
+  "quote": "If you create a wiki in a private repository, only people with access to the repository can access the wiki.",
+  "src": "source:github-docs/communities__documenting-your-project-with-wikis__about-wikis.txt",
+  "p": 2,
+  "covers": [
+   "3.4"
+  ]
+ },
+ {
+  "id": "ghf-wiki-edit-default",
+  "deck": "collab",
+  "q": "Who can edit a wiki by default, and what can you change about this in a public repository?",
+  "a": "By default only people with write access to the repository. In a public repository you can allow everyone on GitHub.com to contribute.",
+  "key": [
+   "default: write access",
+   "public: can open to everyone"
+  ],
+  "quote": "By default, only people with write access to your repository can make changes to wikis, although you can allow everyone on GitHub.com to contribute to a wiki in a public repository.",
+  "src": "source:github-docs/communities__documenting-your-project-with-wikis__about-wikis.txt",
+  "p": 3,
+  "covers": [
+   "3.4"
+  ]
+ },
+ {
+  "id": "ghf-wiki-git-local",
+  "deck": "collab",
+  "q": "You edit a repository’s wiki on a branch on your own computer. When do readers see the change?",
+  "a": "Only when it is pushed to the default branch.",
+  "key": [
+   "push to default branch"
+  ],
+  "quote": "You and your collaborators can create branches when working on wikis, but only changes pushed to the default branch will be made live and available to your readers.",
+  "src": "source:github-docs/communities__documenting-your-project-with-wikis__adding-or-editing-wiki-pages.txt",
+  "p": 3,
+  "covers": [
+   "3.4"
+  ]
+ },
+ {
+  "id": "ghf-pages-what",
+  "deck": "collab",
+  "q": "What is GitHub Pages, and where does the content of the website come from?",
+  "a": "A static site hosting service. It takes HTML, CSS and JavaScript files straight from a repository on GitHub and publishes a website.",
+  "key": [
+   "static site hosting",
+   "files from a repository"
+  ],
+  "quote": "GitHub Pages is a static site hosting service that takes HTML, CSS, and JavaScript files straight from a repository on GitHub, optionally runs the files through a build process, and publishes a website.",
+  "src": "source:github-docs/pages__getting-started-with-github-pages__what-is-github-pages.txt",
+  "p": 1,
+  "covers": [
+   "3.4"
+  ]
+ },
+ {
+  "id": "ghf-pages-no-server",
+  "deck": "collab",
+  "q": "Your website runs on PHP. Can you host it on GitHub Pages?",
+  "a": "No. GitHub Pages does not support server-side languages such as PHP, Ruby or Python.",
+  "key": [
+   "no server-side languages"
+  ],
+  "quote": "GitHub Pages does not support server-side languages such as PHP, Ruby, or Python.",
+  "src": "source:github-docs/pages__getting-started-with-github-pages__creating-a-github-pages-site.txt",
+  "p": 2,
+  "covers": [
+   "3.4"
+  ]
+ },
+ {
+  "id": "ghf-pages-user-site-name",
+  "deck": "collab",
+  "q": "You want a GitHub Pages site for your personal account. How must the repository be named?",
+  "a": "<user>.github.io, with your user name in lowercase letters.",
+  "key": [
+   "<user>.github.io",
+   "lowercase"
+  ],
+  "quote": "If you're creating a user or organization site, your repository must be named <user>.github.io or <organization>.github.io. If your user or organization name contains uppercase letters, you must lowercase the letters.",
+  "src": "source:github-docs/pages__getting-started-with-github-pages__creating-a-github-pages-site.txt",
+  "p": 2,
+  "covers": [
+   "3.4"
+  ]
+ },
+ {
+  "id": "ghf-pages-public",
+  "deck": "collab",
+  "q": "Does keeping the repository private also keep its GitHub Pages site off the public internet, and what should you check before publishing?",
+  "a": "No. GitHub Pages sites are publicly available on the internet even if the repository is private (if your plan or organization allows it). You may want to remove sensitive data before publishing.",
+  "key": [
+   "site is public",
+   "remove sensitive data"
+  ],
+  "quote": "GitHub Pages sites are publicly available on the internet, even if the repository for the site is private (if your plan or organization allows it). If you have sensitive data in your site's repository, you may want to remove the data before publishing.",
+  "src": "source:github-docs/pages__getting-started-with-github-pages__creating-a-github-pages-site.txt",
+  "p": 1,
+  "covers": [
+   "3.4"
+  ]
+ },
+ {
+  "id": "ghf-pages-source",
+  "deck": "collab",
+  "q": "Which two ways are there to publish a GitHub Pages site?",
+  "a": "When changes are pushed to a specific branch, or with a GitHub Actions workflow.",
+  "key": [
+   "push to a branch",
+   "Actions workflow"
+  ],
+  "quote": "You can configure your GitHub Pages site to publish when changes are pushed to a specific branch, or you can write a GitHub Actions workflow to publish your site.",
+  "src": "source:github-docs/pages__getting-started-with-github-pages__configuring-a-publishing-source-for-your-github-pages-site.txt",
+  "p": 2,
+  "covers": [
+   "3.4"
+  ]
+ }
+]

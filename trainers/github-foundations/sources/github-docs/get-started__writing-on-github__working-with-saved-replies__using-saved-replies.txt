@@ -1,0 +1,14 @@
+# Using saved replies
+When commenting on an issue or pull request, you can add a saved reply that you''ve already set up. The saved reply can be the entire comment or if you want to customize it, you can add or delete content.
+1. On GitHub, navigate to the main page of the repository.
+1. Under your repository name, click issue-opened Issues or git-pull-request Pull requests.
+1. Click the desired issue or pull request.
+1. To add a saved reply, above the comment field, select The mail reply.
+1. From the list, select the saved reply you'd like to add to your comment. Optionally, edit the content of the saved reply.
+1. Select Comment to add your comment.
+- You can use a keyboard shortcut to autofill the comment with a saved reply. For more information, see Keyboard shortcuts.
+- You can filter the list by typing the title of the saved reply.
+## Further reading
+- Creating a saved reply
+- Editing a saved reply
+- Deleting a saved reply

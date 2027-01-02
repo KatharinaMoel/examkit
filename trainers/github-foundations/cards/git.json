@@ -1,0 +1,1168 @@
+[
+ {
+  "id": "ghf-vcs-purpose",
+  "deck": "git",
+  "q": "A teammate broke the project last week. What does a version control system give you that helps here?",
+  "a": "It tracks the history of changes, so any earlier version of the project can be recovered at any time.",
+  "key": [
+   "history of changes",
+   "earlier versions recoverable"
+  ],
+  "quote": "A version control system, or VCS, tracks the history of changes as people and teams collaborate on projects together. As developers make changes to the project, any earlier version of the project can be recovered at any time.",
+  "src": "source:github-docs/get-started__using-git__about-git.txt",
+  "p": 1,
+  "covers": [
+   "1.1"
+  ]
+ },
+ {
+  "id": "ghf-vcs-history-questions",
+  "deck": "git",
+  "q": "Which four questions about a change can developers answer by reviewing the project history?",
+  "a": "Which changes were made, who made them, when they were made, and why they were needed.",
+  "key": [
+   "which",
+   "who",
+   "when",
+   "why"
+  ],
+  "quote": "Developers can review project history to find out: - Which changes were made? - Who made the changes? - When were the changes made? - Why were changes needed?",
+  "src": "source:github-docs/get-started__using-git__about-git.txt",
+  "p": 1,
+  "covers": [
+   "1.1"
+  ]
+ },
+ {
+  "id": "ghf-vcs-team-alignment",
+  "deck": "git",
+  "q": "How does a visible change history help people who work independently on the same project?",
+  "a": "Seeing the changes, who made them and how they contribute to the development of the project helps team members stay aligned while working independently.",
+  "key": [
+   "transparent history",
+   "who changed what",
+   "team stays aligned"
+  ],
+  "quote": "Seeing a transparent history of changes, who made them, and how they contribute to the development of a project helps team members stay aligned while working independently.",
+  "src": "source:github-docs/get-started__using-git__about-git.txt",
+  "p": 2,
+  "covers": [
+   "1.1"
+  ]
+ },
+ {
+  "id": "ghf-dvcs-full-copy",
+  "deck": "git",
+  "q": "In a distributed version control system, what does each developer have on hand, and what do they not need all the time?",
+  "a": "Every developer has a full copy of the project and its history. A constant connection to a central repository is not needed.",
+  "key": [
+   "full copy of project and history",
+   "no constant central connection"
+  ],
+  "quote": "In a distributed version control system, every developer has a full copy of the project and project history. Unlike once popular centralized version control systems, DVCSs don't need a constant connection to a central repository.",
+  "src": "source:github-docs/get-started__using-git__about-git.txt",
+  "p": 1,
+  "covers": [
+   "1.1"
+  ]
+ },
+ {
+  "id": "ghf-dvcs-timezones",
+  "deck": "git",
+  "q": "Your team is spread over several time zones. Why does a distributed system like Git suit it?",
+  "a": "Collaboration can happen at any time while source code integrity is maintained.",
+  "key": [
+   "work at any time",
+   "code integrity kept"
+  ],
+  "quote": "Developers work in every time zone. With a DVCS like Git, collaboration can happen any time while maintaining source code integrity.",
+  "src": "source:github-docs/get-started__using-git__about-git.txt",
+  "p": 2,
+  "covers": [
+   "1.1"
+  ]
+ },
+ {
+  "id": "ghf-git-experiment-safely",
+  "deck": "git",
+  "q": "Why can you try out risky changes calmly once you have saved a snapshot with Git?",
+  "a": "Because you can always go back to your snapshot, so experimental changes do not put your work at risk.",
+  "key": [
+   "snapshot saved",
+   "always go back"
+  ],
+  "quote": "If you aren't familiar with Git, it's a version control system that helps you keep track of changes to your code. You can save a snapshot of your project at a particular point in time, then make experimental changes without risking your work, since you can always go back to your snapshot.",
+  "src": "source:github-docs/get-started__learning-to-code__getting-started-with-git.txt",
+  "p": 1,
+  "covers": [
+   "1.1"
+  ]
+ },
+ {
+  "id": "ghf-git-three-benefits",
+  "deck": "git",
+  "q": "With Git, where do you make your changes, what does Git record, and what happens when several people have changed the project?",
+  "a": "You work on your own copy of the project, Git records a history of your changes, and your work can be merged with other people’s changes safely.",
+  "key": [
+   "own copy",
+   "history of changes",
+   "safe merging"
+  ],
+  "quote": "Git is a version control system that tracks changes to files. It lets you work on your own copy of a project, record a history of your changes, and merge your work with other people's changes safely.",
+  "src": "source:github-docs/get-started__start-your-journey__what-is-github.txt",
+  "p": 2,
+  "covers": [
+   "1.1"
+  ]
+ },
+ {
+  "id": "ghf-git-vs-github",
+  "deck": "git",
+  "q": "How do Git and GitHub relate to each other?",
+  "a": "Git is a version control system that tracks changes to files. GitHub builds on it by hosting Git projects (repositories) in the cloud and adding planning and collaboration tools.",
+  "key": [
+   "Git tracks changes",
+   "GitHub hosts repositories",
+   "adds collaboration tools"
+  ],
+  "quote": "Git is a version control system that tracks changes to files. […] GitHub builds on Git by hosting your Git projects, called repositories, in the cloud, as well as adding planning and collaboration tools that make it easier for teams to work together.",
+  "src": "source:github-docs/get-started__start-your-journey__what-is-github.txt",
+  "p": 1,
+  "covers": [
+   "1.2"
+  ]
+ },
+ {
+  "id": "ghf-git-distributed-at-github-core",
+  "deck": "git",
+  "q": "Which kind of tool is Git, and what is GitHub in relation to it?",
+  "a": "A distributed version control system. GitHub is the cloud-based platform that uses it.",
+  "key": [
+   "distributed version control",
+   "GitHub is the platform"
+  ],
+  "quote": "GitHub is a cloud-based platform that uses Git, a distributed version control system, at its core.",
+  "src": "source:ms-learn/github__introduction-to-github__2-what-is-github.txt",
+  "p": 1,
+  "covers": [
+   "1.2"
+  ]
+ },
+ {
+  "id": "ghf-github-sdlc-stages",
+  "deck": "git",
+  "q": "GitHub covers more than storing code. Name the six stages of software work it offers something for.",
+  "a": "Plan, create, review, test, deploy and operate.",
+  "key": [
+   "plan, create, review",
+   "test, deploy, operate"
+  ],
+  "quote": "| Stage | What you can do on GitHub | | Plan | Track your work, set milestones, and organize long-term projects. | | Create | Write and store code, develop new features safely, and create a clear timeline of your changes. | | Review | Suggest changes to your project, discuss your updates with reviewers, and apply feedback. | | Test | Automate checks to validate every change before it merges. | | Deploy | Ship software with automated deployment workflows and release management. | | Operate | Monitor applications, manage dependencies, and find and fix security issues. |",
+  "src": "source:github-docs/get-started__start-your-journey__what-is-github.txt",
+  "p": 2,
+  "covers": [
+   "1.2"
+  ]
+ },
+ {
+  "id": "ghf-remote-vs-local",
+  "deck": "git",
+  "q": "You created a repository on your computer and then published it. What is the difference between the local and the remote repository?",
+  "a": "The local repository lives on your computer, the remote one is hosted on GitHub. Linking the remote makes it easier to collaborate on and back up your work.",
+  "key": [
+   "local: your computer",
+   "remote: hosted on GitHub",
+   "collaboration and backup"
+  ],
+  "quote": "The local repository you just created lives on your computer. Now, let's create a remote repository for the same project, which will be hosted on GitHub. Linking a remote repository makes it easier to collaborate on and back up your work.",
+  "src": "source:github-docs/get-started__learning-to-code__getting-started-with-git.txt",
+  "p": 1,
+  "covers": [
+   "1.2"
+  ]
+ },
+ {
+  "id": "ghf-github-tracks-updates-with-git",
+  "deck": "git",
+  "q": "You edit a file on the GitHub website. What records that change?",
+  "a": "Git: whenever you update a repository on GitHub, Git tracks the changes you make.",
+  "key": [
+   "Git tracks the changes"
+  ],
+  "quote": "Version tracking on GitHub is powered by the open source software Git. Whenever you update a repository on GitHub, Git tracks the changes you make.",
+  "src": "source:github-docs/get-started__using-github__connecting-to-github.txt",
+  "p": 2,
+  "covers": [
+   "1.2"
+  ]
+ },
+ {
+  "id": "ghf-origin-remote-name",
+  "deck": "git",
+  "q": "In Git you often see the name \"origin\". What does it stand for?",
+  "a": "It is the usual name of your default remote. Git associates a remote URL with a name.",
+  "key": [
+   "default remote",
+   "name for a remote URL"
+  ],
+  "quote": "Git associates a remote URL with a name, and your default remote is usually called origin.",
+  "src": "source:github-docs/get-started__git-basics__about-remote-repositories.txt",
+  "p": 2,
+  "covers": [
+   "1.2"
+  ]
+ },
+ {
+  "id": "ghf-remote-url-types",
+  "deck": "git",
+  "q": "You want to push to a remote repository with Git. Which two types of URL addresses are possible?",
+  "a": "An HTTPS URL or an SSH URL.",
+  "key": [
+   "HTTPS",
+   "SSH"
+  ],
+  "quote": "You can only push to two types of URL addresses: - An HTTPS URL like https://github.com/user/repo.git - An SSH URL, like git@github.com:user/repo.git",
+  "src": "source:github-docs/get-started__git-basics__about-remote-repositories.txt",
+  "p": 3,
+  "covers": [
+   "1.2"
+  ]
+ },
+ {
+  "id": "ghf-repository-contents",
+  "deck": "git",
+  "q": "What does a Git repository contain besides the current files and folders of a project?",
+  "a": "Each file’s revision history.",
+  "key": [
+   "revision history of each file"
+  ],
+  "quote": "A repository, or Git project, encompasses the entire collection of files and folders associated with a project, along with each file's revision history.",
+  "src": "source:github-docs/get-started__using-git__about-git.txt",
+  "p": 1,
+  "covers": [
+   "1.3"
+  ]
+ },
+ {
+  "id": "ghf-commits-and-branches",
+  "deck": "git",
+  "q": "How do commits and branches fit together in a repository?",
+  "a": "Commits are snapshots in time of the file history. They can be organized into multiple lines of development called branches.",
+  "key": [
+   "commit = snapshot",
+   "branch = line of development"
+  ],
+  "quote": "The file history appears as snapshots in time called commits. The commits can be organized into multiple lines of development called branches.",
+  "src": "source:github-docs/get-started__using-git__about-git.txt",
+  "p": 1,
+  "covers": [
+   "1.3"
+  ]
+ },
+ {
+  "id": "ghf-stage-then-commit",
+  "deck": "git",
+  "q": "Saving a change into the Git history takes two steps. What does each command do?",
+  "a": "git add stages a change. git commit saves the snapshot of everything staged to the project history.",
+  "key": [
+   "git add stages",
+   "git commit saves snapshot"
+  ],
+  "quote": "git add stages a change. […] This command performs staging, the first part of that two-step process. […] git commit saves the snapshot to the project history and completes the change-tracking process. In short, a commit functions like taking a photo. Anything that's been staged with git add will become a part of the snapshot with git commit.",
+  "src": "source:github-docs/get-started__using-git__about-git.txt",
+  "p": 1,
+  "covers": [
+   "1.3"
+  ]
+ },
+ {
+  "id": "ghf-commit-metadata",
+  "deck": "git",
+  "q": "Which three pieces of information track every commit?",
+  "a": "A unique ID, a timestamp and a contributor.",
+  "key": [
+   "unique ID",
+   "timestamp",
+   "contributor"
+  ],
+  "quote": "A commit is a change to one or more files on a branch. Each commit is tracked by a unique ID, timestamp, and contributor, regardless of whether it's made via the command line or directly in GitHub's web interface.",
+  "src": "source:ms-learn/github__introduction-to-github__3-components-of-github-flow.txt",
+  "p": 3,
+  "covers": [
+   "1.3"
+  ]
+ },
+ {
+  "id": "ghf-branch-isolation",
+  "deck": "git",
+  "q": "You want to build a feature without disturbing what others change. What does a branch give you?",
+  "a": "A contained area of the repository where you can work in isolation from changes other people are making.",
+  "key": [
+   "contained area",
+   "work in isolation"
+  ],
+  "quote": "Branches let you develop features, fix bugs, or safely experiment with new ideas in a contained area of your repository. […] You can then work on this new branch in isolation from changes that other people are making to the repository.",
+  "src": "source:github-docs/pull-requests__reference__branches.txt",
+  "p": 1,
+  "covers": [
+   "1.3"
+  ]
+ },
+ {
+  "id": "ghf-default-branch-role",
+  "deck": "git",
+  "q": "What is special about the default branch when someone visits or clones a repository?",
+  "a": "GitHub displays it to anyone who visits the repository, and it is the initial branch Git checks out locally when someone clones it.",
+  "key": [
+   "shown to visitors",
+   "checked out on clone"
+  ],
+  "quote": "The default branch is the branch that GitHub displays when anyone visits your repository. The default branch is also the initial branch that Git checks out locally when someone clones the repository.",
+  "src": "source:github-docs/pull-requests__reference__branches.txt",
+  "p": 1,
+  "covers": [
+   "1.3"
+  ]
+ },
+ {
+  "id": "ghf-fetch-vs-pull",
+  "deck": "git",
+  "q": "When would you use git fetch rather than git pull?",
+  "a": "When you want to get other people’s new work without merging it into your own branches. git pull does both: fetch and merge.",
+  "key": [
+   "fetch: no merge",
+   "pull = fetch + merge"
+  ],
+  "quote": "Use git fetch to retrieve new work done by other people. Fetching from a repository grabs all the new remote-tracking branches and tags without merging those changes into your own branches. […] git pull is a convenient shortcut for completing both git fetch and git mergein the same command:",
+  "src": "source:github-docs/get-started__using-git__getting-changes-from-a-remote-repository.txt",
+  "p": 1,
+  "covers": [
+   "1.3"
+  ]
+ },
+ {
+  "id": "ghf-git-init-effect",
+  "deck": "git",
+  "q": "You have a folder that is not yet under version control. What does git init do to it?",
+  "a": "It initializes a new Git repository, begins tracking the existing directory and adds a hidden subfolder with the data structure needed for version control.",
+  "key": [
+   "new repository",
+   "tracks existing directory",
+   "hidden subfolder"
+  ],
+  "quote": "git init initializes a brand new Git repository and begins tracking an existing directory. It adds a hidden subfolder within the existing directory that houses the internal data structure required for version control.",
+  "src": "source:github-docs/get-started__using-git__about-git.txt",
+  "p": 3,
+  "covers": [
+   "1.3"
+  ]
+ },
+ {
+  "id": "ghf-file-states-staged",
+  "deck": "git",
+  "q": "In Git, a tracked file can be \"modified\" or \"staged\". What is the difference?",
+  "a": "Modified: changed since the last commit, but not yet staged for the next one. Staged: the changes are in the staging area and ready to be committed.",
+  "key": [
+   "modified: not yet staged",
+   "staged: ready to commit"
+  ],
+  "quote": "Modified: The file has been changed since the last commit, but these changes aren't yet staged for the next commit. - Staged: The file has been modified, and the changes have been added to the staging area (also known as the index). These changes are ready to be committed.",
+  "src": "source:ms-learn/github__introduction-to-github__3-components-of-github-flow.txt",
+  "p": 2,
+  "covers": [
+   "1.3"
+  ]
+ },
+ {
+  "id": "ghf-push-direction",
+  "deck": "git",
+  "q": "You made commits on your laptop. Which Git command brings them to the remote repository, and which one works in the other direction?",
+  "a": "git push updates the remote repository with your local commits. git pull updates the local line of development from its remote counterpart.",
+  "key": [
+   "push: local to remote",
+   "pull: remote to local"
+  ],
+  "quote": "git pull updates the local line of development with updates from its remote counterpart. […] git push updates the remote repository with any commits made locally to a branch.",
+  "src": "source:github-docs/get-started__using-git__about-git.txt",
+  "p": 1,
+  "covers": [
+   "1.3"
+  ]
+ },
+ {
+  "id": "ghf-rebase-after-push",
+  "deck": "git",
+  "q": "Why is it considered bad practice to rebase commits you have already pushed?",
+  "a": "Because changing the commit history can make things difficult for everyone else using the repository.",
+  "key": [
+   "changes history",
+   "difficult for others"
+  ],
+  "quote": "Because changing your commit history can make things difficult for everyone else using the repository, it's considered bad practice to rebase commits when you've already pushed to a repository.",
+  "src": "source:github-docs/get-started__using-git__about-git-rebase.txt",
+  "p": 3,
+  "covers": [
+   "1.3"
+  ]
+ },
+ {
+  "id": "ghf-account-types",
+  "deck": "git",
+  "q": "GitHub has three types of accounts. Which one does a person sign in to, and what are the other two for?",
+  "a": "Every person signs in to a user account. An organization account enhances collaboration between multiple users. An enterprise account allows central management of multiple organizations.",
+  "key": [
+   "user: sign in",
+   "organization: collaboration",
+   "enterprise: central management"
+  ],
+  "quote": "Every person who uses GitHub signs in to a user account. An organization account enhances collaboration between multiple users, and an enterprise account allows central management of multiple organizations.",
+  "src": "source:github-docs/get-started__learning-about-github__types-of-github-accounts.txt",
+  "p": 1,
+  "covers": [
+   "1.4"
+  ]
+ },
+ {
+  "id": "ghf-no-org-signin",
+  "deck": "git",
+  "q": "A colleague asks for the password of your organization on GitHub. Why does no such password exist, and to whom are actions on the organization's resources attributed?",
+  "a": "You cannot sign in to an organization. Each person signs in to their own user account, and their actions on organization resources are attributed to that account.",
+  "key": [
+   "no organization sign-in",
+   "own user account",
+   "actions attributed to user"
+  ],
+  "quote": "However, you cannot sign in to an organization. Instead, each person signs in to their user account, and any actions the person takes on organization resources are attributed to their user account.",
+  "src": "source:github-docs/get-started__learning-about-github__types-of-github-accounts.txt",
+  "p": 1,
+  "covers": [
+   "1.4"
+  ]
+ },
+ {
+  "id": "ghf-managed-user-limits",
+  "deck": "git",
+  "q": "Your employer gave you a managed user account. What kind of repository can you create for yourself with it on GitHub?",
+  "a": "Your own private repositories. You cannot create public content with it.",
+  "key": [
+   "own private repositories",
+   "no public content"
+  ],
+  "quote": "As a managed user account: […] You can create your own private repositories, but you cannot create public content or contribute to repositories outside the enterprise.",
+  "src": "source:github-docs/get-started__learning-about-github__types-of-github-accounts.txt",
+  "p": 2,
+  "covers": [
+   "1.4"
+  ]
+ },
+ {
+  "id": "ghf-free-private-features",
+  "deck": "git",
+  "q": "You use GitHub Free with a personal account. What is restricted about your private repositories, and how can you change that?",
+  "a": "They have a limited feature set. You can upgrade to GitHub Pro to get the full feature set.",
+  "key": [
+   "limited feature set",
+   "upgrade to GitHub Pro"
+  ],
+  "quote": "If you use GitHub Free, private repositories owned by your personal account have a limited feature set. You can upgrade to GitHub Pro to get a full feature set for private repositories.",
+  "src": "source:github-docs/get-started__learning-about-github__types-of-github-accounts.txt",
+  "p": 2,
+  "covers": [
+   "1.4"
+  ]
+ },
+ {
+  "id": "ghf-org-settings-who",
+  "deck": "git",
+  "q": "Which role has complete administrative access to an organization, and what may a security manager manage?",
+  "a": "Organization owners have complete administrative access. A security manager can view security alerts and manage settings for security features across the organization.",
+  "key": [
+   "owners: complete administrative access",
+   "security manager: security alerts and security features"
+  ],
+  "quote": "Organization owners have complete administrative access to your organization. […] The security manager role is an organization-level role that organization owners can assign to any member or team in the organization. When applied, it gives permission to view security alerts and manage settings for security features across your organization, as well as read permission for all repositories in the organization.",
+  "src": "source:github-docs/organizations__managing-peoples-access-to-your-organization-with-roles__roles-in-an-organization.txt",
+  "p": 1,
+  "covers": [
+   "6.5"
+  ]
+ },
+ {
+  "id": "ghf-enterprise-central-admin",
+  "deck": "git",
+  "q": "A company runs several organizations on GitHub. What can administrators do centrally through an enterprise account?",
+  "a": "Manage policy and billing for multiple organizations and enable innersourcing between them.",
+  "key": [
+   "policy",
+   "billing",
+   "innersourcing"
+  ],
+  "quote": "GitHub Enterprise Cloud and GitHub Enterprise Server include enterprise accounts, which allow administrators to centrally manage policy and billing for multiple organizations and enable innersourcing between the organizations.",
+  "src": "source:github-docs/get-started__learning-about-github__types-of-github-accounts.txt",
+  "p": 1,
+  "covers": [
+   "1.4"
+  ]
+ },
+ {
+  "id": "ghf-repos-owned-by-orgs",
+  "deck": "git",
+  "q": "In an enterprise account on GitHub, where do the repositories belong?",
+  "a": "To the organizations. They are not directly accessible under the enterprise account.",
+  "key": [
+   "owned by organizations",
+   "not directly under enterprise"
+  ],
+  "quote": "Repositories are owned by organizations and are not directly accessible under the enterprise account.",
+  "src": "source:github-docs/admin__concepts__enterprise-fundamentals__enterprise-accounts.txt",
+  "p": 3,
+  "covers": [
+   "1.4"
+  ]
+ },
+ {
+  "id": "ghf-nested-teams-inherit",
+  "deck": "git",
+  "q": "You give a parent team write access to a repository. What happens for its child teams?",
+  "a": "They inherit the parent’s access permissions.",
+  "key": [
+   "child teams inherit access"
+  ],
+  "quote": "Child teams inherit the parent's access permissions, simplifying permissions management for large groups. […] For example, if your team structure is Employees > Engineering > Application Engineering > Identity, granting Engineering write access to a repository means Application Engineering and Identity also get that access.",
+  "src": "source:github-docs/organizations__organizing-members-into-teams__about-teams.txt",
+  "p": 2,
+  "covers": [
+   "6.5"
+  ]
+ },
+ {
+  "id": "ghf-secret-team",
+  "deck": "git",
+  "q": "Who can see a secret team in an organization, and what is such a team good for?",
+  "a": "Only the people on the team and organization owners. It is great for hiding the members of teams that work with external partners or clients.",
+  "key": [
+   "team members and owners",
+   "hides teams with external partners"
+  ],
+  "quote": "Secret teams are only visible to the people on the team and organization owners. They're great for hiding the members of teams that work with external partners or clients.",
+  "src": "source:github-docs/organizations__organizing-members-into-teams__about-teams.txt",
+  "p": 3,
+  "covers": [
+   "1.4"
+  ]
+ },
+ {
+  "id": "ghf-one-personal-account",
+  "deck": "git",
+  "q": "You do paid work and open source on GitHub and are not required to use a managed user account. Should you create two accounts?",
+  "a": "GitHub recommends using one personal account for all your work on GitHub.com.",
+  "key": [
+   "one personal account",
+   "all work"
+  ],
+  "quote": "If you aren't required to use a managed user account, GitHub recommends that you use one personal account for all your work on GitHub.com. With a single personal account, you can contribute to a combination of personal, open source, or professional projects using one identity.",
+  "src": "source:github-docs/account-and-profile__concepts__account-management.txt",
+  "p": 2,
+  "covers": [
+   "1.4"
+  ]
+ },
+ {
+  "id": "ghf-flow-definition",
+  "deck": "git",
+  "q": "What kind of workflow is the GitHub flow, and who is it for?",
+  "a": "A lightweight, branch-based workflow. It is useful for everyone, not just developers.",
+  "key": [
+   "lightweight",
+   "branch-based",
+   "not only developers"
+  ],
+  "quote": "GitHub flow is a lightweight, branch-based workflow. The GitHub flow is useful for everyone, not just developers.",
+  "src": "source:github-docs/get-started__using-github__github-flow.txt",
+  "p": 1,
+  "covers": [
+   "1.5"
+  ]
+ },
+ {
+  "id": "ghf-flow-order",
+  "deck": "git",
+  "q": "Put the GitHub flow in order: what happens between creating a branch and deleting it?",
+  "a": "Make updates in the branch, open a pull request, review the comments and make necessary updates, then get approval and merge into the main branch.",
+  "key": [
+   "update the branch",
+   "open pull request",
+   "respond to review",
+   "approve and merge"
+  ],
+  "quote": "1. Start by creating a branch so your changes, features, or fixes don’t affect the main branch. 2. Next, make your updates in the branch. If your workflow supports it, you can deploy changes from this branch to test them before merging. 3. Now, open a pull request to invite feedback and begin a review. 4. Then, review the comments and make any necessary updates based on your team’s feedback. 5. Finally, once you’re confident in your changes, get approval and merge the pull request into the main branch. 6. After that, delete the branch to keep your repository clean and avoid using outdated branches.",
+  "src": "source:ms-learn/github__introduction-to-github__3-components-of-github-flow.txt",
+  "p": 1,
+  "covers": [
+   "1.5"
+  ]
+ },
+ {
+  "id": "ghf-flow-branch-why",
+  "deck": "git",
+  "q": "Why does the GitHub flow start with a branch instead of direct changes?",
+  "a": "A branch is a space to work without affecting the default branch, and it gives collaborators a chance to review your work.",
+  "key": [
+   "default branch unaffected",
+   "chance to review"
+  ],
+  "quote": "By creating a branch, you create a space to work without affecting the default branch. Additionally, you give collaborators a chance to review your work.",
+  "src": "source:github-docs/get-started__using-github__github-flow.txt",
+  "p": 1,
+  "covers": [
+   "1.5"
+  ]
+ },
+ {
+  "id": "ghf-flow-one-branch-per-topic",
+  "deck": "git",
+  "q": "You have two unrelated changes to make. Why should each get its own branch?",
+  "a": "Reviewers can give feedback more easily, the changes are easier to understand, revert or build on, and a delay in one set does not delay the other.",
+  "key": [
+   "easier feedback",
+   "easier to understand and revert",
+   "no shared delays"
+  ],
+  "quote": "Make a separate branch for each set of unrelated changes. This makes it easier for reviewers to give feedback. It also makes it easier for you and future collaborators to understand the changes and to revert or build on them. Additionally, if there is a delay in one set of changes, your other changes aren't also delayed.",
+  "src": "source:github-docs/get-started__using-github__github-flow.txt",
+  "p": 2,
+  "covers": [
+   "1.5"
+  ]
+ },
+ {
+  "id": "ghf-flow-commit-isolated",
+  "deck": "git",
+  "q": "You renamed a variable and also added tests. How should you split this into commits, and why?",
+  "a": "Put the rename in one commit and the tests in another. Then you can revert the specific commit with the rename and still keep the tests.",
+  "key": [
+   "one commit per change",
+   "revert one, keep the other"
+  ],
+  "quote": "Ideally, each commit contains an isolated, complete change. This makes it easy to revert your changes if you decide to take a different approach. For example, if you want to rename a variable and add some tests, put the variable rename in one commit and the tests in another commit. Later, if you want to keep the tests but revert the variable rename, you can revert the specific commit that contained the variable rename.",
+  "src": "source:github-docs/get-started__using-github__github-flow.txt",
+  "p": 2,
+  "covers": [
+   "1.5"
+  ]
+ },
+ {
+  "id": "ghf-flow-push-benefit",
+  "deck": "git",
+  "q": "What do you gain by pushing your commits to GitHub before the work is finished?",
+  "a": "Your work is backed up to remote storage, you can access it from any device, and collaborators can see it and make suggestions.",
+  "key": [
+   "backup",
+   "access from any device",
+   "visible to collaborators"
+  ],
+  "quote": "By committing and pushing your changes, you back up your work to remote storage. This means that you can access your work from any device. It also means that your collaborators can see your work, answer questions, and make suggestions or contributions.",
+  "src": "source:github-docs/get-started__using-github__github-flow.txt",
+  "p": 2,
+  "covers": [
+   "1.5"
+  ]
+ },
+ {
+  "id": "ghf-flow-pr-description",
+  "deck": "git",
+  "q": "What should you write into a pull request so that reviewers can judge it?",
+  "a": "A summary of the changes and what problem they solve.",
+  "key": [
+   "summary of changes",
+   "problem solved"
+  ],
+  "quote": "When you create a pull request, include a summary of the changes and what problem they solve.",
+  "src": "source:github-docs/get-started__using-github__github-flow.txt",
+  "p": 1,
+  "covers": [
+   "1.5"
+  ]
+ },
+ {
+  "id": "ghf-flow-merge-effect",
+  "deck": "git",
+  "q": "In the GitHub flow, when do your changes appear on the default branch, and is the discussion lost then?",
+  "a": "They appear when the approved pull request is merged. GitHub retains the history of comments and commits in the pull request.",
+  "key": [
+   "after merging",
+   "comments and commits are kept"
+  ],
+  "quote": "Once your pull request is approved, merge your pull request. This will automatically merge your branch so that your changes appear on the default branch. GitHub retains the history of comments and commits in the pull request to help future contributors understand your changes.",
+  "src": "source:github-docs/get-started__using-github__github-flow.txt",
+  "p": 1,
+  "covers": [
+   "1.5"
+  ]
+ },
+ {
+  "id": "ghf-flow-delete-branch",
+  "deck": "git",
+  "q": "Your pull request is merged. Why delete the branch, and what about the information in it?",
+  "a": "Deleting shows that the work is complete and prevents people from accidentally using old branches. The pull request and commit history are not deleted, and the branch can be restored.",
+  "key": [
+   "work is complete",
+   "no accidental use",
+   "history stays"
+  ],
+  "quote": "After you merge your pull request, delete your branch. This indicates that the work on the branch is complete and prevents you or others from accidentally using old branches. […] Your pull request and commit history will not be deleted. You can always restore your deleted branch or revert your pull request if needed.",
+  "src": "source:github-docs/get-started__using-github__github-flow.txt",
+  "p": 1,
+  "covers": [
+   "1.5"
+  ]
+ },
+ {
+  "id": "ghf-flow-merge-blocked",
+  "deck": "git",
+  "q": "Your pull request cannot be merged although it has no conflicts. Which setting may be the reason? Give an example.",
+  "a": "Branch protection settings may block merging if the pull request does not meet certain requirements, for example a certain number of approving reviews.",
+  "key": [
+   "branch protection",
+   "e.g. approving reviews missing"
+  ],
+  "quote": "Branch protection settings may block merging if your pull request does not meet certain requirements. For example, you need a certain number of approving reviews or an approving review from a specific team.",
+  "src": "source:github-docs/get-started__using-github__github-flow.txt",
+  "p": 2,
+  "covers": [
+   "1.5"
+  ]
+ },
+ {
+  "id": "ghf-flow-tools",
+  "deck": "git",
+  "q": "Do you have to work on the GitHub website to follow the GitHub flow?",
+  "a": "No. All steps can be completed through the web interface, the command line and GitHub CLI, or GitHub Desktop.",
+  "key": [
+   "web interface",
+   "command line and GitHub CLI",
+   "GitHub Desktop"
+  ],
+  "quote": "You can complete all steps of GitHub flow through the GitHub web interface, command line and GitHub CLI, or GitHub Desktop.",
+  "src": "source:github-docs/get-started__using-github__github-flow.txt",
+  "p": 2,
+  "covers": [
+   "1.5"
+  ]
+ },
+ {
+  "id": "ghf-flow-vs-gitflow",
+  "deck": "git",
+  "q": "Your team ships versioned releases on a schedule and maintains several production versions. Does Git flow or GitHub flow suit that better, and why?",
+  "a": "Git flow. It is a more structured branching model, best suited for projects with scheduled or versioned releases.",
+  "key": [
+   "Git flow",
+   "more structured, made for releases (GitHub flow: lightweight, continuous delivery)"
+  ],
+  "quote": "While GitHub Flow is a lightweight workflow designed for continuous delivery, Git flow is a more structured branching model often used in release-driven environments. […] When to Use Git flow - Best suited for projects with scheduled or versioned releases - Helpful if you maintain multiple production versions (e.g., long-term support branches)",
+  "src": "source:ms-learn/github__introduction-to-github__3-components-of-github-flow.txt",
+  "p": 2,
+  "covers": [
+   "1.5"
+  ]
+ },
+ {
+  "id": "ghf-md-heading-levels",
+  "deck": "git",
+  "q": "How do you write a heading in Markdown on GitHub, and how do you set its level?",
+  "a": "Put one to six # symbols before the heading text. The number of # determines the hierarchy level.",
+  "key": [
+   "# before the text",
+   "1 to 6 = level"
+  ],
+  "quote": "To create a heading, add one to six # symbols before your heading text. The number of # you use will determine the hierarchy level and typeface size of the heading.",
+  "src": "source:github-docs/get-started__writing-on-github__getting-started-with-writing-and-formatting-on-github__basic-writing-and-formatting-syntax.txt",
+  "p": 1,
+  "covers": [
+   "1.6"
+  ]
+ },
+ {
+  "id": "ghf-md-vs-html",
+  "deck": "git",
+  "q": "Why use Markdown rather than HTML to write comments and documents?",
+  "a": "Markdown is a compromise between the power of HTML for describing content and the ease of plain text for editing. HTML takes up a lot of space and can be unwieldy even in small doses.",
+  "key": [
+   "compromise of HTML and plain text",
+   "easier to edit"
+  ],
+  "quote": "While HTML is great for rendering content exactly how it was intended, it takes up a lot of space and can be unwieldy to work with, even in small doses. Markdown offers an effective compromise between the power of HTML for content description and the ease of plain text for editing.",
+  "src": "source:ms-learn/github__communicate-using-markdown__2-what-is-markdown.txt",
+  "p": 2,
+  "covers": [
+   "1.6"
+  ]
+ },
+ {
+  "id": "ghf-md-bold-italic",
+  "deck": "git",
+  "q": "In Markdown, how do you make text bold and how italic?",
+  "a": "Bold: two asterisks or two underscores around the text. Italic: single asterisks or single underscores.",
+  "key": [
+   "** or __ = bold",
+   "* or _ = italic"
+  ],
+  "quote": "Using italics in text is as easy as surrounding the target text with single asterisks (*) or single underscores (_). […] Create bold text by using two asterisks (**) or two underscores (__).",
+  "src": "source:ms-learn/github__communicate-using-markdown__2-what-is-markdown.txt",
+  "p": 1,
+  "covers": [
+   "1.6"
+  ]
+ },
+ {
+  "id": "ghf-md-code-inline-block",
+  "deck": "git",
+  "q": "You want to show one command inside a sentence and a longer script as its own block. Which Markdown do you use for each?",
+  "a": "Single backticks for the command within the sentence, triple backticks for the distinct block.",
+  "key": [
+   "single backticks: inline",
+   "triple backticks: block"
+  ],
+  "quote": "You can call out code or a command within a sentence with single backticks. […] To format code or text into its own distinct block, use triple backticks.",
+  "src": "source:github-docs/get-started__writing-on-github__getting-started-with-writing-and-formatting-on-github__basic-writing-and-formatting-syntax.txt",
+  "p": 1,
+  "covers": [
+   "1.6"
+  ]
+ },
+ {
+  "id": "ghf-md-syntax-highlighting",
+  "deck": "git",
+  "q": "Your code block on GitHub appears in one colour. What do you add to get syntax highlighting, and what is it good for?",
+  "a": "A language identifier on the fenced code block. Highlighting changes the colour and style of source code to make it easier to read.",
+  "key": [
+   "language identifier",
+   "easier to read"
+  ],
+  "quote": "You can add an optional language identifier to enable syntax highlighting in your fenced code block. Syntax highlighting changes the color and style of source code to make it easier to read.",
+  "src": "source:github-docs/get-started__writing-on-github__working-with-advanced-formatting__creating-and-highlighting-code-blocks.txt",
+  "p": 2,
+  "covers": [
+   "1.6"
+  ]
+ },
+ {
+  "id": "ghf-md-mention",
+  "deck": "git",
+  "q": "In an issue comment you type @ plus a username. What does that do?",
+  "a": "It mentions the person, triggers a notification and brings their attention to the conversation.",
+  "key": [
+   "notification",
+   "attention to the conversation"
+  ],
+  "quote": "You can mention a person or team on GitHub by typing @ plus their username or team name. This will trigger a notification and bring their attention to the conversation.",
+  "src": "source:github-docs/get-started__writing-on-github__getting-started-with-writing-and-formatting-on-github__basic-writing-and-formatting-syntax.txt",
+  "p": 1,
+  "covers": [
+   "1.6"
+  ]
+ },
+ {
+  "id": "ghf-md-mention-access",
+  "deck": "git",
+  "q": "You @mention someone in a repository owned by an organization, but the person gets no notification. Which two conditions must be met?",
+  "a": "The person must have read access to the repository and must be a member of the organization.",
+  "key": [
+   "read access",
+   "organization member"
+  ],
+  "quote": "A person will only be notified about a mention if the person has read access to the repository and, if the repository is owned by an organization, the person is a member of the organization.",
+  "src": "source:github-docs/get-started__writing-on-github__getting-started-with-writing-and-formatting-on-github__basic-writing-and-formatting-syntax.txt",
+  "p": 3,
+  "covers": [
+   "1.6"
+  ]
+ },
+ {
+  "id": "ghf-md-task-list",
+  "deck": "git",
+  "q": "How do you write a task list in Markdown, and how do you mark an item as done?",
+  "a": "Start the item with a hyphen, a space and [ ]. Use [x] to mark it as complete.",
+  "key": [
+   "- [ ]",
+   "[x] = complete"
+  ],
+  "quote": "To create a task list, preface list items with a hyphen and space followed by [ ]. To mark a task as complete, use [x].",
+  "src": "source:github-docs/get-started__writing-on-github__getting-started-with-writing-and-formatting-on-github__basic-writing-and-formatting-syntax.txt",
+  "p": 1,
+  "covers": [
+   "1.6"
+  ]
+ },
+ {
+  "id": "ghf-md-task-closes",
+  "deck": "git",
+  "q": "A tasklist in an issue refers to another issue. What happens to the checkbox when that other issue is closed?",
+  "a": "The task’s checkbox is automatically marked as complete.",
+  "key": [
+   "checked automatically"
+  ],
+  "quote": "If you add a tasklist to the body of an issue, the list has added functionality. […] If a task references another issue and someone closes that issue, the task's checkbox will automatically be marked as complete.",
+  "src": "source:github-docs/get-started__writing-on-github__working-with-advanced-formatting__about-tasklists.txt",
+  "p": 2,
+  "covers": [
+   "1.6"
+  ]
+ },
+ {
+  "id": "ghf-md-link-syntax",
+  "deck": "git",
+  "q": "Which brackets go where in a Markdown link?",
+  "a": "The link text goes in square brackets [ ], followed by the URL in parentheses ( ).",
+  "key": [
+   "[text]",
+   "(URL)"
+  ],
+  "quote": "You can create an inline link by wrapping link text in brackets [ ], and then wrapping the URL in parentheses ( ).",
+  "src": "source:github-docs/get-started__writing-on-github__getting-started-with-writing-and-formatting-on-github__basic-writing-and-formatting-syntax.txt",
+  "p": 1,
+  "covers": [
+   "1.6"
+  ]
+ },
+ {
+  "id": "ghf-md-image-alt",
+  "deck": "git",
+  "q": "What turns the Markdown link form into an image, and what belongs in the square brackets?",
+  "a": "An exclamation mark in front. The square brackets hold the alt text, a short text equivalent of the information in the image.",
+  "key": [
+   "! in front",
+   "alt text in brackets"
+  ],
+  "quote": "You can display an image by adding ! and wrapping the alt text in [ ]. Alt text is a short text equivalent of the information in the image. Then, wrap the link for the image in parentheses ().",
+  "src": "source:github-docs/get-started__writing-on-github__getting-started-with-writing-and-formatting-on-github__basic-writing-and-formatting-syntax.txt",
+  "p": 2,
+  "covers": [
+   "1.6"
+  ]
+ },
+ {
+  "id": "ghf-md-issue-reference",
+  "deck": "git",
+  "q": "You write #26 in a comment on GitHub. What becomes of it, and where does this not work?",
+  "a": "References to issues and pull requests in conversations are converted to shortened links. Autolinked references are not created in wikis or in files in a repository.",
+  "key": [
+   "becomes a link",
+   "not in wikis or repository files"
+  ],
+  "quote": "Within conversations on GitHub, references to issues and pull requests are automatically converted to shortened links. Autolinked references are not created in wikis or files in a repository. […] # and issue or pull request number | #26 | #26 |",
+  "src": "source:github-docs/get-started__writing-on-github__working-with-advanced-formatting__autolinked-references-and-urls.txt",
+  "p": 2,
+  "covers": [
+   "1.6"
+  ]
+ },
+ {
+  "id": "ghf-md-collapsed",
+  "deck": "git",
+  "q": "Your issue comment needs long technical details that not every reader wants. How can you keep it short?",
+  "a": "Put the details in a collapsed section with the <details> tag, which readers can choose to expand.",
+  "key": [
+   "<details> tag",
+   "reader expands it"
+  ],
+  "quote": "You can streamline your Markdown by creating a collapsed section with the <details> tag. […] You can temporarily obscure sections of your Markdown by creating a collapsed section that the reader can choose to expand. For example, when you want to include technical details in an issue comment that may not be relevant or interesting to every reader, you can put those details in a collapsed section.",
+  "src": "source:github-docs/get-started__writing-on-github__working-with-advanced-formatting__organizing-information-with-collapsed-sections.txt",
+  "p": 3,
+  "covers": [
+   "1.6"
+  ]
+ },
+ {
+  "id": "ghf-md-relative-links",
+  "deck": "git",
+  "q": "Why should links from a README to other files in the same repository be relative?",
+  "a": "Relative links are easier for users who clone the repository. Absolute links may not work in clones.",
+  "key": [
+   "work in clones",
+   "absolute links may fail"
+  ],
+  "quote": "Relative links are easier for users who clone your repository. Absolute links may not work in clones of your repository - we recommend using relative links to refer to other files within your repository.",
+  "src": "source:github-docs/get-started__writing-on-github__getting-started-with-writing-and-formatting-on-github__basic-writing-and-formatting-syntax.txt",
+  "p": 2,
+  "covers": [
+   "1.6"
+  ]
+ },
+ {
+  "id": "ghf-md-line-break",
+  "deck": "git",
+  "q": "A single line break shows up in your issue comment but not in your .md file. Why?",
+  "a": "In issues, pull requests and discussions GitHub renders a line break automatically. In an .md file the lines render as one, unless you add for example two spaces, a backslash or an HTML break tag at the end of the first line.",
+  "key": [
+   "automatic in issues",
+   ".md needs explicit break"
+  ],
+  "quote": "If you're writing in issues, pull requests, or discussions in a repository, GitHub will render a line break automatically: […] However, if you are writing in an .md file, the example above would render on one line without a line break. To create a line break in an .md file, you will need to include one of the following: - Include two spaces at the end of the first line. […] Include a backslash at the end of the first line. This example\\ Will span two lines - Include an HTML single line break tag at the end of the first line.",
+  "src": "source:github-docs/get-started__writing-on-github__getting-started-with-writing-and-formatting-on-github__basic-writing-and-formatting-syntax.txt",
+  "p": 3,
+  "covers": [
+   "1.6"
+  ]
+ },
+ {
+  "id": "ghf-desktop-beginner",
+  "deck": "git",
+  "q": "Why may a beginner find GitHub Desktop easier than Git on the command line?",
+  "a": "It has a graphical user interface that simplifies commands and helps you visualize changes.",
+  "key": [
+   "graphical interface",
+   "simplifies commands",
+   "visualizes changes"
+  ],
+  "quote": "Get started easily. If you're new to Git and GitHub, you may find it easier to use GitHub Desktop than to use Git on the command line. GitHub Desktop has a graphical user interface that simplifies commands and helps you visualize changes.",
+  "src": "source:github-docs/desktop__overview__about-github-desktop.txt",
+  "p": 1,
+  "covers": [
+   "1.7"
+  ]
+ },
+ {
+  "id": "ghf-desktop-os",
+  "deck": "git",
+  "q": "On which operating systems is GitHub Desktop available?",
+  "a": "Windows and macOS.",
+  "key": [
+   "Windows",
+   "macOS"
+  ],
+  "quote": "GitHub Desktop is available for Windows and macOS.",
+  "src": "source:github-docs/desktop__overview__about-github-desktop.txt",
+  "p": 1,
+  "covers": [
+   "1.7"
+  ]
+ },
+ {
+  "id": "ghf-desktop-license-hosts",
+  "deck": "git",
+  "q": "What does GitHub Desktop cost, and does it work only with files on GitHub?",
+  "a": "It is free and open source. It works with files hosted on GitHub or other Git hosting services.",
+  "key": [
+   "free, open source",
+   "also other Git hosts"
+  ],
+  "quote": "GitHub Desktop is a free, open source application that helps you to work with files hosted on GitHub or other Git hosting services.",
+  "src": "source:github-docs/desktop__overview__about-github-desktop.txt",
+  "p": 3,
+  "covers": [
+   "1.7"
+  ]
+ },
+ {
+  "id": "ghf-desktop-workflow",
+  "deck": "git",
+  "q": "How do GitHub Desktop and a code editor share the work in a typical workflow?",
+  "a": "Desktop downloads the repository and creates a branch, the editor changes the code, and Desktop then commits and pushes the changes to GitHub.",
+  "key": [
+   "Desktop: download, branch",
+   "editor: change code",
+   "Desktop: commit, push"
+  ],
+  "quote": "You can use GitHub Desktop alongside any tools you need to contribute to a project. For example, a typical workflow is: - Use GitHub Desktop to download a GitHub repository to your computer and create a new branch - Use an editor such as Visual Studio Code to make changes to the code - Return to GitHub Desktop to commit and push the changes to GitHub",
+  "src": "source:github-docs/desktop__overview__about-github-desktop.txt",
+  "p": 2,
+  "covers": [
+   "1.7"
+  ]
+ },
+ {
+  "id": "ghf-mobile-what-for",
+  "deck": "git",
+  "q": "You are on the train with only your phone. Name three things you can do with GitHub Mobile.",
+  "a": "For example: triage and clear notifications, review and collaborate on issues and pull requests, and edit files in pull requests.",
+  "key": [
+   "any three of: notifications, issues and pull requests, edit files in pull requests, search and browse, search code, two-factor authentication, verify sign-ins, Copilot Chat"
+  ],
+  "quote": "With GitHub Mobile you can: - Manage, triage, and clear notifications - Read, review, and collaborate on issues and pull requests - Edit files in pull requests - Search for, browse, and interact with users, repositories, and organizations - Receive a push notification when someone mentions your username - Search through code in a specific repository - Secure your GitHub.com account with two-factor authentication - Verify your sign in attempts on unrecognized devices - Use GitHub Copilot Chat to ask and receive answers to coding-related questions",
+  "src": "source:github-docs/get-started__using-github__github-mobile.txt",
+  "p": 1,
+  "covers": [
+   "1.7"
+  ]
+ },
+ {
+  "id": "ghf-mobile-platforms",
+  "deck": "git",
+  "q": "For which devices is the GitHub Mobile app available?",
+  "a": "Android and iOS devices.",
+  "key": [
+   "Android",
+   "iOS"
+  ],
+  "quote": "GitHub Mobile is available as an Android and iOS app.",
+  "src": "source:github-docs/get-started__using-github__github-mobile.txt",
+  "p": 1,
+  "covers": [
+   "1.7"
+  ]
+ },
+ {
+  "id": "ghf-mobile-security",
+  "deck": "git",
+  "q": "How can GitHub Mobile help protect your account?",
+  "a": "It can secure your GitHub.com account with two-factor authentication and lets you verify sign-in attempts on unrecognized devices.",
+  "key": [
+   "two-factor authentication",
+   "verify sign-in attempts"
+  ],
+  "quote": "With GitHub Mobile you can: […] Secure your GitHub.com account with two-factor authentication. - Verify your sign in attempts on unrecognized devices.",
+  "src": "source:ms-learn/github__github-introduction-products__3-mobile-versus-desktop.txt",
+  "p": 2,
+  "covers": [
+   "1.7"
+  ]
+ },
+ {
+  "id": "ghf-desktop-fork-prompt",
+  "deck": "git",
+  "q": "In GitHub Desktop you try to push to a repository you have no write access to. What does the app do?",
+  "a": "It prompts you to create a fork.",
+  "key": [
+   "prompt to create a fork"
+  ],
+  "quote": "When you use GitHub Desktop to push a change to a repository that you do not have write access to, GitHub Desktop will prompt you to create a fork.",
+  "src": "source:github-docs/desktop__adding-and-cloning-repositories__cloning-and-forking-repositories-from-github-desktop.txt",
+  "p": 2,
+  "covers": [
+   "1.7"
+  ]
+ },
+ {
+  "id": "ghf-desktop-stash",
+  "deck": "git",
+  "q": "In GitHub Desktop you must switch branches, but your changes are not ready to commit. What can you do?",
+  "a": "Stash the changes for later. They are temporarily removed from the files and you can restore or discard them later.",
+  "key": [
+   "stash",
+   "restore or discard later"
+  ],
+  "quote": "If you have saved changes that you are not ready to commit yet, you can stash the changes for later. When you stash changes, the changes are temporarily removed from the files and you can choose to restore or discard the changes later. You can only stash one set of changes at a time with GitHub Desktop. […] After you stash changes on a branch, you can safely change branches or make other changes to your current branch.",
+  "src": "source:github-docs/desktop__making-changes-in-a-branch__stashing-changes-in-github-desktop.txt",
+  "p": 2,
+  "covers": [
+   "1.7"
+  ]
+ },
+ {
+  "id": "ghf-desktop-undo-vs-revert",
+  "deck": "git",
+  "q": "In GitHub Desktop, why must you revert a commit rather than undo it once it has been pushed?",
+  "a": "Undo is not possible if the commit has already been pushed to the remote repository. Revert creates a new commit that reverses the changes.",
+  "key": [
+   "undo: not after push",
+   "revert: new reversing commit"
+  ],
+  "quote": "| Undo a commit | Restores the changes from a commit to your working directory, so you can make further changes before re-committing. Useful if you made a mistake in the changes you included. Not possible if you have already pushed the commit to the remote repository. […] | Revert a commit | Creates a new commit that reverses the changes of another commit in your history. Useful if a commit has already been pushed to the remote repository, and you don't want to remove the commit from the repository's history.",
+  "src": "source:github-docs/desktop__managing-commits__options-for-managing-commits-in-github-desktop.txt",
+  "p": 3,
+  "covers": [
+   "1.7"
+  ]
+ }
+]

@@ -1,0 +1,42 @@
+# Cloning and forking repositories from GitHub Desktop
+You can use GitHub Desktop to clone and fork repositories that exist on GitHub.
+## About local repositories
+Repositories on GitHub are remote repositories. You can clone or fork a repository with GitHub Desktop to create a local repository on your computer.
+You can create a local copy of any repository on GitHub that you have access to by cloning the repository. If you own a repository or have write permissions, you can sync between the local and remote locations. For more information, see Syncing your branch in GitHub Desktop.
+When you clone a repository, any changes you push to GitHub will affect the original repository. To make changes without affecting the original project, you can create a separate copy by forking the repository. You can create a pull request to propose that maintainers incorporate the changes in your fork into the original upstream repository. For more information, see Forks.
+When you use GitHub Desktop to push a change to a repository that you do not have write access to, GitHub Desktop will prompt you to create a fork. You can choose to use your fork to contribute to the original upstream repository or to work independently on your own project. Any existing forks default to contributing changes to their upstream repositories. You can modify this choice at any time. For more information, see Managing fork behavior.
+You can also clone a repository directly from GitHub or GitHub Enterprise. For more information, see Cloning a repository from GitHub to GitHub Desktop.
+If you're signed in to more than one account, GitHub Desktop assigns each cloned repository to one of your accounts. For more information, see Using multiple accounts in GitHub Desktop.
+## Cloning a repository
+1. In the File menu, click Clone Repository.
+1. Click the GitHub tab. If you're signed in to more than one account, select the Account dropdown menu, then click the account whose repositories you want to see. The repository is assigned to this account when you clone it. You can also click URL to manually enter the repository location.
+1. From the list of repositories, click the repository you want to clone.
+1. To select the local directory into which you want to clone the repository, next to the "Local Path" field, click Choose... and navigate to the directory.
+1. At the bottom of the "Clone a Repository" window, click Clone.
+## Forking a repository
+You can fork a repository on GitHub or in GitHub Desktop. For information about forking on GitHub, see Fork a repository.
+In GitHub Desktop, if you clone a repository that you do not have write access to, and then attempt to push a change to the repository, a fork will be created for you.
+1. In the File menu, click Clone Repository.
+1. Click the URL tab.
+1. Enter the url or path of the repository you want to clone.
+1. To select the local directory into which you want to clone the repository, next to the "Local Path" field, click Choose... and navigate to the directory.
+1. At the bottom of the "Clone a Repository" window, click Clone.
+1. To create a fork, attempt to push a change to the repository. For example, create a new branch and publish it. A prompt will appear asking if you want to fork this repository.
+1. Read the information in the "How are you planning to use this fork?" window.
+- If you plan to use this fork for contributing to the original upstream repository, click To contribute to the parent project.
+- If you plan to use this fork for a project not connected to the upstream, click For my own purposes.
+1. Click Continue.
+## Managing fork behavior
+You can change how a fork behaves with the upstream repository in GitHub Desktop.
+1. In the menu bar, select Repository, then click Repository settings....
+1. In the "Repository settings" window, in the left-hand sidebar, click Fork Behavior.
+1. Under "I'll be using this fork...", use the radio buttons to select how you want to use the fork.
+1. Click Save.
+## Creating an alias for a local repository
+You can create an alias for a local repository to help differentiate between repositories of the same name in GitHub Desktop. Creating an alias does not affect the repository's name on GitHub. In the repositories list, aliases appear in italics.
+1. In the upper-left corner of GitHub Desktop, to the right of the current repository name, click The triangle-down icon.
+1. Right-click the repository you want to create an alias for, then click Create Alias.
+1. Type an alias for the repository.
+1. Click Create Alias.
+## Further reading
+- About remote repositories

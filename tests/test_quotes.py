@@ -1,354 +1,258 @@
-"""Optional checked quotes (exam.json "quotes", card "quote"/"quote_url"): validator, build, page, browser."""
+"""Verbatim quotes (exam.json "quotes", card "quote", sources.json): check, build, page."""
 import json
 import pathlib
-import shutil
 import subprocess
 import sys
+import urllib.parse
 
 import pytest
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from engine import chrome  # noqa: E402
-from engine import validate as v  # noqa: E402
+from engine import quotes as q  # noqa: E402
 from tests.test_smoke import smoke  # noqa: E402
 
-EX = ROOT / "example"
-BUILD_PY = ROOT / "engine" / "build.py"
-QUOTES = {"label": "Example Docs", "licence": "CC BY 4.0", "licence_url": "https://creativecommons.org/licenses/by/4.0/",
-          "version": "abc1234", "checked": "2027-01-01"}
-SOURCE = """# Branches
-
-A **branch** is a [parallel version](https://example.org/v) of a
-repository. It does not affect the `main` branch.
-
-Guests are unable to push to a protected branch.
-
-Use snake_case_names for files.
-"""
-GOOD = "A branch is a parallel version of a repository."
-
-
-def check(tmp_path, quotes=QUOTES, source=SOURCE, tiers=None, **kw):
-    (tmp_path / "docs").mkdir(exist_ok=True)
-    (tmp_path / "docs" / "branches.md").write_text(source, encoding="utf-8")
-    c = {"id": "x", "deck": "terms", "q": "q", "a": "a", "key": ["k"], "src": "source:docs/branches.md", "p": 1,
-         "ctx": "c", "ctx_src": "source", "_file": "t.json", **kw}
-    exam = {"decks": {"terms": "Terms"}, "languages": ["en"]}
-    if quotes is not None:
-        exam["quotes"] = quotes
-    if tiers is not None:
-        exam["source_tiers"] = tiers
-    return v.validate([c], exam, {"domains": [{"id": "1", "tasks": [{"id": "1.1"}]}]}, EX / "notes", tmp_path)
-
-
-# --- validator: the quote ----------------------------------------------------------------------
-
-@pytest.mark.parametrize("quote", [
-    GOOD,                                                  # markup and the line break in the source do not count
-    "It does not affect the main branch.",
-    "Use snake_case_names for files.",
-])
-def test_quote_found(tmp_path, quote):
-    assert check(tmp_path, quote=quote) == []
+TEXT = ("# Pods\nA Pod is the smallest unit. It restarts only if the policy allows it.\n- Running the unit tests\n"
+        "1. Building the image\n(a) The speed may not exceed 87 knots.\n| Fork | A new repository. | its owner |\n")
+SRC = {"title": "Pods", "url": "https://example.org/pods", "license": "CC BY 4.0", "attribution": "The Authors",
+       "license_url": "https://creativecommons.org/licenses/by/4.0/", "revision": "x@1"}
 
 
 @pytest.mark.parametrize("quote", [
-    "A branch is a version of a repository.",              # an inner word is missing
-    "A branch is a parallel copy of a repository.",        # another word
-    "a branch is a parallel version of a repository.",     # letter case
-    "A branch is a parallel version of a repository!",     # punctuation
-    "able to push to a protected branch.",                 # starts inside "unable": says the opposite
-    "It does not affect the main bran",                    # ends inside a word
-    "affect the main branch. Guests are unable to push",   # runs over a paragraph break
-    "Use snakecasenames for files.",                       # underscores inside a word count
-    "A **branch** is a parallel version of a repository.", # the page would show the asterisks
-])
-def test_quote_that_is_not_in_the_source(tmp_path, quote):
-    errs = check(tmp_path, quote=quote)
-    assert len(errs) == 1 and errs[0].startswith("x (t.json): quote not found") and "docs/branches.md" in errs[0]
+    "A Pod is the smallest unit.", "A  Pod is\nthe smallest unit.", "It restarts only if the policy allows it.",
+    "Running the unit tests […] Building the image", "The speed may not exceed 87 knots.", "A new repository.",
+    "| Fork | A new repository. |"])
+def test_verbatim_passages_pass(quote):
+    assert q.check_quote(quote, TEXT) is None
 
 
-@pytest.mark.parametrize("source, quote", [
-    # what the reader sees of typical GitHub Docs Markdown
-    ("The `*` wildcard does not match `/` here.", "The * wildcard does not match / here."),
-    ("See [`jobs.<id>.steps[*].with`](/en/x#y) for more inputs.", "See jobs.<id>.steps[*].with for more inputs."),
-    ("Use [a [nested] link](https://example.org/a_(b)) in the text.", "Use a [nested] link in the text."),
-    ("Set GITHUB\\_TOKEN to \\*any\\* value.", "Set GITHUB_TOKEN to *any* value."),
-    ("Click **<svg aria-hidden=\"true\"><path d=\"M1\"/></svg> Settings** in the sidebar.", "Click Settings in the sidebar."),
-    ("***Never*** share _your_ __own__ token with others.", "Never share your own token with others."),
-    ("Multiply 2*3 minutes by the factor.", "Multiply 2*3 minutes by the factor."),
-    ("> [!NOTE]\n> Forks keep the\n> visibility of their parent.", "Forks keep the visibility of their parent."),
-    ("* Guests can read\n  every public page.\n* Members can write.", "Guests can read every public page."),
-    ("Open the page ![icon](/x.png) and save the file.", "Open the page and save the file."),
-    ("Open the **<svg><path/></svg>** menu, then click **Settings** there.", "Open the menu, then click Settings there."),
-    ("```yaml\npaths: ['sub/**', '!docs/**'] # all\n\n# run the tests\nrun: make `all` now\n```", "paths: ['sub/**', '!docs/**'] # all"),
-    ("~~~\na: 1\n\nrun: make `all` *now* please\n~~~", "run: make `all` *now* please"),
-    ("Only non-admin users can push.\r\nIt costs 1.5 GB.", "Only non-admin users can push."),
-])
-def test_source_is_read_as_rendered(tmp_path, source, quote):
-    assert check(tmp_path, source=source, quote=quote) == []
+@pytest.mark.parametrize("quote,why", [
+    ("A Pod is the smallest thing.", "word for word"),
+    ("A pod is the smallest unit.", "word for word"),
+    ("It restarts only if the policy", "middle of a sentence"),
+    ("may not exceed 87 knots.", "middle of a sentence"),
+    ("Building the image […] Running the unit tests", "after the passage before it"),
+    ("A Pod is", "shorter than"), ("", "missing"), (None, "missing"), ("x" * 701, "at most"),
+    ("Some \u27e6?\u27e7 text here.", "could not resolve")])
+def test_wrong_quotes_are_named(quote, why):
+    assert why in q.check_quote(quote, TEXT)
 
 
-@pytest.mark.parametrize("source, quote", [
-    # text hidden in a link target of the quote would be shown to the learner
-    ("People with read access can open issues.", "People with [read access](can push to main. Admins) can open issues."),
-    ("A branch is a version.", "[](Guests may push to main.) A branch is a version."),
-    # an asterisk in code is content, not emphasis
-    ("The `*` wildcard does not match `/` here.", "The ** wildcard does not match / here."),
-    ("The `**` wildcard does match `/` here.", "* wildcard does match / here."),
-    ("`15 * * * *` runs at every minute 15.", "15 * runs at every minute 15."),
-    ("Multiply 2*3 minutes by the factor.", "Multiply 23 minutes by the factor."),
-    ("The file `__init__` marks a package.", "The file init marks a package."),
-    # two list items, rows or headings are not one sentence
-    ("* Guests can not\n* Members can push to every branch", "Guests can not Members can push to every branch"),
-    ("1. Guests can not\n2. Members can push to every branch", "Guests can not 2. Members can push"),
-    ("# Guests can not\nMembers can push to every branch", "Guests can not Members can push"),
-    ("Guests can not\n## Members can push to every branch", "Guests can not ## Members can push"),
-    ("| Guests | no |\n| Members | yes |", "Guests | no | | Members | yes"),
-    # a code block or a quoted box ends the sentence before it, also without a blank line
-    ("Never run\n```\ngit push --force\n```\nYou can run this at any time.", "Never run git push --force You can run this"),
-    ("Never run\n```\ngit push --force\n```\nYou can run this at any time.", "git push --force You can run this at any time."),
-    ("1. Never run\n   ~~~\n   git push --force\n   ~~~\n   You can run this.", "Never run git push --force You can run this."),
-    ("Guests can not\n> Members can push to every branch.", "Guests can not Members can push to every branch."),
-    ("```\npaths: ['a']\n\npaths: ['sub/**', '!docs/**'] # all\n```", "paths: ['sub/', '!docs/'] # all"),
-    ("Guests write `<!--` but never push. Admins write `-->` and push to main.", "Guests write `` and push to main."),
-    # parts of a word or number
-    ("Only non-admin users can push to main.", "admin users can push to main."),
-    ("You get 1.5 GB of free storage.", "5 GB of free storage."),
-    ("You can\u2019t push to this branch.", "t push to this branch."),
-    ("The limit for files is 2.5 GB.", "The limit for files is 2"),
-    # not visible to a reader
-    ("The branch <!-- is never deleted by anyone --> stays.", "is never deleted by anyone"),
-    ("Open ![the settings of the repository](/x.png) now.", "the settings of the repository"),
-])
-def test_what_the_source_does_not_say_is_rejected(tmp_path, source, quote):
-    errs = check(tmp_path, source=source, quote=quote)
-    assert len(errs) == 1 and "quote not found" in errs[0], errs
+def card(**kw):
+    return {"id": "pod", "deck": "core", "q": "What is a Pod?", "a": "The smallest unit.", "key": ["smallest unit"],
+            "quote": "A Pod is the smallest unit.", "src": "source:k/pods.txt", "p": 1, "covers": ["1.1"], **kw}
 
 
-def test_deleting_any_inner_word_is_noticed(tmp_path):
-    words = GOOD.split()
-    for i in range(1, len(words) - 1):
-        quote = " ".join(words[:i] + words[i + 1:])
-        assert check(tmp_path, quote=quote), quote
-
-
-def test_same_letters_in_another_unicode_form_match(tmp_path):
-    assert check(tmp_path, source="Das Repository geho\u0308rt dir allein.", quote="Das Repository geh\u00f6rt dir allein.") == []
-
-
-def test_quote_needs_four_words(tmp_path):
-    assert check(tmp_path, quote="affect the main branch.") == []
-    errs = check(tmp_path, quote="the main branch.")
-    assert len(errs) == 1 and "at least 4 words" in errs[0]
-
-
-@pytest.mark.parametrize("bad", ["", "  ", 3, ["A branch is a"], None])
-def test_quote_must_be_text(tmp_path, bad):
-    errs = check(tmp_path, quote=bad)
-    assert len(errs) == 1 and "quote must be a non-empty string" in errs[0]
-
-
-def test_quote_needs_a_source_file(tmp_path):
-    for src in ("note:intro#What a basic is", "guide:1.1"):
-        errs = check(tmp_path, src=src, quote=GOOD)
-        assert len(errs) == 1 and "quote needs a source:<path> src" in errs[0], src
-
-
-def test_broken_src_is_reported_once_and_the_file_is_not_read(tmp_path):
-    (tmp_path.parent / "outside.md").write_text(SOURCE, encoding="utf-8")
-    for src in ("source:docs/gone.md", "source:../outside.md", "source:docs"):
-        errs = check(tmp_path, src=src, quote="This sentence stands in no file.")
-        assert len(errs) == 1 and "quote" not in errs[0], errs
-    errs = check(tmp_path, tiers={"docs": "hypothesis"}, quote=GOOD)
-    assert len(errs) == 1 and "hypothesis-tier" in errs[0]
-
-
-def test_source_that_is_not_text_is_an_error_not_a_crash(tmp_path):
-    (tmp_path / "docs").mkdir()
-    (tmp_path / "docs" / "scan.pdf").write_bytes(b"%PDF\xff\xfe")
-    errs = check(tmp_path, src="source:docs/scan.pdf", quote=GOOD)
-    assert len(errs) == 1 and "not a UTF-8 text file" in errs[0]
-
-
-@pytest.mark.parametrize("bad", ["http://example.org/a", "javascript:alert(1)", "https://", 'https://x.org/"onclick', "https://x.org/a b", "https://x.org/\ud800", 3, ""])
-def test_quote_url_must_be_https(tmp_path, bad):
-    errs = check(tmp_path, quote=GOOD, quote_url=bad)
-    assert len(errs) == 1 and "quote_url" in errs[0]
-
-
-def test_quote_url_accepted_and_needs_a_quote(tmp_path):
-    assert check(tmp_path, quote=GOOD, quote_url="https://example.org/branches#what") == []
-    errs = check(tmp_path, quote_url="https://example.org/branches")
-    assert len(errs) == 1 and "quote_url needs quote" in errs[0]
-
-
-# --- validator: exam.quotes --------------------------------------------------------------------
-
-def test_quote_is_optional_unless_required(tmp_path):
-    assert check(tmp_path) == []
-    assert check(tmp_path, quotes={**QUOTES, "required": False}) == []
-    must = {**QUOTES, "required": True}
-    errs = check(tmp_path, quotes=must)
-    assert len(errs) == 1 and "quote missing" in errs[0] and "x (t.json)" in errs[0]
-    errs = check(tmp_path, quotes=must, quote=GOOD)
-    assert len(errs) == 1 and "quote_url missing" in errs[0]
-    assert check(tmp_path, quotes=must, quote=GOOD, quote_url="https://example.org/b") == []
-
-
-def test_folder_keeps_quotes_of_another_source_out(tmp_path):
-    """The page shows one label and licence for all quotes, so a quote from elsewhere would carry a false licence."""
-    assert check(tmp_path, quotes={**QUOTES, "folder": "docs"}, quote=GOOD) == []
-    for other in ("doc", "law"):
-        errs = check(tmp_path, quotes={**QUOTES, "folder": other}, quote=GOOD)
-        assert len(errs) == 1 and f"sources/{other}/" in errs[0], errs
-    (tmp_path / "blog").mkdir()
-    (tmp_path / "blog" / "post.md").write_text(GOOD, encoding="utf-8")
-    (tmp_path / "docs" / "link.md").symlink_to(tmp_path / "blog" / "post.md")
-    errs = check(tmp_path, quotes={**QUOTES, "folder": "docs"}, src="source:docs/link.md", quote=GOOD)
-    assert len(errs) == 1 and "sources/docs/" in errs[0], errs
-
-
-def test_quote_without_config_is_a_clear_error(tmp_path):
-    errs = check(tmp_path, quotes=None, quote=GOOD)
-    assert len(errs) == 1 and "needs exam.quotes" in errs[0]
-
-
-def test_exam_without_quotes_is_checked_as_before(tmp_path):
-    assert check(tmp_path, quotes=None) == []
-
-
-@pytest.mark.parametrize("bad, msg", [
-    ([], "must be an object"), ("yes", "must be an object"),
-    ({**QUOTES, "requierd": True}, "unknown key(s) requierd"),
-    ({**QUOTES, "required": "yes"}, "'required' must be true or false"),
-    ({**QUOTES, "label": ""}, "'label'"), ({k: x for k, x in QUOTES.items() if k != "licence"}, "'licence'"),
-    ({**QUOTES, "licence_url": "http://example.org"}, "'licence_url'"),
-    ({**QUOTES, "version": 7}, "'version'"), ({**QUOTES, "folder": "a/b"}, "'folder'"), ({**QUOTES, "folder": ".."}, "'folder'"), ({**QUOTES, "checked": "01.01.2027"}, "'checked'"),
-    ({**QUOTES, "checked": "2027-02-30"}, "'checked'"),
-])
-def test_bad_quotes_config(tmp_path, bad, msg):
-    assert any(e.startswith("exam.quotes:") and msg in e for e in check(tmp_path, quotes=bad))
-
-
-def test_broken_config_is_reported_once_and_quotes_are_still_checked(tmp_path):
-    assert [e[:12] for e in check(tmp_path, quotes=[], quote=GOOD)] == ["exam.quotes:"]
-    errs = check(tmp_path, quotes=[], quote="This sentence stands in no file.")
-    assert len(errs) == 2 and "quote not found" in errs[1]
-
-
-def test_unreadable_source_is_an_error_not_a_crash(tmp_path, monkeypatch):
-    real = pathlib.Path.read_text
-    def deny(self, *a, **kw):
-        if self.name == "branches.md":
-            raise PermissionError(13, "Permission denied")
-        return real(self, *a, **kw)
-    monkeypatch.setattr(pathlib.Path, "read_text", deny)
-    errs = check(tmp_path, quote=GOOD)
-    assert len(errs) == 1 and "cannot be read" in errs[0]
-
-
-def test_label_and_licence_are_enough(tmp_path):
-    assert check(tmp_path, quotes={"label": "Docs", "licence": "public domain"}, quote=GOOD) == []
-
-
-# --- build -------------------------------------------------------------------------------------
-
-EVIL = "Tags like <b>this</b> stay text."
-
-
-def quote_exam(tmp_path, quotes=QUOTES):
+def make(tmp_path, cards, manifest=None, **exam):
     ex = tmp_path / "ex"
-    shutil.copytree(EX, ex, ignore=shutil.ignore_patterns("build"))
-    (ex / "sources" / "dummy.md").write_text(EVIL + "\n", encoding="utf-8")
-    exam = json.loads((ex / "exam.json").read_text(encoding="utf-8"))
-    if quotes is not None:
-        exam["quotes"] = quotes
-    (ex / "exam.json").write_text(json.dumps(exam), encoding="utf-8")
-    cf = ex / "cards" / "basics.json"
-    cards = json.loads(cf.read_text(encoding="utf-8"))
-    if quotes is not None:
-        cards[0].update(src="source:dummy.md", quote=EVIL, quote_url="https://example.org/a?b=1&c=2")
-    cf.write_text(json.dumps(cards), encoding="utf-8")
+    (ex / "cards").mkdir(parents=True)
+    (ex / "sources" / "k").mkdir(parents=True)
+    (ex / "sources" / "k" / "pods.txt").write_text(TEXT, encoding="utf-8")
+    cfg = {"id": "t", "title": "Test", "languages": ["en"], "ui_language": "en", "decks": {"core": "Core"}, "notes_dir": "notes",
+           "storage_key": "t-v1", "grading_prompt": "x", "quotes": "required", "notice": "Unofficial, not affiliated with Anyone.", **exam}
+    (ex / "exam.json").write_text(json.dumps({k: v for k, v in cfg.items() if v is not None}), encoding="utf-8")
+    (ex / "coverage.json").write_text(json.dumps({"domains": [{"id": "1", "title": "D", "tasks": [{"id": "1.1", "title": "T"}]}]}))
+    (ex / "cards" / "c.json").write_text(json.dumps(cards), encoding="utf-8")
+    (ex / "sources.json").write_text(json.dumps({"k/pods.txt": SRC} if manifest is None else manifest), encoding="utf-8")
     return ex
 
 
 def build(ex, *args):
-    return subprocess.run([sys.executable, str(BUILD_PY), str(ex), *args], capture_output=True, text=True)
+    return subprocess.run([sys.executable, str(ROOT / "engine" / "build.py"), str(ex), *args], capture_output=True, text=True)
 
 
-def test_build_counts_quotes(tmp_path):
-    ex = quote_exam(tmp_path)
+def test_build_embeds_quote_and_source_and_counts_licences(tmp_path):
+    ex = make(tmp_path, [card()])
     r = build(ex)
     assert r.returncode == 0, r.stderr
-    assert "quotes: 1 card(s) with a quote found in its source, 2 without" in r.stderr
-    m = json.loads((ex / "build" / "build.json").read_text(encoding="utf-8"))
-    assert m["quotes"] == {"with": 1, "without": 2}
+    m = json.loads((ex / "build" / "build.json").read_text())
+    assert m["quotes"] == 1 and m["by_license"] == {"CC BY 4.0": 1} and m["coverage"]["tasks"]["green"] == 1
+    page = (ex / "build" / "index.html").read_text(encoding="utf-8")
+    assert "examkitQuotes.html(c, " in page and "https://example.org/pods" in page
 
 
-def test_build_without_quotes_says_nothing_about_them(tmp_path):
-    ex = quote_exam(tmp_path, quotes=None)
-    r = build(ex)
-    assert r.returncode == 0 and "quotes:" not in r.stderr, r.stderr
-    assert "quotes" not in json.loads((ex / "build" / "build.json").read_text(encoding="utf-8"))
+@pytest.mark.parametrize("cards,kw,why", [
+    ([card(quote="A Pod is the biggest unit.")], {}, "word for word"),
+    ([card(src="guide:1.1")], {}, "src must be source:"),
+    ([card(covers=[])], {}, "covers missing"),
+    ([card(ctx="c", ctx_src="model")], {}, "'model' is not allowed"),
+    ([card(), card(id="pod2", q="What is a pod")], {}, "same question as pod"),
+    ([card(id=f"p{i}", q=f"Question {i}") for i in range(4)], {}, "backs 4 cards"),
+    ([card()], {"notice": None}, "exam.notice"),
+    ([card()], {"quotes": "maybe"}, "exam.quotes"),
+    ([card()], {"manifest": {}}, "not described in sources.json"),
+    ([card()], {"manifest": {"k/pods.txt": {**SRC, "license": "all rights reserved"}}}, "not on the list of checked licences"),
+    ([card()], {"manifest": {"k/pods.txt": {**SRC, "url": "javascript:x"}}}, "must start with https://")])
+def test_build_refuses(tmp_path, cards, kw, why):
+    r = build(make(tmp_path, cards, **kw), "--check")
+    assert r.returncode == 1 and why in r.stderr, r.stderr
 
 
-def test_changed_source_stops_the_build(tmp_path):
-    ex = quote_exam(tmp_path)
-    (ex / "sources" / "dummy.md").write_text("Tags like <b>this</b> never stay text.\n", encoding="utf-8")
-    r = build(ex)
-    assert r.returncode == 1 and "ex-basic-def (basics.json): quote not found" in r.stderr
-    assert not (ex / "build" / "index.html").exists()
-
-
-# --- browser -----------------------------------------------------------------------------------
-
-@pytest.mark.skipif(chrome.find_chrome() is None, reason="no headless Chrome found (set EXAMKIT_CHROME)")
-@pytest.mark.parametrize("quotes", [QUOTES, {"label": "Example Docs <i>x</i>", "licence": "public domain"}], ids=["full", "minimal"])
-def test_browser_shows_the_quote_on_the_back_only(tmp_path, quotes):
-    ex = quote_exam(tmp_path, quotes)
+def test_page_without_quotes_has_no_quote_code(tmp_path):
+    import shutil
+    ex = tmp_path / "ex"
+    shutil.copytree(ROOT / "example", ex, ignore=shutil.ignore_patterns("build"))
     assert build(ex).returncode == 0
-    html = (ex / "build" / "index.html").read_text(encoding="utf-8")
-    js = """
-    const Q = s => document.querySelector('#stage .quote ' + s);
-    d.dataset.front = String(!!document.querySelector('#stage .quote'));
-    document.getElementById('flip').click();
-    d.dataset.text = Q('blockquote').textContent;
-    d.dataset.lang = Q('blockquote').lang;
-    d.dataset.tags = String(!!Q('blockquote b'));
-    d.dataset.meta = Q('.qmeta').textContent;
-    d.dataset.links = JSON.stringify([...document.querySelectorAll('#stage .quote a')].map(a => [a.href, a.target, a.rel]));
-    document.querySelector('#stage [data-g="2"]').click();
-    document.getElementById('flip').click();
-    d.dataset.other = String(!!document.querySelector('#stage .card .solution:not(.flat) .quote'));
-    """
-    got = smoke(tmp_path, html, extra_js=js)
+    page = (ex / "build" / "index.html").read_text(encoding="utf-8")
+    assert "examkitQuotes" not in page and "quote_label" not in page
+
+
+@pytest.mark.skipif(not chrome.find_chrome(), reason="no Chrome found")
+def test_browser_shows_quote_link_licence_and_hides_empty_tabs(tmp_path):
+    ex = make(tmp_path, [card()])
+    assert build(ex).returncode == 0
+    got = smoke(tmp_path, (ex / "build" / "index.html").read_text(encoding="utf-8"), extra_js="""
+      document.getElementById('flip').click();
+      const f = document.querySelector('#stage .quote'), a = f.querySelectorAll('a');
+      d.dataset.quote = f.querySelector('blockquote').textContent;
+      d.dataset.link = a[0].href; d.dataset.licence = a[1].textContent;
+      d.dataset.notice = document.querySelector('.notice').textContent;
+      d.dataset.tabs = [...document.querySelectorAll('.tab')].filter(t => t.offsetParent).length;
+    """)
     assert json.loads(got["errors"]) == []
-    assert got["front"] == "false" and got["text"] == EVIL and got["tags"] == "false"
-    assert got["lang"] == "en-US" and "excerpt" in got["meta"]
-    source = ["https://example.org/a?b=1&c=2", "_blank", "noopener"]
-    if quotes is QUOTES:
-        assert "Example Docs" in got["meta"] and "CC BY 4.0" in got["meta"] and "abc1234" in got["meta"] and "2027-01-01" in got["meta"]
-        assert json.loads(got["links"]) == [source, [QUOTES["licence_url"], "_blank", "noopener"]]
-    else:
-        assert "Example Docs <i>x</i>" in got["meta"] and "public domain" in got["meta"] and "undefined" not in got["meta"]
-        assert json.loads(got["links"]) == [source]
-    assert got["other"] == "false"     # a card without a quote has no empty block
+    assert got["quote"] == "A Pod is the smallest unit." and got["link"] == "https://example.org/pods#:~:text=A%20Pod%20is%20the%20smallest%20unit."
+    assert got["licence"] == "CC BY 4.0" and got["tabs"] == "2" and "not affiliated" in got["notice"]
 
 
-@pytest.mark.skipif(chrome.find_chrome() is None, reason="no headless Chrome found (set EXAMKIT_CHROME)")
-def test_wide_formula_in_a_quote_scrolls_inside_its_block(tmp_path):
-    ex = quote_exam(tmp_path)
-    exam = json.loads((ex / "exam.json").read_text(encoding="utf-8"))
-    (ex / "exam.json").write_text(json.dumps({**exam, "math": "mathjax"}), encoding="utf-8")
+@pytest.mark.parametrize("source, quote, ok", [
+    ("It is false that: Operators may fly above 400 feet.", "Operators may fly above 400 feet.", False),
+    ("The pilot may fly over people; except that this is prohibited without a waiver.", "The pilot may fly over people;", False),
+    ("You may fly at night according to Sec. 107.29 only with lights.", "You may fly at night according to Sec.", False),
+    ("Do not assume, e.g. Pods may run as root in this cluster.", "Pods may run as root in this cluster.", False),
+    ("Der Vertrag gilt bis zum 31. Dezember nicht.", "Der Vertrag gilt bis zum 31.", False),
+    ("- Shared storage: Containers in a Pod can share files. It can be hard.", "Containers in a Pod can share files.", True),
+    ("The server exposes the API. kube-apiserver is designed to scale.", "kube-apiserver is designed to scale.", True),
+    ("Er gilt bis 1990. Danach gilt der neue Vertrag.", "Danach gilt der neue Vertrag.", True),
+])
+def test_passage_must_start_and_end_at_a_border(source, quote, ok):
+    assert (q.check_quote(quote, source) is None) is ok
+
+
+def test_review_notes_point_at_risky_gaps(tmp_path):
+    (tmp_path / "sources" / "k").mkdir(parents=True)
+    (tmp_path / "sources" / "k" / "a.txt").write_text(
+        "# A\nFirst rule is this one. Dies gilt nicht im Notfall. Second rule is that one.\n## B\nThird rule is another one.\n", encoding="utf-8")
+    c = lambda t: {"id": "x", "src": "source:k/a.txt", "quote": t}
+    assert q.review_notes([c("First rule is this one. […] Second rule is that one.")], tmp_path) == [("x", "[…] skips: Dies gilt nicht im Notfall")]
+    assert q.review_notes([c("Second rule is that one. […] Third rule is another one.")], tmp_path) == [("x", "[…] crosses a heading")]
+    assert q.review_notes([c("First rule is this one.")], tmp_path) == [("x", "goes on with: Dies gilt nicht im Notfall")]
+
+
+# --- exact words, letters and lines ---
+
+@pytest.mark.parametrize("source, quote", [
+    ("Guests are unable to push to a protected branch.", "able to push to a protected branch."),
+    ("It does not affect the main branch.", "It does not affect the main bran"),
+    ("Only non-admin users can push to main.", "admin users can push to main."),
+    ("You get 1.5 GB of free storage.", "5 GB of free storage."),
+    ("The limit for files is 2.5 GB.", "The limit for files is 2"),
+    ("You can\u2019t push to this branch.", "t push to this branch."),
+    ("A branch is a parallel version.", "a branch is a parallel version."),
+    ("A branch is a parallel version.", "A branch is a parallel version!"),
+    ("Use snake_case_names for all files.", "Use snakecasenames for all files."),
+])
+def test_part_of_a_word_or_other_letters_are_refused(source, quote):
+    assert q.check_quote(quote, source)
+
+
+def test_deleting_any_inner_word_is_noticed():
+    words = "A branch is a parallel version of a repository.".split()
+    for i in range(1, len(words) - 1):
+        assert q.check_quote(" ".join(words[:i] + words[i + 1:]), " ".join(words)), i
+
+
+def test_same_letters_in_another_unicode_form_match():
+    assert q.check_quote("Das Repository geh\u00f6rt dir allein.", "Das Repository geho\u0308rt dir allein.") is None
+
+
+def test_short_quote_only_as_a_whole_line():
+    assert q.check_quote("Bundesrecht bricht Landesrecht.", "# Art 31\nBundesrecht bricht Landesrecht.") is None
+    assert "at least 4 words" in q.check_quote("Bundesrecht bricht Landesrecht.", "So ist es. Bundesrecht bricht Landesrecht. Immer.")
+
+
+def test_lines_of_the_source_stay_apart():
+    text = "Guests can not\n- Members can push to every branch\n- Admins can do more"
+    assert q.shown("Guests can not - Members can push to every branch", text) == "Guests can not\n- Members can push to every branch"
+    assert q.shown("Guests can not […] Admins can do more", text) == "Guests can not […] Admins can do more"
+
+
+@pytest.mark.parametrize("bad", ["http://example.org/a", "https://", 'https://x.org/"onclick', "https://x.org/a b", "https://x.org/<b>", 3, ""])
+def test_links_of_a_source_must_be_clean_https(tmp_path, bad):
+    ex = make(tmp_path, [card()], {"k/pods.txt": {**SRC, "url": bad}})
+    assert any("sources.json k/pods.txt: url" in e for e in q.load_manifest(ex)[1])
+
+
+def test_source_that_is_not_text_is_an_error_not_a_crash(tmp_path):
+    ex = make(tmp_path, [card()])
+    (ex / "sources" / "k" / "pods.txt").write_bytes(b"%PDF\xff\xfe")
+    r = build(ex, "--check")
+    assert r.returncode == 1 and "cannot be read as UTF-8" in r.stderr and "Traceback" not in r.stderr
+
+
+def test_a_file_outside_sources_is_never_read(tmp_path):
+    ex = make(tmp_path, [card(src="source:../secret.txt", quote="This sentence stands in no file.")])
+    (ex / "secret.txt").write_text("other text", encoding="utf-8")
+    r = build(ex, "--check")
+    assert r.returncode == 1 and "escape" in r.stderr and "word for word" not in r.stderr.split("escape", 1)[1]
+
+
+def test_quote_without_config_and_old_config_are_clear_errors(tmp_path):
+    r = build(make(tmp_path / "a", [card(ctx="c", ctx_src="source")], quotes=None), "--check")
+    assert r.returncode == 1 and "quote needs exam.quotes" in r.stderr
+    r = build(make(tmp_path / "b", [card(quote_url="https://example.org")], quotes={"label": "Docs", "licence": "CC BY 4.0"}), "--check")
+    assert r.returncode == 1 and "describe each quoted file in sources.json" in r.stderr
+
+
+@pytest.mark.skipif(not chrome.find_chrome(), reason="no Chrome found")
+def test_browser_breaks_lines_sets_language_and_scrolls_wide_formulas(tmp_path):
+    ex = make(tmp_path, [card(quote="- Running the unit tests 1. Building the image", a="Both.")], math="mathjax")
     assert build(ex).returncode == 0
-    js = """
-    document.getElementById('flip').click();
-    const el = document.querySelector('#stage .quote blockquote'), f = document.createElement('span');
-    f.style.cssText = 'display:inline-block;width:3000px;height:20px'; el.append(f);
-    d.dataset.scrolls = String(el.scrollWidth >= 3000 && getComputedStyle(el).overflowX === 'auto');
-    d.dataset.pagewide = String(document.documentElement.scrollWidth > document.documentElement.clientWidth);
-    """
-    got = smoke(tmp_path, (ex / "build" / "index.html").read_text(encoding="utf-8"), extra_js=js)
+    got = smoke(tmp_path, (ex / "build" / "index.html").read_text(encoding="utf-8"), extra_js="""
+      document.getElementById('flip').click();
+      const b = document.querySelector('#stage .quote blockquote');
+      d.dataset.text = JSON.stringify(b.textContent); d.dataset.lang = b.lang; d.dataset.ws = getComputedStyle(b).whiteSpace;
+      d.dataset.link = document.querySelector('#stage .quote a').href;
+      const f = document.createElement('span'); f.style.cssText = 'display:inline-block;width:3000px;height:20px'; b.append(f);
+      d.dataset.scrolls = String(b.scrollWidth >= 3000 && getComputedStyle(b).overflowX === 'auto');
+      d.dataset.pagewide = String(document.documentElement.scrollWidth > document.documentElement.clientWidth);
+    """)
+    assert json.loads(got["text"]) == "Running the unit tests\n1. Building the image" and got["lang"] == "en-US" and got["ws"].startswith("pre-line")
     assert got["scrolls"] == "true" and got["pagewide"] == "false"
+    assert "Running%20the%20unit%20tests" in got["link"]
+
+
+REPORT = "https://github.com/owner/repo/issues/new"
+
+
+def test_report_url_must_be_an_https_address(tmp_path):
+    for bad in ("http://example.org/new", "javascript:alert(1)", 'https://example.org/"x', 5):
+        r = build(make(tmp_path / str(abs(hash(str(bad)))), [card()], report_url=bad))
+        assert r.returncode != 0 and "exam.report_url" in r.stderr, bad
+
+
+@pytest.mark.skipif(not chrome.find_chrome(), reason="no Chrome found")
+def test_browser_report_link_names_the_card_on_both_sides(tmp_path):
+    ex = make(tmp_path, [card(q='What is a "Pod" & why?')], report_url=REPORT)
+    r = build(ex)
+    assert r.returncode == 0, r.stderr
+    got = smoke(tmp_path, (ex / "build" / "index.html").read_text(encoding="utf-8"), extra_js="""
+      const link = () => document.querySelector('#stage a.reportlink');
+      d.dataset.front = link().href; d.dataset.box = String(document.querySelector('#rep'));
+      document.getElementById('flip').click();
+      d.dataset.back = link().href; d.dataset.rel = link().rel;
+    """)
+    assert json.loads(got["errors"]) == [] and got["front"] == got["back"] and got["box"] == "null"
+    url = urllib.parse.urlsplit(got["front"])
+    sent = urllib.parse.parse_qs(url.query)
+    assert got["front"].startswith(REPORT + "?") and "noopener" in got["rel"]
+    assert "pod" in sent["title"][0] and 'What is a "Pod" & why?' in sent["body"][0]
+
+
+@pytest.mark.skipif(not chrome.find_chrome(), reason="no Chrome found")
+def test_browser_without_report_url_the_note_for_claude_stays(tmp_path):
+    ex = make(tmp_path, [card()])
+    assert build(ex).returncode == 0
+    got = smoke(tmp_path, (ex / "build" / "index.html").read_text(encoding="utf-8"),
+                extra_js="d.dataset.n = [!!document.querySelector('#rep'), !!document.querySelector('a.reportlink')].join();")
+    assert json.loads(got["errors"]) == [] and got["n"] == "true,false"

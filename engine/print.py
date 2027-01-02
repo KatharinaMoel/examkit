@@ -26,10 +26,10 @@ import urllib.parse
 
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
+from engine import assets  # noqa: E402
 from engine import chrome as chrome_mod  # noqa: E402
 from engine import notes as notes_mod  # noqa: E402
 
-MERMAID_URL = "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"
 XREF_RE = re.compile(r'<a href="#note-[^"]*">(.*?)</a>', re.S)
 LEAD_H1_RE = re.compile(r"\A\s*<h1[^>]*>(.*?)</h1>\s*", re.S)
 IMG_SRC_RE = re.compile(r'(<img\b[^>]*?\bsrc=")([^"]*)(")', re.I)
@@ -70,13 +70,13 @@ MERMAID_JS = """<script src="%s"></script>
 <script>
 (function(){
   function warn(msg){ var p = document.createElement('p'); p.className = 'warn'; p.textContent = msg; document.body.insertBefore(p, document.body.firstChild); document.documentElement.dataset.mermaid = 'failed'; }
-  if (typeof mermaid === 'undefined') { warn('Diagrams not rendered: mermaid.js did not load (no network?). The diagram source is printed instead.'); return; }
+  if (typeof mermaid === 'undefined') { warn('Diagrams not rendered: mermaid.min.js is missing next to this page. The diagram source is printed instead.'); return; }
   mermaid.initialize({startOnLoad:false, theme:'neutral', securityLevel:'strict'});
   mermaid.run({querySelector:'pre.mermaid'}).then(function(){ document.documentElement.dataset.mermaid = 'done'; })
     .catch(function(e){ warn('Diagrams not rendered: ' + e); });
 })();
 </script>
-""" % MERMAID_URL
+""" % assets.MERMAID
 
 # MathJax typesets the whole page on load; data-mathjax tells a DOM dump whether it finished.
 MATHJAX_JS = """<script>
@@ -176,6 +176,9 @@ def write_html(exam_dir, exam, groups, stamp, notes_dir=None):
     for old in (out / "assets", out / ".chrome-profile"):
         shutil.rmtree(old, ignore_errors=True)
     ps = parts(exam, groups)
+    if any(MERMAID_BLOCK_RE.search(p["html"]) for p in ps):
+        assets.write_licences(out)
+        assets.copy_mermaid(out)   # Flatpak Chrome sees only this folder
     if notes_dir is not None:
         for p in ps:
             for w in localize_images(p, notes_dir, out):

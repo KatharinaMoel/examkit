@@ -4,6 +4,8 @@ exams/*
 **/build/
 **/sources/
 !example/sources/
+# openly licensed text snapshots behind the public trainers (licence per file in sources.json)
+!trainers/*/sources/
 __pycache__/
 *.pyc
 .pytest_cache/

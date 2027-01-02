@@ -1,0 +1,9 @@
+# Viewing traffic to a repository
+Anyone with push access to a repository can view its traffic, including full clones (not fetches), visitors from the past 14 days, referring sites, and popular content in the traffic graph.
+You can navigate to referring sites, excluding search engines and GitHub itself, from the links the specific paths were referred from. The popular content links to the specific content that generated traffic.
+Referring sites and popular content are ordered by views and unique visitors. Full clones and visitor information update hourly, while referring sites and popular content sections update daily. All data in the traffic graph uses the UTC+0 timezone, regardless of your location.
+You can hover over a specific day in the traffic graph to view the exact data for that day.
+## Accessing the traffic graph
+1. On GitHub, navigate to the main page of the repository.
+1. Under your repository name, click graph Insights.
+1. In the left sidebar, click Traffic.

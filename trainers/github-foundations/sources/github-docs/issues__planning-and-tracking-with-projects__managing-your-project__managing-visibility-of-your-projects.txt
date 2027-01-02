@@ -1,0 +1,15 @@
+# Managing visibility of your projects
+Learn about setting your project to private or public visibility.
+## About project visibility
+Project visibility can be set to public or private. For public projects, everyone on the internet can view the project. For private projects, only users granted at least read access can see the project.
+Only the project visibility is affected; to view an item on the project, someone must have the required permissions for the repository that the item belongs to. Only people with access to a private repository will be able to view project items from that private repository.
+Project admins and organization owners can control project visibility. Organization owners can restrict the ability to change project visibility to just organization owners.
+In private organization-owned projects, the avatars of users who are current making updates to the project are displayed in the project UI.
+Project admins can also manage write and admin access to their project and control read access for individual users. For more information, see Managing access to your projects.
+## Changing project visibility
+1. Navigate to your project.
+1. In the top-right, click More options to open the menu.
+1. In the menu, click gear Settings to access the project settings.
+1. Next to Visibility in the "Danger zone", select Private or Public.
+## Further reading
+- Allowing project visibility changes in your organization

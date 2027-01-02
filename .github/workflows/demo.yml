@@ -1,4 +1,4 @@
-# Tests on every push and pull request; the public demo (demo/) goes to GitHub Pages from main.
+# Tests on every push and pull request; the public demo (demo/) and the trainers (trainers/) go to GitHub Pages from main.
 # example/ is the small test fixture and is only built as a check.
 # Pages must be enabled once in the repository settings with source "GitHub Actions".
 name: demo
@@ -33,6 +33,18 @@ jobs:
         run: python3 engine/build.py demo
       - name: print pack of the demo (the plan's download link points to print/00-complete.pdf)
         run: python3 engine/print.py demo
+      - name: public trainers (a quote that is not word for word in its source stops the job) under /trainers/
+        run: |
+          python3 engine/site.py trainers
+          cp -r trainers/build demo/build/trainers
+      - name: privacy page with the owner's details from repository secrets; on main a missing one stops the job before anything goes online
+        env:
+          PRIVACY_NAME: ${{ github.ref == 'refs/heads/main' && secrets.PRIVACY_NAME || '' }} # pull requests get no details
+          PRIVACY_ADDRESS: ${{ github.ref == 'refs/heads/main' && secrets.PRIVACY_ADDRESS || '' }}
+          PRIVACY_EMAIL: ${{ github.ref == 'refs/heads/main' && secrets.PRIVACY_EMAIL || '' }}
+          PRIVACY_AUTHORITY: ${{ github.ref == 'refs/heads/main' && secrets.PRIVACY_AUTHORITY || '' }}
+        run: |
+          if [ "$GITHUB_REF" = refs/heads/main ]; then python3 engine/privacy.py demo/build --strict; else python3 engine/privacy.py demo/build; fi
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: demo/build

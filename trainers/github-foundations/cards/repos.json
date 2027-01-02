@@ -1,0 +1,889 @@
+[
+ {
+  "id": "ghf-readme-content",
+  "deck": "repos",
+  "q": "A visitor opens your repository for the first time. Which questions does a README typically answer?",
+  "a": "What the project does, why it is useful, how to get started, where to get help, and who maintains and contributes to it.",
+  "key": [
+   "what and why",
+   "how to start",
+   "help",
+   "maintainers"
+  ],
+  "quote": "A README is often the first item a visitor will see when visiting your repository. README files typically include information on: - What the project does - Why the project is useful - How users can get started with the project - Where users can get help with your project - Who maintains and contributes to the project",
+  "src": "source:github-docs/repositories__managing-your-repositorys-settings-and-features__customizing-your-repository__about-readmes.txt",
+  "p": 1,
+  "covers": [
+   "2.1"
+  ]
+ },
+ {
+  "id": "ghf-readme-locations",
+  "deck": "repos",
+  "q": "A repository has one README in the root directory and another in .github. Which one does GitHub show, and what is the full order of locations?",
+  "a": "The one in .github. The order is: .github directory, then the root directory, then the docs directory.",
+  "key": [
+   ".github first",
+   "then root",
+   "then docs"
+  ],
+  "quote": "If a repository contains more than one README file, then the file shown is chosen from locations in the following order: the .github directory, then the repository's root directory, and finally the docs directory.",
+  "src": "source:github-docs/repositories__managing-your-repositorys-settings-and-features__customizing-your-repository__about-readmes.txt",
+  "p": 3,
+  "covers": [
+   "2.1"
+  ]
+ },
+ {
+  "id": "ghf-readme-profile",
+  "deck": "repos",
+  "q": "How do you get a README to appear on your own profile page?",
+  "a": "Put a README file in the root of a public repository that has the same name as your username.",
+  "key": [
+   "public repository",
+   "named like your username",
+   "README in root"
+  ],
+  "quote": "If you add a README file to the root of a public repository with the same name as your username, that README will automatically appear on your profile page.",
+  "src": "source:github-docs/repositories__managing-your-repositorys-settings-and-features__customizing-your-repository__about-readmes.txt",
+  "p": 2,
+  "covers": [
+   "2.1"
+  ]
+ },
+ {
+  "id": "ghf-license-missing",
+  "deck": "repos",
+  "q": "You publish code in a public GitHub repository without a license. What may others do with it?",
+  "a": "The default copyright laws apply: you retain all rights, and no one may reproduce, distribute or create derivative works from your work. Under the Terms of Service, other GitHub.com users may still view and fork the public repository.",
+  "key": [
+   "default copyright",
+   "all rights with you",
+   "others may view and fork"
+  ],
+  "quote": "However, without a license, the default copyright laws apply, meaning that you retain all rights to your source code and no one may reproduce, distribute, or create derivative works from your work. […] If you publish your source code in a public repository on GitHub, according to the Terms of Service, other users of GitHub.com have the right to view and fork your repository.",
+  "src": "source:github-docs/repositories__managing-your-repositorys-settings-and-features__customizing-your-repository__licensing-a-repository.txt",
+  "p": 1,
+  "covers": [
+   "2.1"
+  ]
+ },
+ {
+  "id": "ghf-license-open-source",
+  "deck": "repos",
+  "q": "What may others do with the project in your repository if you give it an open source license?",
+  "a": "Freely use, change and distribute it.",
+  "key": [
+   "use",
+   "change",
+   "distribute"
+  ],
+  "quote": "Open source licenses enable others to freely use, change, and distribute the project in your repository.",
+  "src": "source:github-docs/communities__setting-up-your-project-for-healthy-contributions__adding-a-license-to-a-repository.txt",
+  "p": 1,
+  "covers": [
+   "2.1"
+  ]
+ },
+ {
+  "id": "ghf-license-file-location",
+  "deck": "repos",
+  "q": "Where do most people put the license text of a repository?",
+  "a": "In a file named LICENSE.txt, LICENSE.md or LICENSE.rst in the root of the repository.",
+  "key": [
+   "LICENSE file",
+   "repository root"
+  ],
+  "quote": "Most people place their license text in a file named LICENSE.txt (or LICENSE.md or LICENSE.rst) in the root of the repository; here's an example from Hubot.",
+  "src": "source:github-docs/repositories__managing-your-repositorys-settings-and-features__customizing-your-repository__licensing-a-repository.txt",
+  "p": 2,
+  "covers": [
+   "2.1"
+  ]
+ },
+ {
+  "id": "ghf-contributing-shown-when",
+  "deck": "repos",
+  "q": "When does a contributor get to see a link to your contribution guidelines?",
+  "a": "When opening a pull request or creating an issue.",
+  "key": [
+   "opening a pull request",
+   "creating an issue"
+  ],
+  "quote": "To help your project contributors do good work, you can add a file with contribution guidelines to your project repository's root, docs, or .github folder. When someone opens a pull request or creates an issue, they will see a link to that file.",
+  "src": "source:github-docs/communities__setting-up-your-project-for-healthy-contributions__setting-guidelines-for-repository-contributors.txt",
+  "p": 1,
+  "covers": [
+   "2.1"
+  ]
+ },
+ {
+  "id": "ghf-codeowners-auto-review",
+  "deck": "repos",
+  "q": "What does a CODEOWNERS file trigger when someone opens a pull request?",
+  "a": "The owners of the modified code are automatically requested for review. This does not happen for draft pull requests.",
+  "key": [
+   "automatic review request",
+   "not for drafts"
+  ],
+  "quote": "Code owners are automatically requested for review when someone opens a pull request that modifies code that they own. Code owners are not automatically requested to review draft pull requests.",
+  "src": "source:github-docs/repositories__managing-your-repositorys-settings-and-features__customizing-your-repository__about-code-owners.txt",
+  "p": 1,
+  "covers": [
+   "2.1"
+  ]
+ },
+ {
+  "id": "ghf-codeowners-permission",
+  "deck": "repos",
+  "q": "You list a colleague as code owner, but no review request arrives. Which permission must a code owner have?",
+  "a": "Write permissions for the repository.",
+  "key": [
+   "write permissions"
+  ],
+  "quote": "The people you choose as code owners must have write permissions for the repository.",
+  "src": "source:github-docs/repositories__managing-your-repositorys-settings-and-features__customizing-your-repository__about-code-owners.txt",
+  "p": 2,
+  "covers": [
+   "2.1"
+  ]
+ },
+ {
+  "id": "ghf-codeowners-multiple",
+  "deck": "repos",
+  "q": "Two code owners are listed for a file and code owner review is required. Must both approve?",
+  "a": "No. An approval from any of the owners is sufficient.",
+  "key": [
+   "one approval is enough"
+  ],
+  "quote": "When reviews from code owners are required, an approval from any of the owners is sufficient to meet this requirement.",
+  "src": "source:github-docs/repositories__managing-your-repositorys-settings-and-features__customizing-your-repository__about-code-owners.txt",
+  "p": 3,
+  "covers": [
+   "2.1"
+  ]
+ },
+ {
+  "id": "ghf-security-md",
+  "deck": "repos",
+  "q": "Someone finds a vulnerability in your project. Which file tells them how to report it?",
+  "a": "The SECURITY.md file. It provides instructions on how to report security vulnerabilities and encourages responsible disclosure.",
+  "key": [
+   "SECURITY.md"
+  ],
+  "quote": "The SECURITY.md file provides instructions to collaborators on how to report security vulnerabilities found in your project and encourages responsible disclosure.",
+  "src": "source:github-docs/repositories__creating-and-managing-repositories__best-practices-for-repositories.txt",
+  "p": 1,
+  "covers": [
+   "2.1"
+  ]
+ },
+ {
+  "id": "ghf-default-health-files",
+  "deck": "repos",
+  "q": "Your account owns 30 repositories and you want the same CONTRIBUTING file for all of them. How can you avoid 30 copies?",
+  "a": "Put default community health files in a public repository called .github. GitHub uses them for any repository of the account that has no file of that type of its own.",
+  "key": [
+   "public .github repository",
+   "used where own file is missing"
+  ],
+  "quote": "You can create default community health files, such as CONTRIBUTING and CODE_OF_CONDUCT. Default files will be used for any repository owned by the account that does not contain its own file of that type. […] You can add default community health files to a repository called .github. The .github repository must be public.",
+  "src": "source:github-docs/communities__setting-up-your-project-for-healthy-contributions__creating-a-default-community-health-file.txt",
+  "p": 3,
+  "covers": [
+   "2.1"
+  ]
+ },
+ {
+  "id": "ghf-repo-visibility",
+  "deck": "repos",
+  "q": "Who can access a public repository, and who a private one?",
+  "a": "Public: everyone on the internet. Private: only you, people you explicitly share access with and, for organization repositories, certain organization members.",
+  "key": [
+   "public: everyone",
+   "private: you and invited people"
+  ],
+  "quote": "Public repositories are accessible to everyone on the internet. - Private repositories are only accessible to you, people you explicitly share access with, and, for organization repositories, certain organization members.",
+  "src": "source:github-docs/repositories__creating-and-managing-repositories__about-repositories.txt",
+  "p": 1,
+  "covers": [
+   "6.4"
+  ]
+ },
+ {
+  "id": "ghf-template-vs-fork",
+  "deck": "repos",
+  "q": "You want to start a new project from an existing repository. What is different about the commit history if you use a template instead of a fork?",
+  "a": "A fork includes the entire commit history of the parent repository. A repository created from a template starts with a single commit.",
+  "key": [
+   "fork: full history",
+   "template: one commit"
+  ],
+  "quote": "A new fork includes the entire commit history of the parent repository, while a repository created from a template starts with a single commit.",
+  "src": "source:github-docs/repositories__creating-and-managing-repositories__creating-a-repository-from-a-template.txt",
+  "p": 1,
+  "covers": [
+   "2.2"
+  ]
+ },
+ {
+  "id": "ghf-template-who",
+  "deck": "repos",
+  "q": "Your repository is a template. Who can create new repositories from it, and what is copied?",
+  "a": "Anyone with access to the template repository. The directory structure and files are copied from the default branch, and from all branches only if you select \"Include all branches\".",
+  "key": [
+   "anyone with access",
+   "default branch: structure and files",
+   "all branches only if selected"
+  ],
+  "quote": "Anyone with access to the template repository can create a new repository based on the template with the same directory structure, branches, and files. […] You can choose to include the directory structure and files from only the default branch of the template repository or to include all branches. […] Optionally, to include the directory structure and files from all branches in the template, and not just the default branch, select Include all branches.",
+  "src": "source:github-docs/repositories__creating-and-managing-repositories__creating-a-repository-from-a-template.txt",
+  "p": 2,
+  "covers": [
+   "2.2"
+  ]
+ },
+ {
+  "id": "ghf-new-repo-prefill",
+  "deck": "repos",
+  "q": "Which three items can you add when creating a new repository on GitHub without a template?",
+  "a": "A README, a .gitignore file and a software license.",
+  "key": [
+   "README",
+   ".gitignore",
+   "license"
+  ],
+  "quote": "If you're not using a template, there are a number of optional items you can pre-populate your repository with. […] You can create a README, which is a document describing your project. […] You can create a .gitignore file, which is a set of ignore rules. For more information, see Ignoring files. - You can choose to add a software license for your project.",
+  "src": "source:github-docs/repositories__creating-and-managing-repositories__creating-a-new-repository.txt",
+  "p": 1,
+  "covers": [
+   "2.2"
+  ]
+ },
+ {
+  "id": "ghf-new-repo-import-empty",
+  "deck": "repos",
+  "q": "You want to import an existing repository to GitHub. Why should you not add a README or license while creating the new one?",
+  "a": "Because you may introduce a merge conflict.",
+  "key": [
+   "possible merge conflict"
+  ],
+  "quote": "If you're not using a template, there are a number of optional items you can pre-populate your repository with. If you're importing an existing repository to GitHub, don't choose any of these options, as you may introduce a merge conflict. […] You can create a README, which is a document describing your project. For more information, see About the repository README file. - You can create a .gitignore file, which is a set of ignore rules. For more information, see Ignoring files. - You can choose to add a software license for your project.",
+  "src": "source:github-docs/repositories__creating-and-managing-repositories__creating-a-new-repository.txt",
+  "p": 3,
+  "covers": [
+   "2.2"
+  ]
+ },
+ {
+  "id": "ghf-repo-owners",
+  "deck": "repos",
+  "q": "Who can own a repository on GitHub?",
+  "a": "You can own repositories individually or share ownership with other people in an organization.",
+  "key": [
+   "individual",
+   "organization"
+  ],
+  "quote": "You can own repositories individually, or you can share ownership of repositories with other people in an organization.",
+  "src": "source:github-docs/repositories__creating-and-managing-repositories__about-repositories.txt",
+  "p": 2,
+  "covers": [
+   "2.2"
+  ]
+ },
+ {
+  "id": "ghf-default-branch-change",
+  "deck": "repos",
+  "q": "What do you need to change the default branch of a repository?",
+  "a": "More than one branch in the repository and admin access to it.",
+  "key": [
+   "more than one branch",
+   "admin access"
+  ],
+  "quote": "To change the default branch, your repository must have more than one branch. […] Additionally, you need to have admin access to a repository to change the default branch.",
+  "src": "source:github-docs/repositories__configuring-branches-and-merges-in-your-repository__managing-branches-in-your-repository__changing-the-default-branch.txt",
+  "p": 2,
+  "covers": [
+   "2.2"
+  ]
+ },
+ {
+  "id": "ghf-default-branch-name",
+  "deck": "repos",
+  "q": "What is the default branch of a new GitHub repository called?",
+  "a": "By default it is named main.",
+  "key": [
+   "main"
+  ],
+  "quote": "By default, GitHub names the default branch main in any new repository.",
+  "src": "source:github-docs/pull-requests__reference__branches.txt",
+  "p": 3,
+  "covers": [
+   "2.2"
+  ]
+ },
+ {
+  "id": "ghf-fork-vs-branch",
+  "deck": "repos",
+  "q": "What is the basic difference between a fork and a branch?",
+  "a": "A branch is part of one repository. A fork is a separate repository with its own settings and collaboration space.",
+  "key": [
+   "branch: inside a repository",
+   "fork: separate repository"
+  ],
+  "quote": "A branch is part of one repository. A fork is a separate repository with its own settings and collaboration space.",
+  "src": "source:github-docs/pull-requests__reference__forks.txt",
+  "p": 1,
+  "covers": [
+   "2.2"
+  ]
+ },
+ {
+  "id": "ghf-rename-repo",
+  "deck": "repos",
+  "q": "You rename a repository. Do old links and git push to the old address still work, and what should you still do?",
+  "a": "Yes. Web traffic is redirected, except for project site URLs, and git clone, fetch and push to the previous location continue to function. Updating local clones to the new URL is still strongly recommended.",
+  "key": [
+   "redirects",
+   "except project site URLs",
+   "update local clones"
+  ],
+  "quote": "When you rename a repository, all existing information, with the exception of project site URLs, is automatically redirected to the new name, including: […] In addition to redirecting web traffic, all git clone, git fetch, or git push operations targeting the previous location will continue to function as if made on the new location. However, to reduce confusion, we strongly recommend updating any existing local clones to point to the new repository URL.",
+  "src": "source:github-docs/repositories__creating-and-managing-repositories__renaming-a-repository.txt",
+  "p": 2,
+  "covers": [
+   "2.2"
+  ]
+ },
+ {
+  "id": "ghf-private-to-public",
+  "deck": "repos",
+  "q": "You make a private repository public. Who can then see the code, and who can fork the repository?",
+  "a": "Everyone who can visit GitHub.com can see the code, and anyone can fork the repository.",
+  "key": [
+   "code visible to everyone",
+   "anyone can fork"
+  ],
+  "quote": "Changing from private to public - The code will be visible to everyone who can visit GitHub.com. - Anyone can fork your repository.",
+  "src": "source:github-docs/repositories__managing-your-repositorys-settings-and-features__managing-repository-settings__setting-repository-visibility.txt",
+  "p": 3,
+  "covers": [
+   "6.4"
+  ]
+ },
+ {
+  "id": "ghf-file-limit-browser",
+  "deck": "repos",
+  "q": "How large may a file be if you add it to a repository through the browser, and how large via the command line?",
+  "a": "25 MiB per file in the browser, up to 100 MiB per file via the command line.",
+  "key": [
+   "browser: 25 MiB",
+   "command line: 100 MiB"
+  ],
+  "quote": "Files that you add to a repository via a browser are limited to 25 MiB per file. You can add larger files, up to 100 MiB each, via the command line.",
+  "src": "source:github-docs/repositories__working-with-files__managing-files__adding-a-file-to-a-repository.txt",
+  "p": 1,
+  "covers": [
+   "2.3"
+  ]
+ },
+ {
+  "id": "ghf-file-over-100",
+  "deck": "repos",
+  "q": "You need to track a 300 MiB file in a repository. What happens with a normal push, and what do you use instead?",
+  "a": "GitHub blocks files larger than 100 MiB. To track files beyond this limit you must use Git Large File Storage (Git LFS).",
+  "key": [
+   "blocked above 100 MiB",
+   "Git LFS"
+  ],
+  "quote": "GitHub blocks files larger than 100 MiB. To track files beyond this limit, you must use Git Large File Storage (Git LFS).",
+  "src": "source:github-docs/repositories__working-with-files__managing-large-files__about-large-files-on-github.txt",
+  "p": 1,
+  "covers": [
+   "2.3"
+  ]
+ },
+ {
+  "id": "ghf-lfs-pointer",
+  "deck": "repos",
+  "q": "What does the repository contain for a file managed by Git LFS?",
+  "a": "Not the file itself but a reference: a pointer file that refers to the actual file, which is stored somewhere else.",
+  "key": [
+   "pointer file",
+   "actual file elsewhere"
+  ],
+  "quote": "Git LFS handles large files by storing references to the file in the repository, but not the actual file itself. To work around Git's architecture, Git LFS creates a pointer file which acts as a reference to the actual file (which is stored somewhere else).",
+  "src": "source:github-docs/repositories__working-with-files__managing-large-files__about-git-large-file-storage.txt",
+  "p": 3,
+  "covers": [
+   "2.3"
+  ]
+ },
+ {
+  "id": "ghf-file-commit-default",
+  "deck": "repos",
+  "q": "You edit a file on GitHub while on the default branch. Where should the commit go, and what do you do next?",
+  "a": "To a new branch. Then create a pull request.",
+  "key": [
+   "new branch",
+   "pull request"
+  ],
+  "quote": "Below the commit message fields, decide whether to add your commit to the current branch or to a new branch. If your current branch is the default branch, you should choose to create a new branch for your commit and then create a pull request.",
+  "src": "source:github-docs/repositories__working-with-files__managing-files__editing-files.txt",
+  "p": 1,
+  "covers": [
+   "2.3"
+  ]
+ },
+ {
+  "id": "ghf-file-delete-sensitive",
+  "deck": "repos",
+  "q": "You deleted a file with a password from your repository. Is the password gone?",
+  "a": "No. The data is still available in the Git history. To remove it completely from GitHub, you must remove the file from the repository’s history.",
+  "key": [
+   "still in Git history",
+   "remove from history"
+  ],
+  "quote": "If the file or directory you deleted contains sensitive data, the data will still be available in the repository's Git history. To completely remove the file from GitHub, you must remove the file from your repository's history.",
+  "src": "source:github-docs/repositories__working-with-files__managing-files__deleting-files-in-a-repository.txt",
+  "p": 1,
+  "covers": [
+   "2.3"
+  ]
+ },
+ {
+  "id": "ghf-file-edit-foreign",
+  "deck": "repos",
+  "q": "You edit a file in another user’s repository on GitHub, where you cannot commit directly. Which two things does GitHub use to get your change to the owner?",
+  "a": "A fork of the repository that holds your change, and a pull request that proposes it.",
+  "key": [
+   "fork",
+   "pull request"
+  ],
+  "quote": "When you edit a file in another user's repository, we'll automatically fork the repository and open a pull request for you.",
+  "src": "source:github-docs/repositories__working-with-files__managing-files__editing-files.txt",
+  "p": 2,
+  "covers": [
+   "2.3"
+  ]
+ },
+ {
+  "id": "ghf-gitignore-purpose",
+  "deck": "repos",
+  "q": "You do not want temporary build files, which are not checked in yet, to end up in your commits. Which file prevents that, and where does it go?",
+  "a": "A .gitignore file in the root directory of the repository. It tells Git which files and directories to ignore when you make a commit.",
+  "key": [
+   ".gitignore",
+   "root directory"
+  ],
+  "quote": "You can create a .gitignore file in your repository's root directory to tell Git which files and directories to ignore when you make a commit.",
+  "src": "source:github-docs/get-started__git-basics__ignoring-files.txt",
+  "p": 1,
+  "covers": [
+   "2.3"
+  ]
+ },
+ {
+  "id": "ghf-gitignore-tracked",
+  "deck": "repos",
+  "q": "You add a rule to .gitignore for a file that is already checked in. What must you do first?",
+  "a": "Untrack the file before you add the rule.",
+  "key": [
+   "untrack first"
+  ],
+  "quote": "If you want to ignore a file that is already checked in, you must untrack the file before you add a rule to ignore it.",
+  "src": "source:github-docs/get-started__git-basics__ignoring-files.txt",
+  "p": 2,
+  "covers": [
+   "2.3"
+  ]
+ },
+ {
+  "id": "ghf-file-protected-branch",
+  "deck": "repos",
+  "q": "A repository has a protected branch. Can you upload a file straight into that branch on the GitHub website, and what do you do instead?",
+  "a": "As a rule, no. You cannot edit or upload files in a protected branch on GitHub. You can use GitHub Desktop to move your changes to a new branch and commit them there.",
+  "key": [
+   "not in protected branch",
+   "move to a new branch"
+  ],
+  "quote": "If a repository has any protected branches, you can't edit or upload files in the protected branch using GitHub. You can use GitHub Desktop to move your changes to a new branch and commit them.",
+  "src": "source:github-docs/repositories__working-with-files__managing-files__adding-a-file-to-a-repository.txt",
+  "p": 3,
+  "covers": [
+   "2.3"
+  ]
+ },
+ {
+  "id": "ghf-file-push-protection",
+  "deck": "repos",
+  "q": "You upload a file to a repository in the web UI, and GitHub blocks it because it contains a token. Which feature is at work, and what should you do?",
+  "a": "Push protection, which for file uploads in the web UI is in public preview. Remove the secret from the file before you try to upload it again.",
+  "key": [
+   "push protection",
+   "remove the secret"
+  ],
+  "quote": "With push protection, GitHub will block uploading a file to the repository if the file contains a supported secret, such as a token. You should remove the secret from the file before attempting to upload the file again. […] Push protection for file uploads in the web UI is currently in public preview and subject to change.",
+  "src": "source:github-docs/repositories__working-with-files__managing-files__adding-a-file-to-a-repository.txt",
+  "p": 3,
+  "covers": [
+   "2.3"
+  ]
+ },
+ {
+  "id": "ghf-pulse-content",
+  "deck": "repos",
+  "q": "You want a quick overview of what happened in a repository lately. Which view helps, and what does it list?",
+  "a": "Pulse. It includes open and merged pull requests, open and closed issues, and a graph of commit activity.",
+  "key": [
+   "Pulse",
+   "pull requests and issues",
+   "commit graph"
+  ],
+  "quote": "You can view an overview of a repository's activity through Pulse. Pulse includes a list of open and merged pull requests, open and closed issues, and a graph showing the commit activity for the top 15 users who committed to the default branch of the project in the selected time period.",
+  "src": "source:github-docs/repositories__viewing-activity-and-data-for-your-repository__using-pulse-to-view-a-summary-of-repository-activity.txt",
+  "p": 1,
+  "covers": [
+   "2.4"
+  ]
+ },
+ {
+  "id": "ghf-traffic-graph",
+  "deck": "repos",
+  "q": "Which repository data does the traffic graph show, and who can view it?",
+  "a": "Full clones, visitors from the past 14 days, referring sites and popular content. Anyone with push access can view it.",
+  "key": [
+   "clones and visitors",
+   "referring sites, popular content",
+   "push access"
+  ],
+  "quote": "Anyone with push access to a repository can view its traffic, including full clones (not fetches), visitors from the past 14 days, referring sites, and popular content in the traffic graph.",
+  "src": "source:github-docs/repositories__viewing-activity-and-data-for-your-repository__viewing-traffic-to-a-repository.txt",
+  "p": 3,
+  "covers": [
+   "2.4"
+  ]
+ },
+ {
+  "id": "ghf-contributors-missing",
+  "deck": "repos",
+  "q": "You made commits but do not appear in the contributors graph of a repository. Name two possible reasons.",
+  "a": "For example: your commits have not been merged into the default branch, or the email address of the commits is not connected to your GitHub account. A third possible reason: you are not one of the top 100 contributors.",
+  "key": [
+   "any two of: not in the top 100 contributors, commits not merged into the default branch, commit email not connected to the account"
+  ],
+  "quote": "If you don't appear in a repository's contributors graph, it may be because: - You aren't one of the top 100 contributors. - Your commits haven't been merged into the default branch. - The email address you used to author the commits isn't connected to your GitHub account.",
+  "src": "source:github-docs/repositories__viewing-activity-and-data-for-your-repository__viewing-a-projects-contributors.txt",
+  "p": 3,
+  "covers": [
+   "2.4"
+  ]
+ },
+ {
+  "id": "ghf-activity-view",
+  "deck": "repos",
+  "q": "Someone force-pushed to your repository. Where can you see who did it?",
+  "a": "In the activity view. It shows pushes, merges, force pushes and branch changes and associates them with commits and authenticated users.",
+  "key": [
+   "activity view",
+   "linked to users"
+  ],
+  "quote": "The activity view lets you see a detailed history of changes to a repository, such as pushes, merges, force pushes, and branch changes, and associates these changes with commits and authenticated users.",
+  "src": "source:github-docs/repositories__viewing-activity-and-data-for-your-repository__using-the-activity-view-to-see-changes-to-a-repository.txt",
+  "p": 2,
+  "covers": [
+   "2.4"
+  ]
+ },
+ {
+  "id": "ghf-stars-purpose",
+  "deck": "repos",
+  "q": "What does starring a repository do for you, and what does it show its maintainer?",
+  "a": "You find the repository easily again later, and you show the maintainer appreciation for their work.",
+  "key": [
+   "find again",
+   "appreciation"
+  ],
+  "quote": "Starring makes it easy to find a repository or topic again later. […] Starring a repository also shows appreciation to the repository maintainer for their work.",
+  "src": "source:github-docs/get-started__exploring-projects-on-github__saving-repositories-with-stars.txt",
+  "p": 1,
+  "covers": [
+   "2.4"
+  ]
+ },
+ {
+  "id": "ghf-stars-ranking",
+  "deck": "repos",
+  "q": "What does the number of stars of a repository influence on GitHub?",
+  "a": "Many of GitHub’s repository rankings depend on it. In addition, Explore GitHub shows popular repositories based on their number of stars.",
+  "key": [
+   "rankings",
+   "Explore GitHub"
+  ],
+  "quote": "Many of GitHub's repository rankings depend on the number of stars a repository has. In addition, Explore GitHub shows popular repositories based on the number of stars they have.",
+  "src": "source:github-docs/get-started__exploring-projects-on-github__saving-repositories-with-stars.txt",
+  "p": 2,
+  "covers": [
+   "2.4"
+  ]
+ },
+ {
+  "id": "ghf-feature-preview-use",
+  "deck": "repos",
+  "q": "You want to try new GitHub features before they are officially released. What do you use, and how can you influence the final product?",
+  "a": "Feature previews. They give early access to new functionality and allow you to provide feedback that helps shape the final product.",
+  "key": [
+   "feature previews",
+   "early access",
+   "feedback"
+  ],
+  "quote": "Feature Previews allow you to try out experimental features on GitHub before they are officially released. These previews give you early access to new functionality and allow you to provide feedback to help shape the final product.",
+  "src": "source:ms-learn/github__introduction-to-github__2-what-is-github.txt",
+  "p": 1,
+  "covers": [
+   "2.4"
+  ]
+ },
+ {
+  "id": "ghf-public-preview-support",
+  "deck": "repos",
+  "q": "A GitHub feature is in \"public preview\". How does that differ from \"general availability\" when it comes to support?",
+  "a": "Public preview has no SLAs or technical support obligations. At general availability, SLA and technical support obligations apply.",
+  "key": [
+   "preview: none",
+   "GA: SLA and support"
+  ],
+  "quote": "| Public preview | The product or feature is ready for broader distribution. Public preview releases can be public or private, are documented, but do not have any SLAs or technical support obligations. | | General availability (GA) | The product or feature is fully tested and open publicly to all users. GA releases are ready for production use, and associated SLA and technical support obligations apply. |",
+  "src": "source:github-docs/get-started__using-github__exploring-early-access-releases-with-feature-preview.txt",
+  "p": 2,
+  "covers": [
+   "2.4"
+  ]
+ },
+ {
+  "id": "ghf-dashboard-purpose",
+  "deck": "repos",
+  "q": "What is your personal dashboard on GitHub for, and when do you see it?",
+  "a": "It helps you track issues and pull requests, find your top repositories and teams and stay up to date. It is the first page you see when you sign in.",
+  "key": [
+   "issues and pull requests",
+   "top repositories",
+   "first page after sign-in"
+  ],
+  "quote": "Your personal dashboard helps you track issues and pull requests, find your top repositories and teams, stay up-to-date with organizations and repositories you're subscribed to, and explore recommended repositories. […] Your personal dashboard is the first page you'll see when you sign in on GitHub.",
+  "src": "source:github-docs/account-and-profile__get-started__personal-dashboard-quickstart.txt",
+  "p": 2,
+  "covers": [
+   "2.4"
+  ]
+ },
+ {
+  "id": "ghf-dependency-graph-shows",
+  "deck": "repos",
+  "q": "What does the dependency graph of a repository show in both directions?",
+  "a": "Dependencies: the ecosystems and packages the repository depends on. Dependents: the repositories and packages that depend on it.",
+  "key": [
+   "dependencies",
+   "dependents"
+  ],
+  "quote": "The dependency graph is a summary of the manifest and lock files stored in a repository and any dependencies that are submitted for the repository using the dependency submission API. For each repository, it shows: - Dependencies, the ecosystems and packages it depends on - Dependents, the repositories and packages that depend on it",
+  "src": "source:github-docs/code-security__concepts__supply-chain-security__dependency-graph.txt",
+  "p": 1,
+  "covers": [
+   "2.4"
+  ]
+ },
+ {
+  "id": "ghf-dependency-insights-org",
+  "deck": "repos",
+  "q": "What can an organization learn from dependency insights, and which product must it use?",
+  "a": "Vulnerabilities, licenses and other important information about the open source projects it depends on. The organization must use GitHub Enterprise Cloud.",
+  "key": [
+   "vulnerabilities, licenses",
+   "GitHub Enterprise Cloud"
+  ],
+  "quote": "To view organization dependency insights, your organization must use GitHub Enterprise Cloud. […] With dependency insights you can view vulnerabilities, licenses, and other important information for the open source projects your organization depends on.",
+  "src": "source:github-docs/organizations__collaborating-with-groups-in-organizations__viewing-insights-for-dependencies-in-your-organization.txt",
+  "p": 3,
+  "covers": [
+   "2.4"
+  ]
+ },
+ {
+  "id": "ghf-insights-free-private",
+  "deck": "repos",
+  "q": "With GitHub Free, for which repositories are graphs such as Pulse, Contributors and Traffic available?",
+  "a": "Only for public repositories.",
+  "key": [
+   "public repositories only"
+  ],
+  "quote": "Some repository graphs are available only in public repositories with GitHub Free: - Pulse - Contributors - Traffic",
+  "src": "source:github-docs/repositories__viewing-activity-and-data-for-your-repository__about-repository-graphs.txt",
+  "p": 3,
+  "covers": [
+   "2.4"
+  ]
+ },
+ {
+  "id": "ghf-bp-readme-every",
+  "deck": "repos",
+  "q": "For which repositories does GitHub recommend a README, and why?",
+  "a": "For every repository, because it makes your work easier for people to understand and navigate.",
+  "key": [
+   "every repository",
+   "easier to understand"
+  ],
+  "quote": "To make it easier for people to understand and navigate your work, we recommend that you create a README file for every repository.",
+  "src": "source:github-docs/repositories__creating-and-managing-repositories__best-practices-for-repositories.txt",
+  "p": 1,
+  "covers": [
+   "2.5"
+  ]
+ },
+ {
+  "id": "ghf-bp-branch-over-fork",
+  "deck": "repos",
+  "q": "Your team works on the same project every day. Should its members use forks or branches?",
+  "a": "Branches: GitHub recommends that regular collaborators work from a single repository, with pull requests between branches. Forking is best suited for contributions from people unaffiliated with the project.",
+  "key": [
+   "single repository, branches",
+   "forks for outsiders"
+  ],
+  "quote": "To streamline collaboration, we recommend that regular collaborators work from a single repository, creating pull requests between branches instead of between repositories. Forking is best suited for accepting contributions from people that are unaffiliated with a project, such as open-source contributors.",
+  "src": "source:github-docs/repositories__creating-and-managing-repositories__best-practices-for-repositories.txt",
+  "p": 1,
+  "covers": [
+   "2.5"
+  ]
+ },
+ {
+  "id": "ghf-bp-protect-main",
+  "deck": "repos",
+  "q": "How can you maintain the quality of an important branch such as main?",
+  "a": "Use protected branches with required status checks and pull request reviews.",
+  "key": [
+   "protected branches",
+   "status checks",
+   "reviews"
+  ],
+  "quote": "To maintain quality of important branches, such as main, while using a branching workflow, you can use protected branches with required status checks and pull request reviews.",
+  "src": "source:github-docs/repositories__creating-and-managing-repositories__best-practices-for-repositories.txt",
+  "p": 1,
+  "covers": [
+   "2.5"
+  ]
+ },
+ {
+  "id": "ghf-bp-secret-scanning-vs-push",
+  "deck": "repos",
+  "q": "GitHub offers secret scanning and push protection. Which one finds a leaked token, and which one keeps it out in the first place?",
+  "a": "Secret scanning scans the repository for secrets and alerts you if one is found. Push protection blocks pushes that contain supported secrets.",
+  "key": [
+   "scanning: finds and alerts",
+   "push protection: blocks the push"
+  ],
+  "quote": "Secret scanning scans your repository for secrets (such as API keys and tokens) and alerts you if a secret is found, so that you can remove the secret from your repository. - Push protection prevents you (and your collaborators) from introducing secrets to the repository in the first place, by blocking pushes containing supported secrets.",
+  "src": "source:github-docs/repositories__creating-and-managing-repositories__best-practices-for-repositories.txt",
+  "p": 1,
+  "covers": [
+   "2.5"
+  ]
+ },
+ {
+  "id": "ghf-bp-dependabot-vs-codescan",
+  "deck": "repos",
+  "q": "One GitHub feature warns about weaknesses in packages you use, another about weaknesses in your own code. Which is which?",
+  "a": "Dependabot alerts notify you of security vulnerabilities in your project’s dependency network. Code scanning identifies vulnerabilities and errors in your repository’s code.",
+  "key": [
+   "Dependabot alerts: dependencies",
+   "code scanning: own code"
+  ],
+  "quote": "Dependabot alerts notify you of security vulnerabilities in your project's dependency network, so that you can update the affected dependency to a more secure version. […] Code scanning identifies vulnerabilities and errors in your repository's code, so that you can fix these issues early and prevent a vulnerability or error being exploited by malicious actors.",
+  "src": "source:github-docs/repositories__creating-and-managing-repositories__best-practices-for-repositories.txt",
+  "p": 2,
+  "covers": [
+   "2.5"
+  ]
+ },
+ {
+  "id": "ghf-bp-repo-size",
+  "deck": "repos",
+  "q": "How large should a repository ideally be, and why?",
+  "a": "Ideally less than 1 GB, and less than 5 GB is strongly recommended. Smaller repositories are faster to clone and easier to work with and maintain.",
+  "key": [
+   "ideally under 1 GB",
+   "faster, easier"
+  ],
+  "quote": "We recommend repositories remain small, ideally less than 1 GB, and less than 5 GB is strongly recommended. Smaller repositories are faster to clone and easier to work with and maintain.",
+  "src": "source:github-docs/repositories__working-with-files__managing-large-files__about-large-files-on-github.txt",
+  "p": 3,
+  "covers": [
+   "2.5"
+  ]
+ },
+ {
+  "id": "ghf-archive-effect",
+  "deck": "repos",
+  "q": "A project is no longer maintained, but the code should stay visible. What does archiving the repository do?",
+  "a": "It makes the repository read-only for all users and indicates that it is no longer actively maintained. It can be unarchived.",
+  "key": [
+   "read-only",
+   "no longer maintained",
+   "reversible"
+  ],
+  "quote": "You can archive a repository to make it read-only for all users and indicate that it's no longer actively maintained. You can also unarchive repositories that have been archived.",
+  "src": "source:github-docs/repositories__archiving-a-github-repository__archiving-repositories.txt",
+  "p": 1,
+  "covers": [
+   "2.5"
+  ]
+ },
+ {
+  "id": "ghf-archive-before",
+  "deck": "repos",
+  "q": "What should you do before you archive a repository?",
+  "a": "Close all issues and pull requests, and update the README file and the description.",
+  "key": [
+   "close issues and pull requests",
+   "update README and description"
+  ],
+  "quote": "We recommend that you close all issues and pull requests, as well as update the README file and description, before you archive a repository.",
+  "src": "source:github-docs/repositories__archiving-a-github-repository__archiving-repositories.txt",
+  "p": 2,
+  "covers": [
+   "2.5"
+  ]
+ },
+ {
+  "id": "ghf-auto-delete-branches",
+  "deck": "repos",
+  "q": "Merged branches pile up in your repository. What can an admin set up against this?",
+  "a": "The automatic deletion of head branches after pull requests are merged.",
+  "key": [
+   "automatic deletion",
+   "after merging"
+  ],
+  "quote": "You can have head branches automatically deleted after pull requests are merged in your repository. Anyone with admin permissions to a repository can enable or disable the automatic deletion of branches.",
+  "src": "source:github-docs/repositories__configuring-branches-and-merges-in-your-repository__configuring-pull-request-merges__managing-the-automatic-deletion-of-branches.txt",
+  "p": 2,
+  "covers": [
+   "2.5"
+  ]
+ },
+ {
+  "id": "ghf-community-checklist",
+  "deck": "repos",
+  "q": "How can a maintainer check whether a public repository has the recommended community files?",
+  "a": "With the community profile checklist. It checks for files such as README, CODE_OF_CONDUCT, LICENSE or CONTRIBUTING in a supported location.",
+  "key": [
+   "community profile checklist",
+   "README, LICENSE etc."
+  ],
+  "quote": "The community profile checklist checks to see if a project includes recommended community health files, such as README, CODE_OF_CONDUCT, LICENSE, or CONTRIBUTING, in a supported location.",
+  "src": "source:github-docs/communities__setting-up-your-project-for-healthy-contributions__about-community-profiles-for-public-repositories.txt",
+  "p": 2,
+  "covers": [
+   "2.5"
+  ]
+ }
+]

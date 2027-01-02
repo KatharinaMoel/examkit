@@ -95,9 +95,10 @@ def temporary_profile():
             print(f"  ! temporary Chrome profile {d} could not be removed ({e}); delete it by hand", file=sys.stderr)
 
 
-def dump_dom(html_path, profile_dir=None, budget_ms=3000, timeout=90):
+def dump_dom(html_path, profile_dir=None, budget_ms=3000, timeout=90, window=None):
     """DOM of the page after its scripts ran (string starting at <!DOCTYPE or <html).
 
+    window is (width, height); Chrome's default leaves a page less than 500 px of height.
     --virtual-time-budget lets timers and promises run for budget_ms of page time first.
     The dump is preceded by Chrome log lines on stdout, so the DOM is cut out by its start tag.
     """
@@ -106,7 +107,8 @@ def dump_dom(html_path, profile_dir=None, budget_ms=3000, timeout=90):
         prefix = find_chrome([html_path.parent, profile])
         if prefix is None:
             raise RuntimeError("no headless Chrome found (set EXAMKIT_CHROME)")
-        r = _run(prefix, [f"--user-data-dir={profile}", f"--virtual-time-budget={budget_ms}", "--dump-dom", html_path.as_uri()], timeout)
+        r = _run(prefix, [f"--user-data-dir={profile}", f"--virtual-time-budget={budget_ms}",
+                          *([f"--window-size={window[0]},{window[1]}"] if window else []), "--dump-dom", html_path.as_uri()], timeout)
     m = DOM_START.search(r.stdout)
     if r.returncode != 0 or not m:
         raise RuntimeError(f"chrome --dump-dom failed (exit {r.returncode}): {r.stderr[-800:]}")

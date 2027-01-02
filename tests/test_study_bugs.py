@@ -245,3 +245,32 @@ def test_database_progress_survives_the_new_page(tmp_path, built):
     assert int(got["ids"]) in (2, 3) and got["full"] == "true"
     assert json.loads(got["old"]) == [True, {"b": 3, "r": 3, "w": 0, "t": 5, "k": 6, "dn": 256}]
     assert json.loads(got["errors"]) == []
+
+
+def test_import_cleans_the_state_kept_in_history_entries(tmp_path, built):
+    got = smoke(tmp_path, built[0], extra_js=PROGRESS + """
+  const p = P({}), good = {b:1, r:1, w:2, t:5, k:1, dn:21};
+  p.hist = [{id:'ex-model', g:0, t:6, prev:{...good, w:'<i id=x>'}}, {id:'ex-basic-def', g:0, t:7, prev:{b:'1'}}, {id:'ex-svc-thing', g:0, t:8, prev:good}];
+  window.examkitImport(p);
+  d.dataset.hist = JSON.stringify(window.examkitExport().hist);""")
+    assert json.loads(got["errors"]) == []
+    hist = {h["id"]: h["prev"] for h in json.loads(got["hist"])}
+    assert hist == {"ex-model": {"b": 1, "r": 1, "w": 0, "t": 5, "k": 1, "dn": 21},
+                    "ex-svc-thing": {"b": 1, "r": 1, "w": 2, "t": 5, "k": 1, "dn": 21}}
+
+
+def test_regrade_of_a_history_entry_without_an_earlier_state(tmp_path, built):
+    got = smoke(tmp_path, built[0], extra_js=PROGRESS + """
+  const p = P({}); p.hist = [{id:'ex-model', g:0, t:6}]; window.examkitImport(p);
+  document.getElementById('histbtn').click(); document.querySelector('#hist [data-hg="1"]').click();
+  d.dataset.b = String(window.examkitExport().cards['ex-model'].b);""")
+    assert json.loads(got["errors"]) == [] and got["b"] == "1"
+
+
+def test_stored_counters_are_shown_as_numbers(tmp_path, built):
+    import re
+    key = re.search(r'"storage_key": ?"([^"]+)"', built[0]).group(1)
+    stored = json.dumps({"cards": {i: {"b": "<i class=x>", "r": 0, "w": "<i class=x>", "t": 5} for i in ("ex-model", "ex-basic-def", "ex-svc-thing")}})
+    first = f"<script>localStorage.setItem({json.dumps(key)}, {json.dumps(stored).replace('<', chr(92) + 'u003c')})</script>"
+    got = smoke(tmp_path, page(built[0], first), extra_js="d.dataset.n = String(document.querySelectorAll('#stage i.x').length);")
+    assert got["n"] == "0"

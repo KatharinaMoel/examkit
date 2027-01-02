@@ -1,0 +1,156 @@
+# Plans for GitHub Copilot
+Discover the plans available for Copilot.
+## GitHub Copilot plans
+GitHub offers a variety of plans for Copilot. Choose between them depending on your needs and whether you're using Copilot as an individual or as part of an organization or enterprise.
+Copilot Free: Start using Copilot Free.
+- This plan includes limited access to a selection of Copilot features allowing you to try AI-powered coding assistance at no cost.
+Copilot Student: Get access to Copilot Student.
+- Available to verified students. Get access to Copilot's features for free.
+GitHub Copilot Pro: Subscribe to Copilot Pro.
+- Designed for individuals who want more flexibility with access to a selection of models and a monthly allowance of AI credits.
+GitHub Copilot Pro+: Subscribe to Copilot Pro+.
+- Ideal for AI power users who want access to the most advanced capabilities. This paid plan includes everything in GitHub Copilot Pro and a higher monthly allowance of AI credits.
+GitHub Copilot Max: Upgrade to Copilot Max.
+- Ideal for sustained, high-volume AI power users who want access to the most AI credits available to them. This paid plan includes everything in Copilot Pro+, plus our highest individual monthly allowance of AI credits.
+GitHub Copilot Business: Subscribe to Copilot Business.
+- Made for organizations and enterprises, this plan offers centralized management and Copilot policy control for organization members.
+GitHub Copilot Enterprise: Subscribe to Copilot Enterprise.
+- Designed for enterprises using GitHub Enterprise Cloud. This plan includes all the features of Copilot Business, offers a larger monthly pool of AI credits, plus additional enterprise-grade capabilities.
+Copilot access: Available to eligible enterprises.
+- Provides the same feature and model eligibility as Copilot Enterprise, with a $0 seat charge for users with a GitHub Enterprise Cloud license or $10 USD per user per month for Copilot Standalone. Metered usage is billed separately, with no included allowance.
+Copilot is not currently available for GitHub Enterprise Server.
+## Copilot plans overview
+The table below compares pricing, usage allowances, agents, and models. All plans include Copilot CLI and the Copilot app.
+| Plan | Pricing | GitHub AI Credits | Agents | Models |
+| Copilot Free | Free | An allowance of GitHub AI Credits | Limited | Auto model selection only |
+| Copilot Student | Free | An allowance of GitHub AI Credits | Included Excludes third-party agents | Auto model selection only |
+| Copilot Pro | $10 USD per month (free for some users) | Base: 1,000 | Included | A selection of models |
+| Copilot Pro+ | $39 USD per month. | Base: 3,900 | Included | Access to premium models |
+| Copilot Max | $100 USD per month | Base: 10,000 | Included | Priority access to premium models |
+| Copilot Business | $19 USD per granted seat per month | Total per user per month: 1,900 | Included | Access to premium models |
+| Copilot Enterprise | $39 USD per granted seat per month | Total per user per month: 3,900 | Included | Priority access to premium models |
+| Copilot access | $0 for licensed users of GitHub Enterprise Cloud $10 USD per user per month for Copilot Standalone (users with no GitHub Enterprise Cloud license) | No included allowance | Included | Priority access to premium models |
+For more information about how GitHub AI Credits work, see Usage-based billing for individuals and Usage-based billing for organizations and enterprises.
+Feature and model availability is subject to administrator policies and spending controls.
+For more detail on what's uniquely available in each plan, see the following sections:
+- Individual plans
+- Organization and enterprise plans
+## Individual plans
+The individual plans available are:
+- Free plans including Copilot Free and Copilot Student.
+- Paid plans including Copilot Pro, Copilot Pro+, and Copilot Max.
+With these plans you'll receive access to the following features and capabilities.
+- Copilot Free plans are only available to individual developers who don't have access to Copilot through an organization or enterprise.
+- Verified teachers and maintainers of popular open source projects may be eligible for free access to Copilot Pro.
+- Copilot in the cloud is available on all plans, including Copilot Free, subject to applicable organization and enterprise policies.
+### GitHub AI Credits allowance by plan
+The following table shows what's included with each paid plan.
+| Plan | Price per month | Base credits | Flex allotment | Total monthly AI credits |
+| Copilot Pro | $10 USD | 1,000 | 500 | 1,500 |
+| Copilot Pro+ | $39 USD | 3,900 | 3,100 | 7,000 |
+| Copilot Max | $100 USD | 10,000 | 10,000 | 20,000 |
+Copilot Free and Copilot Student both have an allowance of AI credits.
+For more information on how GitHub AI Credits work, see Usage-based billing for individuals
+### Inline suggestions and Copilot Chat
+Inline suggestions are real-time code suggestions with included models in IDEs and Next edit suggestions.
+- Limited to 2000 completions per month on Copilot Free.
+Copilot Chat features available include:
+- Copilot Chat in IDEs
+- Inline chat
+- Slash commands
+- Copilot Chat in GitHub Mobile
+- Copilot Chat in GitHub
+- Copilot Chat in Windows Terminal
+- Copilot Chat skills in IDEs.[^1] (Not available in Copilot Free).
+### Models
+On Copilot Free and Copilot Student plans, access to models is available through auto model selection only.
+| Available models | Copilot Pro | Copilot Pro+ | Copilot Max |
+| ⟦?⟧ |
+### Agents
+| Agents | Copilot Free | Copilot Student | Copilot Pro | Copilot Pro+ | Copilot Max |
+| Copilot in the cloud | Not included | Included | Included | Included | Included |
+| Agent mode | Included | Included | Included | Included | Included |
+| Copilot code review | Only "Review selection" in VS Code | Included | Included | Included | Included |
+| Model Context Protocol (MCP) | Included | Included | Included | Included | Included |
+| Third-party Agents (public preview) | Not included | Not included | Included | Included | Included |
+### Customization
+| Customization | Copilot Free | Copilot Student | Copilot Pro | Copilot Pro+ | Copilot Max |
+| Repository and personal custom instructions | Included | Included | Included | Included | Included |
+| Organization custom instructions | Not included | Not included | Not included | Not included | Not included |
+| Prompt files | Included | Included | Included | Included | Included |
+| Model Context Protocol (MCP) | Included | Included | Included | Included | Included |
+| Block suggestions matching public code | Included | Included | Included | Included | Included |
+| Exclude specified files from Copilot | Not included | Not included | Not included | Not included | Not included |
+| Organization-wide policy management | Not included | Not included | Not included | Not included | Not included |
+### Other features
+|  | Copilot Free | Copilot Student | Copilot Pro | Copilot Pro+ | Copilot Max |
+| Copilot pull request summaries | Not included | Included | Included | Included | Included |
+| Audit logs | Not included | Not included | Not included | Included | Included |
+| Content exclusion | Not included | Not included | Not included | Not included | Not included |
+| Copilot CLI | Included | Included | Included | Included | Included |
+| The Copilot app | Included | Included | Included | Included | Included |
+## Organization and enterprise plans
+Organizations and enterprises can centrally manage access, policies, and usage controls with Copilot Business, Copilot Enterprise, or Copilot access for eligible enterprises.
+For organizations within an enterprise, enterprise owners make the plan decisions.
+### How the billing models differ
+There are two billing models:
+- With included credits: Copilot Business and Copilot Enterprise charge a monthly fee per seat and include a shared pool of AI credits. Copilot Enterprise includes more credits per seat and priority access to new models and features. Usage beyond the shared pool is billed separately.
+- Without included credits: Copilot access provides the same feature and model eligibility as Copilot Enterprise, but metered usage is billed from the first use.
+An enterprise must choose one billing model. Copilot access cannot coexist with Copilot Business or Copilot Enterprise seats in the same enterprise. Organizations within the enterprise cannot choose a different billing model.
+Eligible enterprises can provide Copilot access through two options:
+- Through GitHub Enterprise Cloud: Copilot access has a $0 seat cost for users with a GitHub Enterprise Cloud license.
+- As Copilot Standalone: Copilot access costs $10 USD per user per month, without requiring a GitHub Enterprise Cloud license for the user.
+An enterprise can use both access options. Existing Copilot Business and Copilot Enterprise plans remain supported, and transitioning is voluntary. For eligibility and transition details, see What's changing with GitHub Enterprise and Copilot billing.
+### GitHub AI Credits allowance by plan
+Copilot access does not include any GitHub AI Credits. Copilot Business and Copilot Enterprise include the following allowances:
+| Plan | Price per granted seat per month | GitHub AI Credits per user per month |
+| Copilot Business | $19 USD | 1,900 |
+| Copilot Enterprise | $39 USD | 3,900 |
+These licenses contribute credits to a shared pool, and usage beyond the pool is charged at $0.01 USD per AI credit.
+For a full explanation of how AI credits work, including pooling, additional usage, and what happens when credits run out, see Usage-based billing for organizations and enterprises.
+### Inline suggestions and GitHub Copilot in the cloud
+Inline suggestions: Inline suggestion features are available in all plans:
+- Real-time code suggestions with included models
+- Next edit suggestions
+These features are unlimited and do not consume credits, including when a user has a $0 USD budget or reaches an enforced spending limit.
+Chat features are available in all plans:
+- Copilot in IDEs
+- Inline chat
+- Slash commands
+- Copilot in GitHub
+- Copilot in GitHub Mobile
+- Copilot in Windows Terminal
+- Copilot skills in IDEs[^1]
+- GitHub Copilot in the cloud
+### Models
+| Available models | Copilot Business | Copilot Enterprise and Copilot access |
+| ⟦?⟧ |
+[^gpt54nano]: GPT-5.4 nano is currently only available in the Codex Visual Studio Code extension (Copilot Pro+ only) and is not available in Copilot Chat.
+[^claude-haiku-45-plans]: Claude Haiku 4.5 was retired on December 14, 2026, but remains available to individual Copilot subscribers on annual Copilot Pro and Copilot Pro+ plans. It is not available to subscribers on monthly plans.
+### Agents
+| Agents | Copilot Business | Copilot Enterprise and Copilot access |
+| Copilot in the cloud | Included | Included |
+| Agent mode | Included | Included |
+| Copilot code review | Included | Included |
+| Model Context Protocol (MCP) | Included | Included |
+| Third-party Agents (public preview) | Included | Included |
+### Customization
+| Customization | Copilot Business | Copilot Enterprise and Copilot access |
+| Repository and personal custom instructions | Included | Included |
+| Organization custom instructions | Included | Included |
+| Prompt files | Included | Included |
+| Model Context Protocol (MCP) | Included | Included |
+| Block suggestions matching public code | Included | Included |
+| Exclude specified files from Copilot | Included | Included |
+| Organization-wide policy management | Included | Included |
+### Other features
+|  | Copilot Business | Copilot Enterprise and Copilot access |
+| Copilot pull request summaries | Included | Included |
+| Audit logs | Included | Included |
+| Content exclusion | Included | Included |
+| Copilot CLI | Included | Included |
+| The Copilot app | Included | Included |
+## Further reading
+- To compare feature support across IDEs, see Copilot feature matrix.
+- To compare models supported across plans, features, and IDEs, see Supported AI models in GitHub Copilot.
+[^1]: Copilot Chat skills in IDEs is available in Visual Studio Code and Visual Studio. [^claude-fable-5]: When Claude Fable 5.1, Claude Fable 5.2, or Claude Opus 5.6 is used, Anthropic retains data, including prompts and outputs, by default to operate safety classifiers that detect harmful use. Certain eligible Copilot Business and Copilot Enterprise customers may be approved for zero data retention (ZDR) access. To learn whether your organization qualifies, check your model policy settings or contact your GitHub account team. GitHub Support cannot determine eligibility or enable access. Customers who use Claude Fable 5.1, Claude Fable 5.2, or Claude Opus 5.6 with ZDR agree to use these models only for internal operations, including to develop and evaluate products for their own customers. They may not make the model endpoints or outputs available externally. Approval for access does not automatically enable Claude Fable 5.1 or Claude Fable 5.2. An enterprise or organization administrator must still enable each model before users can access it. For enterprises approved for ZDR, Claude Opus 5.6 follows your default model settings. Otherwise, an administrator must enable it. For more information, see About default availability of Copilot features and models. Other Claude models, except for Claude Fable 5.1, Claude Fable 5.2, and Claude Opus 5.6, continue to operate under ZDR. To enable these models, see Configuring access to AI models in GitHub Copilot.
