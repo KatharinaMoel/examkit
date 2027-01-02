@@ -57,7 +57,7 @@ def test_damaged_archive_from_an_earlier_run_is_not_used(tmp_path, archive):
     assert hashlib.sha256(make.ARCHIVE.read_bytes()).hexdigest() == make.PYODIDE_SHA256
 
 
-def test_page_loads_nothing_from_another_address():
+def test_page_and_worker_contain_no_outside_address():
     for name in ("index.html", "worker.mjs"):
         text = (ROOT / "builder" / name).read_text(encoding="utf-8")
         assert "http://" not in text and "https://" not in text and 'src="//' not in text, name

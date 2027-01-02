@@ -9,8 +9,9 @@ the fields that engine/validate.py requires, write_exam() writes them as an exam
 builds that folder with engine/build.py.
 
 Every card needs a source that exists. Here the source is the pasted table itself, stored as a file of the
-exam. That says where the card comes from, not that it is true. So each card also shows in words what the
-table gives as proof (link, quote or nothing) and that nobody has checked it.
+exam. That says where the card comes from, not that it is true. So each card also has a "proof": what the
+table gives to support the answer (quote, link or none). The card shows it in words, and says "not checked"
+for a quote or a link.
 """
 import contextlib
 import hashlib
@@ -37,8 +38,8 @@ COLUMN_NAMES = {
 }
 MAX_TITLE_ROWS = 2
 PROOFS = ("quote", "link", "none")
-# A cell in quote marks, as spreadsheets copy a cell with a line break. Without a tab inside, a single
-# stray quote mark cannot swallow the cells behind it.
+# A cell in quote marks: spreadsheets copy a cell with a line break like this. The pattern allows no tab inside,
+# because a single stray quote mark would otherwise swallow the cells behind it.
 QUOTED_CELL = re.compile(r'"((?:[^"\t]|"")*)"(?=[\t\n]|\Z)')
 FORMULA = re.compile(r"=[\w(+\-\"'$@{]")   # "= 5" and "=> then" are normal text
 WEB_LINK = re.compile(r"https?://\S+", re.I)
@@ -66,7 +67,7 @@ def split_table(text):
 
 
 def _same(text):
-    """What makes two questions the same: all letters, but not the kind of white space or Unicode form."""
+    """Text in the form used for comparing: extra white space and the Unicode form do not count, upper and lower case do."""
     return " ".join(unicodedata.normalize("NFC", text).split())
 
 
@@ -84,8 +85,9 @@ def _find_header(filled):
     for i, (_, cells) in enumerate(filled[:MAX_TITLE_ROWS + 1]):
         if {"question", "answer"} <= {_column(name) for name in cells}:
             return i
+        # This row can be a card. Then "front" and "back" below it are a card too, not column names.
         if sum(map(bool, cells)) > 1:
-            return None   # this can be a card, and "front" and "back" below it a card in a list of words
+            return None
     return None
 
 
@@ -265,7 +267,8 @@ def make_trainer(name, text, language):
 def handle_request(request):
     """Answer one request of the page (builder/worker.mjs), JSON in and JSON out.
 
-    "problem" is something that the person can correct. Every other exception is a mistake in the code.
+    A ValueError has a message for the person and becomes "problem" in the reply. Any other exception is a mistake
+    in the code.
     """
     r = json.loads(request)
     if r["do"] == "check":

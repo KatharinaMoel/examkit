@@ -97,6 +97,7 @@ const $ = id => document.getElementById(id);
 const TEXTS = await (await fetch('./texts.json')).json();
 const SHOWN = 20;   // rows per list; a long list would push the button off a phone screen
 let language = (navigator.language || '').startsWith('de') ? 'de' : 'en';
+// Loading state: the last message from the worker, {progress}, {ready} or {failed}. Not the folder engine/.
 let engine = {progress: 0};
 let trainerUrl = null, checked = null;
 
@@ -128,7 +129,8 @@ function showEngine(){
   if(engine.progress) $('loading').value = engine.progress;
 }
 
-// Check the table while the person types. Only the reply to the newest text counts.
+// Check the table while the person types. checkNumber goes up with every change of the form, so that a late reply
+// to an older state is ignored, here and when a trainer is made.
 let checkNumber = 0, timer = 0;
 function changed(){
   dropTrainer();
@@ -174,9 +176,9 @@ function showCheck(){
   $('make').disabled = !cards.length;
 }
 
-// Saved progress belongs to the name. An own table with the name of the sample would share it with other tables.
-// Upper case and extra spaces make no difference. This check only helps the person: trainer.py makes the storage key
-// from the name, and its comparison treats a few rare letters differently.
+// Saved progress belongs to the name of the trainer. So a person's own table must not use the name of the sample.
+// This check only helps the person: trainer.py makes the storage key, and its comparison of names is close to this
+// one, but not identical.
 const sameName = name => name.normalize('NFC').trim().replace(/\s+/g, ' ').toLowerCase();
 const isSampleName = name => Object.values(TEXTS).some(t => sameName(t.sample_name) === sameName(name));
 const isSampleTable = table => Object.values(TEXTS).some(t => t.sample_table === table);

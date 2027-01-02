@@ -196,7 +196,7 @@ def test_title_and_column_names_without_cards():
     assert [p["code"] for p in got["problems"]] == ["only_header"] and [n["code"] for n in got["notes"]] == ["title_ignored"]
 
 
-def test_one_cell_without_column_names_below_it_is_still_a_problem():
+def test_title_is_a_problem_when_a_full_row_stands_above_the_column_names():
     got = trainer.read_table("My garden\nWhich colour has the gate?\tblue\nQuestion\tAnswer\n")
     assert [(p["row"], p["code"]) for p in got["problems"]] == [(1, "one_cell")]
     assert [c["q"] for c in got["cards"]] == ["Which colour has the gate?", "Question"] and got["notes"] == []
