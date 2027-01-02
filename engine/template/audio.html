@@ -17,6 +17,8 @@ window.examkitAudio = function(page){
   // heard: ids of the cards whose answer ended, or that the learner skipped, graded or postponed.
   // trail: ids in the order they were shown. at: position of the current card in trail, for "previous card".
   let heard = new Set(), trail = [], at = -1;
+  // stuck: the position (in seconds) where play() gave no sound, else null. since: time when listening was paused.
+  let stuck = null, since = 0, timer = 0;
 
   // Are the files there? null = not known yet. A page opened from the disk may not use fetch.
   let found = null;
@@ -32,7 +34,7 @@ window.examkitAudio = function(page){
   }
 
   function play(s, file, msg){
-    step = s; hoer.paused = false;
+    step = s; hoer.paused = false; stuck = null;
     audio.src = file;
     audio.play().catch(e => { if(e.name === 'NotAllowedError' && on) hold(T('hoer_paused')); });
     hoerUI(msg); session();
@@ -42,7 +44,7 @@ window.examkitAudio = function(page){
   const place = id => { if(trail[at] !== id){ trail = [...trail.slice(0, at + 1), id]; at++; } };
   // After a grade while listening is paused, the page shows the next card, but the player still has the file of the old one
   const moved = () => !ui.cur || playing !== ui.cur.id;
-  function hold(msg){ hoer.paused = true; hoerUI(msg); session(); }
+  function hold(msg){ if(!hoer.paused) since = Date.now(); hoer.paused = true; hoerUI(msg); session(); }
   function answer(){
     const file = FILES.cards[playing][1];
     if(!ui.revealed){ ui.revealed = true; render(); }
@@ -71,8 +73,27 @@ window.examkitAudio = function(page){
   function resume(){
     if(moved()){ hoer.paused = false; card(); return; }
     // after a lost connection the file has to be loaded again: the same step of the same card
-    if(audio.error || audio.readyState < 2) play(step, audio.src, stepText());
-    else audio.play().catch(() => {});
+    if(stuck != null || audio.error || audio.readyState < 2) play(step, audio.src, stepText());
+    // AbortError: only a pause or a new file came first
+    else audio.play().catch(e => { if(on && e.name !== 'AbortError') silent(); });
+  }
+  // The page must not say "Pause" while nothing sounds. After a long pause on the lock screen of an iPhone, play() can
+  // give no sound (WebKit bug 336563), and no event may say so. So look if the position moves. The element itself is not
+  // paused here: if a slow file plays after all, "timeupdate" takes the page back to "playing".
+  function silent(){ stuck = audio.currentTime; hold(T('hoer_paused')); }
+  function check(){
+    const t = audio.currentTime;
+    clearTimeout(timer);
+    // not in a hidden page: its timers can be late, and "visibilitychange" checks again
+    timer = setTimeout(() => { if(on && !hoer.paused && !document.hidden && audio.currentTime === t) silent(); }, 1500);
+  }
+  document.addEventListener('visibilitychange', () => { if(on && !document.hidden) check(); });
+  // A tap on "Resume". After a long pause, load the file again, as after a play() without sound: in the hand test on an
+  // iPhone a new file played at once, but play() on the old one did not. So the step starts again from its beginning.
+  // 10 seconds is the limit of WebKit, see the README.
+  function tap(){
+    if(Date.now() - since > 10000) stuck = audio.currentTime;
+    resume();
   }
   function end(){ hoerStop(); hoerUI(pool().length ? T('audio_end') : T('hoer_none')); }
 
@@ -90,9 +111,15 @@ window.examkitAudio = function(page){
   audio.addEventListener('play', () => {
     if(!on) return;
     page.stopReading();   // a speaker button may still be reading
+    check();
     if(!hoer.paused) return;
     if(moved()){ resume(); return; }
     hoer.paused = false; hoerUI(stepText()); session();
+  });
+  audio.addEventListener('timeupdate', () => {
+    if(!on || stuck == null || audio.paused || audio.currentTime <= stuck) return;
+    stuck = null;
+    if(moved()) resume(); else { hoer.paused = false; hoerUI(stepText()); session(); }
   });
   audio.addEventListener('playing', () => { found = true; });
   audio.addEventListener('error', () => {
@@ -132,7 +159,7 @@ window.examkitAudio = function(page){
   const power = v => { on = v; prevBtn.hidden = nextBtn.hidden = !v; };
 
   const oldHalt = $('hoerhalt').onclick;
-  $('hoerhalt').onclick = e => { if(!on) oldHalt(e); else if(hoer.paused) resume(); else audio.pause(); };
+  $('hoerhalt').onclick = e => { if(!on) oldHalt(e); else if(hoer.paused) tap(); else audio.pause(); };
   // Answers by voice need the old listen mode. This runs after the page's own handler has changed the switch.
   $('hoervoice').addEventListener('click', () => { if(on && hoer.voice){ hoerStop(); hoerStart(); } });
 

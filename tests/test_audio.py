@@ -241,26 +241,33 @@ def test_the_files_say_what_read_aloud_says(tmp_path, built_page):
 
 
 # Playback without sound: a file ends only when the test calls __el.finish(). Records the file names.
+# __stuck plays the iPhone after a long pause: play() on the old file gives no sound, a new file plays. 'silent': no
+# event says so. 'refused': the promise is rejected after the event "play".
 PLAYER = """<script>
 window.__plays = []; window.__handlers = {}; window.__error = null;
 (() => {
   const P = HTMLMediaElement.prototype, get = (n, f) => Object.defineProperty(P, n, {get: f, configurable: true});
   const fire = (el, n) => el.dispatchEvent(new Event(n));
-  let src = '', paused = true, ended = false;
-  Object.defineProperty(P, 'src', {get: () => src, set(v){ src = v; paused = true; ended = false; window.__error = null;
+  let src = '', paused = true, ended = false, pos = 0, from = 0;
+  Object.defineProperty(P, 'src', {get: () => src, set(v){ src = v; pos = 0; window.__stuck = ''; paused = true; ended = false; window.__error = null;
     if(!window.__noprobe && this.preload === 'metadata') setTimeout(() => window.__nofiles ? this.onerror() : this.onloadedmetadata(), 1); }});
   get('paused', () => paused); get('ended', () => ended); get('error', () => window.__error); get('readyState', () => 4);
+  get('currentTime', () => paused || window.__stuck ? pos : pos + (Date.now() - from) / 1000);
   P.load = () => {};
   P.finish = function(){ paused = true; ended = true; fire(this, 'pause'); fire(this, 'ended'); };
   P.play = function(){
     window.__el = this;
     if(window.__refuse) return Promise.reject(new DOMException('no tap', 'NotAllowedError'));
-    paused = false; ended = false; __plays.push(src);
+    paused = false; ended = false; from = Date.now(); __plays.push(src);
     if(window.__nofiles){ setTimeout(() => { window.__error = {code: 4}; fire(this, 'error'); }, 1); return Promise.resolve(); }
-    fire(this, 'play'); fire(this, 'playing');
-    return Promise.resolve();
+    fire(this, 'play');
+    if(window.__stuck === 'silent') return new Promise(() => {});
+    if(window.__stuck === 'refused'){ paused = true; return Promise.reject(new DOMException('hidden', 'NotAllowedError')); }
+    fire(this, 'playing');
+    return window.__replaced ? Promise.reject(new DOMException('new file', 'AbortError')) : Promise.resolve();
   };
-  P.pause = function(){ if(paused) return; paused = true; fire(this, 'pause'); };
+  P.pause = function(){ if(paused) return; pos = this.currentTime; paused = true; fire(this, 'pause'); };
+  P.wake = function(){ window.__stuck = ''; from = Date.now() - 300; fire(this, 'timeupdate'); };
   if(navigator.mediaSession) navigator.mediaSession.setActionHandler = (n, f) => { __handlers[n] = f; };
 })();
 const files = () => JSON.parse(document.documentElement.innerHTML.match(/const FILES = (\\{.*?\\});/)[1]);
@@ -272,6 +279,9 @@ const el = id => document.getElementById(id);
 const now = () => el('ans').dataset.cid;   // id of the card on the page
 const grade = () => { if(el('flip')) el('flip').click(); document.querySelector('#stage [data-g="2"]').click(); };
 const toTheEnd = () => { for(let i = 0; i < 30 && el('hoerbtn').getAttribute('aria-pressed') === 'true'; i++) __el.finish(); };
+const halt = () => [el('hoerhalt').textContent, el('hoerstate').textContent];
+const open = () => document.dispatchEvent(new Event('visibilitychange'));   // the learner unlocks the phone
+const fast = () => { const wait = setTimeout; window.setTimeout = (f, ms, ...a) => wait(f, ms > 1000 ? ms / 10 : ms, ...a); };
 const progress = () => JSON.stringify([window.examkitExport().cards, window.examkitExport().hist]);
 </script>"""
 
@@ -337,6 +347,74 @@ def test_interruption_then_play_goes_on_at_the_same_card(tmp_path, built_page):
     card = names[0].split()[0]
     assert names == [f"{card} q", "pause 10", f"{card} a", f"{card} a", f"{card} a"]
     assert json.loads(got["state"]) == ["true", True, "false", True] and got["halt"] == "false"
+
+
+@needs_chrome
+@pytest.mark.parametrize("stuck", ["refused", "silent"])
+@pytest.mark.parametrize("step", [0, 1, 2])   # question, thinking pause, answer
+def test_no_sound_after_play_on_the_lock_screen_shows_resume_and_one_tap_goes_on(tmp_path, built_page, stuck, step):
+    _, page, _ = built_page
+    got = listen(tmp_path, page, """
+  fast(); window.__before = progress();
+  el('hoerbtn').click(); window.__card = now(); for(let i = 0; i < %d; i++) __el.finish();
+  __el.pause(); __stuck = '%s'; __handlers.play(); open();
+  setTimeout(() => {
+    window.__shown = halt(); __plays.length = 0;
+    el('hoerhalt').click();
+    window.__tap = [names(), halt()[0], __stuck];
+    toTheEnd();
+    window.__rest = names().filter(n => n.endsWith(' a'));
+  }, 250);
+""" % (step, stuck), """
+  d.dataset.shown = JSON.stringify(__shown); d.dataset.paused = JSON.stringify([T('resume'), T('hoer_paused')]);
+  d.dataset.tap = JSON.stringify(__tap); d.dataset.card = __card; d.dataset.rest = JSON.stringify(__rest);
+  d.dataset.same = String(__before === progress());
+""")
+    assert json.loads(got["shown"]) == json.loads(got["paused"])
+    file = [f"{got['card']} q", "pause 10", f"{got['card']} a"][step]
+    assert json.loads(got["tap"]) == [[file], "Pause", ""]
+    assert sorted(json.loads(got["rest"])) == sorted(f"{c['id']} a" for c in CARDS) and got["same"] == "true"
+
+
+@needs_chrome
+@pytest.mark.parametrize("wait,files", [(5, 1), (30, 2)])
+def test_resume_on_the_page_loads_the_file_again_only_after_a_long_pause(tmp_path, built_page, wait, files):
+    """After a long pause, play() on the old file may give no sound, and nothing tells the page before the tap."""
+    _, page, _ = built_page
+    got = listen(tmp_path, page, """
+  let sets = 0; const P = HTMLMediaElement.prototype, src = Object.getOwnPropertyDescriptor(P, 'src');
+  Object.defineProperty(P, 'src', {...src, set(v){ sets++; src.set.call(this, v); }});
+  el('hoerbtn').click(); __el.pause();
+  const t = Date.now(); Date.now = () => t + %d * 1000;
+  el('hoerhalt').click(); window.__sets = sets;
+""" % wait, "d.dataset.sets = String(__sets); d.dataset.names = JSON.stringify(names());")
+    names = json.loads(got["names"])
+    assert int(got["sets"]) == files and len(names) == 2 and names[0] == names[1]
+
+
+@needs_chrome
+@pytest.mark.parametrize("before", ["", "__el.pause(); __replaced = true; __handlers.play();"])   # AbortError is no failure
+def test_a_running_round_goes_on_when_the_page_becomes_visible(tmp_path, built_page, before):
+    _, page, _ = built_page
+    got = listen(tmp_path, page, """
+  fast(); el('hoerbtn').click(); %s __plays.length = 0; open();
+  setTimeout(() => { window.__got = [halt()[0], __el.paused, __plays.length]; }, 250);
+""" % before, "d.dataset.got = JSON.stringify(__got);")
+    assert json.loads(got["got"]) == ["Pause", False, 0]
+
+
+@needs_chrome
+def test_a_slow_file_that_plays_after_all_goes_on_without_a_tap(tmp_path, built_page):
+    _, page, _ = built_page
+    got = listen(tmp_path, page, """
+  fast(); el('hoerbtn').click(); __stuck = 'silent'; __plays.length = 0;
+  setTimeout(() => {
+    window.__got = [halt()[0] === T('resume'), __el.paused];
+    __el.wake(); __got.push(halt()[0], halt()[1] === T('hoer_q'), __plays.length);
+    __el.finish(); __got.push(names().pop());
+  }, 250);
+""", "d.dataset.got = JSON.stringify(__got);")
+    assert json.loads(got["got"]) == [True, False, "Pause", True, 0, "pause 10"]
 
 
 @needs_chrome

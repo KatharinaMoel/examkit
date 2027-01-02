@@ -199,18 +199,21 @@ Verify: the build prints "audio: 42 files for 21 cards, 42 new, ...", and the fi
 
 ### Limits on the iPhone
 
-Nobody has tested this on every iOS version. What the WebKit project says (read on 2027-01-01):
+Tested by hand on one iPhone (iOS 27.0.1, Safari): with the phone locked, the cards followed each other without a tap,
+also with a thinking pause of 20 seconds. Nobody has tested other iOS versions. What the WebKit project says (read on
+2027-01-01):
 
 - A page may start the next file while the phone is locked. This was broken in some versions, for example in
   [iOS 17.2](https://bugs.webkit.org/show_bug.cgi?id=267606). That report is still open. In the comments of
   [another report](https://bugs.webkit.org/show_bug.cgi?id=261554), a user writes that iOS 17.5 solved the problem.
 - Since [this change](https://github.com/WebKit/WebKit/commit/a09645c2ee47c1aa9191f8fba1a0c60ce3cdc10e), a hidden page
   may start audio without a tap only within 10 seconds after its last audio file ended or was paused. A silent file
-  counts too. So the thinking pause is a silent audio file and not a timer. Only a real iPhone can show what iOS does.
+  counts too. So the thinking pause is a silent audio file and not a timer.
 - When listening is paused for more than about 10 seconds, the controls can
   [disappear from the lock screen](https://bugs.webkit.org/show_bug.cgi?id=336598), or "play" can
-  [do nothing](https://bugs.webkit.org/show_bug.cgi?id=336563). Then open the page and tap "Resume": it goes on at the
-  same card.
+  [do nothing](https://bugs.webkit.org/show_bug.cgi?id=336563). The second one happened in the test by hand. Then open the
+  page: after about 2 seconds without sound it shows "Resume". Tap it, and the same question, thinking pause or answer
+  starts again. This way out is tested in Chrome, but not yet on an iPhone.
 
 ### Licences of the voices
 
