@@ -3,17 +3,19 @@
 // The page script calls examkitAudio(page) once. It gets back its listen-mode functions, which now play the files
 // and pass the call on to the old ones while this player is off, for example without files next to the page.
 //
-// One <audio> element plays everything: question, thinking pause, answer, next card. The pause is a silent file,
-// because iOS refuses to start audio in a hidden page that has been silent for more than 10 seconds.
+// One <audio> element plays everything: question, thinking pause, answer, next card. The thinking pause is a silent
+// file, because WebKit lets a hidden page start audio only within 10 seconds after its last file ended or was paused.
+// A silent file counts as audio.
 // The sources for this are in the README, section "Listen mode with audio files".
 window.examkitAudio = function(page){
-  const FILES = __AUDIO_FILES__;   // {cards: {id: [question, answer]}, pause: {seconds: file}}
+  const FILES = __AUDIO_FILES__;   // {cards: {id: [question, answer]}, pause: {seconds: silent file}}
   const {ui, hoer, hoerUI, render, pool, isNew, byId} = page;
   const $ = id => document.getElementById(id);
   const audio = new Audio();
   let on = false, step = '', playing = null;   // step: 'q', 'think' or 'a'; playing: id of the card in the player
-  // This round only, never stored. heard: the answer ended, or the learner skipped, graded or postponed the card.
-  // trail and at serve "previous card".
+  // A round goes from the start of listen mode to its end. These three belong to one round and are never stored.
+  // heard: ids of the cards whose answer ended, or that the learner skipped, graded or postponed.
+  // trail: ids in the order they were shown. at: position of the current card in trail, for "previous card".
   let heard = new Set(), trail = [], at = -1;
 
   // Are the files there? null = not known yet. A page opened from the disk may not use fetch.
@@ -35,9 +37,10 @@ window.examkitAudio = function(page){
     audio.play().catch(e => { if(e.name === 'NotAllowedError' && on) hold(T('hoer_paused')); });
     hoerUI(msg); session();
   }
-  const hear = id => { heard.delete(id); heard.add(id); };   // the card heard last stands at the end
+  // The card heard last must stand at the end, because hoerStop() keeps only the end of this list
+  const hear = id => { heard.delete(id); heard.add(id); };
   const place = id => { if(trail[at] !== id){ trail = [...trail.slice(0, at + 1), id]; at++; } };
-  // After a grade in the pause, the page shows the next card, but the player still has the file of the old one
+  // After a grade while listening is paused, the page shows the next card, but the player still has the file of the old one
   const moved = () => !ui.cur || playing !== ui.cur.id;
   function hold(msg){ hoer.paused = true; hoerUI(msg); session(); }
   function answer(){
@@ -60,6 +63,7 @@ window.examkitAudio = function(page){
     if(ui.cur) hear(ui.cur.id);
     if(at < trail.length - 1){ show(trail[++at]); return; }
     if(allHeard()){ end(); return; }
+    // Count new cards in a row as grade() and later() do: pick() needs it to mix in cards that are due
     if(ui.cur) ui.newRun = isNew(ui.cur) ? ui.newRun + 1 : 0;
     next();
   }
@@ -158,7 +162,7 @@ window.examkitAudio = function(page){
       if(allHeard()) end();
     }
     page.next();
-    if(on && ui.cur) place(ui.cur.id);   // in the pause, page.next() does not call card()
+    if(on && ui.cur) place(ui.cur.id);   // while listening is paused, page.next() does not call card()
   }
   return {
     hoerStart, hoerStop, next,

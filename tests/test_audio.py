@@ -1,7 +1,8 @@
 """Listen mode with audio files: config check, which files a build makes, and the player in a real headless browser.
 
-No voice model, no ffmpeg and no network: a fake voice records what it is asked to say, and the browser tests
-replace the playback of the <audio> element, so that the test decides when a file ends.
+No voice model, no ffmpeg and no internet: a fake voice records what it is asked to say, and the browser tests
+replace the playback of the <audio> element, so that the test decides when a file ends. audio.OFFLINE in the test pages
+blocks MathJax and everything else that a page would load.
 """
 import functools
 import http.server
@@ -96,7 +97,7 @@ def test_without_a_browser_the_build_says_so_in_one_line_and_keeps_the_old_liste
     assert "examkitAudio" not in page and '"audio_' not in page
 
 
-def test_missing_model_is_no_crash(tmp_path, monkeypatch):
+def test_a_missing_model_raises_noaudio(tmp_path, monkeypatch):
     monkeypatch.setenv("EXAMKIT_VOICES", str(tmp_path))
     monkeypatch.setitem(sys.modules, "sherpa_onnx", object())
     with pytest.raises(audio.NoAudio, match="no complete voice model"):
@@ -223,7 +224,7 @@ def test_the_files_say_what_read_aloud_says(tmp_path, built_page):
   }
   d.dataset.said = JSON.stringify(out);
 """
-    got = smoke(tmp_path, page.replace(CHARSET, CHARSET + VOICES, 1), extra_js=probe)
+    got = smoke(tmp_path, page.replace(CHARSET, audio.OFFLINE + VOICES, 1), extra_js=probe)
     needs_speech(got)
     read_aloud = json.loads(got["said"])
     assert set(read_aloud) == {c["id"] for c in CARDS}
@@ -278,7 +279,7 @@ const progress = () => JSON.stringify([window.examkitExport().cards, window.exam
 def listen(tmp_path, page, steps, probe):
     """steps run 100 ms after the page has loaded, probe at 500 ms; see PLAYER for the helpers."""
     planted = "<script>setTimeout(() => { %s }, 100);</script>" % steps
-    got = smoke(tmp_path, page.replace(CHARSET, CHARSET + VOICES + PLAYER, 1), extra_js=probe, planted=planted)
+    got = smoke(tmp_path, page.replace(CHARSET, audio.OFFLINE + VOICES + PLAYER, 1), extra_js=probe, planted=planted)
     assert json.loads(got["errors"]) == []
     return got
 
@@ -303,6 +304,18 @@ def test_all_cards_play_without_a_tap_and_change_no_progress(tmp_path, built_pag
     assert {n.split()[0] for n in names[::3]} == {c["id"] for c in CARDS}   # every card once
     assert got["same"] == "true" and got["browser"] == "0"
     assert got["pressed"] == "false" and got["state"] == got["end"]
+
+
+@needs_chrome
+def test_every_thinking_pause_of_the_page_has_a_file(tmp_path, built_page):
+    _, page, _ = built_page
+    got = listen(tmp_path, page, "", """
+  d.dataset.choices = JSON.stringify([...el('hoerpause').options].map(o => +o.value));
+  d.dataset.files = JSON.stringify(Object.keys(files().pause).map(Number));
+  d.dataset.math = document.documentElement.dataset.mathjax;
+""")
+    assert json.loads(got["choices"]) == json.loads(got["files"]) == list(audio.PAUSES)
+    assert got["math"] == "failed"   # MathJax is blocked, so these tests need no internet
 
 
 @needs_chrome
@@ -366,7 +379,7 @@ def test_a_new_filter_during_a_question_loses_no_card(tmp_path, built_page):
 @needs_chrome
 @pytest.mark.parametrize("move", ["grade();", "el('skip').click();"])
 @pytest.mark.parametrize("start", ["__el.play();", "el('hoerhalt').click();"])   # the system, the learner
-def test_after_a_grade_in_the_pause_the_card_on_the_page_plays(tmp_path, built_page, move, start):
+def test_after_a_grade_while_paused_the_card_on_the_page_plays(tmp_path, built_page, move, start):
     """The old file is still in the player. If it went on, its end would show the answer of the wrong card."""
     _, page, _ = built_page
     got = listen(tmp_path, page, """
@@ -385,7 +398,7 @@ def test_after_a_grade_in_the_pause_the_card_on_the_page_plays(tmp_path, built_p
 
 
 @needs_chrome
-def test_next_after_a_grade_in_the_pause_skips_the_card_on_the_page(tmp_path, built_page):
+def test_next_after_a_grade_while_paused_skips_the_card_on_the_page(tmp_path, built_page):
     _, page, _ = built_page
     got = listen(tmp_path, page, """
   el('hoerbtn').click(); el('hoernext').click(); el('hoerprev').click();
@@ -439,7 +452,7 @@ def test_the_screen_may_go_off_only_with_the_files(tmp_path, built_page):
 
 
 @needs_chrome
-def test_after_listening_only_the_last_three_cards_wait(tmp_path, monkeypatch, capsys):
+def test_after_listening_a_card_heard_before_the_last_three_may_come_again(tmp_path, monkeypatch, capsys):
     """The round leaves out all heard cards. Without listen mode, a card that was heard earlier may come again."""
     # cards of the same priority come in random order; here "terms" always comes before "signals"
     cards = [{"id": f"au-{i}", "q": f"Question {i}?", "a": "Yes.", "deck": deck, "p": p, "covers": []}
@@ -502,19 +515,28 @@ def test_serve_answers_byte_ranges(tmp_path):
         server.shutdown()
 
 
-def test_serve_listens_on_one_address_and_names_the_audio_type(tmp_path, monkeypatch, capsys):
+@pytest.mark.parametrize("address,says", [("192.0.2.7", "public Wi-Fi"), (serve.NO_NETWORK, "no phone can reach")])
+def test_serve_listens_on_one_address_and_says_who_can_open_it(tmp_path, monkeypatch, capsys, address, says):
     (tmp_path / "build").mkdir()
     write(tmp_path / "build" / "index.html", "page")
     used = []
 
     class Server(http.server.ThreadingHTTPServer):
+        def __init__(self, wanted, handler):
+            used.append(wanted[0])
+            super().__init__(("127.0.0.1", 0), handler)   # the test computer does not have the other address
+
         def serve_forever(self):
-            used.append(self.server_address[0])
+            pass
 
     monkeypatch.setattr(serve.http.server, "ThreadingHTTPServer", Server)
-    monkeypatch.setattr(serve, "own_address", lambda: "127.0.0.1")
+    monkeypatch.setattr(serve, "own_address", lambda: address)
     monkeypatch.setattr(sys, "argv", ["serve.py", str(tmp_path), "--port", "0"])
     serve.main()
     out = capsys.readouterr().out
-    assert used == ["127.0.0.1"] and "http://127.0.0.1:" in out and "public Wi-Fi" in out
+    assert used == [address] and f"http://{address}:" in out
+    assert [text for text in ("public Wi-Fi", "no phone can reach") if text in out] == [says]
+
+
+def test_serve_knows_the_audio_type():
     assert serve.Handler.extensions_map[".m4a"] == "audio/mp4"

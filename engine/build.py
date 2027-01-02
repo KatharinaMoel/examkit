@@ -367,6 +367,7 @@ def main():
     if exam.get("audio"):
         say("   audio              make the audio files for listen mode on this computer (exam.audio); only new or changed cards")
         try:
+            # The page is rendered twice: this copy only gives the text to speak, the final page below gets the player
             files = audio_mod.build(render(template, {**values, "AUDIO_HOOK": audio_mod.TEXT_HOOK}), exam["audio"]["voices"],
                                     out / audio_mod.FOLDER, say)
             values.update(AUDIO=audio_mod.SNIPPET.read_text(encoding="utf-8").replace("__AUDIO_FILES__", jdump(files)),

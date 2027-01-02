@@ -26,7 +26,7 @@ from engine import chrome
 
 SNIPPET = pathlib.Path(__file__).resolve().parent / "template" / "audio.html"
 FOLDER = "audio"          # below build/, next to index.html
-PAUSES = (5, 10, 20)      # the thinking pauses that the page offers, in seconds
+PAUSES = (5, 10, 20)      # thinking pauses in seconds, the same as the choices of "hoerpause" in template/index.html
 RATE = 24000
 FORMAT = 1                # raise it when the sound of the files changes for the same text, for example other gaps
 SENTENCE_GAP, WORD_GAP, CARD_GAP = 0.35, 0.06, 1.5    # silence after a sentence, inside one, after a solution (seconds)
@@ -35,7 +35,8 @@ OWN_FILE = re.compile(r"(new-)?([0-9a-f]{20}|pause-\d+)\.m4a")
 LOUD = 0.01               # a sample above this is speech and not silence, on a scale to 1
 VOICE_NAME = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]*")
 
-# Replaces the listen-mode functions of the page script with the player in template/audio.html.
+# Gives the listen-mode functions of the page script a new value: the player in template/audio.html. The buttons and the
+# grading code call these functions by name, so they use the player and need no change.
 PAGE_HOOK = """
 ({hoerStart, hoerStop, hoerCard, lockOn, next, speak} = examkitAudio({hoerStart, hoerStop, hoerCard, lockOn, next, speak,
   stopReading, hoerUI, render, pool, cardLang, ui, hoer, byId: BYID, isNew: c => st(c.id).b===0, speechOff: () => ttsOff}));"""
@@ -171,7 +172,10 @@ def _gap(text, last, card_gap):
 
 
 def _with_gap(samples, rate, gap):
-    """Cut the silence that a voice leaves around each piece, so that "Mit AWS KMS" has no holes, then add our own."""
+    """Cut the silence that a voice leaves around each piece, then add our own gap.
+
+    "Mit AWS KMS" is two pieces from two voices. Without the cut you hear a hole between them.
+    """
     loud = [i for i, x in enumerate(samples) if abs(x) > LOUD]
     edge = int(rate * 0.04)
     core = list(samples[max(0, loud[0] - edge):loud[-1] + edge]) if loud else []

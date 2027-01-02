@@ -4,8 +4,9 @@
 Usage: python3 engine/serve.py <exam_dir> [--port 8000]
 
 `python3 -m http.server` is not enough: Safari on the iPhone asks for parts of an audio file (HTTP "Range"),
-and that server cannot answer this. Everybody in the same network can open the page while this runs, so do not
-use it in a public Wi-Fi. With a VPN the address may be the one of the VPN: then the phone cannot open it.
+and that server cannot answer this. While this runs, others in the same network can open all files in build/, also
+the print PDFs, so do not use it in a public Wi-Fi. If the phone cannot open the address, a VPN on this computer can
+be the reason: switch it off and start again.
 """
 import argparse
 import functools
@@ -17,11 +18,14 @@ import socket
 import sys
 
 
+NO_NETWORK = "127.0.0.1"   # this address works only on the computer itself
+
+
 class Handler(http.server.SimpleHTTPRequestHandler):
     """Files of one folder, with support for one byte range per request."""
-    # Some Python versions do not know this type without a list of the system
+    # Set here because Python does not know the type of .m4a on every computer
     extensions_map = {**http.server.SimpleHTTPRequestHandler.extensions_map, ".m4a": "audio/mp4"}
-    left = None   # bytes of the range that are still to send
+    left = None   # how many bytes of the file to send; None = the whole file
 
     def send_head(self):
         self.left = None
@@ -60,13 +64,13 @@ class Handler(http.server.SimpleHTTPRequestHandler):
 
 
 def own_address():
-    """Address of this computer in the local network; connecting a UDP socket sends nothing."""
+    """Address of this computer in the local network, or NO_NETWORK if there is no route."""
     with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as s:
         try:
-            s.connect(("192.0.2.1", 9))
+            s.connect(("192.0.2.1", 9))   # an address for documentation; connecting a UDP socket sends nothing
             return s.getsockname()[0]
         except OSError:
-            return "127.0.0.1"
+            return NO_NETWORK
 
 
 def main():
@@ -79,8 +83,14 @@ def main():
         sys.exit(f"{folder}/index.html not found: run engine/build.py first")
     address = own_address()
     with http.server.ThreadingHTTPServer((address, a.port), functools.partial(Handler, directory=os.fspath(folder))) as server:
-        print(f"Open http://{address}:{server.server_port}/ on the phone. Everybody in this network can open it,"
-              " so do not use it in a public Wi-Fi. Ctrl+C stops.", flush=True)
+        url = f"http://{address}:{server.server_port}/"
+        if address == NO_NETWORK:
+            print(f"No network found, so no phone can reach this page. {url} works only on this computer. Ctrl+C stops.", flush=True)
+        else:
+            print(f"Open {url} on the phone. Ctrl+C stops.\n"
+                  "Others in this network can open all files in build/, also the print PDFs: do not use it in a public Wi-Fi.\n"
+                  "If the phone cannot open the address, a VPN on this computer can be the reason: switch it off and start again.",
+                  flush=True)
         try:
             server.serve_forever()
         except KeyboardInterrupt:

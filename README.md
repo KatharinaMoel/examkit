@@ -161,7 +161,7 @@ For this you need headless Chrome, `ffmpeg`, Python 3.8 to 3.14 (`sherpa-onnx` 1
        printf '%s  %s\n' \
          dd4ed1b0d42c30a1a4862fc2b243e8044d52b8889c9ff3d1e99e92028888bc4a vits-piper-de_DE-thorsten-high.tar.bz2 \
          c9f0dd393615805b0bab050c340834d5e684e732aec91c0e860cd30e982c08bd kokoro-int8-en-v0_19.tar.bz2 > SHA256SUMS
-       sha256sum -c SHA256SUMS && for f in *.tar.bz2; do tar -xjf "$f"; done
+       sha256sum -c SHA256SUMS && for v in vits-piper-de_DE-thorsten-high kokoro-int8-en-v0_19; do tar -xjf "$v.tar.bz2"; done
        cd -
 
    You must see "OK" two times. If not, nothing is unpacked: delete the two `.tar.bz2` files and download them again.
@@ -183,10 +183,13 @@ Verify: the build prints "audio: 42 files for 21 cards, 42 new, ...", and the fi
 
 ### Use it
 
-- Put the whole folder `build/` on the host, not only `index.html`. If the page does not find the files, it uses the old
-  listen mode. Do not publish audio of the German voice, see [Licences of the voices](#licences-of-the-voices).
-- To try it on a phone in the same Wi-Fi: `python3 engine/serve.py exams/<id>`. Everybody in this network can open the
-  page while the command runs, so do not use it in a public Wi-Fi. `python3 -m http.server` is not enough, because
+- **Before you publish:** do not publish audio of the German voice, see [Licences of the voices](#licences-of-the-voices).
+  If your page has such audio, leave out the folder `build/audio/`: the page then uses the old listen mode.
+- If you may publish the audio, put `index.html` and the folder `audio/` on the host.
+- To try it on a phone in the same Wi-Fi: `python3 engine/serve.py exams/<id>`. While the command runs, others in this
+  network can open all files in `build/`, also the print PDFs. So do not use it in a public Wi-Fi. If the phone cannot
+  open the address, a VPN on this computer can be the reason: switch it off and start the command again.
+  `python3 -m http.server` is not enough, because
   [iOS asks for parts of a file](https://developer.apple.com/library/archive/documentation/AppleApplications/Reference/SafariWebContent/CreatingVideoforSafarioniPhone/CreatingVideoforSafarioniPhone.html)
   and that server cannot send parts.
 - Listening changes no grade and no box. A tap on a grade works as always. Each card comes once per round. It counts as
@@ -201,10 +204,10 @@ Nobody has tested this on every iOS version. What the WebKit project says (read 
 - A page may start the next file while the phone is locked. This was broken in some versions, for example in
   [iOS 17.2](https://bugs.webkit.org/show_bug.cgi?id=267606). That report is still open. In the comments of
   [another report](https://bugs.webkit.org/show_bug.cgi?id=261554), a user writes that iOS 17.5 solved the problem.
-- Newer versions refuse to start audio in a hidden page, except
-  [within 10 seconds after the last sound](https://github.com/WebKit/WebKit/commit/a09645c2ee47c1aa9191f8fba1a0c60ce3cdc10e).
-  So the thinking pause is a silent audio file and not a timer.
-- After about 10 seconds of pause the controls can
+- Since [this change](https://github.com/WebKit/WebKit/commit/a09645c2ee47c1aa9191f8fba1a0c60ce3cdc10e), a hidden page
+  may start audio without a tap only within 10 seconds after its last audio file ended or was paused. A silent file
+  counts too. So the thinking pause is a silent audio file and not a timer. Only a real iPhone can show what iOS does.
+- When listening is paused for more than about 10 seconds, the controls can
   [disappear from the lock screen](https://bugs.webkit.org/show_bug.cgi?id=336598), or "play" can
   [do nothing](https://bugs.webkit.org/show_bug.cgi?id=336563). Then open the page and tap "Resume": it goes on at the
   same card.
