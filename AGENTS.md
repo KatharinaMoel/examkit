@@ -96,7 +96,8 @@ source "GitHub Actions". Whether `ubuntu-latest` has Chrome shows in the first r
 
 Audio build (2027-01-01): optional `exam.json` `"audio": {"voices": {"de": "<folder>", "en": "<folder>"}}`. `engine/audio.py` opens
 the page in headless Chrome, takes the text pieces that read aloud would say, so the rules for the voice exist only in the
-page script, and writes one file per question and solution to `build/audio/`. The package (`requirements-audio.txt`) and the
+page script, and writes one file per question and solution to `build/audio/`, each with two bell notes in front (up =
+question, down = solution). The stored `pause` can now also be 3, 8, 15 or 30; older pages then use 10. The package (`requirements-audio.txt`) and the
 voice models are optional; never commit models or audio. Limits: locked-screen playback worked on one iPhone
 (iOS 27.0.1), but "Resume" after a long pause there still needs a test by hand (`silent()` and `check()` in `audio.html`),
 and audio of the German voice must not be published until its terms are clear (README, "Licences of the voices").

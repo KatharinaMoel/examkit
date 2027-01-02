@@ -2,16 +2,18 @@
 
 The page already knows how to read a card aloud: abbreviations, acronyms, formulas, say_as, languages. So this
 module does not repeat these rules. It opens the page in headless Chrome, takes over the pieces of text that
-read aloud would say, and lets a local voice speak them. Each question and each solution becomes one file.
+read aloud would say, and lets a local voice speak them. Each question and each solution becomes one file. It starts with
+two bell notes, so that you hear which of the two it is: going up for a question, going down for a solution.
 
-The file name is a hash of text, language and voice. So a file that exists is still right, and a build that was
-interrupted goes on where it stopped.
+The file name is a hash of everything that changes the sound: text, language, voice, side of the card, gap and FORMAT.
+So a file that exists is still right, and a build that was interrupted goes on where it stopped.
 
 Needs headless Chrome, and for new files also ffmpeg, the package in requirements-audio.txt and the voice models.
 If something is missing, build() raises NoAudio and the page is built without audio files.
 """
 import hashlib
 import json
+import math
 import os
 import pathlib
 import re
@@ -26,10 +28,15 @@ from engine import chrome
 
 SNIPPET = pathlib.Path(__file__).resolve().parent / "template" / "audio.html"
 FOLDER = "audio"          # below build/, next to index.html
-PAUSES = (5, 10, 20)      # thinking pauses in seconds, the same as the choices of "hoerpause" in template/index.html
+PAUSES = (3, 5, 8, 10, 15, 20, 30)    # thinking pauses in seconds, the same as HOER_PAUSES in template/index.html
 RATE = 24000
-FORMAT = 1                # raise it when the sound of the files changes for the same text, for example other gaps
+FORMAT = 2                # raise it when the sound of the files changes for the same text, for example another bell or other gaps
 SENTENCE_GAP, WORD_GAP, CARD_GAP = 0.35, 0.06, 1.5    # silence after a sentence, inside one, after a solution (seconds)
+# The bell before the speech. One note is (start in seconds, pitch in Hz, length in seconds, fade: a larger number rings longer)
+NOTES_UP = ((0, 523.25, 0.9, 0.25), (0.16, 783.99, 0.9, 0.3))
+NOTES_DOWN = ((0, 783.99, 0.9, 0.25), (0.16, 523.25, 1.0, 0.35))
+BELL = ((1, 1, 0), (2, 0.35, 4), (3, 0.12, 8))    # overtones: (multiple of the pitch, volume, how much faster it fades)
+BELL_PEAK, BELL_GAP = 0.2, 0.1    # loudest sample on a scale to 1, silence before the speech (seconds)
 # Names that encode() writes; "new-" is the start of a file that is not complete
 OWN_FILE = re.compile(r"(new-)?([0-9a-f]{20}|pause-\d+)\.m4a")
 LOUD = 0.01               # a sample above this is speech and not silence, on a scale to 1
@@ -78,15 +85,15 @@ def build(text_page, voices, folder, say):
     cards, jobs = {}, {}
     for card_id, sides in _spoken(text_page):
         names = []
-        for pieces, gap in zip(sides, (0, CARD_GAP)):
+        for pieces, gap, notes in zip(sides, (0, CARD_GAP), (NOTES_UP, NOTES_DOWN)):
             pieces = [(text, lang[:2].lower()) for text, lang in pieces if re.search(r"[^\W_]", text)]
             missing = sorted({lang for _, lang in pieces} - set(voices))
             if missing:
                 raise NoAudio(f'exam.audio.voices has no voice for "{missing[0]}", needed by card {card_id}')
             parts = [[text, lang, voices[lang]] for text, lang in pieces]
-            name = hashlib.sha256(json.dumps([FORMAT, gap, parts]).encode()).hexdigest()[:20] + ".m4a" if parts else None
+            name = hashlib.sha256(json.dumps([FORMAT, notes, gap, parts]).encode()).hexdigest()[:20] + ".m4a" if parts else None
             if name:
-                jobs[name] = (parts, gap)
+                jobs[name] = (parts, gap, notes)
             names.append(name and f"{FOLDER}/{name}")
         cards[card_id] = names
     pauses = {n: f"pause-{n}.m4a" for n in PAUSES}
@@ -99,9 +106,10 @@ def build(text_page, voices, folder, say):
     folder.mkdir(parents=True, exist_ok=True)
     for n in new_pauses:
         encode([([0.0] * 8000 * n, 8000)], folder / pauses[n])
+    bells = {notes: _bell(notes) for notes in (NOTES_UP, NOTES_DOWN)} if new else {}
     for i, name in enumerate(new, 1):
-        parts, gap = jobs[name]
-        sounds = []
+        parts, gap, notes = jobs[name]
+        sounds = [(bells[notes], RATE)]
         for k, (text, _, voice) in enumerate(parts):
             samples, rate = speakers[voice](text)
             # Without this check a silent file would be kept, and every later build would use it again
@@ -163,6 +171,20 @@ def load_voice(name):
         made = tts.generate(text)
         return made.samples, made.sample_rate
     return speak
+
+
+def _bell(notes):
+    """The samples of these notes, with the silence before the speech at the end."""
+    sound = [0.0] * max(int(RATE * start) + int(RATE * length) for start, _, length, _ in notes)
+    for start, pitch, length, fade in notes:
+        for i in range(int(RATE * length)):
+            t = i / RATE
+            # Rise and end softly: a sudden step is a click
+            volume = min(1, t / 0.008) * math.exp(-t / fade) * min(1, (length - t) / 0.05)
+            sound[int(RATE * start) + i] += volume * sum(
+                loud * math.exp(-t * faster) * math.sin(2 * math.pi * pitch * multiple * t) for multiple, loud, faster in BELL)
+    top = max(map(abs, sound))
+    return [x * BELL_PEAK / top for x in sound] + [0.0] * int(RATE * BELL_GAP)
 
 
 def _gap(text, last, card_gap):

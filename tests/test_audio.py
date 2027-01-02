@@ -7,6 +7,7 @@ blocks MathJax and everything else that a page would load.
 import functools
 import http.server
 import json
+import math
 import re
 import shutil
 import sys
@@ -46,7 +47,7 @@ def write_cards(ex, cards):
 
 class FakeVoices:
     def __init__(self):
-        self.said, self.files = [], []
+        self.said, self.files, self.parts = [], [], {}
 
     def load(self, name):
         def speak(text):
@@ -56,6 +57,7 @@ class FakeVoices:
 
     def encode(self, parts, target):
         self.files.append(target.name)
+        self.parts[target.name] = parts
         target.write_bytes(b"fake")
 
 
@@ -108,7 +110,7 @@ def test_a_missing_model_raises_noaudio(tmp_path, monkeypatch):
 def test_only_changed_cards_get_new_files(tmp_path, monkeypatch, capsys):
     ex = make_exam(tmp_path, CARDS, audio=CONFIG)
     first, page, _ = run_build(ex, monkeypatch, capsys)
-    assert len(first.files) == 3 + 2 * len(CARDS)   # three thinking pauses
+    assert len(first.files) == len(audio.PAUSES) + 2 * len(CARDS)
     assert "examkitAudio" in page
     again, same, log = run_build(ex, monkeypatch, capsys)
     assert again.files == [] and again.said == [] and "0 new" in log
@@ -128,6 +130,57 @@ def test_only_changed_cards_get_new_files(tmp_path, monkeypatch, capsys):
     other, _, _ = run_build(ex, monkeypatch, capsys)
     # every file with an English piece, and only these: both sides of au-de and au-en
     assert len(other.files) == 4 and ["other-en", "AWS KMS"] in other.said
+
+
+def strength(samples, pitch, start, end):
+    """How much of this pitch (Hz) is in the samples from start to end (seconds)."""
+    part = [(i / audio.RATE, samples[i]) for i in range(int(start * audio.RATE), int(end * audio.RATE))]
+    return math.hypot(*(sum(x * f(2 * math.pi * pitch * t) for t, x in part) for f in (math.sin, math.cos))) / len(part)
+
+
+@needs_chrome
+def test_a_question_starts_with_two_notes_up_and_an_answer_with_two_notes_down(tmp_path, monkeypatch, capsys):
+    made, bell = [], audio._bell
+    monkeypatch.setattr(audio, "_bell", lambda notes: made.append(notes) or bell(notes))
+    fake, page, _ = run_build(make_exam(tmp_path, CARDS, audio=CONFIG), monkeypatch, capsys)
+    cards = json.loads(re.search(r"const FILES = (\{.*?\});", page).group(1))["cards"]
+    low, high = 523.25, 783.99   # C5 and G5
+    sides = [[fake.parts[file.split("/")[1]] for file in card] for card in cards.values()]
+    for side, (first, second) in enumerate([(low, high), (high, low)]):
+        files = [card[side] for card in sides]
+        tone, rate = files[0][0]
+        assert rate == audio.RATE and max(map(abs, tone)) == pytest.approx(0.2)
+        assert strength(tone, first, 0, 0.15) > 5 * strength(tone, second, 0, 0.15)
+        assert strength(tone, second, 0.4, 0.6) > 1.5 * strength(tone, first, 0.4, 0.6)
+        assert tone[-2400:] == [0.0] * 2400   # 0.1 seconds of silence before the speech
+        for parts in files:
+            assert parts[0] == (tone, rate)
+            assert len(parts) > 1 and all(samples[:100] == [0.5] * 100 for samples, _ in parts[1:])
+    assert len(made) == 2   # once per build, not once per card
+
+
+@needs_chrome
+@pytest.mark.parametrize("gap", [audio.CARD_GAP, 0])
+def test_the_same_text_on_both_sides_gives_two_files_with_their_own_bell(tmp_path, monkeypatch, capsys, gap):
+    monkeypatch.setattr(audio, "CARD_GAP", gap)
+    card = {"id": "au-same", "q": "Simple Storage Service", "a": "Simple Storage Service"}
+    fake, page, _ = run_build(make_exam(tmp_path, [card], audio=CONFIG), monkeypatch, capsys)
+    question, answer = json.loads(re.search(r"const FILES = (\{.*?\});", page).group(1))["cards"]["au-same"]
+    assert question != answer
+    for file, notes in ((question, audio.NOTES_UP), (answer, audio.NOTES_DOWN)):
+        assert fake.parts[file.split("/")[1]][0] == (audio._bell(notes), audio.RATE)
+
+
+@needs_chrome
+def test_files_from_before_the_tones_are_made_again(tmp_path, monkeypatch, capsys):
+    ex = make_exam(tmp_path, CARDS, audio=CONFIG)
+    with monkeypatch.context() as old:
+        old.setattr(audio, "FORMAT", 1)
+        before, _, _ = run_build(ex, old, capsys)
+    again, _, _ = run_build(ex, monkeypatch, capsys)
+    speech = {name for name in before.files if not name.startswith("pause-")}
+    assert len(again.files) == len(speech) == 2 * len(CARDS) and not speech & set(again.files)
+    assert not speech & {f.name for f in (ex / "build" / "audio").iterdir()}
 
 
 def test_the_gap_keeps_the_speech_and_cuts_only_the_silence():
@@ -326,7 +379,21 @@ def test_every_thinking_pause_of_the_page_has_a_file(tmp_path, built_page):
   d.dataset.math = document.documentElement.dataset.mathjax;
 """)
     assert json.loads(got["choices"]) == json.loads(got["files"]) == list(audio.PAUSES)
+    assert list(audio.PAUSES) == [3, 5, 8, 10, 15, 20, 30]
     assert got["math"] == "failed"   # MathJax is blocked, so these tests need no internet
+
+
+@needs_chrome
+@pytest.mark.parametrize("stored,used", [(5, 5), (10, 10), (20, 20), (3, 3), (30, 30), (7, 10), ("x", 10)])
+def test_a_stored_thinking_pause_is_used_and_an_unknown_one_gives_the_default(tmp_path, built_page, stored, used):
+    _, page, _ = built_page
+    key = json.loads((EX / "exam.json").read_text(encoding="utf-8"))["storage_key"] + "-hoer"
+    value = json.dumps({"voice": False, "pause": stored})
+    store = f"<script>localStorage.setItem({json.dumps(key)}, {json.dumps(value)});</script>"
+    got = listen(tmp_path, page.replace(CHARSET, CHARSET + store, 1), "el('hoerbtn').click(); __el.finish();", """
+  d.dataset.names = JSON.stringify(names()); d.dataset.shown = el('hoerpause').value;
+""")
+    assert json.loads(got["names"])[-1] == f"pause {used}" and got["shown"] == str(used)
 
 
 @needs_chrome

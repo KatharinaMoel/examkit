@@ -1079,8 +1079,9 @@ function say(parts){
 // Listening mode: read the question, thinking pause, read the answer, then tap or (switch) grade by voice.
 // Every pass has a number; if you tap in between, the next card starts a new one and the old one aborts.
 const LSA = LS + '-hoer';
+const HOER_PAUSES = [3, 5, 8, 10, 15, 20, 30];   // seconds; the same as PAUSES in engine/audio.py
 const hoer = {on:false, paused:false, voice:false, pause:10, token:0, rec:null, ac:null, lock:null, micOff:false};
-try{ const h = JSON.parse(localStorage.getItem(LSA)||'null'); if(h){ hoer.voice = !!h.voice; if([5,10,20].includes(h.pause)) hoer.pause = h.pause; } }catch(e){}
+try{ const h = JSON.parse(localStorage.getItem(LSA)||'null'); if(h){ hoer.voice = !!h.voice; if(HOER_PAUSES.includes(h.pause)) hoer.pause = h.pause; } }catch(e){}
 const Rec = window.SpeechRecognition || window.webkitSpeechRecognition;
 function hoerSave(){ try{ localStorage.setItem(LSA, JSON.stringify({voice:hoer.voice, pause:hoer.pause})); }catch(e){} }
 function hoerUI(msg){
@@ -1088,7 +1089,7 @@ function hoerUI(msg){
   $('hoerlabel').textContent = hoer.on ? T('listen_stop') : T('listen');
   $('hoervoice').setAttribute('aria-checked', String(hoer.voice && !hoer.micOff));
   const ps = $('hoerpause');
-  if(!ps.options.length) ps.innerHTML = [5, 10, 20].map(n => `<option value="${n}">${esc(T('seconds', {n}))}</option>`).join('');
+  if(!ps.options.length) ps.innerHTML = HOER_PAUSES.map(n => `<option value="${n}">${esc(T('seconds', {n}))}</option>`).join('');
   ps.value = String(hoer.pause);
   $('hoerhalt').hidden = !hoer.on;
   $('headbar').toggleAttribute('data-listen', !!hoer.on);
@@ -1206,7 +1207,7 @@ $('hoervoice').onclick = ()=>{
   if(!Rec){ hoerUI(T('hoer_novoice')); return; }
   hoer.voice = !hoer.voice; hoer.micOff = false; hoerSave(); hoerUI(hoer.on ? null : '');
 };
-$('hoerpause').onchange = e=>{ const n = +e.target.value; if([5,10,20].includes(n)){ hoer.pause = n; hoerSave(); } hoerUI(); };
+$('hoerpause').onchange = e=>{ const n = +e.target.value; if(HOER_PAUSES.includes(n)){ hoer.pause = n; hoerSave(); } hoerUI(); };
 document.addEventListener('visibilitychange', ()=>{ if(hoer.on && document.visibilityState==='visible') lockOn(); });
 hoerUI('');/*AUDIO_HOOK*/
 

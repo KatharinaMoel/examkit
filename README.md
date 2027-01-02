@@ -135,7 +135,8 @@ A card may then carry `quote` and `quote_url` (an `https://` link to the passage
 ## Listen mode with audio files
 
 Optional: listen to the cards like a podcast. Question, pause to think, answer, next card, without a tap and with the
-screen off. The build makes the audio on your computer, and no card text goes to a service.
+screen off. Two bell notes going up come before each question, two going down before each answer. The build makes the
+audio on your computer, and no card text goes to a service.
 
     "audio": {"voices": {"de": "vits-piper-de_DE-thorsten-high", "en": "kokoro-int8-en-v0_19"}}
 
@@ -174,10 +175,11 @@ For this you need headless Chrome, `ffmpeg`, Python 3.8 to 3.14 (`sherpa-onnx` 1
 Verify: the build prints "audio: 42 files for 21 cards, 42 new, ...", and the files are in `build/audio/`.
 
 - **Later builds** make only files for new or changed text, language or voice, and delete files that no card uses. If
-  nothing changed, they need no voice and no `ffmpeg`, so every Python works.
+  nothing changed, they need no voice and no `ffmpeg`, so every Python works. After an update of examkit, all files may be
+  made again once.
 - **If something is missing,** the build says "no audio files in this page" with the reason in one line. Listen mode then
   reads with the voices of the browser, as it does without the key.
-- **Time and size:** about 0.5 MB for each minute of speech. The 21 cards of `demo/` gave 42 files, 3.7 minutes and 1.9 MB.
+- **Time and size:** about 0.5 MB for each minute of speech. The 21 cards of `demo/` gave 42 files, 4.6 minutes and 2.2 MB.
   The English voice is slow: it needs at least as long as the speech itself. On a busy computer, the build of `demo/` took
   12 minutes. You can stop a build; the next one goes on with the files that are missing.
 
@@ -271,7 +273,7 @@ Two rows above the card: the deck button, listen mode and a "⋯" button; below 
   is back in box "almost", i.e. answered right after the mistake (computed from the stored fields); when none
   is left, the card area says so and offers to turn the filter off.
 - **Listen mode** (`#listenbar`) shows only its play button until it runs; then the bar takes its own row with
-  pause, answer by voice (`role="switch"`) and the thinking pause (select, 5/10/20 s).
+  pause, answer by voice (`role="switch"`) and the thinking pause (select, 3 to 30 s).
 - **⋯** opens the More sheet (`#moresheet`): history, save and load progress, reading voice, help (the former
   footer texts) and, set apart in red, reset.
 - **Boxes** fold into a thin bar with one line of counts after the first grade of a session; a tap on the bar

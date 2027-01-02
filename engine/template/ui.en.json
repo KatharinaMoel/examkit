@@ -204,7 +204,7 @@
   "decks_multi": "Tap several to mix decks.",
   "empty_weak": "No open mistakes in this selection.",
   "weak_off": "Turn off “Mistakes only”",
-  "audio_help": "This page has its own audio files. With \"Answer by voice\" off, listen mode plays them like a podcast: you do not have to tap, the next card follows by itself, and the screen can be off. Listening alone changes no grade. To grade a card, tap as usual while you can see it. Tap ‹ to go back to the previous card.",
+  "audio_help": "This page has its own audio files. With \"Answer by voice\" off, listen mode plays them like a podcast: you do not have to tap, the next card follows by itself, and the screen can be off. Two notes going up: question. Two notes going down: answer. Listening alone changes no grade. To grade a card, tap as usual while you can see it. Tap ‹ to go back to the previous card.",
   "audio_end": "You have heard all cards of this selection.",
   "audio_prev": "Previous card",
   "audio_next": "Next card",
