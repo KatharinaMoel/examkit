@@ -418,6 +418,31 @@ def test_a_slow_file_that_plays_after_all_goes_on_without_a_tap(tmp_path, built_
 
 
 @needs_chrome
+@pytest.mark.parametrize("width", [320, 390])
+def test_back_pause_and_next_stay_in_one_row_on_a_phone(tmp_path, built_page, width):
+    """An iframe gives the page the width of a phone: headless Chrome does not make a window this narrow."""
+    _, page, _ = built_page
+    measure = """<script>setTimeout(() => {
+  const boxes = () => ['hoerprev', 'hoerhalt', 'hoernext'].map(id => { const b = el(id).getBoundingClientRect();
+    return [b.left, b.top, b.width, b.height].map(Math.round); });
+  el('hoerbtn').click(); const a = boxes();
+  el('hoerhalt').focus(); el('hoerhalt').click();
+  parent.postMessage({a, b: boxes(), label: halt()[0], focus: document.activeElement.id,
+    wide: document.documentElement.scrollWidth, stop: el('hoerbtn').getBoundingClientRect().top}, '*');
+}, 100);</script>"""
+    (tmp_path / "page.html").write_text(
+        page.replace(CHARSET, CHARSET + audio.OFFLINE + VOICES + PLAYER, 1) + measure, encoding="utf-8")
+    got = smoke(tmp_path, CHARSET + "<script>onmessage = e => { window.__got = e.data; };</script>"
+                f'<iframe src="page.html" width="{width}" height="800"></iframe>', "d.dataset.got = JSON.stringify(__got);")
+    got = json.loads(got["got"])
+    a = got["a"]
+    assert len({b[1] for b in a}) == 1 and a[0][0] < a[1][0] < a[2][0] and a[0][1] > got["stop"]
+    assert all(b[2] >= 44 and b[3] >= 44 for b in a)
+    assert got["a"] == got["b"] and got["label"] != "Pause" and got["focus"] == "hoerhalt"
+    assert got["wide"] <= width
+
+
+@needs_chrome
 def test_next_back_and_a_grade_while_listening(tmp_path, built_page):
     """A card whose question only started is not heard: it comes again after the grade of the card before it."""
     _, page, _ = built_page

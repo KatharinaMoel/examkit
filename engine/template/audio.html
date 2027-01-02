@@ -1,3 +1,15 @@
+<style>
+/* Back, pause and next: one group that never breaks. The fixed width of the middle button keeps the group still when
+   its label changes. On a phone the group has its own line. */
+.player{display:flex;gap:8px}
+.player .mode{justify-content:center;min-width:48px}
+.player #hoerhalt{min-width:7em}
+@media (max-width:600px){
+  .player{flex:1 0 100%}
+  .player .mode{flex:1 1 0}
+  .player #hoerhalt{flex-grow:2}
+}
+</style>
 <script>
 // Listen mode with audio files (exam.json "audio"): build.py inserts this block only when the build has the files.
 // The page script calls examkitAudio(page) once. It gets back its listen-mode functions, which now play the files
@@ -149,7 +161,8 @@ window.examkitAudio = function(page){
     return b;
   };
   const prevBtn = btn('hoerprev', '\u2039', T('audio_prev'), back), nextBtn = btn('hoernext', '\u203a', T('audio_next'), forward);
-  $('hoerhalt').before(prevBtn); $('hoerhalt').after(nextBtn);
+  const group = document.createElement('div');
+  group.className = 'player'; $('hoerhalt').before(group); group.append(prevBtn, $('hoerhalt'), nextBtn);
   const oldMode = () => found === false || (hoer.voice && !hoer.micOff) || page.speechOff();
   // The help text of the old listen mode asks to keep the screen on, so the page shows only the text that is true now
   const oldHelp = document.querySelector('[data-ui="foot_listen"]'), help = document.createElement('p');
