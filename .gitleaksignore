@@ -1,0 +1,40 @@
+# Reviewed on 2027-01-01: example values printed in the public documentation the trainers quote, and one card id. No real secrets.
+# The entries belong to trainers on a branch that is not merged: the scan covers every branch. Remove them together with that branch.
+# Format file:rule:line, so a new snapshot of these files needs a new review.
+trainers/ai-901/card-ids.json:generic-api-key:239
+trainers/ai-901/card-ids.json:generic-api-key:241
+trainers/github-actions/sources/ms-learn/github__github-actions-automate-tasks__2c-configure-github-actions-workflow.txt:curl-auth-header:72
+trainers/github-actions/sources/ms-learn/github__github-actions-ci__cache-share-debug-workflows.txt:curl-auth-header:73
+trainers/kcna/sources/kubernetes/docs__concepts__configuration__secret.txt:generic-api-key:92
+trainers/kcna/sources/kubernetes/docs__concepts__storage__storage-classes.txt:generic-api-key:132
+trainers/kcna/sources/kubernetes/docs__concepts__storage__storage-classes.txt:generic-api-key:133
+trainers/kcsa/sources/kubernetes/docs__concepts__configuration__secret.txt:generic-api-key:92
+trainers/kcsa/sources/kubernetes/docs__reference__access-authn-authz__authentication.txt:generic-api-key:453
+trainers/kcsa/sources/kubernetes/docs__reference__access-authn-authz__authentication.txt:generic-api-key:458
+trainers/kcsa/sources/kubernetes/docs__reference__access-authn-authz__authentication.txt:generic-api-key:463
+trainers/kcsa/sources/kubernetes/docs__reference__access-authn-authz__authentication.txt:generic-api-key:467
+trainers/kcsa/sources/kubernetes/docs__reference__access-authn-authz__authentication.txt:generic-api-key:468
+trainers/kcsa/sources/kubernetes/docs__reference__access-authn-authz__authentication.txt:generic-api-key:472
+trainers/kcsa/sources/kubernetes/docs__reference__access-authn-authz__authentication.txt:jwt:311
+trainers/kcsa/sources/kubernetes/docs__reference__access-authn-authz__authentication.txt:jwt:316
+trainers/kcsa/sources/kubernetes/docs__reference__access-authn-authz__authentication.txt:jwt:360
+trainers/kcsa/sources/kubernetes/docs__reference__access-authn-authz__authentication.txt:jwt:365
+trainers/kcsa/sources/kubernetes/docs__reference__access-authn-authz__authentication.txt:jwt:398
+trainers/kcsa/sources/kubernetes/docs__reference__access-authn-authz__authentication.txt:jwt:403
+trainers/kcsa/sources/kubernetes/docs__reference__access-authn-authz__authentication.txt:jwt:455
+trainers/kcsa/sources/kubernetes/docs__reference__access-authn-authz__authentication.txt:jwt:460
+trainers/kcsa/sources/kubernetes/docs__reference__access-authn-authz__authentication.txt:jwt:464
+trainers/kcsa/sources/kubernetes/docs__reference__access-authn-authz__authentication.txt:jwt:469
+trainers/kcsa/sources/kubernetes/docs__reference__access-authn-authz__authentication.txt:jwt:472
+trainers/kcsa/sources/kubernetes/docs__reference__access-authn-authz__authentication.txt:jwt:477
+trainers/kcsa/sources/kubernetes/docs__reference__access-authn-authz__authentication.txt:private-key:911
+trainers/kcsa/sources/kubernetes/docs__reference__access-authn-authz__authentication.txt:private-key:918
+trainers/kcsa/sources/kubernetes/docs__reference__access-authn-authz__kubelet-tls-bootstrapping.txt:generic-api-key:178
+trainers/kcsa/sources/kubernetes/docs__reference__access-authn-authz__kubelet-tls-bootstrapping.txt:generic-api-key:186
+trainers/kcsa/sources/kubernetes/docs__tasks__administer-cluster__encrypt-data.txt:generic-api-key:33
+trainers/kcsa/sources/kubernetes/docs__tasks__administer-cluster__encrypt-data.txt:generic-api-key:34
+trainers/kcsa/sources/kubernetes/docs__tasks__administer-cluster__encrypt-data.txt:generic-api-key:36
+trainers/kcsa/sources/kubernetes/docs__tasks__administer-cluster__encrypt-data.txt:generic-api-key:37
+trainers/kcsa/sources/kubernetes/docs__tasks__administer-cluster__encrypt-data.txt:generic-api-key:39
+trainers/kcsa/sources/kubernetes/docs__tasks__administer-cluster__encrypt-data.txt:generic-api-key:46
+trainers/kcsa/sources/kubernetes/docs__tasks__administer-cluster__encrypt-data.txt:generic-api-key:50
